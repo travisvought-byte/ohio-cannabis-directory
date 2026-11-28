@@ -190,7 +190,7 @@ class PagesSiteTest(unittest.TestCase):
         if date.today() < build_pages_site.SUMMIT_ENDS:
             home = self.read('index.html')
             self.assertLess(home.index('class="hero"'), home.index('summit-card'))
-            self.assertIn('alt="High Ground: Ohio Cannabis Summit poster.', home)
+            self.assertIn('alt="High Ground: Ohio Cannabis Summit poster, A Cannabis Community Event.', home)
             for name in ('budtender-guide.html', 'pennsylvania-directory.html', 'ohio.html'):
                 self.assertIn('summit-strip', self.read(name), name)
 
