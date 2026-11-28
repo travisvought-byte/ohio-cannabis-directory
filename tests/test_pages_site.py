@@ -179,6 +179,21 @@ class PagesSiteTest(unittest.TestCase):
         self.assertEqual(build_pages_site.page_lastmod(text, today=date(2026, 11, 27)), '2026-11-20')
         self.assertIsNone(build_pages_site.page_lastmod('<p>No dates here.</p>', today=date(2026, 11, 27)))
 
+    def test_high_ground_summit_is_promoted_until_it_ends(self):
+        from datetime import date
+        page = '<html><head></head><body><a class="a11y-skip" href="#x">Skip to main content</a><main>x</main></body></html>'
+        on = build_pages_site.add_summit(page, today=date(2026, 12, 1))
+        self.assertLess(on.index('a11y-skip'), on.index('summit-strip'))
+        self.assertIn('href="https://ohioweed.org/summit.html"', on)
+        self.assertEqual(build_pages_site.add_summit(on, today=date(2026, 12, 1)), on)
+        self.assertEqual(build_pages_site.add_summit(page, today=date(2027, 1, 18)), page)
+        if date.today() < build_pages_site.SUMMIT_ENDS:
+            home = self.read('index.html')
+            self.assertLess(home.index('class="hero"'), home.index('summit-card'))
+            self.assertIn('alt="High Ground: Ohio Cannabis Summit poster.', home)
+            for name in ('budtender-guide.html', 'pennsylvania-directory.html', 'ohio.html'):
+                self.assertIn('summit-strip', self.read(name), name)
+
     def test_committed_files_are_untouched(self):
         self.assertIn('noindex', (ROOT / 'national/index.html').read_text(encoding='utf-8'))
 

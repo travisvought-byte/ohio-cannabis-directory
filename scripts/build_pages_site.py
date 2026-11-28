@@ -20,6 +20,7 @@ import argparse
 import re
 import shutil
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -185,6 +186,61 @@ def not_found():
     return page
 
 
+# Owner direction, November 28, 2026: advertise High Ground: Ohio Cannabis Summit on every page where it fits,
+# until the event ends. Every published page (not the forwarding stubs, the game or the 404 page) gets a slim strip
+# just after its skip link; the home page also gets a card with the poster. Both leave the build on SUMMIT_ENDS, and
+# a one-line script takes the strip and card off any copy still served after that, like the home page's cup banner.
+SUMMIT_URL = f'{OHIO_HOME}/summit.html'
+SUMMIT_ENDS = date(2027, 1, 18)
+_SUMMIT_GONE = ('<script>(function(){if(Date.now()>=Date.parse("2027-01-18T05:00:00Z"))'
+                'document.querySelectorAll("[data-summit]").forEach(function(e){e.remove()})})();</script>')
+SUMMIT_STRIP = (
+    '<div class="summit-strip" data-summit role="region" aria-label="Upcoming event" '
+    'style="background:#d7f080;color:#16221e;font:600 1rem/1.4 system-ui,-apple-system,\'Segoe UI\',sans-serif">'
+    '<div style="max-width:1240px;margin:auto;padding:6px 20px;display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap">'
+    '<span><strong>High Ground: Ohio Cannabis Summit</strong> · Jan 16–17, 2027, Columbus · '
+    'Free cannabis education for veterans, people with disabilities, moms and patients. Kids welcome with a parent.</span>'
+    f'<a href="{SUMMIT_URL}" data-track="summit:strip" style="color:#16221e;font-weight:800;text-decoration:underline;'
+    'text-decoration-thickness:2px;min-height:44px;display:inline-flex;align-items:center">RSVP free for High Ground</a>'
+    '</div></div>' + _SUMMIT_GONE)
+SUMMIT_CARD = (
+    '<section class="summit-card" data-summit aria-labelledby="summit-card-title" style="padding:28px 0 4px">'
+    '<div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;background:var(--card,#fff);'
+    'color:var(--ink,#17231e);border:1px solid var(--line,#d9ddd6);border-left:6px solid #1d4a37;border-radius:14px;padding:20px">'
+    f'<a href="{SUMMIT_URL}" style="flex:0 0 auto"><img src="assets/summit/high-ground-poster-540.jpg" width="216" height="270" loading="lazy" '
+    'style="display:block;width:216px;height:auto;border-radius:10px" '
+    'alt="High Ground: Ohio Cannabis Summit poster. Presented by Veteran Home Guardians. Saturday and Sunday, January 16 and 17, 2027, '
+    '10 AM to 4:20 PM, Crowne Plaza Columbus North-Worthington. Free cannabis education for veterans, people with disabilities, moms and '
+    'patients. Free entry with RSVP. Family-friendly; kids welcome with a parent or guardian."></a>'
+    '<div style="flex:1 1 300px;min-width:0"><p style="margin:0 0 .3em;font-weight:700;color:var(--soft,#4a554f)">Free event in Columbus, Ohio</p>'
+    '<h2 id="summit-card-title" style="margin:0 0 .4em">High Ground: Ohio Cannabis Summit</h2>'
+    '<p style="margin:0 0 .5em"><strong>Saturday and Sunday, January 16–17, 2027, 10 AM to 4:20 PM</strong> at the Crowne Plaza '
+    'Columbus North-Worthington. Presented by Veteran Home Guardians.</p>'
+    '<p style="margin:0 0 .5em">Two days of cannabis education for veterans, people with disabilities, moms and families, patients and the '
+    'cannabis community: learning, clearing a record (expungement), healing and community.</p>'
+    '<p style="margin:0 0 .9em">Free entry with RSVP. Family-friendly: kids are welcome with a parent or guardian. 50 exhibitor booths for nonprofits.</p>'
+    f'<a href="{SUMMIT_URL}" data-track="home:summit" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;'
+    'border-radius:10px;background:#1d4a37;color:#fff;font-weight:700;text-decoration:none">RSVP free for High Ground</a>'
+    '</div></div></div></section>')
+
+
+def add_summit(text, home=False, today=None):
+    """The High Ground strip after the skip link (or at the top of <body>), and on the home page the card after the hero."""
+    if (today or date.today()) >= SUMMIT_ENDS or 'data-summit' in text or '<body' not in text:
+        return text
+    skip = re.search(r'<a class="a11y-skip"[^>]*>[^<]*</a>', text)
+    at = skip.end() if skip else re.search(r'<body\b[^>]*>', text).end()
+    text = text[:at] + SUMMIT_STRIP + text[at:]
+    if home:
+        hero = text.find('<section class="hero"')
+        end = text.find('</section>', hero)
+        if min(hero, end) < 0:
+            raise SystemExit('the home page has no hero to put the High Ground card after; check add_summit()')
+        end += len('</section>')
+        text = text[:end] + SUMMIT_CARD + text[end:]
+    return text
+
+
 # A page's last-modified date in the sitemap is the newest date the page itself says a fact was checked
 # ("checked November 20, 2026", "retrieved ...", "reviewed ...", "updated ...", "as of ..."). That comes from the
 # data's own review dates, not the day the site was built. A page that shows no such date gets no lastmod, and a
@@ -262,6 +318,11 @@ def build(out):
     for path in out.glob('*.html'):
         if path.name not in FORWARD and path.name not in national and not (path.name.startswith('google') and len(path.name) == 27):
             path.write_text(rebrand(path.read_text(encoding='utf-8')), encoding='utf-8')
+
+    # High Ground: Ohio Cannabis Summit, on every published page until the event ends (add_summit()).
+    for path in out.glob('*.html'):
+        if path.name not in FORWARD and not (path.name.startswith('google') and len(path.name) == 27):
+            path.write_text(add_summit(path.read_text(encoding='utf-8'), home=path.name == 'index.html'), encoding='utf-8')
 
     (out / '404.html').write_text(not_found(), encoding='utf-8')
     (out / 'CNAME').write_text(SITE.split('//')[1] + '\n', encoding='utf-8')
