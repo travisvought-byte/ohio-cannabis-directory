@@ -211,7 +211,7 @@ SUMMIT_CARD = (
     'style="display:block;width:216px;height:auto;border-radius:10px" '
     'alt="High Ground: Ohio Cannabis Summit poster, A Cannabis Community Event. Presented by Veteran Home Guardians. Saturday and Sunday, January 16 and 17, 2027, '
     '11 AM to 5 PM (VIP early entry at 10 AM), Crowne Plaza Columbus North-Worthington. Cannabis education for veterans, people with disabilities, moms and '
-    'patients. RSVP to hold your spot. Free with a veteran ID or patient card; $30 for both days or $20 a day otherwise. Family-friendly; kids welcome with a parent or guardian."></a>'
+    'patients. RSVP to hold your spot. Free with a veteran ID or patient card; $30 for both days or $20 a day otherwise. Limited to 500 attendees, free and paid together, so everyone RSVPs. Family-friendly; kids welcome with a parent or guardian."></a>'
     '<div style="flex:1 1 300px;min-width:0"><p style="margin:0 0 .3em;font-weight:700;color:var(--soft,#4a554f)">Event in Columbus, Ohio</p>'
     '<h2 id="summit-card-title" style="margin:0 0 .15em">High Ground: Ohio Cannabis Summit</h2>'
     '<p style="margin:0 0 .5em;font-weight:700;color:var(--soft,#4a554f)">A Cannabis Community Event</p>'
@@ -220,7 +220,7 @@ SUMMIT_CARD = (
     '<p style="margin:0 0 .6em;padding:6px 10px;border-left:4px solid #b8860b;background:#fff8e1;color:#16221e;font-weight:700;font-size:1.08rem"><span aria-hidden="true" style="color:#8a6400">★ </span>Same weekend, same hotel as the Libertarian Party of Ohio summit. All political affiliations welcome.</p>'
     '<p style="margin:0 0 .5em">Two days of cannabis education for veterans, people with disabilities, moms and families, patients and the '
     'cannabis community: learning, record sealing and expungement, healing and community.</p>'
-    '<p style="margin:0 0 .9em">RSVP to hold your spot. Free with a veteran ID or medical cannabis patient card, and for kids with a paying adult; $30 for both days or $20 a day otherwise. Family-friendly. 50 community exhibitor booths.</p>'
+    '<p style="margin:0 0 .9em">RSVP to hold your spot. Free with a veteran ID or medical cannabis patient card, and for kids with a paying adult; $30 for both days or $20 a day otherwise. Limited to 500 attendees, free and paid together, so everyone RSVPs. Family-friendly. 50 community exhibitor booths.</p>'
     f'<a href="{SUMMIT_URL}" data-track="home:summit" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;'
     'border-radius:10px;background:#1d4a37;color:#fff;font-weight:700;text-decoration:none">RSVP for High Ground</a>'
     '</div></div></div></section>')
