@@ -507,7 +507,7 @@ FAMILY = [
 
 # "More help made for you" (owner direction, November 28, 2026: guides link to each other by how visitors identify).
 # One card per guide, led by how the visitor may describe themselves. The icons are decorative; the words carry it.
-MADE_FOR_YOU_ICON = {'vets': 'star', 'mob': 'person', 'ymt': 'heart', 'nina': 'pin', 'aoo': 'scale', 'earth': 'book', 'bingo': 'people'}
+MADE_FOR_YOU_ICON = {'vets': 'star', 'mob': 'person', 'ymt': 'heart', 'nina': 'pin', 'afro': 'megaphone', 'aoo': 'scale', 'earth': 'book', 'bingo': 'people'}
 MFY_CSS = ('.mfy{list-style:none;padding:0}.mfy li{display:flex}'
            '.mfy .site-card{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:start}'
            '.mfy .site-card>*{grid-column:2}.mfy .site-card>.ic{grid-column:1;grid-row:1/span 3;width:40px;height:40px;border-radius:10px;'
