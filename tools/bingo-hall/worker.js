@@ -14,7 +14,7 @@
 import * as B from './core.js';
 
 const DAY = 86400000;
-const ORIGINS = 'https://findbingo.org,https://www.findbingo.org,https://ohiobingo.org,https://www.ohiobingo.org,https://yogamomtalk.com,https://www.yogamomtalk.com';
+const ORIGINS = 'https://findbingo.org,https://www.findbingo.org,https://ohiobingo.org,https://www.ohiobingo.org,https://yogamomtalk.com,https://www.yogamomtalk.com,https://guide.vethomeguard.org';
 
 function origins(env) { return String(env.ORIGINS || ORIGINS).split(',').map(s => s.trim()).filter(Boolean); }
 function cors(req, env) {
