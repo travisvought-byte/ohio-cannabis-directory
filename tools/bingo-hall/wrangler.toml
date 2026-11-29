@@ -1,0 +1,17 @@
+# Find Bingo Live: the bingo-hall server for findbingo.org/play/. Deployed by .github/workflows/bingo-hall-deploy.yml.
+name = "bingo-hall"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+ORIGINS = "https://findbingo.org,https://www.findbingo.org,https://ohiobingo.org,https://www.ohiobingo.org,https://yogamomtalk.com,https://www.yogamomtalk.com"
+SPONSOR = ""   # the featured games' sponsor line: stays empty until a hall agrees to it
+
+[[durable_objects.bindings]]
+name = "HALL"
+class_name = "Hall"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hall"]
