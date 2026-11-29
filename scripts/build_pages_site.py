@@ -218,7 +218,7 @@ SUMMIT_CARD = (
     '<p style="margin:0 0 .5em"><strong>Saturday and Sunday, January 16–17, 2027, 11 AM to 5 PM, VIP early entry at 10 AM</strong> at the Crowne Plaza '
     'Columbus North-Worthington. Presented by Veteran Home Guardians.</p>'
     '<p style="margin:0 0 .5em">Two days of cannabis education for veterans, people with disabilities, moms and families, patients and the '
-    'cannabis community: learning, clearing a record (expungement), healing and community.</p>'
+    'cannabis community: learning, record sealing and expungement, healing and community.</p>'
     '<p style="margin:0 0 .9em">RSVP to hold your spot. Free with a veteran ID or medical cannabis patient card, and for kids with a paying adult; $30 for both days or $20 a day otherwise. Family-friendly. 50 community exhibitor booths.</p>'
     f'<a href="{SUMMIT_URL}" data-track="home:summit" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;'
     'border-radius:10px;background:#1d4a37;color:#fff;font-weight:700;text-decoration:none">RSVP for High Ground</a>'
