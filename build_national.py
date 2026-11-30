@@ -30,6 +30,7 @@ from directory_brand import DEFAULT_SITE_ORIGIN, EMAIL, OHIO_HOME, made_for_you,
 from permissions_page import KIND_LABEL, LEVEL_TEXT, chip
 from validate_permissions import evidence_level
 
+import hemp_federal  # federal hemp rules page and the line on every state page (November 30, 2026)
 import city_guides  # visitor guides for Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo and Akron, plus the visiting.html hub (November 27, 2026)
 
 ROOT = Path(__file__).resolve().parent
@@ -1009,7 +1010,7 @@ def shell(title, description, body, name, place, hero='', ld=None, css=''):
     family = ''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label, _, _ in FAMILY)
     foot = ('<footer class="site"><div class="wrap"><div class="cols">'
             '<nav aria-label="This site"><h2>This site</h2><ul><li><a href="index.html#map">Pick your state</a></li>'
-            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="../pillage/">Pillage the Reefer (a game)</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
+            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="../pillage/">Pillage the Reefer (a game)</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
             f'<nav aria-label="Our other sites"><h2>Our other sites</h2><ul>{family}</ul></nav>'
             '<nav aria-label="Corrections and data"><h2>Fix or reuse</h2><ul>'
             f'<li><a href="{esc(correction_url(place))}">Suggest a correction</a></li>'
@@ -1071,6 +1072,7 @@ def law_section(perm, code, state_answers, cites, sources):
     name = perm['jurisdictions'][code]
     out = [f'<h2 id="law">The law in {esc(name)}</h2>',
            f'<p>The same {len(perm["questions"])} questions are asked of every state. Each answer names its source and the date it was checked.</p>',
+           hemp_federal.state_line(sys.modules[__name__]),  # owner direction, November 30, 2026: every state links the federal hemp explainer
            law_timeline(perm, state_answers, 'the District of Columbia' if code == 'DC' else name)]
     for group in perm['groups']:
         out.append(f'<h3>{esc(group["label"])}</h3>')
@@ -2064,7 +2066,8 @@ def education_section(perm, answers):
                     for ic, n, a, b, href, go in big)
     hemp_note = ('<li class="wide"><span class="bi" aria-hidden="true">' + icon('warning') + '</span><p><strong>Gas station THC is changing.</strong> '
                  'Since November 12, 2026, products with cannabinoids the plant can’t make on its own, like THC-O, are no longer federal hemp. '
-                 'From December 11, 2026, federal hemp counts total THC and caps it at 0.4 mg per container, unless Congress changes it again.</p>'
+                 'From December 11, 2026, federal hemp counts total THC and caps it at 0.4 mg per container, unless Congress changes it again.'
+                 + hemp_federal.home_link() + '</p>'
                  + src_links({'knowledge': ['hemp-federal-dates']}) + '</li>')
     more = ' · '.join(f'<a href="{esc(h)}">{esc(l)}</a>' for l, h in edu['more'])
     return ('<section class="block edu" id="learn" aria-labelledby="learn-h"><h2 id="learn-h">Learn the basics</h2>'
@@ -2229,6 +2232,9 @@ def pages():
     out[hash_myths.NAME] = hash_myths.page(sys.modules[__name__], load_landing()['national_pages'][hash_myths.NAME])
     import weed_santa  # Weed Santa, free cannabis help in Ohio (owner direction, November 25, 2026)
     out[weed_santa.NAME] = weed_santa.page(sys.modules[__name__], load_landing()['national_pages'][weed_santa.NAME])
+    # Federal hemp rules (owner direction, November 30, 2026): the national explainer every state page links.
+    out[hemp_federal.NAME] = hemp_federal.page(sys.modules[__name__], load_landing()['national_pages'][hemp_federal.NAME], perm,
+                                               {s['id']: s for s in json.loads((ROOT / 'data/knowledge.json').read_text(encoding='utf-8'))['sources']})
     import budtender_guide  # Budtender training guide (owner direction, November 28, 2026)
     out[budtender_guide.NAME] = budtender_guide.page(sys.modules[__name__], load_landing()['national_pages'][budtender_guide.NAME])
     import las_vegas  # Visiting Las Vegas: cannabis rules for visitors, for MJBizCon week and after (November 27, 2026)
@@ -2259,7 +2265,7 @@ def main(out_dir=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, text in built.items():
         (out_dir / name).write_text(text, encoding='utf-8')
-    print(f'Built national/: {len(built)} pages (home, help, about, privacy, medical cards, coverage, partners, jokes, hash myths, Weed Santa, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub, law comparisons, 51 states, world section)')
+    print(f'Built national/: {len(built)} pages (home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, hash myths, Weed Santa, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub, law comparisons, 51 states, world section)')
 
 
 if __name__ == '__main__':
