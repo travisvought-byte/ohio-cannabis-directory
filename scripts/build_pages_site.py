@@ -155,7 +155,7 @@ NOT_FOUND_CSS = ('.lost{max-width:760px;margin:0 auto;padding:18px 0 8px;text-al
                  '.lost .flag svg{width:46px;height:46px}.lost p{font-size:1.1rem;color:var(--soft);margin:.2em auto 1em;max-width:40ch}'
                  '.tasks.lost-links{margin-top:18px}.lost-links .task{min-height:44px}'
                  '.lost-links .task:focus-visible{outline:3px solid var(--link);outline-offset:2px}'
-                 '.lost-home{margin:22px 0 0;text-align:center}.lost-home a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700}'
+                 '.lost-home{margin:22px 0 0;display:flex;justify-content:center;text-align:center}.lost-home a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700}'
                  '@media(prefers-color-scheme:dark){.lost .flag{color:#a8dfbd}}')
 _RELATIVE = re.compile(r'\b(href|src|srcset)="(?!https?:|/|#|mailto:|tel:|data:)')
 
