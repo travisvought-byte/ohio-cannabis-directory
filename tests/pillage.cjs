@@ -516,6 +516,10 @@ assert.equal(errors.length,0,String(errors));
     ZS().map='windward';
     sail(1500,30,'ArrowUp'); assert.equal(ZS().map,'straits','north of Hispaniola, where it used to stop you mid-ocean, carries on to the Florida Straits');
     assert(sail(800,30,'ArrowUp')&&ZS().map==='straits','past the Carolinas the chart ends, and the crew says why');
+    // on a phone: tap the sea right at the edge and the crew sails there and on over
+    ZS().map='windward'; ZS().x=1500; ZS().y=90; Z.P.cup.input(['go',{type:'point',map:'windward',x:1500,y:10,label:'there'}]);
+    for(let i=0;i<240&&ZS().map==='windward';i++) st();
+    assert.equal(ZS().map,'straits','tapping the sea at the edge of the chart carries you on over it');
     assert(/sail right into a port/.test(read('index.html'))&&/anywhere there's open water/.test(read('index.html')),'How to play says so');
     assert.equal(Z.errs.length,0,String(Z.errs)); } }
 console.log('pillage ok');

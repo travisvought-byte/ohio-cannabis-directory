@@ -718,6 +718,7 @@
     if (g.type === 'port') dock(g.id);
     else if (g.type === 'base') enterBase();
     else if (g.type === 'stash' || g.type === 'tmap') tryDig(g.id);
+    else if (g.type === 'point') edgeTap(g);
   }
   function transition(exit, goal) {
     goal = goal || (auto && auto.goal);
@@ -882,7 +883,21 @@
     if (m.w - state.x < best && ship.vx > out) { side = 'E'; best = m.w - state.x; }
     if (state.y < best && ship.vy < -out) { side = 'N'; best = state.y; }
     if (m.h - state.y < best && ship.vy > out) side = 'S';
+    return side ? crossEdge(side) : false;
+  }
+  // Tap the sea right at the edge of the chart and your crew sails there and on over, the same as steering off it.
+  var EDGE_TAP = 36;
+  function edgeTap(g) {
+    var m = curMap(), side = null, best = EDGE_TAP, d;
+    if (g.x < best) { side = 'W'; best = g.x; }
+    if (m.w - g.x < best) { side = 'E'; best = m.w - g.x; }
+    if (g.y < best) { side = 'N'; best = g.y; }
+    if (m.h - g.y < best) side = 'S';
     if (!side) return false;
+    d = side === 'W' ? state.x : side === 'E' ? m.w - state.x : side === 'N' ? state.y : m.h - state.y;
+    return d < EDGE_TAP + 10 ? crossEdge(side) : false;
+  }
+  function crossEdge(side) {
     var c = E.edgeCrossing(state.map, side, state.x, state.y);
     if (!c) {
       if (t - edgeSaid > 20) { edgeSaid = t; say('🌊 Nothing but open ocean past here, Cap’n. Every port lies back the other way.'); }
