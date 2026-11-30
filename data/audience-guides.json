@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-30",
+  "purpose": "National guides for three audiences the cannabis site barely covered: veterans, gun owners, and parents facing CPS or custody questions (owner direction, November 30, 2026). Every fact comes from the official page named in sources, read on the date given. The federal scheduling status is not restated here: each page shows the 'federal-schedule' item from data/state-permissions.json word for word, so it stays consistent with the federal law card. Built by audience_guides.py.",
+  "state_line": "Guides for you",
+  "sources": [
+    {"id": "va-marijuana", "kind": "primary", "checked": "2026-11-30", "publisher": "U.S. Department of Veterans Affairs", "title": "VA and Marijuana: What Veterans need to know", "url": "https://www.publichealth.va.gov/marijuana.asp"},
+    {"id": "opm-suitability", "kind": "primary", "checked": "2026-11-30", "publisher": "U.S. Office of Personnel Management", "title": "Assessing the Suitability/Fitness of Applicants or Appointees on the Basis of Marijuana Use; Maintaining a Drug-Free Workplace (memorandum to heads of agencies)", "url": "https://www.opm.gov/chcoc/transmittals/2021/Memo_Assessing%20Suitability%20on%20Basis%20of%20Marijuana%20Use_0_QA_05.24.2022_508_0.pdf"},
+    {"id": "dni-clarifying", "kind": "primary", "checked": "2026-11-30", "publisher": "Office of the Director of National Intelligence", "title": "Security Executive Agent Clarifying Guidance Concerning Marijuana (ES 2021-01529, December 2021)", "url": "https://archive.dni.gov/files/NCSC/documents/Regulations/12-21-21_Memo_SecEA_Clarifying_Guidance_re_Marijuana_21-01529_U_SIGNED-FINAL.pdf"},
+    {"id": "atf-4473", "kind": "primary", "checked": "2026-11-30", "publisher": "Bureau of Alcohol, Tobacco, Firearms and Explosives", "title": "Firearms Transaction Record, ATF Form 4473 (5300.9), revised August 2023", "url": "https://www.atf.gov/media/18646/download"},
+    {"id": "atf-forms", "kind": "primary", "checked": "2026-11-30", "publisher": "Bureau of Alcohol, Tobacco, Firearms and Explosives", "title": "Firearms forms", "url": "https://www.atf.gov/firearms/forms"},
+    {"id": "fr-4473-proposal", "kind": "primary", "checked": "2026-11-30", "publisher": "Federal Register (Bureau of Alcohol, Tobacco, Firearms and Explosives)", "title": "Revising Firearms Transaction Record, Form 4473 (proposed rule, 91 FR 25432, May 8, 2026)", "url": "https://www.federalregister.gov/documents/2026/05/08/2026-09182/revising-firearms-transaction-record-form-4473"},
+    {"id": "atf-unlawful-user", "kind": "primary", "checked": "2026-11-30", "publisher": "Bureau of Alcohol, Tobacco, Firearms and Explosives", "title": "Revising definition of unlawful user of or addicted to controlled substance (RIN 1140-AB03), interim final rule", "url": "https://www.atf.gov/rules-and-regulations/rulemaking-notices/revising-definition-unlawful-user-or-addicted-to-controlled-substance-rin-1140-ab03"},
+    {"id": "fr-unlawful-user", "kind": "primary", "checked": "2026-11-30", "publisher": "Federal Register, published by the U.S. Government Publishing Office (govinfo.gov)", "title": "Revising Definition of “Unlawful User of or Addicted to Controlled Substance”, interim final rule (FR Doc. 2026-01141, January 22, 2026)", "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-22/html/2026-01141.htm"},
+    {"id": "scotus-hemani", "kind": "primary", "checked": "2026-11-30", "publisher": "Supreme Court of the United States", "title": "United States v. Hemani, No. 24-1234 (decided June 18, 2026)", "url": "https://www.supremecourt.gov/opinions/25pdf/24-1234_g2bh.pdf"},
+    {"id": "cdc-poisoning", "kind": "primary", "checked": "2026-11-30", "publisher": "Centers for Disease Control and Prevention", "title": "Cannabis and Poisoning", "url": "https://www.cdc.gov/cannabis/health-effects/poisoning.html"},
+    {"id": "cdc-pregnancy", "kind": "primary", "checked": "2026-11-30", "publisher": "Centers for Disease Control and Prevention", "title": "Cannabis and Pregnancy", "url": "https://www.cdc.gov/cannabis/health-effects/pregnancy.html"},
+    {"id": "cdc-breastfeeding", "kind": "primary", "checked": "2026-11-30", "publisher": "Centers for Disease Control and Prevention", "title": "Marijuana (Breastfeeding special circumstances)", "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/vaccine-medication-drugs/marijuana.html"},
+    {"id": "poison-edible", "kind": "primary", "checked": "2026-11-30", "publisher": "Poison Control (National Capital Poison Center)", "title": "My child ate a cannabis edible", "url": "https://www.poison.org/articles/my-child-ate-a-cannabis-edible"},
+    {"id": "cwig-substance", "kind": "primary", "checked": "2026-11-30", "publisher": "Child Welfare Information Gateway (Children’s Bureau)", "title": "Parental Substance Use as Child Maltreatment (State Statutes Series, current through September 2024)", "url": "https://www.childwelfare.gov/resources/parental-substance-use-child-maltreatment/"}
+  ],
+  "guides": [
+    {
+      "name": "cannabis-veterans.html",
+      "short": "Veterans and cannabis",
+      "icon": "star",
+      "blurb": "What VA clinicians can and can’t do, your benefits and health record, and federal job and clearance cautions.",
+      "title": "Cannabis and veterans: VA care, benefits, your health record and federal jobs",
+      "h1": "Veterans and cannabis: what the VA and federal rules say",
+      "crumb": "Veterans and cannabis",
+      "description": "What the VA says about cannabis: your care and benefits are not at risk, what VA clinicians can and can’t do, your health record, VA grounds, and federal job and security clearance cautions, with official sources.",
+      "answer": {"text": "Using cannabis, or joining a state cannabis program, does not cost you VA care or VA benefits. VA clinicians will talk with you about it, but they cannot recommend it, fill out state program forms or prescribe it, and VA does not pay for it. Federal jobs and security clearances follow federal rules, not your state’s law.", "source_ids": ["va-marijuana", "opm-suitability", "dni-clarifying"]},
+      "sections": [
+        {"id": "benefits", "heading": "Your VA care and benefits", "icon": "shield", "items": [
+          {"icon": "check", "title": "Your VA care is not at risk", "text": "VA says taking part in a state marijuana program does not affect your eligibility for VA care and services.", "source_ids": ["va-marijuana"]},
+          {"icon": "star", "title": "Your VA benefits are not at risk", "text": "VA says veterans will not be denied VA benefits because of marijuana use.", "source_ids": ["va-marijuana"]}
+        ]},
+        {"id": "clinicians", "heading": "What VA clinicians can and can’t do", "icon": "doctor", "items": [
+          {"icon": "people", "status": "ok", "verdict": "Can", "title": "Talk with you about it", "text": "VA encourages veterans to discuss marijuana use with their VA providers, and says its providers can and do discuss it as part of comprehensive care planning.", "source_ids": ["va-marijuana"]},
+          {"icon": "doctor", "status": "out", "verdict": "Can’t", "title": "Recommend it", "text": "VA clinicians may not recommend medical marijuana.", "source_ids": ["va-marijuana"]},
+          {"icon": "form", "status": "out", "verdict": "Can’t", "title": "Fill out state program forms", "text": "VA clinicians may not complete the paperwork or forms a veteran needs to take part in a state-approved marijuana program.", "source_ids": ["va-marijuana"]},
+          {"icon": "pill", "status": "out", "verdict": "Can’t", "title": "Fill a prescription or pay for it", "text": "VA pharmacies may not fill prescriptions for medical marijuana, and VA will not pay for medical marijuana prescriptions from any source.", "source_ids": ["va-marijuana"]},
+          {"icon": "check", "status": "check", "verdict": "FDA-approved only", "title": "Prescribe FDA-approved medicines", "text": "VA says its clinicians may prescribe only FDA-approved medications, and that most products containing THC, CBD or other cannabinoids are not FDA-approved for medical use.", "source_ids": ["va-marijuana"]}
+        ]},
+        {"id": "health-record", "heading": "Your VA health record", "icon": "record", "items": [
+          {"icon": "record", "title": "Your provider writes it down", "text": "VA health care providers will record marijuana use in your VA medical record so it is available for treatment planning.", "source_ids": ["va-marijuana"]},
+          {"icon": "lock", "title": "It stays confidential", "text": "VA says this is part of your confidential medical record, protected under patient privacy and confidentiality laws and regulations.", "source_ids": ["va-marijuana"]}
+        ]},
+        {"id": "va-grounds", "heading": "At VA and for VA employees", "icon": "warning", "items": [
+          {"icon": "warning", "title": "Not on VA grounds", "text": "VA says using or possessing marijuana is prohibited at all VA medical centers, locations and grounds.", "source_ids": ["va-marijuana"]},
+          {"icon": "briefcase", "title": "VA employees are drug tested", "text": "Veterans who work for VA are subject to drug testing under the terms of their employment.", "source_ids": ["va-marijuana"]}
+        ]},
+        {"id": "federal-jobs", "heading": "Federal jobs and security clearances", "icon": "briefcase", "items": [
+          {"icon": "briefcase", "title": "State law does not change federal workplace rules", "text": "OPM says changes in state marijuana laws do not alter federal law or the executive branch’s drug-free workplace policy. Executive Order 12564 requires federal employees to refrain from illegal drug use, on or off duty.", "source_ids": ["opm-suitability"]},
+          {"icon": "person", "title": "Past use is not an automatic bar to a federal job", "text": "OPM tells agencies to look at each applicant individually, and says past marijuana use, including recently stopped use, should be viewed differently from ongoing use.", "source_ids": ["opm-suitability"]},
+          {"icon": "shield", "title": "Security clearances", "text": "The Director of National Intelligence’s December 2021 guidance says prior recreational marijuana use may be relevant to a clearance decision but is not determinative, and that people should stop using marijuana once the national security vetting process begins, which the guidance ties to signing the SF-86 certification.", "source_ids": ["dni-clarifying"]},
+          {"icon": "chart", "title": "Cannabis stocks and businesses", "text": "The same guidance says knowingly and directly investing in stocks or businesses tied to marijuana growers and retailers may count against a clearance. Indirect investment, such as a diversified mutual fund, should not.", "source_ids": ["dni-clarifying"]},
+          {"icon": "leaf", "title": "CBD can test as THC", "text": "OPM and the DNI both warn that some CBD and hemp products hold more THC than the label says, which can cause a positive drug test.", "source_ids": ["opm-suitability", "dni-clarifying"]}
+        ]},
+        {"id": "federal-law", "heading": "Federal law on cannabis today", "icon": "capitol", "federal": true,
+         "note": {"text": "VA’s page, last updated November 19, 2026, still describes marijuana as a Schedule I controlled substance and does not mention the April 2026 rule. The VA rules on this page are as VA states them there.", "source_ids": ["va-marijuana"]}}
+      ],
+      "next": [
+        ["https://guide.vethomeguard.org/", "Veteran Resource Guide", "Free help for veterans and families in every state.", "star"],
+        ["https://guide.vethomeguard.org/va-claims-appeals.html", "VA disability claims and appeals, step by step", "Supplemental claims, Higher-Level Review and the Board, from the Veteran Resource Guide.", "form"],
+        ["coverage.html#va", "Does the VA pay for medical cannabis?", "What VA, Medicaid, Medicare and insurance cover.", "card"],
+        ["cannabis-guns.html", "Gun owners and cannabis", "Form 4473, federal law and the 2026 Supreme Court ruling.", "form"],
+        ["medical.html", "How to get a medical card in your state", "Who qualifies, the steps and the cost.", "heart"]
+      ],
+      "footnote": "Facts only, from the agencies’ own pages. Not legal or medical advice."
+    },
+    {
+      "name": "cannabis-guns.html",
+      "short": "Gun owners and cannabis",
+      "icon": "form",
+      "blurb": "The Form 4473 question, the federal law behind it, ATF’s 2026 definition and the Supreme Court’s June 2026 ruling.",
+      "title": "Cannabis and gun ownership: Form 4473, federal law and the 2026 Supreme Court ruling",
+      "h1": "Gun owners and cannabis: what federal law says",
+      "crumb": "Gun owners and cannabis",
+      "description": "Can you own a gun and use cannabis? The Form 4473 question, 18 U.S.C. 922(g)(3), ATF’s 2026 definition of an unlawful user and the Supreme Court’s June 2026 Hemani ruling, from official pages. Not legal advice.",
+      "answer": {"text": "Federal law bars anyone who is an unlawful user of a controlled substance from having a gun, and ATF Form 4473, the federal gun purchase form, asks the buyer about it, with a warning that state legalization does not change federal law. In 2026, ATF narrowed who counts as an unlawful user to regular use continuing into the present, and the Supreme Court ruled that one marijuana user’s prosecution under the law violated the Second Amendment, without deciding every case.", "source_ids": ["atf-4473", "atf-unlawful-user", "fr-unlawful-user", "scotus-hemani"]},
+      "sections": [
+        {"id": "the-law", "heading": "What federal law says", "icon": "scale", "items": [
+          {"icon": "scale", "title": "18 U.S.C. 922(g)(3)", "text": "As ATF’s Form 4473 states it, federal law generally prohibits the shipment, transportation, receipt or possession of a firearm by anyone who is an unlawful user of, or addicted to, marijuana or any depressant, stimulant, or narcotic drug, or any other controlled substance. The Supreme Court calls this 922(g)(3)’s unlawful user provision.", "source_ids": ["atf-4473", "scotus-hemani"]}
+        ]},
+        {"id": "form-4473", "heading": "The question on Form 4473", "icon": "form", "items": [
+          {"icon": "form", "title": "Question 21.f", "quote": "Are you an unlawful user of, or addicted to, marijuana or any depressant, stimulant, narcotic drug, or any other controlled substance?", "text": "The buyer answers it on the form.", "source_ids": ["atf-4473"]},
+          {"icon": "warning", "title": "The warning printed under it", "quote": "The use or possession of marijuana remains unlawful under Federal law regardless of whether it has been legalized or decriminalized for medicinal or recreational purposes in the state where you reside.", "text": "", "source_ids": ["atf-4473"]},
+          {"icon": "gavel", "title": "A false answer is a felony", "text": "The buyer’s certification on the form says that making any false oral or written statement with respect to the transaction is a crime punishable as a felony under federal law.", "source_ids": ["atf-4473"]},
+          {"icon": "calendar", "title": "Which form is in use", "text": "ATF’s firearms forms page lists the August 2023 revision of Form 4473. ATF proposed changes to the form in the Federal Register on May 8, 2026 (91 FR 25432); that is a proposal, and the forms page still lists the August 2023 form.", "source_ids": ["atf-forms", "fr-4473-proposal"]}
+        ]},
+        {"id": "unlawful-user", "heading": "Who counts as an unlawful user (ATF, 2026)", "icon": "person", "items": [
+          {"icon": "calendar", "title": "A new definition, in effect since January 22, 2026", "text": "ATF changed its definition of an unlawful user in an interim final rule that took effect January 22, 2026. ATF took public comments through June 30, 2026.", "source_ids": ["atf-unlawful-user"]},
+          {"icon": "person", "title": "Regular use continuing into the present", "text": "Under the rule, an unlawful user is a person who regularly uses a controlled substance over an extended period continuing into the present, without a lawful prescription or in a way substantially different from what a licensed physician prescribed.", "source_ids": ["fr-unlawful-user"]},
+          {"icon": "check", "title": "Who is not an unlawful user", "text": "The rule says a person is not an unlawful user if they have stopped regularly using unlawfully, or if their use is isolated or sporadic and shows no pattern of ongoing use.", "source_ids": ["fr-unlawful-user"]},
+          {"icon": "record", "title": "Old examples removed", "text": "The rule removed the examples ATF used to infer current use, such as a drug use or possession conviction, or a positive drug test, within the past year. ATF said it may look at the definition again after the Supreme Court’s Hemani case.", "source_ids": ["fr-unlawful-user"]}
+        ]},
+        {"id": "supreme-court", "heading": "What the Supreme Court decided (June 18, 2026)", "icon": "gavel", "items": [
+          {"icon": "gavel", "title": "United States v. Hemani", "text": "The government prosecuted Mr. Hemani under 922(g)(3) for having a gun in his home while being an unlawful user of a controlled substance. He told agents he used marijuana about every other day.", "source_ids": ["scotus-hemani"]},
+          {"icon": "scale", "title": "The ruling", "quote": "The government’s prosecution of Mr. Hemani under §922(g)(3)’s unlawful user provision is inconsistent with the Second Amendment.", "text": "The Court affirmed the Fifth Circuit, which had upheld the dismissal of his indictment. Justice Gorsuch wrote the opinion.", "source_ids": ["scotus-hemani"]},
+          {"icon": "warning", "title": "What the Court left open", "quote": "We do not even address whether the government could bring a prosecution under §922(g)(3) accompanied by individualized proof that the defendant’s use of marijuana (or any other drug) renders him a danger to himself or others.", "text": "The decision is about one prosecution. It did not change the words of the statute or of Form 4473.", "source_ids": ["scotus-hemani", "atf-forms"]}
+        ]},
+        {"id": "federal-law", "heading": "Federal law on cannabis today", "icon": "capitol", "federal": true},
+        {"id": "your-state", "heading": "Your state has its own rules", "icon": "pin", "lead": "States write their own gun laws and cannabis laws. This page covers federal law only. Pick your state for what its cannabis law says, and talk to a lawyer licensed in your state about your own situation."}
+      ],
+      "next": [
+        ["help.html#legal-help", "Find free civil legal aid", "The federal Legal Services Corporation’s finder.", "gavel"],
+        ["index.html#map", "Pick your state", "The cannabis law where you live, with sources.", "pin"],
+        ["cannabis-veterans.html", "Veterans and cannabis", "VA care, benefits and federal job cautions.", "star"],
+        ["https://guide.vethomeguard.org/", "Veteran Resource Guide", "Free help for veterans and families in every state.", "star"]
+      ],
+      "footnote": "Facts only, from ATF, the Federal Register and the Supreme Court’s own pages. Not legal advice."
+    },
+    {
+      "name": "cannabis-parents.html",
+      "short": "Parents, CPS and custody",
+      "icon": "people",
+      "blurb": "Safe storage, what to do if a child eats cannabis, pregnancy and breastfeeding, and how CPS and custody rules vary.",
+      "title": "Cannabis and parents: safe storage, pregnancy, CPS and custody",
+      "h1": "Parents and cannabis: safe storage, pregnancy, CPS and custody",
+      "crumb": "Parents and cannabis",
+      "description": "For parents who use cannabis: how to store it, what to do if a child eats an edible (Poison Control 1-800-222-1222), CDC guidance on pregnancy and breastfeeding, and how CPS and custody rules vary by state.",
+      "answer": {"text": "Lock cannabis up, out of children’s sight and reach. If a child eats some, call Poison Control at 1-800-222-1222 right away, even before symptoms show, or 911 in an emergency. CDC recommends not using cannabis while pregnant and encourages breastfeeding mothers to avoid it. How children services and family courts treat a parent’s cannabis use depends on the state.", "source_ids": ["cdc-poisoning", "poison-edible", "cdc-pregnancy"]},
+      "sections": [
+        {"id": "storage", "heading": "Store it where children can’t get it", "icon": "lock", "items": [
+          {"icon": "lock", "title": "Locked, out of sight and reach", "text": "CDC says to keep cannabis products in a locked childproof container, out of the reach and sight of children and pets.", "source_ids": ["cdc-poisoning"]},
+          {"icon": "warning", "title": "Edibles can look like candy", "text": "CDC says some edibles are packaged to look like popular snacks and candy, and that children who eat THC products can become very sick.", "source_ids": ["cdc-poisoning"]},
+          {"icon": "people", "title": "Not around children", "text": "Poison Control says to keep all cannabis products away from children, not to use cannabis products that look like common branded foods, and not to use cannabis products around children.", "source_ids": ["poison-edible"]}
+        ]},
+        {"id": "if-a-child-eats", "heading": "If a child eats cannabis", "icon": "phone",
+         "callout": {"label": "Poison Control", "phone": "1-800-222-1222", "tel": "+18002221222", "text": "CDC says to call Poison Control, or 911 if it’s an emergency.", "source_ids": ["cdc-poisoning", "poison-edible"]},
+         "items": [
+          {"icon": "phone", "title": "Call right away, even without symptoms", "text": "Poison Control says to contact it immediately if a child eats a cannabis edible, whether or not symptoms are present, because symptoms can appear slowly.", "source_ids": ["poison-edible"]},
+          {"icon": "warning", "title": "Signs to watch for", "text": "Poison Control lists vomiting, dizziness, trouble walking, a rapid heart rate, drowsiness, confusion and trouble breathing. CDC says children may have problems walking or sitting up, or a hard time breathing.", "source_ids": ["poison-edible", "cdc-poisoning"]}
+        ]},
+        {"id": "pregnancy", "heading": "Pregnancy and breastfeeding", "icon": "heart", "items": [
+          {"icon": "heart", "title": "During pregnancy", "text": "CDC recommends that pregnant women do not use cannabis, and says it may be bad for the baby no matter how it is used. CDC says cannabis use during pregnancy can cause health problems in newborns, including lower birth weight and abnormal neurological development.", "source_ids": ["cdc-pregnancy"]},
+          {"icon": "people", "title": "While breastfeeding", "text": "CDC encourages breastfeeding women to avoid all cannabis use, including CBD products. THC can pass into breast milk, and one study found THC in breast milk up to 6 days after use.", "source_ids": ["cdc-pregnancy", "cdc-breastfeeding"]},
+          {"icon": "doctor", "title": "Talk to your doctor", "text": "CDC says that if you use cannabis and are pregnant, planning a pregnancy or breastfeeding, talk to your doctor.", "source_ids": ["cdc-pregnancy"]}
+        ]},
+        {"id": "cps-custody", "heading": "Children services (CPS) and custody", "icon": "scale", "items": [
+          {"icon": "pin", "title": "It depends on your state", "text": "Whether a parent’s cannabis use leads to a children services case, and how a family court weighs it in a custody decision, is set by each state’s law and depends on the facts. Legal use under your state’s cannabis law is not the same thing in every state, and this page does not summarize each state’s rules.", "source_ids": []},
+          {"icon": "book", "title": "State laws differ", "text": "The federal Child Welfare Information Gateway keeps a separate summary of these laws for every state and U.S. territory. Its September 2024 overview counts 27 states, 5 tribes and DC that include prenatal exposure to controlled substances in their definitions of child abuse or neglect.", "source_ids": ["cwig-substance"]},
+          {"icon": "gavel", "title": "Get advice for your case", "text": "If you have an open case, a lawyer licensed in your state can tell you how it works there. Free civil legal aid may be able to help.", "source_ids": [], "href": "help.html#legal-help", "link": "Find free civil legal aid"}
+        ]}
+      ],
+      "next": [
+        ["https://www.yogamomtalk.com/", "Yoga Mom Talk", "Free guide for moms, parents and families.", "heart"],
+        ["https://abuseofoffice.org/family-court/", "Ohio Family Court Watch", "How Ohio’s family courts and children services use their power, from Abuse of Office.", "scale"],
+        ["help.html#health-and-safety", "Health and safety help lines", "Poison help and the SAMHSA National Helpline.", "phone"],
+        ["index.html#map", "Pick your state", "The cannabis law where you live, with sources.", "pin"]
+      ],
+      "footnote": "Facts only, from CDC, Poison Control and the Child Welfare Information Gateway. Not legal or medical advice."
+    }
+  ]
+}

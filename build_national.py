@@ -31,6 +31,7 @@ from permissions_page import KIND_LABEL, LEVEL_TEXT, chip
 from validate_permissions import evidence_level
 
 import hemp_federal  # federal hemp rules page and the line on every state page (November 30, 2026)
+import audience_guides  # guides for veterans, gun owners and parents, and the line on every state page (November 30, 2026)
 import city_guides  # visitor guides for Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo and Akron, plus the visiting.html hub (November 27, 2026)
 
 ROOT = Path(__file__).resolve().parent
@@ -1010,7 +1011,7 @@ def shell(title, description, body, name, place, hero='', ld=None, css=''):
     family = ''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label, _, _ in FAMILY)
     foot = ('<footer class="site"><div class="wrap"><div class="cols">'
             '<nav aria-label="This site"><h2>This site</h2><ul><li><a href="index.html#map">Pick your state</a></li>'
-            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="../pillage/">Pillage the Reefer (a game)</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
+            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="../pillage/">Pillage the Reefer (a game)</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
             f'<nav aria-label="Our other sites"><h2>Our other sites</h2><ul>{family}</ul></nav>'
             '<nav aria-label="Corrections and data"><h2>Fix or reuse</h2><ul>'
             f'<li><a href="{esc(correction_url(place))}">Suggest a correction</a></li>'
@@ -1073,6 +1074,7 @@ def law_section(perm, code, state_answers, cites, sources):
     out = [f'<h2 id="law">The law in {esc(name)}</h2>',
            f'<p>The same {len(perm["questions"])} questions are asked of every state. Each answer names its source and the date it was checked.</p>',
            hemp_federal.state_line(sys.modules[__name__]),  # owner direction, November 30, 2026: every state links the federal hemp explainer
+           audience_guides.state_line(sys.modules[__name__]),  # owner direction, November 30, 2026: veterans, gun owners and parents guides
            law_timeline(perm, state_answers, 'the District of Columbia' if code == 'DC' else name)]
     for group in perm['groups']:
         out.append(f'<h3>{esc(group["label"])}</h3>')
@@ -1489,16 +1491,18 @@ def help_page(perm, sources):
             'A listing is not an endorsement; advocacy groups are named as such. For state-specific help, <a href="index.html#map">pick your state</a>.</p>',
             '<p><strong>In Ohio and can\'t afford cannabis you need?</strong> <a href="weed-santa.html">Weed Santa</a> matches adults 21 and over with vetted gifters who give a legal amount for free.</p>',
             '<nav class="pills" aria-label="Jump to a need">' + ''.join(f'<a class="pill" href="#{slug(n)}">{need_icon(n, "pi")}{esc(n)}</a>' for n in needs_in_order(perm))
+            + f'<a class="pill" href="#guides-for-you"><span class="pi">{icon("people")}</span>Veterans, gun owners and parents</a>'
             + f'<a class="pill" href="#made-for-you"><span class="pi">{icon("people")}</span>More help made for you</a></nav>']
     for need in needs_in_order(perm):
         body.append(f'<h2 id="{slug(need)}" class="ih">{need_icon(need, "hi")}{esc(need)}</h2>')
         for i in (i for i in perm['national'] if i['need'] == need):
             body.append(f'<article class="card" data-national="{esc(i["id"])}"><h3><a href="{esc(i["url"])}" target="_blank" rel="noopener">{esc(i["title"])}</a></h3>'
                         f'<p>{esc(i["text"])}</p><p class="muted">Checked {long_date(i["reviewed_on"])} {cites.mark(i["source_ids"])}</p></article>')
+    body.append(audience_guides.help_section(sys.modules[__name__]))  # owner direction, November 30, 2026
     body.append(made_for_you_section(f'<h2 id="made-for-you" class="ih"><span class="hi">{icon("people")}</span>More help made for you</h2>'))
     body.append(cites.render())
     return shell(land['title'], 'National cannabis help lines, federal rules and organizations that cover every state, grouped by what you need.',
-                 ''.join(body), 'help.html', 'the help page', ld=[breadcrumbs([('Home', '')], 'help.html', 'Help by need')], css=ICON_HEAD_CSS + MFY_CSS)
+                 ''.join(body), 'help.html', 'the help page', ld=[breadcrumbs([('Home', '')], 'help.html', 'Help by need')], css=ICON_HEAD_CSS + MFY_CSS + audience_guides.CSS)
 
 
 def medical_page(perm, med_data, medical, answers, sources, dispensaries=None):
@@ -2235,6 +2239,8 @@ def pages():
     # Federal hemp rules (owner direction, November 30, 2026): the national explainer every state page links.
     out[hemp_federal.NAME] = hemp_federal.page(sys.modules[__name__], load_landing()['national_pages'][hemp_federal.NAME], perm,
                                                {s['id']: s for s in json.loads((ROOT / 'data/knowledge.json').read_text(encoding='utf-8'))['sources']})
+    # Guides for veterans, gun owners and parents (owner direction, November 30, 2026): every state page and the help page link them.
+    out.update(audience_guides.pages(sys.modules[__name__], load_landing()['national_pages'], perm))
     import budtender_guide  # Budtender training guide (owner direction, November 28, 2026)
     out[budtender_guide.NAME] = budtender_guide.page(sys.modules[__name__], load_landing()['national_pages'][budtender_guide.NAME])
     import las_vegas  # Visiting Las Vegas: cannabis rules for visitors, for MJBizCon week and after (November 27, 2026)
@@ -2265,7 +2271,7 @@ def main(out_dir=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, text in built.items():
         (out_dir / name).write_text(text, encoding='utf-8')
-    print(f'Built national/: {len(built)} pages (home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, hash myths, Weed Santa, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub, law comparisons, 51 states, world section)')
+    print(f'Built national/: {len(built)} pages (home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, guides for veterans, gun owners and parents, hash myths, Weed Santa, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub, law comparisons, 51 states, world section)')
 
 
 if __name__ == '__main__':
