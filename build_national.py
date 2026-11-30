@@ -31,6 +31,7 @@ from permissions_page import KIND_LABEL, LEVEL_TEXT, chip
 from validate_permissions import evidence_level
 
 import hemp_federal  # federal hemp rules page and the line on every state page (November 30, 2026)
+import state_hemp  # each state's own hemp THC rules: a section on every state page and the table on hemp.html (November 30, 2026)
 import audience_guides  # guides for veterans, gun owners and parents, and the line on every state page (November 30, 2026)
 import city_guides  # visitor guides for Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo and Akron, plus the visiting.html hub (November 27, 2026)
 
@@ -1091,6 +1092,7 @@ def law_section(perm, code, state_answers, cites, sources):
                        f'<p>{chip(perm, a["status"], q)} <span class="short">{esc(a["short"])}</span></p><p>{esc(a["detail"])}</p>'
                        f'<p class="muted">{esc(a["citation"])}{effective} · checked {long_date(a["reviewed_on"])} {cites.mark(a["source_ids"])} '
                        f'<span class="level {esc(level)}">{esc(LEVEL_TEXT[level])}</span></p></article>')
+    out.append(state_hemp.state_section(sys.modules[__name__], code, name))  # owner direction, November 30, 2026: the state's own hemp THC rules
     return ''.join(out)
 
 
@@ -1201,7 +1203,7 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     faq = faq_node(perm, state_answers, page)
     if faq:
         ld.append(faq)
-    return shell(title, description, ''.join(body), page, name, ld=ld, css=CITY_CSS if code in CITY_GUIDES else '')
+    return shell(title, description, ''.join(body), page, name, ld=ld, css=(CITY_CSS if code in CITY_GUIDES else '') + state_hemp.STATE_CSS)
 
 
 def state_title(name, place, adult_status, prog, shops, year=''):
