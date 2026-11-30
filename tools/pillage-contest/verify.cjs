@@ -64,7 +64,7 @@ function play(env, x) {
     if (top && !top.contains(el)) return false;   // a modal window blocks everything behind it
     return true;
   };
-  if (['kd', 'ku', 'kx', 'act', 'chart', 'log', 'go', 'pick'].includes(kind)) {
+  if (['kd', 'ku', 'kx', 'st', 'act', 'chart', 'log', 'go', 'pick'].includes(kind)) {
     const mv = x.slice(1);
     if (!P.cup.canInput(mv)) throw new Refused('a move that could not be made: ' + kind);
     P.cup.input(mv);

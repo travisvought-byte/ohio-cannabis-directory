@@ -149,6 +149,13 @@ assert(D.GOODS.brick.kind==='brick'&&!D.COMMON.includes('brick')&&!D.COMMON.incl
   assert(Math.hypot(f[0]-H.dock[0],f[1]-H.dock[1])<40&&E.findPath(m,p[0],p[1],f[0],f[1]),'the hideout cove can be sailed to'); }
 for(const k of ['spyglass','tooth','wig','compass','doubloon','figure','seal','goldbrick','flag']) assert(D.RELICS[k]&&D.RELICS[k].does,k+' relic is described');
 for(const t of [D.SAILS,D.FLAGS]) for(const k in t) assert(t[k].name&&/^#[0-9a-f]{6}$/.test(t[k].color),k+' has a name and colour');
+// November 30: your ship grows with you. Every two levels she's refit into a bigger class with a stronger hull and more guns.
+assert.deepEqual([1,2,3,4,5,6,7,8,9,10].map(l=>E.classOf(D.LEVELS[l-1].xp)),[0,0,1,1,2,2,3,3,4,4],'a new class at levels 3, 5, 7 and 9');
+{ const a=E.stats(Object.assign(ship(0,0,0),{xp:0})),b=E.stats(Object.assign(ship(0,0,0),{xp:D.LEVELS[8].xp}));
+  assert(b.hullMax>a.hullMax+40&&b.fire>a.fire+3&&b.cls===4&&a.cls===0,'a man-o-war out-builds a sloop'); }
+const grown=(c,h,f,lv)=>{ const s=ship(c,h,f); s.xp=D.LEVELS[lv-1].xp; s.hull=E.stats(s).hullMax; return s; };
+assert(odds(grown(1,1,2,5),'pirate',3)>odds(ship(1,1,2),'pirate',3),'a bigger ship fights better');
+assert(odds(grown(1,1,1,5),'pirate',5)<0.5,'a mid-level ship still runs from a man-o-war');
 
 // the page boots, a new game docks, sails, fights a merchant and saves
 const {JSDOM}=require('jsdom');
@@ -178,6 +185,12 @@ P.encounter(n); [...$('enc-body').querySelectorAll('.choice')].find(b=>/Attack/.
 for(let i=0;i<30&&$('enc-body').querySelector('.choice');i++) $('enc-body').querySelector('.choice:not([disabled])').click();
 assert(/strikes her colours|surrenders|rolls over and sinks|Your ship is beaten/.test($('enc-text').textContent),'the fight ends');
 assert(P.state.shot<12,'firing uses cannonballs');
+// November 30: burning a side sends its hunters after you, and a big cargo draws pirates from farther off
+{ P.state.heat={}; assert.equal(P.huntedBy().length,0,'with no heat on you, nobody hunts you');
+  P.heat('spain',60); assert(P.huntedBy().includes('spain'),'burning Spain sets Spain hunting');
+  P.heat('spain',-100); assert(!P.huntedBy().includes('spain'),'the heat can cool to nothing');
+  const k=P.spotK(); assert(k>=1&&k<=2.2,'cargo widens how far pirates see you, within limits');
+  assert($('stick')&&$('opt-stick')&&$('h-hunt-li'),'the thumbstick, its setting and the hunted marker are on the page'); }
 $('enc-body').querySelector('.primary').click(); assert(!$('dlg-encounter').open);
 // odds: the number on the button is the number rolled, and a miss earns a second wind
 const rnd=w.Math.random;

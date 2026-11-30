@@ -389,12 +389,16 @@
     for (var r in rel) if (rel[r] && R[r] && R[r][key]) n += R[r][key];
     return n;
   }
+  // Your ship grows with your captain: a bigger class every two levels, sloop to man-o'-war, like the pirates' own five
+  // sizes. A bigger ship carries a stouter hull and more guns, on top of whatever the shipwrights add.
+  var CLASS_HULL = [0, 10, 22, 36, 52], CLASS_FIRE = [0, 1, 2, 3, 4];
+  function classOf(xp) { return Math.min(4, Math.floor((levelOf(xp) - 1) / 2)); }
   function stats(s) {
-    var U = D.UPGRADES, up = s.up || {}, k = s.skill || {};
+    var U = D.UPGRADES, up = s.up || {}, k = s.skill || {}, cls = classOf(s.xp);
     var fight = (k.fight || 0) + relicSum(s, 'fight'), sail = (k.sail || 0) + relicSum(s, 'sail'), charm = (k.charm || 0) + relicSum(s, 'charm');
     return {
-      fire: 4 + 2 * (up.cannons || 0) + fight,
-      hullMax: U.hull.levels[up.hull || 0] + relicSum(s, 'hull'),
+      fire: 4 + 2 * (up.cannons || 0) + fight + CLASS_FIRE[cls],
+      hullMax: U.hull.levels[up.hull || 0] + relicSum(s, 'hull') + CLASS_HULL[cls], cls: cls,
       crew: up.crew || 0, sails: up.sails || 0, cannons: up.cannons || 0,
       fight: fight, sail: sail, charm: charm,
       speed: 95 * (1 + 0.15 * (up.sails || 0)) * (1 + 0.05 * sail)
@@ -464,7 +468,7 @@
     toLonLat: toLonLat, fromLonLat: fromLonLat, crossing: crossing,
     cellIdx: cellIdx, cellCenter: cellCenter, nearestFreePoint: nearestFreePoint, walkable: walkable, findPath: findPath,
     dayOf: dayOf, buyPrice: buyPrice, sellPrice: sellPrice, wanted: wanted,
-    levelOf: levelOf, stats: stats, foe: foe, hit: hit, boardChance: boardChance, fleeChance: fleeChance, danger: danger,
+    levelOf: levelOf, classOf: classOf, CLASS_HULL: CLASS_HULL, CLASS_FIRE: CLASS_FIRE, stats: stats, foe: foe, hit: hit, boardChance: boardChance, fleeChance: fleeChance, danger: danger,
     relicSum: relicSum, pirateTier: pirateTier, need: need, standTier: standTier, stockMax: stockMax, pushed: pushed, BUY_PUSH: BUY_PUSH, SELL_PUSH: SELL_PUSH
   };
 })(typeof window !== 'undefined' ? window : globalThis);

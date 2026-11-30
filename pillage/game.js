@@ -153,7 +153,12 @@
   var state = null, started = false, fogs = {}, npcs = {}, floaters = {}, jokes = [];
   var ship = {vx: 0, vy: 0}, auto = null, grace = 0, t = 0, wake = [], action = null, actionKey = '', justLeft = null;
   var keys = {}, timers = {reveal: 0, save: 4, where: 0, wake: 0}, lastWhereKey = '', toastTimer = 0;
-  var levelUp = 0, evClock = 70, evRecent = [], lastPortEv = -999, tipAt = 0;
+  var levelUp = 0, evClock = 70, evRecent = [], lastPortEv = -999, tipAt = 0, huntClock = 20, stick = -1, stickUi = function () {};
+  // The thumbstick's sixteen headings, written out so every browser steers exactly the same way.
+  var STICK = [[1, 0], [0.9238795325112867, 0.3826834323650898], [0.7071067811865476, 0.7071067811865476], [0.3826834323650898, 0.9238795325112867],
+    [0, 1], [-0.3826834323650898, 0.9238795325112867], [-0.7071067811865476, 0.7071067811865476], [-0.9238795325112867, 0.3826834323650898],
+    [-1, 0], [-0.9238795325112867, -0.3826834323650898], [-0.7071067811865476, -0.7071067811865476], [-0.3826834323650898, -0.9238795325112867],
+    [0, -1], [0.3826834323650898, -0.9238795325112867], [0.7071067811865476, -0.7071067811865476], [0.9238795325112867, -0.3826834323650898]];
 
   function newState() {
     var p = PORTS.tortuga, s0 = Math.floor(Math.random() * 1e9);
@@ -164,7 +169,7 @@
       flags: {}, docked: null, fog: {}, grit: 0, buff: null, seen: {},
       shot: 12, mk: {}, look: {captain: '', ship: 'the Lucky Leaf', sail: 'canvas', flag: 'skull'}, relics: {}, gentle: false, earned: 0, bricks: 0, atBase: false,
       rep: {britain: 0, spain: 0, france: 0, dutch: 0, brethren: 0}, marque: '', jobs: [], jobsTaken: {}, jobsDone: 0, bounties: 0, news: [], lastDay: 0,
-      salute: {}, seed: s0, rng: s0, cup: '', food: 20, decoys: 0, fireship: 0, record: {}, sold: 0, smoked: 0};
+      salute: {}, seed: s0, rng: s0, cup: '', food: 20, decoys: 0, fireship: 0, record: {}, sold: 0, smoked: 0, heat: {}};
   }
   function curMap() { return MAPS[state.map]; }
   // Your ship and skills, plus whatever boost you've smoked.
@@ -173,7 +178,7 @@
     if (!b) st = E.stats(state);
     else {
       var k = state.skill;
-      st = E.stats({up: state.up, relics: state.relics, skill: {fight: k.fight + (b.fight || 0), sail: k.sail + (b.sail || 0), charm: k.charm + (b.charm || 0)}});
+      st = E.stats({up: state.up, relics: state.relics, xp: state.xp, skill: {fight: k.fight + (b.fight || 0), sail: k.sail + (b.sail || 0), charm: k.charm + (b.charm || 0)}});
       if (b.speed) st.speed *= 1 + b.speed;
     }
     if (hungry()) st.speed *= 0.8;
@@ -182,7 +187,10 @@
   // From level 2 the crew eats. With nothing left, they sail slower and do everything worse.
   function hungry() { return !!state && level() >= 2 && (state.food || 0) <= 0; }
   function relic(key) { return E.relicSum(state, key); }
-  function hullMax() { return UP.hull.levels[state.up.hull] + relic('hull'); }
+  function hullMax() { return UP.hull.levels[state.up.hull] + relic('hull') + E.CLASS_HULL[shipCls()]; }
+  // Your ship's class grows with your level: a sloop, then a brigantine, a brig, a frigate and a man-o'-war.
+  function shipCls(xp) { return E.classOf(xp === undefined ? state.xp : xp); }
+  function myClass(xp) { return D.SHIP_CLASS[shipCls(xp)]; }
   function captainName() { return state.look.captain || 'A nameless captain'; }
   function shipName() { return state.look.ship || 'the Lucky Leaf'; }
   function level() { return E.levelOf(state.xp); }
@@ -240,9 +248,11 @@
   function gainXp(n) {
     n = Math.round(n);
     if (!(n > 0) || !state) return '';
-    var before = level();
+    var before = level(), was = shipCls();
     state.xp += n;
     var after = level();
+    // A bigger ship comes with the hull to match: the new planks arrive sound.
+    if (shipCls() > was) state.hull = Math.min(hullMax(), state.hull + E.CLASS_HULL[shipCls()] - E.CLASS_HULL[was]);
     if (after > before) {
       state.pts += after - before;
       levelUp = after;
@@ -500,6 +510,8 @@
       return x && typeof x.text === 'string' && x.until > 0 && (x.kind === 'spike' || x.kind === 'glut' ? PORTS[x.pid] && GOODS[x.g] && x.mult > 0 : (x.kind === 'crack' || x.kind === 'raid') && MAPS[x.sea]);
     }).slice(0, 3) : [];
     if (typeof b.salute !== 'object' || Array.isArray(b.salute)) b.salute = {};
+    if (typeof b.heat !== 'object' || Array.isArray(b.heat)) b.heat = {};
+    for (var hk in b.heat) if (!D.NATIONS[hk] || !(b.heat[hk] > 0)) delete b.heat[hk]; else b.heat[hk] = clamp(Math.round(b.heat[hk]), 0, 100);
     b.jobsDone = Math.max(0, Math.floor(b.jobsDone) || 0);
     b.bounties = Math.max(0, Math.floor(b.bounties) || 0);
     b.lastDay = Math.max(0, Math.floor(b.lastDay) || 0);
@@ -630,7 +642,7 @@
     var live = dlg.querySelector('.dlg-live');
     if (live) { live.textContent = ''; }
     if (!dlg.open) { if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); }
-    keys = {};
+    keys = {}; stick = -1; stickUi();
     if (focusEl) setTimeout(function () { focusEl.focus(); }, 0);
   }
   function closeDialog(dlg) {
@@ -729,6 +741,8 @@
     if (cup) setTimeout(function () { cupAuto(3 * 60000); }, 0);
     auto = null; ship.vx = ship.vy = 0;
     state.docked = pid; state.visited[pid] = 1; state.known[pid] = 1;
+    // Hunters lose sight of you in the harbour and need a little while to pick up the trail.
+    (npcs[p.map] || []).forEach(function (n) { if (n.hunter) { n.cool = Math.max(n.cool, 15); n.chase = false; n.path = null; } });
     notePrices(pid);
     var f = E.nearestFreePoint(curMap(), p.dock[0], p.dock[1]);
     state.x = f[0]; state.y = f[1];
@@ -765,7 +779,7 @@
 
   function step(dt) {
     t += dt;
-    if (tipAt && t >= tipAt) { tipAt = 0; parrot('steer', 'Arrow keys or tap the sea to steer! Chart & sail picks a port for you! Squawk!', true); }
+    if (tipAt && t >= tipAt) { tipAt = 0; parrot('steer', 'Steer with the thumbstick, the arrow keys or a tap on the sea! Chart & sail picks a port for you! Squawk!', true); }
     if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) $('toast').classList.remove('show'); }
     if (paused() || state.docked) return;
     if (levelUp) { showLevelUp(); return; }
@@ -777,6 +791,7 @@
     if (keys.ArrowRight || keys.d) ix += 1;
     if (keys.ArrowUp || keys.w) iy -= 1;
     if (keys.ArrowDown || keys.s) iy += 1;
+    if (!ix && !iy && stick >= 0 && STICK[stick]) { ix = STICK[stick][0]; iy = STICK[stick][1]; }
     if (ix || iy) {
       auto = null;
       var L = hyp(ix, iy);
@@ -836,6 +851,8 @@
     if (paused()) return;
     updateNpcs(m, dt);
     if (paused()) return;
+    huntClock -= dt;
+    if (huntClock <= 0) { huntClock = 12; huntTick(m); }
     evClock -= dt;
     if (evClock <= 0) {
       var busy = npcs[state.map].some(function (n) { return !n.gone && hyp(n.x - state.x, n.y - state.y) < 280; });
@@ -892,9 +909,11 @@
     for (var i = 0; i < list.length; i++) {
       // Small pirates leave alone a captain the Brethren honour, unless there's a price on their head.
       var n = list[i], raider = n.kind === 'pirate', scared = raider && ((state.relics.flag && n.tier <= RELICS.flag.scare) || (honoured && !n.bounty && n.tier <= 2));
-      var navy = n.kind === 'navy', hostile = navy && standOf(n.nation) <= 1;
+      var navy = n.kind === 'navy', hostile = navy && (standOf(n.nation) <= 1 || !!n.hunter), hunt = !!n.hunter;
       if (n.cool > 0) n.cool -= dt;
       if (n.looted && n.cool <= 0) { n.looted = false; n.name = pick(D.MERCHANT_NAMES); n.nation = pick(D.SEA_TRADE[m.id] || ['britain']); }
+      // A hunter that's done, beaten or called off goes home for good.
+      if (n.gone && hunt) { list.splice(i, 1); i--; continue; }
       if (n.gone) { if (n.cool <= 0) pirateShip(m, n); continue; }
       var d = hyp(n.x - state.x, n.y - state.y), tx, ty, chase = false;
       var sp = n.kind === 'customs' ? 78 : n.kind === 'merchant' ? 48 : navy ? 60 : 64;
@@ -906,11 +925,13 @@
       } else if (raider) {
         // Pirates leave you be near a port's guns, and don't bother with a ship that's already battered.
         // Small pirates that see Gristle's flag on your mast want nothing to do with you.
-        chase = n.cool <= 0 && !safe && !weak && !calmed && !scared && d < 240 * sight() && E.walkable(m, [n.x, n.y], [state.x, state.y]);
-        if (chase && !n.chase) parrot('pirate', 'Black sails! A pirate ' + shipClass(n) + '! ' + DANGER[dangerOf(n)] + '! Squawk!', false, 30);
+        // A fat open hold is seen from further off. Hunters know roughly where you are and come round the islands for you,
+        // battered ship or not.
+        chase = n.cool <= 0 && !safe && !calmed && !scared && (hunt ? d < HUNT_RANGE : !weak && d < 240 * sight() * spotK() && E.walkable(m, [n.x, n.y], [state.x, state.y]));
+        if (chase && !n.chase) parrot('pirate', (hunt ? 'Hunters! ' : 'Black sails! ') + 'A pirate ' + shipClass(n) + '! ' + DANGER[dangerOf(n)] + '! Squawk!', false, 30);
       } else if (navy) {
         // Warships come for a captain their nation is wary of, port guns or no port guns.
-        chase = n.cool <= 0 && hostile && d < 260 * sight() && E.walkable(m, [n.x, n.y], [state.x, state.y]);
+        chase = n.cool <= 0 && hostile && (hunt ? d < HUNT_RANGE : d < 260 * sight() && E.walkable(m, [n.x, n.y], [state.x, state.y]));
         if (chase && !n.chase) parrot('navy', 'A ' + NAT[n.nation].adj + ' ' + shipClass(n) + '! ' + cap(NAT[n.nation].short) + ' wants a word! ' + DANGER[dangerOf(n)] + '! Squawk!', false, 30);
       } else if (n.kind === 'boss' && d < 320) {
         // Gristle never chases: you pick the moment by sailing into him.
@@ -918,7 +939,14 @@
       }
       if (!chase && n.chase) n.path = null;
       n.chase = chase;
-      if (chase) { tx = state.x; ty = state.y; sp = n.kind === 'customs' ? 84 : navy ? 82 : 80 + 6 * n.tier; }
+      if (chase && hunt && !E.walkable(m, [n.x, n.y], [state.x, state.y])) {
+        // Out of sight behind the land: the hunter works round to where you were seen last.
+        n.seek -= dt;
+        if (n.seek <= 0 || !n.path) { n.seek = 2; n.path = E.findPath(m, n.x, n.y, state.x, state.y) || [[state.x, state.y]]; n.pi = 0; }
+        var hp = n.path[Math.min(n.pi, n.path.length - 1)];
+        if (hyp(hp[0] - n.x, hp[1] - n.y) < 12 && n.pi < n.path.length - 1) n.pi++;
+        tx = hp[0]; ty = hp[1]; sp = navy ? 82 : 80 + 6 * n.tier;
+      } else if (chase) { if (hunt) n.path = null; tx = state.x; ty = state.y; sp = n.kind === 'customs' ? 84 : navy ? 82 : 80 + 6 * n.tier; }
       else {
         if (!n.path) {
           var to = n.route[(n.leg + 1) % n.route.length];
@@ -939,7 +967,7 @@
       if (!E.shipBlocked(m, n.x, ny)) n.y = ny;
       n.angle = turnToward(n.angle, Math.atan2(vy, vx), dt * 4);
       if (n.kind === 'merchant' && !n.looted && d < 200 && !state.flags.p_merchant) parrot('merchant', 'Fat merchantman! Sail into her to board! Pillage! Squawk!', true);
-      if (d < 26 && grace <= 0 && n.cool <= 0 && !(n.kind === 'merchant' && n.looted) && !(raider && (safe || weak || calmed || scared)) && !(navy && !hostile && level() < 2)) { encounter(n); return; }
+      if (d < 26 && grace <= 0 && n.cool <= 0 && !(n.kind === 'merchant' && n.looted) && !(raider && (safe || (weak && !hunt) || calmed || scared)) && !(navy && !hostile && level() < 2)) { encounter(n); return; }
     }
   }
 
@@ -1153,12 +1181,12 @@
   }
   function encounter(n) {
     ship.vx *= 0.2; ship.vy *= 0.2;
-    keys = {};
+    keys = {}; stick = -1; stickUi();
     sfx('boom');
     if (n.kind === 'customs') customs(n);
     else if (n.kind === 'merchant') merchant(n);
     else if (n.kind === 'boss') gristle(n);
-    else if (n.kind === 'navy' && standOf(n.nation) > 1) navyHail(n);
+    else if (n.kind === 'navy' && standOf(n.nation) > 1 && !n.hunter) navyHail(n);
     else fight(n);
   }
   function gristle(n) {
@@ -1225,7 +1253,7 @@
       }},
       {label: state.shot > 0 ? '💣 Fire a warning shot (' + pct(shotP) + ', costs 1 cannonball)' : '💣 Fire a warning shot (no cannonballs left)', disabled: state.shot < 1, fn: function () {
         state.shot--;
-        if (roll(shotP)) return 'BOOM. The cannonball lands a polite distance from their bow. After a short meeting, the cutter decides it left the kettle on and sails home.' + gainXp(10) + shift(k, -8);
+        if (roll(shotP)) { heat(k, 10); return 'BOOM. The cannonball lands a polite distance from their bow. After a short meeting, the cutter decides it left the kettle on and sails home.' + gainXp(10) + shift(k, -8); }
         if (bigHaul()) return jailText(k, 'BOOM. You hit their flagpole.');
         booked(k);
         var s = seized(), lost = confiscate(1 / 3), fine = Math.min(state.gold, Math.round(state.gold * 0.1));
@@ -1365,7 +1393,7 @@
     if (act === 'leave') { n.cool = 12; endFight(B, 'You think better of it and let ' + n.name + ' waddle on.'); return; }
     if (act === 'pay') {
       var cost = toll(n);
-      state.gold -= cost; sfx('coin'); n.cool = 60;
+      state.gold -= cost; sfx('coin'); n.cool = 60; calledOff(n, 25);
       endFight(B, n.captain + ' counts the ' + fmt(cost) + ' doubloons, bites one, and waves you on your way. “Pleasure doing business.”' + (n.bounty ? '' : shift('brethren', 3)));
       return;
     }
@@ -1380,7 +1408,7 @@
       if (n.kind === 'navy') { n.cool = 120; sfx('bad'); endFight(B, arrest(n.nation, 'You haul down your flag, and marines from ' + n.name + ' come aboard.')); return; }
       var o = openCargo(), lostN = 0, fine = Math.floor(state.gold / 2);
       for (var og in o) { takeCargo(og, o[og]); lostN += o[og]; }
-      state.gold -= fine; n.cool = 90; sfx('bad');
+      state.gold -= fine; n.cool = 90; sfx('bad'); calledOff(n, 40);
       var after2 = n.kind === 'pirate' && !n.bounty ? shift('brethren', 2) : '';
       endFight(B, 'You haul down your flag. ' + foeName(n) + ' takes ' + (lostN ? baleWord(lostN) : 'nothing from your empty hold') + (fine ? ' and ' + fmt(fine) + ' doubloons, half your purse' : '') +
         (hiddenCount() ? ', but never finds your smuggler’s hold' : '') + '. “Pleasure doing business.” You live to sail another day.' + after2);
@@ -1521,17 +1549,21 @@
       var mk = n.nation || lawOf(state.map);
       if (state.marque && atWar(state.marque, mk)) txt += ' All legal: your ' + NAT[state.marque].adj + ' letter of marque says so.' + shift(mk, -4) + shift(state.marque, 6);
       else txt += ' ' + cap(NAT[mk].short) + ' will remember this.' + shift(mk, -12) + shift('brethren', 3);
+      // Legal or not, her owners want their cargo back.
+      heat(mk, state.marque && atWar(state.marque, mk) ? 18 : 30);
       n.looted = true; n.cool = 60; state.pillaged++; if (state.pillaged === 1) track('first-pillage');
     } else if (n.kind === 'navy') {
       var nk = n.nation, more = Math.min(10, SHOT_MAX - state.shot);
       state.shot += more;
       if (more) txt += ' Her powder room yields ' + more + ' ' + plural(more, 'cannonball') + '.';
       txt += ' ' + cap(NAT[nk].short) + ' will not forgive this soon.' + shift(nk, -25);
+      heat(nk, 45);
       NAT_ORDER.forEach(function (e) { if (atWar(e, nk)) txt += shift(e, state.marque === e ? 10 : 6); });
       txt += shift('brethren', 6);
       state.flags.navywin = 1; n.gone = true; n.cool = 300; track('beat-navy');
     } else {
       state.sunk++;
+      heat('brethren', n.kind === 'boss' ? 30 : bj ? 20 : 15);
       if (en.tier >= 4 && n.kind === 'pirate') state.flags.bigwin = 1;
       if (n.kind === 'boss') { state.flags.boss = 1; npcs[state.map].splice(npcs[state.map].indexOf(n), 1); track('beat-gristle'); }
       else if (bj) {
@@ -1561,7 +1593,7 @@
       var o = openCargo(), lost = 0, fine = Math.floor(state.gold * 0.9);
       for (var og in o) { takeCargo(og, o[og]); lost += o[og]; }
       state.gold -= fine;
-      n.cool = 90;
+      n.cool = 90; calledOff(n, 40);
       txt += ' Your ship is beaten, and ' + foeName(n) + '’s crew swarms aboard. They take ' + (lost ? baleWord(lost) : 'nothing from your empty hold') + (fine ? ' and ' + fmt(fine) + ' doubloons, nine in every ten you had' : '') + (hiddenCount() ? ', but never find your smuggler’s hold' : '') + ', then sail off laughing.';
     }
     txt += ' Your crew patches the worst holes. Get to a port for repairs.';
@@ -1738,7 +1770,7 @@
     return msg;
   }
   // Paying off a warship, or striking to her, settles what you owe that nation: Neutral, just.
-  function settle(k) { if (state.rep && repOf(k) < -19) state.rep[k] = -19; }
+  function settle(k) { if (state.rep && repOf(k) < -19) state.rep[k] = -19; heat(k, -100); }
   function fineOf(k) { return standOf(k) === 0 ? Math.max(150, Math.round(state.gold * 0.25)) : Math.max(50, Math.round(state.gold * 0.1)); }
   function parleyP(n) { return clamp(0.45 + (standOf('brethren') === 4 ? 0.25 : 0) + 0.05 * stats().charm - 0.05 * ((n.tier || 1) - 1), 0.1, 0.95); }
   function flagSwatch(k) { return el('span', {class: 'fl fl-' + k, 'aria-hidden': 'true'}); }
@@ -1749,6 +1781,67 @@
 
   /* Warships: one or two per sea, flying the flag of whoever patrols it. Neutral or better and they leave you be. */
   function makeNavy(m, nat) { return pirateShip(m, {kind: 'navy', nation: nat, tier: (D.SEA_TIER[m.id] || 1) >= 3 ? 4 : 3, cool: 10}); }
+
+  /* Hunters. Plunder a nation's merchants, sink its warships or sink pirates, and that side heats up against you. Hot
+     enough, it sends ships to hunt you down wherever you sail, sized to your own ship. The heat cools a few days after
+     you stop. A pure trader is mostly left alone, unless the open hold gets fat: word gets around, and pirates come
+     looking. Paying a warship what you owe, or striking to her, settles it; pirates who get your hold or your toll go home. */
+  var HUNT_AT = 25, HUNT_TWO = 70, HUNT_RANGE = 1500;
+  function heatOf(k) { return (state.heat && state.heat[k]) || 0; }
+  function heat(k, d) {
+    if (!NAT[k] || !d) return;
+    if (!state.heat) state.heat = {};
+    var v = clamp(Math.round(heatOf(k) + d), 0, 100);
+    if (v) state.heat[k] = v; else delete state.heat[k];
+  }
+  // How keen a side is to come for you. Pirates also weigh your open hold, and a famous captain draws them more.
+  function cargoPull() { return Math.max(0, openCount() - 20) * 1.2; }
+  function huntPull(k) { return heatOf(k) + (k === 'brethren' ? cargoPull() + Math.max(0, level() - 5) * 4 : 0); }
+  function huntedBy() { return NAT_ORDER.filter(function (k) { return huntPull(k) >= HUNT_AT; }); }
+  // How far off pirates spot you: further the more bales sit in plain sight.
+  function spotK() { return 1 + Math.min(1.2, openCount() / 60); }
+  function huntName(k) { return k === 'brethren' ? 'pirates' : cap(NAT[k].short); }
+  // Somewhere out of sight but not far off, at sea, with a way through to you.
+  function huntSpot(m) {
+    for (var i = 0; i < 24; i++) {
+      var x = state.x + (rnd() * 2 - 1) * 720, y = state.y + (rnd() * 2 - 1) * 720, d = hyp(x - state.x, y - state.y);
+      if (d < 430 || d > 760 || x < 30 || y < 30 || x > m.w - 30 || y > m.h - 30) continue;
+      if (m.nav.blocked[E.cellIdx(m, x, y)] || nearPort(x, y, 200, m.id)) continue;
+      if (E.findPath(m, x, y, state.x, state.y)) return [x, y];
+    }
+    return null;
+  }
+  function makeHunter(m, k, pull, at) {
+    at = at || huntSpot(m);
+    if (!at) return null;
+    var c = shipCls(), hot = pull >= HUNT_TWO ? 1 : 0, n;
+    if (k === 'brethren') n = {kind: 'pirate', tier: clamp(c + 1 + hot, 1, 5), captain: pick(D.PIRATE_CAPTAINS), name: pick(D.PIRATE_SHIPS)};
+    else n = {kind: 'navy', nation: k, tier: clamp(3 + Math.floor(c / 2) + hot, 3, 5), captain: pick(NAT[k].captains), name: pick(NAT[k].ships)};
+    n.hunter = k; n.x = at[0]; n.y = at[1]; n.route = [at, freeSpot(m), freeSpot(m)]; n.leg = 0; n.path = null; n.pi = 0;
+    n.gone = false; n.chase = false; n.angle = 0; n.cool = 0; n.seek = 0;
+    return n;
+  }
+  // Every so often out at sea: send for hunters, and send home the ones whose side has cooled off.
+  function huntTick(m) {
+    var list = npcs[m.id];
+    list.forEach(function (n) { if (n.hunter && !n.gone && !n.chase && huntPull(n.hunter) < HUNT_AT - 10) { n.gone = true; n.cool = 0; } });
+    if (nearPort(state.x, state.y, 200)) return;
+    NAT_ORDER.forEach(function (k) {
+      var pull = huntPull(k);
+      if (pull < HUNT_AT) return;
+      var have = list.filter(function (n) { return n.hunter === k && !n.gone; }).length;
+      if (have >= (pull >= HUNT_TWO ? 2 : 1) || rnd() >= Math.min(0.6, pull / 150)) return;
+      var n = makeHunter(m, k, pull);
+      if (!n) return;
+      list.push(n);
+      var why = k !== 'brethren' ? cap(NAT[k].short) + ' sent a ' + shipClass(n) + ' to hunt you down'
+        : heatOf(k) >= HUNT_AT ? 'The Brethren want payback: a pirate ' + shipClass(n) + ' is on your trail'
+        : 'Word of your fat hold got around: a pirate ' + shipClass(n) + ' is on your trail';
+      parrot('hunt', 'Hunters! ' + why + '! Squawk!', false, 20);
+    });
+  }
+  // A hunter who got what they came for goes home, and the heat drops.
+  function calledOff(n, d) { if (n && n.hunter) { n.gone = true; n.cool = 0; heat(n.hunter, -d); } }
   function navyHail(n) {
     var N = NAT[n.nation], dz = dangerOf(n), saluted = state.salute && state.salute[n.nation] === day();
     showEncounter('⚓ ' + cap(N.adj) + ' ' + shipClass(n), n.captain + ' of ' + n.name + ', a ' + N.adj + ' ' + shipClass(n) + ' of ' + N.navy + ', looks you over through a long brass telescope. Her gun ports stay shut. For now.', [
@@ -1759,6 +1852,7 @@
       }},
       {label: '⚔️ Attack her (' + DANGER[dz].toLowerCase() + '; ' + N.short + ' will never forget it)', next: function () {
         state.rep[n.nation] = Math.min(repOf(n.nation) - 40, -60);
+        heat(n.nation, 20);
         fight(n);
       }},
       {label: '⛵ Sail on', fn: function () { return 'You keep a polite distance. ' + cap(n.name) + ' sails on, very slowly, so everyone can see how big she is.'; }}
@@ -1905,6 +1999,8 @@
       else if (had > 5 && state.food <= 5) msgs.push('🍞 Provisions are running low: ' + state.food + ' ' + plural(state.food, 'day') + ' left. Any market sells more.');
     }
     NAT_ORDER.forEach(function (k) { if (state.rep[k] < 0) state.rep[k] = Math.min(0, state.rep[k] + passed); });
+    // Heat cools by about a fifth a day once you stop.
+    for (var hk in state.heat) { var hv = state.heat[hk]; for (var hd = 0; hd < passed && hv > 0; hd++) hv = Math.floor(hv * 0.8) - 3; if (hv > 0) state.heat[hk] = hv; else delete state.heat[hk]; }
     state.jobs = state.jobs.filter(function (j) {
       if (j.due >= d) return true;
       removeBounty(j);
@@ -2098,7 +2194,7 @@
     }
   }
   function portStatus() {
-    return '🪙 ' + fmt(state.gold) + ' doubloons · 📦 ' + (cargoCount() + jobLoad()) + ' of ' + capacity() + ' in the hold · 🛡️ Hull ' + state.hull + ' of ' + hullMax() + ' · ⭐ Level ' + level();
+    return '🪙 ' + fmt(state.gold) + ' doubloons · 📦 ' + (cargoCount() + jobLoad()) + ' of ' + capacity() + ' in the hold · 🛡️ Hull ' + state.hull + ' of ' + hullMax() + ' · ⭐ Level ' + level() + ' · 🚢 ' + cap(myClass());
   }
   function repairRow() {
     var need = hullMax() - state.hull, afford = Math.min(need, Math.floor(state.gold / 2)), box = el('div', {class: 'repair'});
@@ -2366,12 +2462,16 @@
     var navyNat = null, navy = 0;
     (D.SEA_NAVY[sea] || []).forEach(function (k) { var s = standOf(k); if (s <= 1 && (!navyNat || s < standOf(navyNat))) navyNat = k; });
     if (navyNat) navy = standOf(navyNat) === 0 ? 35 : 15;
-    return {customs: Math.round(c * 100), pirates: Math.round(p * 100), second: v.days >= 3 ? Math.round(p * 50) : 0, top: top, navy: navy, navyNat: navyNat};
+    // Hunters: whoever is keenest to find you has a fair chance of catching you on a long passage.
+    var hNat = null, hunt = 0;
+    huntedBy().forEach(function (k) { if (!hNat || huntPull(k) > huntPull(hNat)) hNat = k; });
+    if (hNat) hunt = Math.round(Math.min(60, huntPull(hNat) * 0.45 * clamp(v.days / 2, 0.6, 1.5)));
+    return {customs: Math.round(c * 100), pirates: Math.round(p * 100), second: v.days >= 3 ? Math.round(p * 50) : 0, top: top, navy: navy, navyNat: navyNat, hunt: hunt, huntNat: hNat};
   }
   function sailText(days) { return days + (days === 1 ? ' day’s' : ' days’') + ' sail'; }
   function riskText(v) {
     var rk = passageRisk(v);
-    return 'On the way: ' + (rk.customs ? 'Customs ' + rk.customs + '% chance, ' : '') + (rk.navy ? 'a ' + NAT[rk.navyNat].adj + ' warship ' + rk.navy + '% chance, ' : '') + 'pirates ' + rk.pirates + '% chance' + (rk.second ? ', and ' + rk.second + '% of a second pirate ship' : '') + '.';
+    return 'On the way: ' + (rk.customs ? 'Customs ' + rk.customs + '% chance, ' : '') + (rk.navy ? 'a ' + NAT[rk.navyNat].adj + ' warship ' + rk.navy + '% chance, ' : '') + 'pirates ' + rk.pirates + '% chance' + (rk.second ? ', and ' + rk.second + '% of a second pirate ship' : '') + (rk.hunt ? ', and ' + rk.hunt + '% that the ' + (rk.huntNat === 'brethren' ? 'pirates' : NAT[rk.huntNat].adj) + ' hunters after you catch up' : '') + '.';
   }
   // One turn: the days pass, Customs and pirates get their rolls (two run-ins at most), then you land.
   function passage(to) {
@@ -2380,7 +2480,8 @@
     var risk = passageRisk(v), meet = [];
     if (rnd() * 100 < risk.customs) meet.push('customs');
     if (risk.navy && rnd() * 100 < risk.navy) meet.push('navy');
-    if (rnd() * 100 < risk.pirates) {
+    if (risk.hunt && rnd() * 100 < risk.hunt) meet.push('hunter');
+    if (rnd() * 100 < risk.pirates && meet.length < 2) {
       meet.push('pirate');
       if (rnd() * 100 < risk.second * 2 && meet.length < 2) meet.push('pirate');
     }
@@ -2411,6 +2512,9 @@
         var lk = lawOf(state.map);
         if (openCount() || openParcels()) customs({kind: 'customs', nation: lk, name: pick(NAT[lk].officers), cool: 0}, next);
         else next();
+      } else if (k === 'hunter') {
+        var hn = makeHunter(enterMap(state.map), risk.huntNat, huntPull(risk.huntNat), [state.x, state.y]);
+        fight(hn, next);
       } else if (k === 'navy') {
         var nv = makeNavy(enterMap(state.map), risk.navyNat);
         nv.cool = 0;
@@ -2853,8 +2957,10 @@
       wrap.appendChild(skillList(function (k) { draw(k); refocus(wrap, k, $('note-ok')); }));
     }
     draw();
+    var c1 = lv > 1 ? shipCls(D.LEVELS[lv - 1].xp) : 0, c0 = lv > 1 ? shipCls(D.LEVELS[lv - 2].xp) : 0;
+    var grown = c1 > c0 ? '🚢 The shipwrights refit ' + shipName() + ' as a ' + D.SHIP_CLASS[c1] + ': ' + (E.CLASS_HULL[c1] - E.CLASS_HULL[c0]) + ' more hull and ' + (E.CLASS_FIRE[c1] - E.CLASS_FIRE[c0]) + ' more firepower. A bigger ship is easier to spot, and pirates and warships send bigger ships after her.' : '';
     note(lv > 0 ? '🎖️ Level ' + lv + ': ' + title(lv) + '!' : '⭐ A new skill point',
-      [lv > 0 ? 'Word of your exploits is spreading through every tavern in the Caribbean.' : '', state.pts ? 'Pick a skill to train now, or later from your captain’s log.' : ''].filter(Boolean).join(' ') + (un ? '\n\n' + un : ''), wrap);
+      [lv > 0 ? 'Word of your exploits is spreading through every tavern in the Caribbean.' : '', state.pts ? 'Pick a skill to train now, or later from your captain’s log.' : ''].filter(Boolean).join(' ') + (grown ? '\n\n' + grown : '') + (un ? '\n\n' + un : ''), wrap);
     var first = wrap.querySelector('[data-key^="sk"]');
     if (first) setTimeout(function () { first.focus(); }, 0);
   }
@@ -2875,6 +2981,12 @@
       b.appendChild(track);
     }
     b.appendChild(el('p', {class: 'hint'}, 'Earn renown by trading at a profit, winning fights, finishing requests, finding treasure and seeing new ports.'));
+    var nc = shipCls() < 4 ? D.LEVELS[Math.min(9, 2 * (shipCls() + 1))] : null;
+    b.appendChild(el('p', null, '🚢 Your ship: a ' + myClass() + '.' + (nc ? ' At level ' + (2 * (shipCls() + 1) + 1) + ' she grows into a ' + D.SHIP_CLASS[shipCls() + 1] + ', with more hull and more guns.' : ' She can’t get any bigger.')));
+    var hb = huntedBy();
+    if (hb.length) b.appendChild(el('p', {class: 'warn'}, '🎯 Hunted by ' + andList(hb.map(huntName)) + '. They send ships after you wherever you sail, sized to your own. ' +
+      (hb.indexOf('brethren') >= 0 && cargoPull() > 0 ? 'A fat open hold draws pirates: sell some, or hide it in a smuggler’s hold. ' : '') + 'Stop fighting them and it cools off in a few days. Paying a warship what you owe, or striking to her, settles it at once; pirates who get your toll or your hold go home.'));
+    else b.appendChild(el('p', {class: 'hint'}, '🎯 Nobody is hunting you. Plunder a nation’s merchants or sink its ships, or sink pirates, and that side starts sending ships after you. So does a big haul in plain sight, about 40 bales or more, and the more you carry, the further off pirates spot you.'));
     b.appendChild(el('p', null, '🛡️ Hull ' + state.hull + ' of ' + st.hullMax + ' · 💣 Broadside about ' + st.fire + ' damage, ' + state.shot + ' ' + plural(state.shot, 'cannonball') + ' left · 👥 Boarders: level ' + st.crew + ' · ⛵ Sails: level ' + st.sails +
       (lv >= 2 ? ' · 🍞 ' + state.food + ' ' + plural(state.food, 'day') + ' of provisions' + (hungry() ? ' (the crew is hungry)' : '') : '') + (state.decoys ? ' · 🚩 ' + state.decoys + ' ' + plural(state.decoys, 'decoy') : '') + (state.fireship ? ' · 🔥 a fire ship' : '')));
     if (legacy.base) b.appendChild(el('p', null, '🏚️ Your hideout on ' + HIDE.name + ': ' + fmt(legacy.base.gold) + ' doubloons and ' + baseBales() + ' of ' + baseCap() + ' bales stashed.'));
@@ -3750,8 +3862,14 @@
     view.w = Math.max(1, r.width); view.h = Math.max(1, r.height);
     cv.width = Math.round(view.w * view.dpr); cv.height = Math.round(view.h * view.dpr);
     view.s = clamp(Math.min(view.w, view.h) / 520, 0.55, 1.35);
+    hudTop();
     snapCamera();
     needRender = true;
+  }
+  // How far down the bar of numbers at the top reaches, so labels on the sea stay below it.
+  function hudTop() {
+    var hud = $('hud');
+    view.top = hud && !hud.hidden ? hud.getBoundingClientRect().bottom - cv.getBoundingClientRect().top + 14 : 16;
   }
   function camTarget() {
     var m = curMap(), s = view.s, hw = view.w / 2 / s, hh = view.h / 2 / s;
@@ -3884,7 +4002,7 @@
         drawShip(c, state.x - ex * back - ey * side, state.y - ey * back + ex * side, state.angle + bob, di < (state.decoys || 0) ? playerLook() : LOOK.fireship, 10);
       }
       ghostsShown = cup ? drawGhosts(c, mid) : false;
-      drawShip(c, state.x, state.y, state.angle + bob, playerLook(), 15);
+      drawShip(c, state.x, state.y, state.angle + bob, playerLook(), PIRATE_SIZE[shipCls()] + 2);
     }
     c.imageSmoothingEnabled = true;
     var f = fogFor(mid);
@@ -3930,14 +4048,15 @@
     if (!chart && mid === state.map) {
       npcs[mid].forEach(function (n) {
         if (n.gone || (n.kind !== 'pirate' && n.kind !== 'boss' && n.kind !== 'navy') || !explored(mid, n.x, n.y)) return;
-        if (((n.kind === 'pirate' && !n.bounty) || n.kind === 'navy') && hyp(n.x - state.x, n.y - state.y) > 380) return;
-        var label = n.kind === 'boss' ? '💀 Gristle' : n.kind === 'navy' ? '⚓ ' + cap(NAT[n.nation].adj) + ' ' + shipClass(n) : n.bounty ? '🎯 Wanted: ' + n.captain : '☠️ ' + cap(shipClass(n));
+        if (((n.kind === 'pirate' && !n.bounty) || n.kind === 'navy') && hyp(n.x - state.x, n.y - state.y) > (n.hunter ? 640 : 380)) return;
+        var label = n.kind === 'boss' ? '💀 Gristle' : n.hunter ? '🎯 Hunter: ' + (n.kind === 'navy' ? cap(NAT[n.nation].adj) + ' ' : '') + shipClass(n) : n.kind === 'navy' ? '⚓ ' + cap(NAT[n.nation].adj) + ' ' + shipClass(n) : n.bounty ? '🎯 Wanted: ' + n.captain : '☠️ ' + cap(shipClass(n));
         pill(c, label, sx(n.x), sy(n.y) - 30, {font: '700 11px system-ui, sans-serif', h: 18, bg: n.kind === 'navy' ? 'rgba(18,40,80,.92)' : n.bounty ? 'rgba(122,23,18,.92)' : 'rgba(24,18,16,.9)', ink: '#fff', line: 'rgba(255,255,255,.5)'});
       });
     }
     m.exits.forEach(function (e) {
       var r = e.rect, arrow = r[0] <= 0 && r[3] > r[2] ? '← ' : r[0] + r[2] >= m.w && r[3] > r[2] ? '→ ' : r[1] <= 0 ? '↑ ' : '↓ ';
-      var x = clamp(sx(e.at[0]), 90, T.cw - 90), y = clamp(sy(e.at[1]), 16, T.ch - 16);
+      // Keep the way out readable: below the bar of numbers at the top, and clear of the buttons at the bottom.
+      var x = clamp(sx(e.at[0]), 90, T.cw - 90), y = clamp(sy(e.at[1]), chart ? 16 : Math.max(16, view.top || 16), T.ch - (chart ? 16 : 40));
       if (!chart && (Math.abs(sx(e.at[0]) - x) > 260 || Math.abs(sy(e.at[1]) - y) > 260)) return;
       pill(c, arrow + MAPS[e.to].short, x, y, {font: '700 ' + (chart ? 11 : 12) + 'px system-ui, sans-serif', h: chart ? 18 : 22, bg: 'rgba(20,60,70,.9)', ink: '#fff', line: 'rgba(255,255,255,.6)'});
     });
@@ -3982,6 +4101,8 @@
     setText('h-day', String(day()));
     setText('h-rank', rank());
     setText('h-sea', MAPS[state.map].short);
+    var hb = huntedBy().map(huntName).join(', ');
+    if (hudCache.hunt !== hb) { hudCache.hunt = hb; $('h-hunt').textContent = hb; $('h-hunt-li').hidden = !hb; hudTop(); }
     var bz = boost(), bt = bz ? bz.name + ', ' + boostLeft() + ' ' + plural(boostLeft(), 'day') : '';
     if (hudCache.buff !== bt) { hudCache.buff = bt; $('h-buff').textContent = bt; $('h-buff-li').hidden = !bt; }
     var low = state.hull < hullMax() * 0.35, pts = state.pts > 0;
@@ -4014,12 +4135,12 @@
     reveal(state.map, state.x, state.y, REVEAL);
     Object.keys(state.known).forEach(function (pid) { if (PORTS[pid]) reveal(PORTS[pid].map, PORTS[pid].dock[0], PORTS[pid].dock[1], 110); });
     started = true;
-    levelUp = 0; evClock = 70 + rnd() * 30; evRecent = []; lastPortEv = -999; hudCache = {}; mendAcc = 0; tipAt = 0;
+    levelUp = 0; evClock = 70 + rnd() * 30; evRecent = []; lastPortEv = -999; hudCache = {}; mendAcc = 0; tipAt = 0; huntClock = 20; stick = -1;
     if (fresh) state.flags.r5 = state.flags.r6 = state.flags.geo = 1;
     dayTick();
     $('title-screen').hidden = true;
     boardMsg = '';
-    $('hud').hidden = false; $('tools').hidden = false;
+    $('hud').hidden = false; $('tools').hidden = false; showStick();
     $('btn-cup').hidden = !state.cup;
     $('btn-cup-label').textContent = state.cup === 'practice' ? 'Practice run' : 'Silver Cup';
     resize();
@@ -4062,6 +4183,12 @@
       }
     }
   }
+  // The thumbstick shows while a voyage is on screen, unless it's switched off in Settings.
+  function showStick() {
+    var on = started && !$('hud').hidden && prefs.stick !== false;
+    $('stick').hidden = !on;
+    $('stick').parentElement.classList.toggle('has-stick', on);
+  }
   function showTitle() {
     exitCup();
     var saved = loadSaved(), cont = $('btn-continue');
@@ -4083,7 +4210,7 @@
     tf.hidden = !legacy.fame.length;
     if (legacy.fame.length) { var old = tf.querySelector('ol'); if (old) old.remove(); tf.appendChild(fameList(3)); }
     $('title-screen').hidden = false;
-    $('hud').hidden = true; $('tools').hidden = true;
+    $('hud').hidden = true; $('tools').hidden = true; showStick();
     cupBox();
     if (!state) {
       state = newState();
@@ -4124,7 +4251,7 @@
   // Whether a recorded move could have been made at this moment: the replay refuses one that couldn't.
   function canInput(x) {
     var k = x[0], dlg = openDialogEl();
-    if (k === 'ku' || k === 'kx') return true;
+    if (k === 'ku' || k === 'kx' || (k === 'st' && x[1] === -1)) return true;
     if (!started || !state) return false;
     // A place picked on the chart or the sea must be one the game offered: a plain spot, or a real destination as it stands.
     function real(g, mid, tap) {
@@ -4137,6 +4264,7 @@
     if (k === 'pick') return !!(dlg && dlg.id === 'dlg-chart' && real(x[1], chartMap, false));
     if (dlg) return false;
     if (k === 'kd') return ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'].indexOf(x[1]) >= 0;
+    if (k === 'st') return !state.docked && typeof x[1] === 'number' && x[1] >= 0 && x[1] < 16 && x[1] === Math.floor(x[1]);
     if (k === 'go') return !state.docked && real(x[1], state.map, true);
     return k === 'act' || k === 'chart' || k === 'log';
   }
@@ -4144,7 +4272,8 @@
     var k = x[0];
     if (k === 'kd') keys[x[1]] = true;
     else if (k === 'ku') keys[x[1]] = false;
-    else if (k === 'kx') keys = {};
+    else if (k === 'kx') { keys = {}; stick = -1; stickUi(); }
+    else if (k === 'st') stick = x[1];
     else if (k === 'act') doAction();
     else if (k === 'chart') openChart();
     else if (k === 'log') openLog();
@@ -4496,6 +4625,7 @@
       $('opt-sound').checked = !!prefs.sound;
       $('opt-motion').checked = calm();
       $('opt-fast').checked = !!prefs.fast;
+      $('opt-stick').checked = prefs.stick !== false;
       $('opt-ghosts-row').hidden = !cup;
       $('opt-ghosts').checked = prefs.ghosts !== false;
       $('opt-new').textContent = cup ? 'End this ' + cupName() : 'Start a new voyage';
@@ -4508,6 +4638,7 @@
     $('opt-sound').addEventListener('change', function () { prefs.sound = this.checked; savePrefs(); sfx('coin'); });
     $('opt-motion').addEventListener('change', function () { prefs.motion = this.checked; savePrefs(); wake = []; calmClass(); });
     $('opt-fast').addEventListener('change', function () { prefs.fast = this.checked; savePrefs(); });
+    $('opt-stick').addEventListener('change', function () { prefs.stick = this.checked; savePrefs(); showStick(); });
     $('opt-ghosts').addEventListener('change', function () { prefs.ghosts = this.checked; savePrefs(); });
     $('opt-new').addEventListener('click', function () { $('settings-confirm').hidden = false; $('opt-new-yes').focus(); });
     $('opt-new-no').addEventListener('click', function () { $('settings-confirm').hidden = true; $('opt-new').focus(); });
@@ -4581,17 +4712,50 @@
     });
 
     var STEER = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'];
+    // Steering keys work with the sea focused, or with nothing in particular focused while the sea is on screen,
+    // so a tap on a button or the page doesn't leave the arrow keys scrolling the page instead.
+    function steerHere() {
+      var a = document.activeElement;
+      if (a === cv) return true;
+      if (a && a !== document.body && a !== $('game') && a !== $('stick')) return false;
+      var r = cv.getBoundingClientRect();
+      return r.bottom > 40 && r.top < (window.innerHeight || 0) - 40;
+    }
     window.addEventListener('keydown', function (e) {
       if (!started || openDialogEl() || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (document.activeElement !== cv) return;
       var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (STEER.indexOf(k) >= 0 && document.activeElement !== cv && steerHere()) { if (!keys[k]) act(['kd', k]); e.preventDefault(); return; }
+      if (document.activeElement !== cv) return;
       if (STEER.indexOf(k) >= 0) { if (!keys[k]) act(['kd', k]); e.preventDefault(); return; }
       if (k === 'Enter' || k === ' ' || k === 'e') { e.preventDefault(); act(['act']); }
       else if (k === 'm' || k === 'c') { e.preventDefault(); act(['chart']); }
       else if (k === 'l') { e.preventDefault(); act(['log']); }
     });
     window.addEventListener('keyup', function (e) { var k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (keys[k]) act(['ku', k]); else keys[k] = false; });
-    function letGo() { for (var k in keys) if (keys[k]) { act(['kx']); return; } keys = {}; }
+    function letGo() { var any = stick !== -1; for (var k in keys) if (keys[k]) any = true; if (any) act(['kx']); else keys = {}; }
+    // The thumbstick: press anywhere on it and drag. It steers in sixteen headings and only says so when the heading changes.
+    var stickEl = $('stick'), knob = stickEl.firstElementChild, stickPid = null;
+    stickUi = function () { stickPid = null; knob.style.transform = ''; stickEl.classList.remove('on'); };
+    function stickTo(e) {
+      var r = stickEl.getBoundingClientRect(), R = r.width / 2, dx = e.clientX - r.left - R, dy = e.clientY - r.top - R, L = Math.sqrt(dx * dx + dy * dy), lim = R - 10;
+      var kx = L > lim ? dx / L * lim : dx, ky = L > lim ? dy / L * lim : dy;
+      knob.style.transform = 'translate(' + kx.toFixed(1) + 'px,' + ky.toFixed(1) + 'px)';
+      var d = L < R * 0.25 ? -1 : (Math.round(Math.atan2(dy, dx) / (Math.PI / 8)) + 16) % 16;
+      if (d !== stick && canInput(['st', d])) act(['st', d]);
+    }
+    stickEl.addEventListener('pointerdown', function (e) {
+      if (!started || !state || state.docked || openDialogEl()) return;
+      e.preventDefault();
+      stickPid = e.pointerId; stickEl.classList.add('on');
+      try { stickEl.setPointerCapture(e.pointerId); } catch (er) { /* an older browser */ }
+      try { cv.focus({preventScroll: true}); } catch (er) { cv.focus(); }
+      stickTo(e);
+    });
+    stickEl.addEventListener('pointermove', function (e) { if (e.pointerId === stickPid) stickTo(e); });
+    function stickUp(e) { if (e.pointerId !== stickPid) return; stickUi(); if (stick !== -1) act(['st', -1]); }
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ty) { stickEl.addEventListener(ty, stickUp); });
+    stickEl.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    stickEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     window.addEventListener('blur', letGo);
     cv.addEventListener('blur', letGo);
     cv.addEventListener('pointerdown', function (e) {
@@ -4643,7 +4807,7 @@
     hungry: hungry, buyFood: buyFood, customs: customs, bigHaul: bigHaul,
     buySeed: buySeed, plant: plant, harvest: harvest, crossBeds: crossBeds, bedReady: bedReady, crossOf: crossOf, renderHideout: renderHideout,
     scoreCode: scoreCode, readScore: readScore, scoreLink: scoreLink, myBest: myBest, takeScoreFromLink: takeScoreFromLink, boardOpen: boardOpen, openShare: openShare,
-    renderLog: renderLog, set dice(f) { forced = f || null; },
+    renderLog: renderLog, set dice(f) { forced = f || null; }, heat: heat, huntPull: huntPull, huntedBy: huntedBy, huntTick: huntTick, spotK: spotK, hullMax: hullMax,
     cup: {start: startCupRun, resume: resumeCup, exit: exitCup, tick: function () { tick(); }, input: input, canInput: canInput, hash: function () { return cupHash(); },
       save: saveCup, sub: cupSubmission, elOf: elOf, pathOf: pathOf, get rec() { return REC; }, get run() { return cup; }, load: loadCup}};
 })();

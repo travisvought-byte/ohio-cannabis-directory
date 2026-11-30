@@ -265,3 +265,17 @@ button:disabled{opacity:.5}
 .notebook{margin:.8em 0;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:6px 12px}
 .notebook summary{cursor:pointer;font-weight:700;padding:10px 0}
 .notebook .checks li{margin:.4em 0}
+
+/* the thumbstick: drag it to steer; the arrow keys and tapping the sea still work */
+.stick{position:absolute;left:12px;bottom:12px;width:116px;height:116px;border-radius:50%;background:rgba(251,243,223,.3);border:3px solid rgba(255,255,255,.8);box-shadow:0 2px 10px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.stick.on{cursor:grabbing;background:rgba(251,243,223,.42)}
+.stick-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(251,243,223,.96);border:3px solid #7a4b26;pointer-events:none}
+.stage.has-stick .action{left:auto;right:12px;transform:none;max-width:calc(100% - 156px)}
+.hud li.hud-hunt{background:#ffd9d2;border-color:#a3271b;color:#5c130c}
+@media (max-width:640px){
+  .stick{width:96px;height:96px;left:8px;bottom:8px}
+  .stick-knob{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .stage.has-stick .action{right:8px;max-width:calc(100% - 120px);padding:8px 14px;font-size:.98rem}
+}
+@media (forced-colors:active){.stick{border-color:CanvasText;background:Canvas}.stick-knob{background:ButtonText;border-color:ButtonText}}
+@media (prefers-reduced-motion:reduce){.stick-knob{transition:none}}
