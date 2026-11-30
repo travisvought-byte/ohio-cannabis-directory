@@ -9,6 +9,8 @@ page shell (navigation, footer and visit counter).
 import json
 from pathlib import Path
 
+import state_hemp  # each state's own hemp THC rules, sortable and filterable (owner direction, November 30, 2026)
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data/hemp-federal.json'
 NAME = 'hemp.html'
@@ -85,7 +87,7 @@ def page(nat, landing, perm, knowledge_sources=None):
             f'gummies and drinks over the cap no longer count as hemp. Low-THC CBD and farm hemp still do.{mark(["uscode-1639o", "hr6500-2019"])}</p>',
             '<nav class="onpage" aria-label="On this page"><a href="#when">When</a><a href="#what-changes">What changes</a>'
             '<a href="#products">Your products</a><a href="#buyers">If you buy</a><a href="#sellers">If you sell</a>'
-            '<a href="#your-state">Your state</a><a href="#sources">Sources</a></nav>',
+            '<a href="#your-state">Your state</a><a href="#state-rules">State rules</a><a href="#sources">Sources</a></nav>',
             '<ul class="hsum" aria-label="The change in four points">']
     for s in d['summary']:
         body.append(f'<li>{ic(s["icon"])}<strong>{esc(s["label"])}</strong><p>{esc(s["text"])}{mark(s["source_ids"])}</p></li>')
@@ -135,6 +137,7 @@ def page(nat, landing, perm, knowledge_sources=None):
                 f'<p class="hohio"><strong>Ohio:</strong> {esc(oh["text"])}{ohio_cite} <a href="{esc(oh["href"])}">Ohio’s law</a> · '
                 f'<a href="{esc(oh["more"])}">Ohio’s hemp rules in detail</a></p>'
                 f'<ul class="hstates" aria-label="State pages">{states}</ul>')
+    body.append(state_hemp.table(nat, perm))
 
     body.append('<p>More: <a href="learn.html">Cannabis 101</a> · <a href="law-adult-use.html">where adult use is legal</a> · '
                 '<a href="medical.html">medical cards</a> · <a href="help.html">national help</a></p>')
@@ -149,4 +152,4 @@ def page(nat, landing, perm, knowledge_sources=None):
                      'The federal hemp definition changes December 11, 2026: total THC including THCA, a 0.4 mg per container cap and no lab-made cannabinoids. '
                      'What it means for THC-A flower, delta-8, hemp gummies and CBD, with sources.',
                      ''.join(body), NAME, 'the federal hemp rules page',
-                     ld=[nat.breadcrumbs([('Home', ''), ('Cannabis 101', 'learn.html')], NAME, TITLE)], css=CSS)
+                     ld=[nat.breadcrumbs([('Home', ''), ('Cannabis 101', 'learn.html')], NAME, TITLE)], css=CSS + state_hemp.TABLE_CSS)
