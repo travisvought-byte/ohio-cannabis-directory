@@ -351,6 +351,65 @@
     return [Math.round(p[0] * 256) / 256, Math.round(p[1] * 256) / 256];
   }
 
+  // Open water at the edge of a chart leads on, anywhere along it: to whichever sea covers the real spot just past the
+  // edge, at that same spot, or where no sea does, to the sea that lies that way (the chart's beyond), as near to the spot
+  // as that sea reaches. Null where nothing but open ocean lies that way.
+  function edgeCrossing(fromId, side, x, y) {
+    var A = D.MAPS[fromId], to = null, id, g;
+    var ll = toLonLat(A, side === 'W' ? -1 : side === 'E' ? A.w + 1 : x, side === 'N' ? -1 : side === 'S' ? A.h + 1 : y);
+    for (id in D.MAPS) {
+      g = D.MAPS[id].geo;
+      if (id !== fromId && ll[0] >= g.west && ll[0] <= g.east && ll[1] >= g.south && ll[1] <= g.north) { to = id; break; }
+    }
+    if (!to) to = (A.beyond && A.beyond[side]) || null;
+    if (!to) return null;
+    // Far enough in to clear the next sea's own marked crossings, so the ship doesn't sail straight back out.
+    var B = prepareMap(to), IN = 70;
+    g = B.geo;
+    var p = fromLonLat(B, clamp(ll[0], g.west, g.east), clamp(ll[1], g.south, g.north));
+    p[0] = clamp(p[0], IN, B.w - IN); p[1] = clamp(p[1], IN, B.h - IN);
+    // Rounded like crossing(), so a replayed voyage comes out at exactly the same spot.
+    return {to: to, at: seaPoint(B, Math.round(p[0] * 256) / 256, Math.round(p[1] * 256) / 256)};
+  }
+  // The open water a sea's ports share, so a ship carried in from another sea never lands in a cut-off lagoon.
+  function mainWater(m) {
+    var n = m.nav;
+    if (n.main) return n.main;
+    var main = new Uint8Array(n.blocked.length), q = [], h = 0;
+    for (var pid in D.PORTS) {
+      var P = D.PORTS[pid], s = P.map === m.id ? nearestFreeCell(m, cellIdx(m, P.dock[0], P.dock[1])) : -1;
+      if (s >= 0 && !main[s]) { main[s] = 1; q.push(s); }
+    }
+    while (h < q.length) {
+      var k = q[h++], c = k % n.cols, r = (k - c) / n.cols, nb = [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]];
+      for (var j = 0; j < 4; j++) {
+        var cc = nb[j][0], rr = nb[j][1], idx = rr * n.cols + cc;
+        if (cc < 0 || rr < 0 || cc >= n.cols || rr >= n.rows || main[idx] || n.blocked[idx]) continue;
+        main[idx] = 1; q.push(idx);
+      }
+    }
+    n.main = main;
+    return main;
+  }
+  // The spot itself if it's open water joined to the sea's ports, otherwise the nearest spot that is.
+  function seaPoint(m, x, y) {
+    var n = m.nav, main = mainWater(m), i = cellIdx(m, x, y);
+    if (main[i] && !shipBlocked(m, x, y)) return [x, y];
+    var seen = new Uint8Array(main.length), q = [i], h = 0;
+    seen[i] = 1;
+    while (h < q.length) {
+      var k = q[h++];
+      if (main[k]) return cellCenter(m, k);
+      var c = k % n.cols, r = (k - c) / n.cols, nb = [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]];
+      for (var j = 0; j < 4; j++) {
+        var cc = nb[j][0], rr = nb[j][1], idx = rr * n.cols + cc;
+        if (cc < 0 || rr < 0 || cc >= n.cols || rr >= n.rows || seen[idx]) continue;
+        seen[idx] = 1; q.push(idx);
+      }
+    }
+    return [x, y];
+  }
+
   /* ---------- prices ---------- */
   function dayOf(dist) { return 1 + Math.floor((dist || 0) / 900); }
   // Daily drift. Strains move 12% either way; products set their own swing.
@@ -465,7 +524,7 @@
     CELL: CELL, MARGIN: MARGIN, SHIP_R: SHIP_R,
     hashStr: hashStr, rng: rng, rand01: rand01, clamp: clamp,
     prepareMap: prepareMap, landAt: landAt, nearLand: nearLand, shipBlocked: shipBlocked,
-    toLonLat: toLonLat, fromLonLat: fromLonLat, crossing: crossing,
+    toLonLat: toLonLat, fromLonLat: fromLonLat, crossing: crossing, edgeCrossing: edgeCrossing,
     cellIdx: cellIdx, cellCenter: cellCenter, nearestFreePoint: nearestFreePoint, walkable: walkable, findPath: findPath,
     dayOf: dayOf, buyPrice: buyPrice, sellPrice: sellPrice, wanted: wanted,
     levelOf: levelOf, classOf: classOf, CLASS_HULL: CLASS_HULL, CLASS_FIRE: CLASS_FIRE, stats: stats, foe: foe, hit: hit, boardChance: boardChance, fleeChance: fleeChance, danger: danger,

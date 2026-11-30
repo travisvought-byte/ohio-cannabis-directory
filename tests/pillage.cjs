@@ -31,6 +31,17 @@ for(const pid in D.PORTS){ const p=D.PORTS[pid],m=maps[p.map]; const f=E.nearest
   const e=D.MAPS[p.map].exits[0],back=D.MAPS[e.to].exits.find(b=>b.to===p.map),r=back.rect,a=E.crossing(e.to,back,r[0]+r[2]/2,r[1]+r[3]/2),start=E.nearestFreePoint(m,a[0],a[1]);
   assert(E.findPath(m,start[0],start[1],f[0],f[1]),pid+' can be sailed to'); }
 for(const sid in D.STASHES){ const s=D.STASHES[sid],m=maps[s.map],f=E.nearestFreePoint(m,s.at[0],s.at[1]); assert(Math.hypot(f[0]-s.at[0],f[1]-s.at[1])<60,sid+' can be dug from a ship'); }
+// November 30: open water at any edge of a chart leads on to the sea beyond, landing in water joined to that sea's ports and
+// clear of its marked crossings; only past the Carolinas, east of Barbados and south of Panama does the chart end
+{ const home={}; for(const pid in D.PORTS) home[D.PORTS[pid].map]=home[D.PORTS[pid].map]||D.PORTS[pid].dock; const solid={};
+  for(const mid of seas){ const m=maps[mid],sides={N:v=>[v,10],S:v=>[v,m.h-10],W:v=>[10,v],E:v=>[m.w-10,v]};
+    for(const k in sides) for(let v=20;v<=(k==='N'||k==='S'?m.w:m.h)-20;v+=20){ const at=sides[k](v); if(E.shipBlocked(m,at[0],at[1])) continue;
+      const c=E.edgeCrossing(mid,k,at[0],at[1]); if(!c){ solid[mid+k]=1; continue; }
+      const B=maps[c.to],f=c.at,h=home[c.to];
+      assert(!E.shipBlocked(B,f[0],f[1])&&E.findPath(B,f[0],f[1],h[0],h[1]),mid+' '+k+' '+v+' leads into open water on '+c.to);
+      assert(!D.MAPS[c.to].exits.some(e=>{const r=e.rect;return f[0]>=r[0]&&f[0]<=r[0]+r[2]&&f[1]>=r[1]&&f[1]<=r[1]+r[3];}),mid+' '+k+' '+v+' lands clear of '+c.to+'\'s crossings'); } }
+  assert.deepEqual(Object.keys(solid).sort(),['antillesE','mainS','straitsN'],'the chart only ends at the open ocean');
+  const a=E.edgeCrossing('windward','N',500,10); assert(a.to==='straits'&&Math.abs(a.at[0]-(500/D.SCALE+D.MAPS.windward.geo.west-D.MAPS.straits.geo.west)*D.SCALE)<1,'and keeps your real longitude where the seas meet'); }
 
 // the charts are the real Caribbean: every sea is a window onto the same Mercator map at one scale, with real coastlines,
 // and every port, dig site and island sits where it really is (independent coordinates, not read from the chart data)
@@ -485,6 +496,27 @@ assert.equal(errors.length,0,String(errors));
   const junk=JSON.stringify({pid:'BAD!',rivals:[{pid:'abc123',captain:'Ok',ship:'Fine',xp:5,day:2,gold:3,t:show,st:{sold:'lots',smoked:-3,pillaged:7,hack:5}},{pid:'x',xp:5,t:1},{pid:'abc124',captain:'<b>',xp:-4,t:show},null]});
   const J=mk(B.url,show,{'pillageTheReefer.legacy':junk}); assert(J.P.legacy.rivals.length===1&&J.P.legacy.pid==='','damaged lines are dropped');
   assert.deepEqual(Object.assign({},J.P.legacy.rivals[0].st),{pillaged:7,days:2},'and bad tallies with them');
-  for(const X of [Bn,B2,own,after,gone,J]) assert.equal(X.errs.length,0,String(X.errs)); }
+  for(const X of [Bn,B2,own,after,gone,J]) assert.equal(X.errs.length,0,String(X.errs));
+  // November 30: sail right into a port and you tie up there, no button needed; sail off the chart anywhere there's open
+  // water and you come out on the sea beyond; where only open ocean lies ahead, the crew says so
+  { const Z=mk(B.url,show),ZS=()=>Z.P.state; Z.$('btn-new').click(); Z.$('cap-ok').click(); Z.$('note-ok').click(); Z.$('set-sail').click();
+    for(let i=0;i<10;i++) Z.P.step(1/30);
+    const pr=D.PORTS.portroyal.dock; let spot=null;
+    for(let a=0;a<64&&!spot;a++){ const x=pr[0]+30*Math.cos(a*Math.PI/32),y=pr[1]+30*Math.sin(a*Math.PI/32); if(!E.shipBlocked(maps.windward,x,y)) spot=[x,y]; }
+    ZS().x=spot[0]; ZS().y=spot[1]; Z.P.step(1/60);
+    assert.equal(ZS().docked,'portroyal','sailing right up to Port Royal ties you up without a button');
+    Z.$('set-sail').click(); for(let i=0;i<30;i++) Z.P.step(1/30);
+    assert(!ZS().docked,'casting off does not tie you straight back up');
+    // no other ships about, so nothing gets in the way of the crossing
+    const st=()=>{ const N=Z.P.npcs(); for(const k in N) N[k].length=0; Z.P.step(1/30); };
+    const sail=(x,y,key)=>{ let said=false; ZS().x=x; ZS().y=y; Z.P.cup.input(['kd',key]);
+      for(let i=0;i<120;i++){ st(); said=said||/open ocean/.test(Z.$('toast').textContent); } Z.P.cup.input(['ku',key]); return said; };
+    sail(500,30,'ArrowUp'); assert.equal(ZS().map,'straits','north off the Windward Passage, west of the old crossing, reaches the Florida Straits');
+    assert(Math.abs(ZS().x-1004)<60,'at the same real longitude');
+    ZS().map='windward';
+    sail(1500,30,'ArrowUp'); assert.equal(ZS().map,'straits','north of Hispaniola, where it used to stop you mid-ocean, carries on to the Florida Straits');
+    assert(sail(800,30,'ArrowUp')&&ZS().map==='straits','past the Carolinas the chart ends, and the crew says why');
+    assert(/sail right into a port/.test(read('index.html'))&&/anywhere there's open water/.test(read('index.html')),'How to play says so');
+    assert.equal(Z.errs.length,0,String(Z.errs)); } }
 console.log('pillage ok');
 process.exit(0);

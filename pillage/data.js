@@ -42,12 +42,20 @@
 
   /* The five seas. Their coastlines, crossings and sea lanes are real geography, generated into coasts.js and merged in below. */
   var MAPS = {
-    windward: {name: 'The Windward Passage', short: 'Windward Passage', blurb: 'Between Cuba, Hispaniola and Jamaica. Home waters.'},
-    straits: {name: 'The Florida Straits', short: 'Florida Straits', blurb: 'Havana, Nassau and a thousand little cays.'},
-    main: {name: 'The Spanish Main', short: 'Spanish Main', blurb: 'Old treasure ports along the coast from Panama to Venezuela.'},
-    gulf: {name: 'The Gulf of Mexico', short: 'Gulf of Mexico', blurb: 'Wide open water west of Cuba, with Veracruz at the far end.'},
-    antilles: {name: 'The Lesser Antilles', short: 'Lesser Antilles', blurb: 'A long arc of green islands, and Barbados out on its own in the trade winds.'}
+    windward: {name: 'The Windward Passage', short: 'Windward Passage', blurb: 'Between Cuba, Hispaniola and Jamaica. Home waters.',
+               beyond: {N: 'straits', E: 'antilles', W: 'gulf'}},
+    straits: {name: 'The Florida Straits', short: 'Florida Straits', blurb: 'Havana, Nassau and a thousand little cays.',
+              beyond: {S: 'windward', E: 'windward'}},
+    main: {name: 'The Spanish Main', short: 'Spanish Main', blurb: 'Old treasure ports along the coast from Panama to Venezuela.',
+           beyond: {N: 'windward', W: 'gulf'}},
+    gulf: {name: 'The Gulf of Mexico', short: 'Gulf of Mexico', blurb: 'Wide open water west of Cuba, with Veracruz at the far end.',
+           beyond: {S: 'main', E: 'windward'}},
+    antilles: {name: 'The Lesser Antilles', short: 'Lesser Antilles', blurb: 'A long arc of green islands, and Barbados out on its own in the trade winds.',
+               beyond: {N: 'windward', S: 'main'}}
   };
+  /* Sail off any edge of a chart where there's open water and you come out on the sea beyond it. Where no sea covers the
+     real water past an edge, beyond names the sea that lies that way. Past the Carolinas, east of Barbados and south of
+     Panama there's only the open ocean, and the chart ends there. */
 
   /* Ports. Where the ship ties up (dock, in the water) and where the houses are drawn (town, on land) come from coasts.js. */
   var PORTS = {

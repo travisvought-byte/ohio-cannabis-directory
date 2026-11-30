@@ -721,12 +721,14 @@
   }
   function transition(exit, goal) {
     goal = goal || (auto && auto.goal);
-    auto = null;
     // You come out on the next sea at the same real spot you sailed off this one.
-    var a = E.crossing(state.map, exit, state.x, state.y), m = enterMap(exit.to);
-    var f = E.nearestFreePoint(m, a[0], a[1]);
-    state.map = exit.to; state.x = f[0]; state.y = f[1];
-    state.flags['seen_' + exit.to] = 1;
+    enterSea(exit.to, E.crossing(state.map, exit, state.x, state.y), goal);
+  }
+  function enterSea(to, a, goal) {
+    auto = null;
+    var m = enterMap(to), f = E.nearestFreePoint(m, a[0], a[1]);
+    state.map = to; state.x = f[0]; state.y = f[1];
+    state.flags['seen_' + to] = 1;
     ship.vx *= 0.5; ship.vy *= 0.5; wake = [];
     grace = 1.5;
     reveal(state.map, state.x, state.y, REVEAL);
@@ -846,6 +848,7 @@
         var r = m.exits[e].rect;
         if (state.x >= r[0] && state.x <= r[0] + r[2] && state.y >= r[1] && state.y <= r[1] + r[3]) { transition(m.exits[e]); return; }
       }
+      if (!auto && edgeTick(m)) return;
     }
     pickups(m, dt);
     if (paused()) return;
@@ -863,10 +866,30 @@
       } else evClock = 5;
     }
     updateAction();
+    if (!auto && action && action.near) { doAction(); return; }
     timers.save -= dt;
     if (timers.save <= 0) { timers.save = 5; save(); }
     timers.where -= dt;
     if (timers.where <= 0) { timers.where = 1.2; updateWhere(); }
+  }
+
+  // Steer off the edge of the chart anywhere there's open water and you sail on into the sea beyond, not just through
+  // the marked crossings. Where only open ocean lies past the edge, the crew says so instead of stopping without a word.
+  var EDGE = 14, edgeSaid = -99;
+  function edgeTick(m) {
+    var side = null, best = EDGE, out = 8;
+    if (state.x < best && ship.vx < -out) { side = 'W'; best = state.x; }
+    if (m.w - state.x < best && ship.vx > out) { side = 'E'; best = m.w - state.x; }
+    if (state.y < best && ship.vy < -out) { side = 'N'; best = state.y; }
+    if (m.h - state.y < best && ship.vy > out) side = 'S';
+    if (!side) return false;
+    var c = E.edgeCrossing(state.map, side, state.x, state.y);
+    if (!c) {
+      if (t - edgeSaid > 20) { edgeSaid = t; say('🌊 Nothing but open ocean past here, Cap’n. Every port lies back the other way.'); }
+      return false;
+    }
+    enterSea(c.to, c.at, null);
+    return true;
   }
 
   function pickups(m, dt) {
@@ -972,15 +995,20 @@
   }
 
   /* ---------- the context button: dock or dig ---------- */
+  // Sail right up to a port (or your hideout) and you tie up without pressing anything. The button still shows a little
+  // further out, for anyone who'd rather press it or Enter.
+  var SAIL_IN = 40;
   function updateAction() {
     var a = null, mid = state.map, jl = justLeft && place(justLeft);
     if (jl && (jl.map !== mid || hyp(jl.dock[0] - state.x, jl.dock[1] - state.y) > 75)) justLeft = null;
-    if (HIDE.map === mid && justLeft !== 'hideout' && baseKnown() && hyp(HIDE.dock[0] - state.x, HIDE.dock[1] - state.y) < 55) {
-      a = {kind: 'base', id: 'hideout', label: legacy.base ? '🏚️ Enter your hideout' : '🔒 Try the cave door'};
+    var hd = HIDE.map === mid ? hyp(HIDE.dock[0] - state.x, HIDE.dock[1] - state.y) : Infinity;
+    if (justLeft !== 'hideout' && baseKnown() && hd < 55) {
+      a = {kind: 'base', id: 'hideout', label: legacy.base ? '🏚️ Enter your hideout' : '🔒 Try the cave door', near: hd < SAIL_IN};
     }
     for (var pid in PORTS) {
       var p = PORTS[pid];
-      if (!a && pid !== justLeft && p.map === mid && hyp(p.dock[0] - state.x, p.dock[1] - state.y) < 55) { a = {kind: 'dock', id: pid, label: '⚓ Dock at ' + p.name}; break; }
+      var pd = p.map === mid ? hyp(p.dock[0] - state.x, p.dock[1] - state.y) : Infinity;
+      if (!a && pid !== justLeft && pd < 55) { a = {kind: 'dock', id: pid, label: '⚓ Dock at ' + p.name, near: pd < SAIL_IN}; break; }
     }
     if (!a) {
       for (var sid in STASHES) {
@@ -4140,6 +4168,8 @@
     var m = enterMap(state.map);
     if (state.tmap && state.tmap.redraw) redrawMap();
     if (E.shipBlocked(m, state.x, state.y)) { var f = E.nearestFreePoint(m, state.x, state.y); state.x = f[0]; state.y = f[1]; }
+    // A voyage saved just after casting off starts alongside that town, not tied up in it again.
+    if (!state.docked && !state.atBase) justLeft = HIDE.map === state.map && hyp(HIDE.dock[0] - state.x, HIDE.dock[1] - state.y) < 55 ? 'hideout' : nearPort(state.x, state.y, 55) || null;
     reveal(state.map, state.x, state.y, REVEAL);
     Object.keys(state.known).forEach(function (pid) { if (PORTS[pid]) reveal(PORTS[pid].map, PORTS[pid].dock[0], PORTS[pid].dock[1], 110); });
     started = true;
