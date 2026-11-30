@@ -191,7 +191,14 @@ assert(P.state.shot<12,'firing uses cannonballs');
   P.heat('spain',-100); assert(!P.huntedBy().includes('spain'),'the heat can cool to nothing');
   const k=P.spotK(); assert(k>=1&&k<=2.2,'cargo widens how far pirates see you, within limits');
   assert($('stick')&&$('opt-stick')&&$('h-hunt-li'),'the thumbstick, its setting and the hunted marker are on the page'); }
-$('enc-body').querySelector('.primary').click(); assert(!$('dlg-encounter').open);
+// November 30: after a fight, the next ship on your tail gives you a head start instead of piling straight on
+{ const mine=P.npcs()[P.state.map],tail={kind:'pirate',tier:1,name:'the Tail',captain:'Y',cool:0,x:S.x+40,y:S.y,route:[[S.x,S.y]],leg:0},
+    trader={kind:'merchant',tier:1,name:'the Plod',captain:'Z',cool:0,x:S.x+60,y:S.y,route:[[S.x,S.y]],leg:0};
+  mine.push(tail,trader);
+  $('enc-body').querySelector('.primary').click(); assert(!$('dlg-encounter').open);
+  assert(tail.cool>=5,'a pirate already on your tail holds off for a few seconds after a fight');
+  assert.equal(trader.cool,0,'merchants are left as they were');
+  mine.splice(mine.indexOf(tail),1); mine.splice(mine.indexOf(trader),1); }
 // odds: the number on the button is the number rolled, and a miss earns a second wind
 const rnd=w.Math.random;
 // Docking can open a random port event first; tests that dock to use a tab keep the dice quiet.

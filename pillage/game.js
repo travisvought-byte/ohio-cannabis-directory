@@ -1193,7 +1193,7 @@
     showEncounter('💀 ' + D.BOSS.captain, D.BOSS.intro, [
       {label: '⚔️ Fight him! (' + DANGER[dangerOf(n)].toLowerCase() + ')', next: function () { fight(n); }},
       {label: '⛵ Not today', fn: function () { return 'You come about before ' + n.name + ' can run out her guns. ' + D.BOSS.captain + ' jeers at you across the water. He’ll be here when you’re ready.'; }}
-    ], function () { n.cool = 20; grace = 3; });
+    ], function () { n.cool = 20; grace = 3; headStart(n); });
   }
   // How far away Customs can smell your cargo, as a share of the usual distance.
   function noseFactor() { var b = boost(); return (state.up.lavender ? 0.55 : 1) * (state.flags.vicar ? 0.7 : 1) * ((b && b.nose) || 1); }
@@ -1206,7 +1206,7 @@
   var BURN_P = 0.5;
   function customs(n, after, lead, die) {
     // A cutter that has had its word with you leaves you alone for a good while.
-    var done = function () { n.cool = 60; grace = 3; if (pendingJail) { serveJail(); return; } if (after) after(); };
+    var done = function () { n.cool = 60; grace = 3; headStart(n); if (pendingJail) { serveJail(); return; } if (after) after(); };
     var k = n.nation || lawOf(state.map), N = NAT[k], law = N.law, LAW = cap(law), sk = standOf(k);
     n.nation = k;
     if (!openCount() && !openParcels()) {
@@ -1295,7 +1295,7 @@
         return 'The merchants wave back. Everyone feels good about it. Nothing else happens.';
       }},
       {label: '⛵ Leave her be', fn: function () { return 'You let ' + n.name + ' waddle on. The sea is big enough for everyone.'; }}
-    ], function () { if (!n.looted) n.cool = 12; grace = 3; });
+    ], function () { if (!n.looted) n.cool = 12; grace = 3; headStart(n); });
   }
 
   /* ---------- battles: a few rounds of cannon fire, boarding or running ---------- */
@@ -1622,6 +1622,14 @@
     body.appendChild(c);
     openDialog($('dlg-encounter'), c);
   }
+  // After any run-in with a ship, every other pirate, warship and customs cutter holds off for a few seconds, so a second
+  // or third ship already on your tail can't pile straight on before you've had a chance to steer away.
+  var HEAD_START = 5;
+  function headStart(met) {
+    (npcs[state.map] || []).forEach(function (o) {
+      if (o !== met && !o.gone && (o.kind === 'pirate' || o.kind === 'navy' || o.kind === 'customs')) o.cool = Math.max(o.cool || 0, HEAD_START);
+    });
+  }
   function endFight(B, txt, die) {
     var body = $('enc-body'), n = B.n, c = el('button', {type: 'button', class: 'primary', 'aria-describedby': 'enc-text'}, 'Continue');
     body.textContent = '';
@@ -1629,7 +1637,7 @@
     body.appendChild(hullBars(B));
     c.addEventListener('click', function () {
       closeDialog('dlg-encounter');
-      grace = 3;
+      grace = 3; headStart(n);
       if (n.kind === 'merchant' && !n.looted) n.cool = Math.max(n.cool, 12);
       checkGoals();
       save();
@@ -1856,7 +1864,7 @@
         fight(n);
       }},
       {label: '⛵ Sail on', fn: function () { return 'You keep a polite distance. ' + cap(n.name) + ' sails on, very slowly, so everyone can see how big she is.'; }}
-    ], function () { n.cool = 40; grace = 3; });
+    ], function () { n.cool = 40; grace = 3; headStart(n); });
   }
 
   /* Jobs: three a port every three days, from whoever runs the port. Cargo for a job rides in your hold but isn't yours to sell. */
@@ -4807,7 +4815,7 @@
     hungry: hungry, buyFood: buyFood, customs: customs, bigHaul: bigHaul,
     buySeed: buySeed, plant: plant, harvest: harvest, crossBeds: crossBeds, bedReady: bedReady, crossOf: crossOf, renderHideout: renderHideout,
     scoreCode: scoreCode, readScore: readScore, scoreLink: scoreLink, myBest: myBest, takeScoreFromLink: takeScoreFromLink, boardOpen: boardOpen, openShare: openShare,
-    renderLog: renderLog, set dice(f) { forced = f || null; }, heat: heat, huntPull: huntPull, huntedBy: huntedBy, huntTick: huntTick, spotK: spotK, hullMax: hullMax,
+    renderLog: renderLog, set dice(f) { forced = f || null; }, heat: heat, huntPull: huntPull, huntedBy: huntedBy, huntTick: huntTick, spotK: spotK, hullMax: hullMax, headStart: headStart,
     cup: {start: startCupRun, resume: resumeCup, exit: exitCup, tick: function () { tick(); }, input: input, canInput: canInput, hash: function () { return cupHash(); },
       save: saveCup, sub: cupSubmission, elOf: elOf, pathOf: pathOf, get rec() { return REC; }, get run() { return cup; }, load: loadCup}};
 })();
