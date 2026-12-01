@@ -1,10 +1,12 @@
 name: Mine state sources
 
 # Pulls each active source in pipeline/registry.json from the regulator's own site, keeps
-# business details only, rebuilds the state pages and publishes them. Started by hand
-# (Actions > Mine state sources > Run workflow) or on the schedule the owner sets.
+# business details only, rebuilds the state pages and publishes them. Runs every Monday on its own
+# (every active source, published), or by hand (Actions > Mine state sources > Run workflow).
 
 on:
+  schedule:
+    - cron: '29 10 * * 1'   # Mondays, about 5:29 a.m. Eastern
   workflow_dispatch:
     inputs:
       only:
@@ -61,7 +63,8 @@ jobs:
           python tests/check_data.py
           python -m unittest discover -s tests -p 'test_*.py'
       - name: Publish
-        if: ${{ inputs.publish }}
+        # A scheduled run has no inputs, so it always publishes; a run by hand follows its "publish" box.
+        if: ${{ github.event_name == 'schedule' || inputs.publish }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -77,6 +80,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/sources/pipeline data/state-retail-locations.json data/pipeline-coverage.json architecture/PIPELINE_COVERAGE.md national
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
-          git commit -m "Source pipeline: refresh regulator store lists (${{ inputs.only || 'all active sources' }})"
+          git commit -m "Source pipeline: refresh regulator store lists (${{ inputs.only || 'all active sources' }}, ${{ github.event_name }})"
           git push origin HEAD:main
           gh workflow run pages.yml --ref main
