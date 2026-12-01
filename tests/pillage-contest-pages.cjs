@@ -66,15 +66,15 @@ const tick = () => new Promise(r => setTimeout(r, 20));
   for (const need of ['No purchase necessary', 'contest of skill', '21 or older', 'United States', 'Void where prohibited', 'Ties go to the earlier verified run',
     'about half are 90% silver and half are 40% silver', 'sponsor’s choice', 'within 7 days', 'Prizes ship within 30 days', 'One prize per person', 'Help is allowed',
     'may disqualify', '12:00:00 AM Pacific on Tuesday, December 1, 2026', '11:59:59 PM Pacific on Friday, December 4, 2026', 'veteranhomeguardians@gmail.com',
-    'isn’t run, sponsored or endorsed by MJBizCon', 'approximate', 'move with the price of silver', 'Add your business to your state’s directory'])
+    'isn’t run, sponsored or endorsed by MJBizCon', 'Add your business to your state’s directory',
+    'If more than 100 players enter the Silver Cup, every prize coin is a 90% silver half dollar'])
     assert(t.includes(need), 'the rules say: ' + need);
-  const rows = [...P.w.document.querySelectorAll('.vals tbody tr')].map(r => r.textContent.replace(/\s+/g, ' ').trim());
-  assert.equal(rows.length, 4, 'a value for each place, and the total');
-  assert.match(t, /spot price of \$[\d.]+ a troy ounce \(\w+, bid price at .+2026\)/, 'the spot price says where and when it was read');
-  // The contest page and the rules agree on the price.
-  const spot = s => (s.match(/spot price of (\$[\d.]+) a troy ounce/) || [])[1];
+  // The prizes are the coins themselves: no silver price and no dollar values on either page.
   const c = fs.readFileSync(path.join(DIR, 'contest.html'), 'utf8');
-  assert.equal(spot(c), spot(t), 'one spot price on both pages');
+  for (const [name, text] of [['rules', t], ['contest page', c]]) {
+    assert(!/spot price|troy ounce|\$\d/.test(text), 'the ' + name + ' give no silver price or dollar values');
+  }
+  assert(c.includes('If more than 100 players enter the Silver Cup, every prize coin is 90% silver'), 'the contest page states the 100-player rule');
   P.w.close();
 
   // The frozen game: the version the game stamps on Cup runs is pinned to a commit, and the game files today are
