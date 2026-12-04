@@ -243,6 +243,40 @@ def add_summit(text, home=False, today=None):
     return text
 
 
+
+# Owner direction, December 4, 2026: alert people to the proposed Homegrown Farm Stand Act and ask them to write their
+# lawmakers and sign the petition. The home page gets a card under the High Ground card (or the hero once the summit ends)
+# that sends people to OhioWeed's action page. It presents the bill as a proposal; its open details are not published.
+HOMEGROWN_URL = f'{OHIO_HOME}/homegrown.html'
+HOMEGROWN_CARD = (
+    '<section class="homegrown-card" aria-labelledby="homegrown-card-title" style="padding:20px 0 4px">'
+    '<div class="wrap"><div style="background:var(--card,#fff);color:var(--ink,#17231e);border:1px solid var(--line,#d9ddd6);'
+    'border-left:6px solid #a90000;border-radius:14px;padding:20px">'
+    '<p style="margin:0 0 .3em;font-weight:700;color:var(--soft,#4a554f)">Ohio action alert</p>'
+    '<h2 id="homegrown-card-title" style="margin:0 0 .4em">Sell what you grow, like any farm stand</h2>'
+    '<p style="margin:0 0 .5em">Ohio lets adults grow cannabis at home but makes selling any of it a crime. A proposed Homegrown Farm '
+    'Stand Act would let home growers sell their own harvest to adults 21 and older at farm stands and farmers markets, the way Ohio '
+    'treats other home-produced goods. It is a proposal, not the law yet.</p>'
+    '<p style="margin:0 0 .9em">Write your state representative and senator today, and sign the petition when it opens. Then come talk '
+    f'about it at <a href="{SUMMIT_URL}">High Ground: Ohio Cannabis Summit</a>, January 16 and 17 in Columbus.</p>'
+    f'<a href="{HOMEGROWN_URL}#write" data-track="home:homegrown" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;'
+    'border-radius:10px;background:#1d4a37;color:#fff;font-weight:700;text-decoration:none">Write your lawmakers</a>'
+    '</div></div></section>')
+
+
+def add_homegrown(text):
+    """The Homegrown Farm Stand Act card on the home page: after the High Ground card, or after the hero without one."""
+    if 'homegrown-card' in text:
+        return text
+    at = text.find('<section class="summit-card"')
+    if at < 0:
+        at = text.find('<section class="hero"')
+    end = text.find('</section>', at)
+    if min(at, end) < 0:
+        raise SystemExit('the home page has no hero to put the homegrown card after; check add_homegrown()')
+    end += len('</section>')
+    return text[:end] + HOMEGROWN_CARD + text[end:]
+
 # A page's last-modified date in the sitemap is the newest date the page itself says a fact was checked
 # ("checked November 20, 2026", "retrieved ...", "reviewed ...", "updated ...", "as of ..."). That comes from the
 # data's own review dates, not the day the site was built. A page that shows no such date gets no lastmod, and a
@@ -325,6 +359,8 @@ def build(out):
     for path in out.glob('*.html'):
         if path.name not in FORWARD and not (path.name.startswith('google') and len(path.name) == 27):
             path.write_text(add_summit(path.read_text(encoding='utf-8'), home=path.name == 'index.html'), encoding='utf-8')
+    home = out / 'index.html'
+    home.write_text(add_homegrown(home.read_text(encoding='utf-8')), encoding='utf-8')
 
     (out / '404.html').write_text(not_found(), encoding='utf-8')
     (out / 'CNAME').write_text(SITE.split('//')[1] + '\n', encoding='utf-8')
