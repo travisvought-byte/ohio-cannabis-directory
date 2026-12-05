@@ -32,7 +32,7 @@ from validate_permissions import evidence_level
 
 import hemp_federal  # federal hemp rules page and the line on every state page (November 30, 2026)
 import state_hemp  # each state's own hemp THC rules: a section on every state page and the table on hemp.html (November 30, 2026)
-import audience_guides  # guides for veterans, gun owners and parents, and the line on every state page (November 30, 2026)
+import audience_guides  # guides for veterans, gun owners, parents and cannabis workers buying a home, and the line on every state page (November 30, 2026)
 import city_guides  # visitor guides for Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo and Akron, plus the visiting.html hub (November 27, 2026)
 
 ROOT = Path(__file__).resolve().parent
@@ -203,6 +203,7 @@ LOGO_ALT = 'The-Reefer.com logo: a pirate skull in a red bandana and eye patch o
 ICON_PATHS = {
     'scale': 'M12 3v18M6 21h12M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z',
     'bag': 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',
+    'home': 'M3 10.5 12 3l9 7.5V21H15v-6H9v6H3z',
     'sprout': 'M12 21v-9M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 12c0-4 3-7 7-7 0 4-3 7-7 7z',
     'plane': 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z',
     'record': 'M7 3h7l5 5v13H7zM14 3v5h5M10 14.5l2 2 4-4',
@@ -1012,7 +1013,7 @@ def shell(title, description, body, name, place, hero='', ld=None, css=''):
     family = ''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label, _, _ in FAMILY)
     foot = ('<footer class="site"><div class="wrap"><div class="cols">'
             '<nav aria-label="This site"><h2>This site</h2><ul><li><a href="index.html#map">Pick your state</a></li>'
-            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="../pillage/">Pillage the Reefer (a game)</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
+            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="../pillage/">Pillage the Reefer (a game)</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
             f'<nav aria-label="Our other sites"><h2>Our other sites</h2><ul>{family}</ul></nav>'
             '<nav aria-label="Corrections and data"><h2>Fix or reuse</h2><ul>'
             f'<li><a href="{esc(correction_url(place))}">Suggest a correction</a></li>'
@@ -2241,7 +2242,7 @@ def pages():
     # Federal hemp rules (owner direction, November 30, 2026): the national explainer every state page links.
     out[hemp_federal.NAME] = hemp_federal.page(sys.modules[__name__], load_landing()['national_pages'][hemp_federal.NAME], perm,
                                                {s['id']: s for s in json.loads((ROOT / 'data/knowledge.json').read_text(encoding='utf-8'))['sources']})
-    # Guides for veterans, gun owners and parents (owner direction, November 30, 2026): every state page and the help page link them.
+    # Guides for veterans, gun owners, parents (owner direction, November 30, 2026) and cannabis workers buying a home (December 5, 2026): every state page and the help page link them.
     out.update(audience_guides.pages(sys.modules[__name__], load_landing()['national_pages'], perm))
     import budtender_guide  # Budtender training guide (owner direction, November 28, 2026)
     out[budtender_guide.NAME] = budtender_guide.page(sys.modules[__name__], load_landing()['national_pages'][budtender_guide.NAME])
@@ -2273,7 +2274,7 @@ def main(out_dir=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, text in built.items():
         (out_dir / name).write_text(text, encoding='utf-8')
-    print(f'Built national/: {len(built)} pages (home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, guides for veterans, gun owners and parents, hash myths, Weed Santa, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub, law comparisons, 51 states, world section)')
+    print(f'Built national/: {len(built)} pages (home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, guides for veterans, gun owners, parents and cannabis workers buying a home, hash myths, Weed Santa, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub, law comparisons, 51 states, world section)')
 
 
 if __name__ == '__main__':

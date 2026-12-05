@@ -29,7 +29,15 @@ function browser(store, opts) {
   // every run, not a different voyage (and sometimes a sunk ship) each time the tests run.
   w.Math.random = dice(+(process.env.CUP_DICE || 7) + 500);
   for (const k in (store || {})) w.localStorage.setItem(k, store[k]);
-  for (const f of FILES) { w.eval(read(f)); if (f === 'data.js' && opts && opts.api) w.PILLAGE_DATA.CONTEST.api = opts.api; }
+  for (const f of FILES) {
+    w.eval(read(f));
+    if (f !== 'data.js') continue;
+    if (opts && opts.api) w.PILLAGE_DATA.CONTEST.api = opts.api;
+    // The pretend browser plays during the Cup. Once the Cup has closed the title screen rightly stops offering it, so
+    // the page's clock runs from the middle of the Cup's window, whatever day the tests run on.
+    const C = w.PILLAGE_DATA.CONTEST, realNow = w.Date.now.bind(w.Date), shift = (C.start + C.end) / 2 - realNow();
+    w.Date.now = () => realNow() + shift;
+  }
   let ts = 1000;
   const B = {w, dom, errors, P: w.__pillage, $: id => w.document.getElementById(id),
     frame(ms) { ts += ms; const cb = raf; raf = null; if (cb) cb(ts); },

@@ -22,12 +22,15 @@ def heading(key, title):
 # "More help made for you" (owner direction, November 28, 2026: guides link to each other by how visitors identify).
 # Each line names how a visitor may describe themselves and the free guide made for them.
 OHIO_VETERAN_GROW = 'https://ohioweed.org/veteran-grow.html'
+# December 5, 2026: cannabis workers and VA home loans, a guide on the-reefer.com (national/cannabis-home-loans.html).
+REEFER_HOME_LOANS = 'https://the-reefer.com/cannabis-home-loans.html'
 
 
 def made_for_you_section():
     items = []
     for key, who, name, url, what in made_for_you(ohio=True):
         extra = (f' Ohio veterans who grow: <a href="{OHIO_VETERAN_GROW}">classes and connections for veteran growers on OhioWeed</a>.'
+                 f' Work in Ohio cannabis and want a VA home loan: <a href="{REEFER_HOME_LOANS}">why lenders say no, what to do now and the bill that would change it</a>.'
                  if key == 'vets' else '')
         items.append(f'<li><strong>{html.escape(who)}:</strong> <a href="{html.escape(url, quote=True)}">{html.escape(name, quote=False)}</a>. '
                      f'{html.escape(what, quote=False)}{extra}</li>')
