@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 import build_national as nat
+import puffin
 from permissions_page import chip
 from site_visuals import KNOWLEDGE_ICONS, icon as knowledge_icon
 
@@ -498,6 +499,11 @@ def learn_page():
         for it in s['items']:
             body.append(f'<div class="card" id="{nat.esc(s["id"])}-{nat.esc(it["id"])}"><h3>{nat.esc(it["title"])}</h3>'
                         f'<p>{nat.esc(it["text"])} {mark(it.get("sources", []))}</p></div>')
+        if s['id'] == 'labels':
+            # Puffin's nose test, right after reading a label (owner's request, December 5, 2026: "Both spots").
+            body.append(puffin.nose_test_box())
+    if not any(s['id'] == 'labels' for s in secs):
+        body.append(puffin.nose_test_box())
     body.append('<p>More: <a href="hemp.html">federal hemp rules: what changes December 11, 2026</a> · <a href="hash-myths.html">hash myths, busted</a> · <a href="budtender-guide.html">budtender training guide</a> · <a href="heritage.html">where weed comes from</a> · <a href="world.html">laws around the world</a> · '
                 '<a href="https://ohioweed.org/knowledge.html">the Ohio guide, with Ohio\'s hemp rules</a></p>')
     body.append('<h2 id="sources">Sources</h2><ol class="sources">' + ''.join(
@@ -506,7 +512,7 @@ def learn_page():
     return nat.shell('Cannabis 101: words, products, labels and safer use',
                      'THC, CBD, terpenes, flower, edibles, vapes, kief, hash, rosin, lab reports and safer use, explained in plain language with sources.',
                      ''.join(body), 'learn.html', 'Cannabis 101',
-                     ld=[nat.breadcrumbs([('Home', '')], 'learn.html', 'Cannabis 101')], css=nat.ICON_HEAD_CSS)
+                     ld=[nat.breadcrumbs([('Home', '')], 'learn.html', 'Cannabis 101')], css=nat.ICON_HEAD_CSS + puffin.NOSE_TEST_CSS)
 
 
 def heritage_scene():
