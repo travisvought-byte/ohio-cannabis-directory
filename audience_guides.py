@@ -1,17 +1,23 @@
-"""Guides by who you are: veterans, gun owners and parents (national/cannabis-veterans.html, cannabis-guns.html,
-cannabis-parents.html on the-reefer.com).
+"""Guides by who you are: veterans, gun owners, parents and cannabis workers buying a home (national/cannabis-veterans.html,
+cannabis-guns.html, cannabis-parents.html, cannabis-home-loans.html on the-reefer.com).
 
 Owner direction, November 30, 2026: a gap review found the cannabis site had almost nothing for veterans, gun owners,
 or parents facing CPS or custody questions. Each page states only what the official page says (VA, OPM, ODNI, ATF, the
 Federal Register, the Supreme Court, CDC, Poison Control, the Child Welfare Information Gateway), with a numbered
 Sources list and the date each was read. Canonical data: data/audience-guides.json.
 
+Owner direction, December 5, 2026: a veteran who worked in Ohio cannabis retail could not use a VA loan because lenders
+would not count the pay. cannabis-home-loans.html puts in one place why lenders say no, what a worker can do now, and the
+federal bill section that would change it. Lender rules are not published by any agency, so that guide also cites
+lenders' own pages and news reports, each labeled as such in the Sources list (kinds 'lender' and 'secondary'), and
+carries its own check date (as_of on the guide).
+
 The federal scheduling status is never restated here. The veterans and gun owners pages show the "federal-schedule"
 item from data/state-permissions.json word for word, with that item's own sources, so they always match the federal
 law card on the help and compare pages.
 
 Built through build_national.pages(), so the pages share the national shell (navigation, footer, visit counter).
-Every state page carries one line linking all three from its law section (state_line), and the help page lists them
+Every state page carries one line linking every guide from its law section (state_line), and the help page lists them
 (help_section). No banner at the top of any page.
 """
 import json
@@ -21,7 +27,8 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data/audience-guides.json'
 FEDERAL_ITEM = 'federal-schedule'  # the federal law card in data/state-permissions.json
 
-KIND = {'primary': 'primary source', 'federal-card': 'source of the federal law card'}
+KIND = {'primary': 'primary source', 'federal-card': 'source of the federal law card',
+        'secondary': 'secondary source (news report or summary)', 'lender': 'lender’s own page'}
 STATUS = {'ok': '✓', 'out': '✕', 'check': '!'}  # a symbol beside every verdict, so none rests on color alone
 
 CSS = ('.agsum{display:flex;gap:14px;align-items:flex-start}.agsum .hi2{flex:none}'
@@ -55,7 +62,7 @@ def names():
 
 
 def state_line(nat):
-    """The one line every state page carries in its law section (not a banner): plain links to the three guides."""
+    """The one line every state page carries in its law section (not a banner): plain links to every guide."""
     d = load()
     links = ' · '.join(f'<a href="{nat.esc(g["name"])}">{nat.esc(g["short"])}</a>' for g in d['guides'])
     return (f'<p class="agline" data-audience><span class="qi" aria-hidden="true" style="display:inline-grid;vertical-align:-6px;margin-right:6px;'
@@ -69,8 +76,8 @@ def help_section(nat, heading_id='guides-for-you'):
     cards = ''.join(
         f'<li><a href="{nat.esc(g["name"])}"><span class="hi2">{nat.icon(g["icon"])}</span><strong>{nat.esc(g["short"])}</strong>'
         f'<span class="d">{nat.esc(g["blurb"])}</span></a></li>' for g in d['guides'])
-    return (f'<h2 id="{heading_id}" class="ih"><span class="hi">{nat.icon("people")}</span>Guides for veterans, gun owners and parents</h2>'
-            '<p>Federal rules and official health guidance for people whose cannabis questions come with more at stake.</p>'
+    return (f'<h2 id="{heading_id}" class="ih"><span class="hi">{nat.icon("people")}</span>Guides for veterans, gun owners, parents and cannabis workers</h2>'
+            '<p>Federal rules, official guidance and lender rules for people whose cannabis questions come with more at stake.</p>'
             f'<ul class="agnext">{cards}</ul>')
 
 
@@ -150,7 +157,8 @@ def page(nat, guide, landing, perm, data=None):
     others = ' · '.join(f'<a href="{esc(g["name"])}">{esc(g["short"])}</a>' for g in d['guides'] if g['name'] != guide['name'])
     body.append(nat.icon_heading(2, 'more', 'More help', 'link') + f'<ul class="agnext">{more}</ul>'
                 + f'<p>Other guides: {others} · <a href="help.html">help by need</a> · <a href="hemp.html">federal hemp rules</a></p>')
-    body.append(f'<p class="muted">Checked {esc(nat.long_date(d["as_of"]))} against each official page. {esc(guide["footnote"])}</p>')
+    checked = guide.get('checked_note', 'against each official page.')
+    body.append(f'<p class="muted">Checked {esc(nat.long_date(guide.get("as_of", d["as_of"])))} {esc(checked)} {esc(guide["footnote"])}</p>')
     body.append('<h2 id="sources">Sources</h2><ol class="sources">' + ''.join(
         f'<li id="agsrc-{n}"><a href="{esc(srcs[sid]["url"])}" target="_blank" rel="noopener">{esc(srcs[sid]["title"])}</a> · '
         f'{esc(srcs[sid]["publisher"])} · {KIND[srcs[sid]["kind"]]} · checked {esc(nat.long_date(srcs[sid]["checked"]))}</li>'

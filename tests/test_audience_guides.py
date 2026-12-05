@@ -1,7 +1,8 @@
-"""Guides for veterans, gun owners and parents (owner direction, November 30, 2026): each page exists once, cites only
-official sources with a check date, shows the federal law card word for word instead of restating the scheduling
-status, links the sister guides it should, carries no banner at the top, and every state page and the help page link
-all three."""
+"""Guides for veterans, gun owners and parents (owner direction, November 30, 2026) and for cannabis workers buying a
+home (owner direction, December 5, 2026): each page exists once, cites dated sources (official ones, plus labeled lender
+pages and news reports on the home loans guide), shows the federal law card word for word instead of restating the
+scheduling status, links the sister guides it should, carries no banner at the top, and every state page and the help
+page link every guide."""
 import json
 import re
 import sys
@@ -19,11 +20,16 @@ DATA = json.loads((ROOT / 'data/audience-guides.json').read_text(encoding='utf-8
 PAGES = build_national.pages()
 GUIDES = {g['name']: g for g in DATA['guides']}
 OFFICIAL = ('va.gov', 'opm.gov', 'dni.gov', 'atf.gov', 'federalregister.gov', 'govinfo.gov', 'supremecourt.gov', 'cdc.gov',
-            'poison.org', 'childwelfare.gov')
+            'poison.org', 'childwelfare.gov', 'fanniemae.com', 'house.gov', 'senate.gov', 'ohio.gov')
+# Lender rules are published by lenders, not agencies, so only the home loans guide may cite lender pages and news
+# reports, and each is labeled with its kind in the Sources list.
+LABELED = {'secondary': 'secondary source (news report or summary)', 'lender': 'lender’s own page'}
+LABELED_OK_ON = {'cannabis-home-loans.html'}
 SISTER = {
     'cannabis-veterans.html': ('https://guide.vethomeguard.org/', 'https://guide.vethomeguard.org/va-claims-appeals.html'),
     'cannabis-guns.html': (),
     'cannabis-parents.html': ('https://abuseofoffice.org/family-court/', 'https://www.yogamomtalk.com/'),
+    'cannabis-home-loans.html': ('https://ohioweed.org/advocacy.html', 'https://guide.vethomeguard.org/'),
 }
 
 
@@ -32,7 +38,7 @@ def main_part(text):
 
 
 class AudienceGuidesTest(unittest.TestCase):
-    def test_three_pages_with_one_h1_and_numbered_sources(self):
+    def test_each_page_has_one_h1_and_numbered_sources(self):
         self.assertEqual(sorted(GUIDES), sorted(SISTER))
         for name in GUIDES:
             self.assertIn(name, PAGES)
@@ -42,16 +48,26 @@ class AudienceGuidesTest(unittest.TestCase):
             self.assertTrue(listed, name)
             self.assertEqual(set(re.findall(r'href="#agsrc-(\d+)"', text)), listed, name)
             self.assertIn('id="sources"', text)
-            self.assertIn('checked November 30, 2026', text)
+            as_of = GUIDES[name].get('as_of', DATA['as_of'])
+            self.assertIn(f'Checked {build_national.long_date(as_of)} ', text, name)
 
     def test_sources_are_official_dated_and_each_one_is_cited(self):
         cited = ''.join(PAGES[n] for n in GUIDES)
+        cited_by = {n: {sid for sec in g['sections'] for part in sec.get('items', []) + [sec[k] for k in ('note',) if k in sec]
+                        for sid in part['source_ids']} | set(g['answer']['source_ids']) for n, g in GUIDES.items()}
         for s in DATA['sources']:
-            self.assertEqual(s['kind'], 'primary', s['id'])
-            self.assertEqual(s['checked'], '2026-11-30', s['id'])
-            host = re.match(r'https://([^/]+)/', s['url']).group(1)
-            self.assertTrue(any(host == d or host.endswith('.' + d) for d in OFFICIAL), f'{s["id"]}: {host} is not an official source')
+            pages = {n for n, ids in cited_by.items() if s['id'] in ids}
+            self.assertTrue(pages, f'{s["id"]} is never cited')
+            self.assertEqual({GUIDES[n].get('as_of', DATA['as_of']) for n in pages}, {s['checked']}, s['id'])
             self.assertIn(build_national.esc(s['url']), cited, f'{s["id"]} is never cited')
+            if s['kind'] == 'primary':
+                host = re.match(r'https://([^/]+)/', s['url']).group(1)
+                self.assertTrue(any(host == d or host.endswith('.' + d) for d in OFFICIAL), f'{s["id"]}: {host} is not an official source')
+            else:
+                self.assertIn(s['kind'], LABELED, s['id'])
+                self.assertLessEqual(pages, LABELED_OK_ON, f'{s["id"]}: only the home loans guide cites lender pages or news')
+                for n in pages:
+                    self.assertIn(f'{build_national.esc(s["publisher"])} · {build_national.esc(LABELED[s["kind"]])}', PAGES[n], s['id'])
 
     def test_every_cited_id_is_defined(self):
         ids = {s['id'] for s in DATA['sources']}
@@ -63,7 +79,7 @@ class AudienceGuidesTest(unittest.TestCase):
 
     def test_federal_status_is_the_federal_law_card_word_for_word(self):
         card = next(i for i in PERM['national'] if i['id'] == audience_guides.FEDERAL_ITEM)
-        for name in ('cannabis-veterans.html', 'cannabis-guns.html'):
+        for name in ('cannabis-veterans.html', 'cannabis-guns.html', 'cannabis-home-loans.html'):
             text = PAGES[name]
             self.assertEqual(text.count(f'data-federal="{card["id"]}"'), 1, name)
             self.assertIn(build_national.esc(card['text']), text, name)
@@ -82,6 +98,11 @@ class AudienceGuidesTest(unittest.TestCase):
         self.assertIn('June 18, 2026', guns)
         self.assertIn('href="tel:+18002221222"', parents)
         self.assertIn('1-800-222-1222', parents)
+        loans = PAGES['cannabis-home-loans.html']
+        self.assertIn('shall be considered in the same manner as any other legal income', loans)
+        for fact in ('S.4942', 'H.R.9471', 'Certificate of Eligibility', 'not endorsements', 'It has not passed.'):
+            self.assertIn(fact, loans)
+        self.assertIn('href="cannabis-home-loans.html"', vets)  # the veterans guide points to it
 
     def test_sister_sites_linked_and_no_banner_at_the_top(self):
         for name, links in SISTER.items():
@@ -98,7 +119,7 @@ class AudienceGuidesTest(unittest.TestCase):
                 if other != name:
                     self.assertIn(f'href="{other}"', text, f'{name} -> {other}')
 
-    def test_every_state_links_all_three_from_its_law_section(self):
+    def test_every_state_links_every_guide_from_its_law_section(self):
         for state in PERM['jurisdictions'].values():
             page = build_national.slug(state) + '.html'
             text = PAGES[page]
