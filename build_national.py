@@ -33,6 +33,7 @@ from validate_permissions import evidence_level
 import hemp_federal  # federal hemp rules page and the line on every state page (November 30, 2026)
 import state_hemp  # each state's own hemp THC rules: a section on every state page and the table on hemp.html (November 30, 2026)
 import audience_guides  # guides for veterans, gun owners, parents and cannabis workers buying a home, and the line on every state page (November 30, 2026)
+import puffin  # Puffin, the ship's cargo tester: lookout on the home page ship and the nose test box on Cannabis 101 (owner's request, December 5, 2026)
 import city_guides  # visitor guides for Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo and Akron, plus the visiting.html hub (November 27, 2026)
 
 ROOT = Path(__file__).resolve().parent
@@ -1891,7 +1892,7 @@ def ship_art():
     crew = '<g aria-hidden="true">' + sailor(285, False, 0, '#d0342c') + sailor(392, True, -4.6, '#2f7d4f') + '</g>'
     sail = 'fill="url(#sail)" stroke="#6f8791" stroke-width="1.6"'
     return (
-        f'<svg class="ship" viewBox="0 0 660 620" role="img" aria-label="{esc(LOGO_ALT)}, flying as a flag from the mast of a ship at sea under a full moon" xmlns="http://www.w3.org/2000/svg">'
+        f'<svg class="ship" viewBox="0 0 660 620" role="img" aria-label="{esc(LOGO_ALT)}, flying as a flag from the mast of a ship at sea under a full moon, with Puffin, the ship’s cargo tester, keeping lookout on the bow" xmlns="http://www.w3.org/2000/svg">'
         '<defs><radialGradient id="sky" cx="22%" cy="24%" r="95%"><stop offset="0" stop-color="#1c4a5c"/><stop offset=".45" stop-color="#0c2531"/><stop offset="1" stop-color="#04090d"/></radialGradient>'
         '<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>'
         '<linearGradient id="sail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46565e"/><stop offset="1" stop-color="#141b1f"/></linearGradient>'
@@ -1914,7 +1915,9 @@ def ship_art():
         '<path d="M412 322H512Q530 366 518 406H404Q422 366 412 322Z"/><path d="M404 414H520Q540 452 528 486H396Q416 452 404 414Z"/>'
         '<path d="M470 300L628 408L474 446Q496 372 470 300Z"/></g>'
         '<g stroke="#000" stroke-width="1" opacity=".35" fill="none"><path d="M300 266Q318 318 296 368M360 266Q380 318 362 368M300 376Q322 432 296 482M362 376Q386 432 366 482"/></g>'
-        + crew +
+        + crew
+        # Puffin keeps lookout on the bow (puffin.py); his feet sit behind the hull's deck line
+        + puffin.on_ship() +
         # hull with stern castle, gun ports and lantern
         '<path d="M70 448H150V470H520L572 444L548 520Q470 560 330 560Q170 560 96 524Z" fill="url(#hull)" stroke="#000" stroke-width="2"/>'
         '<path d="M70 448H150V470H520L572 444" fill="none" stroke="#c9a24a" stroke-width="3" opacity=".7"/>'
