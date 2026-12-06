@@ -1,0 +1,27 @@
+# TEMPORARY: fetches official source pages for the hemp NE/SC research on this branch. Removed before the PR is ready.
+name: tmp fetch sources
+on:
+  push:
+    branches: [claude/hemp-ne-sc]
+    paths: [scratch-fetch/urls.txt]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/hemp-ne-sc
+      - name: Fetch
+        run: |
+          sudo apt-get install -y poppler-utils >/dev/null 2>&1 || true
+          mkdir -p scratch-fetch/out
+          python3 scratch-fetch/fetch.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add scratch-fetch/out
+          git commit -m "tmp: fetched source text" || exit 0
+          git push
