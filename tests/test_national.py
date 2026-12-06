@@ -109,6 +109,18 @@ class NationalPagesTest(unittest.TestCase):
             listed = {int(n) for n in re.findall(r'id="source-(\d+)"', text)}
             self.assertEqual(cited, listed, name)
 
+    def test_support_groups_are_linked_from_local_help_and_the_help_page(self):
+        # Earth Rules' finder: one link per state page, inside the local help section (not a banner), to that state's page.
+        for code, name in PERM['jurisdictions'].items():
+            text = PAGES[build_national.slug(name) + '.html']
+            url = f'https://earthrules.org/help-groups/{build_national.slug(name)}.html'
+            self.assertEqual(text.count('earthrules.org/help-groups'), 1, name)
+            start = text.index('<h2 id="directory">')
+            self.assertIn(f'href="{url}"', text[start:text.index('<h2', start + 1)], name)
+        help_page = PAGES['help.html']
+        start = help_page.index('id="health-and-safety"')
+        self.assertIn('href="https://earthrules.org/help-groups.html#drugs"', help_page[start:help_page.index('<h2', start)])
+
     def test_pathway_levels_come_only_from_the_scorecard(self):
         for code, name in PERM['jurisdictions'].items():
             text = PAGES[build_national.slug(name) + '.html']
