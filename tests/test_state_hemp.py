@@ -87,6 +87,11 @@ class StateHempPagesTest(unittest.TestCase):
         self.assertIn('<label for="hs-filter">', text)
         self.assertIn('<label for="hs-search">', text)
         self.assertIn('aria-live="polite"', text)
+        unconfirmed = sum(1 for r in DATA['states'].values() if r['status'] == 'not-confirmed')
+        if unconfirmed:
+            self.assertIn(f'{51 - unconfirmed} of 51 are confirmed so far', text)
+        else:
+            self.assertIn('All 51 are confirmed from an official source.', text)
         for name in PERM['jurisdictions'].values():
             self.assertIn(f'href="{build_national.slug(name)}.html#hemp-rules"', table)
         # heading order: the table section is an h2 under the page's single h1
