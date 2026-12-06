@@ -1098,6 +1098,29 @@ def law_section(perm, code, state_answers, cites, sources):
     return ''.join(out)
 
 
+# Earth Rules' support group finder (owner direction, December 6, 2026): AA, NA, Marijuana Anonymous, SMART Recovery,
+# Al-Anon, NAMI, gambling and grief groups, with one page per state and DC named by the state's full name
+# (help-groups/<slug>.html) and a hub whose #drugs section lists NA and Marijuana Anonymous. Offered as help for anyone
+# who wants it: one line in each state's local help section and one on the help page, never a banner or a warning.
+# Earth Rules is a sister guide (directory_brand.GUIDES), so it is linked the way the other sister guides are.
+HELP_GROUPS = 'https://earthrules.org/help-groups'
+
+
+def support_groups_line(code, name):
+    """The one line in a state's local help section that sends visitors to that state's support group finder."""
+    place = 'the District of Columbia' if code == 'DC' else name
+    return (f'<p data-support-groups><a href="{HELP_GROUPS}/{slug(name)}.html">Support groups in {esc(place)}</a>: '
+            'NA, Marijuana Anonymous, SMART Recovery, AA, Al-Anon and more, for anyone who wants one. '
+            'Listed by Earth Rules, a free sister guide.</p>')
+
+
+def support_groups_hub():
+    """The help page's line, under Health and safety, to the finder's list of groups about drugs and cannabis."""
+    return (f'<p data-support-groups><a href="{HELP_GROUPS}.html#drugs">Find a support group</a>: Narcotics Anonymous, Marijuana Anonymous, '
+            'SMART Recovery and more, for anyone who wants one. Earth Rules, a free sister guide, also lists AA, Al-Anon, NAMI, '
+            'gambling and grief groups, with a page for every state.</p>')
+
+
 def pathway_section(code, name, pathways, card, pack):
     out = [f'<h2 id="directory">Directory and local help in {esc(name)}</h2>']
     if card:
@@ -1107,6 +1130,7 @@ def pathway_section(code, name, pathways, card, pack):
         out.append(f'<p>The {esc(name)} directory has not been started. Ohio is the template: these are the seven parts every state guide is built toward. '
                    '“Not started” means no records have been reviewed yet, not that help does not exist. '
                    '<a href="help.html">National resources that cover every state</a> are available now.</p>')
+    out.append(support_groups_line(code, name))
     for p in pathways:
         row = (card or {}).get('pathways', {}).get(p['id'])
         if row:
@@ -1502,6 +1526,8 @@ def help_page(perm, sources):
         for i in (i for i in perm['national'] if i['need'] == need):
             body.append(f'<article class="card" data-national="{esc(i["id"])}"><h3><a href="{esc(i["url"])}" target="_blank" rel="noopener">{esc(i["title"])}</a></h3>'
                         f'<p>{esc(i["text"])}</p><p class="muted">Checked {long_date(i["reviewed_on"])} {cites.mark(i["source_ids"])}</p></article>')
+        if need == 'Health and safety':
+            body.append(support_groups_hub())
     body.append(audience_guides.help_section(sys.modules[__name__]))  # owner direction, November 30, 2026
     body.append(made_for_you_section(f'<h2 id="made-for-you" class="ih"><span class="hi">{icon("people")}</span>More help made for you</h2>'))
     body.append(cites.render())
