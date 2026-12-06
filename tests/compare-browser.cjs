@@ -51,7 +51,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.equal(await row('adult-use').locator('.level').textContent(),P.levels[P.answers.TX['adult-use'].level],'each answer names its evidence level');
   const compiled=Object.keys(P.answers).flatMap(s=>Object.keys(P.answers[s]).filter(q=>P.answers[s][q].level==='compilation').map(q=>[s,q]))[0];
   if(compiled){await page.selectOption('#perm-state',compiled[0]);assert.match(await row(compiled[1]).locator('.level').textContent(),/National compilation/,'compilation answers are labeled');await page.selectOption('#perm-state','TX');}
-  assert(!P.answers.TX.employment,'Texas employment is still unreviewed');assert.match(await row('employment').textContent(),/Not yet reviewed/,'missing answers read as not yet reviewed');
+  assert.match(await row('employment').textContent(),/Not protected/,'Texas employment is answered from the Workforce Commission page');
+  assert(!P.answers.TN.employment,'Tennessee employment is still unreviewed');await page.selectOption('#perm-state','TN');assert.match(await row('employment').textContent(),/Not yet reviewed/,'missing answers read as not yet reviewed');await page.selectOption('#perm-state','TX');
   await page.selectOption('#perm-compare','OH');
   assert.equal(await row('home-grow').locator('.perm-cell').count(),2);
   assert.match(await page.locator('#perm-official').textContent(),/Texas official site: Compassionate Use Program/);
