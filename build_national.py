@@ -61,7 +61,7 @@ p{max-width:70ch}.muted{color:var(--soft);font-size:.95rem}.crumbs{font-size:.9r
 .hero{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--green) 0%,var(--green2) 100%);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:24px;padding-top:34px;padding-bottom:46px}
 .hero h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;margin:.25em 0 .35em;max-width:15ch}.hero p{color:#e2eee6;font-size:1.08rem;margin:.4em 0}
-.ahoy{background:var(--gold);color:#221c08}.ahoy p{max-width:none;margin:0;padding:10px 0;font-size:.98rem;line-height:1.45}.ahoy a{color:#221c08;font-weight:800;white-space:nowrap}.ahoy .flag{font-size:1.15rem}.hero .worldlink{margin:14px 0 0;font-weight:700}.hero .worldlink a{color:var(--gold)}.hero .gamecard{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding:14px 16px;background:rgba(0,0,0,.24);border:2px solid var(--gold);border-radius:16px;max-width:600px}.hero .gamecard .gc-flag{font-size:2rem;line-height:1}.hero .gamecard p{margin:0}.hero .gamecard .gc-title{font-weight:800;color:#fff;font-size:1.08rem}.hero .gamecard .gc-sub{color:#e2eee6;font-size:.95rem;margin-top:2px}.hero .gamecard .gc-go{margin-left:auto;flex:none;background:var(--gold);color:#221c08;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.hero .gamecard .gc-go:hover,.hero .gamecard .gc-go:focus-visible{background:#f3cb63}header.site nav a.play{color:var(--gold);opacity:1;font-weight:800}.hero .eyebrow{color:var(--gold);font-size:.82rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.ahoy{background:var(--gold);color:#221c08}.ahoy p{max-width:none;margin:0;padding:10px 0;font-size:.98rem;line-height:1.45}.ahoy a{color:#221c08;font-weight:800;white-space:nowrap}.ahoy .flag{font-size:1.15rem}.hero .worldlink{margin:14px 0 0;font-weight:700}.hero .worldlink a{color:var(--gold)}.hero .gamecard{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding:14px 16px;background:rgba(0,0,0,.24);border:2px solid var(--gold);border-radius:16px;max-width:600px}.hero .gamecard .gc-flag{font-size:2rem;line-height:1}.hero .gamecard p{margin:0}.hero .gamecard .gc-title{font-weight:800;color:#fff;font-size:1.08rem}.hero .gamecard .gc-sub{color:#e2eee6;font-size:.95rem;margin-top:2px}.hero .gamecard .gc-go{margin-left:auto;flex:none;background:var(--gold);color:#221c08;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.hero .gamecard .gc-go:hover,.hero .gamecard .gc-go:focus-visible{background:#f3cb63}.hero .eyebrow{color:var(--gold);font-size:.82rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
 .hero .art .shipbox{position:relative;max-width:520px;margin:0 auto}.hero .art .ship{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 18px 38px rgba(0,0,0,.45)}
 .ship .vessel{transform-origin:330px 540px;animation:bob 7s ease-in-out infinite}.ship .flag{filter:drop-shadow(0 0 7px rgba(150,225,235,.55)) drop-shadow(0 0 1px rgba(220,245,250,.9));transform-origin:330px 140px;animation:fly 3.2s ease-in-out infinite}.ship .swell{animation:swell 6s ease-in-out infinite}
 .ship .sailor{transform-box:fill-box;transform-origin:50% 100%;animation:cough 9s ease-in-out infinite}.ship .ember{fill:#ff7a1a;animation:ember 9s linear infinite}
@@ -1009,12 +1009,12 @@ def shell(title, description, body, name, place, hero='', ld=None, css=''):
     top = (f'<header class="site"><div class="wrap"><a class="brand" href="index.html" aria-label="{esc(SITE_NAME)} home"><img src="{ASSETS}mark-96.png" alt="" width="40" height="40"><span>{esc(SITE_NAME)}</span></a>'
            '<nav aria-label="Primary"><a href="index.html#map">Your state</a><a href="medical.html">Medical cards</a><a href="index.html#compare">Compare laws</a>'
            '<a href="world.html">World</a><a href="learn.html">101</a><a href="help.html">Get help</a><a href="about.html">About</a>'
-           # Owner's request, November 26, 2026 (round 4): make the pirate game easy to find from every page.
-           '<a class="play" href="../pillage/"><span aria-hidden="true">🏴‍☠️</span> Play our game</a></nav></div></header>')
+           # Pillage the Reefer and its Silver Cup were retired December 5, 2026 (owner direction): no game link in the menu.
+           '</nav></div></header>')
     family = ''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label, _, _ in FAMILY)
     foot = ('<footer class="site"><div class="wrap"><div class="cols">'
             '<nav aria-label="This site"><h2>This site</h2><ul><li><a href="index.html#map">Pick your state</a></li>'
-            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="../pillage/">Pillage the Reefer (a game)</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
+            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
             f'<nav aria-label="Our other sites"><h2>Our other sites</h2><ul>{family}</ul></nav>'
             '<nav aria-label="Corrections and data"><h2>Fix or reuse</h2><ul>'
             f'<li><a href="{esc(correction_url(place))}">Suggest a correction</a></li>'
@@ -1679,7 +1679,7 @@ def about_page(perm, score, directory, answers):
                  ''.join(body), 'about.html', 'the site', ld=[breadcrumbs([('Home', '')], 'about.html', 'About')], css=ICON_HEAD_CSS)
 
 
-PRIVACY_UPDATED = '2026-11-26'
+PRIVACY_UPDATED = '2026-12-05'
 PRIVACY_STATEMENT = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
 
 
@@ -1689,7 +1689,7 @@ def privacy_page():
     contact = 'mailto:' + EMAIL + '?' + urlencode({'subject': f'{SITE_NAME}: privacy question'}, quote_via=quote)
     body = ['<p class="crumbs"><a href="index.html">Home</a> › Privacy</p>', '<h1>Privacy</h1>',
             f'<p class="muted">Last updated {long_date(PRIVACY_UPDATED)}.</p>',
-            f'<p class="lede">{esc(SITE_NAME)} does not ask who you are, apart from the optional prize contest in its game. It counts visits without cookies, keeps nothing you type, '
+            f'<p class="lede">{esc(SITE_NAME)} does not ask who you are. It counts visits without cookies, keeps nothing you type, '
             'shares nothing about you with sponsors and sells no personal information.</p>',
             '<ul class="stats" aria-label="In short">' + ''.join(f'<li><span class="si" aria-hidden="true">{icon(n)}</span><span class="l">{t}</span></li>' for n, t in (
                 ('chart', 'Visits counted without cookies'), ('lock', 'Nothing you type is kept'), ('tag', 'Nothing about you shared with sponsors'),
@@ -1719,16 +1719,6 @@ def privacy_page():
             '<p>Sponsored spots are labeled “Sponsored” and link to the sponsor’s own site. Their pictures are served from this site, so seeing a spot '
             'does not contact the sponsor. Once you follow a sponsor’s link, that site’s privacy rules apply. This site does not share visitor '
             'information with sponsors. See <a href="partners.html#sponsor">how sponsoring works</a>.</p>',
-            icon_heading(2, 'game', 'The game and its Silver Cup', 'star') + ''
-            '<p>Pillage the Reefer saves your voyage in your browser, on your device. Nothing about a regular voyage is sent to this site. '
-            'If you enter the Silver Cup, the game’s prize contest, it sends your captain name, your crew or business name and your email to the '
-            'Cup’s server, which runs on Cloudflare, along with the recorded moves of your Cup runs, so each run can be replayed and checked and the '
-            'winners reached. Captain names, crews and scores are shown on the public contest boards. Emails are never shown or shared, are used only '
-            'to contact you about the Cup, and are wiped 60 days after it closes, by February 3, 2027. To limit how many runs one network starts, the '
-            'server keeps a scrambled form of your IP address that changes every day, and drops it the next day.</p>'
-            '<p>While you sail a Cup run with live captains on, as they are unless you turn them off in the game’s Settings, the server passes your '
-            'ship’s position, captain name and crew to the other Cup players sailing, and keeps none of it. Like any web host, Cloudflare sees your IP '
-            'address when the game talks to the Cup’s server. See the <a href="../pillage/contest-rules.html#privacy">contest rules</a>.</p>',
             icon_heading(2, 'other-sites', 'Links to other sites', 'link') + ''
             '<p>Answers link to state agencies, laws and organizations, and to our other sites. Each has its own privacy rules once you are there.</p>',
             icon_heading(2, 'audience', 'Who this site is for', 'people') + ''
@@ -1978,8 +1968,8 @@ def show_bar(directory, today=None):
             'if(t>b.getAttribute("data-ends"))b.remove()})();</script>')
 
 
-# Owner direction, November 26, 2026: the home page felt disjointed. It now opens on three clear ways in (your state,
-# the game, the MJBizCon planner while the show is ahead), then a real education section, then the rest. The
+# Owner direction, November 26, 2026: the home page felt disjointed. It now opens on clear ways in (your state,
+# medical cards since the game was retired December 5, 2026, the MJBizCon planner while the show is ahead), then a real education section, then the rest. The
 # "set sail" announcement and the separate MJBizCon bar were folded into this.
 EDU_FILE = ROOT / 'data/home-education.json'
 NATIONAL_GUIDES = [('Leafly', 'https://www.leafly.com/strains', 'Strain library and reviews'),
@@ -1987,23 +1977,6 @@ NATIONAL_GUIDES = [('Leafly', 'https://www.leafly.com/strains', 'Strain library 
                    ('Weedmaps Learn', 'https://weedmaps.com/learn', 'Plain guides to products and terms'),
                    ('NORML', 'https://norml.org/laws/', 'Laws and penalties in every state'),
                    ('Marijuana Policy Project', 'https://www.mpp.org/states/', 'Where each state’s laws and bills stand')]
-
-
-# The Silver Cup, the game's prize contest for MJBizCon week (owner direction, November 26, 2026). Times are UTC:
-# it opens at 12:00 AM Pacific on December 1 and closes at the end of December 4, Pacific.
-SILVER_CUP_END = datetime(2026, 12, 5, 8, tzinfo=timezone.utc)
-
-
-def silver_cup_banner(now=None):
-    """A one-line banner under the home page's title while the Silver Cup is ahead or on. After the close it is left out
-    of the build, and a small script removes it from a page built earlier."""
-    if (now or datetime.now(timezone.utc)) >= SILVER_CUP_END:
-        return ''
-    return ('<p class="cup-banner" id="cup-banner" data-ends="' + SILVER_CUP_END.strftime('%Y-%m-%dT%H:%M:%SZ') + '">'
-            '<a href="../pillage/contest.html" data-track="home:silver-cup"><span aria-hidden="true">🏆</span> '
-            'Win silver in our pirate game: the Silver Cup, December 1 to 4</a></p>'
-            '<script>(function(){var b=document.getElementById("cup-banner");'
-            'if(b&&Date.now()>=Date.parse(b.getAttribute("data-ends")))b.remove()})();</script>')
 
 
 def mjbizcon_card(directory, today=None):
@@ -2099,7 +2072,7 @@ def home_page(perm, score, directory, answers, sources, sponsors=()):
             '<p class="eyebrow">Free · All 50 states and DC · Every answer sourced</p>'
             '<h1 id="hero-title">Cannabis answers for your state, in plain language.</h1>'
             '<p>What’s legal, where to buy, how to clear a record and where to get help, with a link to the law or agency behind every answer.</p>'
-            + silver_cup_banner() + '</div>'
+            '</div>'
             f'<div class="art"><div class="shipbox">{ship_art()}{joke_bubble(jokes)}</div></div></div></section>')
     # Three ways in, big and side by side, right under the title.
     paths = ('<section class="paths-wrap" aria-label="Start here"><ul class="paths">'
@@ -2108,9 +2081,9 @@ def home_page(perm, score, directory, answers, sources, sponsors=()):
              '<form class="pick" id="pick"><label for="state-jump">Pick your state</label><div class="row">'
              f'<select id="state-jump" name="state"><option value="">Choose a state</option>{jump}</select><button type="submit">Go</button></div></form>'
              '<a class="alt" href="#map">Or tap it on the map</a> <a class="alt" href="world.html">Outside the US?</a></li>'
-             '<li class="path game"><span class="pi" aria-hidden="true">🏴‍☠️</span><h2>Pillage the Reefer</h2>'
-             '<p>Our free pirate game. Run weed between Caribbean ports, dodge the law and fight pirates. Plays on your phone, no sign-up.</p>'
-             '<a class="go" href="../pillage/" data-track="home:game">Play the game</a></li>'
+             '<li class="path med"><span class="pi" aria-hidden="true">' + icon('card') + '</span><h2>Medical cards</h2>'
+             '<p>Who qualifies for a medical cannabis card in each state, the steps, what it costs and the rules for visiting patients.</p>'
+             '<a class="go" href="medical.html" data-track="home:medical">How to get a card</a></li>'
              + mjbizcon_card(directory) + '</ul></section>')
 
     joke = (jokes_data(jokes) + JOKE_SCRIPT) if jokes else ''
@@ -2182,15 +2155,15 @@ HOME_CSS = """
 .paths-wrap{background:linear-gradient(180deg,var(--green2) 0,var(--green2) 70px,var(--bg) 70px)}
 .paths{list-style:none;margin:0 auto;padding:0 20px;max-width:1080px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .path{position:relative;background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px 20px;box-shadow:0 10px 28px rgba(0,0,0,.16);border-top:6px solid var(--green2);display:flex;flex-direction:column;gap:6px}
-.path.game{border-top-color:#b4513a}.path.biz{border-top-color:var(--gold)}
+.path.biz{border-top-color:var(--gold)}
 .path h2{margin:0;font-size:1.5rem}.path p{margin:0}.path .pi{font-size:2rem;line-height:1;width:44px;height:44px;display:grid;place-items:center}.path .pi svg{width:36px;height:36px}
 .path .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--green);color:#fff;font-weight:800;font-size:1.1rem;text-decoration:none}
-.path.game .go{background:#8f3a26}.path.biz .go{background:var(--gold);color:#221c08}
+.path.biz .go{background:var(--gold);color:#221c08}
 .path .go:hover,.path .go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .path .alt{font-weight:700;min-height:44px;display:inline-flex;align-items:center;margin-right:14px}
 .path .pick{margin:6px 0 0;padding:0;box-shadow:none;max-width:none}.path .pick select{min-height:52px;font-size:1.1rem}
-.cup-banner{margin:14px 0 0}.cup-banner a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--gold);color:#221c08;font-weight:800;text-decoration:none}
-.cup-banner a:hover,.cup-banner a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+
 .edu .lede{font-size:1.15rem}
 .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .edu-col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 20px 16px}
