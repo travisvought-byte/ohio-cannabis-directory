@@ -38,10 +38,13 @@ for url in [u.strip() for u in (HERE / 'urls.txt').read_text().splitlines() if u
                 for pg in pages: pg.unlink()
             (OUT / f'{name}.pdf').unlink()
         else:
-            p = P(); p.feed(body.decode('utf-8', 'replace'))
+            raw = body.decode('utf-8', 'replace')
+            p = P(); p.feed(raw)
             txt = re.sub(r'\n\s*\n+', '\n\n', ''.join(p.text))
             links = sorted(set(urllib.parse.urljoin(url, l) for l in p.links))
             txt += '\n\n=== LINKS ===\n' + '\n'.join(links)
+            txt += '\n\n=== VERSION REFS ===\n' + '\n'.join(sorted(set(re.findall(r'[\w./-]*C\d+[A-Za-z]?-[\w.-]+_\d{16}[\w./]*', raw))))
+            txt += '\n\n=== SCRIPT SRC ===\n' + '\n'.join(sorted(set(re.findall(r'<script[^>]+src="([^"]+)"', raw))))
         (OUT / f'{name}.txt').write_text('\n'.join(log) + '\n\n' + txt)
     except Exception as e:
         log.append(f'ERROR: {e!r}')
