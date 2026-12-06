@@ -39,7 +39,9 @@ FORWARD = [
     'seeds.html', 'work-with-travis.html',
 ]
 # Folders with a hand-built page of their own, published as written and listed in the sitemap.
-EXTRA_FOLDERS = {'policy-weekend', 'pillage'}
+EXTRA_FOLDERS = {'policy-weekend'}
+# Pillage the Reefer and its Silver Cup were retired December 5, 2026 (owner direction): their old addresses forward home.
+RETIRED = ['pillage/index.html', 'pillage/contest.html', 'pillage/contest-rules.html']
 SKIP = {'.git', '.github', 'node_modules', '__pycache__', '_site', '.pytest_cache'}
 
 
@@ -89,6 +91,23 @@ def stub(url: str) -> str:
         '<h1>This page moved</h1>'
         f'<p>The guide now lives at <a href="{url}">{url}</a>. '
         'You should be sent there automatically.</p></body></html>\n'
+    )
+
+
+def retired(url: str) -> str:
+    """A forwarding page for a retired address, so old links and shares land on the home page instead of a dead end."""
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Pillage the Reefer has been retired</title>'
+        f'<link rel="canonical" href="{url}">'
+        f'<meta http-equiv="refresh" content="0; url={url}">'
+        '<meta name="robots" content="noindex,follow">'
+        '<style>body{font:16px/1.5 system-ui,sans-serif;margin:3rem auto;max-width:34rem;padding:0 1rem;color:#16221e}'
+        'a{color:#215b76}</style></head><body>'
+        '<h1>Pillage the Reefer has been retired</h1>'
+        f'<p>Our pirate game and its Silver Cup have ended. You should be sent to <a href="{url}">The Reefer’s home page</a> automatically.</p>'
+        '</body></html>\n'
     )
 
 
@@ -363,6 +382,9 @@ def build(out):
     home.write_text(add_homegrown(home.read_text(encoding='utf-8')), encoding='utf-8')
 
     (out / '404.html').write_text(not_found(), encoding='utf-8')
+    for name in RETIRED:
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        (out / name).write_text(retired(f'{SITE}/'), encoding='utf-8')
     (out / 'CNAME').write_text(SITE.split('//')[1] + '\n', encoding='utf-8')
 
     # Google Search Console ownership file (google<token>.html): published, never listed as a page.
@@ -371,7 +393,7 @@ def build(out):
     urls = [(f'{SITE}/' + ('' if n == 'index.html' else n), out / n) for n in real]
     # Stand-alone pages that live in their own folder (an event page) are listed too.
     urls += [(f'{SITE}/{p.parent.name}/', p) for p in sorted(out.glob('*/index.html')) if p.parent.name in EXTRA_FOLDERS]
-    # And their other pages, like the game's contest page and its rules.
+    # And their other pages.
     urls += [(f'{SITE}/{p.parent.name}/{p.name}', p) for p in sorted(out.glob('*/*.html')) if p.parent.name in EXTRA_FOLDERS and p.name != 'index.html']
     (out / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

@@ -77,7 +77,7 @@ class LasVegasPage(unittest.TestCase):
         end = date.fromisoformat(event['ends_on'])
         during = build(today=end)
         self.assertIn('id="mjbizcon-week"', during)
-        self.assertIn('href="../pillage/contest.html"', during)
+        self.assertNotIn('pillage', during)
         self.assertNotIn('id="mjbizcon-week"', build(today=date.fromordinal(end.toordinal() + 1)))
 
     def test_linked_from_nevada_home_and_mjbizcon_card(self):

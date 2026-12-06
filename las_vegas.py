@@ -22,8 +22,8 @@ def load():
     return json.loads(DATA.read_text(encoding='utf-8'))
 
 
-def show_box(nat, directory, contest, today=None):
-    """During MJBizCon week: the free planner and the Silver Cup. Left out of builds after the show; a small script
+def show_box(nat, directory, today=None):
+    """During MJBizCon week: the free planner. Left out of builds after the show; a small script
     removes it from a page built earlier once the show's last day has passed."""
     event = next((e for e in directory.get('events', []) if e['id'] == nat.MJBIZCON_EVENT_ID), None)
     if not event:
@@ -36,11 +36,9 @@ def show_box(nat, directory, contest, today=None):
     return (f'<aside class="lv-show" id="mjbizcon-week" data-ends="{end.isoformat()}" aria-labelledby="show-h">'
             f'<h2 id="show-h">{svg("calendar")}During MJBizCon week</h2>'
             f'<p>In town for <strong>{esc(event["name"])}</strong>, <time datetime="{start.isoformat()}">{esc(when)}</time>? '
-            'Our free Attendee Planner lists every exhibitor with booth numbers, every session with times and rooms, and after-hours events. '
-            f'And the <strong>Silver Cup</strong> runs the same days: the three best captains in our free pirate game win silver half dollars.</p>'
+            'Our free Attendee Planner lists every exhibitor with booth numbers, every session with times and rooms, and after-hours events.</p>'
             '<p class="go">'
-            f'<a class="cta" href="{esc(contest)}" data-track="las-vegas:silver-cup">See the Silver Cup</a>'
-            f'<a href="{esc(nat.MJBIZCON_PLANNER)}/copy" target="_blank" rel="noopener" data-track="las-vegas:planner-copy">Get the free planner</a>'
+            f'<a class="cta" href="{esc(nat.MJBIZCON_PLANNER)}/copy" target="_blank" rel="noopener" data-track="las-vegas:planner-copy">Get the free planner</a>'
             f'<a href="{esc(event["next_step_url"])}" target="_blank" rel="noopener" data-track="las-vegas:event">MJBizCon’s own site</a></p>'
             '</aside>'
             '<script>(function(){var b=document.getElementById("mjbizcon-week");if(!b)return;var d=new Date(),'
@@ -90,5 +88,5 @@ def mix_table(nat, d):
 
 def page(nat, landing, directory, today=None):
     d = load()
-    return render(nat, d, landing['intro'], PAGE, top=show_box(nat, directory, d['event']['contest'], today),
+    return render(nat, d, landing['intro'], PAGE, top=show_box(nat, directory, today),
                   after_section=mix_table(nat, d))
