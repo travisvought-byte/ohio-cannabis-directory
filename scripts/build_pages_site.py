@@ -239,7 +239,7 @@ SUMMIT_CARD = (
     '<p style="margin:0 0 .5em"><strong>Saturday and Sunday, January 16–17, 2027, 11 AM to 5 PM</strong> at the Crowne Plaza '
     'Columbus North-Worthington. Presented by Veteran Home Guardians with <a href="https://travisvought.com/">Travis Vought</a>, registered Libertarian.</p>'
     '<p style="margin:0 0 .6em;padding:6px 10px;border-left:4px solid #b8860b;background:#fff8e1;color:#16221e;font-weight:700;font-size:1.08rem"><span aria-hidden="true" style="color:#8a6400">★ </span>Same weekend, same hotel as the Libertarian Party of Ohio summit. All political affiliations welcome.</p>'
-    '<p style="margin:0 0 .5em">Two days of cannabis education for veterans, people with disabilities, moms and families, patients and the '
+    '<p style="margin:0 0 .5em">Two days of cannabis education for veterans, people with disabilities, moms, patients and the '
     'cannabis community: learning, record sealing and expungement, healing and community.</p>'
     '<p style="margin:0 0 .9em">RSVP to hold your spot. Free with a veteran ID or medical cannabis patient card. Everyone else: $10 a day, or $5 if that is what you can do. Limited to 500 a day for now, free and paid together, so everyone RSVPs. 56 community exhibitor tables and a silent auction.</p>'
     f'<a href="{SUMMIT_URL}" data-track="home:summit" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;'
