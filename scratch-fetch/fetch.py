@@ -31,6 +31,11 @@ for url in [u.strip() for u in (HERE / 'urls.txt').read_text().splitlines() if u
         if 'pdf' in ctype or body[:4] == b'%PDF':
             (OUT / f'{name}.pdf').write_bytes(body)
             txt = subprocess.run(['pdftotext', '-layout', str(OUT / f'{name}.pdf'), '-'], capture_output=True, text=True).stdout
+            if len(txt.strip()) < 200:  # scanned PDF: OCR it
+                subprocess.run(['pdftoppm', '-r', '300', '-png', str(OUT / f'{name}.pdf'), str(OUT / f'{name}-pg')])
+                pages = sorted(OUT.glob(f'{name}-pg*.png'))
+                txt = 'OCR TEXT\n' + '\n'.join(subprocess.run(['tesseract', str(pg), '-'], capture_output=True, text=True).stdout for pg in pages)
+                for pg in pages: pg.unlink()
             (OUT / f'{name}.pdf').unlink()
         else:
             p = P(); p.feed(body.decode('utf-8', 'replace'))

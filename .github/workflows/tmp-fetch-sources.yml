@@ -15,7 +15,8 @@ jobs:
           ref: claude/hemp-ne-sc
       - name: Fetch
         run: |
-          sudo apt-get install -y poppler-utils >/dev/null 2>&1 || true
+          sudo apt-get update >/dev/null 2>&1; sudo apt-get install -y poppler-utils tesseract-ocr >/dev/null 2>&1 || true
+          rm -rf scratch-fetch/out
           mkdir -p scratch-fetch/out
           python3 scratch-fetch/fetch.py
       - name: Commit
