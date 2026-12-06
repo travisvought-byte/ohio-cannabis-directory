@@ -142,6 +142,8 @@ def table(nat, perm):
                     f'<td data-sort="{esc(r["checked"] or "")}">{esc(nat.long_date(r["checked"])) if r["checked"] else "—"}</td></tr>')
     options = ''.join(f'<option value="{esc(s)}">{esc(data["statuses"][s]["label"])} ({tally[s]})</option>' for s in ORDER)
     key = ''.join(f'<li>{pill(nat, data, s)} <strong>{tally[s]}</strong> · {esc(data["statuses"][s]["text"])}</li>' for s in ORDER)
+    confirmed = (f'{total - tally["not-confirmed"]} of {total} are confirmed so far; the rest are marked “Not confirmed” until an official source is read.'
+                 if tally['not-confirmed'] else f'All {total} are confirmed from an official source.')
 
     def th(i, label):
         sort = ' aria-sort="ascending"' if i == 0 else ''
@@ -151,7 +153,7 @@ def table(nat, perm):
     return (nat.icon_heading(2, 'state-rules', 'Hemp THC rules in each state', 'pin')
             + '<p>What each state allows for hemp-derived THC products such as delta-8, hemp delta-9 gummies and drinks, and THCA flower. '
             'Every row comes from the state’s own statute, agency or attorney general, with the date it was checked. '
-            f'{total - tally["not-confirmed"]} of {total} are confirmed so far; the rest are marked “Not confirmed” until an official source is read.</p>'
+            f'{confirmed}</p>'
             f'<ul class="hs-tally" aria-label="How many states have each status">{key}</ul>'
             f'<p class="hfed"><strong>Federal change:</strong> {esc(data["federal_note"])} That may override state rules that allowed stronger products. '
             '<a href="#when">See the dates above</a>.</p>'
