@@ -1188,7 +1188,7 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     body.append(featured_section(groups, name))
     body.append(city_guide(code))
     if code == 'OH':
-        body.append(f'<p><strong>Ohio’s full guide lives at <a href="{OHIO_HOME}/">OhioWeed.org</a></strong>: business directory, dispensary finder, record clearing, advocacy and more.</p>')
+        body.append(f'<p><strong>Ohio, the Heart of America, has its own full guide at <a href="{OHIO_HOME}/">OhioWeed.org</a></strong>: business directory, dispensary finder, record clearing, advocacy and more.</p>')
     body.append(guides_section(guides, code, name))
     # What the visitor most likely came for comes first: where adults can buy the store list, elsewhere the medical card.
     adult_status = state_answers.get('adult-use', {}).get('status')
