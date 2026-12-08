@@ -1,0 +1,106 @@
+{
+ "state": "VA",
+ "sources": [
+  {
+   "id": "us-va-cca-medical-dispensaries",
+   "jurisdiction": "VA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Virginia Cannabis Control Authority (CCA)",
+   "title": "Dispensary Locations (Medical Cannabis Program)",
+   "landing_url": "https://cca.virginia.gov/medicalcannabis/dispensaries",
+   "fetch": {
+    "method": "adapter",
+    "module": "va",
+    "ext": "json",
+    "url": "https://cca.virginia.gov/medicalcannabis/dispensaries",
+    "processors_url": "https://cca.virginia.gov/medicalcannabis/processors"
+   },
+   "map": {
+    "name": "Dispensary",
+    "street": {
+     "column": "Address line",
+     "regex": "^([^,]+)"
+    },
+    "street2": {
+     "column": "Address line",
+     "regex": ",\\s*(.+)$"
+    },
+    "city": "City",
+    "state": "State",
+    "zip": "ZIP",
+    "phone": "Phone",
+    "website": "Website",
+    "license_type": {
+     "const": "Medical cannabis dispensary"
+    },
+    "status": {
+     "const": "Licensed"
+    }
+   },
+   "category_rules": [
+    [
+     "dispens",
+     "dispensary"
+    ]
+   ],
+   "list_is_active_only": true,
+   "count_columns": [
+    "Region",
+    "Health Service Area",
+    "Processor license owned by"
+   ],
+   "kept_rule": "Every dispensary on CCA's Dispensary Locations page, which CCA describes as all licensed cannabis dispensaries in Virginia. A dispensary missing from a later pull is kept as inactive.",
+   "label": "medical cannabis dispensaries Virginia's Cannabis Control Authority lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of CCA's web page, not a live license verification. CCA publishes no permit numbers, permit dates or status for dispensaries, so every listed dispensary is treated as licensed and active. Map pins come from the U.S. Census geocoder; the coordinates in the page's embedded maps are not used because at least one (RISE Roanoke) sits about 11 km from its street address. Health Service Area and 'Processor license owned by' are from CCA's Pharmaceutical Processors page (https://cca.virginia.gov/medicalcannabis/processors), matched through that page's links to each region's dispensaries. The five pharmaceutical processor permits (one per health service area) are not separate records because CCA lists them only by region and parent company, with no permit number or facility address. Virginia is medical-only until adult-use licensing begins; CCA's timeline (https://cca.virginia.gov/business/licensing) has applications opening by February 1, 2027 and retail sales on July 1, 2027."
+  },
+  {
+   "id": "us-va-cca-practitioners",
+   "jurisdiction": "VA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Virginia Cannabis Control Authority (CCA)",
+   "title": "Participating Practitioner List (Medical Cannabis Program)",
+   "landing_url": "https://cca.virginia.gov/medicalcannabis/practitionerlist",
+   "fetch": {
+    "method": "manual",
+    "url": "https://www.jotform.com/tables/262303622658052"
+   },
+   "map": {
+    "name": [
+     "firstName",
+     "lastName"
+    ],
+    "city": "city",
+    "state": "state",
+    "zip": "zipCode",
+    "phone": "phone",
+    "license_type": {
+     "const": "Participating medical cannabis practitioner"
+    }
+   },
+   "private": {
+    "email": [
+     "email"
+    ]
+   },
+   "category_rules": [
+    [
+     ".",
+     "medical-doctor"
+    ]
+   ],
+   "list_is_active_only": true,
+   "kept_rule": "Every practitioner on CCA's Participating Practitioner List (practitioners who chose to be listed).",
+   "label": "medical cannabis practitioners Virginia's Cannabis Control Authority lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08. CCA's list is a Jotform Tables embed (table 262303622658052 on CCA's own Jotform account, titled 'Participating Practitioners (as of 8/12/2026)'). The rows load only inside Jotform's browser app; CCA has turned off download, print and export, and there is no file or open-data copy. Not fetched. Needs a person to decide whether reading the embed is acceptable or to ask CCA for the list. Columns: first name, last name, telehealth, phone, email, practice, city, state, ZIP (no street address, no license number). CCA says the list is opt-in and does not include every certifying practitioner.",
+   "limitations": "Opt-in list: practitioners choose whether to appear and which details to show. No street addresses, so no map pins. Field names in the map are the Jotform table's own column names."
+  }
+ ]
+}
