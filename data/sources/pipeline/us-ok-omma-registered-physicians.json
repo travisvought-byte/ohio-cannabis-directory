@@ -1,0 +1,33 @@
+{
+ "source_id": "us-ok-omma-registered-physicians",
+ "jurisdiction": "OK",
+ "topic": "licensees",
+ "publisher": "Oklahoma Medical Marijuana Authority (OMMA)",
+ "title": "Registered Physicians (PDF, linked from OMMA's Physicians page)",
+ "label": "physicians the Oklahoma Medical Marijuana Authority lists as registered to recommend medical marijuana",
+ "landing_url": "https://oklahoma.gov/omma/patients-caregivers/physicians.html",
+ "download_url": "https://oklahoma.gov/omma/patients-caregivers/physicians.html",
+ "retrieved_on": "2026-12-08",
+ "sha256": "96c9533adcb15f330247acf875731aa11e7c67eed14d86b5afc2bb275f9a60f0",
+ "evidence_level": "regulator-list",
+ "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+ "export_rows": 150,
+ "export_counts": {
+  "Type": {
+   "MD": 105,
+   "DO": 43,
+   "POD": 2
+  }
+ },
+ "kept_rule": "Every physician on OMMA's Registered Physicians list: physicians registered with OMMA under SB 1066 (2025) who authorized OMMA to share their information publicly and said they are willing to see patients.",
+ "kept_rows": 150,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "medical-doctor": 150
+ },
+ "by_status": {
+  "(blank)": 150
+ },
+ "limitations": "A dated copy of OMMA's Registered Physicians PDF (https://oklahoma.gov/content/dam/ok/en/omma/forms/Registered%20Physicians.pdf, found through the link on the Physicians page; the copy retrieved is dated 12/4/26 in its footer), not a live registration check. OMMA says the list holds only registered physicians who authorized OMMA to share their information, so a physician missing from it may still be registered; OMMA tells patients to confirm with the physician. OMMA publishes no license or registration number, so each record's ID comes from its name and address and changes if the published address changes. 'Type' is the physician's credential as printed (MD, DO, POD). 'Practice' is the practice name as printed; about one in six rows has none. The address is printed as one cell (street line, then city, state and ZIP, then the country); the full line is kept as published in 'address' and split into street, city, state and ZIP only where the cell follows that pattern (it does on every row of this copy). One ZIP is printed with six digits (733099) and is left out of 'zip' (kept in the full address). Out-of-state practice addresses (36 of 150 in this copy) are kept as published, as are addresses that look like suites, mailboxes or apartments; addresses the Census geocoder could not match have no pin.",
+ "rows_in": "data/licensees/OK.json"
+}

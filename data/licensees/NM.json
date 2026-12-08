@@ -1,0 +1,43 @@
+{
+ "state": "NM",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 7,
+  "active": 7,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 6,
+  "by_category": {
+   "testing-lab": 7
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division (CCD)",
+   "title": "Approved Testing Labs: Active Testing Laboratories (table on the CCD licensing page)",
+   "label": "cannabis testing laboratories New Mexico's Cannabis Control Division approves",
+   "landing_url": "https://www.rld.nm.gov/cannabis/licensing/approved-testing-labs/",
+   "download_url": "https://www.rld.nm.gov/cannabis/licensing/approved-testing-labs/",
+   "retrieved_on": "2026-12-08",
+   "sha256": "fff6bb80178921a24e1301ab88ff6c3c7b5122cc2b996107f0d7e276f6adf9e1",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 7,
+   "kept_rows": 7,
+   "kept_rule": "Every lab in the CCD's Active Testing Laboratories table, one record per licensed lab premises.",
+   "limitations": "A dated copy of the CCD's web table of active testing laboratories, not a live license verification. The table lists only labs the CCD calls active, so a lab that drops off is kept as history and marked inactive. It gives the lab name, license number, premises address, approved tests (one per line on the page, joined with spaces here) and expiration date; it has no phone, website, issue date or status column. Street and city are split from the one-line address only where the CCD separates them with commas; two rows (Pree Laboratories NM LLC and Scissortail Laboratory, LLC) have no comma between street and city, so they keep the full line in address and the ZIP only. As retrieved on 2026-12-08 the table gives Argon Labs the license number TSTL-2022-0001-PRM-0002, the same number it gives Rio Grande Analytics' Las Cruces premises; both rows are kept as published (two records at two addresses) and the number should be confirmed with the CCD. Every other CCD license type (producers, microbusinesses, manufacturers, retailers, couriers, consumption areas) is only in the CCD's Salesforce license search; see us-nm-ccd-license-search.",
+   "id": "us-nm-ccd-testing-labs"
+  }
+ ],
+ "records": [
+{"id":"us-nm-tstl-2022-0001-prm-0001","name":"Rio Grande Analytics","category":"testing-lab","license_type":"Cannabis testing laboratory","license_number":"TSTL-2022-0001-PRM-0001","active":true,"expires":"2027-10-28","address":"524 McKnight Ave NW, Albuquerque, NM 87102","street":"524 McKnight Ave NW","city":"Albuquerque","state":"NM","zip":"87102","lat":35.105174,"lon":-106.650212,"geo":"census","source_id":"us-nm-ccd-testing-labs","lists":{"us-nm-ccd-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Approved Tests":"Microbials Pesticides Residual Solvents Potency Terpenes"}},
+{"id":"us-nm-tstl-2022-0001-prm-0002","name":"Argon Labs","category":"testing-lab","license_type":"Cannabis testing laboratory","license_number":"TSTL-2022-0001-PRM-0002","active":true,"expires":"2027-07-16","address":"1412 Broadway Blvd NE Ste A, Albuquerque, NM 87102","street":"1412 Broadway Blvd NE Ste A","city":"Albuquerque","state":"NM","zip":"87102","lat":35.097029,"lon":-106.642003,"geo":"census","source_id":"us-nm-ccd-testing-labs","lists":{"us-nm-ccd-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Approved Tests":"Microbials Pesticides Residual Solvents Potency Terpenes"}},
+{"id":"us-nm-tstl-2022-0001-prm-0002-ba5553","name":"Rio Grande Analytics","category":"testing-lab","license_type":"Cannabis testing laboratory","license_number":"TSTL-2022-0001-PRM-0002","active":true,"expires":"2027-10-28","address":"9035 Advancement Ave Unit 500, Las Cruces, NM 88007","street":"9035 Advancement Ave Unit 500","city":"Las Cruces","state":"NM","zip":"88007","source_id":"us-nm-ccd-testing-labs","lists":{"us-nm-ccd-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Approved Tests":"Microbials Pesticides Residual Solvents Potency Terpenes"}},
+{"id":"us-nm-tstl-2022-0002-prm-0001","name":"Scepter Labs","category":"testing-lab","license_type":"Cannabis testing laboratory","license_number":"TSTL-2022-0002-PRM-0001","active":true,"expires":"2027-04-01","address":"2778 Agua Fria St. Bldg. C Ste B, Santa Fe, NM 87507","street":"2778 Agua Fria St. Bldg. C Ste B","city":"Santa Fe","state":"NM","zip":"87507","lat":35.665165,"lon":-105.993355,"geo":"census","source_id":"us-nm-ccd-testing-labs","lists":{"us-nm-ccd-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Approved Tests":"Microbials Pesticides Residual Solvents Potency Terpenes"}},
+{"id":"us-nm-tstl-2025-0010-prm-0001","name":"Pree Laboratories NM LLC","category":"testing-lab","license_type":"Cannabis testing laboratory","license_number":"TSTL-2025-0010-PRM-0001","active":true,"expires":"2027-01-23","address":"2841 N Telshor Blvd. Las Cruces, NM 88011","state":"NM","zip":"88011","lat":32.348637,"lon":-106.764941,"geo":"census","source_id":"us-nm-ccd-testing-labs","lists":{"us-nm-ccd-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Approved Tests":"Microbials Pesticides Residual Solvents Potency Terpenes"}},
+{"id":"us-nm-tstl-2025-0011-prm-0001","name":"Cristo Clear Analytics, Inc.","category":"testing-lab","license_type":"Cannabis testing laboratory","license_number":"TSTL-2025-0011-PRM-0001","active":true,"expires":"2027-06-20","address":"1580 Appaloosa Dr Building C Suite 360, Sunland Park, NM 88063","street":"1580 Appaloosa Dr Building C Suite 360","city":"Sunland Park","state":"NM","zip":"88063","lat":31.801706,"lon":-106.565531,"geo":"census","source_id":"us-nm-ccd-testing-labs","lists":{"us-nm-ccd-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Approved Tests":"Microbials Pesticides Residual Solvents Potency Terpenes"}},
+{"id":"us-nm-tstl-2025-0012-prm-0001","name":"Scissortail Laboratory, LLC","category":"testing-lab","license_type":"Cannabis testing laboratory","license_number":"TSTL-2025-0012-PRM-0001","active":true,"expires":"2026-12-22","address":"6101 Signal Ave NE Albuquerque, NM 87113","state":"NM","zip":"87113","lat":35.18305,"lon":-106.576248,"geo":"census","source_id":"us-nm-ccd-testing-labs","lists":{"us-nm-ccd-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Approved Tests":"Microbials Pesticides Residual Solvents Potency Terpenes"}}
+ ]
+}

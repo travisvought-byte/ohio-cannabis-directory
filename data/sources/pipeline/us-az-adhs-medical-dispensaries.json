@@ -1,0 +1,50 @@
+{
+ "source_id": "us-az-adhs-medical-dispensaries",
+ "jurisdiction": "AZ",
+ "topic": "licensees",
+ "publisher": "Arizona Department of Health Services (ADHS), Bureau of Marijuana Licensing",
+ "title": "Provider & Facility Databases: Marijuana Dispensaries, December 2026 (XLSX)",
+ "label": "medical marijuana dispensary registrations the Arizona Department of Health Services lists",
+ "landing_url": "https://www.azdhs.gov/licensing/index.php#databases",
+ "download_url": "https://www.azdhs.gov/documents/licensing/databases/2026/december/MM_DISPENSARIES.xlsx",
+ "retrieved_on": "2026-12-08",
+ "sha256": "5a9b7cdd2509777b9819fb7d73a9a66ee91319c200c9949d737e70d090d47862",
+ "evidence_level": "regulator-list",
+ "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+ "export_rows": 136,
+ "export_counts": {
+  "Type": {
+   "Dual": 133,
+   "Dispensary": 3
+  },
+  "Status": {
+   "Open": 136
+  },
+  "Physical County": {
+   "Maricopa": 97,
+   "Pima": 17,
+   "Yavapai": 5,
+   "Pinal": 4,
+   "Coconino": 3,
+   "Cochise": 2,
+   "Mohave": 2,
+   "Graham": 1,
+   "Gila": 1,
+   "Santa Cruz": 1,
+   "Greenlee": 1,
+   "Yuma": 1,
+   "Navajo": 1
+  }
+ },
+ "kept_rule": "Every row of ADHS's monthly Marijuana Dispensaries report: nonprofit medical marijuana dispensary registrations, both dual licensees (ADHS type 'Dual', also on the establishments report under the same certificate number) and medical-only dispensaries (type 'Dispensary').",
+ "kept_rows": 136,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "dispensary": 136
+ },
+ "by_status": {
+  "Open": 136
+ },
+ "limitations": "A dated copy of ADHS's monthly report (run date 2026-12-01), not a live license verification. ADHS posts a new file on the first business day of each month in a folder named for the month, so the fetch URL must be updated to the newest month. ADHS lists licensed facilities only and warns that some active facilities may be unintentionally omitted after its move to a new licensing system, so a license missing from a later report may still be active. A dual licensee appears on both the dispensaries and establishments reports under one certificate number and is one record here. The report gives the retail address only, not offsite cultivation or manufacturing sites. AccountName is the account name ADHS publishes, usually the registered entity. The effective and expiration dates are those of the current two-year certificate. ADHS removed its coordinates after August 2026 because they may not be precise, so pins come from the Census geocoder.",
+ "rows_in": "data/licensees/AZ.json"
+}

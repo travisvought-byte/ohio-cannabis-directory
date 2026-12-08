@@ -1,0 +1,209 @@
+{
+ "state": "NV",
+ "sources": [
+  {
+   "id": "us-nv-ccb-active-licenses",
+   "jurisdiction": "NV",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Nevada Cannabis Compliance Board (CCB)",
+   "title": "Nevada Cannabis Licensees: active license list (Excel, sheet ACTIVE LICENSE LIST)",
+   "landing_url": "https://ccb.nv.gov/list-of-licensees/",
+   "fetch": {
+    "method": "page-link",
+    "url": "https://ccb.nv.gov/list-of-licensees/",
+    "link_pattern": "Cannabis-Establishment-List[^\"']*\\.xlsx",
+    "then": "xlsx"
+   },
+   "parse": {
+    "sheet": "ACTIVE LICENSE LIST",
+    "header_contains": "LicenseNumber"
+   },
+   "map": {
+    "name": "LicenseName",
+    "licensee": "LicenseName",
+    "license_number": "LicenseNumber",
+    "license_type": "LicenseType",
+    "status": "LicenseStatus",
+    "county": "County"
+   },
+   "drop_columns": [
+    "Key",
+    "col6",
+    "col8"
+   ],
+   "category_rules": [
+    [
+     "laborator",
+     "testing-lab"
+    ],
+    [
+     "distribut",
+     "distribution"
+    ],
+    [
+     "lounge",
+     "other-license"
+    ],
+    [
+     "dispensar",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "production",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "LicenseType",
+    "LicenseStatus"
+   ],
+   "kept_rule": "Every row of the active license sheet of the CCB's licensee list, every license type (dispensary, cultivation, production, distributor, laboratory, consumption lounge), including licenses the Board marks Non-Operational or Suspended.",
+   "label": "licenses the Nevada Cannabis Compliance Board lists as active",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the Board's Excel list, not a live license verification; confirm a license with the CCB's Interactive License Search before relying on it. The list gives the license number, licensee entity, the Board's establishment ID (CE ID), license type, status and county only: no street address, city, ZIP, phone, website or license dates, so these records have no map pin. \"Retail\" in a license type means adult-use. The download is found by its link on the List of Licensees page (file name Cannabis-Establishment-List-<date>.xlsx); if the Board renames the file, the link pattern needs updating. Tribal establishments are not licensed by the CCB and are not on the list. The sheet's own legend says Non-Operational and Suspended licenses are still licensed but not operating; they are marked inactive here."
+  },
+  {
+   "id": "us-nv-ccb-conditional-licenses",
+   "jurisdiction": "NV",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Nevada Cannabis Compliance Board (CCB)",
+   "title": "Nevada Cannabis Licensees: conditional license list (Excel, sheet CONDITIONAL LICENSES)",
+   "landing_url": "https://ccb.nv.gov/list-of-licensees/",
+   "fetch": {
+    "method": "page-link",
+    "url": "https://ccb.nv.gov/list-of-licensees/",
+    "link_pattern": "Cannabis-Establishment-List[^\"']*\\.xlsx",
+    "then": "xlsx"
+   },
+   "parse": {
+    "sheet": "CONDITIONAL LICENSES",
+    "header_contains": "LicenseNumber"
+   },
+   "map": {
+    "name": "LicenseName",
+    "licensee": "LicenseName",
+    "license_number": "LicenseNumber",
+    "license_type": "LicenseType",
+    "status": "LicenseStatus",
+    "county": "County"
+   },
+   "drop_columns": [
+    "Key",
+    "col6",
+    "col8"
+   ],
+   "category_rules": [
+    [
+     "laborator",
+     "testing-lab"
+    ],
+    [
+     "distribut",
+     "distribution"
+    ],
+    [
+     "lounge",
+     "other-license"
+    ],
+    [
+     "dispensar",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "production",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "LicenseType",
+    "LicenseStatus"
+   ],
+   "kept_rule": "Every row of the conditional license sheet of the CCB's licensee list, every license type, Conditional and Provisional.",
+   "label": "conditional and provisional licenses the Nevada Cannabis Compliance Board lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the Board's Excel list, not a live license verification; confirm a license with the CCB's Interactive License Search before relying on it. The list gives the license number, licensee entity, the Board's establishment ID (CE ID), license type, status and county only: no street address, city, ZIP, phone, website or license dates, so these records have no map pin. \"Retail\" in a license type means adult-use. The download is found by its link on the List of Licensees page (file name Cannabis-Establishment-List-<date>.xlsx); if the Board renames the file, the link pattern needs updating. Tribal establishments are not licensed by the CCB and are not on the list. The sheet's legend says Conditional and Provisional licenses are pending a pre-opening inspection: the license is issued but the business may not be operating yet. They count as active here, as conditional licenses do in other states."
+  },
+  {
+   "id": "us-nv-ccb-surrendered-revoked-licenses",
+   "jurisdiction": "NV",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Nevada Cannabis Compliance Board (CCB)",
+   "title": "Nevada Cannabis Licensees: surrendered and revoked license list (Excel, sheet SURRENDERED-REVOKED LICENSES)",
+   "landing_url": "https://ccb.nv.gov/list-of-licensees/",
+   "fetch": {
+    "method": "page-link",
+    "url": "https://ccb.nv.gov/list-of-licensees/",
+    "link_pattern": "Cannabis-Establishment-List[^\"']*\\.xlsx",
+    "then": "xlsx"
+   },
+   "parse": {
+    "sheet": "SURRENDERED-REVOKED LICENSES",
+    "header_contains": "LicenseNumber"
+   },
+   "map": {
+    "name": "LicenseName",
+    "licensee": "LicenseName",
+    "license_number": "LicenseNumber",
+    "license_type": "LicenseType",
+    "status": "LicenseStatus",
+    "county": "County"
+   },
+   "drop_columns": [
+    "Key",
+    "col6",
+    "col8"
+   ],
+   "category_rules": [
+    [
+     "laborator",
+     "testing-lab"
+    ],
+    [
+     "distribut",
+     "distribution"
+    ],
+    [
+     "lounge",
+     "other-license"
+    ],
+    [
+     "dispensar",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "production",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "LicenseType",
+    "LicenseStatus"
+   ],
+   "kept_rule": "Every row of the surrendered/revoked license sheet of the CCB's licensee list, every license type; all are inactive.",
+   "label": "licenses the Nevada Cannabis Compliance Board lists as surrendered or revoked",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the Board's Excel list, not a live license verification; confirm a license with the CCB's Interactive License Search before relying on it. The list gives the license number, licensee entity, the Board's establishment ID (CE ID), license type, status and county only: no street address, city, ZIP, phone, website or license dates, so these records have no map pin. \"Retail\" in a license type means adult-use. The download is found by its link on the List of Licensees page (file name Cannabis-Establishment-List-<date>.xlsx); if the Board renames the file, the link pattern needs updating. Tribal establishments are not licensed by the CCB and are not on the list. The sheet gives no date of surrender or revocation."
+  }
+ ]
+}

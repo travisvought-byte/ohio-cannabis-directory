@@ -1,0 +1,99 @@
+{
+ "state": "MO",
+ "sources": [
+  {
+   "id": "us-mo-dcr-dispensary-licensees",
+   "jurisdiction": "MO",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Missouri Department of Health and Senior Services (DHSS), Division of Cannabis Regulation (DCR)",
+   "title": "DCR Verified Dispensary Map layer: dispensary licensees (ArcGIS feature layer behind DCR's Verified Dispensary Locator)",
+   "landing_url": "https://health.mo.gov/business-professionals/cannabis-regulation/licensee-compliance-guidance/licensed-facilities",
+   "fetch": {
+    "method": "arcgis",
+    "url": "https://services6.arcgis.com/Bd4MACzvEukoZ9mR/arcgis/rest/services/DCR_Verified_Dispensary_Map_layer/FeatureServer/0"
+   },
+   "map": {
+    "name": "Dispensary",
+    "street": "Address",
+    "city": "City",
+    "zip": "Zip_code",
+    "county": "County",
+    "phone": "Phone_Number",
+    "website": "Website",
+    "license_number": "License",
+    "lat": "latitude",
+    "lon": "longitude"
+   },
+   "category": "dispensary",
+   "list_is_active_only": true,
+   "count_columns": [
+    "County",
+    "Last_updated"
+   ],
+   "kept_rule": "Every row of the DCR Verified Dispensary Map layer (DHSS's own ArcGIS organization), the layer DCR's Verified Dispensary Locator app on the Licensed Facilities page reads: comprehensive and medical dispensary licenses (DIS numbers) and microbusiness dispensary licenses (MBD numbers).",
+   "label": "dispensary licenses Missouri's Division of Cannabis Regulation lists",
+   "evidence_level": "regulator-open-data",
+   "cadence_days": 30,
+   "limitations": "A dated copy of DCR's map layer, not a live license verification; the layer's Last_updated column gives the date DCR refreshed it. Dispensaries only: cultivation, manufacturing, testing, transportation and microbusiness wholesale licenses are on DCR's Licensee Contact List Dashboard, which could not be read (see us-mo-dcr-licensee-contact-list). The layer has no license type, status, issue or expiration date, entity name or approval-to-operate status; DCR describes its list as active licensees, so every row is treated as active. A few licenses have no premises address (DCR leaves the address off for dispensary licensees not yet approved to operate or without a facility location), so they have no pin. The Dispensary column holds every trade name DCR has for the license in one field, separated irregularly by semicolons, commas or slashes, and is kept whole as the name. The Website column is empty in this copy. Phone is the licensee contact number DCR publishes."
+  },
+  {
+   "id": "us-mo-dcr-licensee-contact-list",
+   "jurisdiction": "MO",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "publisher": "Missouri Department of Health and Senior Services (DHSS), Division of Cannabis Regulation (DCR)",
+   "title": "Licensee Contact List Dashboard: every active DCR facility license (Tableau dashboard)",
+   "landing_url": "https://health.mo.gov/business-professionals/cannabis-regulation/licensee-compliance-guidance/licensed-facilities",
+   "fetch": {
+    "method": "manual",
+    "url": "https://dataviz.mo.gov/t/missouri/views/LiscenseeContactList/DispensaryLicensees"
+   },
+   "queue_note": "Checked 2026-12-08. DCR's Licensed Facilities page (HTTP 200) embeds the Licensee Contact List Dashboard as a Tableau view from dataviz.mo.gov (views/LiscenseeContactList/DispensaryLicensees). DCR says it lists all active licensees of every facility type, with license number, entity name, DBA/trade name, phone, website and approval-to-operate (ATO) status, and addresses for dispensaries only, updated monthly. The page links no CSV, Excel or PDF copy. The view address answers HTTP 302 into the Tableau site, and the view's CSV export (the same address ending .csv) answers HTTP 302 to a Tableau Cloud sign-in page (us-east-1.online.tableau.com, vizportal auth/signin), so the export is behind a login. Not worked around. The dispensary part is covered by us-mo-dcr-dispensary-licensees; cultivation (CUL), manufacturing (MAN), testing (TES), transportation and microbusiness wholesale (MBW) licenses wait for a downloadable list from DCR. The map below is a placeholder: the export's column names are unknown until a person can open it.",
+   "map": {
+    "name": "DBA/Trade Name",
+    "licensee": "Entity Name",
+    "license_number": "License Number",
+    "license_type": "License Type",
+    "status": "ATO Status",
+    "phone": "Phone Number",
+    "website": "Website"
+   },
+   "kept_rule": "Not yet read: every active DCR facility license once a downloadable list exists.",
+   "label": "facility licenses Missouri's Division of Cannabis Regulation lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not mined: the list is an interactive Tableau dashboard whose export needs a sign-in."
+  },
+  {
+   "id": "us-mo-dcr-microbusiness-awards",
+   "jurisdiction": "MO",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Missouri Department of Health and Senior Services (DHSS), Division of Cannabis Regulation (DCR)",
+   "title": "Microbusiness license approval/denial notices, Round 1 (October 2, 2023) and Round 2 (July 24, 2024) (PDF)",
+   "landing_url": "https://health.mo.gov/business-professionals/cannabis-regulation/data-and-reports",
+   "fetch": {
+    "method": "manual",
+    "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/03/mb-approved-denied-list072524.pdf"
+   },
+   "queue_note": "Checked 2026-12-08: both PDFs answer HTTP 200 (mb-approved-denied110123.pdf and mb-approved-denied-list072524.pdf on DCR's Data and Reports page). They are lottery results by congressional district: draw order, lottery number, application ID, approved or denied, entity legal name and location address. They are not license lists: they carry application IDs, not the MBD/MBW license numbers, most rows are denied applicants, the decisions are dated 2023 and 2024 (DCR says nine Round 1 licenses were later revoked), and the name column sometimes names a person. Loading them would mark old awards as current licenses, so they are not loaded. A person could decide whether to use them as history for microbusiness wholesale licensees, which no readable DCR list covers.",
+   "map": {
+    "name": "Entity Legal Name",
+    "street": "Location Address",
+    "city": "Location City",
+    "county": "Location County",
+    "zip": "Location ZIP",
+    "status": "License Status"
+   },
+   "kept_rule": "Not loaded: dated application decisions, not a current license list.",
+   "label": "microbusiness license awards Missouri's Division of Cannabis Regulation announced",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not mined: dated lottery decisions with application IDs, not license numbers."
+  }
+ ]
+}

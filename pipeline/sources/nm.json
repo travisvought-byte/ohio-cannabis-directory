@@ -1,0 +1,104 @@
+{
+ "state": "NM",
+ "sources": [
+  {
+   "id": "us-nm-ccd-testing-labs",
+   "jurisdiction": "NM",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division (CCD)",
+   "title": "Approved Testing Labs: Active Testing Laboratories (table on the CCD licensing page)",
+   "landing_url": "https://www.rld.nm.gov/cannabis/licensing/approved-testing-labs/",
+   "fetch": {
+    "method": "html",
+    "url": "https://www.rld.nm.gov/cannabis/licensing/approved-testing-labs/"
+   },
+   "parse": {
+    "match": "Lab License",
+    "header": 0
+   },
+   "map": {
+    "name": "Lab Name",
+    "address": "Lab Address",
+    "street": {
+     "column": "Lab Address",
+     "regex": "^([^,]+),\\s*[^,]+,\\s*NM\\s+\\d{5}(?:-\\d{4})?$"
+    },
+    "city": {
+     "column": "Lab Address",
+     "regex": "^[^,]+,\\s*([^,]+),\\s*NM\\s+\\d{5}(?:-\\d{4})?$"
+    },
+    "zip": {
+     "column": "Lab Address",
+     "regex": "\\bNM\\s+(\\d{5})(?:-\\d{4})?$"
+    },
+    "license_number": "Lab License",
+    "license_type": {
+     "const": "Cannabis testing laboratory"
+    },
+    "expires": "Expiration Date"
+   },
+   "category": "testing-lab",
+   "list_is_active_only": true,
+   "count_columns": [
+    "Lab Name",
+    "Expiration Date"
+   ],
+   "kept_rule": "Every lab in the CCD's Active Testing Laboratories table, one record per licensed lab premises.",
+   "label": "cannabis testing laboratories New Mexico's Cannabis Control Division approves",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the CCD's web table of active testing laboratories, not a live license verification. The table lists only labs the CCD calls active, so a lab that drops off is kept as history and marked inactive. It gives the lab name, license number, premises address, approved tests (one per line on the page, joined with spaces here) and expiration date; it has no phone, website, issue date or status column. Street and city are split from the one-line address only where the CCD separates them with commas; two rows (Pree Laboratories NM LLC and Scissortail Laboratory, LLC) have no comma between street and city, so they keep the full line in address and the ZIP only. As retrieved on 2026-12-08 the table gives Argon Labs the license number TSTL-2022-0001-PRM-0002, the same number it gives Rio Grande Analytics' Las Cruces premises; both rows are kept as published (two records at two addresses) and the number should be confirmed with the CCD. Every other CCD license type (producers, microbusinesses, manufacturers, retailers, couriers, consumption areas) is only in the CCD's Salesforce license search; see us-nm-ccd-license-search."
+  },
+  {
+   "id": "us-nm-ccd-license-search",
+   "jurisdiction": "NM",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division (CCD)",
+   "title": "CCD public license search (Salesforce Experience Cloud)",
+   "landing_url": "https://www.rld.nm.gov/cannabis/data-news/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://nmrldlpi.my.site.com/ccd/s/public-license-search"
+   },
+   "queue_note": "Checked 2026-12-08. The CCD's only list of every cannabis license (producers, micro producers, manufacturers, retailers, couriers, consumption areas, testing and research labs, integrated microbusinesses, vertically integrated) is the public license search at nmrldlpi.my.site.com/ccd/s/public-license-search (HTTP 200). It is a Salesforce Experience Cloud (Aura/Lightning) search app: the page holds no license data until a search is submitted through the app's scripts, and there is no CSV, Excel or PDF export. The CCD's Cannabis Reporting Online Portal (crop.rld.nm.gov/licensing-data.html, HTTP 200) shows only totals (its GetStaticData feed: 921 principal licenses, 1,324 licensed premises and 1,820 licensed activities as of November 5, 2026), not a list. The old crop.rld.nm.gov/dispensaries.html page now returns HTTP 404. Not mined; needs a downloadable list from the CCD.",
+   "map": {
+    "name": "License Name",
+    "license_number": "License Number",
+    "license_type": "License Type",
+    "status": "Status"
+   },
+   "kept_rule": "Not yet read: every CCD cannabis license, every type and status, once a downloadable list exists.",
+   "label": "cannabis licenses New Mexico's Cannabis Control Division issues",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not mined: the CCD publishes its full license list only through a Salesforce search app."
+  },
+  {
+   "id": "us-nm-crop-data-catalog",
+   "jurisdiction": "NM",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division (CCD)",
+   "title": "Cannabis Reporting Online Portal (CROP) data catalog",
+   "landing_url": "https://crop.rld.nm.gov/data-catalog.html",
+   "fetch": {
+    "method": "manual",
+    "url": "https://crop.rld.nm.gov/data-catalog.html"
+   },
+   "queue_note": "Checked 2026-12-08. The CROP notice links a data catalog of 'datasets that can be downloaded' (crop.rld.nm.gov/data-catalog.html, HTTP 200; hidden from the CROP menu). Its file list is drawn in by script from a vendor file widget (RealFile, rtsclients.com), so the page itself names no files; the list was not opened and the page text describes sales and seed-to-sale data, not licenses. A person should open the catalog in a browser and see whether it holds a downloadable license list; if it does, mine that file here.",
+   "map": {
+    "name": "License Name"
+   },
+   "kept_rule": "Not yet read: a CCD license file, if the catalog holds one.",
+   "label": "cannabis licenses New Mexico's Cannabis Control Division issues",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not mined: catalog contents load by script and were not checked."
+  }
+ ]
+}
