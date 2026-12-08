@@ -1,0 +1,75 @@
+{
+ "state": "SD",
+ "sources": [
+  {
+   "id": "us-sd-doh-establishments",
+   "jurisdiction": "SD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "South Dakota Department of Health, Medical Cannabis Program",
+   "title": "Medical Cannabis Establishments List (dispensary, manufacturing, cultivation and testing establishments)",
+   "landing_url": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/establishments-list/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/establishments-list/"
+   },
+   "map": {
+    "name": "Doing Business As",
+    "licensee": "Legal Name",
+    "dba": "Doing Business As",
+    "city": "Location"
+   },
+   "category_rules": [
+    [
+     "dispensary",
+     "dispensary"
+    ],
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "testing",
+     "testing-lab"
+    ]
+   ],
+   "list_is_active_only": true,
+   "queue_note": "Checked 2026-12-08 (HTTP 200; page says 'Content last updated: November 10, 2026'). The Department of Health publishes four HTML tables with three columns each, Legal Name (headed 'Name' in the cultivation table), Doing Business As and Location: Dispensary Establishments 62 rows in 28 towns, Manufacturing Establishments 13 rows, Cultivation Establishments 28 rows, Testing Establishments 1 row (Cannabis Chem Lab, Flandreau), 104 rows in all. Location is the town only. The list gives no registration certificate number, no street address, no county, no status, no dates and no phone. The dispensary table also repeats identical rows for dispensaries it does not tell apart: Genesis Farms in Rapid City 6 times (2 as 'Genesis Farms, LLC', 4 as 'Genesis Farms LLC'), Puffy's LLC in Rapid City 3 times and Genesis Farms, LLC in Sioux Falls twice, so the 62 dispensary rows hold 55 distinct name-and-town rows. The pipeline files a record only by license number or street address, so this list waits for a person to decide how name-and-town-only licensees should be shown (as with Utah's cultivators and Maryland's conditional licensees). The department's inspection report pages (dispensary, manufacturing, cultivation and testing) give a facility name and city and ZIP on each report PDF, with no street address or registration number, so they do not supply the missing fields. The map below is a placeholder; the table a row comes from is its license type.",
+   "kept_rule": "Not yet read: every dispensary, manufacturing, cultivation and testing establishment the Department of Health lists, once name-and-town-only records can be filed.",
+   "label": "medical cannabis establishments the South Dakota Department of Health lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Legal name, trade name and town only; no registration number, street address, county, status, dates or phone, and identical rows for separate dispensaries in one town. South Dakota has a medical program only. The department says it does not maintain a list of practitioners who certify patients, and it publishes no cannabis events."
+  },
+  {
+   "id": "us-sd-doh-licensing-portal",
+   "jurisdiction": "SD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "South Dakota Department of Health, Medical Cannabis Program",
+   "title": "Medical Cannabis Establishment Licensing Portal (Accela Citizen Access, Cannabis module)",
+   "landing_url": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://aca-prod.accela.com/SDDOH/Default.aspx"
+   },
+   "map": {
+    "license_type": {
+     "const": "Medical cannabis establishment registration certificate"
+    }
+   },
+   "queue_note": "Checked 2026-12-08 (HTTP 200). The department's Medical Cannabis Establishments page links its establishment licensing portal, an Accela Citizen Access site (aca-prod.accela.com/SDDOH) with a Cannabis module, for applicants to log in and apply. Its only public listing would be a record search form, not a downloadable list; the search was not submitted and no record was read. Needs a downloadable list with registration numbers and addresses from the department; the map below is a placeholder (the portal's result columns were not seen).",
+   "kept_rule": "Not yet read: every establishment registration in the department's licensing portal, once a downloadable list exists.",
+   "label": "medical cannabis establishment registrations in the South Dakota Department of Health licensing portal",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not mined: an application portal with a search form only."
+  }
+ ]
+}

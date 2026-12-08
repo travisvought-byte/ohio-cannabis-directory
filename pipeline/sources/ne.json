@@ -1,0 +1,48 @@
+{
+ "state": "NE",
+ "sources": [
+  {
+   "id": "us-ne-mcc-cultivator-licenses",
+   "jurisdiction": "NE",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Nebraska Medical Cannabis Commission (MCC)",
+   "title": "Licensees: Cultivator Licenses table",
+   "landing_url": "https://mcc.nebraska.gov/licensees",
+   "fetch": {
+    "method": "html",
+    "url": "https://mcc.nebraska.gov/licensees"
+   },
+   "parse": {
+    "match": "License Status",
+    "header": 0,
+    "table": 0
+   },
+   "map": {
+    "licensee": "Licensee (4/4)",
+    "license_number": "License No.",
+    "city": {"column": "Location", "regex": "^\\s*([^,]+?)\\s*,"},
+    "state": {"column": "Location", "regex": ",\\s*([A-Za-z ]+?)\\s*$"},
+    "issued": "License Issue Date",
+    "status": "License Status",
+    "license_type": {"const": "Cultivator license"}
+   },
+   "category_rules": [
+    [
+     "cultivat",
+     "cultivator"
+    ]
+   ],
+   "count_columns": [
+    "License Status",
+    "Location"
+   ],
+   "kept_rule": "Every license in the Cultivator Licenses table on MCC's Licensees page, every status.",
+   "label": "cultivator licenses the Nebraska Medical Cannabis Commission lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the table on MCC's Licensees page, not a live license verification. The page has one table, headed CULTIVATOR LICENSES, so the license type is taken from that heading; its first column is headed \"Licensee (4/4)\", and the source must be updated if MCC changes that heading or adds tables for other license types (MCC has not yet licensed any manufacturer; its manufacturer application period runs through December 14, 2026). MCC gives only the town and state for each licensee (no street address, phone, website or expiration date), so these records have no map pin. Names and towns are kept as published (MCC spells the town of KRL Med LLC's license CL2026-3 \"Tekameh\"). MCC publishes no list of dispensaries, testing laboratories or practitioners."
+  }
+ ]
+}

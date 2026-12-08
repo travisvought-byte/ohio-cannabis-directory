@@ -1,0 +1,45 @@
+{
+ "source_id": "us-nd-hhs-dispensaries",
+ "jurisdiction": "ND",
+ "topic": "licensees",
+ "publisher": "North Dakota Department of Health and Human Services (HHS), Medical Marijuana Program",
+ "title": "Dispensary Locations",
+ "label": "medical marijuana dispensaries North Dakota's Department of Health and Human Services lists",
+ "landing_url": "https://www.hhs.nd.gov/mm/dispensary-locations",
+ "download_url": "https://www.hhs.nd.gov/mm/dispensary-locations",
+ "retrieved_on": "2026-12-08",
+ "sha256": "700ef61b628342830a724a0d69e710e0e80df0917503b77768fd659695fdb8d0",
+ "evidence_level": "regulator-list",
+ "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+ "export_rows": 8,
+ "export_counts": {
+  "City": {
+   "Bismarck": 1,
+   "Grand Forks": 1,
+   "Devils Lake": 1,
+   "Jamestown": 1,
+   "Dickinson": 1,
+   "Minot": 1,
+   "Fargo": 1,
+   "Williston": 1
+  },
+  "Dispensary": {
+   "Curaleaf": 4,
+   "Pure Dakota Health of Bismarck": 1,
+   "Strive Life": 1,
+   "Pure Dakota Health": 1,
+   "Pure Dakota Health of Williston": 1
+  }
+ },
+ "kept_rule": "Every dispensary on HHS's Dispensary Locations page (each city block with a dispensary name, street address and phone). A dispensary missing from a later pull is kept as inactive.",
+ "kept_rows": 8,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "dispensary": 8
+ },
+ "by_status": {
+  "(blank)": 8
+ },
+ "limitations": "A dated copy of HHS's Dispensary Locations page, not a live registration check. The page has no status column and lists only dispensaries now operating, so every listed dispensary is treated as registered and active. It gives no registration certificate numbers, registration dates, ZIP codes, counties or legal entity names, so each record's ID comes from its name and street address, and four records share the trade name Curaleaf (Devils Lake, Dickinson, Jamestown, Minot). The page prints the street on one line (kept as published in 'address'); a suite ('Suite 500') or unit ('#19') is split into street2, and the city is the block's city heading. Store hours are kept as published ('Store hours'); confirm them with the dispensary. HHS's archived Fiscal Year 2024 annual report names the Grand Forks dispensary 'We-Mend (Strive Life)'; that legal name is not copied here because the report is an archived, dated file. The page does not list North Dakota's two manufacturing facilities (the other kind of compassion center); see us-nd-hhs-manufacturing-facilities. HHS publishes no list of practitioners or events.",
+ "rows_in": "data/licensees/ND.json"
+}

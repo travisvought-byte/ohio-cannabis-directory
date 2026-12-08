@@ -1,0 +1,93 @@
+{
+ "state": "IA",
+ "sources": [
+  {
+   "id": "us-ia-hhs-licensees",
+   "jurisdiction": "IA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Iowa Department of Health and Human Services (Iowa HHS), Bureau of Cannabis Regulation, Medical Cannabis Program",
+   "title": "Medical cannabidiol licensees: \"Where are the medical cannabidiol licensees?\" (For Law Enforcement & Public Safety) with the Dispensary Locations pages",
+   "landing_url": "https://hhs.iowa.gov/health-prevention/medical-cannabis/law-enforcement-public-safety",
+   "fetch": {
+    "method": "adapter",
+    "module": "ia",
+    "ext": "json",
+    "url": "https://hhs.iowa.gov/health-prevention/medical-cannabis/law-enforcement-public-safety",
+    "locations_url": "https://hhs.iowa.gov/health-prevention/medical-cannabis/dispensary-locations"
+   },
+   "map": {
+    "name": "Location name",
+    "licensee": "Licensee",
+    "dba": "Location name",
+    "license_type": "License type",
+    "address": "Address",
+    "street": "Street",
+    "street2": "Street 2",
+    "city": "City",
+    "state": "State",
+    "zip": "ZIP",
+    "lat": "Latitude",
+    "lon": "Longitude"
+   },
+   "list_is_active_only": true,
+   "category_rules": [
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "manufactur",
+     "cultivator"
+    ],
+    [
+     "dispensar",
+     "dispensary"
+    ]
+   ],
+   "count_columns": [
+    "License type",
+    "Listed on"
+   ],
+   "kept_rule": "Every licensee line in Iowa HHS's answer to \"Where are the medical cannabidiol licensees?\" (the licensed manufacturers and the operational dispensaries), with each dispensary's name, address parts, map point and hours from its Dispensary Locations page when it sits at the same street and ZIP. A dispensary on the Dispensary Locations page with no licensee line is kept too. A license missing from a later pull is kept as inactive.",
+   "label": "medical cannabidiol manufacturers and dispensaries Iowa HHS lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of two Iowa HHS web pages, not a live license verification. HHS publishes no license numbers, license dates or status, so each record's ID comes from its name and address, and every listed licensee is treated as licensed and active (the page lists current manufacturers and operational dispensaries only). The licensee list names each licensee (for example \"MedPharm Iowa\"); the Dispensary Locations page names each dispensary as shown to patients (for example \"Bud & Mary's\"); the two are joined by street address and ZIP, not by name. When the two pages give the same street and ZIP with a different house number, the record keeps the Dispensary Locations address, which goes with HHS's own map point, and the licensee list's line is kept as \"Address on licensee list\". Dispensary map pins are HHS's own map points; the manufacturers' addresses are published for law enforcement and are pinned by the Census geocoder. Iowa Code 124E.6(1)(a) (checked 2026-12-08) licenses manufacturers to cultivate, harvest, process and supply medical cannabidiol, so manufacturers are filed as processors and also as cultivators. Hours are copied as HHS shows them; confirm with the dispensary. HHS publishes no list of certifying healthcare practitioners and no event permits."
+  },
+  {
+   "id": "us-ia-hhs-consumable-hemp-registrations",
+   "jurisdiction": "IA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Iowa Department of Health and Human Services (Iowa HHS), Consumable Hemp Program",
+   "title": "Registered Consumable Hemp Retailers and Registered Consumable Hemp Manufacturers (Consumable Hemp License Management Portal, Salesforce Experience Cloud)",
+   "landing_url": "https://hhs.iowa.gov/health-prevention/consumable-hemp",
+   "fetch": {
+    "method": "manual",
+    "url": "https://idph.my.site.com/consumablehemp/s/active-retail-facilities"
+   },
+   "map": {
+    "name": "name"
+   },
+   "category_rules": [
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "retail",
+     "other-license"
+    ]
+   ],
+   "queue_note": "Checked 2026-12-08. Iowa HHS's Consumable Hemp page (HTTP 200) links \"Registered Consumable Hemp Retailers\" (https://idph.my.site.com/consumablehemp/s/active-retail-facilities) and \"Registered Consumable Hemp Manufacturers\" (https://idph.my.site.com/consumablehemp/s/active-manufacturer-facilities), both HTTP 200. Both are pages of a Salesforce Experience Cloud (Aura/Lightning) app, the Consumable Hemp License Management Portal: the page holds no registrant data, the list is drawn in by the app's scripts through Salesforce's internal API, and HHS links no CSV, Excel or PDF download. These are registrations for hemp products of 0.3% total THC or less (Iowa Code chapter 204), not medical cannabis licenses. Not mined; needs a downloadable list from Iowa HHS.",
+   "kept_rule": "Not yet read: every registered consumable hemp retailer and manufacturer, once a downloadable list exists.",
+   "label": "consumable hemp retailers and manufacturers registered with Iowa HHS",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not mined: Iowa HHS publishes its consumable hemp registrations only through a Salesforce app."
+  }
+ ]
+}

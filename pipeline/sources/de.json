@@ -1,0 +1,118 @@
+{
+ "state": "DE",
+ "sources": [
+  {
+   "id": "us-de-omc-dispensary-locations",
+   "jurisdiction": "DE",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Delaware Office of the Marijuana Commissioner (OMC)",
+   "title": "Dispensaries",
+   "landing_url": "https://omc.delaware.gov/dispensaries/",
+   "fetch": {
+    "method": "adapter",
+    "module": "de",
+    "ext": "json",
+    "url": "https://omc.delaware.gov/dispensaries/"
+   },
+   "map": {
+    "name": "Dispensary",
+    "website": "Website",
+    "address": "Address",
+    "street": {
+     "column": "Address",
+     "regex": "(?i)^(.+?)(?:\\s+(?:Unit|Ste\\.?|Suite|#)\\s*[\\w-]+)?,\\s*[A-Za-z][A-Za-z .'-]*,\\s*DE\\s+\\d{5}(?:-\\d{4})?$"
+    },
+    "street2": {
+     "column": "Address",
+     "regex": "(?i)^.+?\\s+((?:Unit|Ste\\.?|Suite|#)\\s*[\\w-]+),\\s*[A-Za-z][A-Za-z .'-]*,\\s*DE\\s+\\d{5}(?:-\\d{4})?$"
+    },
+    "city": {
+     "column": "Address",
+     "regex": ",\\s*([A-Za-z][A-Za-z .'-]*),\\s*DE\\s+\\d{5}(?:-\\d{4})?$"
+    },
+    "zip": {
+     "column": "Address",
+     "regex": ",\\s*DE\\s+(\\d{5})(?:-\\d{4})?$"
+    },
+    "license_type": {
+     "const": "Dispensary (medical and adult-use)"
+    }
+   },
+   "category_rules": [
+    [
+     "dispens",
+     "dispensary"
+    ]
+   ],
+   "list_is_active_only": true,
+   "count_columns": [
+    "Dispensary"
+   ],
+   "kept_rule": "Every store address on OMC's Dispensaries page, one record per address, each under the operator name OMC prints above it. A store missing from a later pull is kept as inactive.",
+   "label": "dispensaries Delaware's Office of the Marijuana Commissioner lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of OMC's web page, not a live license verification. The page gives each operator's name and website and one line per store address, and says dispensaries serve registered medical patients and adult-use customers. It publishes no license numbers, license types, dates or status, so every listed store is treated as licensed and active and records are keyed by name and address. Addresses are kept as OMC prints them, including ZIP 19911 for the Newark store (Newark ZIP codes begin 197) and '516 Jefferic Blvd', which OMC's 2025 Annual Report prints as '516 Jefferies Blvd'; street, town and ZIP are split from the one-line address, which is also kept whole. The 14 addresses are the 14 medical marijuana retail locations in OMC's 2025 Annual Report (Table 8, https://omc.delaware.gov/wp-content/uploads/rpt-2025Annual.pdf), which names AYR Wellness's stores 'Columbia Care' and Thrive Dispensary's 'First State Compassion'. OMC publishes no list of its other licenses: the report gives only counts from OMC's licensing database (86 businesses granted conditional licenses in 2025 for cultivation, manufacturing, retail and testing, 5 of them active by December 2025), and there is no list of the existing operators' cultivation and manufacturing facilities. OMC publishes no list of certifying health care practitioners and no cannabis event permits."
+  },
+  {
+   "id": "us-de-omc-lottery-selected-applicants",
+   "jurisdiction": "DE",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Delaware Office of the Marijuana Commissioner (OMC)",
+   "title": "Licensing Lottery Selected Applicants (Selected Applicant List, PDF scan)",
+   "landing_url": "https://omc.delaware.gov/adult-use/licensing-process/licensing-lottery-selected-applicants/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://omc.delaware.gov/wp-content/uploads/licLot-List.pdf"
+   },
+   "map": {
+    "license_type": "License Type",
+    "county": "County of Operation"
+   },
+   "private": {
+    "owners": [
+     "Fname",
+     "Lname"
+    ]
+   },
+   "kept_rule": "Not read: applicants OMC selected in its October 24, 2024 license lottery.",
+   "label": "license lottery applicants Delaware's Office of the Marijuana Commissioner selected",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08 (page and PDF HTTP 200). The Selected Applicant List from OMC's October 24, 2024 license lottery is a 5-page scan from a copier (no text layer) with columns License Type, Fname, Lname, Lottery Ticket No. and County of Operation. Every row names an individual applicant, not a business: there is no entity name, license number or address, and the lottery ticket number is not a license number. Selected applicants then went through supplemental review before conditional licensing; OMC's 2025 Annual Report says 86 businesses were granted conditional licenses, but OMC publishes no list of them. Not read: the scan would need OCR, the names belong under private only, and the pipeline files a record only with a license number or street address. The Official Drawing Record (licLot-LotterySmartPlayGeneratedSelectionReports.pdf) is also a scan.",
+   "limitations": "Applicants' personal names, license type and county only; no business name, license number or address."
+  },
+  {
+   "id": "us-de-omc-premises-hearing-decisions",
+   "jurisdiction": "DE",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Delaware Office of the Marijuana Commissioner (OMC)",
+   "title": "Public Hearing Decisions (protested premises, Decision and Order PDFs)",
+   "landing_url": "https://omc.delaware.gov/adult-use/licensing-process/publichearingdecisions/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://omc.delaware.gov/adult-use/licensing-process/publichearingdecisions/"
+   },
+   "map": {
+    "name": "Applicant",
+    "licensee": "Applicant",
+    "license_number": "License No.",
+    "address": "Premises",
+    "license_type": "Facility type",
+    "status_date": "Issued"
+   },
+   "kept_rule": "Not read: conditional licensees named in OMC's premises hearing decisions.",
+   "label": "premises hearing decisions Delaware's Office of the Marijuana Commissioner publishes",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08 (page and PDFs HTTP 200). OMC posts one Decision and Order PDF per protested premises hearing; three are posted, issued August 24 and 28, 2026: Diamond State Growers, LLC (Townsend), Shangri-La Farms Delaware LLC (Smyrna) and Althea's Farms LLC (Dover). The two with a text layer give the conditional licensee's entity name, OMC license number (N02091 and K03069), the premises street address, the facility type (social equity cultivation; microbusiness cultivation) and the outcome: premises approved, with each order saying it does not grant an active license. The Shangri-La Farms decision is a scan. These are case decisions about single premises, not a list of licenses, so they are not read; they wait for a person to decide whether conditional licensees named only in decisions should be filed. The map is a placeholder for the fields each decision gives.",
+   "limitations": "Only licensees whose premises drew a protest appear; each decision covers one premises."
+  }
+ ]
+}

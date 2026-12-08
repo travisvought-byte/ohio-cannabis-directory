@@ -1,0 +1,60 @@
+{
+ "source_id": "us-dc-abca-non-retail-facilities",
+ "jurisdiction": "DC",
+ "topic": "licensees",
+ "publisher": "District of Columbia Alcoholic Beverage and Cannabis Administration (ABCA), on DC GIS Open Data",
+ "title": "Licensed Medical Cannabis Facilities (Non-Retailer): cultivation centers, manufacturers, testing laboratories and couriers (DC GIS layer)",
+ "label": "medical cannabis cultivation, manufacturing, testing and courier licenses the District's Alcoholic Beverage and Cannabis Administration lists",
+ "landing_url": "https://opendata.dc.gov/datasets/10940055fe994d8baf860ba514ab5a20",
+ "download_url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Health_WebMercator/MapServer/33",
+ "retrieved_on": "2026-12-08",
+ "sha256": "4eea88e467f15de886b63ee9da4a9cc7104cc67a75ff5d6bbf315c650626c075",
+ "evidence_level": "official-portal",
+ "evidence_meaning": "Listed on the government's official open-data portal, attributed to the regulator.",
+ "export_rows": 21,
+ "export_counts": {
+  "STATUS": {
+   "Active": 21
+  },
+  "LICENSE_TYPE": {
+   "Manufacturer": 10,
+   "Cultivation Center": 9,
+   "Courier": 1,
+   "Testing Laboratory": 1
+  },
+  "FACILITY_TYPE": {
+   "Manufacturer (Type 1)": 5,
+   "Manufacturer (Type 2)": 5,
+   "Cultivation Center": 4,
+   "Cultivation Center - Tier 1": 4,
+   "Courier": 1,
+   "Cultivation Center - Tier 2": 1,
+   "Testing Laboratory": 1
+  },
+  "APPLICANT_TYPE": {
+   "Standard": 20,
+   "SEA": 1
+  },
+  "WARD": {
+   "Ward 5": 12,
+   "Ward 4": 4,
+   "Ward 2": 2,
+   "Ward 7": 2,
+   "Ward 6": 1
+  }
+ },
+ "kept_rule": "Every license on the layer (cultivation centers, manufacturers, testing laboratories, couriers), every status.",
+ "kept_rows": 21,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "delivery": 1,
+  "cultivator": 9,
+  "processor": 10,
+  "testing-lab": 1
+ },
+ "by_status": {
+  "Active": 21
+ },
+ "limitations": "A dated copy of the DC GIS layer published for ABCA, not a live license verification. The layer's rows were last edited on 2025-10-29: 19 of its 21 licenses show an expiration date of 2025-12-31 and the courier 2024-12-31, while every row still reads 'Active'. Status and dates are kept as published. ABCA's own 'Other Licensed Medical Cannabis Businesses' page (checked 2026-12-08) lists as open and operating every business on the layer except West2East LLC and Abunai, and also names Voyager Club (cultivation center) and Bud Appetit DC (manufacturer), which the layer does not carry (see us-dc-abca-other-businesses-page). A business holding two licenses (cultivation and manufacturing) is two records. 'NAME' is the layer's display name. The city is Washington for every row and the layer gives no ZIP code; pins are ABCA's own coordinates from the District's Master Address Repository.",
+ "rows_in": "data/licensees/DC.json"
+}

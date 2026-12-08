@@ -1,0 +1,40 @@
+{
+ "state": "NE",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 4,
+  "active": 4,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 0,
+  "by_category": {
+   "cultivator": 4
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Nebraska Medical Cannabis Commission (MCC)",
+   "title": "Licensees: Cultivator Licenses table",
+   "label": "cultivator licenses the Nebraska Medical Cannabis Commission lists",
+   "landing_url": "https://mcc.nebraska.gov/licensees",
+   "download_url": "https://mcc.nebraska.gov/licensees",
+   "retrieved_on": "2026-12-08",
+   "sha256": "8ca9509393546e86ff3a2974d96dbdcaa5b9437ac739f04e848eed47011c6ddf",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 4,
+   "kept_rows": 4,
+   "kept_rule": "Every license in the Cultivator Licenses table on MCC's Licensees page, every status.",
+   "limitations": "A dated copy of the table on MCC's Licensees page, not a live license verification. The page has one table, headed CULTIVATOR LICENSES, so the license type is taken from that heading; its first column is headed \"Licensee (4/4)\", and the source must be updated if MCC changes that heading or adds tables for other license types (MCC has not yet licensed any manufacturer; its manufacturer application period runs through December 14, 2026). MCC gives only the town and state for each licensee (no street address, phone, website or expiration date), so these records have no map pin. Names and towns are kept as published (MCC spells the town of KRL Med LLC's license CL2026-3 \"Tekameh\"). MCC publishes no list of dispensaries, testing laboratories or practitioners.",
+   "id": "us-ne-mcc-cultivator-licenses"
+  }
+ ],
+ "records": [
+{"id":"us-ne-cl2025-1","name":"Midwest Cultivators Group","category":"cultivator","license_type":"Cultivator license","license_number":"CL2025-1","status":"Active","active":true,"issued":"2025-10-08","city":"Omaha","state":"NE","source_id":"us-ne-mcc-cultivator-licenses","lists":{"us-ne-mcc-cultivator-licenses":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true},
+{"id":"us-ne-cl2025-2","name":"MahāMotā Cultivation Co.","category":"cultivator","license_type":"Cultivator license","license_number":"CL2025-2","status":"Active","active":true,"issued":"2025-10-08","city":"Raymond","state":"NE","source_id":"us-ne-mcc-cultivator-licenses","lists":{"us-ne-mcc-cultivator-licenses":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true},
+{"id":"us-ne-cl2026-3","name":"KRL Med LLC","category":"cultivator","license_type":"Cultivator license","license_number":"CL2026-3","status":"Active","active":true,"issued":"2026-01-06","city":"Tekameh","state":"NE","source_id":"us-ne-mcc-cultivator-licenses","lists":{"us-ne-mcc-cultivator-licenses":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true},
+{"id":"us-ne-cl2026-4","name":"Meadowlark Medicinals","category":"cultivator","license_type":"Cultivator license","license_number":"CL2026-4","status":"Active","active":true,"issued":"2026-03-16","city":"Ogallala","state":"NE","source_id":"us-ne-mcc-cultivator-licenses","lists":{"us-ne-mcc-cultivator-licenses":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true}
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "state": "HI",
+ "sources": [
+  {
+   "id": "us-hi-omccr-medical-providers",
+   "jurisdiction": "HI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Hawaii Department of Health, Office of Medical Cannabis Control and Regulation (OMCCR), Medical Cannabis Registry Program",
+   "title": "Medical Provider Contact List (certifying physicians and APRNs, PDF)",
+   "landing_url": "https://health.hawaii.gov/medicalcannabisregistry/find-a-medical-provider/",
+   "fetch": {
+    "method": "adapter",
+    "module": "hi",
+    "kind": "providers",
+    "ext": "json",
+    "url": "https://health.hawaii.gov/medicalcannabisregistry/find-a-medical-provider/",
+    "link_pattern": "MEDICAL-PROVIDER-LIST[^\"']*\\.pdf"
+   },
+   "map": {
+    "name": "Medical Provider Name",
+    "license_type": {
+     "const": "Certifying medical provider (physician or APRN)"
+    },
+    "address": "Office Address",
+    "street": "Street",
+    "city": "City",
+    "state": "State",
+    "zip": "ZIP",
+    "phone": "Office Phone",
+    "website": "Website Address"
+   },
+   "category": "medical-doctor",
+   "list_is_active_only": true,
+   "count_columns": [
+    "Credentials"
+   ],
+   "kept_rule": "Every row on OMCCR's Medical Provider Contact List: one record per provider per office listed.",
+   "label": "certifying physicians and APRNs Hawaii's Department of Health lists for medical cannabis patients",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the Medical Provider Contact List OMCCR posts for patients (the PDF prints its revision date in its footer), not a live verification. OMCCR says the list is not exhaustive, that the details are provided by the providers themselves, and that it does not guarantee their accuracy or that a provider meets the requirements of HRS 329-121. The list is published for patients, so provider names are public by purpose. It gives no license or registration number, so records are keyed by name and office address; a provider listed at several offices has one record per office. The office address is kept as printed in address; street (with its suite, so one provider's offices in two suites of one building stay apart), city and ZIP are split from it only where it reads as a street line followed by 'City, HI ZIP', and ZIPs are kept as printed (one Honolulu office is printed with ZIP 98813). Home-based or mobile practices list a mailing address (P.O. box), kept in extra as 'Mailing Address' and never pinned; offices given only as a town or 'Mobile Clinic' have no pin. Business name, credentials (MD, DO, APRN) and the islands each provider serves are kept as published in extra. OMCCR uploads each revision as a new file, so the newest MEDICAL-PROVIDER-LIST link on the Find a Medical Provider page is followed."
+  },
+  {
+   "jurisdiction": "HI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Hawaii Department of Health, Office of Medical Cannabis Control and Regulation (OMCCR)",
+   "landing_url": "https://health.hawaii.gov/hempprogram/",
+   "fetch": {
+    "method": "adapter",
+    "module": "hi",
+    "kind": "hemp-registry",
+    "ext": "json",
+    "url": "https://health.hawaii.gov/hempprogram/",
+    "link_pattern": "MHP-REGISTRY-LIST[^\"']*\\.pdf"
+   },
+   "map": {
+    "name": "DBA (if applicable)",
+    "licensee": "Business Name",
+    "dba": "DBA (if applicable)",
+    "address": "Address",
+    "street": {
+     "regex": "^([^,]+?)\\s*(?:,|$)",
+     "column": "Address"
+    },
+    "street2": {
+     "regex": "^[^,]+,\\s*(.+)$",
+     "column": "Address"
+    },
+    "city": "City",
+    "state": "State",
+    "zip": "Zip",
+    "website": "Website",
+    "license_number": "Reg. Num.",
+    "license_type": "Registration Type",
+    "issued": {
+     "regex": "^\\s*(\\d{1,2}/\\d{1,2}/\\d{4})",
+     "column": "Valid"
+    },
+    "expires": {
+     "regex": "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*$",
+     "column": "Valid"
+    }
+   },
+   "category_rules": [
+    [
+     "temporary event",
+     "other-license"
+    ],
+    [
+     "distributor",
+     "distribution"
+    ],
+    [
+     "retailer",
+     "other-license"
+    ]
+   ],
+   "count_columns": [
+    "Registration Type",
+    "State"
+   ],
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "id": "us-hi-omccr-hemp-registrants",
+   "title": "Manufactured Hemp Product (MHP) Retailer and Distributor Registry: retailers and distributors (PDF)",
+   "keep": [
+    {
+     "column": "Registration Type",
+     "match": "temporary event",
+     "not": true
+    }
+   ],
+   "list_is_active_only": true,
+   "kept_rule": "Every retailer and distributor on OMCCR's MHP Retailer and Distributor Registry (holders of an MHP Certificate of Registration), one record per registration number.",
+   "label": "manufactured hemp product retailer and distributor registrations Hawaii's Department of Health lists",
+   "limitations": "A dated copy of OMCCR's MHP Retailer and Distributor Registry (the PDF prints 'Current as of' its date), not a live verification. These are hemp registrations under HRS 328G-9 (Act 269, 2025), not medical cannabis dispensary licenses: an MHP Certificate of Registration lets a business sell or distribute manufactured hemp products such as topicals, gummies, tinctures and beverages, and OMCCR says it does not allow hemp flower, vapes or non-compliant products. Retailers are mostly smoke shops, grocery and natural-food stores, resorts and hemp shops, so they are filed under other license types; distributors are filed under transport and distribution. HRS 328G-9(f) has DOH post a current list of valid registrants, so every listed registration is treated as current. Registrants that sell only online are listed without a street address and have no pin; registrants based outside Hawaii (CA, LA, NV, TN) keep their own state. Street and suite are split from OMCCR's address column, which is kept whole in address. Issued and expiration dates come from the 'Valid' column. A website cell reading 'NOT REGISTERED TO SELL ONLINE' is kept in extra as 'Online Sales'. Temporary event registrations are a separate source (us-hi-omccr-hemp-temporary-events). The file name carries its date, so the newest MHP-REGISTRY-LIST link on the Hemp Program page is followed."
+  },
+  {
+   "jurisdiction": "HI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Hawaii Department of Health, Office of Medical Cannabis Control and Regulation (OMCCR)",
+   "landing_url": "https://health.hawaii.gov/hempprogram/",
+   "fetch": {
+    "method": "adapter",
+    "module": "hi",
+    "kind": "hemp-registry",
+    "ext": "json",
+    "url": "https://health.hawaii.gov/hempprogram/",
+    "link_pattern": "MHP-REGISTRY-LIST[^\"']*\\.pdf"
+   },
+   "map": {
+    "name": "DBA (if applicable)",
+    "licensee": "Business Name",
+    "dba": "DBA (if applicable)",
+    "address": "Address",
+    "street": {
+     "regex": "^([^,]+?)\\s*(?:,|$)",
+     "column": "Address"
+    },
+    "street2": {
+     "regex": "^[^,]+,\\s*(.+)$",
+     "column": "Address"
+    },
+    "city": "City",
+    "state": "State",
+    "zip": "Zip",
+    "website": "Website",
+    "license_number": "Reg. Num.",
+    "license_type": "Registration Type",
+    "issued": {
+     "regex": "^\\s*(\\d{1,2}/\\d{1,2}/\\d{4})",
+     "column": "Valid"
+    },
+    "expires": {
+     "regex": "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*$",
+     "column": "Valid"
+    }
+   },
+   "category_rules": [
+    [
+     "temporary event",
+     "other-license"
+    ],
+    [
+     "distributor",
+     "distribution"
+    ],
+    [
+     "retailer",
+     "other-license"
+    ]
+   ],
+   "count_columns": [
+    "Registration Type",
+    "State"
+   ],
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "id": "us-hi-omccr-hemp-temporary-events",
+   "title": "Manufactured Hemp Product (MHP) Retailer and Distributor Registry: temporary event registrations (PDF)",
+   "keep": [
+    {
+     "column": "Registration Type",
+     "match": "temporary event"
+    }
+   ],
+   "may_be_empty": true,
+   "kept_rule": "Every row in the MHP Temporary Event table of OMCCR's MHP Retailer and Distributor Registry, one record per registration number.",
+   "label": "manufactured hemp product temporary event registrations Hawaii's Department of Health lists",
+   "limitations": "A dated copy of the MHP Temporary Event table of OMCCR's MHP Retailer and Distributor Registry, not a live verification. Each row is a hemp retailer's registration to sell manufactured hemp products at one event (a festival or tournament), not a cannabis event and not a dispensary license; the address is the event's, and the event name is kept in extra as 'Temporary Event Name'. The 'Valid' dates are the event days (issued and expires). OMCCR keeps these rows on the list after the event and gives no status column, so whether a registration is current is left unstated (active is blank). The file name carries its date, so the newest MHP-REGISTRY-LIST link on the Hemp Program page is followed."
+  },
+  {
+   "id": "us-hi-omccr-dispensary-licensees",
+   "jurisdiction": "HI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Hawaii Department of Health, Office of Medical Cannabis Control and Regulation (OMCCR), Medical Cannabis Dispensary Program",
+   "title": "Dispensary Websites and Locations (licensed medical cannabis dispensaries by county)",
+   "landing_url": "https://health.hawaii.gov/medicalcannabisdispensary/dispensary-websites-and-locations/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://health.hawaii.gov/medicalcannabisdispensary/dispensary-websites-and-locations/"
+   },
+   "map": {
+    "name": "Dispensary",
+    "county": "County",
+    "website": "Website",
+    "license_type": {
+     "const": "Medical cannabis dispensary license"
+    }
+   },
+   "category": "dispensary",
+   "list_is_active_only": true,
+   "kept_rule": "Not mined: names, county and website only, with no license number or street address to key a record.",
+   "label": "medical cannabis dispensary licensees Hawaii's Department of Health lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08 (HTTP 200). OMCCR's 'Retail dispensary locations in Hawaii' page (and the Registry Program's Find a Dispensary page, https://health.hawaii.gov/medicalcannabisregistry/dispensaries/, HTTP 200) lists the eight licensed medical cannabis dispensaries by county as links to their websites only: Hawaii County: Hawaiian Ethos (hawaiianethos.com), Big Island Grown (bigislandgrown.com); Kauai County: Green Aloha (greenalohakauai.com); Honolulu County: Aloha Green (alohagreen.org), Cure Oahu (cureoahu.com), Noa Botanicals (noacares.com); Maui County: Maui Grown Therapies (mauigrown.com), Pono Life Maui (ponolifemaui.com). DOH publishes no license numbers, licensee entity names, retail dispensing location or production center addresses, or statuses for them, so the ledger cannot key a record. The Dispensary License Applications page holds only the redacted 2016 applications (applicants, not licenses). A person could add these eight from each dispensary's own website as secondary evidence, or ask OMCCR for its licensee list."
+  },
+  {
+   "id": "us-hi-omccr-testing-labs",
+   "jurisdiction": "HI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Hawaii Department of Health, Office of Medical Cannabis Control and Regulation (OMCCR), Medical Cannabis Registry Program",
+   "title": "Certified Cannabis Testing Facilities",
+   "landing_url": "https://health.hawaii.gov/medicalcannabisregistry/certified-cannabis-testing-facilities/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://health.hawaii.gov/medicalcannabisregistry/certified-cannabis-testing-facilities/"
+   },
+   "map": {
+    "name": "Laboratory",
+    "website": "Website",
+    "license_type": {
+     "const": "Certified cannabis testing facility"
+    }
+   },
+   "category": "testing-lab",
+   "list_is_active_only": true,
+   "kept_rule": "Not mined: one lab name and website, with no certificate number or street address to key a record.",
+   "label": "certified cannabis testing laboratories Hawaii's Department of Health lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08 (HTTP 200). The page lists one certified cannabis testing facility, Spectra Analytical Lab, as a link to its website (spectraanalyticallab.com) only: no certificate number, street address or status. The ledger cannot key a record from a name alone; a person could add it from the lab's own website as secondary evidence."
+  },
+  {
+   "id": "us-hi-omccr-events-calendar",
+   "jurisdiction": "HI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "publisher": "Hawaii Department of Health, Office of Medical Cannabis Control and Regulation (OMCCR)",
+   "title": "OMCCR Events & Activities Calendar (Cannabis Insights site)",
+   "landing_url": "https://health.hawaii.gov/cannabisinsights/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://health.hawaii.gov/cannabisinsights/omccr-events-activities-calendar/"
+   },
+   "map": {
+    "name": "name"
+   },
+   "category": "events-media",
+   "kept_rule": "Not mined: the page could not be opened.",
+   "label": "events OMCCR lists on its events and activities calendar",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Blocked on 2026-12-08: the calendar page answered HTTP 403 with a Cloudflare challenge ('Just a moment...'); the Cannabis Insights home page itself answered HTTP 200 and links it. Not worked around. From its menu title it is likely OMCCR's own education and outreach calendar rather than a list of permitted cannabis events (Hawaii has no cannabis event permits); a person should open it in a browser and say whether it lists anything to add."
+  }
+ ]
+}

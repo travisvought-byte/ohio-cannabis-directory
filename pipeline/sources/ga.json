@@ -1,0 +1,89 @@
+{
+ "state": "GA",
+ "sources": [
+  {
+   "id": "us-ga-gmcc-licenses",
+   "jurisdiction": "GA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Georgia Access to Medical Cannabis Commission (GMCC)",
+   "title": "Verify a License (dispensing, Class 1 and Class 2 production, independent laboratory), with GMCC's dispensary map",
+   "landing_url": "https://www.gmcc.ga.gov/licensing/verify-a-license",
+   "fetch": {
+    "method": "adapter",
+    "module": "ga",
+    "ext": "json",
+    "url": "https://www.gmcc.ga.gov/licensing/verify-a-license",
+    "sites_url": "https://www.gmcc.ga.gov/patients/dispensaries"
+   },
+   "map": {
+    "name": "Licensee",
+    "licensee": "Licensee",
+    "dba": "DBA",
+    "street": "Street",
+    "street2": "Suite",
+    "city": "Location",
+    "zip": "ZIP",
+    "license_number": "License Number",
+    "license_type": "License Type",
+    "status": "Status",
+    "issued": "Issued",
+    "expires": "Expires",
+    "lat": "Latitude",
+    "lon": "Longitude"
+   },
+   "category_rules": [
+    [
+     "dispens",
+     "dispensary"
+    ],
+    [
+     "laborator",
+     "testing-lab"
+    ],
+    [
+     "production",
+     "cultivator"
+    ],
+    [
+     "production",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "License Type",
+    "Status"
+   ],
+   "kept_rule": "Every license and registration on GMCC's Verify a License page (dispensing licenses, Class 1 and Class 2 production licenses, independent laboratory registrations), every status. A dispensing license whose number is on GMCC's dispensary map gets that map's street, suite, ZIP and point.",
+   "label": "licenses the Georgia Access to Medical Cannabis Commission lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of GMCC's Verify a License page (it prints its own 'Last updated' time), not a live license verification. The page gives only a town for each license. Street, suite, ZIP and map points come from GMCC's own dispensary map (a Google My Maps map GMCC embeds on its Dispensaries page and calls its official map), read from the map's published KML file and joined by the license number printed on each placemark; dispensaries not yet on that map, Class 1 and Class 2 production sites and the independent laboratory have no street address and no pin. Where the map's mailing town differs from the license's town, the license keeps the Verify a License town and the map's town is kept as 'Dispensary Map City'. The map's own label for each dispensary is kept as 'Dispensary Map Name'. Class 1 and Class 2 production licenses cover growing cannabis indoors and manufacturing low THC oil (O.C.G.A. 16-12-211), so they are filed as cultivators and also as processors. Dates are kept as published when they do not read as a date. Low THC oil pharmacies (Georgia Board of Pharmacy) and certifying physicians (Georgia Department of Public Health) are not GMCC licenses and are not in this list."
+  },
+  {
+   "id": "us-ga-gbp-low-thc-pharmacies",
+   "jurisdiction": "GA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "publisher": "Georgia Board of Pharmacy (Georgia Department of Community Health)",
+   "title": "License verification search: Low THC Pharmacy",
+   "landing_url": "https://www.gmcc.ga.gov/licensing/verify-a-license",
+   "fetch": {
+    "method": "manual",
+    "url": "https://gadch.mylicense.com/verification/Search.aspx?facility=Y"
+   },
+   "map": {
+    "name": "name"
+   },
+   "category": "dispensary",
+   "kept_rule": "Not mined: the list could not be opened without submitting a search form behind a CAPTCHA.",
+   "label": "independent pharmacies the Georgia Board of Pharmacy licenses to dispense low THC oil",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08. GMCC's Verify a License page says independent pharmacies that dispense low THC oil are licensed by the Georgia Board of Pharmacy, and sends people to the Board's license verification search (gadch.mylicense.com, HTTP 200), choosing 'Pharmacy' and then the 'Low THC Pharmacy' license type. That is a search form, not a published list, and it carries a Google reCAPTCHA challenge, so it was not submitted and not worked around. No downloadable Board list of low THC oil pharmacies was found. The map is a placeholder.",
+   "limitations": "Not retrieved (search form behind a CAPTCHA)."
+  }
+ ]
+}

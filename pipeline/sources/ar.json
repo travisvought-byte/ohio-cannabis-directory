@@ -1,0 +1,142 @@
+{
+ "state": "AR",
+ "sources": [
+  {
+   "id": "us-ar-adh-testing-labs",
+   "jurisdiction": "AR",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Arkansas Department of Health (ADH), Medical Marijuana program",
+   "title": "Approved Medical Marijuana Labs (Medical Marijuana Resources page)",
+   "landing_url": "https://healthy.arkansas.gov/programs-services/data-statistics-registries/medical-marijuana/resources/",
+   "fetch": {
+    "method": "adapter",
+    "module": "ar",
+    "ext": "json",
+    "kind": "labs",
+    "url": "https://healthy.arkansas.gov/programs-services/data-statistics-registries/medical-marijuana/resources/"
+   },
+   "map": {
+    "name": "Lab Name",
+    "street": "Street",
+    "street2": "Street 2",
+    "city": "City",
+    "state": "State",
+    "zip": "ZIP",
+    "phone": "Phone",
+    "license_type": {
+     "const": "Approved medical marijuana testing laboratory"
+    }
+   },
+   "category": "testing-lab",
+   "list_is_active_only": true,
+   "count_columns": [
+    "City"
+   ],
+   "kept_rule": "Every lab under the heading \"Approved Medical Marijuana Labs\" on ADH's Medical Marijuana Resources page.",
+   "label": "medical marijuana testing labs the Arkansas Department of Health lists as approved",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of a short list printed on an ADH web page (the page's metadata says it was last modified 2026-08-04), not a live license verification. ADH prints name, street, city, ZIP and phone only: no license or approval number, approval or expiry dates and no status, so records are keyed by name and address and every listed lab counts as currently approved. A former name ADH prints in parentheses (\"formerly known as Steep Hill Arkansas\") is kept in extra. This is the only current Arkansas licensee list found: the Medical Marijuana Commission (DFA) publishes no current list of its dispensary, cultivation, processor or transporter licenses (see the queued Arkansas sources), and ADH says it cannot give out information about certifying physicians, so there is no practitioner list."
+  },
+  {
+   "id": "us-ar-mmc-license-report",
+   "jurisdiction": "AR",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Arkansas Department of Finance and Administration (DFA), Medical Marijuana Commission (MMC)",
+   "title": "Estimated Operations Report (Medical Marijuana Administration LICENSE REPORT, PDF, 2019)",
+   "landing_url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://www.dfa.arkansas.gov/wp-content/uploads/Est.OperationsReportUpload_.pdf"
+   },
+   "map": {
+    "name": "BusinessName",
+    "licensee": "BusinessName",
+    "county": "County",
+    "license_number": "License#",
+    "license_type": "License Type",
+    "status": "Operation Status"
+   },
+   "private": {
+    "owners": [
+     "Applicant"
+    ]
+   },
+   "category_rules": [
+    [
+     "dispensary",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ]
+   ],
+   "count_columns": [
+    "License Type",
+    "Zone"
+   ],
+   "queue_note": "Checked 2026-12-08 (HTTP 200; linked as \"Estimated Operations Report\" under Helpful Links on the MMC page; the server copy was uploaded 2024-10-29). One-page LICENSE REPORT with 37 rows: License#, License Type (5 Cultivating Facility, 32 Dispensary), Operation Status, Applicant (a person; private), BusinessName, Zone, County. No street addresses. The operation statuses date from 2019 (\"Operating 7/9/19\", \"Est. October\", \"Pending\"), and ADH's FY2025 annual report counts 37 licensed dispensaries, 8 cultivation facilities and 8 processor facilities, so this is an old snapshot, not the current license list; loading it would mark 2019 entries as current. Waits for a current MMC list or for a person to decide whether to file it as history only. The map is for that case.",
+   "kept_rule": "Not loaded: a 2019 snapshot. If loaded as history, every row (dispensaries and cultivation facilities).",
+   "label": "dispensary and cultivation licenses in the Arkansas Medical Marijuana Commission's 2019 license report",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "2019 statuses; no street addresses, phones, issue or expiry dates; no processor or transporter licenses (those came later)."
+  },
+  {
+   "id": "us-ar-mmc-dispensary-locations",
+   "jurisdiction": "AR",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Arkansas Department of Finance and Administration (DFA), Medical Marijuana Commission (MMC)",
+   "title": "Dispensary Locations (PDF, March 17, 2020)",
+   "landing_url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://www.dfa.arkansas.gov/wp-content/uploads/UpdatedDispensaryLocations20200317.pdf"
+   },
+   "map": {
+    "name": "Dispensary",
+    "license_number": "License Number",
+    "street": "Street",
+    "city": "City",
+    "phone": "Phone"
+   },
+   "category": "dispensary",
+   "queue_note": "Checked 2026-12-08 (HTTP 200; linked as \"Dispensary Locations\" on the MMC page and from ADH's Medical Marijuana Resources page). Two-page, two-column PDF dated 2020-03-17 in its file name: 33 dispensaries by zone, each with trade name, license number in parentheses, sometimes a former name, street and city (no ZIP), and a phone for most. It is the same 2020 file the store-list source us-ar-mmc-dispensaries is queued on as too old. ADH's FY2025 annual report counts 37 licensed dispensaries, so this list is out of date; it is not loaded as a live list. Not a table, so it would also need an adapter to read.",
+   "kept_rule": "Not loaded: a March 2020 snapshot of dispensary locations.",
+   "label": "dispensary locations the Arkansas Medical Marijuana Commission listed in March 2020",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "March 2020; no ZIP codes; dispensaries only."
+  },
+  {
+   "id": "us-ar-dfa-nic-licensing",
+   "jurisdiction": "AR",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "publisher": "Arkansas Department of Finance and Administration (DFA), Medical Marijuana Commission (MMC)",
+   "title": "NIC Licensing System (MMC license applications and renewals)",
+   "landing_url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/licensing-and-renewal-faq/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://ar-dfa-public.nls.egov.com/"
+   },
+   "map": {
+    "name": "name"
+   },
+   "queue_note": "Checked 2026-12-08. MMC's Licensing and Renewal FAQ sends applicants to the NIC Licensing System (HTTP 200, a JavaScript app). Its license pages (licenses, licenses/<type>/<number>) sit behind an account login; the app has no public license search, roster or download. A login wall, not worked around. The map is a placeholder.",
+   "kept_rule": "Not mined: license records are behind a login.",
+   "label": "medical marijuana licenses in the Arkansas DFA's NIC Licensing System",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not retrieved (login required)."
+  }
+ ]
+}

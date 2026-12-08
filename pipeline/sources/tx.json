@@ -1,0 +1,127 @@
+{
+ "state": "TX",
+ "sources": [
+  {
+   "id": "us-tx-dps-tcup-licenses",
+   "jurisdiction": "TX",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Texas Department of Public Safety (DPS), Regulatory Services Division, Texas Compassionate Use Program (TCUP)",
+   "title": "Licensed Dispensaries (TCUP dispensing organization licenses)",
+   "landing_url": "https://www.dps.texas.gov/section/compassionate-use-program/licensed-dispensaries",
+   "fetch": {
+    "method": "adapter",
+    "module": "tx",
+    "ext": "json",
+    "url": "https://www.dps.texas.gov/section/compassionate-use-program/licensed-dispensaries"
+   },
+   "map": {
+    "name": "Dispensing Organization",
+    "licensee": "Legal Name",
+    "dba": "d/b/a",
+    "website": "Website",
+    "license_number": "License Number",
+    "license_type": {
+     "const": "Dispensing organization license (Texas Compassionate Use Program)"
+    },
+    "status": {
+     "column": "Listed under",
+     "regex": "^(.+?)\\s+Licensed Dispensaries$"
+    }
+   },
+   "private": {
+    "email": [
+     "Email"
+    ]
+   },
+   "category_rules": [
+    [
+     "dispensing organization",
+     "dispensary"
+    ],
+    [
+     "dispensing organization",
+     "cultivator"
+    ],
+    [
+     "dispensing organization",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "Listed under",
+    "License Number"
+   ],
+   "kept_rule": "Every dispensing organization on DPS's Licensed Dispensaries page, under every heading the page shows (on 2026-12-08 only \"Current Active Licensed Dispensaries\").",
+   "label": "dispensing organization licenses the Texas Department of Public Safety lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of DPS's Licensed Dispensaries page (page dated December 5, 2025), not a live license verification. The page is a short list of paragraphs, not a table: each organization's name, an optional note in brackets, its license number, an email and a website. DPS lists only current active licenses (no expired, revoked or surrendered ones) and publishes no address for any licensee or its facility, so these records have no map pin. Texas dispensing organizations are vertically integrated (DPS's facility FAQ: all cultivation, processing and dispensing are done at a single location, with delivery by the organization's registered employees and remote pickup points), so each is filed as a dispensary and also as a cultivator and processor; the pickup points are not listed by DPS. The name is DPS's trade name; the licensee entity is shown only where DPS gives it (\"Surterra Texas LLC, d/b/a goodblend\"), and a former name DPS gives (\"formerly Cansortium Texas\") is kept as published in extra. The website is the link text DPS prints (DPS's link targets are wrapped in e-mail security redirects). The organizations' emails are kept out of the public data. The 12 conditional licenses DPS awarded under HB 46 (2025) are not on this page yet; see us-tx-dps-tcup-conditional-licensees."
+  },
+  {
+   "id": "us-tx-dps-tcup-conditional-licensees",
+   "jurisdiction": "TX",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Texas Department of Public Safety (DPS), Regulatory Services Division, Texas Compassionate Use Program (TCUP)",
+   "title": "TCUP expansion (HB 46): conditional license awards and license eligibility list (DPS news release, corrected tabulation, May 8, 2026)",
+   "landing_url": "https://www.dps.texas.gov/news/dps-releases-corrected-tabulation-texas-compassionate-use-program-expansion",
+   "fetch": {
+    "method": "manual",
+    "url": "https://www.dps.texas.gov/news/dps-releases-corrected-tabulation-texas-compassionate-use-program-expansion"
+   },
+   "map": {
+    "name": "Name",
+    "license_type": {
+     "const": "Conditional dispensing organization license (Texas Compassionate Use Program)"
+    }
+   },
+   "category_rules": [
+    [
+     "dispensing organization",
+     "dispensary"
+    ],
+    [
+     "dispensing organization",
+     "cultivator"
+    ],
+    [
+     "dispensing organization",
+     "processor"
+    ]
+   ],
+   "kept_rule": "Not mined: conditional license awards listed by name and public health region only, with no license number and no address.",
+   "label": "conditional dispensing organization licenses the Texas Department of Public Safety has announced",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08 (HTTP 200). DPS announces its HB 46 expansion awards only in news releases, as a two-column list of name and Public Health Region. The newest, 'DPS Releases Corrected Tabulation for Texas Compassionate Use Program Expansion' (May 8, 2026), replaces the Phase I (December 1, 2025) and Phase II (April 1, 2026) releases: 12 organizations 'will be conditionally awarded TCUP licenses, subject to additional due diligence' (Verano Texas, LLC, PHR 10; GTI Texas, LLC dba RISE Dispensaries, PHR 9; Trulieve, TX, Inc, PHR 1; Lone Star Bioscience, Inc, PHR 8; Lonestar Compassionate Care Group, LLC, PHR 3; Texas Patient Access, LLC, PHR 3; Bluebonnet Technologies, LLC, PHR 6; Sawtooth Texas LLC, PHR 4; Bayou City Medical Dispensary, PHR 5; Dilatso, LLC, PHR 2; Texa OP, dba TexaRx, PHR 11; PC TX OPCO LLC dba PharmaCann, PHR 6), and 12 more are on a 'TCUP license eligibility list' for replacements (Story of Texas, LLC; Cresco Labs Texas, LLC; Lone Star Life, LLC; MSC Lone Star, LLC; Texas Medica Collective, LLC; Village Farms, LP; Sua Vaping Inc dba VI Vape City; Yes TX, LLC; JG Texas LLC dba Justice Cannabis Co; Crown Grove Investments, LLC dba Smoke and Vape; Texas Health Systems, Inc; GB Farms Texas Investments, LLC). DPS says conditional licenses do not permit cultivating, manufacturing, distributing or selling until final approval, and the announcement does not guarantee a final license. The releases give no license number and no address, and the pipeline files a record only with one of those, so this waits for a person to decide how to carry named conditional awards (as Maryland's conditional licensees wait). The applicant score sheet DPS links (https://www.dps.texas.gov/sites/default/files/documents/rsd/cup/docs/tcup_hb_46_exp_applicant_scores.pdf, HTTP 200, 5 pages) carries application numbers and the original (pre-correction) scores, not license numbers. As of 2026-12-08 DPS's Licensed Dispensaries page still lists only the three earlier licenses, and the DPS news feed has no later TCUP release announcing final licenses.",
+   "limitations": "Not mined (conditional awards without license numbers or addresses)."
+  },
+  {
+   "id": "us-tx-dps-curt-physicians",
+   "jurisdiction": "TX",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Texas Department of Public Safety (DPS), Regulatory Services Division, Texas Compassionate Use Program (TCUP)",
+   "title": "Compassionate Use Registry of Texas (CURT): Physician Search",
+   "landing_url": "https://curt.dps.texas.gov/app/public/searchPhysician.xhtml",
+   "fetch": {
+    "method": "manual",
+    "url": "https://curt.dps.texas.gov/app/public/searchPhysician.xhtml"
+   },
+   "category": "medical-doctor",
+   "map": {
+    "name": "name"
+   },
+   "kept_rule": "Not mined: a search form, not a published list.",
+   "label": "physicians registered in the Compassionate Use Registry of Texas",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08 (HTTP 200). CURT's public Physician Search (linked from DPS's Compassionate Use Program and Licensing and Registration pages) is a JSF/PrimeFaces search form: the visitor picks County, City or Zip and submits it, or uses a 'View All' button that posts the form back. The page itself holds no physician data, and it shows only physicians who have granted permission to publish their information. DPS links no file or open-data copy of the list; its Reports and Statistics page gives yearly physician counts only (PDFs, 2017 to 2026). Not submitted. The map is a placeholder until DPS publishes a list.",
+   "limitations": "Not mined (search form only)."
+  }
+ ]
+}
