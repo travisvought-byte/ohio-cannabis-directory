@@ -1,0 +1,95 @@
+{
+ "state": "OK",
+ "sources": [
+  {
+   "id": "us-ok-omma-registered-physicians",
+   "jurisdiction": "OK",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Oklahoma Medical Marijuana Authority (OMMA)",
+   "title": "Registered Physicians (PDF, linked from OMMA's Physicians page)",
+   "landing_url": "https://oklahoma.gov/omma/patients-caregivers/physicians.html",
+   "fetch": {
+    "method": "adapter",
+    "module": "ok",
+    "url": "https://oklahoma.gov/omma/patients-caregivers/physicians.html",
+    "link_pattern": "Registered(%20| )Physicians\\.pdf",
+    "ext": "json"
+   },
+   "map": {
+    "name": "Physician",
+    "license_type": {"const": "Registered Physician"},
+    "address": "Address",
+    "street": {"column": "Address", "regex": "^(.*), [^,]+, [A-Z]{2},? \\d"},
+    "city": {"column": "Address", "regex": "^.*, ([^,]+), [A-Z]{2},? \\d"},
+    "state": {"column": "Address", "regex": "^.*, [^,]+, ([A-Z]{2}),? \\d"},
+    "zip": {"column": "Address", "regex": ", [A-Z]{2},? (\\d{5}(?:-\\d{4})?)(?!\\d)"},
+    "phone": "Phone Number"
+   },
+   "drop_columns": [
+    "First Name",
+    "Last Name"
+   ],
+   "list_is_active_only": true,
+   "category_rules": [
+    ["registered physician", "medical-doctor"]
+   ],
+   "count_columns": [
+    "Type"
+   ],
+   "kept_rule": "Every physician on OMMA's Registered Physicians list: physicians registered with OMMA under SB 1066 (2025) who authorized OMMA to share their information publicly and said they are willing to see patients.",
+   "label": "physicians the Oklahoma Medical Marijuana Authority lists as registered to recommend medical marijuana",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of OMMA's Registered Physicians PDF (https://oklahoma.gov/content/dam/ok/en/omma/forms/Registered%20Physicians.pdf, found through the link on the Physicians page; the copy retrieved is dated 12/4/26 in its footer), not a live registration check. OMMA says the list holds only registered physicians who authorized OMMA to share their information, so a physician missing from it may still be registered; OMMA tells patients to confirm with the physician. OMMA publishes no license or registration number, so each record's ID comes from its name and address and changes if the published address changes. 'Type' is the physician's credential as printed (MD, DO, POD). 'Practice' is the practice name as printed; about one in six rows has none. The address is printed as one cell (street line, then city, state and ZIP, then the country); the full line is kept as published in 'address' and split into street, city, state and ZIP only where the cell follows that pattern (it does on every row of this copy). One ZIP is printed with six digits (733099) and is left out of 'zip' (kept in the full address). Out-of-state practice addresses (36 of 150 in this copy) are kept as published, as are addresses that look like suites, mailboxes or apartments; addresses the Census geocoder could not match have no pin."
+  },
+  {
+   "id": "us-ok-omma-commercial-licenses",
+   "jurisdiction": "OK",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Oklahoma Medical Marijuana Authority (OMMA)",
+   "title": "OMMA Verify license lookup (commercial licenses: growers, processors, dispensaries, transporters, labs, waste disposal, research, education)",
+   "landing_url": "https://oklahoma.gov/omma/businesses/omma-verify.html",
+   "fetch": {
+    "method": "manual",
+    "url": "https://medportal.omma.ok.gov/s/verify-license-number"
+   },
+   "map": {
+    "name": "name"
+   },
+   "kept_rule": "Not mined: OMMA publishes no list of commercial licenses, only a one-license-at-a-time lookup.",
+   "label": "commercial licenses the Oklahoma Medical Marijuana Authority lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08. OMMA's old 'Lists of Licensed Businesses' page (https://oklahoma.gov/omma/businesses/lists-of-licensed-businesses.html) now answers HTTP 302 to the OMMA Verify page, which only links the new lookup at https://medportal.omma.ok.gov/s/verify-license-number (HTTP 200). That is a Salesforce Experience Cloud (Aura) search app that looks up one license number at a time; it is not a published list and was not submitted. The former list PDFs under /content/dam/ok/en/omma/docs/business-lists/ answer HTTP 404. Oklahoma's open-data portal (data.ok.gov) has no OMMA or cannabis license dataset. OMMA's Licensing and Tax Data page gives monthly counts only (December 1, 2026: 1,495 growers, 1,194 dispensaries, 521 processors, 45 transporters, 13 labs, 7 waste disposal, 0 research, 1 education). Needs a person to ask OMMA for the list (for example through an Oklahoma Open Records Act request) or to decide whether reading the lookup is acceptable. The map is a placeholder: the lookup's field names are unknown until a person opens it.",
+   "limitations": "Not retrieved (search application only)."
+  },
+  {
+   "id": "us-ok-omma-administrative-actions",
+   "jurisdiction": "OK",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Oklahoma Medical Marijuana Authority (OMMA)",
+   "title": "Administrative Actions (CSV behind OMMA's Administrative Actions page)",
+   "landing_url": "https://oklahoma.gov/omma/administrative-actions/administrative-actions.html",
+   "fetch": {
+    "method": "manual",
+    "url": "https://oklahoma.gov/content/dam/ok/en/omma/content/administrative-actions-table/Admin%20Actions.csv"
+   },
+   "map": {
+    "licensee": "RESPONDENT",
+    "license_number": "LICENSE NUMBER"
+   },
+   "kept_rule": "Not mined: an enforcement record, not a license list.",
+   "label": "commercial licensees the Oklahoma Medical Marijuana Authority lists in its administrative actions",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08 (HTTP 200, text/csv, last modified 2026-12-04). OMMA's public record of administrative actions filed against commercial licensees: 295 rows naming 289 license numbers, with columns RESPONDENT (the licensed entity), LICENSE NUMBER, DATE FILED (month and day only, no year), CAUSE FOR ACTION and CATEGORY (Suspension, Embargo, Destruction and combinations). It is not a license list: it has no address, license type or license status, and an action dropping off the list would wrongly mark the license inactive in the ledger. Left for a person to decide whether and how to use it (for example as a status note on licenses once a license list exists).",
+   "limitations": "Not retrieved into the ledger (enforcement record, not a license list)."
+  }
+ ]
+}
