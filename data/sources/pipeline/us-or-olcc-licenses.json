@@ -1,0 +1,78 @@
+{
+ "source_id": "us-or-olcc-licenses",
+ "jurisdiction": "OR",
+ "topic": "licensees",
+ "publisher": "Oregon Liquor and Cannabis Commission (OLCC)",
+ "title": "OLCC Cannabis Business Licenses & Endorsements (Oregon Open Data)",
+ "label": "licenses the Oregon Liquor and Cannabis Commission lists",
+ "landing_url": "https://data.oregon.gov/business/OLCC-Cannabis-Business-Licenses-Endorsements/q32u-cmam",
+ "download_url": "https://data.oregon.gov/resource/q32u-cmam.json",
+ "retrieved_on": "2026-12-08",
+ "sha256": "29fe93ed5ae675491fa04e4640c665c248091fafd6660fcedacd8fc7582e25b4",
+ "evidence_level": "regulator-open-data",
+ "evidence_meaning": "Listed in the regulator's own open-data export on the date retrieved.",
+ "export_rows": 3746,
+ "export_counts": {
+  "license_type": {
+   "RECREATIONAL PRODUCER": 1949,
+   "RECREATIONAL RETAILER": 975,
+   "RECREATIONAL PROCESSOR": 407,
+   "RECREATIONAL WHOLESALER": 348,
+   "HEMP HANDLER CERTIFICATE": 49,
+   "LABORATORY": 14,
+   "SAMPLING LABORATORY": 1,
+   "RESEARCH CERTIFICATE": 1,
+   "HEMP GROWER CERTIFICATE": 1,
+   "MARIJUANA PROMOTIONAL EVENT": 1
+  },
+  "license_status": {
+   "ACTIVE": 2620,
+   "INACTIVE": 833,
+   "EXPIRED": 260,
+   "CANCELLED": 18,
+   "REVOKED": 9,
+   "SUSPENDED": 5,
+   "NOT APPROVED": 1
+  },
+  "license_expired": {
+   "No": 2620,
+   "Yes": 1126
+  },
+  "tier": {
+   "(blank)": 1797,
+   "Tier II": 1405,
+   "Tier I": 319,
+   "Micro Tier I": 141,
+   "Micro Tier II": 84
+  },
+  "canopy_type": {
+   "(blank)": 1797,
+   "Indoor": 839,
+   "Outdoor": 804,
+   "Mixed": 306
+  }
+ },
+ "kept_rule": "Every license and certificate on OLCC's Cannabis Business Licenses & Endorsements dataset, every type and status, including inactive, expired, cancelled, revoked and suspended ones.",
+ "kept_rows": 3746,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "testing-lab": 15,
+  "cultivator": 1950,
+  "processor": 456,
+  "dispensary": 975,
+  "other-license": 1,
+  "distribution": 348,
+  "events-media": 1
+ },
+ "by_status": {
+  "ACTIVE": 2620,
+  "INACTIVE": 833,
+  "EXPIRED": 260,
+  "CANCELLED": 18,
+  "REVOKED": 9,
+  "SUSPENDED": 5,
+  "NOT APPROVED": 1
+ },
+ "limitations": "A dated copy of OLCC's open data, not a live license verification. OLCC publishes premises addresses only for retailers and laboratories; producer, processor, wholesaler, hemp, research, sampling-lab and promotional-event premises are marked \"Exempt from Public Disclosure\", so those records carry the county only and have no map pin. Street, city and ZIP are split from OLCC's one-line physical address; the address as OLCC publishes it (with ZIP+4) is kept in address. The licensee is shown only when OLCC's Business Licensee column is made of registered entity names (LLC, Inc., Corp., Ltd., LP and similar); where it names individuals (sole proprietors) it is kept out of the public data. Where OLCC's trade-name column starts with a number (often a street address for a premises whose address is exempt), the licensee entity name is shown instead. effective_date (the start of the current license term, not the first issue date), tier, canopy_type, endorsement, sos_registration_number (Oregon Secretary of State registry number) and license_expired (OLCC's \"License Closed?\" flag) are kept as published in extra. Delivery is a second category for retailers holding the Marijuana Home Delivery endorsement. OLCC does not publish a list of medical practitioners; medical marijuana registration is run by the Oregon Health Authority.",
+ "rows_in": "data/licensees/OR.json"
+}
