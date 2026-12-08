@@ -1,0 +1,134 @@
+{
+ "state": "FL",
+ "sources": [
+  {
+   "id": "us-fl-ommu-mmtc-licenses",
+   "jurisdiction": "FL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Florida Department of Health, Office of Medical Marijuana Use (OMMU)",
+   "title": "Approved medical marijuana treatment centers (MMTC licenses)",
+   "landing_url": "https://knowthefactsmmj.com/mmtc/",
+   "fetch": {
+    "method": "html",
+    "url": "https://knowthefactsmmj.com/mmtc/"
+   },
+   "parse": {
+    "match": "Authorization Status",
+    "header": 0
+   },
+   "map": {
+    "name": {"column": "d/b/a", "regex": "^(.*?)\\s*(?:\\(opens in new tab\\))?$"},
+    "licensee": "Licensee Name",
+    "dba": {"column": "d/b/a", "regex": "^(.*?)\\s*(?:\\(opens in new tab\\))?$"},
+    "website": {"column": "Website", "regex": "^(\\S+)"},
+    "license_number": {"column": "License Number", "regex": "(MMTC-\\d{4}-\\d{4})"},
+    "license_type": {"const": "Medical Marijuana Treatment Center (MMTC)"},
+    "status": "Authorization Status"
+   },
+   "list_is_active_only": true,
+   "category_rules": [
+    ["treatment center", "dispensary"],
+    ["treatment center", "cultivator"],
+    ["treatment center", "processor"]
+   ],
+   "count_columns": [
+    "Authorization Status"
+   ],
+   "kept_rule": "Every license in OMMU's table of approved medical marijuana treatment centers, at both stages it shows (Initial Licensure and Dispensing Authorization).",
+   "label": "medical marijuana treatment center licenses Florida's Office of Medical Marijuana Use lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of OMMU's table of approved MMTCs, not a live license verification. OMMU lists only approved MMTCs (no revoked or withdrawn licenses) and publishes no address for the licensee or its cultivation and processing sites, so these records have no map pin; dispensing locations are in OMMU's separate store list on the same page. Florida MMTCs are vertically integrated (one license covers cultivating, processing and dispensing), so each is filed as a dispensary and also as a cultivator and processor. 'Dispensing Authorization' means OMMU has authorized the MMTC to dispense, the last of its three authorization stages; 'Initial Licensure' means it is licensed but not yet authorized to dispense. Each license number links on OMMU's page to a redacted licensure letter (scanned PDF), which is not read here."
+  },
+  {
+   "id": "us-fl-ommu-cmtl",
+   "jurisdiction": "FL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Florida Department of Health, Office of Medical Marijuana Use (OMMU)",
+   "title": "Certified marijuana testing laboratories (CMTLs)",
+   "landing_url": "https://knowthefactsmmj.com/cmtl/",
+   "fetch": {
+    "method": "html",
+    "url": "https://knowthefactsmmj.com/cmtl/"
+   },
+   "parse": {
+    "match": "Date Certified",
+    "header": 0
+   },
+   "map": {
+    "name": "Name",
+    "phone": "Phone",
+    "address": "Address",
+    "state": {"column": "Address", "regex": ",\\s*([A-Z]{2})\\s+\\d{5}"},
+    "zip": {"column": "Address", "regex": "(\\d{5})(?:-\\d{4})?\\s*$"},
+    "issued": "Date Certified",
+    "license_type": {"const": "Certified Marijuana Testing Laboratory (CMTL)"}
+   },
+   "private": {
+    "email": [
+     "Email"
+    ]
+   },
+   "list_is_active_only": true,
+   "category_rules": [
+    ["laborator", "testing-lab"]
+   ],
+   "count_columns": [
+    "STS Integrated?"
+   ],
+   "kept_rule": "Every laboratory in OMMU's list of certified marijuana testing laboratories.",
+   "label": "testing laboratories Florida's Office of Medical Marijuana Use certifies",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of OMMU's list of certified laboratories, not a live certification check. OMMU lists only currently certified labs and gives no certificate number, so each record's ID comes from its name and address. The address is published as one line (street and city run together), kept as published; 'issued' is OMMU's Date Certified. 'STS Integrated?' is OMMU's column on whether the lab is integrated with the state's seed-to-sale system. The lab email OMMU publishes is kept only in the private CRM."
+  },
+  {
+   "id": "us-fl-ommu-qualified-physicians",
+   "jurisdiction": "FL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Florida Department of Health, Office of Medical Marijuana Use (OMMU)",
+   "title": "Qualified physician list (weekly PDF)",
+   "landing_url": "https://knowthefactsmmj.com/physicians/list/",
+   "fetch": {
+    "method": "adapter",
+    "module": "fl",
+    "url": "https://knowthefactsmmj.com/physicians/list/",
+    "link_pattern": "QP_List/[^\"']+\\.pdf",
+    "ext": "json"
+   },
+   "map": {
+    "name": "Physician",
+    "license_number": "Licence",
+    "license_type": {"const": "Qualified Physician"},
+    "street": "Address",
+    "city": "City",
+    "state": "State",
+    "zip": "Zip",
+    "county": "County",
+    "phone": "Phone Number"
+   },
+   "drop_columns": [
+    "Last Name",
+    "First Name"
+   ],
+   "list_is_active_only": true,
+   "category_rules": [
+    ["qualified physician", "medical-doctor"]
+   ],
+   "count_columns": [
+    "State"
+   ],
+   "kept_rule": "Every physician on OMMU's current list of physicians qualified to order medical marijuana and low-THC cannabis for qualifying patients.",
+   "label": "physicians Florida's Office of Medical Marijuana Use lists as qualified to order medical marijuana",
+   "evidence_level": "regulator-list",
+   "cadence_days": 7,
+   "limitations": "A dated copy of OMMU's weekly qualified physician list (a PDF OMMU says is updated every Friday), not a live verification; confirm a physician's license with the Department of Health's license search. The ID comes from the physician's Florida medical license number. The PDF is a printed spreadsheet: names, addresses and specialties cut short in print are kept as printed (for example 'REHABILITATIO'), and a few phone numbers are incomplete as published. Physicians OMMU lists as NOT PRACTICING have no address (state 'ZZ' as published) and share one phone number. 'Date' is kept as published; OMMU does not say what it marks. Out-of-state and foreign practice addresses are kept as published; addresses without a street number get no pin."
+  }
+ ]
+}
