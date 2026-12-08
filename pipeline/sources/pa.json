@@ -1,0 +1,190 @@
+{
+ "state": "PA",
+ "sources": [
+  {
+   "id": "us-pa-doh-dispensaries",
+   "jurisdiction": "PA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Pennsylvania Department of Health, Bureau of Medical Marijuana",
+   "title": "Medical Marijuana Dispensaries in Pennsylvania with Product (PDF)",
+   "landing_url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/dispensaries",
+   "fetch": {
+    "method": "adapter",
+    "module": "pa",
+    "kind": "dispensaries",
+    "ext": "json",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/Medical%20Marijuana%20Dispensaries%20in%20Pennsylvania%20with%20Product.pdf"
+   },
+   "map": {
+    "name": "Dispensary name",
+    "street": "Address",
+    "city": "City",
+    "state": "State",
+    "zip": "Zip Code",
+    "phone": "Phone number",
+    "website": "Website",
+    "opened": "Open on:",
+    "license_type": {
+     "const": "Medical marijuana dispensary"
+    }
+   },
+   "category": "dispensary",
+   "list_is_active_only": true,
+   "count_columns": [
+    "City"
+   ],
+   "kept_rule": "Every dispensary location on the Department of Health's list of medical marijuana dispensaries in Pennsylvania with product. A location missing from a later list is kept as inactive.",
+   "label": "medical marijuana dispensaries Pennsylvania's Department of Health lists as open",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the Department of Health's dispensary list (the PDF says which day product availability was checked), not a live permit verification. The list names each location by its trade name; it gives no permit number and no permit-holding company, so records are keyed by name and address. Dispensaries that hold a permit but are not yet open are not on it. The PDF's table grid splits some long names and websites; cells are read from the PDF's own text order. Website and phone are as DOH prints them; a website with spaces in it is left out."
+  },
+  {
+   "id": "us-pa-doh-laboratories",
+   "jurisdiction": "PA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "publisher": "Pennsylvania Department of Health, Bureau of Medical Marijuana",
+   "title": "Approved Laboratories (Medical Marijuana Program, Laboratories page)",
+   "landing_url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/laboratories",
+   "fetch": {
+    "method": "adapter",
+    "module": "pa",
+    "kind": "laboratories",
+    "ext": "json",
+    "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/laboratories"
+   },
+   "map": {
+    "name": "Laboratory",
+    "website": "Website",
+    "address": "Address",
+    "street": "Street",
+    "street2": "Street 2",
+    "city": "City",
+    "state": "State",
+    "zip": "Zip",
+    "status": "Approval",
+    "license_type": {
+     "const": "Approved laboratory"
+    }
+   },
+   "private": {
+    "contact": [
+     "Contact",
+     "Contact phone"
+    ]
+   },
+   "category": "testing-lab",
+   "list_is_active_only": true,
+   "count_columns": [
+    "Approval"
+   ],
+   "kept_rule": "Every laboratory on the Department of Health's Approved Laboratories list, one record per listed address. A laboratory missing from a later list is kept as inactive.",
+   "label": "testing laboratories Pennsylvania's Department of Health lists as approved",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the Approved Laboratories list on the Department of Health's page, not a live approval check. DOH gives no approval number, so records are keyed by name and address. Each entry names a contact person and a phone printed with them; both go to the private CRM only, so the public record has no phone.",
+   "queue_note": "Fetch on 2026-12-08 stopped as 'bot check or access page': the page answered HTTP 200 with the full Approved Laboratories list, but every www.pa.gov page loads Google's reCAPTCHA script (www.google.com/recaptcha/api.js) in its head, which matches the 'captcha' marker in pipeline/fetch.py. Not worked around. Needs a person to decide whether that marker should ignore a reCAPTCHA script tag on a page that served its content; the pa adapter's 'laboratories' reader is ready (6 entries, 5 laboratories)."
+  },
+  {
+   "id": "us-pa-doh-practitioners",
+   "jurisdiction": "PA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Pennsylvania Department of Health, Bureau of Medical Marijuana",
+   "title": "Department of Health Medical Marijuana Approved Practitioners (PDF)",
+   "landing_url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/physicians",
+   "fetch": {
+    "method": "adapter",
+    "module": "pa",
+    "kind": "practitioners",
+    "ext": "json",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/DOH%20Approved%20Practitioners.pdf"
+   },
+   "map": {
+    "name": "Practitioner",
+    "street": "Street",
+    "street2": "Street 2",
+    "city": "City",
+    "state": "State",
+    "zip": "Zip",
+    "county": "County",
+    "address": {
+     "template": "{Street}, {Street 2}, {City}, {State} {Zip}"
+    },
+    "license_type": {
+     "const": "Approved practitioner (Medical Marijuana Program)"
+    }
+   },
+   "category": "medical-doctor",
+   "list_is_active_only": true,
+   "count_columns": [
+    "County",
+    "State"
+   ],
+   "kept_rule": "Every physician and office on the Department of Health's list of practitioners approved to certify patients, one record per practitioner per office. A practitioner or office missing from a later list is kept as inactive.",
+   "label": "physicians Pennsylvania's Department of Health lists as approved to certify medical marijuana patients",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the Department of Health's approved-practitioner list (the PDF gives its as-of date), not a live registry check; DOH says the Patient and Caregiver Registry is the most current source. The list is published for patients, so practitioner names are public by purpose. It gives no practitioner ID or license number, so records are keyed by name and office address. Practitioners who did not agree to be listed are not on it. Offices outside Pennsylvania are listed under 'Out-of-State Locations' and have no county. Some offices are P.O. boxes or building names only and get no map pin."
+  },
+  {
+   "id": "us-pa-doh-grower-processors",
+   "jurisdiction": "PA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Pennsylvania Department of Health, Bureau of Medical Marijuana",
+   "title": "Grower/Processor rows of DOH's permittee facility-location reports (Phase I 2017, Phase II 2018, Phase II clinical registrants 2019, Act 63 of 2023 Phases 1-3)",
+   "landing_url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/growers-processors",
+   "fetch": {
+    "method": "adapter",
+    "module": "pa",
+    "kind": "grower-processors",
+    "ext": "json",
+    "urls": [
+     "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/phase-1/Phase%201%20Grower-Processor%20Permittee%20Facility%20Locations%20By%20Region.pdf",
+     "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/PA%20DOH%20Phase%20II%20Grower-Processor%20Permittee%20Facility%20Locations%20by%20Region.pdf",
+     "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/PA%20DOH%20Phase%20II%20Clinical%20Registrant%20Permittee%20Facility%20Locations.pdf",
+     "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/PA%20DOH%20Act%2063%20Phase%20I%20Permittee%20Facility%20Locations.pdf",
+     "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/PA%20DOH%20Act%2063%20Phase%202%20Permittee%20Facility%20Locations.pdf",
+     "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/PA%20DOH%20Act%2063%20Phase%203%20Permittee%20Facility%20Locations.pdf"
+    ]
+   },
+   "map": {
+    "name": "Facility Name",
+    "licensee": "Business Name",
+    "license_number": "ID Number",
+    "license_type": "Type",
+    "street": "Street",
+    "city": "City",
+    "state": "State",
+    "zip": "Zip",
+    "county": "County"
+   },
+   "category_rules": [
+    [
+     "grow|cultivat",
+     "cultivator"
+    ],
+    [
+     "process",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "Report",
+    "Type"
+   ],
+   "kept_rule": "Every grower/processor facility on the Department of Health's permittee facility-location reports (Phase I, Phase II, Phase II clinical registrants and Act 63 of 2023). Dispensary rows of these reports are not read; the current dispensary list covers dispensaries.",
+   "label": "grower/processor permits Pennsylvania's Department of Health has awarded",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "These are award-time reports (dated 6/20/2017, 7/31/2018, June 19, 2019 and December 2024 to September 2026 as printed on each), not a current permit list: DOH publishes no current list of grower/processors, so each record's status is unknown (not marked active or inactive) and its facility name, owner and address are as of the report. The number is the ID the report gives (the application ID for Phase I and II, the permit number for clinical registrants and Act 63). Clinical registrant permits awarded in Phase I (2018) are not in these reports. Score, region, municipality and the report's title, date and file are kept as published."
+  }
+ ]
+}
