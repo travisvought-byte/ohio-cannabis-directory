@@ -1,0 +1,40 @@
+{
+ "source_id": "us-ma-ccc-mme",
+ "jurisdiction": "MA",
+ "topic": "licensees",
+ "publisher": "Massachusetts Cannabis Control Commission (CCC)",
+ "title": "Medical Marijuana Establishments (MMEs) (open data)",
+ "label": "expired, surrendered, revoked and suspended medical licenses the Massachusetts Cannabis Control Commission lists",
+ "landing_url": "https://masscannabiscontrol.com/open-data/data-catalog/",
+ "download_url": "https://masscannabiscontrol.com/resource/l_licenses_mtc.csv",
+ "retrieved_on": "2026-12-08",
+ "sha256": "cd15d53c4d42c243895633e894bfb877cbad8db5db7823923eb687b10df4307d",
+ "evidence_level": "regulator-open-data",
+ "evidence_meaning": "Listed in the regulator's own open-data export on the date retrieved.",
+ "export_rows": 106,
+ "export_counts": {
+  "LICENSE_TYPE": {
+   "Medical Marijuana Treatment Center": 106
+  },
+  "LICENSE_STATUS": {
+   "Active": 91,
+   "Surrendered": 10,
+   "Expired": 5
+  },
+  "CCCLastUpdated": {
+   "2026-11-23": 106
+  }
+ },
+ "kept_rule": "Only the medical licenses this file lists as expired, surrendered, revoked or suspended. Every Active license on it is also on the CCC's all-licenses tracker (us-ma-ccc-licenses), which is the source for current licenses.",
+ "kept_rows": 15,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "dispensary": 15
+ },
+ "by_status": {
+  "Surrendered": 10,
+  "Expired": 5
+ },
+ "limitations": "A dated copy of the CCC's open data, not a live license verification. Medical marijuana treatment centers only. Coordinates are the CCC's own. The CCC says its open data is self-reported by licensees and may contain errors. Dates are kept as the CCC publishes them (MM-DD-YYYY). The state columns for the premises (ESTABLISHMENT_STATE, STATE) and the derived FULL_ADDRESS are not copied: in some rows they repeat the business office's state (for example FL or CO) for a premises in Massachusetts, so every premises is recorded as MA; the business and mailing addresses are kept in extra as published. A few rows give an out-of-state business street as the premises address; those are kept as published. A microbusiness may cultivate, manufacture products or both and the list does not say which, so microbusinesses are filed under cultivators and also processors. Medical marijuana treatment centers are filed under dispensaries; the list does not say which activities (growing, processing, dispensing) each licensed site carries out. Business email addresses go only to the private CRM.",
+ "rows_in": "data/licensees/MA.json"
+}
