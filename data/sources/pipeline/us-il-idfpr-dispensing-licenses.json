@@ -1,0 +1,63 @@
+{
+ "source_id": "us-il-idfpr-dispensing-licenses",
+ "jurisdiction": "IL",
+ "topic": "licensees",
+ "publisher": "Illinois Department of Financial and Professional Regulation (IDFPR)",
+ "title": "Cannabis dispensing organization licenses: IDFPR Professional Licensing open data (data.illinois.gov) joined with IDFPR's Combined License List (PDF)",
+ "label": "cannabis dispensing licenses the Illinois Department of Financial and Professional Regulation lists",
+ "landing_url": "https://idfpr.illinois.gov/profs/adultusecan.html",
+ "download_url": "https://data.illinois.gov/resource/pzzh-kp68.json",
+ "retrieved_on": "2026-12-08",
+ "sha256": "cee76be68d1053d523a31063d7c11b2e34d9eb0d43da52e368a94c8fe0a85bc1",
+ "evidence_level": "regulator-list",
+ "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+ "export_rows": 854,
+ "export_counts": {
+  "License Type": {
+   "REGISTERED ADULT USE CANNABIS DISPENSING ORGANIZATION": 340,
+   "Conditional Adult Use Dispensing Organization License": 251,
+   "REGISTERED MEDICAL CANNABIS DISPENSING ORGANIZATION": 225,
+   "RESPONSIBLE VENDORS": 38
+  },
+  "License Status": {
+   "ACTIVE": 521,
+   "Conditional; 15-36 license issued": 179,
+   "CANCELLED": 79,
+   "Conditional (expiration date on the list has passed)": 55,
+   "Conditional": 15,
+   "Rescinded": 2,
+   "NOT RENEWED": 2,
+   "INACTIVE": 1
+  },
+  "Listed On": {
+   "IDFPR Professional Licensing open data; IDFPR Combined License List": 508,
+   "IDFPR Combined License List": 251,
+   "IDFPR Professional Licensing open data": 95
+  },
+  "List": {
+   "Active Adult Use Dispensing Organization Licenses": 508,
+   "Original Lottery Conditional License List": 200,
+   "(blank)": 95,
+   "SECL Conditional License List": 51
+  }
+ },
+ "kept_rule": "Every cannabis business registration in IDFPR's Professional Licensing open data (adult-use and medical dispensing organizations and responsible vendor training providers, every status, including cancelled and not renewed), joined by credential number with IDFPR's Combined License List PDF, which adds the dispensary's street address, phone and license holder, and adds the original-lottery and SECL conditional licenses. Individual agent, agent-in-charge and principal officer registrations are people and are not copied.",
+ "kept_rows": 854,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "dispensary": 816,
+  "other-license": 38
+ },
+ "by_status": {
+  "ACTIVE": 521,
+  "Conditional; 15-36 license issued": 179,
+  "CANCELLED": 79,
+  "Conditional (expiration date on the list has passed)": 55,
+  "Conditional": 15,
+  "Rescinded": 2,
+  "NOT RENEWED": 2,
+  "INACTIVE": 1
+ },
+ "limitations": "A dated copy of two IDFPR publications, not a live license verification: the Professional Licensing open data (https://data.illinois.gov/d/pzzh-kp68, updated daily) and the Combined License List PDF (https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/forms/cannabis/all-cannabis-licenses.pdf, dated on the PDF; see Combined List Updated). Status, dates and discipline come from the open data; where the PDF's active list includes a license the open data marks inactive or not renewed, the open data's status is kept. The open data gives only the city, ZIP and county of IDFPR's address of record, which for some dispensaries is a corporate office; the street address, phone and license holder come from the PDF and only for licenses on its active list, so cancelled and unlisted licenses have no map pin. Where the open data's city or ZIP differs from the PDF's address, it is kept as License Record City, ZIP or County. The PDF shows some facts only by formatting, read from the page: a blue row serves medical patients, a bold row was awarded in a social equity lottery, and a struck-through conditional license was rescinded. Conditional license status is taken from the PDF: Rescinded (struck through) is inactive; Conditional is active; a conditional license whose holder has been issued its 15-36 operating license, or whose listed expiration date has passed, has no active flag because IDFPR does not say whether it is still in effect (the operating license is its own record). SECL row numbers are removed from entity names. Cultivation centers, craft growers, infusers, transporters and labs are licensed by the Illinois Department of Agriculture and are not in this source.",
+ "rows_in": "data/licensees/IL.json"
+}

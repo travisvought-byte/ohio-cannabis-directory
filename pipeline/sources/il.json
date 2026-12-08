@@ -1,0 +1,100 @@
+{
+ "state": "IL",
+ "sources": [
+  {
+   "id": "us-il-idfpr-dispensing-licenses",
+   "jurisdiction": "IL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Illinois Department of Financial and Professional Regulation (IDFPR)",
+   "title": "Cannabis dispensing organization licenses: IDFPR Professional Licensing open data (data.illinois.gov) joined with IDFPR's Combined License List (PDF)",
+   "landing_url": "https://idfpr.illinois.gov/profs/adultusecan.html",
+   "fetch": {
+    "method": "adapter",
+    "module": "il",
+    "ext": "json",
+    "url": "https://data.illinois.gov/resource/pzzh-kp68.json",
+    "where": "license_type in ('ADULT USE CANNABIS BD','MEDICAL CANNABIS BD') AND business = 'Y'",
+    "page_size": 5000,
+    "pdf_url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/forms/cannabis/all-cannabis-licenses.pdf",
+    "pdf_landing_url": "https://idfpr.illinois.gov/profs/adultusecan/infoconsumers.html",
+    "open_data_landing_url": "https://data.illinois.gov/d/pzzh-kp68"
+   },
+   "map": {
+    "name": "Name",
+    "licensee": "License Holder",
+    "dba": "DBA",
+    "street": "Street",
+    "city": "City",
+    "state": "State",
+    "zip": "ZIP",
+    "county": "County",
+    "phone": "Phone",
+    "license_number": "License Number",
+    "license_type": "License Type",
+    "status": "License Status",
+    "issued": "Issued",
+    "expires": "Expires"
+   },
+   "private": {
+    "contact": [
+     "Name Title",
+     "Name Prefix",
+     "First Name",
+     "Middle Name",
+     "Last Name",
+     "Name Suffix"
+    ]
+   },
+   "active_status": "^(active|conditional$)",
+   "inactive_status": "cancel|inactiv|not renew|rescind|revok|surrender|suspend|denied|withdr|void|terminat|lapse|retired|abandon|forfeit|deceased|closed|^expired",
+   "category_rules": [
+    [
+     "dispens",
+     "dispensary"
+    ],
+    [
+     "responsible vendor",
+     "other-license"
+    ]
+   ],
+   "count_columns": [
+    "License Type",
+    "License Status",
+    "Listed On",
+    "List"
+   ],
+   "kept_rule": "Every cannabis business registration in IDFPR's Professional Licensing open data (adult-use and medical dispensing organizations and responsible vendor training providers, every status, including cancelled and not renewed), joined by credential number with IDFPR's Combined License List PDF, which adds the dispensary's street address, phone and license holder, and adds the original-lottery and SECL conditional licenses. Individual agent, agent-in-charge and principal officer registrations are people and are not copied.",
+   "label": "cannabis dispensing licenses the Illinois Department of Financial and Professional Regulation lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 7,
+   "limitations": "A dated copy of two IDFPR publications, not a live license verification: the Professional Licensing open data (https://data.illinois.gov/d/pzzh-kp68, updated daily) and the Combined License List PDF (https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/forms/cannabis/all-cannabis-licenses.pdf, dated on the PDF; see Combined List Updated). Status, dates and discipline come from the open data; where the PDF's active list includes a license the open data marks inactive or not renewed, the open data's status is kept. The open data gives only the city, ZIP and county of IDFPR's address of record, which for some dispensaries is a corporate office; the street address, phone and license holder come from the PDF and only for licenses on its active list, so cancelled and unlisted licenses have no map pin. Where the open data's city or ZIP differs from the PDF's address, it is kept as License Record City, ZIP or County. The PDF shows some facts only by formatting, read from the page: a blue row serves medical patients, a bold row was awarded in a social equity lottery, and a struck-through conditional license was rescinded. Conditional license status is taken from the PDF: Rescinded (struck through) is inactive; Conditional is active; a conditional license whose holder has been issued its 15-36 operating license, or whose listed expiration date has passed, has no active flag because IDFPR does not say whether it is still in effect (the operating license is its own record). SECL row numbers are removed from entity names. Cultivation centers, craft growers, infusers, transporters and labs are licensed by the Illinois Department of Agriculture and are not in this source."
+  },
+  {
+   "id": "us-il-idoa-cannabis-businesses",
+   "jurisdiction": "IL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Illinois Department of Agriculture (IDOA), Division of Cannabis Regulation",
+   "title": "Licensed or approved cannabis businesses: cultivation centers, craft growers, infusers, transporters, community college programs, labs (Power BI dashboards)",
+   "landing_url": "https://cannabis.illinois.gov/agencies/cannabis-idoa.html",
+   "fetch": {
+    "method": "manual",
+    "url": "https://cannabis.illinois.gov/agencies/cannabis-idoa/cannabis-business-licensees.html"
+   },
+   "queue_note": "Checked 2026-12-08. IDOA publishes its licensee lists only as embedded Power BI dashboards (app.powerbigov.us, publish-to-web) on cannabis.illinois.gov/agencies/cannabis-idoa.html (HTTP 200); there is no CSV, Excel or PDF download, and the dashboard data can only be read through Power BI's internal query service (a POST), which is not a published file and is not scripted. The linked craft-growers.html and infusers.html pages return HTTP 404, and the older IDOA Licensee List PDF on www2.illinois.gov now redirects to agr.illinois.gov's home page. data.illinois.gov has no IDOA cannabis dataset. Needs a downloadable list from IDOA; the map below is a placeholder until one exists.",
+   "map": {
+    "name": "Business Name",
+    "license_number": "License Number",
+    "license_type": "License Type"
+   },
+   "kept_rule": "Not yet read: every IDOA cannabis business license once a downloadable list exists.",
+   "label": "cannabis businesses the Illinois Department of Agriculture licenses",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not mined: IDOA's lists are interactive dashboards only."
+  }
+ ]
+}
