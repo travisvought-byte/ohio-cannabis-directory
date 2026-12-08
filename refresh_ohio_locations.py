@@ -55,7 +55,7 @@ def main(argv):
  added,removed,changed=compare(old,snap)
  lines=[f"Ohio state map: {len(response['features'])} records (was {len(old['response']['features'])}). Data last edited: {updated or 'not reported'}.",
         f"New licenses: {', '.join(added) or 'none'}",f"No longer on the map: {', '.join(removed) or 'none'}",
-        f"Changed: {len(changed)}"]+[f"- {k}: {', '.join(v)}" for k,v in list(changed.items())[:40]]
+        f"Changed: {len(changed)}"]+[f"+ {a['user_licen']}: {a.get('user_dispe')}, {a.get('user_city')}, license type {a.get('licensetype')}" for f in snap['response']['features'] for a in [f['attributes']] if a['user_licen'] in added]+[f"- {k}: {', '.join(v)}" for k,v in list(changed.items())[:40]]
  print('\n'.join(lines))
  if os.environ.get('GITHUB_STEP_SUMMARY'):open(os.environ['GITHUB_STEP_SUMMARY'],'a').write('\n'.join(lines)+'\n')
  if '--dry-run' in argv:return
