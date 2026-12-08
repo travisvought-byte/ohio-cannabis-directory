@@ -1,0 +1,66 @@
+{
+ "source_id": "us-dc-abca-retailers",
+ "jurisdiction": "DC",
+ "topic": "licensees",
+ "publisher": "District of Columbia Alcoholic Beverage and Cannabis Administration (ABCA), on DC GIS Open Data",
+ "title": "Licensed Medical Cannabis Retailers (DC GIS layer behind ABCA's Find a Medical Cannabis Retailer map)",
+ "label": "medical cannabis retailer licenses the District's Alcoholic Beverage and Cannabis Administration lists",
+ "landing_url": "https://abca.dc.gov/service/find-medical-cannabis-retailer",
+ "download_url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Health_WebMercator/MapServer/31",
+ "retrieved_on": "2026-12-08",
+ "sha256": "174d00592498490a30b9720fa6aec623df67b045d908642da085987dc7e2af45",
+ "evidence_level": "official-portal",
+ "evidence_meaning": "Listed on the government's official open-data portal, attributed to the regulator.",
+ "export_rows": 79,
+ "export_counts": {
+  "STATUS": {
+   "Active": 77,
+   "Safekeeping with Location": 1,
+   "Emergency Closure": 1
+  },
+  "LICENSE_TYPE": {
+   "Retailer": 79
+  },
+  "FACILITY_TYPE": {
+   "Retailer": 79
+  },
+  "APPLICANT_TYPE": {
+   "SEA": 27,
+   "Standard": 20,
+   "SEA, Unlicensed Operator": 17,
+   "Standard, Unlicensed Operator": 15
+  },
+  "ENDORSEMENTS": {
+   "Delivery": 43,
+   "Delivery, Education Tasting": 18,
+   "(blank)": 7,
+   "Delivery, Education Tasting, Safe-Use, Summer Garden": 4,
+   "Delivery, Safe-Use": 3,
+   "Delivery, Education Tasting, Safe-Use": 3,
+   "Delivery, Safe-Use, Summer Garden": 1
+  },
+  "WARD": {
+   "2": 20,
+   "1": 17,
+   "6": 14,
+   "4": 11,
+   "5": 6,
+   "3": 6,
+   "8": 3,
+   "7": 2
+  }
+ },
+ "kept_rule": "Every retailer license on the layer, every status.",
+ "kept_rows": 79,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "dispensary": 79
+ },
+ "by_status": {
+  "Active": 77,
+  "Safekeeping with Location": 1,
+  "Emergency Closure": 1
+ },
+ "limitations": "A dated copy of the map layer DC GIS publishes for ABCA (opendata.dc.gov item 5ba8ab8a14d8481192df0edad0ca59a9, the layer ABCA's Find a Medical Cannabis Retailer map draws), not a live license verification. ABCA publishes the street line only; the city is Washington for every row and the layer gives no ZIP code. Pins are ABCA's own coordinates from the District's Master Address Repository (MAR_ID). 'Safekeeping with Location' (a license ABCA holds while the business is not operating) and 'Emergency Closure' are kept as inactive. A Delivery endorsement adds the delivery category. APPLICANT_TYPE is ABCA's own wording (SEA is a social equity applicant; Unlicensed Operator is a business that applied under the 2023 path for operators that were not yet licensed). Internet (delivery-only) retailers have no premises and are not on the layer; ABCA's retailer page names them separately (see us-dc-abca-retailer-page).",
+ "rows_in": "data/licensees/DC.json"
+}
