@@ -1,0 +1,126 @@
+{
+ "state": "MS",
+ "sources": [
+  {
+   "id": "us-ms-mmcp-licenses",
+   "jurisdiction": "MS",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Mississippi State Department of Health, Medical Cannabis Program (MMCP)",
+   "title": "Business Search (registered medical cannabis establishments)",
+   "landing_url": "https://www.mmcp.ms.gov/search_business",
+   "fetch": {
+    "method": "adapter",
+    "module": "ms",
+    "ext": "json",
+    "url": "https://www.mmcp.ms.gov/search_business"
+   },
+   "map": {
+    "name": "businessName",
+    "license_number": "licenseNumber",
+    "license_type": "businessType",
+    "business_structure": "entityType",
+    "address": "physicalAddress",
+    "street": {
+     "column": "physicalAddress",
+     "regex": "(?i)^(.+?)(?:\\s+(?:(?:APT|STE|SUITE|UNIT)\\b\\.?\\s*[\\w-]+|#\\s*[\\w-]+))*[\\s,]+(Bay St\\.? Louis|Ocean Springs|Horn Lake|Long Beach|Yazoo City|Olive Branch|Holly Springs|Moss Point|Water Valley|West Point|Pass Chris|Aberdeen|Batesville|Biloxi|Booneville|Brandon|Brookhaven|Byhalia|Byram|Canton|Carthage|Cleveland|Collinsville|Columbus|Corinth|Diamondhead|Forest|Fulton|Gautier|Greenville|Greenwood|Grenada|Gulfport|Hattiesburg|Hazlehurst|Hernando|Iuka|Jackson|Kiln|Kosciusko|Laurel|Lucedale|Magee|Magnolia|Meridian|Natchez|Oxford|Pascagoula|Pearl|Petal|Philadelphia|Poplarville|Quitman|Richland|Ripley|Saltillo|Saucier|Senatobia|Starkville|Summit|Tupelo|Tylertown|Vicksburg|Waveland|Wiggins)\\s*,\\s*MS\\s+\\d{5}(?:-\\d{4})?\\s*$"
+    },
+    "street2": {
+     "column": "physicalAddress",
+     "regex": "(?i)^.+?((?:\\s+(?:(?:APT|STE|SUITE|UNIT)\\b\\.?\\s*[\\w-]+|#\\s*[\\w-]+))+)[\\s,]+(?:Bay St\\.? Louis|Ocean Springs|Horn Lake|Long Beach|Yazoo City|Olive Branch|Holly Springs|Moss Point|Water Valley|West Point|Pass Chris|Aberdeen|Batesville|Biloxi|Booneville|Brandon|Brookhaven|Byhalia|Byram|Canton|Carthage|Cleveland|Collinsville|Columbus|Corinth|Diamondhead|Forest|Fulton|Gautier|Greenville|Greenwood|Grenada|Gulfport|Hattiesburg|Hazlehurst|Hernando|Iuka|Jackson|Kiln|Kosciusko|Laurel|Lucedale|Magee|Magnolia|Meridian|Natchez|Oxford|Pascagoula|Pearl|Petal|Philadelphia|Poplarville|Quitman|Richland|Ripley|Saltillo|Saucier|Senatobia|Starkville|Summit|Tupelo|Tylertown|Vicksburg|Waveland|Wiggins)\\s*,\\s*MS\\s+\\d{5}(?:-\\d{4})?\\s*$"
+    },
+    "city": {
+     "column": "physicalAddress",
+     "regex": "(?i)^.+?[\\s,]+(Bay St\\.? Louis|Ocean Springs|Horn Lake|Long Beach|Yazoo City|Olive Branch|Holly Springs|Moss Point|Water Valley|West Point|Pass Chris|Aberdeen|Batesville|Biloxi|Booneville|Brandon|Brookhaven|Byhalia|Byram|Canton|Carthage|Cleveland|Collinsville|Columbus|Corinth|Diamondhead|Forest|Fulton|Gautier|Greenville|Greenwood|Grenada|Gulfport|Hattiesburg|Hazlehurst|Hernando|Iuka|Jackson|Kiln|Kosciusko|Laurel|Lucedale|Magee|Magnolia|Meridian|Natchez|Oxford|Pascagoula|Pearl|Petal|Philadelphia|Poplarville|Quitman|Richland|Ripley|Saltillo|Saucier|Senatobia|Starkville|Summit|Tupelo|Tylertown|Vicksburg|Waveland|Wiggins)\\s*,\\s*MS\\s+\\d{5}(?:-\\d{4})?\\s*$"
+    },
+    "zip": {
+     "column": "physicalAddress",
+     "regex": ",\\s*MS\\s+(\\d{5})(?:-\\d{4})?\\s*$"
+    },
+    "county": {
+     "column": "county",
+     "regex": "^\\d+-(.+)$"
+    },
+    "phone": "phoneNumber",
+    "issued": "licenseIssueDate",
+    "expires": "licenseExpirationDate"
+   },
+   "private": {
+    "owners": [
+     "ownerName",
+     "legalEntityName"
+    ],
+    "email": [
+     "emailAddress"
+    ]
+   },
+   "drop_columns": [
+    "recordId",
+    "legalFirstName",
+    "legalMiddleName",
+    "legalLastName"
+   ],
+   "list_is_active_only": true,
+   "category_rules": [
+    [
+     "dispensary",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "process",
+     "processor"
+    ],
+    [
+     "testing",
+     "testing-lab"
+    ],
+    [
+     "transport",
+     "distribution"
+    ],
+    [
+     "disposal|research",
+     "other-license"
+    ]
+   ],
+   "count_columns": [
+    "businessType",
+    "entityType"
+   ],
+   "kept_rule": "Every license on MSDH's Business Search list, every business type (dispensary, cultivator, processing, testing, transportation, disposal and research facilities).",
+   "label": "medical cannabis licenses the Mississippi State Department of Health lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of MSDH's Business Search list, not a live license verification. The list has no status column and shows current licenses only (every license listed on 2026-12-08 had an expiration date after that day), so a license missing from a later pull is marked inactive. MSDH publishes a street address (Physical Address) only for dispensaries; cultivation, processing, testing, transportation, disposal and research licenses show a county only, so they have no map pin. Street, unit (street2: Apt, Ste, Suite, Unit or # as published) and city are split from the one-line Physical Address using the city names on the 2026-12-08 list (the split was checked on all 190 addresses); an address in any other city keeps only the full line in address. Mailing Address is kept in extra as published and is never pinned. License-number prefixes (for example CULV and MCUL, PROC and MPRC) are kept as published; the list does not say what each prefix means. Owner names (ownerName, legalEntityName) and email addresses go only to the private CRM; the separate first, middle and last name columns repeat ownerName and are dropped."
+  },
+  {
+   "id": "us-ms-dor-dispensary-licenses",
+   "jurisdiction": "MS",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "publisher": "Mississippi Department of Revenue (DOR)",
+   "title": "Mississippi Medical Cannabis Act page",
+   "landing_url": "https://www.dor.ms.gov/mississippi-medical-cannabis-act",
+   "fetch": {
+    "method": "manual",
+    "url": "https://www.dor.ms.gov/mississippi-medical-cannabis-act"
+   },
+   "map": {
+    "name": "name"
+   },
+   "category": "dispensary",
+   "kept_rule": "Not mined: the page could not be opened.",
+   "label": "medical cannabis dispensary licensing information the Mississippi Department of Revenue publishes",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Blocked on 2026-12-08: MSDH's Businesses page and FAQ send dispensary questions to this DOR page, which answered HTTP 403 with a Cloudflare 'Sorry, you have been blocked' page. Whether it publishes a dispensary list is unknown. Not retried by any other route. MSDH's own Business Search list (us-ms-mmcp-licenses) already carries dispensary licenses (DSPY numbers) with street addresses. The map is a placeholder.",
+   "limitations": "Not retrieved (blocked)."
+  }
+ ]
+}
