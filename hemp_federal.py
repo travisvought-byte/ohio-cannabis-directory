@@ -40,7 +40,7 @@ CSS = ('.hsum{list-style:none;padding:0;margin:14px 0;display:grid;grid-template
        '.hohio{background:var(--note);border-radius:12px;padding:10px 14px;max-width:70ch}'
        '@media(max-width:900px){.hsum{grid-template-columns:repeat(2,minmax(0,1fr))}}'
        '@media(max-width:620px){.hsum,.hcols{grid-template-columns:1fr}}'
-       '@media (prefers-color-scheme:dark){.hi2{color:#a8dfbd}.verdict2.out{background:rgba(169,0,0,.25);color:#f3b0a6;border-color:#d0645a}'
+       '@media (prefers-color-scheme:dark){.hi2,.hsum strong,.hline time{color:#a8dfbd}.hline li.now time{color:#f3b0a6}.verdict2.out{background:rgba(169,0,0,.25);color:#f3b0a6;border-color:#d0645a}'
        '.verdict2.check{background:rgba(184,134,11,.22);color:#f1d48a}.verdict2.ok{background:rgba(46,125,79,.25);color:#a3e2bb}.hohio{color:var(--ink)}}')
 
 

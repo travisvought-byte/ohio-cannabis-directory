@@ -58,7 +58,7 @@ CSS = ('.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflo
        '.code{counter-reset:c;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}'
        '.code li{counter-increment:c;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.code li strong::before{content:counter(c) ". "}'
        '@media (max-width:760px){.flow,.tiles,.code{grid-template-columns:1fr}}'
-       '@media (prefers-color-scheme:dark){.mi{color:#a8dfbd}.ws-done{color:var(--ink)}.ws-cta a.secondary{color:#a8dfbd;border-color:#a8dfbd}}')
+       '@media (prefers-color-scheme:dark){.mi{color:#a8dfbd}.req{color:#f3b0a6}.ws-done{color:var(--ink)}.ws-cta a.secondary{color:#a8dfbd;border-color:#a8dfbd}}')
 
 # Opens the visitor's own email app with the form's answers; shows the same text to copy when no email app opens.
 SCRIPT = ('<script>(function(){function txt(f){var out=[],seen={};var els=f.elements;'

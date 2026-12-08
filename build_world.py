@@ -33,7 +33,14 @@ CSS = ('<style>.wcards{display:grid;grid-template-columns:repeat(auto-fill,minma
        '.alert{background:#fbeaea;border-left:6px solid #b4513a;border-radius:10px;padding:10px 16px;margin:16px 0}'
        '.wcard.heritage{border-top-color:var(--gold)}.lr{display:inline-block;background:var(--mint);color:var(--green);border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:700;margin:2px 4px 2px 0}'
        '.story{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:6px 18px 12px;margin:14px 0}.story h2{margin-top:.5em}'
-       '.lawnow{font-size:.92rem;background:var(--note);border-radius:8px;padding:4px 10px;display:inline-block}</style>')
+       '.lawnow{font-size:.92rem;background:var(--note);border-radius:8px;padding:4px 10px;display:inline-block}'
+       '@media (prefers-color-scheme:dark){.alert{background:#3a1f1c;border-left-color:#d0645a}.lr{color:#a8dfbd}}</style>')
+
+
+def scroll_box(label):
+    """A table's side-scrolling wrapper. On a phone the wide table scrolls inside it, so it takes keyboard focus and
+    has a name, letting keyboard users scroll it too (WCAG 2.1.1; same pattern as the hemp rules table)."""
+    return f'<div class="scroll" role="region" aria-label="{nat.esc(label)}" tabindex="0">'
 
 
 def load():
@@ -58,7 +65,7 @@ def province_table(world, cites):
         rows.append(f'<tr><th scope="row">{nat.esc(p["name"])}</th><td>{age}</td><td>{retail}</td><td>{grow}</td></tr>')
     return ('<h2 id="provinces">Province by province</h2><p>Provinces and territories set their own minimum age and home-grow rules. '
             'Ages and store models are as Health Canada lists them; growing rules come from each province. "Not yet reviewed" means that territory\'s own rule has not been checked yet; the federal limit of 4 plants is the ceiling.</p>'
-            '<div class="scroll"><table><thead><tr><th scope="col">Province or territory</th><th scope="col">Minimum age</th><th scope="col">Where to buy</th><th scope="col">Growing at home</th></tr></thead>'
+            + scroll_box('Province by province table') + '<table><thead><tr><th scope="col">Province or territory</th><th scope="col">Minimum age</th><th scope="col">Where to buy</th><th scope="col">Growing at home</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -97,6 +104,7 @@ def load_nl_shops():
 NL_CSS = ('<style>.bars{list-style:none;padding:0;margin:12px 0}.bars li{display:grid;grid-template-columns:9.5em 1fr 3em;gap:8px;align-items:center;margin:4px 0;font-size:.95rem}'
           '.bars .bar{height:16px;border-radius:4px;background:var(--green2)}.bars .bar.exp{background:var(--gold)}.bars .n{font-weight:800;text-align:right}'
           '.stat{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px;margin:4px 8px 4px 0}.stat b{display:block;font-size:1.6rem;color:var(--green)}'
+          '@media (prefers-color-scheme:dark){.stat b{color:#a8dfbd}}'
           '.filter{width:100%;max-width:420px;padding:8px 10px;font-size:1rem;border:1px solid var(--line);border-radius:8px;margin:6px 0 10px}'
           '.tag{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:0 8px;background:var(--note)}'
           'td.num{text-align:right}</style>')
@@ -144,10 +152,10 @@ def coffeeshop_section(cs, cites):
                '<label for="cs-filter"><strong>Find a shop</strong> by name, street or postcode</label><br>'
                '<input id="cs-filter" class="filter" type="search" placeholder="e.g. Bulldog, Haarlemmerstraat, 1012" autocomplete="off">'
                f'<p class="muted" id="cs-count" aria-live="polite">{len(granted)} shops with a granted permit</p>'
-               + MAP_ASSETS + map_section('cs-table', 'cs-filter', 'coffeeshop,coffeeshops', 'Amsterdam coffeeshops with a granted permit') +
-               f'<div class="scroll"><table id="cs-table">{head}<tbody>{"".join(row(s) for s in granted)}</tbody></table></div>'
+               + MAP_ASSETS + map_section('cs-table', 'cs-filter', 'coffeeshop,coffeeshops', 'Amsterdam coffeeshops with a granted permit')
+               + scroll_box('Amsterdam coffeeshops with a granted permit') + f'<table id="cs-table">{head}<tbody>{"".join(row(s) for s in granted)}</tbody></table></div>'
                f'<details class="az"><summary>Listed without a permit status ({len(other)})</summary><p class="muted">These records name the business as a coffeeshop but leave the permit status blank, and the register does not say why.</p>'
-               f'<div class="scroll"><table>{head}<tbody>{"".join(row(s) for s in other)}</tbody></table></div></details>'
+               + scroll_box('Coffeeshops listed without a permit status') + f'<table>{head}<tbody>{"".join(row(s) for s in other)}</tbody></table></div></details>'
                '<script>(function(){var i=document.getElementById("cs-filter"),t=document.getElementById("cs-table"),c=document.getElementById("cs-count");if(!i||!t)return;'
                'var rows=t.tBodies[0].rows;i.addEventListener("input",function(){var q=i.value.trim().toLowerCase(),n=0;for(var k=0;k<rows.length;k++){var hit=!q||rows[k].textContent.toLowerCase().indexOf(q)>-1;'
                'rows[k].hidden=!hit;if(hit)n++}c.textContent=q?n+" of "+rows.length+" shops match":rows.length+" shops with a granted permit"})})();</script>')
@@ -163,7 +171,7 @@ def coffeeshop_section(cs, cites):
     out.append(f'<h3 id="every-town">Every town that allows coffeeshops</h3>'
                f'<p>The official count for each of the {len(towns)} towns, December 31, 2024. So far this page lists shops one by one only for Amsterdam, from the city\'s open data; '
                f'for any other town, its own website or town hall is the place to check. {cites.mark(cs["towns_source_ids"])}</p>'
-               f'<details class="az" open><summary>All {len(towns)} towns, A to Z</summary><div class="scroll"><table><thead><tr><th scope="col">Town (municipality)</th>'
+               f'<details class="az" open><summary>All {len(towns)} towns, A to Z</summary>' + scroll_box('Every town that allows coffeeshops') + f'<table><thead><tr><th scope="col">Town (municipality)</th>'
                f'<th scope="col">Coffeeshops</th><th scope="col">Experiment</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
     return ''.join(out)
 
@@ -208,7 +216,7 @@ def wtb_table(t, cites, searchable):
     note = f'<p class="muted">{nat.esc(t["note"])}</p>' if t.get('note') else ''
     place = MAP_ASSETS + map_section(tid, f'{tid}-q', 'store,stores', t['caption']) if mapped and search else ''
     return (f'<h3 id="{nat.esc(t["id"])}">{nat.esc(t["caption"])}</h3>{note}<p class="muted">Source: {cites.mark(t["source_ids"])}</p>{search}{place}'
-            f'<div class="scroll"><table id="{tid}"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+            + scroll_box(t['caption']) + f'<table id="{tid}"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
 
 
 def where_section(entry, cites, page_link=False):

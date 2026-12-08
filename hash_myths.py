@@ -42,7 +42,7 @@ CSS = ('.myth-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
        '.method{background:var(--mint);border-radius:14px;padding:18px;margin:22px 0}.method .pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}'
        '.bottom{font-size:1.15rem;font-weight:700;border-left:5px solid var(--gold);padding:8px 14px;background:var(--card)}'
        '@media (max-width:760px){.myth-hero,.myths,.method .pts{grid-template-columns:1fr}.flow{grid-template-columns:1fr}}'
-       '@media (prefers-color-scheme:dark){.mi{color:#a8dfbd}.firsthand{color:#4a3a08}.method{color:var(--ink)}}')
+       '@media (prefers-color-scheme:dark){.mi{color:#a8dfbd}.firsthand{color:#f1d48a}.yield .big{color:#a8dfbd}.method{color:var(--ink)}}')
 
 
 def load():

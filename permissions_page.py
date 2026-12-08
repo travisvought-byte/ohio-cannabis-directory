@@ -98,7 +98,7 @@ def chip(data, status, question=None):
 
 def cites(numbers):
     return '<span class="cites">' + ''.join(
-        f'<a href="#psource-{n}" aria-label="State table source {n}">[s{n}]</a>' for n in numbers) + '</span>'
+        f'<a href="#psource-{n}" aria-label="State table source s{n}">[s{n}]</a>' for n in numbers) + '</span>'
 
 
 def cell(data, code, answer, question=None):
@@ -251,7 +251,7 @@ __LOADER__(async function(){
  function e(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function d(v){var p=v.split('-');return M[+p[1]-1]+' '+(+p[2])+', '+p[0]}
  function chip(s,q){var o=q&&q.statuses&&q.statuses[s];return '<span class="chip '+e(o?o.tone:s)+'">'+e(o?o.label:D.statuses[s])+'</span>'}
- function cites(ns){return '<span class="cites">'+ns.map(function(n){return '<a href="#psource-'+n+'" aria-label="State table source '+n+'">[s'+n+']</a>'}).join('')+'</span>'}
+ function cites(ns){return '<span class="cites">'+ns.map(function(n){return '<a href="#psource-'+n+'" aria-label="State table source s'+n+'">[s'+n+']</a>'}).join('')+'</span>'}
  function cell(code,a,q){
   var head='<p class="perm-state">'+e(D.jurisdictions[code])+'</p>';
   if(!a)return '<div class="perm-cell" data-state="'+e(code)+'">'+head+'<p>'+chip('not-reviewed')+' <span class="muted">No reviewed source yet.</span></p></div>';
