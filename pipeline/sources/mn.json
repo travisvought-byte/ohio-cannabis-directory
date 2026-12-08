@@ -1,0 +1,203 @@
+{
+ "state": "MN",
+ "sources": [
+  {
+   "id": "us-mn-ocm-cannabis-licenses",
+   "jurisdiction": "MN",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Minnesota Office of Cannabis Management (OCM)",
+   "title": "Licensed Cannabis Businesses (OCM licensed businesses workbook, sheet \"Licensed cannabis businesses\")",
+   "landing_url": "https://mn.gov/ocm/businesses/licensing/application-data/index.jsp",
+   "fetch": {
+    "method": "xlsx",
+    "url": "https://mn.gov/ocm/assets/MN_OCM_licensed_businesses_113026_tcm1202-714418.xlsx"
+   },
+   "parse": {
+    "sheet": "Licensed cannabis businesses",
+    "header_contains": "OCM License Number"
+   },
+   "keep": [
+    {
+     "column": "OCM License Number",
+     "match": "^End of worksheet$",
+     "not": true
+    }
+   ],
+   "map": {
+    "name": "D.B.A. (Doing Business As)",
+    "licensee": "Legal Business Name",
+    "dba": "D.B.A. (Doing Business As)",
+    "address": {
+     "template": "{City}, {County} County"
+    },
+    "street": {
+     "regex": "^\\s*([^,]+?)\\s*(?:,|\\s+MN,?\\s+\\d{5})",
+     "column": "Retail Site Address"
+    },
+    "street2": {
+     "regex": "^[^,]+,\\s*((?:(?:Suite|Ste|Unit|Apt|Bldg|Building|Room|Rm|Lot|Space|Spc|Floor|Fl)\\b\\.?\\s*#?\\s*[\\w-]+|#\\s*[\\w-]+))",
+     "column": "Retail Site Address"
+    },
+    "city": "City",
+    "county": "County",
+    "zip": {
+     "regex": "\\bMN,?\\s+(\\d{5})(?:-\\d{4})?\\s*$",
+     "column": "Retail Site Address"
+    },
+    "license_number": "OCM License Number",
+    "license_type": "License Type",
+    "issued": "Site License Issued Date",
+    "expires": {
+     "regex": "(\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/\\d{4})",
+     "column": "License Expiration Date"
+    }
+   },
+   "private": {
+    "contact": [
+     "Site Contact"
+    ],
+    "email": [
+     "Email"
+    ]
+   },
+   "list_is_active_only": true,
+   "category_from": [
+    "Business Type"
+   ],
+   "category_rules": [
+    [
+     "testing",
+     "testing-lab"
+    ],
+    [
+     "delivery",
+     "delivery"
+    ],
+    [
+     "event organizer",
+     "events-media"
+    ],
+    [
+     "retail",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "transport|wholesal",
+     "distribution"
+    ]
+   ],
+   "count_columns": [
+    "License Type",
+    "Business Type",
+    "Medical Cannabis Retail",
+    "Social Equity Classified"
+   ],
+   "kept_rule": "Every row on the \"Licensed cannabis businesses\" sheet of OCM's licensed businesses workbook, every license type, one record per premises OCM lists (a license with several sites has one record per site).",
+   "label": "cannabis licenses Minnesota's Office of Cannabis Management lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of OCM's licensed businesses workbook (updated 11/30/2026), not a live license verification. The workbook has no status column, so every listed license is treated as current; eight one-time Event Organizer licenses and one retail site carry an expiration or event end date before the update date. OCM publishes a street address only for retail sites; cultivation, manufacturing, delivery, transport, wholesale, testing and event premises show only a city and county, so they have no map pin, and for every record the address field holds the city and county OCM gives. Street, suite, city and ZIP are split from OCM's one-line retail address; a few addresses with no comma before the city keep the city in the street line. Site contact names and emails are kept out of the public data. OCM posts each update as a new dated file, so the download link has to be updated when a new workbook appears."
+  },
+  {
+   "id": "us-mn-ocm-lphe-licenses",
+   "jurisdiction": "MN",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Minnesota Office of Cannabis Management (OCM)",
+   "title": "Licensed Lower-Potency Hemp Edible (LPHE) Businesses (OCM licensed businesses workbook, sheet \"Licensed LPHE businesses\")",
+   "landing_url": "https://mn.gov/ocm/businesses/licensing/application-data/index.jsp",
+   "fetch": {
+    "method": "xlsx",
+    "url": "https://mn.gov/ocm/assets/MN_OCM_licensed_businesses_113026_tcm1202-714418.xlsx"
+   },
+   "parse": {
+    "sheet": "Licensed LPHE businesses",
+    "header_contains": "License Number"
+   },
+   "keep": [
+    {
+     "column": "License Number",
+     "match": "^End of worksheet$",
+     "not": true
+    }
+   ],
+   "map": {
+    "name": "D.B.A. (Doing Business As)",
+    "licensee": "Legal Business Name",
+    "dba": "D.B.A. (Doing Business As)",
+    "address": {
+     "template": "{Local Authority}"
+    },
+    "street": {
+     "regex": "^\\s*([^,]+?)\\s*(?:,|\\s+MN,?\\s+\\d{5})",
+     "column": "Retail Site Address"
+    },
+    "street2": {
+     "regex": "^[^,]+,\\s*((?:(?:Suite|Ste|Unit|Apt|Bldg|Building|Room|Rm|Lot|Space|Spc|Floor|Fl)\\b\\.?\\s*#?\\s*[\\w-]+|#\\s*[\\w-]+))",
+     "column": "Retail Site Address"
+    },
+    "city": {
+     "regex": "^[^,]+,\\s*(?:(?:(?:Suite|Ste|Unit|Apt|Bldg|Building|Room|Rm|Lot|Space|Spc|Floor|Fl)\\b\\.?\\s*#?\\s*[\\w-]+|#\\s*[\\w-]+)\\s*,?\\s*)?([^,]+?),?\\s+MN\\b",
+     "column": "Retail Site Address"
+    },
+    "county": {
+     "regex": "^(.+?) County$",
+     "column": "Local Authority"
+    },
+    "zip": {
+     "regex": "\\bMN,?\\s+(\\d{5})(?:-\\d{4})?\\s*$",
+     "column": "Retail Site Address"
+    },
+    "license_number": "License Number",
+    "license_type": "License Type",
+    "issued": "Site License Issued Date",
+    "expires": {
+     "regex": "(\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/\\d{4})",
+     "column": "License Expiration Date"
+    }
+   },
+   "private": {
+    "contact": [
+     "Site Contact"
+    ],
+    "email": [
+     "Email"
+    ]
+   },
+   "list_is_active_only": true,
+   "category_rules": [
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "wholesal",
+     "distribution"
+    ],
+    [
+     "retailer",
+     "other-license"
+    ]
+   ],
+   "count_columns": [
+    "License Type"
+   ],
+   "kept_rule": "Every row on the \"Licensed LPHE businesses\" sheet of OCM's licensed businesses workbook (lower-potency hemp edible retailers, manufacturers and wholesalers), one record per premises OCM lists.",
+   "label": "lower-potency hemp edible licenses Minnesota's Office of Cannabis Management lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of OCM's licensed businesses workbook (updated 11/30/2026), not a live license verification. The workbook has no status column, so every listed license is treated as current. LPHE retailers are mostly general stores, liquor stores, bars and smoke shops licensed to sell hemp edibles, so they are filed under other license types, not dispensaries. OCM publishes a street address only for retail sites; manufacturer and wholesaler premises show only their local authority (city or county), so they have no map pin, and for every record the address field holds the local authority OCM gives. Street, suite, city and ZIP are split from OCM's one-line address; a few addresses with no comma before the city have no city and keep it in the street line. Site contact names and emails are kept out of the public data. OCM posts each update as a new dated file, so the download link has to be updated when a new workbook appears."
+  }
+ ]
+}
