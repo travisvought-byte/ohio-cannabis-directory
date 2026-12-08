@@ -7,6 +7,7 @@ JSON payload for interactive search; no external directory API is required.
 import json
 import html
 import datetime
+import os
 from pathlib import Path
 import pandas as pd
 from directory_data import RELEASE, RELEASE_DATE, script_json, load_records, load_event_routes, load_event_spotlights, load_directory
@@ -164,9 +165,12 @@ def main():
     types = sorted({r["type"] for r in records if r["scope"]})
     n_pub = sum(r["scope"] for r in records)
     n_scope = len(records) - n_pub
-    today = RELEASE_DATE
-    built = today.strftime("%B %-d, %Y")
-    built_iso = today.isoformat()
+    # "Built" labels stay on the release date; which events are still ahead is judged on the
+    # real build day (DIRECTORY_EVENT_TODAY=YYYY-MM-DD pins it), so past events never print as upcoming.
+    today = datetime.date.fromisoformat(os.environ["DIRECTORY_EVENT_TODAY"]) if os.environ.get("DIRECTORY_EVENT_TODAY") else max(RELEASE_DATE, datetime.date.today())
+    built_day = RELEASE_DATE
+    built = built_day.strftime("%B %-d, %Y")
+    built_iso = built_day.isoformat()
 
     # One list of every confirmed upcoming date (issue #120): no 3-month cut-off, so
     # events the directory is promoting stay visible however far ahead they are.
