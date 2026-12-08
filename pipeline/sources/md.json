@@ -1,0 +1,336 @@
+{
+ "state": "MD",
+ "sources": [
+  {
+   "id": "us-md-mca-growers",
+   "jurisdiction": "MD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Maryland Cannabis Administration (MCA)",
+   "title": "2026 Licensed Grower Report (XLSX)",
+   "landing_url": "https://cannabis.maryland.gov/laws-reports/frequently-requested-reports",
+   "fetch": {
+    "method": "xlsx",
+    "url": "https://cannabis.maryland.gov/media/360"
+   },
+   "parse": {
+    "header_contains": "License: License Number"
+   },
+   "keep": [
+    {
+     "column": "License Status",
+     "match": "^Total$",
+     "not": true
+    }
+   ],
+   "map": {
+    "name": "Business/Entity",
+    "licensee": "Business/Entity",
+    "dba": "Trade Name",
+    "license_number": "License: License Number",
+    "license_type": {
+     "const": "Grower Business"
+    },
+    "status": "License Status",
+    "issued": "License Start Date",
+    "expires": "License Expiration Date"
+   },
+   "private": {
+    "contact": [
+     "Primary Contact: First Name",
+     "Primary Contact: Last Name"
+    ],
+    "email": [
+     "Primary Contact: Email"
+    ],
+    "cell": [
+     "Primary Contact: Phone"
+    ]
+   },
+   "category": "cultivator",
+   "list_is_active_only": true,
+   "count_columns": [
+    "License Status"
+   ],
+   "kept_rule": "Every license on MCA's 2026 Licensed Grower Report. MCA filtered the report to record type Grower Business with status Registered or Approved/Active; only the report's closing Total row is skipped.",
+   "label": "grower licenses the Maryland Cannabis Administration lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of MCA's report (generated 2026-08-11, posted 2026-09-09), not a live license verification. MCA lists current licenses only, so an expired or revoked license shows up here only when it drops off a later report. MCA publishes a mailing address, not the growing premises: it is kept under extra exactly as published and is not put on the map. The primary contact's name, email and phone are about a person and go only to the private CRM, so no public phone is listed. The license type is the record type MCA filtered the report on; the report does not say standard or micro."
+  },
+  {
+   "id": "us-md-mca-processors",
+   "jurisdiction": "MD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Maryland Cannabis Administration (MCA)",
+   "title": "2026 Licensed Processor Report (XLSX)",
+   "landing_url": "https://cannabis.maryland.gov/laws-reports/frequently-requested-reports",
+   "fetch": {
+    "method": "xlsx",
+    "url": "https://cannabis.maryland.gov/media/361"
+   },
+   "parse": {
+    "header_contains": "License: License Number"
+   },
+   "keep": [
+    {
+     "column": "License Status",
+     "match": "^Total$",
+     "not": true
+    }
+   ],
+   "map": {
+    "name": "Business/Entity",
+    "licensee": "Business/Entity",
+    "dba": "Trade Name",
+    "license_number": "License: License Number",
+    "license_type": {
+     "const": "Processor Business"
+    },
+    "status": "License Status",
+    "issued": "License Start Date",
+    "expires": "License Expiration Date"
+   },
+   "private": {
+    "contact": [
+     "Primary Contact: First Name",
+     "Primary Contact: Last Name"
+    ],
+    "email": [
+     "Primary Contact: Email"
+    ],
+    "cell": [
+     "Primary Contact: Phone"
+    ]
+   },
+   "category": "processor",
+   "list_is_active_only": true,
+   "count_columns": [
+    "License Status"
+   ],
+   "kept_rule": "Every license on MCA's 2026 Licensed Processor Report. MCA filtered the report to record type Processor Business with status Registered or Approved/Active; only the report's closing Total row is skipped.",
+   "label": "processor licenses the Maryland Cannabis Administration lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of MCA's report (generated 2026-08-11, posted 2026-09-09), not a live license verification. MCA lists current licenses only, so an expired or revoked license shows up here only when it drops off a later report. MCA publishes a mailing address, not the processing premises: it is kept under extra exactly as published and is not put on the map. The primary contact's name, email and phone are about a person and go only to the private CRM, so no public phone is listed. The license type is the record type MCA filtered the report on; the report does not say standard or micro."
+  },
+  {
+   "id": "us-md-mca-dispensary-licenses",
+   "jurisdiction": "MD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Maryland Cannabis Administration (MCA)",
+   "title": "2026 Licensed Dispensary Report (XLSX)",
+   "landing_url": "https://cannabis.maryland.gov/laws-reports/frequently-requested-reports",
+   "fetch": {
+    "method": "xlsx",
+    "url": "https://cannabis.maryland.gov/media/363"
+   },
+   "parse": {
+    "header_contains": "License: License Number"
+   },
+   "keep": [
+    {
+     "column": "License Status",
+     "match": "^Total$",
+     "not": true
+    }
+   ],
+   "map": {
+    "name": "Business/Entity",
+    "licensee": "Business/Entity",
+    "dba": "Trade Name",
+    "street": "Physical Street",
+    "street2": "Physical Unit",
+    "city": "Physical City",
+    "zip": "Physical Zipcode",
+    "license_number": "License: License Number",
+    "license_type": {
+     "const": "Dispensary Business"
+    },
+    "status": "License Status",
+    "issued": "License Start Date",
+    "expires": "License Expiration Date"
+   },
+   "private": {
+    "contact": [
+     "Primary Contact: First Name",
+     "Primary Contact: Last Name"
+    ],
+    "email": [
+     "Primary Contact: Email"
+    ],
+    "cell": [
+     "Primary Contact: Phone"
+    ]
+   },
+   "category": "dispensary",
+   "list_is_active_only": true,
+   "count_columns": [
+    "License Status"
+   ],
+   "kept_rule": "Every license on MCA's 2026 Licensed Dispensary Report. MCA filtered the report to record type Dispensary Business with status Registered or Approved/Active; only the report's closing Total row is skipped.",
+   "label": "dispensary licenses the Maryland Cannabis Administration lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of MCA's report (generated 2026-08-11, posted 2026-09-09), not a live license verification. MCA lists current licenses only, so an expired or revoked license shows up here only when it drops off a later report. The report gives the physical address without a county. The primary contact's name, email and phone are about a person and go only to the private CRM, so no public phone is listed. Hours and products are not on the list; MCA's dispensary locator (a separate map) is the store list."
+  },
+  {
+   "id": "us-md-mca-ancillary",
+   "jurisdiction": "MD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Maryland Cannabis Administration (MCA)",
+   "title": "2026 Licensed Ancillary Report (XLSX)",
+   "landing_url": "https://cannabis.maryland.gov/laws-reports/frequently-requested-reports",
+   "fetch": {
+    "method": "xlsx",
+    "url": "https://cannabis.maryland.gov/media/362"
+   },
+   "parse": {
+    "header_contains": "License: License Number"
+   },
+   "keep": [
+    {
+     "column": "License Status",
+     "match": "^Total$",
+     "not": true
+    }
+   ],
+   "map": {
+    "name": "Ancillary Business Name",
+    "licensee": "Ancillary Business Name",
+    "dba": "Trade Name",
+    "street": "Physical Street",
+    "street2": "Physical Unit",
+    "city": "Physical City",
+    "county": "Physical County",
+    "license_number": "License: License Number",
+    "license_type": "Registration Type",
+    "status": "License Status",
+    "issued": "License Start Date",
+    "expires": "License Expiration Date"
+   },
+   "private": {
+    "contact": [
+     "Primary Contact: First Name",
+     "Primary Contact: Last Name"
+    ],
+    "email": [
+     "Primary Contact: Email"
+    ]
+   },
+   "category_rules": [
+    [
+     "testing lab",
+     "testing-lab"
+    ],
+    [
+     "transport",
+     "distribution"
+    ],
+    [
+     "security|waste",
+     "ancillary"
+    ]
+   ],
+   "list_is_active_only": true,
+   "count_columns": [
+    "License Status",
+    "Registration Type"
+   ],
+   "kept_rule": "Every registration on MCA's 2026 Licensed Ancillary Report (security guard agencies, secure transportation companies, independent testing labs, waste disposal companies). MCA filtered the report to record type Ancillary Business Registration with status Registered or Approved/Active; only the report's closing Total row is skipped.",
+   "label": "ancillary business registrations the Maryland Cannabis Administration lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of MCA's report (generated 2026-08-11, posted 2026-09-09), not a live registration check. MCA lists current registrations only. The physical address has no ZIP code; the only ZIP is the mailing ZIP, kept under extra with the rest of the mailing address and the published Physical State. Two registrants have physical addresses outside Maryland (Illinois, Virginia); every record carries state MD, so read Physical State under extra for those. Independent testing labs are testing-lab, secure transportation companies are distribution, security guard agencies and waste disposal companies are ancillary. Contact names and emails go only to the private CRM."
+  },
+  {
+   "id": "us-md-mca-conditional-licensees",
+   "jurisdiction": "MD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Maryland Cannabis Administration (MCA)",
+   "title": "2026 Selected Applicants Business Contact Information (XLSX)",
+   "landing_url": "https://cannabis.maryland.gov/laws-reports/frequently-requested-reports",
+   "fetch": {
+    "method": "xlsx",
+    "url": "https://cannabis.maryland.gov/media/359"
+   },
+   "parse": {
+    "header_contains": "Entity Name"
+   },
+   "map": {
+    "name": "Entity Name",
+    "licensee": "Entity Name",
+    "license_type": "Class/Type"
+   },
+   "private": {
+    "contact": [
+     "APOC for CL"
+    ],
+    "email": [
+     "Primary Contact Email"
+    ]
+   },
+   "category_rules": [
+    [
+     "dispensary",
+     "dispensary"
+    ],
+    [
+     "grower",
+     "cultivator"
+    ],
+    [
+     "processor",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "Class/Type",
+    "Location"
+   ],
+   "kept_rule": "Every conditional licensee on the list (selected applicants), each class.",
+   "label": "conditional licensees (selected applicants) the Maryland Cannabis Administration lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Reachable (HTTP 200 on 2026-12-08; file 'Conditional Licensees Contact Information - 8-11-2026'). It lists 154 conditional licensees with entity name, class (standard or micro grower, processor, dispensary) and a region or county, plus a contact person and email. It gives no license number and no street address, and the pipeline files a record only with one of those, so it waits for a person to decide how conditional licensees should be shown. The contact person (APOC for CL) and email belong under private.",
+   "limitations": "No license number and no street address; Location is a region or county, not an address."
+  },
+  {
+   "id": "us-md-mca-certifying-providers",
+   "jurisdiction": "MD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "publisher": "Maryland Cannabis Administration (MCA), on Maryland OneStop",
+   "title": "Public Registered Providers in Maryland (certifying providers)",
+   "landing_url": "https://cannabis.maryland.gov/medical-cannabis/certifying-providers",
+   "fetch": {
+    "method": "html",
+    "url": "https://onestop.md.gov/list_views/601c0fdaf9d7557af267e291"
+   },
+   "map": {
+    "name": "Provider Name",
+    "license_number": "MCA License ID",
+    "address": "Office Address",
+    "phone": "Office Phone Number",
+    "license_type": "Board Type"
+   },
+   "category": "medical-doctor",
+   "kept_rule": "Every provider registered with MCA to certify patients for medical cannabis.",
+   "label": "certifying providers the Maryland Cannabis Administration lists",
+   "evidence_level": "official-portal",
+   "cadence_days": 30,
+   "queue_note": "MCA sends patients to OneStop's 'Public Registered Providers in Maryland' list (columns: MCA License ID, Provider Name, Office Address, Office Phone Number, Board Type, conditions certified). The rows load only inside OneStop's JavaScript application behind Cloudflare; the pipeline's plain request gets HTTP 204 with no content (checked 2026-12-08) and there is no downloadable file. Not worked around. A person could ask MCA for an export.",
+   "limitations": "Not fetched."
+  }
+ ]
+}
