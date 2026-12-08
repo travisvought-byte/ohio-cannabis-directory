@@ -1015,7 +1015,7 @@ def shell(title, description, body, name, place, hero='', ld=None, css=''):
     family = ''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label, _, _ in FAMILY)
     foot = ('<footer class="site"><div class="wrap"><div class="cols">'
             '<nav aria-label="This site"><h2>This site</h2><ul><li><a href="index.html#map">Pick your state</a></li>'
-            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="https://travisvought.com/truth/">Truth in a Field of Lies (video)</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
+            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="cannabis-licenses.html">Licensed businesses</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="https://travisvought.com/truth/">Truth in a Field of Lies (video)</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
             f'<nav aria-label="Our other sites"><h2>Our other sites</h2><ul>{family}</ul></nav>'
             '<nav aria-label="Corrections and data"><h2>Fix or reuse</h2><ul>'
             f'<li><a href="{esc(correction_url(place))}">Suggest a correction</a></li>'
@@ -1216,7 +1216,7 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     body.append(sponsor_slot(active_sponsor(sponsors, 'state', code)))
     guide = (f'<li><a href="{guide_link(code, name)}">The full {esc(name)} guide</a>: directory and local help</li>' if card else '')
     body.append(f'<aside class="next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{guide}'
-                + topic_links(adult_status) +
+                + topic_links(adult_status) + licensee_state_link(code, name) +
                 '<li><a href="help.html">National help</a>: travel, veterans, legal aid, health and safety</li>'
                 '<li><a href="index.html#compare">Compare a rule across every state</a></li>'
                 '<li><a href="index.html#map">Pick another state</a></li></ul></aside>')
@@ -1231,6 +1231,11 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     if faq:
         ld.append(faq)
     return shell(title, description, ''.join(body), page, name, ld=ld, css=(CITY_CSS if code in CITY_GUIDES else '') + state_hemp.STATE_CSS)
+
+
+def licensee_state_link(code, name):
+    import licensee_pages
+    return licensee_pages.state_link(code, name)
 
 
 def state_title(name, place, adult_status, prog, shops, year=''):
@@ -2264,6 +2269,12 @@ def pages():
     if clash:
         raise SystemExit(f'world pages would overwrite: {clash}')
     out.update(world)
+    import licensee_pages  # every state's licensed businesses, from data/licensees/ (December 8, 2026)
+    licenses = licensee_pages.pages()
+    clash = sorted(set(licenses) & set(out))
+    if clash:
+        raise SystemExit(f'licensee pages would overwrite: {clash}')
+    out.update(licenses)
     return out
 
 
@@ -2277,6 +2288,8 @@ def main(out_dir=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, text in built.items():
         (out_dir / name).write_text(text, encoding='utf-8')
+    import licensee_pages
+    licensee_pages.write_finder_data()
     print(f'Built national/: {len(built)} pages (home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, guides for veterans, gun owners, parents and cannabis workers buying a home, hash myths, Weed Santa, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub, law comparisons, 51 states, world section)')
 
 

@@ -90,7 +90,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/sources/pipeline data/sources/geocode-cache.json data/licensees data/licensee-coverage.json \
             architecture/LICENSEE_COVERAGE.md data/state-retail-locations.json data/pipeline-coverage.json \
-            architecture/PIPELINE_COVERAGE.md national
+            architecture/PIPELINE_COVERAGE.md data/licensee-finder national
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
           git commit -m "Source pipeline: refresh regulator store lists (${{ inputs.only || 'all active sources' }}, ${{ github.event_name }})"
           git push origin HEAD:main
