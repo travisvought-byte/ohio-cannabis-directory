@@ -52,23 +52,6 @@
    ]
   },
   {
-   "state": "NM",
-   "name": "New Mexico",
-   "market": "adult-use",
-   "records": 0,
-   "active": 0,
-   "inactive": 0,
-   "with_map_pin": 0,
-   "by_category": {},
-   "updated_on": null,
-   "sources": [
-    {
-     "id": "us-nm-irs-eo-bmf",
-     "status": "active"
-    }
-   ]
-  },
-  {
    "state": "RI",
    "name": "Rhode Island",
    "market": "adult-use",
@@ -171,23 +154,6 @@
    ]
   },
   {
-   "state": "UT",
-   "name": "Utah",
-   "market": "medical",
-   "records": 0,
-   "active": 0,
-   "inactive": 0,
-   "with_map_pin": 0,
-   "by_category": {},
-   "updated_on": null,
-   "sources": [
-    {
-     "id": "us-ut-irs-eo-bmf",
-     "status": "active"
-    }
-   ]
-  },
-  {
    "state": "WV",
    "name": "West Virginia",
    "market": "medical",
@@ -225,11 +191,13 @@
    "state": "AZ",
    "name": "Arizona",
    "market": "adult-use",
-   "records": 3,
-   "active": 3,
+   "records": 183,
+   "active": 183,
    "inactive": 0,
-   "with_map_pin": 3,
+   "with_map_pin": 167,
    "by_category": {
+    "dispensary": 173,
+    "testing-lab": 7,
     "advocacy": 3
    },
    "updated_on": "2026-12-08",
@@ -237,6 +205,22 @@
     {
      "id": "us-az-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-az-adhs-adult-use-establishments",
+     "status": "active"
+    },
+    {
+     "id": "us-az-adhs-medical-dispensaries",
+     "status": "active"
+    },
+    {
+     "id": "us-az-adhs-testing-labs",
+     "status": "active"
+    },
+    {
+     "id": "us-az-adhs-certified-labs-pdf",
+     "status": "queued"
     }
    ]
   },
@@ -528,11 +512,12 @@
    "state": "MO",
    "name": "Missouri",
    "market": "adult-use",
-   "records": 1,
-   "active": 1,
+   "records": 239,
+   "active": 239,
    "inactive": 0,
-   "with_map_pin": 1,
+   "with_map_pin": 229,
    "by_category": {
+    "dispensary": 238,
     "advocacy": 1
    },
    "updated_on": "2026-12-08",
@@ -540,6 +525,18 @@
     {
      "id": "us-mo-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-mo-dcr-dispensary-licensees",
+     "status": "active"
+    },
+    {
+     "id": "us-mo-dcr-licensee-contact-list",
+     "status": "blocked"
+    },
+    {
+     "id": "us-mo-dcr-microbusiness-awards",
+     "status": "queued"
     }
    ]
   },
@@ -566,17 +563,35 @@
    "state": "NV",
    "name": "Nevada",
    "market": "adult-use",
-   "records": 2,
-   "active": 2,
-   "inactive": 0,
+   "records": 637,
+   "active": 452,
+   "inactive": 185,
    "with_map_pin": 2,
    "by_category": {
-    "advocacy": 2
+    "dispensary": 132,
+    "cultivator": 231,
+    "processor": 154,
+    "testing-lab": 19,
+    "advocacy": 2,
+    "distribution": 71,
+    "other-license": 28
    },
    "updated_on": "2026-12-08",
    "sources": [
     {
      "id": "us-nv-irs-eo-bmf",
+     "status": "active"
+    },
+    {
+     "id": "us-nv-ccb-active-licenses",
+     "status": "active"
+    },
+    {
+     "id": "us-nv-ccb-conditional-licenses",
+     "status": "active"
+    },
+    {
+     "id": "us-nv-ccb-surrendered-revoked-licenses",
      "status": "active"
     }
    ]
@@ -623,6 +638,37 @@
     {
      "id": "us-nj-crc-practitioners",
      "status": "blocked"
+    }
+   ]
+  },
+  {
+   "state": "NM",
+   "name": "New Mexico",
+   "market": "adult-use",
+   "records": 7,
+   "active": 7,
+   "inactive": 0,
+   "with_map_pin": 6,
+   "by_category": {
+    "testing-lab": 7
+   },
+   "updated_on": "2026-12-08",
+   "sources": [
+    {
+     "id": "us-nm-irs-eo-bmf",
+     "status": "active"
+    },
+    {
+     "id": "us-nm-ccd-testing-labs",
+     "status": "active"
+    },
+    {
+     "id": "us-nm-ccd-license-search",
+     "status": "queued"
+    },
+    {
+     "id": "us-nm-crop-data-catalog",
+     "status": "queued"
     }
    ]
   },
@@ -755,19 +801,37 @@
    "state": "AL",
    "name": "Alabama",
    "market": "medical",
-   "records": 5,
-   "active": 5,
-   "inactive": 0,
-   "with_map_pin": 5,
+   "records": 97,
+   "active": 95,
+   "inactive": 2,
+   "with_map_pin": 65,
    "by_category": {
+    "dispensary": 6,
+    "cultivator": 9,
+    "processor": 4,
+    "testing-lab": 2,
+    "medical-doctor": 67,
     "advocacy": 2,
-    "trade-association": 3
+    "trade-association": 3,
+    "distribution": 4
    },
    "updated_on": "2026-12-08",
    "sources": [
     {
      "id": "us-al-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-al-amcc-license-status",
+     "status": "active"
+    },
+    {
+     "id": "us-al-amcc-certifying-physicians",
+     "status": "active"
+    },
+    {
+     "id": "us-al-amcc-pending-applicants",
+     "status": "queued"
     }
    ]
   },
@@ -868,18 +932,32 @@
    "state": "MS",
    "name": "Mississippi",
    "market": "medical",
-   "records": 1,
-   "active": 1,
+   "records": 358,
+   "active": 358,
    "inactive": 0,
-   "with_map_pin": 1,
+   "with_map_pin": 164,
    "by_category": {
-    "advocacy": 1
+    "dispensary": 190,
+    "cultivator": 107,
+    "processor": 39,
+    "testing-lab": 2,
+    "advocacy": 1,
+    "distribution": 14,
+    "other-license": 5
    },
    "updated_on": "2026-12-08",
    "sources": [
     {
      "id": "us-ms-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-ms-mmcp-licenses",
+     "status": "active"
+    },
+    {
+     "id": "us-ms-dor-dispensary-licenses",
+     "status": "blocked"
     }
    ]
   },
@@ -887,11 +965,12 @@
    "state": "OK",
    "name": "Oklahoma",
    "market": "medical",
-   "records": 2,
-   "active": 2,
+   "records": 152,
+   "active": 152,
    "inactive": 0,
-   "with_map_pin": 2,
+   "with_map_pin": 133,
    "by_category": {
+    "medical-doctor": 150,
     "advocacy": 2
    },
    "updated_on": "2026-12-08",
@@ -899,6 +978,18 @@
     {
      "id": "us-ok-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-ok-omma-registered-physicians",
+     "status": "active"
+    },
+    {
+     "id": "us-ok-omma-commercial-licenses",
+     "status": "queued"
+    },
+    {
+     "id": "us-ok-omma-administrative-actions",
+     "status": "queued"
     }
    ]
   },
@@ -958,6 +1049,46 @@
     {
      "id": "us-sd-irs-eo-bmf",
      "status": "active"
+    }
+   ]
+  },
+  {
+   "state": "UT",
+   "name": "Utah",
+   "market": "medical",
+   "records": 431,
+   "active": 431,
+   "inactive": 0,
+   "with_map_pin": 383,
+   "by_category": {
+    "dispensary": 16,
+    "medical-doctor": 415
+   },
+   "updated_on": "2026-12-08",
+   "sources": [
+    {
+     "id": "us-ut-irs-eo-bmf",
+     "status": "active"
+    },
+    {
+     "id": "us-ut-udaf-pharmacies",
+     "status": "active"
+    },
+    {
+     "id": "us-ut-udaf-medical-providers",
+     "status": "active"
+    },
+    {
+     "id": "us-ut-udaf-cultivators",
+     "status": "queued"
+    },
+    {
+     "id": "us-ut-udaf-processors",
+     "status": "queued"
+    },
+    {
+     "id": "us-ut-udaf-license-lookup",
+     "status": "queued"
     }
    ]
   },
@@ -1154,8 +1285,8 @@
   }
  ],
  "totals": {
-  "records": 16832,
-  "active": 14803,
-  "states_with_ledger": 39
+  "records": 18922,
+  "active": 16706,
+  "states_with_ledger": 41
  }
 }

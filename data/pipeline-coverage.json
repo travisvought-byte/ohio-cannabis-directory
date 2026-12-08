@@ -32,11 +32,15 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1,
-    "queued": 1
+    "active": 4,
+    "queued": 2
    },
    "last_fetch": {
-    "us-az-irs-eo-bmf": "ok"
+    "us-az-irs-eo-bmf": "ok",
+    "us-az-adhs-adult-use-establishments": "not run",
+    "us-az-adhs-medical-dispensaries": "not run",
+    "us-az-adhs-testing-labs": "not run",
+    "us-az-adhs-certified-labs-pdf": "not run"
    },
    "gaps": [
     "no store list",
@@ -250,11 +254,12 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1,
-    "queued": 1
+    "active": 2,
+    "queued": 3
    },
    "last_fetch": {
-    "us-nm-irs-eo-bmf": "ok"
+    "us-nm-irs-eo-bmf": "ok",
+    "us-nm-ccd-testing-labs": "ok"
    },
    "gaps": [
     "no store list",
@@ -400,11 +405,13 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1,
-    "queued": 1
+    "active": 3,
+    "queued": 2
    },
    "last_fetch": {
-    "us-al-irs-eo-bmf": "ok"
+    "us-al-irs-eo-bmf": "ok",
+    "us-al-amcc-license-status": "ok",
+    "us-al-amcc-certifying-physicians": "ok"
    },
    "gaps": [
     "no store list",
@@ -421,11 +428,13 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1,
-    "queued": 1
+    "active": 2,
+    "queued": 1,
+    "blocked": 1
    },
    "last_fetch": {
-    "us-ms-irs-eo-bmf": "ok"
+    "us-ms-irs-eo-bmf": "ok",
+    "us-ms-mmcp-licenses": "ok"
    },
    "gaps": [
     "no store list",
@@ -442,11 +451,12 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1,
-    "queued": 1
+    "active": 2,
+    "queued": 3
    },
    "last_fetch": {
-    "us-ok-irs-eo-bmf": "ok"
+    "us-ok-irs-eo-bmf": "ok",
+    "us-ok-omma-registered-physicians": "not run"
    },
    "gaps": [
     "no store list",
@@ -504,10 +514,13 @@
    "store_list_age_days": 22,
    "law_answers": "8/10",
    "registry": {
-    "active": 1
+    "active": 3,
+    "queued": 3
    },
    "last_fetch": {
-    "us-ut-irs-eo-bmf": "ok"
+    "us-ut-irs-eo-bmf": "ok",
+    "us-ut-udaf-pharmacies": "not run",
+    "us-ut-udaf-medical-providers": "not run"
    },
    "gaps": [
     "2 law questions unanswered",
@@ -620,11 +633,14 @@
    "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
-    "active": 2
+    "active": 3,
+    "queued": 1,
+    "blocked": 1
    },
    "last_fetch": {
     "us-mo-dcr-dispensaries": "failed",
-    "us-mo-irs-eo-bmf": "ok"
+    "us-mo-irs-eo-bmf": "ok",
+    "us-mo-dcr-dispensary-licensees": "not run"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -640,11 +656,14 @@
    "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
-    "active": 2
+    "active": 5
    },
    "last_fetch": {
     "us-nv-ccb-retail-stores": "failed",
-    "us-nv-irs-eo-bmf": "ok"
+    "us-nv-irs-eo-bmf": "ok",
+    "us-nv-ccb-active-licenses": "ok",
+    "us-nv-ccb-conditional-licenses": "ok",
+    "us-nv-ccb-surrendered-revoked-licenses": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -950,7 +969,7 @@
    "code": "OH",
    "name": "Ohio",
    "market": "allowed",
-   "stores": 230,
+   "stores": 233,
    "store_list_from": "state directory pack",
    "store_list_age_days": null,
    "law_answers": "10/10",
@@ -2804,14 +2823,14 @@
    "id": "us-al-amcc-dispensaries",
    "jurisdiction": "AL",
    "status": "queued",
-   "why": "Five open locations announced as prose; small enough to hand-copy next.",
+   "why": "Announced sites are joined to their dispensary licenses in the licensee ledger (us-al-amcc-license-status, data/licensees/AL.json, 2026-12-08); not yet folded into the store list.",
    "landing_url": "https://amcc.alabama.gov/patients/"
   },
   {
    "id": "us-ms-mmcp-dispensaries",
    "jurisdiction": "MS",
    "status": "queued",
-   "why": "Search page loads results by script; no list or export published.",
+   "why": "The search page carries the full business list in its own settings; it is read into the licensee ledger (us-ms-mmcp-licenses, data/licensees/MS.json, 2026-12-08); not yet folded into the store list.",
    "landing_url": "https://www.mmcp.ms.gov/search_business"
   },
   {
@@ -2951,7 +2970,7 @@
    "id": "us-az-adhs-establishments",
    "jurisdiction": "AZ",
    "status": "queued",
-   "why": "Search portal only; the PDF list dates from 2021.",
+   "why": "ADHS establishment lists are read into the licensee ledger (us-az-adhs-adult-use-establishments and us-az-adhs-medical-dispensaries, data/licensees/AZ.json, 2026-12-08); not yet folded into the store list.",
    "landing_url": "https://azcarecheck.azdhs.gov/"
   },
   {
@@ -2960,6 +2979,20 @@
    "status": "queued",
    "why": "Pages load data by script; no list or export published.",
    "landing_url": "https://crop.rld.nm.gov/dispensaries.html"
+  },
+  {
+   "id": "us-al-amcc-pending-applicants",
+   "jurisdiction": "AL",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (both PDFs HTTP 200). AMCC's two applicant summaries (Integrated Facility, 53 pages, updated 2026-06-30; Dispensary, 3 pages, updated 2026-11-19, also at https://amcc.alabama.gov/wp-content/uploads/2026/11/Pending-Applications-DISPENSARY.pdf) describe applications, not licenses: every applicant shows License Number N/A, with statuses such as 'License Awarded / Issuance Stayed by Commission' or 'Denied / Pending Investigative Hearing'. Each applicant is a printed one-page form (not a table) naming a primary contact person with that person's address, phone and email, which would go to the private CRM only. Facility addresses there could later give integrated-facility sites a street address once AMCC issues those licenses; not loaded as licenses now.",
+   "landing_url": "https://amcc.alabama.gov/cannabis-business-applicants"
+  },
+  {
+   "id": "us-az-adhs-certified-labs-pdf",
+   "jurisdiction": "AZ",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200, 3 pages, revised 08.25.2026). It lists the same 7 labs as the Marijuana Labs report with each lab's legal name or DBA (for example 'L1 Management, LLC dba: Level One Labs'), suite number, the test methods it is certified for and whether it is full scope (6 yes, 1 no). It has no certificate numbers, and three labs' addresses are written differently from the license report (Encore: '16624 N 90th St' vs '16624 North 90th Street'; Sky Analytical: '1122 E Washington Street' vs '1122 East Washington Street'; Kaycha: ZIP 85234 vs 85284), so loading it would file duplicate lab records rather than add fields to the licensed ones. It waits for a person to decide how to attach the test scope to the licensed labs.",
+   "landing_url": "https://www.azdhs.gov/licensing/medical-marijuana/index.php#labs"
   },
   {
    "id": "us-il-idoa-cannabis-businesses",
@@ -2983,11 +3016,81 @@
    "landing_url": "https://cannabis.maryland.gov/medical-cannabis/certifying-providers"
   },
   {
+   "id": "us-mo-dcr-licensee-contact-list",
+   "jurisdiction": "MO",
+   "status": "blocked",
+   "why": "Checked 2026-12-08. DCR's Licensed Facilities page (HTTP 200) embeds the Licensee Contact List Dashboard as a Tableau view from dataviz.mo.gov (views/LiscenseeContactList/DispensaryLicensees). DCR says it lists all active licensees of every facility type, with license number, entity name, DBA/trade name, phone, website and approval-to-operate (ATO) status, and addresses for dispensaries only, updated monthly. The page links no CSV, Excel or PDF copy. The view address answers HTTP 302 into the Tableau site, and the view's CSV export (the same address ending .csv) answers HTTP 302 to a Tableau Cloud sign-in page (us-east-1.online.tableau.com, vizportal auth/signin), so the export is behind a login. Not worked around. The dispensary part is covered by us-mo-dcr-dispensary-licensees; cultivation (CUL), manufacturing (MAN), testing (TES), transportation and microbusiness wholesale (MBW) licenses wait for a downloadable list from DCR. The map below is a placeholder: the export's column names are unknown until a person can open it.",
+   "landing_url": "https://health.mo.gov/business-professionals/cannabis-regulation/licensee-compliance-guidance/licensed-facilities"
+  },
+  {
+   "id": "us-mo-dcr-microbusiness-awards",
+   "jurisdiction": "MO",
+   "status": "queued",
+   "why": "Checked 2026-12-08: both PDFs answer HTTP 200 (mb-approved-denied110123.pdf and mb-approved-denied-list072524.pdf on DCR's Data and Reports page). They are lottery results by congressional district: draw order, lottery number, application ID, approved or denied, entity legal name and location address. They are not license lists: they carry application IDs, not the MBD/MBW license numbers, most rows are denied applicants, the decisions are dated 2023 and 2024 (DCR says nine Round 1 licenses were later revoked), and the name column sometimes names a person. Loading them would mark old awards as current licenses, so they are not loaded. A person could decide whether to use them as history for microbusiness wholesale licensees, which no readable DCR list covers.",
+   "landing_url": "https://health.mo.gov/business-professionals/cannabis-regulation/data-and-reports"
+  },
+  {
+   "id": "us-ms-dor-dispensary-licenses",
+   "jurisdiction": "MS",
+   "status": "blocked",
+   "why": "Blocked on 2026-12-08: MSDH's Businesses page and FAQ send dispensary questions to this DOR page, which answered HTTP 403 with a Cloudflare 'Sorry, you have been blocked' page. Whether it publishes a dispensary list is unknown. Not retried by any other route. MSDH's own Business Search list (us-ms-mmcp-licenses) already carries dispensary licenses (DSPY numbers) with street addresses. The map is a placeholder.",
+   "landing_url": "https://www.dor.ms.gov/mississippi-medical-cannabis-act"
+  },
+  {
    "id": "us-nj-crc-practitioners",
    "jurisdiction": "NJ",
    "status": "blocked",
    "why": "Blocked on 2026-12-08: the CRC's find-provider page frames healthapps.nj.gov/mmp/findadoctor.aspx, which forwards to the search app at https://njmcp.crc.nj.gov/web/; that host answered HTTP 403 with an Imperva (Incapsula) 'Request unsuccessful' page. It is also a search application, not a published list. Not retried by any other route. The map is a placeholder: the list's column names are unknown until a person can open it.",
    "landing_url": "https://www.nj.gov/cannabis/medicinalcannabis/find-provider/"
+  },
+  {
+   "id": "us-nm-ccd-license-search",
+   "jurisdiction": "NM",
+   "status": "queued",
+   "why": "Checked 2026-12-08. The CCD's only list of every cannabis license (producers, micro producers, manufacturers, retailers, couriers, consumption areas, testing and research labs, integrated microbusinesses, vertically integrated) is the public license search at nmrldlpi.my.site.com/ccd/s/public-license-search (HTTP 200). It is a Salesforce Experience Cloud (Aura/Lightning) search app: the page holds no license data until a search is submitted through the app's scripts, and there is no CSV, Excel or PDF export. The CCD's Cannabis Reporting Online Portal (crop.rld.nm.gov/licensing-data.html, HTTP 200) shows only totals (its GetStaticData feed: 921 principal licenses, 1,324 licensed premises and 1,820 licensed activities as of November 5, 2026), not a list. The old crop.rld.nm.gov/dispensaries.html page now returns HTTP 404. Not mined; needs a downloadable list from the CCD.",
+   "landing_url": "https://www.rld.nm.gov/cannabis/data-news/"
+  },
+  {
+   "id": "us-nm-crop-data-catalog",
+   "jurisdiction": "NM",
+   "status": "queued",
+   "why": "Checked 2026-12-08. The CROP notice links a data catalog of 'datasets that can be downloaded' (crop.rld.nm.gov/data-catalog.html, HTTP 200; hidden from the CROP menu). Its file list is drawn in by script from a vendor file widget (RealFile, rtsclients.com), so the page itself names no files; the list was not opened and the page text describes sales and seed-to-sale data, not licenses. A person should open the catalog in a browser and see whether it holds a downloadable license list; if it does, mine that file here.",
+   "landing_url": "https://crop.rld.nm.gov/data-catalog.html"
+  },
+  {
+   "id": "us-ok-omma-commercial-licenses",
+   "jurisdiction": "OK",
+   "status": "queued",
+   "why": "Checked 2026-12-08. OMMA's old 'Lists of Licensed Businesses' page (https://oklahoma.gov/omma/businesses/lists-of-licensed-businesses.html) now answers HTTP 302 to the OMMA Verify page, which only links the new lookup at https://medportal.omma.ok.gov/s/verify-license-number (HTTP 200). That is a Salesforce Experience Cloud (Aura) search app that looks up one license number at a time; it is not a published list and was not submitted. The former list PDFs under /content/dam/ok/en/omma/docs/business-lists/ answer HTTP 404. Oklahoma's open-data portal (data.ok.gov) has no OMMA or cannabis license dataset. OMMA's Licensing and Tax Data page gives monthly counts only (December 1, 2026: 1,495 growers, 1,194 dispensaries, 521 processors, 45 transporters, 13 labs, 7 waste disposal, 0 research, 1 education). Needs a person to ask OMMA for the list (for example through an Oklahoma Open Records Act request) or to decide whether reading the lookup is acceptable. The map is a placeholder: the lookup's field names are unknown until a person opens it.",
+   "landing_url": "https://oklahoma.gov/omma/businesses/omma-verify.html"
+  },
+  {
+   "id": "us-ok-omma-administrative-actions",
+   "jurisdiction": "OK",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200, text/csv, last modified 2026-12-04). OMMA's public record of administrative actions filed against commercial licensees: 295 rows naming 289 license numbers, with columns RESPONDENT (the licensed entity), LICENSE NUMBER, DATE FILED (month and day only, no year), CAUSE FOR ACTION and CATEGORY (Suspension, Embargo, Destruction and combinations). It is not a license list: it has no address, license type or license status, and an action dropping off the list would wrongly mark the license inactive in the ledger. Left for a person to decide whether and how to use it (for example as a status note on licenses once a license list exists).",
+   "landing_url": "https://oklahoma.gov/omma/administrative-actions/administrative-actions.html"
+  },
+  {
+   "id": "us-ut-udaf-cultivators",
+   "jurisdiction": "UT",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200). UDAF says it selected eight companies as medical cannabis cultivators and lists them by county as a bulleted list (not a table): Box Elder (Riverside Farms, Standard Wellness Utah, True North of Utah), Davis (Wholesome Ag), Sanpete (Dragonfly Greenhouse, Location #1 and Location #2), Sevier (Zion Cultivars, Location #2), Tooele (Tryke Companies, Wholesome Ag), Utah (Zion Cultivars, Location #1), Weber (Beehive Gardens/Harvest of Utah, Standard Wellness, Location #2): 11 entries for 8 licenses. UDAF says it is limited in what it can disclose about cultivation facilities and gives no license number and no street address, and the pipeline files a record only with one of those, so it waits for a person to decide how name-and-county-only licensees should be shown (as with Maryland's conditional licensees). The map below is a placeholder.",
+   "landing_url": "https://ag.utah.gov/specialized-products/medical-cannabis/medical-cannabis-cultivators/"
+  },
+  {
+   "id": "us-ut-udaf-processors",
+   "jurisdiction": "UT",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200). UDAF says there are fifteen Tier 1 processors, one Tier 2 processor and one Tier 1 processor with an 'intent to license', and lists them by county as a bulleted list (not a table): Box Elder (Riverside Farm, Standard Wellness Utah, True North Organics), Davis (Curaleaf, Wholesome Goods), Salt Lake (Dragonfly Processing, Pure Plan, Wasatch Extraction, Zion Alchemy, Dancing Bees), Sanpete (Dragonfly Processing), Tooele (Tryke Companies, Wholesome Goods), Utah (Life Elevated, Pure UT), Wasatch (Boojum Med), Weber (Beehive Brand): 17 entries. The list does not say which entry is Tier 2 or which has only an intent to license, and gives no license number and no street address; the pipeline files a record only with a number or a street address, so it waits for a person to decide how name-and-county-only licensees should be shown. The map below is a placeholder.",
+   "landing_url": "https://ag.utah.gov/specialized-products/medical-cannabis/medical-cannabis-processors/"
+  },
+  {
+   "id": "us-ut-udaf-license-lookup",
+   "jurisdiction": "UT",
+   "status": "queued",
+   "why": "Checked 2026-12-08. UDAF's only published listing of cannabis testing laboratory, courier and other production-establishment licenses is its 'License Lookup, for all license types' on the Agricultural Information Management System (AIMS), a Salesforce Experience Cloud search app at agbusiness.utah.gov/s/publiclicense: a search form, not a downloadable list. Our request to it also failed TLS certificate verification ('unable to get local issuer certificate'), so it was not read and not worked around. UDAF's Medical Cannabis Testing and Medical Cannabis Laboratory License pages name no licensed laboratories, and Utah has no cannabis dataset on an open-data portal. Needs a downloadable list from UDAF; the map below is a placeholder.",
+   "landing_url": "https://ag.utah.gov/specialized-products/medical-cannabis/"
   },
   {
    "id": "us-va-cca-practitioners",
