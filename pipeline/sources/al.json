@@ -1,0 +1,127 @@
+{
+ "state": "AL",
+ "sources": [
+  {
+   "id": "us-al-amcc-license-status",
+   "jurisdiction": "AL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Alabama Medical Cannabis Commission (AMCC)",
+   "title": "License Status Summary (PDF), with the dispensary opening announcements",
+   "landing_url": "https://amcc.alabama.gov/cannabis-businesses/",
+   "fetch": {
+    "method": "adapter",
+    "module": "al",
+    "kind": "licenses",
+    "ext": "json",
+    "url": "https://amcc.alabama.gov/cannabis-businesses/",
+    "link_pattern": "License-Status-Summary-[0-9]+\\.pdf",
+    "sites_url": "https://amcc.alabama.gov/patients/"
+   },
+   "map": {
+    "name": "Licensee Name",
+    "licensee": "Licensee Name",
+    "dba": "DBA Name",
+    "street": "Dispensing Site Street",
+    "city": "Dispensing Site City",
+    "state": "Dispensing Site State",
+    "zip": "Dispensing Site ZIP",
+    "license_number": "License Number",
+    "license_type": "License Type",
+    "status": "License Status",
+    "issued": "License First Issued",
+    "expires": "License Expiration",
+    "opened": "Dispensing Site Opening",
+    "website": "Website"
+   },
+   "private": {
+    "email": [
+     "Email",
+     "Dispensing Site Email"
+    ]
+   },
+   "category_rules": [
+    ["dispens", "dispensary"],
+    ["cultivat", "cultivator"],
+    ["process", "processor"],
+    ["laborator|testing", "testing-lab"],
+    ["transport", "distribution"],
+    ["integrated", "dispensary"],
+    ["integrated", "cultivator"],
+    ["integrated", "processor"]
+   ],
+   "count_columns": [
+    "License Type",
+    "License Status"
+   ],
+   "kept_rule": "Every license on AMCC's License Status Summary, every type and status (active and expired). A dispensary license gets one record per dispensing site AMCC announces on its Patients page under that dispensary's trade name; a dispensary with no announced site has one record without an address.",
+   "label": "licenses the Alabama Medical Cannabis Commission lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of AMCC's License Status Summary (a PDF that prints its own 'Last Updated' date), not a live license verification. The summary gives no premises addresses, so cultivators, processors, testing laboratories and secure transporters have no street address and no map pin. Dispensing-site addresses, opening dates and hours come from the 'Dispensary Opening Announcements' on AMCC's Patients page and are joined to a dispensary license only when the announced name is that license's DBA or licensee name; the opening date is the date AMCC announced. The summary's Email column and the announcements' contact emails go to the private CRM only. Integrated facility licenses are not on the summary: AMCC lists integrated facility applicants separately, with issuance stayed. The fetch follows the newest 'License-Status-Summary-<date>.pdf' link on the Cannabis Businesses page."
+  },
+  {
+   "id": "us-al-amcc-certifying-physicians",
+   "jurisdiction": "AL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Alabama Medical Cannabis Commission (AMCC)",
+   "title": "AMCC Registered Certifying Physicians (PDF)",
+   "landing_url": "https://amcc.alabama.gov/patients/",
+   "fetch": {
+    "method": "adapter",
+    "module": "al",
+    "kind": "physicians",
+    "ext": "json",
+    "url": "https://amcc.alabama.gov/patients/",
+    "link_pattern": "AMCC-Registered-Certifying-Physicians[^\"'/]*\\.pdf"
+   },
+   "map": {
+    "name": "Physician Name",
+    "street": "Primary Office Address",
+    "city": "City",
+    "county": "County",
+    "phone": "Phone",
+    "expires": "Registration Expiration Date",
+    "license_type": {
+     "const": "Registered certifying physician (medical cannabis)"
+    }
+   },
+   "category": "medical-doctor",
+   "list_is_active_only": true,
+   "count_columns": [
+    "County",
+    "Registration Expiration Date"
+   ],
+   "kept_rule": "Every physician on AMCC's current list of registered certifying physicians (approved by the Alabama Board of Medical Examiners and AMCC), one record per physician per office. A physician or office missing from a later list is kept as inactive.",
+   "label": "physicians the Alabama Medical Cannabis Commission lists as registered to certify medical cannabis patients",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of AMCC's Registered Certifying Physicians list (a PDF that prints its own 'Current as of' date), not a live registration check. The list is published for patients, so physician names are public by purpose; names, specialties and phone numbers are kept as printed (including AMCC's spelling, such as 'Internal Mediine'). It gives no physician ID, license number or ZIP code, so records are keyed by name and office address. A physician printed with two offices has one record per office. The fetch follows the newest 'AMCC-Registered-Certifying-Physicians' PDF link on the Patients page."
+  },
+  {
+   "id": "us-al-amcc-pending-applicants",
+   "jurisdiction": "AL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Alabama Medical Cannabis Commission (AMCC)",
+   "title": "Pending Applicants Summary Information: Integrated Facility and Dispensary (PDFs)",
+   "landing_url": "https://amcc.alabama.gov/cannabis-business-applicants",
+   "fetch": {
+    "method": "manual",
+    "url": "https://amcc.alabama.gov/wp-content/uploads/2026/11/Pending-Applications-INTEGRATED-FACILITY.pdf"
+   },
+   "map": {
+    "name": "Applicant"
+   },
+   "kept_rule": "Not mined: applications, not issued licenses.",
+   "label": "license applicants the Alabama Medical Cannabis Commission lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Checked 2026-12-08 (both PDFs HTTP 200). AMCC's two applicant summaries (Integrated Facility, 53 pages, updated 2026-06-30; Dispensary, 3 pages, updated 2026-11-19, also at https://amcc.alabama.gov/wp-content/uploads/2026/11/Pending-Applications-DISPENSARY.pdf) describe applications, not licenses: every applicant shows License Number N/A, with statuses such as 'License Awarded / Issuance Stayed by Commission' or 'Denied / Pending Investigative Hearing'. Each applicant is a printed one-page form (not a table) naming a primary contact person with that person's address, phone and email, which would go to the private CRM only. Facility addresses there could later give integrated-facility sites a street address once AMCC issues those licenses; not loaded as licenses now."
+  }
+ ]
+}
