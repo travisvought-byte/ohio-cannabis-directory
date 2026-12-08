@@ -16,7 +16,8 @@ assert sum('latitude' not in l for l in locations)==sum(not(isinstance(r['user_l
 assert sum(bool(l.get('snapshot_phone')) for l in locations)==sum((lambda d:len(d)==10 or (len(d)==11 and d[0]=='1'))(__import__('re').sub(r'\D','',str(r.get('user_phone') or ''))) for r in rows)
 assert sum(bool(l.get('snapshot_hours')) for l in locations)==sum(bool(str(r.get('hours') or '').strip()) for r in rows)
 assert sum(bool(l.get('contact')) for l in locations)==20
-assert all(l['license']['kind']=='dual-use' for l in locations)
+kinds={r['user_licen']:'dual-use' if r['licensetype'] in ('Dual','Dual Use','Dual Use Dispensary') else 'other' for r in rows}
+assert all(l['license']['kind']==kinds[l['license']['number']] for l in locations)
 by_license={l['license']['number']:l for l in locations}
 assert by_license['CCD000176-00']['city']=='Cincinnati'
 assert by_license['CCD000176-00']['postal_code']=='45219'
