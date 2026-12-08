@@ -42,7 +42,8 @@ FORWARD = [
 EXTRA_FOLDERS = {'policy-weekend'}
 # Pillage the Reefer and its Silver Cup were retired December 5, 2026 (owner direction): their old addresses forward home.
 RETIRED = ['pillage/index.html', 'pillage/contest.html', 'pillage/contest-rules.html']
-SKIP = {'.git', '.github', 'node_modules', '__pycache__', '_site', '.pytest_cache'}
+# Raw pipeline downloads are never committed and never published (they may hold personal names).
+SKIP = {'.git', '.github', 'node_modules', '__pycache__', '_site', '.pytest_cache', '.pipeline-cache'}
 
 
 # Working files that belong in the repository but not on the public site: build and import
