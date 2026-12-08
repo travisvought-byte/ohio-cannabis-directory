@@ -1,0 +1,54 @@
+{
+ "source_id": "us-ny-ocm-licenses",
+ "jurisdiction": "NY",
+ "topic": "licensees",
+ "publisher": "New York State Office of Cannabis Management (OCM)",
+ "title": "Current OCM Licenses (open data)",
+ "label": "licenses New York's Office of Cannabis Management lists",
+ "landing_url": "https://data.ny.gov/Economic-Development/Current-OCM-Licenses/jskf-tt3q",
+ "download_url": "https://data.ny.gov/resource/jskf-tt3q.json",
+ "retrieved_on": "2026-12-08",
+ "sha256": "f4f16561cd61496d8a40388c49460088e22b400fbc427571f24a9383a755d3ec",
+ "evidence_level": "regulator-open-data",
+ "evidence_meaning": "Listed in the regulator's own open-data export on the date retrieved.",
+ "export_rows": 3074,
+ "export_counts": {
+  "license_type": {
+   "Adult-Use Retail Dispensary License": 714,
+   "Adult-Use Microbusiness License": 484,
+   "Adult-Use Processor License": 478,
+   "Adult-Use Conditional Retail Dispensary License": 458,
+   "Adult-Use Cultivator License": 402,
+   "Adult-Use Distributor License": 305,
+   "Adult-Use Processor Type Three-Branding": 187,
+   "Registered Organization": 33,
+   "Adult-Use Registered Organization Dispensary License": 11,
+   "Adult-Use Processor Type Three-Flower": 2
+  },
+  "license_status": {
+   "Active": 2365,
+   "In-Process": 391,
+   "Inactive": 223,
+   "Amendment Under Review": 89,
+   "PCA Under Review": 6
+  }
+ },
+ "kept_rule": "Every license on OCM's Current OCM Licenses dataset, every type and status, including inactive ones.",
+ "kept_rows": 2908,
+ "dropped_incomplete_rows": 166,
+ "by_category": {
+  "dispensary": 1380,
+  "processor": 628,
+  "cultivator": 625,
+  "distribution": 275
+ },
+ "by_status": {
+  "Active": 2365,
+  "In-Process": 225,
+  "Inactive": 223,
+  "Amendment Under Review": 89,
+  "PCA Under Review": 6
+ },
+ "limitations": "A dated copy of OCM's open data, not a live license verification. Activity columns (cultivation_*, processing_*, retail_activities_*) are 1 when OCM marks the activity; columns OCM marks 0 are left out. OCM does not publish addresses for many cultivation and processing premises, so those have no map pin.",
+ "rows_in": "data/licensees/NY.json"
+}

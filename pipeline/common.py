@@ -13,6 +13,13 @@ SNAPSHOTS = ROOT / 'data/sources/pipeline'  # normalized, business-only snapshot
 OUTPUT = ROOT / 'data/state-retail-locations.json'
 COVERAGE_JSON = ROOT / 'data/pipeline-coverage.json'
 COVERAGE_MD = ROOT / 'architecture/PIPELINE_COVERAGE.md'
+SOURCES_DIR = ROOT / 'pipeline/sources'    # one file per state: {"state": "CO", "sources": [...]}
+NORMALIZED = CACHE / 'normalized'           # this run's licensee rows; never committed
+PRIVATE = CACHE / 'private'                 # owner and contact details for the private CRM; never committed
+LEDGERS = ROOT / 'data/licensees'           # one file per state; records are never deleted
+GEOCACHE = ROOT / 'data/sources/geocode-cache.json'
+LICENSEE_COVERAGE_JSON = ROOT / 'data/licensee-coverage.json'
+LICENSEE_COVERAGE_MD = ROOT / 'architecture/LICENSEE_COVERAGE.md'
 
 # The only fields a normalized row may carry. Anything a source publishes beyond these
 # (owner and contact names, equity categories, internal notes) is dropped on purpose.
@@ -43,7 +50,83 @@ def save_json(path, data):
 
 
 def registry():
-    return load_json(REGISTRY)
+    """registry.json plus every per-state file in pipeline/sources/ (so mining one state never
+    touches another state's sources)."""
+    reg = load_json(REGISTRY)
+    if SOURCES_DIR.exists():
+        for path in sorted(SOURCES_DIR.glob('*.json')):
+            reg['sources'].extend(load_json(path)['sources'])
+    return reg
+
+
+# --- Licensee lists (every license type, active and inactive) -------------------------------
+# A licensee row may carry these fields plus "extra": every other column the regulator publishes
+# about the business. Columns about individual people (owner and contact names, personal email,
+# cell numbers) are listed per source under "private" and go only to .pipeline-cache/private/,
+# which the private CRM reads; they never reach a committed file or the public site.
+LICENSEE_FIELDS = ('name', 'licensee', 'dba', 'address', 'street', 'street2', 'city', 'state', 'zip', 'county',
+                   'phone', 'website', 'license_number', 'license_type', 'status', 'status_date', 'issued',
+                   'expires', 'ein', 'business_structure', 'lat', 'lon', 'opened')
+PRIVATE_FIELDS = ('owners', 'contact', 'email', 'cell')
+# The directory's categories. Licensees fall in the first five or the last two; the rest come from
+# other official registries (bar, courts, IRS exempt organizations, trade-show exhibitor lists).
+CATEGORIES = {
+    'dispensary': 'Dispensaries', 'cultivator': 'Cultivators', 'processor': 'Processors and manufacturers',
+    'testing-lab': 'Testing labs', 'delivery': 'Delivery', 'medical-doctor': 'Medical card doctors',
+    'lawyer': 'Cannabis lawyers', 'expungement': 'Expungement help', 'advocacy': 'Advocacy groups and nonprofits',
+    'trade-association': 'Trade associations', 'ancillary': 'Ancillary businesses', 'events-media': 'Events and media',
+    'distribution': 'Transport and distribution', 'other-license': 'Other license types',
+}
+# Default license type -> category, first match wins; a source may give its own "category_rules".
+CATEGORY_RULES = [
+    (r'test|laborator|\blab\b|analytic|sampl', 'testing-lab'),
+    (r'deliver|courier', 'delivery'),
+    (r'transport|distribut|wholesal|logistic|warehouse|storage', 'distribution'),
+    (r'dispens|retail|store|treatment cent|compassion cent|pharmacy|outlet|sales location|medical cannabis cent', 'dispensary'),
+    (r'cultivat|grow|producer|nursery|farm|canopy|plant|harvest|tier [0-9ivx]+|craft|mother', 'cultivator'),
+    (r'process|manufactur|product|extract|infus|kitchen|edible|concentrat|packag', 'processor'),
+    (r'event|festival', 'events-media'),
+]
+INACTIVE_STATUS = (r'expir|revok|surrender|clos|inactiv|cancel|suspend|denied|deni|withdr|void|terminat|lapse|'
+                   r'not renew|retired|abandon|forfeit|rescind|non-?operational|out of business|deceased')
+ACTIVE_STATUS = r'^(active|approved|issued|licensed|operational|open|current|good standing|valid|renew|in effect|conditional|provisional|final|annual|permitted|certified)'
+PERSONAL_COLUMN = re.compile(r'owner(?!ship type)|contact|manager|agent|first.?name|last.?name|e-?mail|cell|mobile|'
+                             r'principal|officer|member|director|person|applicant name|signator|home|dob|birth|ssn', re.I)
+
+
+def categories_of(text, rules=None):
+    """Every category the text matches, in rule order (the first is the primary one)."""
+    out = []
+    for pattern, cat in (rules or CATEGORY_RULES):
+        if cat not in out and re.search(pattern, text or '', re.I):
+            out.append(cat)
+    return out or ['other-license']
+
+
+def category_of(license_type, rules=None):
+    return categories_of(license_type, rules)[0]
+
+
+def is_active(status, active_only_list=False, active_pattern=None, inactive_pattern=None):
+    """True, False, or None when the list does not say."""
+    text = (status or '').strip().lower()
+    if text and re.search(inactive_pattern or INACTIVE_STATUS, text, re.I):
+        return False
+    if text and re.search(active_pattern or ACTIVE_STATUS, text, re.I):
+        return True
+    return True if active_only_list else None
+
+
+def licensee_id(state, license_number=None, name=None, street=None, zipcode=None):
+    """Stable public ID. From the license number when there is one, otherwise from name + address."""
+    import hashlib
+    st = state.lower()
+    if license_number:
+        key = re.sub(r'[^a-z0-9]+', '-', license_number.lower()).strip('-')
+        if key:
+            return f'us-{st}-{key}'[:80]
+    digest = hashlib.sha1(f'{norm_key(name)}|{norm_key(street)}|{zipcode or ""}'.encode()).hexdigest()[:10]
+    return f'us-{st}-x{digest}'
 
 
 def today():

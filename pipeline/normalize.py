@@ -8,6 +8,13 @@ Only business details are copied: names, the licensee entity, the street address
 business phone and website, license number, type and status, and coordinates when the
 regulator publishes them. Owner names, contact people and every other column are dropped.
 
+Licensee lists (topic "licensees") are different: every license type is kept, active or not,
+and so is every other column the regulator publishes about the business ("extra"). Columns
+about individual people are named per source under "private" and are written only to
+.pipeline-cache/private/<source id>.json for the private CRM. The fresh rows go to
+.pipeline-cache/normalized/ and pipeline.ledger folds them into data/licensees/<XX>.json; the
+committed snapshot keeps the dated source details and counts, not the rows.
+
 Run: python -m pipeline.normalize [--only ID_OR_STATE ...]
 """
 import argparse
@@ -16,8 +23,9 @@ import json
 import re
 from collections import Counter
 
-from pipeline.common import (EVIDENCE_LEVELS, FETCH_LOG, FIELDS, RAW, SNAPSHOTS, clean, load_json, phone, registry,
-                             save_json, title_if_shouting, today, website, zip5)
+from pipeline.common import (EVIDENCE_LEVELS, FETCH_LOG, FIELDS, LICENSEE_FIELDS, NORMALIZED, PERSONAL_COLUMN, PRIVATE,
+                             PRIVATE_FIELDS, RAW, SNAPSHOTS, category_of, clean, is_active, licensee_id, load_json, phone,
+                             registry, save_json, title_if_shouting, today, website, zip5, categories_of)
 
 
 def _key(col):
@@ -48,7 +56,8 @@ def table_rows(matrix, header_contains):
 
 def read_raw(source):
     spec, parse = source['fetch'], source.get('parse', {})
-    ext = spec['then'] if spec['method'] == 'page-link' else ('json' if spec['method'] in ('socrata', 'arcgis') else spec['method'])
+    ext = (spec['then'] if spec['method'] == 'page-link' else 'json' if spec['method'] in ('socrata', 'arcgis')
+           else spec.get('ext', 'json') if spec['method'] == 'adapter' else spec['method'])
     path = RAW / f'{source["id"]}.{ext}'
     if not path.exists():
         raise FileNotFoundError(path)
@@ -139,13 +148,13 @@ def keep(row, rules):
     return True
 
 
-def normalize_row(row, mapping, state):
+def normalize_row(row, mapping, state, fields=FIELDS):
     out = {}
-    for field in FIELDS:
+    for field in fields:
         v = value(row, mapping.get(field))
         if v is None:
             continue
-        if field in ('name', 'licensee', 'street', 'city', 'county', 'address'):
+        if field in ('name', 'licensee', 'dba', 'street', 'street2', 'city', 'county', 'address'):
             v = title_if_shouting(v)
         elif field == 'phone':
             v = phone(v)
@@ -170,6 +179,121 @@ def normalize_row(row, mapping, state):
     if out.get('address'):  # "Portland Or 97214" after title-casing -> "Portland, OR 97214"
         out['address'] = re.sub(r',?\s+%s\s+(\d{5})' % re.escape(state.title()), r', %s \1' % state, out['address'])
     return out
+
+
+INTERNAL_COLUMN = re.compile(r'^(_?lat|_?lon|objectid|object_id|fid|shape.*|globalid|geometry|x|y|:@?.*|_.*)$', re.I)
+
+
+def mapped_columns(rule):
+    """Every source column a map rule reads (so it is not copied again into "extra")."""
+    if rule is None:
+        return set()
+    if isinstance(rule, str):
+        return {rule}
+    if isinstance(rule, list):
+        return set(rule)
+    if 'template' in rule:
+        return set(re.findall(r'\{([^}]+)\}', rule['template']))
+    if 'column' in rule:
+        return {rule['column']}
+    if 'path' in rule:
+        return {rule['path'][0]}
+    return set()
+
+
+def normalize_licensee(row, source):
+    """One licensee row -> (public row, private row or None)."""
+    code = source['jurisdiction']
+    out = normalize_row(row, source['map'], code, LICENSEE_FIELDS)
+    if not out.get('name') and out.get('licensee'):
+        out['name'] = out['licensee']
+    if out.get('dba') and out.get('name') == out.get('licensee') and out['dba'] != out['name']:
+        out['name'] = out['dba']
+    for k in ('issued', 'expires', 'status_date', 'opened'):
+        if out.get(k):
+            out[k] = iso_date(out[k])
+    rules = source.get('category_rules')
+    text = ' | '.join([out.get('license_type') or ''] + [clean(column(row, c)) or '' for c in source.get('category_from', [])])
+    cats = [source['category']] if source.get('category') else categories_of(text, [tuple(r) for r in rules] if rules else None)
+    out['category'] = cats[0]
+    if len(cats) > 1:
+        out['also'] = cats[1:]
+    out['active'] = is_active(out.get('status'), source.get('list_is_active_only', False),
+                              source.get('active_status'), source.get('inactive_status'))
+    private_cols = {c for cols in source.get('private', {}).values() for c in (cols if isinstance(cols, list) else [cols])}
+    used = set().union(*(mapped_columns(r) for r in source['map'].values())) | private_cols | set(source.get('drop_columns', []))
+    used_keys = {_key(c) for c in used}
+    extra = {}
+    for col, raw in row.items():
+        if _key(col) in used_keys or INTERNAL_COLUMN.match(str(col)):
+            continue
+        if PERSONAL_COLUMN.search(str(col)) and col not in source.get('public_columns', []):
+            continue  # unlisted people columns are dropped, never published
+        v = clean(raw)
+        if v is not None and v not in source.get('extra_omit_values', []):
+            extra[str(col)] = v
+    if extra:
+        out['extra'] = extra
+    private = {}
+    for field, cols in source.get('private', {}).items():
+        vals = [clean(column(row, c)) for c in (cols if isinstance(cols, list) else [cols])]
+        vals = [v for v in vals if v]
+        if vals:
+            private[field] = vals if field == 'owners' else '; '.join(vals)
+    if private:
+        private['id'] = licensee_id(code, out.get('license_number'), out.get('name'), out.get('street') or out.get('address'), out.get('zip'))
+    return out, (private or None)
+
+
+def iso_date(text):
+    """Dates as published -> YYYY-MM-DD when they parse; otherwise kept as published."""
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', text):
+        return text
+    if re.fullmatch(r'\d{12,13}', text):  # ArcGIS epoch milliseconds
+        from datetime import datetime, timezone
+        return datetime.fromtimestamp(int(text) / 1000, tz=timezone.utc).date().isoformat()
+    m = re.match(r'(\d{4}-\d{2}-\d{2})[T ]', text)
+    if m:
+        return m.group(1)
+    m = re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})(?:\s.*)?', text)
+    if m:
+        return f'{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}'
+    return text
+
+
+def licensee_snapshot(source, log_entry):
+    rows = read_raw(source)
+    kept = [r for r in rows if keep(r, source.get('keep', []))]
+    counts = {col: dict(Counter((clean(column(r, col)) or '(blank)') for r in rows).most_common(60))
+              for col in source.get('count_columns', [])}
+    normalized, private, dropped = [], [], 0
+    for r in kept:
+        n, p = normalize_licensee(r, source)
+        if not n.get('name') or not (n.get('license_number') or n.get('street') or n.get('address')):
+            dropped += 1
+            continue
+        normalized.append(n)
+        if p:
+            private.append(p)
+    if not normalized:
+        raise RuntimeError(f'{source["id"]}: no rows kept from {len(rows)} (columns: {sorted(rows[0]) if rows else "none"})')
+    meta = {
+        'source_id': source['id'], 'jurisdiction': source['jurisdiction'], 'topic': source['topic'],
+        'publisher': source['publisher'], 'title': source['title'], 'label': source.get('label'),
+        'landing_url': source['landing_url'],
+        'download_url': log_entry.get('resolved_url') or source['fetch'].get('url'),
+        'retrieved_on': log_entry.get('fetched_at', today())[:10], 'sha256': log_entry.get('sha256'),
+        'evidence_level': source['evidence_level'], 'evidence_meaning': EVIDENCE_LEVELS[source['evidence_level']],
+        'export_rows': len(rows), 'export_counts': counts,
+        'kept_rule': source.get('kept_rule', 'Every license on the list, active or not.'),
+        'kept_rows': len(normalized), 'dropped_incomplete_rows': dropped,
+        'by_category': dict(Counter(n['category'] for n in normalized)),
+        'by_status': dict(Counter(n.get('status') or '(blank)' for n in normalized).most_common(30)),
+        'limitations': source.get('limitations', "A dated copy of the regulator's list, not a live license "
+                                  'verification. Confirm a license with the regulator before relying on it.'),
+        'rows_in': f'data/licensees/{source["jurisdiction"]}.json',
+    }
+    return meta, normalized, private
 
 
 def snapshot(source, log_entry):
@@ -224,6 +348,14 @@ def main(argv=None):
         if not entry or not entry.get('ok'):
             continue
         try:
+            if source['topic'] == 'licensees':
+                meta, rows, private = licensee_snapshot(source, entry)
+                save_json(NORMALIZED / f'{source["id"]}.json', {**meta, 'rows': rows})
+                save_json(PRIVATE / f'{source["id"]}.json', {'source_id': source['id'], 'retrieved_on': meta['retrieved_on'],
+                                                              'fields': list(PRIVATE_FIELDS), 'rows': private})
+                save_json(SNAPSHOTS / f'{source["id"]}.json', meta)
+                print(f'ok       {source["id"]}: kept {meta["kept_rows"]} of {meta["export_rows"]} rows; {meta["by_category"]}')
+                continue
             snap = snapshot(source, entry)
         except Exception as err:  # noqa: BLE001
             entry.update(ok=False, error=f'normalize: {type(err).__name__}: {err}')

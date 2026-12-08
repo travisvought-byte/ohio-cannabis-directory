@@ -1,0 +1,93 @@
+{
+ "state": "NY",
+ "sources": [
+  {
+   "id": "us-ny-ocm-licenses",
+   "jurisdiction": "NY",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "New York State Office of Cannabis Management (OCM)",
+   "title": "Current OCM Licenses (open data)",
+   "landing_url": "https://data.ny.gov/Economic-Development/Current-OCM-Licenses/jskf-tt3q",
+   "fetch": {
+    "method": "socrata",
+    "url": "https://data.ny.gov/resource/jskf-tt3q.json",
+    "page_size": 5000
+   },
+   "map": {
+    "name": "dba",
+    "licensee": "entity_name",
+    "dba": "dba",
+    "street": "address_line_1",
+    "street2": "address_line_2",
+    "city": "city",
+    "state": "state",
+    "zip": "zip_code",
+    "county": "county",
+    "license_number": "license_number",
+    "license_type": "license_type",
+    "status": "license_status",
+    "issued": "issued_date",
+    "expires": "expiration_date",
+    "opened": "retail_date_opened_to_public",
+    "website": "business_website"
+   },
+   "private": {
+    "contact": [
+     "primary_contact_name"
+    ],
+    "email": [
+     "primary_contact_email",
+     "email"
+    ],
+    "cell": [
+     "primary_contact_phone"
+    ]
+   },
+   "drop_columns": [
+    "location_id",
+    "license_type_code",
+    "license_status_code"
+   ],
+   "active_status": "^(active|amendment under review)",
+   "category_rules": [
+    [
+     "retail sales|medical sales|retail dispensary|dispensary license",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "process|branding",
+     "processor"
+    ],
+    [
+     "distribut",
+     "distribution"
+    ],
+    [
+     "deliver",
+     "delivery"
+    ]
+   ],
+   "count_columns": [
+    "license_type",
+    "license_status"
+   ],
+   "kept_rule": "Every license on OCM's Current OCM Licenses dataset, every type and status, including inactive ones.",
+   "label": "licenses New York's Office of Cannabis Management lists",
+   "evidence_level": "regulator-open-data",
+   "cadence_days": 7,
+   "category_from": [
+    "business_purpose"
+   ],
+   "extra_omit_values": [
+    "0"
+   ],
+   "limitations": "A dated copy of OCM's open data, not a live license verification. Activity columns (cultivation_*, processing_*, retail_activities_*) are 1 when OCM marks the activity; columns OCM marks 0 are left out. OCM does not publish addresses for many cultivation and processing premises, so those have no map pin."
+  }
+ ]
+}

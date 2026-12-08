@@ -6,6 +6,9 @@ Methods (registry "fetch.method"):
   csv | xlsx | json | pdf | html   one file at fetch.url
   page-link   read fetch.url (a regulator landing page), take the first link whose address
               matches fetch.link_pattern, then download it as fetch.then (csv/xlsx/pdf/json)
+  adapter     a state-specific reader in pipeline/adapters/<fetch.module>.py whose
+              fetch(spec, get) returns (bytes, ext); for lists that need paging or several
+              files. It must use the get() it is given (same blocking rules) and public URLs only.
 
 A failed download is recorded in the fetch log with its reason and is never retried around:
 no alternate hosts, mirrors, caches or archives. A 403, a login wall or a bot check is
@@ -113,6 +116,9 @@ def fetch_one(source):
         resolved = resolve_link(spec)
         body, _ = get(resolved)
         ext = spec['then']
+    elif method == 'adapter':
+        import importlib
+        body, ext = importlib.import_module(f'pipeline.adapters.{spec["module"]}').fetch(spec, get)
     elif method in ('csv', 'xlsx', 'json', 'pdf', 'html'):
         body, _ = get(spec['url'], spec.get('params'))
         ext = method

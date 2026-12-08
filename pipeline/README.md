@@ -76,6 +76,45 @@ including owner and contact names, is dropped.
   does not replace those lists on their pages.
 - No paid placement and no ads on cannabis pages.
 
+## Licensee lists (every license type, active and inactive)
+
+Store lists answer "where can I buy". Licensee lists answer "who is licensed": cultivators,
+processors, testing labs, delivery, transport and stores, with their status.
+
+```
+pipeline/sources/<st>.json  ->  fetch -> normalize -> .pipeline-cache/normalized/<source>.json (this run only)
+                                                    -> .pipeline-cache/private/<source>.json   (people; private CRM only)
+                            ->  ledger   -> data/licensees/<ST>.json      (permanent, one record per license)
+                            ->  geocode  -> street-level pins, data/sources/geocode-cache.json
+                            ->  licensee_coverage -> data/licensee-coverage.json + architecture/LICENSEE_COVERAGE.md
+python -m pipeline.check_licensees --since origin/main   (run before every commit)
+```
+
+- **One file per state** in `pipeline/sources/`, `{"state": "CO", "sources": [...]}`. Same fields as
+  the registry, with `topic: "licensees"`, plus:
+  `map` into `LICENSEE_FIELDS` (name, licensee, dba, street, street2, city, county, zip, phone,
+  website, license_number, license_type, status, status_date, issued, expires, ein,
+  business_structure, lat, lon, opened); `private` (`owners`, `contact`, `email`, `cell` → source
+  columns about individual people); `category_rules` (`[regex, category]`, first match is the
+  primary category, others go in `also`) and `category_from` (extra columns to classify on);
+  `active_status` / `inactive_status` regexes when the list's wording needs them;
+  `list_is_active_only: true` when the regulator lists only current licenses; `drop_columns`;
+  `extra_omit_values` (for 0/1 flag columns); `limitations`.
+- **Keep every business field.** Columns not mapped go into `extra` as published. Columns about
+  people go under `private`; a people-sounding column that is not listed is dropped, never published
+  (`PERSONAL_COLUMN` in `common.py`), and `check_licensees` fails on emails or people columns.
+- **IDs never change.** `us-<st>-<license number>`; the same license at a second address gets a
+  `-<hash>` suffix; no license number → `us-<st>-x<hash of name + address>`. The private CRM is
+  keyed to these IDs.
+- **Never delete.** A license missing from the newest pull stays, `active: false`, with
+  `status_note` saying when it was last listed. Expired, revoked, surrendered, closed and similar
+  statuses are inactive too. A pull that lists under half of what it listed before is held back.
+- **Pins on street addresses only.** Regulator coordinates are kept unless three or more different
+  addresses share one point (a city or ZIP center); otherwise the U.S. Census Geocoder matches the
+  street address. No street address, no pin.
+- **A state needing paging or several files** gets `fetch.method: "adapter"` with its reader in
+  `pipeline/adapters/<module>.py` (`fetch(spec, get) -> (bytes, ext)`), using the `get` passed in.
+
 ## Countries
 
 Country store and club lists are still imported by `import_where_to_buy.py` (Canada's provinces,

@@ -103,6 +103,9 @@ class Published(unittest.TestCase):
             if path.name.startswith('_'):
                 continue
             snap = json.loads(path.read_text(encoding='utf-8'))
+            if snap.get('topic') == 'licensees':  # rows live in data/licensees/<XX>.json (tests/test_licensees.py)
+                self.assertNotIn('rows', snap, path.name)
+                continue
             self.assertTrue(snap['rows'])
             for row in snap['rows']:
                 self.assertFalse(set(row) - set(common.FIELDS), (path.name, row))

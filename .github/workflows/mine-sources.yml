@@ -31,6 +31,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -52,6 +54,7 @@ jobs:
           name: pipeline-results
           path: |
             data/sources/pipeline
+            data/licensees
             data/state-retail-locations.json
             data/pipeline-coverage.json
             architecture/PIPELINE_COVERAGE.md
@@ -60,6 +63,7 @@ jobs:
         run: python build_national.py
       - name: Checks
         run: |
+          python -m pipeline.check_licensees --since origin/main
           python tests/check_data.py
           python -m unittest discover -s tests -p 'test_*.py'
       - name: Publish
@@ -69,16 +73,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Rebuild on top of the newest main so generated pages never conflict with other work.
-          mkdir -p /tmp/mined data/sources/pipeline && cp -r data/sources/pipeline /tmp/mined/
+          mkdir -p /tmp/mined data/sources/pipeline data/licensees && cp -r data/sources/pipeline data/licensees /tmp/mined/
+          cp data/sources/geocode-cache.json /tmp/mined/ 2>/dev/null || true
           git fetch origin main && git reset --hard origin/main
           rm -rf data/sources/pipeline && cp -r /tmp/mined/pipeline data/sources/pipeline
+          # Ledgers only grow: a state file mined here replaces main's copy, and the check below
+          # fails the run if any record ID that is on main went missing.
+          cp /tmp/mined/licensees/*.json data/licensees/ 2>/dev/null || true
+          cp /tmp/mined/geocode-cache.json data/sources/ 2>/dev/null || true
           python -m pipeline.run --offline
+          python -m pipeline.check_licensees --since origin/main
           python build_national.py
           python tests/check_data.py
           python -m unittest discover -s tests -p 'test_*.py'
           git config user.name 'the-reefer source pipeline'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/sources/pipeline data/state-retail-locations.json data/pipeline-coverage.json architecture/PIPELINE_COVERAGE.md national
+          git add data/sources/pipeline data/sources/geocode-cache.json data/licensees data/licensee-coverage.json \
+            architecture/LICENSEE_COVERAGE.md data/state-retail-locations.json data/pipeline-coverage.json \
+            architecture/PIPELINE_COVERAGE.md national
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
           git commit -m "Source pipeline: refresh regulator store lists (${{ inputs.only || 'all active sources' }}, ${{ github.event_name }})"
           git push origin HEAD:main
