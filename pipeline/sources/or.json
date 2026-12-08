@@ -1,0 +1,103 @@
+{
+ "state": "OR",
+ "sources": [
+  {
+   "id": "us-or-olcc-licenses",
+   "jurisdiction": "OR",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Oregon Liquor and Cannabis Commission (OLCC)",
+   "title": "OLCC Cannabis Business Licenses & Endorsements (Oregon Open Data)",
+   "landing_url": "https://data.oregon.gov/business/OLCC-Cannabis-Business-Licenses-Endorsements/q32u-cmam",
+   "fetch": {
+    "method": "socrata",
+    "url": "https://data.oregon.gov/resource/q32u-cmam.json",
+    "page_size": 5000
+   },
+   "map": {
+    "name": "business_name",
+    "licensee": {
+     "column": "business_licenses",
+     "regex": "(?i)^([^/|]*?\\b(?:L\\.?L\\.?C|L\\.?L\\.?L\\.?P|L\\.?L\\.?P|L\\.?P|P\\.?L\\.?L\\.?C|P\\.?B\\.?C|S\\.?P\\.?C|P\\.?C|INC|INCORPORATED|CORP|CORPORATION|COMPANY|CO|LTD|LIMITED|COOPERATIVE|CO-OP|ASSOCIATION)\\b\\.?(?:\\s*(?:/|\\|\\|?)\\s*[^/|]*?\\b(?:L\\.?L\\.?C|L\\.?L\\.?L\\.?P|L\\.?L\\.?P|L\\.?P|P\\.?L\\.?L\\.?C|P\\.?B\\.?C|S\\.?P\\.?C|P\\.?C|INC|INCORPORATED|CORP|CORPORATION|COMPANY|CO|LTD|LIMITED|COOPERATIVE|CO-OP|ASSOCIATION)\\b\\.?)*)\\s*$"
+    },
+    "address": {
+     "column": "physical_address",
+     "regex": "(?i)^(\\d+[A-Z]?(?:-\\d+)?\\s.*\\bOR,?\\s+\\d{5}(?:-\\d{0,4})?)\\s*$"
+    },
+    "street": {
+     "column": "physical_address",
+     "regex": "(?i)^(\\d+[A-Z]?(?:-\\d+)?\\s[^,]*?\\b(?:ST|STREET|AVE|AVENUE|BLVD|RD|ROAD|DR|DRIVE|HWY|HIGHWAY|WAY|LN|LANE|CT|COURT|PL|PLACE|LOOP|PKWY|CIR|TER|TRL|SQ|PLZ|PIKE|EXPY|ALY|BYP|XING|BROADWAY|(?:OR|US|I)-\\d+)\\b(?:\\s+\\d+[A-Z]?)?(?:\\s+(?:N|S|E|W|NE|NW|SE|SW))?(?:\\s+(?:(?:STE|SUITE|UNIT|APT|BLDG|SPC|SPACE)\\s*#?\\s*[A-Z0-9][A-Z0-9-]*|#\\s*[A-Z0-9][A-Z0-9-]*))*|\\d+[A-Z]?(?:-\\d+)?\\s.*(?=,))(?:,\\s*|\\s+)((?!(?:(?:ST(?!\\s+HELENS\\b)|STREET|AVE|AVENUE|BLVD|RD|ROAD|DR|DRIVE|HWY|HIGHWAY|WAY|LN|LANE|CT|PL|LOOP|PKWY|CIR|TER|TRL|SQ|PLZ|PIKE|EXPY|ALY|BYP|XING|BROADWAY|STE|SUITE|UNIT)|(?:N|S|E|W|NE|NW|SE|SW))\\b)[A-Z][A-Z.'-]*(?:\\s+(?!(?:(?:ST(?!\\s+HELENS\\b)|STREET|AVE|AVENUE|BLVD|RD|ROAD|DR|DRIVE|HWY|HIGHWAY|WAY|LN|LANE|CT|PL|LOOP|PKWY|CIR|TER|TRL|SQ|PLZ|PIKE|EXPY|ALY|BYP|XING|BROADWAY|STE|SUITE|UNIT)|(?:N|S|E|W|NE|NW|SE|SW))\\b)[A-Z][A-Z.'-]*)*),?\\s+OR,?\\s+(\\d{5})(?:-\\d{0,4})?\\s*$",
+     "group": 1
+    },
+    "city": {
+     "column": "physical_address",
+     "regex": "(?i)^(\\d+[A-Z]?(?:-\\d+)?\\s[^,]*?\\b(?:ST|STREET|AVE|AVENUE|BLVD|RD|ROAD|DR|DRIVE|HWY|HIGHWAY|WAY|LN|LANE|CT|COURT|PL|PLACE|LOOP|PKWY|CIR|TER|TRL|SQ|PLZ|PIKE|EXPY|ALY|BYP|XING|BROADWAY|(?:OR|US|I)-\\d+)\\b(?:\\s+\\d+[A-Z]?)?(?:\\s+(?:N|S|E|W|NE|NW|SE|SW))?(?:\\s+(?:(?:STE|SUITE|UNIT|APT|BLDG|SPC|SPACE)\\s*#?\\s*[A-Z0-9][A-Z0-9-]*|#\\s*[A-Z0-9][A-Z0-9-]*))*|\\d+[A-Z]?(?:-\\d+)?\\s.*(?=,))(?:,\\s*|\\s+)((?!(?:(?:ST(?!\\s+HELENS\\b)|STREET|AVE|AVENUE|BLVD|RD|ROAD|DR|DRIVE|HWY|HIGHWAY|WAY|LN|LANE|CT|PL|LOOP|PKWY|CIR|TER|TRL|SQ|PLZ|PIKE|EXPY|ALY|BYP|XING|BROADWAY|STE|SUITE|UNIT)|(?:N|S|E|W|NE|NW|SE|SW))\\b)[A-Z][A-Z.'-]*(?:\\s+(?!(?:(?:ST(?!\\s+HELENS\\b)|STREET|AVE|AVENUE|BLVD|RD|ROAD|DR|DRIVE|HWY|HIGHWAY|WAY|LN|LANE|CT|PL|LOOP|PKWY|CIR|TER|TRL|SQ|PLZ|PIKE|EXPY|ALY|BYP|XING|BROADWAY|STE|SUITE|UNIT)|(?:N|S|E|W|NE|NW|SE|SW))\\b)[A-Z][A-Z.'-]*)*),?\\s+OR,?\\s+(\\d{5})(?:-\\d{0,4})?\\s*$",
+     "group": 2
+    },
+    "zip": {
+     "column": "physical_address",
+     "regex": "(?i)^\\d+[A-Z]?(?:-\\d+)?\\s.*\\bOR,?\\s+(\\d{5})(?:-\\d{0,4})?\\s*$"
+    },
+    "county": "county",
+    "license_number": "license_number",
+    "license_type": "license_type",
+    "status": "license_status",
+    "status_date": "inactive_date",
+    "expires": "expiration_date"
+   },
+   "private": {
+    "owners": [
+     "business_licenses"
+    ]
+   },
+   "active_status": "^active$",
+   "inactive_status": "inactiv|expir|cancel|revok|suspend|surrender|not approved|denied|withdr|clos|void|terminat",
+   "category_rules": [
+    [
+     "^recreational retailer",
+     "dispensary"
+    ],
+    [
+     "^recreational producer|^hemp grower",
+     "cultivator"
+    ],
+    [
+     "^recreational processor|^hemp handler",
+     "processor"
+    ],
+    [
+     "^recreational wholesaler",
+     "distribution"
+    ],
+    [
+     "laborator",
+     "testing-lab"
+    ],
+    [
+     "promotional event",
+     "events-media"
+    ],
+    [
+     "home delivery",
+     "delivery"
+    ]
+   ],
+   "category_from": [
+    "endorsement"
+   ],
+   "count_columns": [
+    "license_type",
+    "license_status",
+    "license_expired",
+    "tier",
+    "canopy_type"
+   ],
+   "kept_rule": "Every license and certificate on OLCC's Cannabis Business Licenses & Endorsements dataset, every type and status, including inactive, expired, cancelled, revoked and suspended ones.",
+   "label": "licenses the Oregon Liquor and Cannabis Commission lists",
+   "evidence_level": "regulator-open-data",
+   "cadence_days": 7,
+   "limitations": "A dated copy of OLCC's open data, not a live license verification. OLCC publishes premises addresses only for retailers and laboratories; producer, processor, wholesaler, hemp, research, sampling-lab and promotional-event premises are marked \"Exempt from Public Disclosure\", so those records carry the county only and have no map pin. Street, city and ZIP are split from OLCC's one-line physical address; the address as OLCC publishes it (with ZIP+4) is kept in address. The licensee is shown only when OLCC's Business Licensee column is made of registered entity names (LLC, Inc., Corp., Ltd., LP and similar); where it names individuals (sole proprietors) it is kept out of the public data. Where OLCC's trade-name column starts with a number (often a street address for a premises whose address is exempt), the licensee entity name is shown instead. effective_date (the start of the current license term, not the first issue date), tier, canopy_type, endorsement, sos_registration_number (Oregon Secretary of State registry number) and license_expired (OLCC's \"License Closed?\" flag) are kept as published in extra. Delivery is a second category for retailers holding the Marijuana Home Delivery endorsement. OLCC does not publish a list of medical practitioners; medical marijuana registration is run by the Oregon Health Authority."
+  }
+ ]
+}
