@@ -1,0 +1,54 @@
+{
+ "source_id": "us-az-adhs-adult-use-establishments",
+ "jurisdiction": "AZ",
+ "topic": "licensees",
+ "publisher": "Arizona Department of Health Services (ADHS), Bureau of Marijuana Licensing",
+ "title": "Provider & Facility Databases: Marijuana Establishments, December 2026 (XLSX)",
+ "label": "adult-use marijuana establishment licenses the Arizona Department of Health Services lists",
+ "landing_url": "https://www.azdhs.gov/licensing/index.php#databases",
+ "download_url": "https://www.azdhs.gov/documents/licensing/databases/2026/december/MM_ESTABLISHMENTS.xlsx",
+ "retrieved_on": "2026-12-08",
+ "sha256": "045cf25373ce988c789cb9209d09a95422c793fcdd203fd55983477c29470dce",
+ "evidence_level": "regulator-list",
+ "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+ "export_rows": 170,
+ "export_counts": {
+  "Type": {
+   "Marijuana Facility": 133,
+   "Marijuana Establishment": 37
+  },
+  "Status": {
+   "Open": 169,
+   "Active": 1
+  },
+  "Physical County": {
+   "Maricopa": 111,
+   "Pima": 24,
+   "Pinal": 6,
+   "Yavapai": 5,
+   "Mohave": 5,
+   "Coconino": 3,
+   "La Paz": 2,
+   "Apache": 2,
+   "Greenlee": 2,
+   "Santa Cruz": 2,
+   "Cochise": 2,
+   "Gila": 2,
+   "Yuma": 2,
+   "Navajo": 1,
+   "Graham": 1
+  }
+ },
+ "kept_rule": "Every row of ADHS's monthly Marijuana Establishments report: adult-use marijuana establishment licenses, including the dual licensees that also hold a medical dispensary registration (ADHS type 'Marijuana Facility').",
+ "kept_rows": 170,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "dispensary": 170
+ },
+ "by_status": {
+  "Open": 169,
+  "Active": 1
+ },
+ "limitations": "A dated copy of ADHS's monthly report (run date 2026-12-01), not a live license verification. ADHS posts a new file on the first business day of each month in a folder named for the month, so the fetch URL must be updated to the newest month. ADHS lists licensed facilities only and warns that some active facilities may be unintentionally omitted after its move to a new licensing system, so a license missing from a later report may still be active. A Marijuana Establishment license covers one retail site (ADHS's definition); the report gives only that retail address, not the offsite cultivation or manufacturing sites a license may use. AccountName is the account name ADHS publishes, usually the licensed entity. The effective and expiration dates are those of the current two-year certificate, not the first license date. ADHS removed its coordinates from these reports after August 2026 because they may not be precise, so pins come from the Census geocoder. ADHS's AZ Care Check search app carries inspection and enforcement history; it is not copied here.",
+ "rows_in": "data/licensees/AZ.json"
+}
