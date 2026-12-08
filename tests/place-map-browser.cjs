@@ -3,6 +3,7 @@
 // the animation, and without JavaScript the map stays hidden while the cards and tables remain.
 // Outside requests (the OpenStreetMap pictures, the visit counter) are blocked, so only this site's own files load.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const OH_STORES=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'..','data/public-locations.json'),'utf8')).locations.filter(l=>l.state==='OH').length;
 const {chromium}=require('playwright');
 (async()=>{
  const root=path.resolve(__dirname,'..'),TYPES={'.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.html':'text/html'};
@@ -21,7 +22,7 @@ const {chromium}=require('playwright');
   // Ohio dispensaries: the map shows with the cards, the list beside it holds the closest, the filters move the map
   const ctx=await browser.newContext({viewport:{width:1280,height:900}});
   let p=await open(ctx,'locations.html?state=OH');
-  assert(await p.isVisible('#loc-map .pm-map'),'map shows');assert.equal(await p.locator('#cards article').count(),230,'every card stays');
+  assert(await p.isVisible('#loc-map .pm-map'),'map shows');assert.equal(await p.locator('#cards article').count(),OH_STORES,'every card stays');
   assert(await p.locator('#loc-map .marker-cluster').count()>0,'pins close together are grouped');
   const hits=await p.locator('#loc-map .pm-hit').count();assert(hits>0&&hits<=40,'up to 40 closest listed beside the map');
   assert.match(await p.textContent('#loc-map .pm-count'),/4 more have no map point and are only in the list below\./,'locations with no map point are counted, not dropped');

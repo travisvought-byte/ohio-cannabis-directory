@@ -619,6 +619,36 @@
               }
             }
           ]
+        },
+        "snapshot_hours": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opening hours as the government source snapshot lists them; not confirmed with the store."
+        },
+        "source_listing": {
+          "type": "object",
+          "description": "Set when a source-listed store no longer appears in the latest government snapshot. The record is kept; the store finder leaves it out.",
+          "properties": {
+            "status": {
+              "enum": [
+                "not-in-latest-snapshot"
+              ]
+            },
+            "last_seen_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "required": [
+            "status",
+            "last_seen_on",
+            "checked_on"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
