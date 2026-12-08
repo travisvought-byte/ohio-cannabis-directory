@@ -1,0 +1,258 @@
+{
+ "state": "MA",
+ "sources": [
+  {
+   "id": "us-ma-ccc-licenses",
+   "jurisdiction": "MA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Massachusetts Cannabis Control Commission (CCC)",
+   "title": "All Licenses/Licensing Tracker for Adult-Use and Medical Marijuana Establishments (MMEs) (open data)",
+   "landing_url": "https://masscannabiscontrol.com/open-data/data-catalog/",
+   "fetch": {
+    "method": "csv",
+    "url": "https://masscannabiscontrol.com/resource/l_licenses_all_details_public.csv"
+   },
+   "map": {
+    "name": "BUSINESS_NAME",
+    "licensee": "BUSINESS_NAME",
+    "street": "ESTABLISHMENT_ADDRESS_1",
+    "street2": "ESTABLISHMENT_ADDRESS_2",
+    "city": "ESTABLISHMENT_CITY",
+    "zip": "ESTABLISHMENT_ZIP",
+    "county": "ESTABLISHMENT_COUNTY",
+    "phone": "BUSINESS_PHONE",
+    "ein": "EIN_TIN",
+    "license_number": "LICENSE_NUMBER",
+    "license_type": "LICENSE_TYPE",
+    "status": "LICENSE_STATUS",
+    "issued": "LIC_ORIGINAL_START_DATE",
+    "expires": "LIC_EXPIRATION_DATE",
+    "opened": "COMMENCE_OPERATIONS_DATE"
+   },
+   "private": {
+    "email": [
+     "BUSINESS_EMAIL"
+    ]
+   },
+   "drop_columns": [
+    "ESTABLISHMENT_STATE",
+    "CCCLastUpdated"
+   ],
+   "active_status": "^active$",
+   "category_rules": [
+    [
+     "courier|deliver",
+     "delivery"
+    ],
+    [
+     "transport",
+     "distribution"
+    ],
+    [
+     "testing lab|laborator",
+     "testing-lab"
+    ],
+    [
+     "retail|treatment cent",
+     "dispensary"
+    ],
+    [
+     "cultivat|craft marijuana cooperative|microbusiness",
+     "cultivator"
+    ],
+    [
+     "manufactur|microbusiness",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "LICENSE_TYPE",
+    "LICENSE_STATUS",
+    "APPROVED_LICENSE_STAGE",
+    "INDUSTRY",
+    "COMMENCE_OPS",
+    "CCCLastUpdated"
+   ],
+   "kept_rule": "Every license on the CCC's all-licenses tracker, every type (adult-use, medical and labs) and every status it lists.",
+   "label": "licenses the Massachusetts Cannabis Control Commission lists",
+   "evidence_level": "regulator-open-data",
+   "cadence_days": 7,
+   "limitations": "A dated copy of the CCC's open data, not a live license verification. This tracker lists current licenses only: Active, plus Payment Pending (left as status unknown). Expired, surrendered, revoked and suspended licenses come from the CCC's commence-operations and medical files (us-ma-ccc-commence-ops, us-ma-ccc-mme). Active includes provisional licenses (APPROVED_LICENSE_STAGE) and licenses that have not started operating (COMMENCE_OPS blank). The file has no coordinates, so pins come from the Census geocoder. The CCC's last-updated date (CCCLastUpdated) is recorded in the snapshot's counts, not on each record. The CCC says its open data is self-reported by licensees and may contain errors. Dates are kept as the CCC publishes them (MM-DD-YYYY). The state columns for the premises (ESTABLISHMENT_STATE, STATE) and the derived FULL_ADDRESS are not copied: in some rows they repeat the business office's state (for example FL or CO) for a premises in Massachusetts, so every premises is recorded as MA; the business and mailing addresses are kept in extra as published. A few rows give an out-of-state business street as the premises address; those are kept as published. A microbusiness may cultivate, manufacture products or both and the list does not say which, so microbusinesses are filed under cultivators and also processors. Medical marijuana treatment centers are filed under dispensaries; the list does not say which activities (growing, processing, dispensing) each licensed site carries out. Business email addresses go only to the private CRM."
+  },
+  {
+   "id": "us-ma-ccc-commence-ops",
+   "jurisdiction": "MA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Massachusetts Cannabis Control Commission (CCC)",
+   "title": "Adult-Use Marijuana Establishment Licenses - Commence Ops (open data)",
+   "landing_url": "https://masscannabiscontrol.com/open-data/data-catalog/",
+   "fetch": {
+    "method": "csv",
+    "url": "https://masscannabiscontrol.com/resource/l_licenses_commence_ops.csv"
+   },
+   "map": {
+    "name": "BUSINESS_NAME",
+    "licensee": "BUSINESS_NAME",
+    "street": "ADDRESS_1",
+    "street2": "ESTABLISHMENT_ADDRESS_2",
+    "city": "CITY",
+    "zip": "ZIP_CODE",
+    "county": "county",
+    "lat": "latitude",
+    "lon": "longitude",
+    "phone": "BUSINESS_PHONE",
+    "ein": "EIN_TIN",
+    "license_number": "LICENSE_NUMBER",
+    "license_type": "LICENSE_TYPE",
+    "status": "LICENSE_STATUS",
+    "issued": "LIC_ORIGINAL_START_DATE",
+    "expires": "LIC_EXPIRATION_DATE",
+    "opened": "COMMENCE_OPERATIONS_DATE"
+   },
+   "private": {
+    "email": [
+     "BUSINESS_EMAIL"
+    ]
+   },
+   "drop_columns": [
+    "STATE",
+    "FULL_ADDRESS",
+    "CCCLastUpdated"
+   ],
+   "keep": [
+    {
+     "column": "LICENSE_STATUS",
+     "match": "^active$",
+     "not": true
+    }
+   ],
+   "category_rules": [
+    [
+     "courier|deliver",
+     "delivery"
+    ],
+    [
+     "transport",
+     "distribution"
+    ],
+    [
+     "testing lab|laborator",
+     "testing-lab"
+    ],
+    [
+     "retail|treatment cent",
+     "dispensary"
+    ],
+    [
+     "cultivat|craft marijuana cooperative|microbusiness",
+     "cultivator"
+    ],
+    [
+     "manufactur|microbusiness",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "LICENSE_TYPE",
+    "LICENSE_STATUS",
+    "INDUSTRY",
+    "CCCLastUpdated"
+   ],
+   "kept_rule": "Only the licenses this file lists as expired, surrendered, revoked or suspended. Every Active license on it is also on the CCC's all-licenses tracker (us-ma-ccc-licenses), which is the source for current licenses.",
+   "label": "expired, surrendered, revoked and suspended licenses the Massachusetts Cannabis Control Commission lists",
+   "evidence_level": "regulator-open-data",
+   "cadence_days": 7,
+   "limitations": "A dated copy of the CCC's open data, not a live license verification. Only licenses that had started operating appear in this file, so licenses that ended before opening are not here. Coordinates are the CCC's own. The CCC says its open data is self-reported by licensees and may contain errors. Dates are kept as the CCC publishes them (MM-DD-YYYY). The state columns for the premises (ESTABLISHMENT_STATE, STATE) and the derived FULL_ADDRESS are not copied: in some rows they repeat the business office's state (for example FL or CO) for a premises in Massachusetts, so every premises is recorded as MA; the business and mailing addresses are kept in extra as published. A few rows give an out-of-state business street as the premises address; those are kept as published. A microbusiness may cultivate, manufacture products or both and the list does not say which, so microbusinesses are filed under cultivators and also processors. Medical marijuana treatment centers are filed under dispensaries; the list does not say which activities (growing, processing, dispensing) each licensed site carries out. Business email addresses go only to the private CRM."
+  },
+  {
+   "id": "us-ma-ccc-mme",
+   "jurisdiction": "MA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Massachusetts Cannabis Control Commission (CCC)",
+   "title": "Medical Marijuana Establishments (MMEs) (open data)",
+   "landing_url": "https://masscannabiscontrol.com/open-data/data-catalog/",
+   "fetch": {
+    "method": "csv",
+    "url": "https://masscannabiscontrol.com/resource/l_licenses_mtc.csv"
+   },
+   "map": {
+    "name": "BUSINESS_NAME",
+    "licensee": "BUSINESS_NAME",
+    "street": "ADDRESS_1",
+    "street2": "ESTABLISHMENT_ADDRESS_2",
+    "city": "CITY",
+    "zip": "ZIP_CODE",
+    "county": "county",
+    "lat": "latitude",
+    "lon": "longitude",
+    "phone": "BUSINESS_PHONE",
+    "ein": "EIN_TIN",
+    "license_number": "LICENSE_NUMBER",
+    "license_type": "LICENSE_TYPE",
+    "status": "LICENSE_STATUS",
+    "issued": "LIC_ORIGINAL_START_DATE",
+    "expires": "LIC_EXPIRATION_DATE",
+    "opened": "COMMENCE_OPERATIONS_DATE"
+   },
+   "private": {
+    "email": [
+     "BUSINESS_EMAIL"
+    ]
+   },
+   "drop_columns": [
+    "STATE",
+    "FULL_ADDRESS",
+    "CCCLastUpdated"
+   ],
+   "keep": [
+    {
+     "column": "LICENSE_STATUS",
+     "match": "^active$",
+     "not": true
+    }
+   ],
+   "category_rules": [
+    [
+     "courier|deliver",
+     "delivery"
+    ],
+    [
+     "transport",
+     "distribution"
+    ],
+    [
+     "testing lab|laborator",
+     "testing-lab"
+    ],
+    [
+     "retail|treatment cent",
+     "dispensary"
+    ],
+    [
+     "cultivat|craft marijuana cooperative|microbusiness",
+     "cultivator"
+    ],
+    [
+     "manufactur|microbusiness",
+     "processor"
+    ]
+   ],
+   "count_columns": [
+    "LICENSE_TYPE",
+    "LICENSE_STATUS",
+    "CCCLastUpdated"
+   ],
+   "kept_rule": "Only the medical licenses this file lists as expired, surrendered, revoked or suspended. Every Active license on it is also on the CCC's all-licenses tracker (us-ma-ccc-licenses), which is the source for current licenses.",
+   "label": "expired, surrendered, revoked and suspended medical licenses the Massachusetts Cannabis Control Commission lists",
+   "evidence_level": "regulator-open-data",
+   "cadence_days": 7,
+   "limitations": "A dated copy of the CCC's open data, not a live license verification. Medical marijuana treatment centers only. Coordinates are the CCC's own. The CCC says its open data is self-reported by licensees and may contain errors. Dates are kept as the CCC publishes them (MM-DD-YYYY). The state columns for the premises (ESTABLISHMENT_STATE, STATE) and the derived FULL_ADDRESS are not copied: in some rows they repeat the business office's state (for example FL or CO) for a premises in Massachusetts, so every premises is recorded as MA; the business and mailing addresses are kept in extra as published. A few rows give an out-of-state business street as the premises address; those are kept as published. A microbusiness may cultivate, manufacture products or both and the list does not say which, so microbusinesses are filed under cultivators and also processors. Medical marijuana treatment centers are filed under dispensaries; the list does not say which activities (growing, processing, dispensing) each licensed site carries out. Business email addresses go only to the private CRM."
+  }
+ ]
+}
