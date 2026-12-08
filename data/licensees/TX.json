@@ -3,17 +3,35 @@
  "updated_on": "2026-12-08",
  "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
  "counts": {
-  "records": 10,
-  "active": 10,
+  "records": 13,
+  "active": 13,
   "inactive": 0,
   "status_unknown": 0,
   "with_map_pin": 9,
   "by_category": {
+   "dispensary": 3,
    "advocacy": 8,
    "trade-association": 2
   }
  },
  "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Texas Department of Public Safety (DPS), Regulatory Services Division, Texas Compassionate Use Program (TCUP)",
+   "title": "Licensed Dispensaries (TCUP dispensing organization licenses)",
+   "label": "dispensing organization licenses the Texas Department of Public Safety lists",
+   "landing_url": "https://www.dps.texas.gov/section/compassionate-use-program/licensed-dispensaries",
+   "download_url": "https://www.dps.texas.gov/section/compassionate-use-program/licensed-dispensaries",
+   "retrieved_on": "2026-12-08",
+   "sha256": "6e46b0c95b40a9a9dfe6500c68a3d0be7560a9ae2d447b3a3fcbd68fd92c03d6",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 3,
+   "kept_rows": 3,
+   "kept_rule": "Every dispensing organization on DPS's Licensed Dispensaries page, under every heading the page shows (on 2026-12-08 only \"Current Active Licensed Dispensaries\").",
+   "limitations": "A dated copy of DPS's Licensed Dispensaries page (page dated December 5, 2025), not a live license verification. The page is a short list of paragraphs, not a table: each organization's name, an optional note in brackets, its license number, an email and a website. DPS lists only current active licenses (no expired, revoked or surrendered ones) and publishes no address for any licensee or its facility, so these records have no map pin. Texas dispensing organizations are vertically integrated (DPS's facility FAQ: all cultivation, processing and dispensing are done at a single location, with delivery by the organization's registered employees and remote pickup points), so each is filed as a dispensary and also as a cultivator and processor; the pickup points are not listed by DPS. The name is DPS's trade name; the licensee entity is shown only where DPS gives it (\"Surterra Texas LLC, d/b/a goodblend\"), and a former name DPS gives (\"formerly Cansortium Texas\") is kept as published in extra. The website is the link text DPS prints (DPS's link targets are wrapped in e-mail security redirects). The organizations' emails are kept out of the public data. The 12 conditional licenses DPS awarded under HB 46 (2025) are not on this page yet; see us-tx-dps-tcup-conditional-licensees.",
+   "id": "us-tx-dps-tcup-licenses"
+  },
   {
    "topic": "licensees",
    "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
@@ -33,6 +51,9 @@
   }
  ],
  "records": [
+{"id":"us-tx-0004","name":"Fluent","category":"dispensary","also":["cultivator","processor"],"license_type":"Dispensing organization license (Texas Compassionate Use Program)","license_number":"0004","status":"Current Active","active":true,"state":"TX","website":"https://getfluent.com/","source_id":"us-tx-dps-tcup-licenses","lists":{"us-tx-dps-tcup-licenses":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Formerly":"Cansortium Texas"}},
+{"id":"us-tx-0005","name":"Texas Original","category":"dispensary","also":["cultivator","processor"],"license_type":"Dispensing organization license (Texas Compassionate Use Program)","license_number":"0005","status":"Current Active","active":true,"state":"TX","website":"https://texasoriginal.com/","source_id":"us-tx-dps-tcup-licenses","lists":{"us-tx-dps-tcup-licenses":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true},
+{"id":"us-tx-0006","name":"Goodblend","licensee":"Surterra Texas LLC","dba":"goodblend","category":"dispensary","also":["cultivator","processor"],"license_type":"Dispensing organization license (Texas Compassionate Use Program)","license_number":"0006","status":"Current Active","active":true,"state":"TX","website":"https://tx.goodblend.com/support/","source_id":"us-tx-dps-tcup-licenses","lists":{"us-tx-dps-tcup-licenses":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true},
 {"id":"us-tx-ein-301139005","name":"Texans for Responsible Marijuana Policy","category":"advocacy","license_type":"501(c)(04) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202401","street":"1216 Dexford Dr","city":"Austin","state":"TX","zip":"78753","lat":30.398696,"lon":-97.651887,"geo":"census","ein":"301139005","source_id":"us-tx-irs-eo-bmf","lists":{"us-tx-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"3000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202511","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"11","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"I01"}},
 {"id":"us-tx-ein-472869871","name":"Texas Hemp Industries Association","category":"trade-association","also":["advocacy"],"license_type":"501(c)(06) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202007","street":"406 W 12th St","city":"Brady","state":"TX","zip":"76825","lat":31.125334,"lon":-99.337754,"geo":"census","ein":"472869871","source_id":"us-tx-irs-eo-bmf","lists":{"us-tx-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"S41"}},
 {"id":"us-tx-ein-814322292","name":"Cannabis Foundation","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202409","street":"615 Regency Xing","city":"Southlake","state":"TX","zip":"76092","lat":32.918906,"lon":-97.141375,"geo":"census","ein":"814322292","source_id":"us-tx-irs-eo-bmf","lists":{"us-tx-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1280","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","NTEE_CD":"H54"}},
