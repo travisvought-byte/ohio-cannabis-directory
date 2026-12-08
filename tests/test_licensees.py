@@ -146,11 +146,12 @@ class Ledger(unittest.TestCase):
         ledger.fold(led, {'source_id': 'us-co-test', 'retrieved_on': '2026-01-01'},
                     [normalize.normalize_licensee(row('R-3'), SOURCE)[0]])
         other = dict(SOURCE, id='us-co-other', map={'name': 'DBA', 'license_number': 'License #', 'phone': 'Phone'})
-        r = {'DBA': 'Green Leaf', 'License #': 'R-3', 'Phone': '303-555-0100'}
+        r = {'DBA': 'Green Leaf', 'License #': 'R-3', 'Phone': '303-555-0100', 'Delivery': 'Yes'}
         for _ in range(2):
             ledger.fold(led, {'source_id': 'us-co-other', 'retrieved_on': '2026-01-01'}, [normalize.normalize_licensee(r, other)[0]])
         rec = led['records'][0]
         self.assertEqual((len(led['records']), rec['street'], rec['status'], rec['phone']), (1, '12 Main St', 'Active', '(303) 555-0100'))
+        self.assertEqual(rec['extra'], {'Canopy': '5,000 sq ft', 'Delivery': 'Yes'})
         self.assertIs(rec['active'], True)
 
     def test_no_license_number_matches_by_address_and_name(self):

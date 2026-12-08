@@ -224,10 +224,13 @@ def fold(ledger, snap, rows):
         # carries follows it exactly, so a field the source withdrew is withdrawn here too.
         shared = bool(set(match.get('lists', {})) - {sid})
         keys = [k for k in DETAIL_FIELDS if new.get(k) is not None] if shared else DETAIL_FIELDS
-        changed = any(match.get(k) != new.get(k) for k in keys)
+        changed = any(match.get(k) != ({**match[k], **new[k]} if shared and k == 'extra' and isinstance(match.get(k), dict) else new.get(k))
+                      for k in keys)
         moved = any(match.get(k) != new.get(k) for k in ('street', 'zip', 'address') if k in keys)
         for k in keys:
-            if new.get(k) is not None:
+            if shared and k == 'extra' and isinstance(match.get(k), dict):
+                match[k] = {**match[k], **new[k]}  # each list's own columns (Nevada: CE ID and Delivery Option)
+            elif new.get(k) is not None:
                 match[k] = new[k]
             else:
                 match.pop(k, None)
