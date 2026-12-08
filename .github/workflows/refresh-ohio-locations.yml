@@ -1,0 +1,66 @@
+name: Refresh Ohio dispensary locations
+
+# Pulls the Ohio Division of Cannabis Control's dispensary map (ArcGIS FeatureServer) into
+# data/sources/ohio-dispensaries.json, re-imports it into data/directory.json, rebuilds the pages
+# and publishes them. A store that drops off the state map keeps its record and history but
+# leaves the finder until it returns. Runs every Tuesday on its own, or by hand
+# (Actions > Refresh Ohio dispensary locations > Run workflow).
+
+on:
+  schedule:
+    - cron: '17 11 * * 2'   # Tuesdays, about 6:17 a.m. Eastern
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Commit the results to main and redeploy the site'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh-ohio-locations
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          npm ci
+      - name: Compare the state map with the last snapshot
+        run: python refresh_ohio_locations.py --dry-run
+      - name: Publish
+        # A scheduled run has no inputs, so it always publishes; a run by hand follows its "publish" box.
+        if: ${{ github.event_name == 'schedule' || inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git fetch origin main && git reset --hard origin/main
+          python refresh_ohio_locations.py
+          python export_directory.py
+          python build_review_queue.py
+          for m in build_pa_companies build_november_campaign build_expungement build_lawmakers build_on_the_record build_lobbyists build_advocacy build_pennsylvania_advocacy build_directory build_home build_intake build_relationships build_resources build_seeds build_state build_locations build_knowledge build_compare build_national; do python $m.py; done
+          python tests/check_data.py
+          python validate_foundation.py data/directory.json
+          python tests/locations.py
+          npm test
+          git config user.name 'the-reefer source pipeline'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          git commit -m "Ohio dispensary map: refresh from the Division of Cannabis Control (${{ github.event_name }})"
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

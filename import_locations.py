@@ -1,5 +1,6 @@
 """Import a saved government snapshot; no network access or freshness assumptions."""
 import hashlib,json,re
+from datetime import date,timedelta
 from location_validation import validate_location_fields
 from directory_data import ROOT
 SOURCE=ROOT/'data/sources/ohio-dispensaries.json'
@@ -19,6 +20,7 @@ def import_snapshot(data,snapshot):
  if response.get('error') or response.get('exceededTransferLimit'):raise ValueError('Incomplete source response')
  rows=[normalize_row(f['attributes']) for f in response['features']]
  for r in rows:validate_location_fields({'state':'OH','county':r['user_count'],'city':r['user_city'],'name':r['user_dispe'] or r['user_busin'],'address':r['user_stree'],'postal_code':str(r['user_zip'])})
+ recheck_on=snapshot.get('recheck_on') or (date.fromisoformat(snapshot['retrieved_on'])+timedelta(days=30)).isoformat()
  licenses=[r['user_licen'] for r in rows]
  if len(set(licenses))!=len(licenses) or not all(licenses):raise ValueError('Duplicate or missing license identity')
  for r in rows:
@@ -36,18 +38,30 @@ def import_snapshot(data,snapshot):
   digits=re.sub(r'\D','',phone)
   if len(digits)==10 or (len(digits)==11 and digits.startswith('1')):
    location['snapshot_phone']=phone
+  hours=str(r.get('hours') or '').strip()
+  if hours:location['snapshot_hours']=hours
   if not valid_coordinates:
    location.pop('latitude');location.pop('longitude')
   # Source-listed is deliberately distinct from a current license verification.
-  evidence={'id':eid,'subject_id':lid,'claim':'government-location-snapshot','value':r['user_dispe']+'; '+r['user_stree']+'; source license label '+r['user_lic_1'],'source_url':snapshot['source_url'],'source_kind':'government','status':'source-listed','recorded_on':snapshot['retrieved_on'],'recheck_on':'2026-11-09','limitations':snapshot['limitations']}
+  evidence={'id':eid,'subject_id':lid,'claim':'government-location-snapshot','value':r['user_dispe']+'; '+r['user_stree']+'; source license label '+r['user_lic_1'],'source_url':snapshot['source_url'],'source_kind':'government','status':'source-listed','recorded_on':snapshot['retrieved_on'],'recheck_on':recheck_on,'limitations':snapshot['limitations']}
   correction=next((c for c in json.loads((ROOT/'data/sources/location-corrections.json').read_text()) if c['license']==r['user_licen']),None)
   if correction:evidence['limitations']+=' Field correction reviewed '+correction['reviewed_on']+': '+correction['reason']+' Supporting source: '+correction['source_url']
   for key,item in [('locations',location),('evidence',evidence)]:
    existing=next((i for i,x in enumerate(data[key]) if x['id']==item['id']),None)
    if existing is None:data[key].append(item)
    else:data[key][existing]=item
+ mark_missing(data,set(licenses),snapshot['retrieved_on'])
  apply_contact_reviews(data)
  return len(rows)
+
+def mark_missing(data,current,checked_on):
+ # A store that drops off the state map keeps its record and history; it leaves the finder until it returns.
+ evidence={e['id']:e for e in data['evidence']}
+ for l in data['locations']:
+  if l['state']!='OH' or not l.get('license') or l['license']['number'] in current:continue
+  snap=[evidence[e] for e in l['evidence_ids'] if e in evidence and evidence[e]['claim']=='government-location-snapshot']
+  if not snap:continue
+  l['source_listing']={'status':'not-in-latest-snapshot','last_seen_on':snap[0]['recorded_on'],'checked_on':checked_on}
 
 def apply_contact_reviews(data):
  if not CONTACTS.exists():return

@@ -2,16 +2,19 @@
 import sys,json,copy
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from import_locations import import_snapshot,SOURCE
+from import_locations import import_snapshot,normalize_row,SOURCE
 from directory_data import load_directory
 snapshot=json.loads(SOURCE.read_text());data=load_directory();before=copy.deepcopy(data)
-assert import_snapshot(data,snapshot)==230
+# Counts follow the committed state-map snapshot, which refresh_ohio_locations.py replaces.
+rows=[normalize_row(f["attributes"]) for f in snapshot["response"]["features"]];N=len(rows)
+assert import_snapshot(data,snapshot)==N
 assert data==before,'Repeated import must preserve the canonical tree'
 # Snapshot assertions concern Ohio dispensaries, not other states' service offices.
-locations=[l for l in data['locations'] if l['state']=='OH'];assert len(locations)==230
+locations=[l for l in data['locations'] if l['state']=='OH' and not l.get('source_listing')];assert len(locations)==N
 assert all(l['license']['status']=='unknown' for l in locations)
-assert sum('latitude' not in l for l in locations)==4
-assert sum(bool(l.get('snapshot_phone')) for l in locations)==228
+assert sum('latitude' not in l for l in locations)==sum(not(isinstance(r['user_lat'],(int,float)) and isinstance(r['user_lon'],(int,float)) and 38<=r['user_lat']<=43 and -85<=r['user_lon']<=-80) for r in rows)
+assert sum(bool(l.get('snapshot_phone')) for l in locations)==sum((lambda d:len(d)==10 or (len(d)==11 and d[0]=='1'))(__import__('re').sub(r'\D','',str(r.get('user_phone') or ''))) for r in rows)
+assert sum(bool(l.get('snapshot_hours')) for l in locations)==sum(bool(str(r.get('hours') or '').strip()) for r in rows)
 assert sum(bool(l.get('contact')) for l in locations)==20
 assert all(l['license']['kind']=='dual-use' for l in locations)
 by_license={l['license']['number']:l for l in locations}
@@ -36,10 +39,14 @@ for change in ['truncated','duplicate','county','city','zip','changed-correction
  try:import_snapshot(copy.deepcopy(data),bad)
  except ValueError:pass
  else:raise AssertionError(change)
+gone=copy.deepcopy(snapshot);gone['retrieved_on']='2099-01-01';drop=next(f for f in gone['response']['features'] if f['attributes']['user_licen']=='CCD000072-00');gone['response']['features'].remove(drop)
+kept=copy.deepcopy(data);import_snapshot(kept,gone);was=next(l for l in kept['locations'] if l.get('license',{}).get('number')=='CCD000072-00')
+assert was['source_listing']['status']=='not-in-latest-snapshot' and was['source_listing']['checked_on']=='2099-01-01','A store missing from the state map keeps its record, flagged'
+import_snapshot(kept,snapshot);assert not next(l for l in kept['locations'] if l.get('license',{}).get('number')=='CCD000072-00').get('source_listing'),'A store back on the map loses the flag'
 from validate_foundation import validate
 bad=copy.deepcopy(data);next(l for l in bad['locations'] if l.get('contact'))['contact']['phone']='999-999-9999'
 assert any('matching location-contact evidence' in e for e in validate(bad))
-print('PASS location snapshot: stable import, 230 unique licenses, 228 snapshot phones, 20 reviewed contacts, corrected address and incomplete-feed rejection')
+print(f'PASS location snapshot: stable import, {N} unique licenses, snapshot phones and hours, 20 reviewed contacts, corrected address and incomplete-feed rejection')
 
 assert sum(bool(l.get("contact",{}).get("menu_links")) for l in data["locations"])==15
 bad=copy.deepcopy(data);next(l for l in bad["locations"] if l.get("contact",{}).get("menu_links"))["contact"]["menu_links"][0]["url"]="https://example.org/wrong-store"

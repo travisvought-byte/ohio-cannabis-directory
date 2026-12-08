@@ -5,7 +5,7 @@ from public_data import externalize
 OUT=ROOT/'locations.html'
 def build_page(data):
  # Referral offices are not dispensaries. Offer only states with licensed or regulator-listed location records.
- listed=lambda l:bool(l.get('license',{}).get('number') or l.get('regulator_listing'))
+ listed=lambda l:bool(l.get('license',{}).get('number') or l.get('regulator_listing')) and not l.get('source_listing')
  location_states={l['state'] for l in data['locations'] if listed(l)}
  states=[s for s in data['states'] if s['publication_status'] in ('live','pilot') and s['code'] in location_states]
  codes={s['code'] for s in states};evidence={e['id']:e for e in data['evidence']}
