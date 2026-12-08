@@ -16,7 +16,7 @@ As of 2026-11-24. Standard version 1.0.0: [STATE_COMPLETION_STANDARD.md](STATE_C
 
 | Pathway | Earned | Measures | Next level needs |
 | --- | --- | --- | --- |
-| dispensaries | broad | regulator listed locations: 230; regulator count: 233; regulator count as of: 2026-11-04; share: 0.987; location source age days: 45 | — |
+| dispensaries | broad | regulator listed locations: 233; regulator count: 233; regulator count as of: 2026-11-04; share: 1.0; location source age days: 45 | — |
 | seeds | partial | services: 18; with fulfillment recorded: 16 | Broad needs a documented denominator; none exists for seed sellers |
 | records | broad | services: 8; statewide routes: 3; counties with specific help: 50; counties: 88; county share: 0.568 | — |
 | rules | broad | core topics covered: 7; core topics: 7; missing topics:  | — |

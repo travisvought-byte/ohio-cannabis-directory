@@ -48,11 +48,20 @@ def import_snapshot(data,snapshot):
   if correction:evidence['limitations']+=' Field correction reviewed '+correction['reviewed_on']+': '+correction['reason']+' Supporting source: '+correction['source_url']
   for key,item in [('locations',location),('evidence',evidence)]:
    existing=next((i for i,x in enumerate(data[key]) if x['id']==item['id']),None)
-   if existing is None:data[key].append(item)
+   if existing is None:insert_with_kin(data[key],item)
    else:data[key][existing]=item
  mark_missing(data,set(licenses),snapshot['retrieved_on'])
  apply_contact_reviews(data)
  return len(rows)
+
+def insert_with_kin(items,item):
+ # A new store's records go right after the last record of the same kind (an Ohio location after the
+ # Ohio locations, a snapshot claim after the snapshot claims), so the New York and Pennsylvania blocks
+ # their importers keep at the end of the file stay there and re-importing them changes nothing.
+ kin=lambda x:(x.get('claim'),x.get('id','').startswith('ev-oh')) if 'claim' in item else x.get('state')
+ last=max((i for i,x in enumerate(items) if kin(x)==kin(item)),default=None)
+ if last is None:items.append(item)
+ else:items.insert(last+1,item)
 
 def mark_missing(data,current,checked_on):
  # A store that drops off the state map keeps its record and history; it leaves the finder until it returns.
@@ -81,14 +90,14 @@ def apply_contact_reviews(data):
    menu_evidence={'id':menu_id,'subject_id':location['id'],'claim':'location-menu','value':' | '.join(link['url'] for link in review['menu_links']),'source_url':review['menu_source_url'],'source_kind':'provider','status':'source-reviewed','recorded_on':review['menu_reviewed_on'],'reviewed_on':review['menu_reviewed_on'],'recheck_on':review['recheck_on'],'limitations':'Menu links are published by the operator for this store. Destination prices, stock, ordering availability and customer eligibility are not verified by this directory.'}
    if menu_id not in location['evidence_ids']:location['evidence_ids'].append(menu_id)
    previous=next((i for i,x in enumerate(data['evidence']) if x['id']==menu_id),None)
-   if previous is None:data['evidence'].append(menu_evidence)
+   if previous is None:insert_with_kin(data['evidence'],menu_evidence)
    else:data['evidence'][previous]=menu_evidence
   eid=stable('ev-',location['id']+':store-contact')
   evidence={'id':eid,'subject_id':location['id'],'claim':'location-contact','value':review['public_name']+'; '+review['website']+'; '+review['phone']+'; directory listing '+review['directory_organization_id'],
             'source_url':review['source_url'],'source_kind':'provider','status':'source-reviewed','recorded_on':review['reviewed_on'],'reviewed_on':review['reviewed_on'],'recheck_on':review['recheck_on'],'limitations':review['limitations']}
   if eid not in location['evidence_ids']:location['evidence_ids'].append(eid)
   existing=next((i for i,x in enumerate(data['evidence']) if x['id']==eid),None)
-  if existing is None:data['evidence'].append(evidence)
+  if existing is None:insert_with_kin(data['evidence'],evidence)
   else:data['evidence'][existing]=evidence
 def main():
  data=json.loads((ROOT/'data/directory.json').read_text());count=import_snapshot(data,json.loads(SOURCE.read_text()))
