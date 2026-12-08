@@ -63,6 +63,14 @@ class Normalize(unittest.TestCase):
         self.assertEqual(title_if_shouting('PETER VASALLO III'), 'Peter Vasallo III')
         self.assertEqual(title_if_shouting('1200 US-46 W'), '1200 US-46 W')
 
+    def test_a_name_that_starts_with_a_number_is_not_a_street(self):
+        out, _ = normalize.normalize_licensee(row('R-1', name='295 Dispensary'), SOURCE)
+        self.assertEqual((out['name'], out['licensee']), ('295 Dispensary', '295 Dispensary LLC'))
+        r = row('R-2', name='1525 Nelson Rd')
+        r['Licensee'] = 'Nelson Farms LLC'
+        out, _ = normalize.normalize_licensee(r, SOURCE)
+        self.assertEqual(out['name'], 'Nelson Farms LLC')
+
     def test_squarespace_captcha_settings_is_not_a_bot_check(self):
         from pipeline.fetch import bot_check
         self.assertFalse(bot_check('{"captchasettings":{"enabledfordonations":false}}'))
@@ -162,6 +170,20 @@ class Ledger(unittest.TestCase):
         ledger.fold(led, snap, rows)
         self.assertEqual(len(led['records']), 1)
         self.assertTrue(led['records'][0]['id'].startswith('us-co-x'))
+
+    def test_names_sharing_a_town_keep_their_own_records(self):
+        # Montana lists only the town, so "Bloom" and "Bloom West" share an address; a loose name
+        # match must not let one take the other's record on a rerun.
+        led = self.fresh()
+        snap, rows = pull([row('', name='Bloom West')], '2026-01-01')
+        ledger.fold(led, snap, rows)
+        both = [row('', name='Bloom'), row('', name='Bloom West')]
+        snap, rows = pull(both, '2026-01-08')
+        self.assertEqual(ledger.fold(led, snap, rows), {'added': 1, 'unchanged': 1})
+        names = {r['id']: r['name'] for r in led['records']}
+        snap, rows = pull(both, '2026-01-15')
+        self.assertEqual(ledger.fold(led, snap, rows), {'unchanged': 2})
+        self.assertEqual({r['id']: r['name'] for r in led['records']}, names)
 
     def test_a_pull_that_suddenly_shrinks_is_held_back(self):
         led = self.fresh()

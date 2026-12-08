@@ -25,7 +25,7 @@ from collections import Counter
 
 from pipeline.common import (EVIDENCE_LEVELS, FETCH_LOG, FIELDS, LICENSEE_FIELDS, NORMALIZED, PERSONAL_COLUMN, PRIVATE,
                              PRIVATE_FIELDS, RAW, SNAPSHOTS, category_of, clean, is_active, licensee_id, load_json, phone,
-                             registry, save_json, title_if_shouting, today, website, zip5, categories_of)
+                             norm_key, registry, save_json, title_if_shouting, today, website, zip5, categories_of)
 
 
 def _key(col):
@@ -190,11 +190,25 @@ def normalize_row(row, mapping, state, fields=FIELDS):
         out['state'] = state_code(out['state']) or state
     elif out.get('state'):
         out['state'] = out['state'].upper()
-    if out.get('licensee') and (not out.get('name') or re.match(r'^\d+\s', out['name'])):
+    if out.get('licensee') and (not out.get('name') or street_like(out['name'], out)):
         out['name'] = out.pop('licensee')  # some lists put the street in the trade-name column
     if out.get('address'):  # "Portland Or 97214" after title-casing -> "Portland, OR 97214"
         out['address'] = re.sub(r',?\s+%s\s+(\d{5})' % re.escape(state.title()), r', %s \1' % state, out['address'])
     return out
+
+
+STREET_WORD = re.compile(r'\b(st|street|ave|avenue|rd|road|blvd|boulevard|dr|drive|ln|lane|way|hwy|highway|pike|'
+                         r'pkwy|parkway|ct|court|pl|place|cir|circle|ter|terrace|trl|trail|route|rte|suite|ste)\b\.?',
+                         re.I)
+
+
+def street_like(name, row):
+    """A trade-name column that holds a street ("1525 Nelson Rd"), not a name that starts with a
+    number ("295 Dispensary", "1819 Labs, LLC")."""
+    if not re.match(r'^\d+[a-z]?(-\d+)?\s', name, re.I):
+        return False
+    key = norm_key(name)
+    return bool(STREET_WORD.search(name)) or key in {norm_key(row.get('street')), norm_key((row.get('address') or '').split(',')[0])}
 
 
 INTERNAL_COLUMN = re.compile(r'^(_?lat|_?lon|objectid|object_id|fid|shape.*|globalid|geometry|x|y|:@?.*|_.*)$', re.I)

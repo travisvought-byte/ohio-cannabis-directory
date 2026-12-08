@@ -184,10 +184,14 @@ def fold(ledger, snap, rows):
             by_addr[addr_key(r)].append(r)
     counts = Counter()
     seen = set()
-    for u in units(rows):
+    pull = [(u, compose(u['row'], sid, on)) for u in units(rows)]
+    # Names this pull lists at each address without a license number. A loose name match may not
+    # take a record whose own name is still listed there (Montana lists only the town, and one town
+    # can hold "Bloom" and "Bloom Billings Heights").
+    listed = {(u['addr'], norm_key(n.get('name')), n['category']) for u, n in pull if not u['number'] and u['addr']}
+    for u, new in pull:
         row, a = u['row'], u['addr']
         counts['duplicates_merged'] += u['dupes']
-        new = compose(row, sid, on)
         match = None
         if u['number']:
             cands = [m for m in by_lic.get(norm_key(u['number']), []) if m['id'] not in seen]
@@ -197,8 +201,12 @@ def fold(ledger, snap, rows):
             base = licensee_id(code, u['number'])
         else:
             if a:
-                match = next((m for m in by_addr.get(a, []) if m['id'] not in seen and not number_of(m)
-                              and m['category'] == new['category'] and name_match(m, new)), None)
+                cands = [m for m in by_addr.get(a, []) if m['id'] not in seen and not number_of(m)
+                         and m['category'] == new['category']]
+                match = next((m for m in cands if norm_key(m.get('name')) == norm_key(new.get('name'))), None)
+                if match is None:
+                    match = next((m for m in cands if name_match(m, new)
+                                  and (a, norm_key(m.get('name')), m['category']) not in listed), None)
             base = licensee_id(code, None, row.get('name'), row.get('street') or row.get('address'), row.get('zip'))
         if match is None:
             rid = base
