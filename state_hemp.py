@@ -98,6 +98,8 @@ def state_section(nat, code, name):
                    f'<p class="muted">Sources: {source_links(nat, row)} · checked {esc(nat.long_date(row["checked"]))}. '
                    'A plain-language summary, not legal advice: check with the state agency before buying or selling.</p>')
     out.append(federal_line(nat, data, place))
+    import hemp_science  # the state's hemp research and education programs (owner direction, December 8, 2026)
+    out.append(hemp_science.state_line(nat, code, place))
     out.append('<p><a href="hemp.html#state-rules">Compare hemp THC rules in every state</a></p></section>')
     return ''.join(out)
 

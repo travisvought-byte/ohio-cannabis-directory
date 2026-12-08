@@ -139,7 +139,7 @@ def page(nat, landing, perm, knowledge_sources=None):
                 f'<ul class="hstates" aria-label="State pages">{states}</ul>')
     body.append(state_hemp.table(nat, perm))
 
-    body.append('<p>More: <a href="learn.html">Cannabis 101</a> · <a href="law-adult-use.html">where adult use is legal</a> · '
+    body.append('<p>More: <a href="hemp-science.html">non-intoxicating hemp and cannabinoids, and who researches them</a> · <a href="learn.html">Cannabis 101</a> · <a href="law-adult-use.html">where adult use is legal</a> · '
                 '<a href="medical.html">medical cards</a> · <a href="help.html">national help</a></p>')
     body.append(f'<p class="muted">Checked {esc(nat.long_date(d["as_of"]))} against the statute, the enrolled bill and federal agency pages. '
                 'Congress can change these dates again. Not legal advice.</p>')

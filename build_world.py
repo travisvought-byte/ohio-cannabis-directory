@@ -512,7 +512,7 @@ def learn_page():
             body.append(puffin.nose_test_box())
     if not any(s['id'] == 'labels' for s in secs):
         body.append(puffin.nose_test_box())
-    body.append('<p>More: <a href="hemp.html">federal hemp rules: what changes December 11, 2026</a> · <a href="hash-myths.html">hash myths, busted</a> · <a href="budtender-guide.html">budtender training guide</a> · <a href="heritage.html">where weed comes from</a> · <a href="https://travisvought.com/truth/">truth in a field of lies (video)</a> · <a href="world.html">laws around the world</a> · '
+    body.append('<p>More: <a href="hemp.html">federal hemp rules: what changes December 11, 2026</a> · <a href="hemp-science.html">non-intoxicating hemp and cannabinoids: CBD, CBG, raw THCA and research programs</a> · <a href="hash-myths.html">hash myths, busted</a> · <a href="budtender-guide.html">budtender training guide</a> · <a href="heritage.html">where weed comes from</a> · <a href="https://travisvought.com/truth/">truth in a field of lies (video)</a> · <a href="world.html">laws around the world</a> · '
                 '<a href="https://ohioweed.org/knowledge.html">the Ohio guide, with Ohio\'s hemp rules</a></p>')
     body.append('<h2 id="sources">Sources</h2><ol class="sources">' + ''.join(
         f'<li id="ksource-{n}"><a href="{nat.esc(srcs[sid]["url"])}" target="_blank" rel="noopener">{nat.esc(srcs[sid]["title"])}</a></li>'
