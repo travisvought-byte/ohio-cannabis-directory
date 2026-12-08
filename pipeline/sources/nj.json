@@ -1,0 +1,297 @@
+{
+ "state": "NJ",
+ "sources": [
+  {
+   "id": "us-nj-crc-dispensaries",
+   "jurisdiction": "NJ",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "New Jersey Cannabis Regulatory Commission (CRC), on the State of New Jersey open data portal",
+   "title": "New Jersey Cannabis Dispensary List (data.nj.gov open data)",
+   "landing_url": "https://data.nj.gov/Reference-Data/New-Jersey-Cannabis-Dispensary-List/p3ry-ipie",
+   "fetch": {
+    "method": "socrata",
+    "url": "https://data.nj.gov/resource/p3ry-ipie.json",
+    "page_size": 5000,
+    "params": {
+     "$select": "*, address.description AS address_text",
+     "$order": ":id"
+    }
+   },
+   "category": "dispensary",
+   "map": {
+    "name": "name",
+    "street": {
+     "column": "address_text",
+     "regex": "^\\s*(.+?)\\s*,\\s*[^,]+?\\s*,\\s*NJ\\b[^,]*,\\s*USA\\s*$"
+    },
+    "city": {
+     "column": "address_text",
+     "regex": ",\\s*([^,]+?)\\s*,\\s*NJ\\b[^,]*,\\s*USA\\s*$"
+    },
+    "zip": {
+     "column": "address_text",
+     "regex": "\\bNJ\\s+(\\d{5})"
+    },
+    "phone": "phone_number",
+    "website": "website",
+    "license_type": "type",
+    "lat": "latitude",
+    "lon": "longitude"
+   },
+   "drop_columns": [
+    "address"
+   ],
+   "list_is_active_only": true,
+   "count_columns": [
+    "type"
+   ],
+   "kept_rule": "Every dispensary on the CRC's New Jersey Cannabis Dispensary List on data.nj.gov, recreational and medicinal.",
+   "label": "dispensaries New Jersey's Cannabis Regulatory Commission lists on the state open data portal",
+   "evidence_level": "official-portal",
+   "cadence_days": 7,
+   "limitations": "A dated copy of the state's dispensary list, not a live license verification. It lists open storefronts only: no license numbers, licensee entities, statuses or expiration dates, and no cultivators, manufacturers, wholesalers, distributors, delivery services or labs (those come from the CRC's permitted-business pages). The address column is a link: its text, which agrees with the coordinates the list gives, is kept as street, city and ZIP; the Google Maps link behind it is left out because for about 150 rows it points at a neighboring row's address."
+  },
+  {
+   "id": "us-nj-crc-permitted-medicinal",
+   "jurisdiction": "NJ",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "New Jersey Cannabis Regulatory Commission (CRC)",
+   "title": "Permitted & Licensed Cannabis Businesses: Medicinal Cannabis Businesses table",
+   "landing_url": "https://www.nj.gov/cannabis/businesses/permitted/",
+   "fetch": {
+    "method": "html",
+    "url": "https://www.nj.gov/cannabis/businesses/permitted/"
+   },
+   "parse": {
+    "header": 0,
+    "match": "Medicinal Cannabis Businesses"
+   },
+   "keep": [
+    {
+     "column": "Medicinal Cannabis Businesses",
+     "match": "\\S"
+    },
+    {
+     "column": "Business Types",
+     "match": "^\\s*(retailer|dispensing)(\\s*,\\s*consumption area)?\\s*$",
+     "not": true
+    }
+   ],
+   "map": {
+    "name": "Medicinal Cannabis Businesses",
+    "license_type": {
+     "template": "Medicinal: {Business Types}"
+    },
+    "address": "Locations",
+    "city": {
+     "column": "Locations",
+     "regex": "^([^,]+)$"
+    },
+    "status": {
+     "column": "Expiration Year",
+     "regex": "^([A-Za-z].*)$"
+    },
+    "expires": {
+     "column": "Expiration Year",
+     "regex": "^(\\d{4})$"
+    }
+   },
+   "category_rules": [
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "wholesal|distribut",
+     "distribution"
+    ],
+    [
+     "deliver",
+     "delivery"
+    ],
+    [
+     "retail|dispens",
+     "dispensary"
+    ]
+   ],
+   "list_is_active_only": true,
+   "count_columns": [
+    "Business Types",
+    "Expiration Year"
+   ],
+   "kept_rule": "Every medicinal cannabis business on the CRC's list of active permits that cultivates or manufactures (alone or with dispensing). Dispensing-only permits are left out here because each of their stores is already on the CRC's dispensary list with a street address.",
+   "label": "medicinal cannabis businesses New Jersey's Cannabis Regulatory Commission lists as permitted",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the CRC's web table, not a live license verification. The table gives the business name, its permit types, the town(s) where it operates and the permit's expiration year; it has no license numbers, street addresses or licensee entities, so these records carry the towns as their address and get no map pin. Permit numbers and addresses are in the per-business permit PDFs linked from each name, which are not downloaded. Dispensing-only permits are not repeated here; their stores come from the dispensary list."
+  },
+  {
+   "id": "us-nj-crc-permitted-personal-use",
+   "jurisdiction": "NJ",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "New Jersey Cannabis Regulatory Commission (CRC)",
+   "title": "Permitted & Licensed Cannabis Businesses: Personal-Use Cannabis Businesses table",
+   "landing_url": "https://www.nj.gov/cannabis/businesses/permitted/",
+   "fetch": {
+    "method": "html",
+    "url": "https://www.nj.gov/cannabis/businesses/permitted/"
+   },
+   "parse": {
+    "header": 0,
+    "match": "Personal.{0,3}Use Cannabis Businesses"
+   },
+   "keep": [
+    {
+     "column": "Personal -Use Cannabis Businesses",
+     "match": "\\S"
+    },
+    {
+     "column": "Business Types",
+     "match": "^\\s*(retailer|dispensing)(\\s*,\\s*consumption area)?\\s*$",
+     "not": true
+    }
+   ],
+   "map": {
+    "name": "Personal -Use Cannabis Businesses",
+    "license_type": {
+     "template": "Personal-use: {Business Types}"
+    },
+    "address": "Locations",
+    "city": {
+     "column": "Locations",
+     "regex": "^([^,]+)$"
+    },
+    "status": {
+     "column": "Expiration Year",
+     "regex": "^([A-Za-z].*)$"
+    },
+    "expires": {
+     "column": "Expiration Year",
+     "regex": "^(\\d{4})$"
+    }
+   },
+   "category_rules": [
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "wholesal|distribut",
+     "distribution"
+    ],
+    [
+     "deliver",
+     "delivery"
+    ],
+    [
+     "retail|dispens",
+     "dispensary"
+    ]
+   ],
+   "list_is_active_only": true,
+   "count_columns": [
+    "Business Types",
+    "Expiration Year"
+   ],
+   "kept_rule": "Every personal-use (adult-use) cannabis business on the CRC's list of active permits and licenses except retail-only ones: cultivators, manufacturers, wholesalers, distributors, delivery services, and retailers that also cultivate or manufacture. Retail-only licenses (Retailer, or Retailer with a Consumption Area) are left out here because their stores are on the CRC's dispensary list with street addresses. A row the CRC marks INACTIVE is kept as inactive.",
+   "label": "personal-use cannabis businesses New Jersey's Cannabis Regulatory Commission lists as permitted",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the CRC's web table, not a live license verification. The table gives the business name, its license types, the town(s) where it operates and the expiration year; it has no license numbers, street addresses or licensee entities, so these records carry the towns as their address and get no map pin. License numbers and addresses are in the per-business license PDFs linked from each name, which are not downloaded. Retail-only licenses are left out to avoid listing each store twice; comparing names, about 50 to 65 of the 367 retail-only permits on 2026-12-08 do not appear on the CRC's dispensary list (for example stores not yet open or listed under another trade name), so they are not in this ledger yet. When a medicinal permit and a personal-use license share a name, category and first-listed town, the ledger keeps one record citing both lists. Conditional license awards (on the CRC's license-awardees page) are not included."
+  },
+  {
+   "id": "us-nj-crc-testing-labs",
+   "jurisdiction": "NJ",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "New Jersey Cannabis Regulatory Commission (CRC)",
+   "title": "Testing Laboratories: Active Cannabis Testing Laboratory Permits",
+   "landing_url": "https://www.nj.gov/cannabis/businesses/compliance-investigations/testing-labs/",
+   "fetch": {
+    "method": "html",
+    "url": "https://www.nj.gov/cannabis/businesses/compliance-investigations/testing-labs/"
+   },
+   "parse": {
+    "header": 0,
+    "match": "Testing Laboratories"
+   },
+   "keep": [
+    {
+     "column": "Testing Laboratories",
+     "match": "\\S"
+    }
+   ],
+   "category": "testing-lab",
+   "map": {
+    "name": "Testing Laboratories",
+    "street": {
+     "column": "Address",
+     "regex": "^([^,]+)"
+    },
+    "street2": {
+     "column": "Address",
+     "regex": "^[^,]+,\\s*(.+?)\\s*,\\s*[^,]+$"
+    },
+    "city": {
+     "column": "Address",
+     "regex": ",\\s*([^,]+?)\\s*$"
+    },
+    "license_type": {
+     "const": "Cannabis testing laboratory"
+    },
+    "expires": {
+     "column": "Expiration Year",
+     "regex": "^(\\d{4})$"
+    }
+   },
+   "list_is_active_only": true,
+   "count_columns": [
+    "Expiration Year"
+   ],
+   "kept_rule": "Every laboratory in the CRC's table of active cannabis testing laboratory permits (blank rows in the table are skipped).",
+   "label": "testing laboratories New Jersey's Cannabis Regulatory Commission licenses",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the CRC's web table, not a live license verification. The table gives the laboratory name, street address and town (no ZIP) and the permit's expiration year; license numbers are in the per-lab license PDFs, which are not downloaded. Addresses are kept as published (for example 'Parsipanny')."
+  },
+  {
+   "id": "us-nj-crc-practitioners",
+   "jurisdiction": "NJ",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "publisher": "New Jersey Cannabis Regulatory Commission (CRC)",
+   "title": "Medicinal Cannabis Program healthcare provider directory (Find a Healthcare Practitioner)",
+   "landing_url": "https://www.nj.gov/cannabis/medicinalcannabis/find-provider/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://njmcp.crc.nj.gov/web/#/home/findDoctor"
+   },
+   "category": "medical-doctor",
+   "map": {
+    "name": "name"
+   },
+   "kept_rule": "Not mined: the list could not be opened.",
+   "label": "healthcare practitioners registered with New Jersey's Medicinal Cannabis Program",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "queue_note": "Blocked on 2026-12-08: the CRC's find-provider page frames healthapps.nj.gov/mmp/findadoctor.aspx, which forwards to the search app at https://njmcp.crc.nj.gov/web/; that host answered HTTP 403 with an Imperva (Incapsula) 'Request unsuccessful' page. It is also a search application, not a published list. Not retried by any other route. The map is a placeholder: the list's column names are unknown until a person can open it.",
+   "limitations": "Not retrieved (blocked)."
+  }
+ ]
+}
