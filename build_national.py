@@ -1026,7 +1026,7 @@ def shell(title, description, body, name, place, hero='', ld=None, css=''):
             f'<p class="foot-reuse"><strong>Free and open source.</strong> Anyone may copy what’s on this site for their own site or group, and Travis will help you set it up: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'
             '<p>Summaries of the cited sources, each with the date it was checked. Not legal advice. A missing answer means not yet reviewed, '
             'never that something is prohibited. Free to use under CC BY 4.0. Created and maintained by Travis Vought, shared in support of Veteran Home Guardians. '
-            f'Giving Tuesday is December 1: <a href="{GIVING_TUESDAY}">give to Veteran Home Guardians</a>.</p></div></footer>')
+            f'<a href="{GIVING_TUESDAY}">Give to Veteran Home Guardians</a>.</p></div></footer>')
     from a11y import finish  # a skip link and less motion when the visitor's device asks
     return finish(''.join(head) + top + hero + '<main>' + body + '</main>' + foot + '<script src="../assets/analytics.js" defer></script></body></html>\n')
 
