@@ -1,0 +1,177 @@
+{
+ "state": "UT",
+ "sources": [
+  {
+   "id": "us-ut-udaf-pharmacies",
+   "jurisdiction": "UT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Utah Department of Agriculture and Food (UDAF), Center for Medical Cannabis",
+   "title": "Find a pharmacy: medical cannabis pharmacy locations and home delivery services",
+   "landing_url": "https://medicalcannabis.utah.gov/pharmacy-locations/",
+   "fetch": {
+    "method": "adapter",
+    "module": "ut",
+    "kind": "pharmacies",
+    "ext": "json",
+    "url": "https://medicalcannabis.utah.gov/pharmacy-locations/"
+   },
+   "map": {
+    "name": "Pharmacy Name",
+    "address": "Address",
+    "street": {"column": "Address", "regex": "^([^,]+)"},
+    "street2": {"column": "Address", "regex": "^[^,]+,\\s*((?i:suite|ste|unit)\\b[^,]*),"},
+    "city": {"column": "Address", "regex": "([^,]+),(?:\\s*UT)?,?\\s*\\d{5}\\d*\\s*$"},
+    "zip": {"column": "Address", "regex": "(\\d{5})\\d*\\s*$"},
+    "county": "County",
+    "phone": "Phone number",
+    "website": "Website",
+    "license_type": {"const": "Medical cannabis pharmacy"}
+   },
+   "drop_columns": [
+    "Email"
+   ],
+   "list_is_active_only": true,
+   "category_from": [
+    "Listed under"
+   ],
+   "category_rules": [
+    ["pharmacy", "dispensary"],
+    ["home delivery", "delivery"]
+   ],
+   "count_columns": [
+    "County",
+    "Listed under",
+    "Delivery"
+   ],
+   "kept_rule": "Every pharmacy on the Center for Medical Cannabis's Find a pharmacy page (its pharmacy locations table), with the home delivery details the same page gives for the pharmacies that deliver. A pharmacy missing from a later pull is kept as inactive.",
+   "label": "medical cannabis pharmacies Utah's Center for Medical Cannabis lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the Find a pharmacy page, not a live license verification. The page gives no license numbers, license dates or status, so every listed pharmacy is treated as licensed and active, and each record's ID comes from its name and address. UDAF's Medical Cannabis Pharmacy Information page (https://ag.utah.gov/specialized-products/medical-cannabis/medical-cannabis-pharmacy-information/) says there are 15 pharmacy licenses; the Find a pharmacy page lists 16 locations, and neither page says which locations share a license. The address is published as one line and kept as published in 'address'; street, suite, city and ZIP are split from it (one line, 'The Forest', prints its ZIP as 84107484; its ZIP is read as 84107). The page's second table, 'Home delivery services', lists pharmacies that deliver: those pharmacies are also filed under Delivery, with the table's Delivery note ('Delivery'), the counties it lists ('Delivery counties') and its link when it differs from the pharmacy's ('Delivery website'). These are pharmacies delivering under their pharmacy license; courier companies, which UDAF licenses separately, are not listed on the page. The pharmacy email addresses are hidden on the page by Cloudflare's email obfuscation and are not read."
+  },
+  {
+   "id": "us-ut-udaf-medical-providers",
+   "jurisdiction": "UT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Utah Department of Agriculture and Food (UDAF), Center for Medical Cannabis",
+   "title": "Find a provider: recommending medical providers (RMP Published List)",
+   "landing_url": "https://medicalcannabis.utah.gov/find-a-provider/",
+   "fetch": {
+    "method": "adapter",
+    "module": "ut",
+    "kind": "providers",
+    "ext": "json",
+    "url": "https://medicalcannabis.utah.gov/find-a-provider/"
+   },
+   "map": {
+    "name": "Provider",
+    "street": {"column": "Address", "regex": "^(\\d.*)$"},
+    "city": "City",
+    "zip": "Zip code",
+    "phone": "Phone",
+    "website": "Website",
+    "license_type": {"template": "Recommending medical provider ({Type of provider})"}
+   },
+   "drop_columns": [
+    "First name",
+    "Last name",
+    "Email",
+    "Gender"
+   ],
+   "category": "medical-doctor",
+   "list_is_active_only": true,
+   "count_columns": [
+    "Type of provider",
+    "Accepts insurance",
+    "Accepts minors"
+   ],
+   "kept_rule": "Every recommending medical provider on the Center for Medical Cannabis's Find a provider list (providers who chose to have their information posted) who is listed at a street address. A provider missing from a later pull is kept as inactive.",
+   "label": "recommending medical providers Utah's Center for Medical Cannabis lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the Find a provider page, not a live registration check. The page says the list holds only providers who want their information posted publicly, that the information is self-reported and not vetted by the state, and that it is not a complete list of recommending medical providers. It gives no registration or license numbers, so each record's ID comes from the provider's name and street address. Providers listed with no street address ('Call to schedule', 'Telehealth', a P.O. box, a service area) are not filed, because the pipeline files a record only with a license number or a street address. When the page lists one provider twice at the same address, the rows are one record and the ledger keeps one row's fees. Fees ('Initial card average fee', 'Renewal card average fee') are the provider's self-reported averages in dollars, as published. The provider's gender and email, which the page also shows, are not copied (the emails are hidden by Cloudflare's email obfuscation in any case)."
+  },
+  {
+   "id": "us-ut-udaf-cultivators",
+   "jurisdiction": "UT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Utah Department of Agriculture and Food (UDAF), Medical Cannabis Program",
+   "title": "Medical Cannabis Cultivators (selected cultivators listed by county)",
+   "landing_url": "https://ag.utah.gov/specialized-products/medical-cannabis/medical-cannabis-cultivators/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://ag.utah.gov/specialized-products/medical-cannabis/medical-cannabis-cultivators/"
+   },
+   "map": {
+    "name": "Facility",
+    "county": "County",
+    "license_type": {"const": "Medical cannabis cultivation facility"}
+   },
+   "category": "cultivator",
+   "list_is_active_only": true,
+   "queue_note": "Checked 2026-12-08 (HTTP 200). UDAF says it selected eight companies as medical cannabis cultivators and lists them by county as a bulleted list (not a table): Box Elder (Riverside Farms, Standard Wellness Utah, True North of Utah), Davis (Wholesome Ag), Sanpete (Dragonfly Greenhouse, Location #1 and Location #2), Sevier (Zion Cultivars, Location #2), Tooele (Tryke Companies, Wholesome Ag), Utah (Zion Cultivars, Location #1), Weber (Beehive Gardens/Harvest of Utah, Standard Wellness, Location #2): 11 entries for 8 licenses. UDAF says it is limited in what it can disclose about cultivation facilities and gives no license number and no street address, and the pipeline files a record only with one of those, so it waits for a person to decide how name-and-county-only licensees should be shown (as with Maryland's conditional licensees). The map below is a placeholder.",
+   "kept_rule": "Not yet read: every cultivator UDAF lists, once name-and-county-only records can be filed.",
+   "label": "medical cannabis cultivators the Utah Department of Agriculture and Food lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Names and counties only; no license number, dates or street address."
+  },
+  {
+   "id": "us-ut-udaf-processors",
+   "jurisdiction": "UT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Utah Department of Agriculture and Food (UDAF), Medical Cannabis Program",
+   "title": "Medical Cannabis Processors (current processors listed by county)",
+   "landing_url": "https://ag.utah.gov/specialized-products/medical-cannabis/medical-cannabis-processors/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://ag.utah.gov/specialized-products/medical-cannabis/medical-cannabis-processors/"
+   },
+   "map": {
+    "name": "Facility",
+    "county": "County",
+    "license_type": {"const": "Cannabis processing facility"}
+   },
+   "category": "processor",
+   "queue_note": "Checked 2026-12-08 (HTTP 200). UDAF says there are fifteen Tier 1 processors, one Tier 2 processor and one Tier 1 processor with an 'intent to license', and lists them by county as a bulleted list (not a table): Box Elder (Riverside Farm, Standard Wellness Utah, True North Organics), Davis (Curaleaf, Wholesome Goods), Salt Lake (Dragonfly Processing, Pure Plan, Wasatch Extraction, Zion Alchemy, Dancing Bees), Sanpete (Dragonfly Processing), Tooele (Tryke Companies, Wholesome Goods), Utah (Life Elevated, Pure UT), Wasatch (Boojum Med), Weber (Beehive Brand): 17 entries. The list does not say which entry is Tier 2 or which has only an intent to license, and gives no license number and no street address; the pipeline files a record only with a number or a street address, so it waits for a person to decide how name-and-county-only licensees should be shown. The map below is a placeholder.",
+   "kept_rule": "Not yet read: every processor UDAF lists, once name-and-county-only records can be filed.",
+   "label": "medical cannabis processors the Utah Department of Agriculture and Food lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Names and counties only; no license number, tier per entry, dates or street address."
+  },
+  {
+   "id": "us-ut-udaf-license-lookup",
+   "jurisdiction": "UT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "Utah Department of Agriculture and Food (UDAF)",
+   "title": "AIMS public license lookup (all UDAF license types, including cannabis testing laboratories and couriers)",
+   "landing_url": "https://ag.utah.gov/specialized-products/medical-cannabis/",
+   "fetch": {
+    "method": "manual",
+    "url": "https://agbusiness.utah.gov/s/publiclicense"
+   },
+   "map": {
+    "name": "Business Name",
+    "license_number": "License Number",
+    "license_type": "License Type"
+   },
+   "queue_note": "Checked 2026-12-08. UDAF's only published listing of cannabis testing laboratory, courier and other production-establishment licenses is its 'License Lookup, for all license types' on the Agricultural Information Management System (AIMS), a Salesforce Experience Cloud search app at agbusiness.utah.gov/s/publiclicense: a search form, not a downloadable list. Our request to it also failed TLS certificate verification ('unable to get local issuer certificate'), so it was not read and not worked around. UDAF's Medical Cannabis Testing and Medical Cannabis Laboratory License pages name no licensed laboratories, and Utah has no cannabis dataset on an open-data portal. Needs a downloadable list from UDAF; the map below is a placeholder.",
+   "kept_rule": "Not yet read: every UDAF cannabis license (laboratories, couriers, cultivation, processing, pharmacies) once a downloadable list exists.",
+   "label": "cannabis licenses the Utah Department of Agriculture and Food lists in its license lookup",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not mined: a search app only."
+  }
+ ]
+}

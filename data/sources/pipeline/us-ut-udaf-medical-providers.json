@@ -1,0 +1,44 @@
+{
+ "source_id": "us-ut-udaf-medical-providers",
+ "jurisdiction": "UT",
+ "topic": "licensees",
+ "publisher": "Utah Department of Agriculture and Food (UDAF), Center for Medical Cannabis",
+ "title": "Find a provider: recommending medical providers (RMP Published List)",
+ "label": "recommending medical providers Utah's Center for Medical Cannabis lists",
+ "landing_url": "https://medicalcannabis.utah.gov/find-a-provider/",
+ "download_url": "https://medicalcannabis.utah.gov/find-a-provider/",
+ "retrieved_on": "2026-12-08",
+ "sha256": "6c598efe97326c61745281a0b602ec9368337bd05dda33b824c958c578e1e880",
+ "evidence_level": "regulator-list",
+ "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+ "export_rows": 442,
+ "export_counts": {
+  "Type of provider": {
+   "APRN": 329,
+   "PA": 67,
+   "MD": 36,
+   "DO": 8,
+   "DPM": 2
+  },
+  "Accepts insurance": {
+   "No": 338,
+   "Yes": 104
+  },
+  "Accepts minors": {
+   "No": 403,
+   "Yes": 38,
+   "(blank)": 1
+  }
+ },
+ "kept_rule": "Every recommending medical provider on the Center for Medical Cannabis's Find a provider list (providers who chose to have their information posted) who is listed at a street address. A provider missing from a later pull is kept as inactive.",
+ "kept_rows": 425,
+ "dropped_incomplete_rows": 17,
+ "by_category": {
+  "medical-doctor": 425
+ },
+ "by_status": {
+  "(blank)": 425
+ },
+ "limitations": "A dated copy of the Find a provider page, not a live registration check. The page says the list holds only providers who want their information posted publicly, that the information is self-reported and not vetted by the state, and that it is not a complete list of recommending medical providers. It gives no registration or license numbers, so each record's ID comes from the provider's name and street address. Providers listed with no street address ('Call to schedule', 'Telehealth', a P.O. box, a service area) are not filed, because the pipeline files a record only with a license number or a street address. When the page lists one provider twice at the same address, the rows are one record and the ledger keeps one row's fees. Fees ('Initial card average fee', 'Renewal card average fee') are the provider's self-reported averages in dollars, as published. The provider's gender and email, which the page also shows, are not copied (the emails are hidden by Cloudflare's email obfuscation in any case).",
+ "rows_in": "data/licensees/UT.json"
+}
