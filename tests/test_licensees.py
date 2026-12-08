@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from pipeline import check_licensees, geocode, ledger, normalize  # noqa: E402
+from pipeline import check_licensees, common, geocode, ledger, normalize  # noqa: E402
 
 SOURCE = {
     'id': 'us-co-test', 'jurisdiction': 'CO', 'topic': 'licensees',
@@ -55,6 +55,7 @@ class Normalize(unittest.TestCase):
         self.assertEqual(normalize.iso_date('11-23-2026'), '2026-11-23')
         self.assertEqual(normalize.iso_date('1/5/2026'), '2026-01-05')
         self.assertEqual(normalize.iso_date('4/20/24'), '2024-04-20')
+        self.assertEqual(common.title_if_shouting('1200 US ROUTE 60'), '1200 US Route 60')
         r = row('R-1')
         r['State'] = 'Illinois'
         out, _ = normalize.normalize_licensee(r, dict(SOURCE, map=dict(SOURCE['map'], state='State')))

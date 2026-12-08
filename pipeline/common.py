@@ -162,8 +162,12 @@ def title_if_shouting(text):
         return text
     small = {'and', 'of', 'the', 'at', 'in', 'on', 'for', 'llc', 'inc', 'ltd', 'co', 'dba'}
     words = []
-    for i, w in enumerate(text.lower().split(' ')):
-        if w in ('llc', 'inc', 'ltd', 'lp', 'llp', 'pllc'):
+    parts = text.lower().split(' ')
+    for i, w in enumerate(parts):
+        nxt = parts[i + 1] if i + 1 < len(parts) else ''
+        if w in ('us', 'sr', 'cr') and (nxt[:1].isdigit() or nxt in ('route', 'rte', 'rt', 'hwy', 'highway')):
+            words.append(w.upper())  # US Route 60, SR 7, CR 12
+        elif w in ('llc', 'inc', 'ltd', 'lp', 'llp', 'pllc'):
             words.append(w.upper() if w != 'inc' else 'Inc')
         elif re.fullmatch(r'(n|s|e|w|ne|nw|se|sw|ii|iii|iv|vi|vii|viii)', w):
             words.append(w.upper())
