@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-23",
+ "as_of": "2026-12-08",
  "method": "Rank thin state and country pages, so the next mining batch goes where it matters most.\n\nReads the published data (nothing is fetched) and writes:\n  data/pipeline-coverage.json         machine-readable, one row per state and country\n  architecture/PIPELINE_COVERAGE.md   the same, readable, with the source queue\n\nA page is \"thin\" when it has a legal market but is missing what a visitor needs: a store\nlist from the regulator, a fresh copy of it, the official state link, answers to the\nshared law questions, or a patient guide where medical use is legal.\n\nPriority = market weight x gap points. Market weight: adult use 3, medical only 2,\nlimited or varies locally 1, not permitted 0 (a closed market has nothing to list).",
  "states": [
   {
@@ -9,33 +9,13 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "9/10",
+   "law_answers": "10/10",
    "registry": {
     "queued": 1
    },
    "last_fetch": {},
    "gaps": [
     "no store list",
-    "1 law questions unanswered",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 15
-  },
-  {
-   "code": "AL",
-   "name": "Alabama",
-   "market": "medical-only",
-   "stores": 0,
-   "store_list_from": null,
-   "store_list_age_days": null,
-   "law_answers": "5/10",
-   "registry": {
-    "queued": 1
-   },
-   "last_fetch": {},
-   "gaps": [
-    "no store list",
-    "5 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 12
@@ -54,25 +34,6 @@
    "last_fetch": {},
    "gaps": [
     "no store list",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 12
-  },
-  {
-   "code": "AR",
-   "name": "Arkansas",
-   "market": "medical-only",
-   "stores": 0,
-   "store_list_from": null,
-   "store_list_age_days": null,
-   "law_answers": "4/10",
-   "registry": {
-    "queued": 1
-   },
-   "last_fetch": {},
-   "gaps": [
-    "no store list",
-    "6 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 12
@@ -206,25 +167,6 @@
    "priority": 12
   },
   {
-   "code": "MS",
-   "name": "Mississippi",
-   "market": "medical-only",
-   "stores": 0,
-   "store_list_from": null,
-   "store_list_age_days": null,
-   "law_answers": "6/10",
-   "registry": {
-    "queued": 1
-   },
-   "last_fetch": {},
-   "gaps": [
-    "no store list",
-    "4 law questions unanswered",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 12
-  },
-  {
    "code": "MT",
    "name": "Montana",
    "market": "allowed",
@@ -238,23 +180,6 @@
    "last_fetch": {},
    "gaps": [
     "no store list",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 12
-  },
-  {
-   "code": "NE",
-   "name": "Nebraska",
-   "market": "medical-only",
-   "stores": 0,
-   "store_list_from": null,
-   "store_list_age_days": null,
-   "law_answers": "3/10",
-   "registry": {},
-   "last_fetch": {},
-   "gaps": [
-    "no store list",
-    "7 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 12
@@ -291,25 +216,6 @@
    "last_fetch": {},
    "gaps": [
     "no store list",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 12
-  },
-  {
-   "code": "SD",
-   "name": "South Dakota",
-   "market": "medical-only",
-   "stores": 0,
-   "store_list_from": null,
-   "store_list_age_days": null,
-   "law_answers": "4/10",
-   "registry": {
-    "queued": 1
-   },
-   "last_fetch": {},
-   "gaps": [
-    "no store list",
-    "6 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 12
@@ -369,8 +275,8 @@
    "priority": 12
   },
   {
-   "code": "HI",
-   "name": "Hawaii",
+   "code": "AR",
+   "name": "Arkansas",
    "market": "medical-only",
    "stores": 0,
    "store_list_from": null,
@@ -386,6 +292,78 @@
     "no full state guide (business, records, community)"
    ],
    "priority": 10
+  },
+  {
+   "code": "HI",
+   "name": "Hawaii",
+   "market": "medical-only",
+   "stores": 0,
+   "store_list_from": null,
+   "store_list_age_days": null,
+   "law_answers": "9/10",
+   "registry": {
+    "queued": 1
+   },
+   "last_fetch": {},
+   "gaps": [
+    "no store list",
+    "1 law questions unanswered",
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 10
+  },
+  {
+   "code": "NE",
+   "name": "Nebraska",
+   "market": "medical-only",
+   "stores": 0,
+   "store_list_from": null,
+   "store_list_age_days": null,
+   "law_answers": "9/10",
+   "registry": {},
+   "last_fetch": {},
+   "gaps": [
+    "no store list",
+    "1 law questions unanswered",
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 10
+  },
+  {
+   "code": "AL",
+   "name": "Alabama",
+   "market": "medical-only",
+   "stores": 0,
+   "store_list_from": null,
+   "store_list_age_days": null,
+   "law_answers": "10/10",
+   "registry": {
+    "queued": 1
+   },
+   "last_fetch": {},
+   "gaps": [
+    "no store list",
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 8
+  },
+  {
+   "code": "MS",
+   "name": "Mississippi",
+   "market": "medical-only",
+   "stores": 0,
+   "store_list_from": null,
+   "store_list_age_days": null,
+   "law_answers": "10/10",
+   "registry": {
+    "queued": 1
+   },
+   "last_fetch": {},
+   "gaps": [
+    "no store list",
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 8
   },
   {
    "code": "OK",
@@ -394,37 +372,34 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "8/10",
+   "law_answers": "10/10",
    "registry": {
     "queued": 1
    },
    "last_fetch": {},
    "gaps": [
     "no store list",
-    "2 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
-   "priority": 10
+   "priority": 8
   },
   {
-   "code": "FL",
-   "name": "Florida",
+   "code": "SD",
+   "name": "South Dakota",
    "market": "medical-only",
-   "stores": 795,
-   "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
-   "law_answers": "6/10",
+   "stores": 0,
+   "store_list_from": null,
+   "store_list_age_days": null,
+   "law_answers": "10/10",
    "registry": {
-    "active": 1
+    "queued": 1
    },
-   "last_fetch": {
-    "us-fl-ommu-dispensing-locations": "ok"
-   },
+   "last_fetch": {},
    "gaps": [
-    "4 law questions unanswered",
+    "no store list",
     "no full state guide (business, records, community)"
    ],
-   "priority": 6
+   "priority": 8
   },
   {
    "code": "LA",
@@ -432,76 +407,13 @@
    "market": "medical-only",
    "stores": 29,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 6,
-   "law_answers": "4/10",
+   "store_list_age_days": 21,
+   "law_answers": "9/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "6 law questions unanswered",
+    "1 law questions unanswered",
     "no full state guide (business, records, community)"
-   ],
-   "priority": 6
-  },
-  {
-   "code": "NH",
-   "name": "New Hampshire",
-   "market": "medical-only",
-   "stores": 7,
-   "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 6,
-   "law_answers": "4/10",
-   "registry": {},
-   "last_fetch": {},
-   "gaps": [
-    "6 law questions unanswered",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 6
-  },
-  {
-   "code": "ND",
-   "name": "North Dakota",
-   "market": "medical-only",
-   "stores": 8,
-   "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 6,
-   "law_answers": "5/10",
-   "registry": {},
-   "last_fetch": {},
-   "gaps": [
-    "5 law questions unanswered",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 6
-  },
-  {
-   "code": "KY",
-   "name": "Kentucky",
-   "market": "medical-only",
-   "stores": 26,
-   "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 7,
-   "law_answers": "8/10",
-   "registry": {},
-   "last_fetch": {},
-   "gaps": [
-    "2 law questions unanswered",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 4
-  },
-  {
-   "code": "PA",
-   "name": "Pennsylvania",
-   "market": "medical-only",
-   "stores": 200,
-   "store_list_from": "state directory pack",
-   "store_list_age_days": null,
-   "law_answers": "6/10",
-   "registry": {},
-   "last_fetch": {},
-   "gaps": [
-    "4 law questions unanswered"
    ],
    "priority": 4
   },
@@ -511,28 +423,12 @@
    "market": "medical-only",
    "stores": 16,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 7,
-   "law_answers": "7/10",
+   "store_list_age_days": 22,
+   "law_answers": "8/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "3 law questions unanswered",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 4
-  },
-  {
-   "code": "WV",
-   "name": "West Virginia",
-   "market": "medical-only",
-   "stores": 63,
-   "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 6,
-   "law_answers": "7/10",
-   "registry": {},
-   "last_fetch": {},
-   "gaps": [
-    "3 law questions unanswered",
+    "2 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 4
@@ -579,7 +475,7 @@
    "code": "MD",
    "name": "Maryland",
    "market": "allowed",
-   "stores": 129,
+   "stores": 131,
    "store_list_from": "source pipeline",
    "store_list_age_days": 0,
    "law_answers": "10/10",
@@ -691,17 +587,110 @@
    "priority": 3
   },
   {
+   "code": "FL",
+   "name": "Florida",
+   "market": "medical-only",
+   "stores": 799,
+   "store_list_from": "source pipeline",
+   "store_list_age_days": 0,
+   "law_answers": "10/10",
+   "registry": {
+    "active": 1
+   },
+   "last_fetch": {
+    "us-fl-ommu-dispensing-locations": "ok"
+   },
+   "gaps": [
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 2
+  },
+  {
+   "code": "KY",
+   "name": "Kentucky",
+   "market": "medical-only",
+   "stores": 26,
+   "store_list_from": "hand-copied regulator list",
+   "store_list_age_days": 22,
+   "law_answers": "10/10",
+   "registry": {},
+   "last_fetch": {},
+   "gaps": [
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 2
+  },
+  {
+   "code": "NH",
+   "name": "New Hampshire",
+   "market": "medical-only",
+   "stores": 7,
+   "store_list_from": "hand-copied regulator list",
+   "store_list_age_days": 21,
+   "law_answers": "10/10",
+   "registry": {},
+   "last_fetch": {},
+   "gaps": [
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 2
+  },
+  {
+   "code": "ND",
+   "name": "North Dakota",
+   "market": "medical-only",
+   "stores": 8,
+   "store_list_from": "hand-copied regulator list",
+   "store_list_age_days": 21,
+   "law_answers": "10/10",
+   "registry": {},
+   "last_fetch": {},
+   "gaps": [
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 2
+  },
+  {
+   "code": "PA",
+   "name": "Pennsylvania",
+   "market": "medical-only",
+   "stores": 200,
+   "store_list_from": "state directory pack",
+   "store_list_age_days": null,
+   "law_answers": "9/10",
+   "registry": {},
+   "last_fetch": {},
+   "gaps": [
+    "1 law questions unanswered"
+   ],
+   "priority": 2
+  },
+  {
+   "code": "WV",
+   "name": "West Virginia",
+   "market": "medical-only",
+   "stores": 63,
+   "store_list_from": "hand-copied regulator list",
+   "store_list_age_days": 21,
+   "law_answers": "10/10",
+   "registry": {},
+   "last_fetch": {},
+   "gaps": [
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 2
+  },
+  {
    "code": "GA",
    "name": "Georgia",
    "market": "not-permitted",
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "4/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "6 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -713,11 +702,10 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "3/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "7 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -729,11 +717,10 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "3/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "7 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -745,11 +732,10 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "4/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "6 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -761,11 +747,10 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "3/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "7 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -790,11 +775,10 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "3/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "7 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -819,11 +803,10 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "3/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "7 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -835,12 +818,12 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "3/10",
+   "law_answers": "7/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
     "no official state link",
-    "7 law questions unanswered",
+    "3 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -852,11 +835,10 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "3/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "7 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -868,11 +850,10 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "2/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "8 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -884,11 +865,10 @@
    "stores": 0,
    "store_list_from": null,
    "store_list_age_days": null,
-   "law_answers": "3/10",
+   "law_answers": "10/10",
    "registry": {},
    "last_fetch": {},
    "gaps": [
-    "7 law questions unanswered",
     "no full state guide (business, records, community)"
    ],
    "priority": 0
@@ -1401,6 +1381,18 @@
    "priority": 1
   },
   {
+   "code": "AL",
+   "name": "Albania",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "AI",
    "name": "Anguilla",
    "market": "not-permitted",
@@ -1409,6 +1401,18 @@
    "registry_sources": 0,
    "gaps": [
     "3 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "AM",
+   "name": "Armenia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1437,6 +1441,18 @@
    "priority": 0
   },
   {
+   "code": "AZ",
+   "name": "Azerbaijan",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "BS",
    "name": "Bahamas",
    "market": "not-permitted",
@@ -1445,6 +1461,30 @@
    "registry_sources": 0,
    "gaps": [
     "4 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "BH",
+   "name": "Bahrain",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "BY",
+   "name": "Belarus",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1497,6 +1537,18 @@
    "priority": 0
   },
   {
+   "code": "BA",
+   "name": "Bosnia and Herzegovina",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "VG",
    "name": "British Virgin Islands",
    "market": "not-permitted",
@@ -1505,6 +1557,42 @@
    "registry_sources": 0,
    "gaps": [
     "5 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "BI",
+   "name": "Burundi",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "KH",
+   "name": "Cambodia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1543,6 +1631,18 @@
    "priority": 0
   },
   {
+   "code": "HR",
+   "name": "Croatia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "CU",
    "name": "Cuba",
    "market": "not-permitted",
@@ -1563,6 +1663,18 @@
    "registry_sources": 0,
    "gaps": [
     "3 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "CY",
+   "name": "Cyprus",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1591,6 +1703,30 @@
    "priority": 0
   },
   {
+   "code": "EE",
+   "name": "Estonia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "FJ",
+   "name": "Fiji",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "FI",
    "name": "Finland",
    "market": "not-permitted",
@@ -1611,6 +1747,18 @@
    "registry_sources": 0,
    "gaps": [
     "2 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "GH",
+   "name": "Ghana",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1663,6 +1811,42 @@
    "priority": 0
   },
   {
+   "code": "HK",
+   "name": "Hong Kong",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "HU",
+   "name": "Hungary",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "IS",
+   "name": "Iceland",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "ID",
    "name": "Indonesia",
    "market": "not-permitted",
@@ -1699,6 +1883,42 @@
    "priority": 0
   },
   {
+   "code": "KZ",
+   "name": "Kazakhstan",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "LA",
+   "name": "Laos",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "LV",
+   "name": "Latvia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "LB",
    "name": "Lebanon",
    "market": "not-permitted",
@@ -1707,6 +1927,42 @@
    "registry_sources": 0,
    "gaps": [
     "5 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "LI",
+   "name": "Liechtenstein",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "LT",
+   "name": "Lithuania",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "MW",
+   "name": "Malawi",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1723,6 +1979,18 @@
    "priority": 0
   },
   {
+   "code": "MV",
+   "name": "Maldives",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "MT",
    "name": "Malta",
    "market": "allowed",
@@ -1730,6 +1998,54 @@
    "law_answers": "9/9",
    "registry_sources": 1,
    "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "MU",
+   "name": "Mauritius",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "MD",
+   "name": "Moldova",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "MN",
+   "name": "Mongolia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "ME",
+   "name": "Montenegro",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
    "priority": 0
   },
   {
@@ -1781,6 +2097,30 @@
    "priority": 0
   },
   {
+   "code": "NG",
+   "name": "Nigeria",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "MK",
+   "name": "North Macedonia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "NO",
    "name": "Norway",
    "market": "not-permitted",
@@ -1805,6 +2145,18 @@
    "priority": 0
   },
   {
+   "code": "PG",
+   "name": "Papua New Guinea",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "PH",
    "name": "Philippines",
    "market": "not-permitted",
@@ -1813,6 +2165,54 @@
    "registry_sources": 0,
    "gaps": [
     "5 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "QA",
+   "name": "Qatar",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "RO",
+   "name": "Romania",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "RU",
+   "name": "Russia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "RW",
+   "name": "Rwanda",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1829,8 +2229,56 @@
    "priority": 0
   },
   {
+   "code": "RS",
+   "name": "Serbia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "SC",
+   "name": "Seychelles",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "SG",
    "name": "Singapore",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "SK",
+   "name": "Slovakia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "SI",
+   "name": "Slovenia",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "3/9",
@@ -1848,6 +2296,30 @@
    "law_answers": "9/9",
    "registry_sources": 0,
    "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "LK",
+   "name": "Sri Lanka",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
    "priority": 0
   },
   {
@@ -1877,6 +2349,30 @@
   {
    "code": "SE",
    "name": "Sweden",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "TW",
+   "name": "Taiwan",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "2/9",
+   "registry_sources": 0,
+   "gaps": [
+    "7 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "TZ",
+   "name": "Tanzania",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "3/9",
@@ -1943,6 +2439,42 @@
    "registry_sources": 0,
    "gaps": [
     "4 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "ZM",
+   "name": "Zambia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "ZW",
+   "name": "Zimbabwe",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "3/9",
+   "registry_sources": 0,
+   "gaps": [
+    "6 law questions unanswered"
    ],
    "priority": 0
   }
