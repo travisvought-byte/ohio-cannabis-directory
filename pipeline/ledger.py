@@ -20,6 +20,7 @@ Run: python -m pipeline.ledger [--only XX ...]   (after pipeline.normalize)
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 
 from pipeline.common import (CATEGORIES, LEDGERS, NORMALIZED, licensee_id, load_json, norm_key, registry, today)
@@ -97,73 +98,125 @@ def compose(row, source_id, retrieved_on):
     return rec
 
 
+def number_of(r):
+    """The key a record is filed under: its license number, or its EIN for unlicensed organizations."""
+    if r.get('license_number'):
+        return r['license_number']
+    if r.get('ein'):
+        return 'ein-' + re.sub(r'[^0-9]', '', r['ein'])
+    return None
+
+
+def merge_rows(rows):
+    """Several rows of one pull that describe the same record -> one row (order-independent)."""
+    rows = sorted(rows, key=lambda r: json.dumps(r, sort_keys=True, ensure_ascii=False))
+    base = dict(rows[0])
+    cats = {base['category'], *base.get('also', [])}
+    for r in rows[1:]:
+        for k, v in r.items():
+            if base.get(k) in (None, '', {}) and v not in (None, '', {}):
+                base[k] = v
+        cats |= {r['category'], *r.get('also', [])}
+    also = sorted(cats - {base['category']})
+    if also:
+        base['also'] = also
+    return base
+
+
+def units(rows):
+    """Group one pull into records, deterministically.
+
+    Rows with the same license number (or EIN) and street address are one record. One license
+    at several addresses is one record per address; rows of that license with no address join
+    its first address. Rows with no number group by address + name."""
+    groups, loose = defaultdict(list), defaultdict(list)
+    for r in rows:
+        n = number_of(r)
+        if n:
+            groups[norm_key(n)].append(r)
+        else:
+            loose[(addr_key(r), norm_key(r.get('name')), r.get('category'))].append(r)
+    out = []
+    for key in sorted(groups):
+        g = groups[key]
+        addressed = sorted({addr_key(r) for r in g if addr_key(r)})
+        if not addressed:
+            buckets = [('', g)]
+        else:
+            buckets = [(a, [r for r in g if addr_key(r) == a]) for a in addressed]
+            buckets[0] = (addressed[0], buckets[0][1] + [r for r in g if not addr_key(r)])
+        for i, (a, b) in enumerate(buckets):
+            out.append({'number': number_of(b[0]), 'addr': a, 'first': i == 0, 'single': len(buckets) == 1,
+                        'row': merge_rows(b), 'dupes': len(b) - 1})
+    for key in sorted(loose, key=lambda k: tuple(str(x) for x in k)):
+        b = loose[key]
+        out.append({'number': None, 'addr': key[0], 'first': True, 'single': True, 'row': merge_rows(b), 'dupes': len(b) - 1})
+    return out
+
+
 def fold(ledger, snap, rows):
-    """Fold one source's fresh rows into the ledger. Returns counts."""
+    """Fold one source's fresh rows into the ledger. Returns counts. Running the same pull twice
+    changes nothing."""
     sid, on = snap['source_id'], snap['retrieved_on']
     code = ledger['state']
     recs = ledger['records']
-    by_id = {r['id']: r for r in recs}
-    by_addr = defaultdict(list)
-    for r in recs:
-        if addr_key(r):
-            by_addr[addr_key(r)].append(r)
     before = sum(1 for r in recs if r.get('lists', {}).get(sid) and r.get('on_list'))
     if before >= 20 and len(rows) < before * HOLD_BACK_RATIO:
         raise SuspiciousDrop(f'{sid}: {len(rows)} rows now vs {before} listed before; held back for a person to check')
+    by_id = {r['id']: r for r in recs}
+    by_lic, by_addr = defaultdict(list), defaultdict(list)
+    for r in recs:
+        if number_of(r):
+            by_lic[norm_key(number_of(r))].append(r)
+        if addr_key(r):
+            by_addr[addr_key(r)].append(r)
     counts = Counter()
     seen = set()
-    by_lic = defaultdict(list)
-    for r in recs:
-        if r.get('license_number'):
-            by_lic[norm_key(r['license_number'])].append(r)
-    for row in rows:
+    for u in units(rows):
+        row, a = u['row'], u['addr']
+        counts['duplicates_merged'] += u['dupes']
         new = compose(row, sid, on)
-        rid = licensee_id(code, row.get('license_number'), row.get('name'), row.get('street') or row.get('address'), row.get('zip'))
         match = None
-        if row.get('license_number'):
-            # One license can cover several locations (New York, for one). Same license + same
-            # address is the same record; same license at a new address is its own record.
-            cands = by_lic.get(norm_key(row['license_number']), [])
-            match = next((m for m in cands if addr_key(m) == addr_key(new)), None)
-            if match is None and len(cands) == 1 and (not addr_key(cands[0]) or not addr_key(new)):
-                match = cands[0]
-            if match is None and cands:
-                rid = f'{rid}-{hashlib.sha1(addr_key(new).encode()).hexdigest()[:6]}'
-        if match is None and addr_key(new):
-            match = next((m for m in by_addr.get(addr_key(new), []) if m['category'] == new['category'] and name_match(m, new)
-                          and (not m.get('license_number') or not new.get('license_number'))), None)
-        if match is not None and match['id'] in seen:  # the same license twice in one pull
-            counts['duplicates_merged'] += 1
-            for k, v in new.items():
-                if k not in match and k not in ('lists',):
-                    match[k] = v
-            cats = [c for c in [new['category'], *new.get('also', [])] if c != match['category']]
-            if cats:
-                match['also'] = sorted(set(match.get('also', [])) | set(cats))
-            continue
+        if u['number']:
+            cands = [m for m in by_lic.get(norm_key(u['number']), []) if m['id'] not in seen]
+            match = next((m for m in cands if addr_key(m) == a), None)
+            if match is None and u['single'] and len(cands) == 1:
+                match = cands[0]  # the license moved, or its address was published or withdrawn
+            base = licensee_id(code, u['number'])
+        else:
+            if a:
+                match = next((m for m in by_addr.get(a, []) if m['id'] not in seen and not number_of(m)
+                              and m['category'] == new['category'] and name_match(m, new)), None)
+            base = licensee_id(code, None, row.get('name'), row.get('street') or row.get('address'), row.get('zip'))
         if match is None:
-            new['id'] = rid
-            new['first_seen'] = on
-            new['last_seen'] = on
-            new['on_list'] = True
+            rid = base
+            if not u['first'] or rid in by_id:
+                rid = f'{base}-{hashlib.sha1(a.encode()).hexdigest()[:6]}'
+                n = 2
+                while rid in by_id:
+                    rid, n = f'{base}-{hashlib.sha1(a.encode()).hexdigest()[:6]}-{n}', n + 1
+            new.update(id=rid, first_seen=on, last_seen=on, on_list=True)
             recs.append(new)
             by_id[rid] = new
-            if new.get('license_number'):
-                by_lic[norm_key(new['license_number'])].append(new)
-            if addr_key(new):
-                by_addr[addr_key(new)].append(new)
+            if u['number']:
+                by_lic[norm_key(u['number'])].append(new)
+            if a:
+                by_addr[a].append(new)
             seen.add(rid)
             counts['added'] += 1
             continue
         seen.add(match['id'])
         was_active = match.get('active')
-        changed = any(match.get(k) != new.get(k) for k in DETAIL_FIELDS if new.get(k) is not None)
+        changed = any(match.get(k) != new.get(k) for k in DETAIL_FIELDS)
+        moved = any(match.get(k) != new.get(k) for k in ('street', 'zip', 'address'))
         for k in DETAIL_FIELDS:
             if new.get(k) is not None:
                 match[k] = new[k]
+            else:
+                match.pop(k, None)
         if new.get('geo') == 'regulator':
             match['lat'], match['lon'], match['geo'] = new['lat'], new['lon'], 'regulator'
-        elif match.get('geo') == 'census' and changed and any(match.get(k) != new.get(k) for k in ('street', 'zip')):
+        elif moved or match.get('geo') == 'regulator':
             match.pop('lat', None), match.pop('lon', None), match.pop('geo', None)
         match['active'] = new['active']
         match.pop('status_note', None)
@@ -176,11 +229,11 @@ def fold(ledger, snap, rows):
             counts['inactivated'] += 1
         counts['updated' if changed else 'unchanged'] += 1
     # Licenses this source listed before but not now: keep them, mark inactive.
+    latest = {s['id']: s['retrieved_on'] for s in ledger['sources']}
+    latest[sid] = on
     for r in recs:
         if r['id'] in seen or sid not in r.get('lists', {}):
             continue
-        latest = {s['id']: s['retrieved_on'] for s in ledger['sources']}
-        latest[sid] = on
         still = any(latest.get(s) == d for s, d in r['lists'].items() if s != sid)
         if r.get('on_list') and not still:
             r['on_list'] = False
@@ -188,7 +241,7 @@ def fold(ledger, snap, rows):
                 counts['inactivated'] += 1
             r['active'] = False
             r['status_note'] = f'Not on the regulator\'s list retrieved {on}; last listed {r["lists"][sid]}.'
-    return dict(counts)
+    return {k: v for k, v in counts.items() if v}
 
 
 def source_meta(snap):
@@ -218,7 +271,7 @@ def update(code, only_sources=None, log=print):
         ledger['updated_on'] = max(ledger.get('updated_on') or '', snap['retrieved_on'])
         results[snap['source_id']] = counts
         log(f'ledger   {snap["source_id"]}: {counts}')
-    if results:
+    if results and (ledger['records'] or ledger_path(code).exists()):
         save_ledger(ledger)
     return results
 

@@ -1,0 +1,38 @@
+{
+ "state": "MA",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 2,
+  "active": 2,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 1,
+  "by_category": {
+   "advocacy": 2
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Massachusetts",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "download_url": "https://www.irs.gov/pub/irs-soi/eo_ma.csv",
+   "retrieved_on": "2026-12-08",
+   "sha256": "e0d496b1cb7082b5a90c062fb9c7d4b197221e1fe0de531ad1369dc3c9f47e4b",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 2,
+   "kept_rows": 2,
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "id": "us-ma-irs-eo-bmf"
+  }
+ ],
+ "records": [
+{"id":"us-ma-ein-043101902","name":"Massachusetts Cannabis Reform Coalition Inc","category":"advocacy","license_type":"501(c)(04) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"201502","street":"Po Box 1033","city":"Westborough","state":"MA","zip":"01581","ein":"043101902","source_id":"us-ma-irs-eo-bmf","lists":{"us-ma-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"4","INCOME_CD":"4","FILING_REQ_CD":"01","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"126353","INCOME_AMT":"186617","REVENUE_AMT":"-12165","NTEE_CD":"W01"}},
+{"id":"us-ma-ein-871327136","name":"Core Empowerment Social Justice Cannabis Museum Inc","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202205","street":"401a Centre St","city":"Boston","state":"MA","zip":"02130","lat":42.321809,"lon":-71.110133,"geo":"census","ein":"871327136","source_id":"us-ma-irs-eo-bmf","lists":{"us-ma-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"5","INCOME_CD":"4","FILING_REQ_CD":"01","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"698495","INCOME_AMT":"229051","REVENUE_AMT":"-100764","NTEE_CD":"A51"}}
+ ]
+}

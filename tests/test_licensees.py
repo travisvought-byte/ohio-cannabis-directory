@@ -90,6 +90,25 @@ class Ledger(unittest.TestCase):
         ledger.fold(led, snap, rows)
         self.assertEqual({r['id'] for r in led['records']}, ids)
 
+    def test_the_same_pull_twice_changes_nothing_in_any_order(self):
+        import random
+        base = [row('M-1', street=''), row('M-1', street='4 Oak Ave'), row('M-1', street=''), row('M-1', street='8 Elm St'),
+                row('R-9'), row('', name='No Number', street='70 Pine St'), row('', name='No Number', street='70 Pine St')]
+        led = self.fresh()
+        snap, rows = pull(base, '2026-01-01')
+        ledger.fold(led, snap, rows)
+        led['sources'] = [{'id': 'us-co-test', 'retrieved_on': '2026-01-01'}]
+        first = {r['id']: dict(r) for r in led['records']}
+        self.assertEqual(len(first), 4)
+        for seed in range(5):
+            shuffled = base[:]
+            random.Random(seed).shuffle(shuffled)
+            snap, rows = pull(shuffled, '2026-01-01')
+            counts = ledger.fold(led, snap, rows)
+            self.assertNotIn('added', counts, seed)
+            self.assertNotIn('updated', counts, seed)
+            self.assertEqual({r['id']: r for r in led['records']}, first)
+
     def test_no_license_number_matches_by_address_and_name(self):
         led = self.fresh()
         snap, rows = pull([row('')], '2026-01-01')

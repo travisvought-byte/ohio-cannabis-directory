@@ -275,7 +275,7 @@ def licensee_snapshot(source, log_entry):
         normalized.append(n)
         if p:
             private.append(p)
-    if not normalized:
+    if not normalized and not source.get('may_be_empty'):
         raise RuntimeError(f'{source["id"]}: no rows kept from {len(rows)} (columns: {sorted(rows[0]) if rows else "none"})')
     meta = {
         'source_id': source['id'], 'jurisdiction': source['jurisdiction'], 'topic': source['topic'],

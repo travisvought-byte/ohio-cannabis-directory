@@ -166,6 +166,19 @@ def apply(records, cache, online=True, log=print):
     return dict(counts)
 
 
+def backfill(cache):
+    """Add every Census pin already on a ledger to the cache (ledgers mined on separate branches
+    carry their pins; the shared cache file is rebuilt from them when the branches are merged)."""
+    import json
+    added = 0
+    for path in sorted(LEDGERS.glob('*.json')):
+        for r in json.loads(path.read_text(encoding='utf-8'))['records']:
+            if r.get('geo') == 'census' and geocodable(r) and cache_key(r) not in cache['entries']:
+                cache['entries'][cache_key(r)] = [r['lat'], r['lon'], 'ledger', r.get('last_seen') or today()]
+                added += 1
+    return added
+
+
 def main(argv=None):
     from pipeline.ledger import load_ledger, save_ledger
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -174,6 +187,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     wanted = {o.upper() for o in (args.only or [])}
     cache = load_cache()
+    backfill(cache)
     for path in sorted(LEDGERS.glob('*.json')):
         code = path.stem.upper()
         if wanted and code not in wanted:

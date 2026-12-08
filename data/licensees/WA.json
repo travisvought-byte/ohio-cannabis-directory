@@ -1,0 +1,40 @@
+{
+ "state": "WA",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 3,
+  "active": 3,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 2,
+  "by_category": {
+   "advocacy": 2,
+   "trade-association": 1
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Washington",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "download_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv",
+   "retrieved_on": "2026-12-08",
+   "sha256": "5bb5f73bc4a0be20ccd9177337c3d87ac755606c800afdc203f4c0c7bd3d3245",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 3,
+   "kept_rows": 3,
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "id": "us-wa-irs-eo-bmf"
+  }
+ ],
+ "records": [
+{"id":"us-wa-ein-810782294","name":"The Cannabis Alliance","category":"trade-association","also":["advocacy"],"license_type":"501(c)(06) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"201611","street":"12345 Lake City Way NE 170","city":"Seattle","state":"WA","zip":"98125","lat":47.718074,"lon":-122.296037,"geo":"census","ein":"810782294","source_id":"us-wa-irs-eo-bmf","lists":{"us-wa-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202412","ASSET_CD":"3","INCOME_CD":"4","FILING_REQ_CD":"01","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"25121","INCOME_AMT":"388470","REVENUE_AMT":"388470","NTEE_CD":"S40"}},
+{"id":"us-wa-ein-851711902","name":"Cannabis Patients Pnw","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202105","street":"Po Box 1386","city":"Vancouver","state":"WA","zip":"98666","ein":"851711902","source_id":"us-wa-irs-eo-bmf","lists":{"us-wa-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1200","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"E05"}},
+{"id":"us-wa-ein-861750406","name":"Minority Hemp Builders Association","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202409","street":"1906 Alaska Ave E","city":"Port Orchard","state":"WA","zip":"98366","lat":47.551599,"lon":-122.551414,"geo":"census","ein":"861750406","source_id":"us-wa-irs-eo-bmf","lists":{"us-wa-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"1","FOUNDATION":"16","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"B03"}}
+ ]
+}

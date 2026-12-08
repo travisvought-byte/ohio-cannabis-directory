@@ -1,0 +1,38 @@
+{
+ "state": "OH",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 2,
+  "active": 2,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 2,
+  "by_category": {
+   "advocacy": 2
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Ohio",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "download_url": "https://www.irs.gov/pub/irs-soi/eo_oh.csv",
+   "retrieved_on": "2026-12-08",
+   "sha256": "90a11dbc5b109ec548683d0d356f7ff79265e1bc1106d25d68c1c0f7f6a8b224",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 2,
+   "kept_rows": 2,
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "id": "us-oh-irs-eo-bmf"
+  }
+ ],
+ "records": [
+{"id":"us-oh-ein-842478078","name":"Cannabis for Children International","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202001","street":"7907 Wescott Ave","city":"Fairborn","state":"OH","zip":"45324","lat":39.854403,"lon":-83.966351,"geo":"census","ein":"842478078","source_id":"us-oh-irs-eo-bmf","lists":{"us-oh-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1200","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"W90"}},
+{"id":"us-oh-ein-992258002","name":"Cincinnati Minority Cannabis Group","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202410","street":"5726 Stewart Rd","city":"Cincinnati","state":"OH","zip":"45227","lat":39.173762,"lon":-84.39728,"geo":"census","ein":"992258002","source_id":"us-oh-irs-eo-bmf","lists":{"us-oh-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"1","FOUNDATION":"16","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202506","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"06","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"R22"}}
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "state": "KY",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 5,
+  "active": 5,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 4,
+  "by_category": {
+   "advocacy": 3,
+   "trade-association": 2
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Kentucky",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "download_url": "https://www.irs.gov/pub/irs-soi/eo_ky.csv",
+   "retrieved_on": "2026-12-08",
+   "sha256": "db6d97dc72b3814ad31ac31cf2bb49dc748db2e4993a5a911ab96bf998a5d953",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 5,
+   "kept_rows": 5,
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "id": "us-ky-irs-eo-bmf"
+  }
+ ],
+ "records": [
+{"id":"us-ky-ein-473699630","name":"Kentucky Hemp Association Inc","category":"trade-association","also":["advocacy"],"license_type":"501(c)(06) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"201904","street":"400 W Market St Ste 1800","city":"Louisville","state":"KY","zip":"40202","lat":38.255181,"lon":-85.756868,"geo":"census","ein":"473699630","source_id":"us-ky-irs-eo-bmf","lists":{"us-ky-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"1","INCOME_CD":"3","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"4199","INCOME_AMT":"32128","REVENUE_AMT":"32128","NTEE_CD":"S41"}},
+{"id":"us-ky-ein-475474801","name":"Se-ky Research & Hemp Processing Inc","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"201608","street":"1525 Creek Mart Rd","city":"Flat Lick","state":"KY","zip":"40935","lat":36.874042,"lon":-83.78376,"geo":"census","ein":"475474801","source_id":"us-ky-irs-eo-bmf","lists":{"us-ky-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1000","DEDUCTIBILITY":"1","FOUNDATION":"03","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"1","INCOME_CD":"1","FILING_REQ_CD":"00","PF_FILING_REQ_CD":"1","ACCT_PD":"12","ASSET_AMT":"1","INCOME_AMT":"760","NTEE_CD":"E05"}},
+{"id":"us-ky-ein-810933864","name":"Friends of Hemp co","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"201605","street":"938 Manchester St","city":"Lexington","state":"KY","zip":"40508","lat":38.053161,"lon":-84.5106,"geo":"census","ein":"810933864","source_id":"us-ky-irs-eo-bmf","lists":{"us-ky-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1280","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"U12"}},
+{"id":"us-ky-ein-832257718","name":"Us Hemp Authority Inc","category":"trade-association","also":["advocacy"],"license_type":"501(c)(06) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"201907","street":"250 W Main St Ste 2900","city":"Lexington","state":"KY","zip":"40507","lat":38.047792,"lon":-84.498687,"geo":"census","ein":"832257718","source_id":"us-ky-irs-eo-bmf","lists":{"us-ky-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"1","INCOME_CD":"2","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"384","INCOME_AMT":"15419","REVENUE_AMT":"15419","NTEE_CD":"S40"}},
+{"id":"us-ky-ein-853620943","name":"Cannabis Regulators Association","category":"advocacy","license_type":"501(c)(04) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202207","street":"1776 Avenue of the States","city":"Lexington","state":"KY","zip":"40511","ein":"853620943","source_id":"us-ky-irs-eo-bmf","lists":{"us-ky-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"3000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"5","INCOME_CD":"6","FILING_REQ_CD":"01","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"942886","INCOME_AMT":"1019526","REVENUE_AMT":"1019526","NTEE_CD":"W03"}}
+ ]
+}

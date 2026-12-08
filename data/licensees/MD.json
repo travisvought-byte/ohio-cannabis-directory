@@ -1,0 +1,39 @@
+{
+ "state": "MD",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 2,
+  "active": 2,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 1,
+  "by_category": {
+   "advocacy": 1,
+   "trade-association": 1
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Maryland",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "download_url": "https://www.irs.gov/pub/irs-soi/eo_md.csv",
+   "retrieved_on": "2026-12-08",
+   "sha256": "accacc16294192af921bd1a6a6e16330ce9354a033c8a5932fcb6461fa4a441e",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 2,
+   "kept_rows": 2,
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "id": "us-md-irs-eo-bmf"
+  }
+ ],
+ "records": [
+{"id":"us-md-ein-853791333","name":"Marylanders for Cannabis Business Equality Inc","category":"advocacy","license_type":"501(c)(04) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202406","street":"6 Westspring Way","city":"Luthvle Timon","state":"MD","zip":"21093","ein":"853791333","source_id":"us-md-irs-eo-bmf","lists":{"us-md-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"3000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"01","PF_FILING_REQ_CD":"0","ACCT_PD":"12","NTEE_CD":"P99"}},
+{"id":"us-md-ein-921179460","name":"Maryland Hemp Coalition Inc","category":"trade-association","also":["advocacy"],"license_type":"501(c)(06) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202506","street":"6144 Clevelandtown Rd","city":"Boonsboro","state":"MD","zip":"21713","lat":39.483406,"lon":-77.638919,"geo":"census","ein":"921179460","source_id":"us-md-irs-eo-bmf","lists":{"us-md-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202510","ASSET_CD":"3","INCOME_CD":"3","FILING_REQ_CD":"01","PF_FILING_REQ_CD":"0","ACCT_PD":"10","ASSET_AMT":"31453","INCOME_AMT":"75200","REVENUE_AMT":"75200","NTEE_CD":"K01"}}
+ ]
+}

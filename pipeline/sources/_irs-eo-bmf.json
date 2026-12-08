@@ -1,0 +1,3575 @@
+{
+ "state": "US",
+ "sources": [
+  {
+   "id": "us-al-irs-eo-bmf",
+   "jurisdiction": "AL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Alabama",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_al.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^AL$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ak-irs-eo-bmf",
+   "jurisdiction": "AK",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Alaska",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ak.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^AK$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-az-irs-eo-bmf",
+   "jurisdiction": "AZ",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Arizona",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_az.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^AZ$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ar-irs-eo-bmf",
+   "jurisdiction": "AR",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Arkansas",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ar.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^AR$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ca-irs-eo-bmf",
+   "jurisdiction": "CA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, California",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ca.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^CA$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-co-irs-eo-bmf",
+   "jurisdiction": "CO",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Colorado",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_co.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^CO$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ct-irs-eo-bmf",
+   "jurisdiction": "CT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Connecticut",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ct.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^CT$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-de-irs-eo-bmf",
+   "jurisdiction": "DE",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Delaware",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_de.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^DE$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-dc-irs-eo-bmf",
+   "jurisdiction": "DC",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, District of Columbia",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_dc.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^DC$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-fl-irs-eo-bmf",
+   "jurisdiction": "FL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Florida",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_fl.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^FL$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ga-irs-eo-bmf",
+   "jurisdiction": "GA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Georgia",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ga.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^GA$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-hi-irs-eo-bmf",
+   "jurisdiction": "HI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Hawaii",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_hi.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^HI$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-id-irs-eo-bmf",
+   "jurisdiction": "ID",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Idaho",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_id.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^ID$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-il-irs-eo-bmf",
+   "jurisdiction": "IL",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Illinois",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_il.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^IL$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-in-irs-eo-bmf",
+   "jurisdiction": "IN",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Indiana",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_in.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^IN$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ia-irs-eo-bmf",
+   "jurisdiction": "IA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Iowa",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ia.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^IA$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ks-irs-eo-bmf",
+   "jurisdiction": "KS",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Kansas",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ks.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^KS$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ky-irs-eo-bmf",
+   "jurisdiction": "KY",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Kentucky",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ky.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^KY$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-la-irs-eo-bmf",
+   "jurisdiction": "LA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Louisiana",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_la.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^LA$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-me-irs-eo-bmf",
+   "jurisdiction": "ME",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Maine",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_me.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^ME$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-md-irs-eo-bmf",
+   "jurisdiction": "MD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Maryland",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_md.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^MD$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ma-irs-eo-bmf",
+   "jurisdiction": "MA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Massachusetts",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ma.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^MA$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-mi-irs-eo-bmf",
+   "jurisdiction": "MI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Michigan",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_mi.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^MI$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-mn-irs-eo-bmf",
+   "jurisdiction": "MN",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Minnesota",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_mn.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^MN$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ms-irs-eo-bmf",
+   "jurisdiction": "MS",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Mississippi",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ms.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^MS$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-mo-irs-eo-bmf",
+   "jurisdiction": "MO",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Missouri",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_mo.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^MO$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-mt-irs-eo-bmf",
+   "jurisdiction": "MT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Montana",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_mt.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^MT$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ne-irs-eo-bmf",
+   "jurisdiction": "NE",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Nebraska",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ne.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^NE$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-nv-irs-eo-bmf",
+   "jurisdiction": "NV",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Nevada",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_nv.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^NV$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-nh-irs-eo-bmf",
+   "jurisdiction": "NH",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, New Hampshire",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_nh.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^NH$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-nj-irs-eo-bmf",
+   "jurisdiction": "NJ",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, New Jersey",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_nj.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^NJ$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-nm-irs-eo-bmf",
+   "jurisdiction": "NM",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, New Mexico",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_nm.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^NM$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ny-irs-eo-bmf",
+   "jurisdiction": "NY",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, New York",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ny.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^NY$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-nc-irs-eo-bmf",
+   "jurisdiction": "NC",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, North Carolina",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_nc.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^NC$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-nd-irs-eo-bmf",
+   "jurisdiction": "ND",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, North Dakota",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_nd.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^ND$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-oh-irs-eo-bmf",
+   "jurisdiction": "OH",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Ohio",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_oh.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^OH$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ok-irs-eo-bmf",
+   "jurisdiction": "OK",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Oklahoma",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ok.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^OK$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-or-irs-eo-bmf",
+   "jurisdiction": "OR",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Oregon",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_or.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^OR$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-pa-irs-eo-bmf",
+   "jurisdiction": "PA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Pennsylvania",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_pa.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^PA$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ri-irs-eo-bmf",
+   "jurisdiction": "RI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Rhode Island",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ri.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^RI$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-sc-irs-eo-bmf",
+   "jurisdiction": "SC",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, South Carolina",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_sc.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^SC$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-sd-irs-eo-bmf",
+   "jurisdiction": "SD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, South Dakota",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_sd.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^SD$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-tn-irs-eo-bmf",
+   "jurisdiction": "TN",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Tennessee",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_tn.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^TN$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-tx-irs-eo-bmf",
+   "jurisdiction": "TX",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Texas",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_tx.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^TX$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-ut-irs-eo-bmf",
+   "jurisdiction": "UT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Utah",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_ut.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^UT$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-vt-irs-eo-bmf",
+   "jurisdiction": "VT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Vermont",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_vt.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^VT$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-va-irs-eo-bmf",
+   "jurisdiction": "VA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Virginia",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_va.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^VA$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-wa-irs-eo-bmf",
+   "jurisdiction": "WA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Washington",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^WA$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-wv-irs-eo-bmf",
+   "jurisdiction": "WV",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, West Virginia",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_wv.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^WV$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-wi-irs-eo-bmf",
+   "jurisdiction": "WI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Wisconsin",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_wi.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^WI$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  },
+  {
+   "id": "us-wy-irs-eo-bmf",
+   "jurisdiction": "WY",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Wyoming",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "fetch": {
+    "method": "adapter",
+    "module": "irs_eo_bmf",
+    "ext": "csv",
+    "url": "https://www.irs.gov/pub/irs-soi/eo_wy.csv"
+   },
+   "keep": [
+    {
+     "column": "NAME",
+     "match": "cannabis|marijuana|marihuana|\\bnorml\\b|\\bhemp\\b|\\bthc\\b|\\bcbd\\b"
+    },
+    {
+     "column": "STATE",
+     "match": "^WY$"
+    }
+   ],
+   "map": {
+    "name": "NAME",
+    "street": "STREET",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "ein": "EIN",
+    "license_type": {
+     "template": "501(c)({SUBSECTION}) exempt organization"
+    },
+    "status": {
+     "const": "Recognized as tax-exempt"
+    },
+    "issued": "RULING"
+   },
+   "private": {
+    "contact": [
+     "ICO"
+    ]
+   },
+   "category_rules": [
+    [
+     "\\(c\\)\\(0?6\\)",
+     "trade-association"
+    ],
+    [
+     ".",
+     "advocacy"
+    ]
+   ],
+   "list_is_active_only": true,
+   "drop_columns": [
+    "SORT_NAME",
+    "GROUP"
+   ],
+   "count_columns": [
+    "SUBSECTION"
+   ],
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "may_be_empty": true
+  }
+ ]
+}

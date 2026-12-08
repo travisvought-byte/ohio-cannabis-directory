@@ -1,0 +1,39 @@
+{
+ "state": "AZ",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 3,
+  "active": 3,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 3,
+  "by_category": {
+   "advocacy": 3
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Arizona",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "download_url": "https://www.irs.gov/pub/irs-soi/eo_az.csv",
+   "retrieved_on": "2026-12-08",
+   "sha256": "b8f28f86f7054b1feeaa21e01cde7189c007f0d97a14f28a85d0d0c3f98d3d1e",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 3,
+   "kept_rows": 3,
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "id": "us-az-irs-eo-bmf"
+  }
+ ],
+ "records": [
+{"id":"us-az-ein-464998097","name":"Hemp Legacy Foundation Inc","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"201503","street":"11502 N 156th Ln","city":"Surprise","state":"AZ","zip":"85379","lat":33.58852,"lon":-112.398275,"geo":"census","ein":"464998097","source_id":"us-az-irs-eo-bmf","lists":{"us-az-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1000","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202412","ASSET_CD":"6","INCOME_CD":"9","FILING_REQ_CD":"01","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"1843181","INCOME_AMT":"66104716","REVENUE_AMT":"66104716","NTEE_CD":"P40"}},
+{"id":"us-az-ein-844629144","name":"Veterans United for Cannabis","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202008","street":"2708 E Spring St","city":"Tucson","state":"AZ","zip":"85716","lat":32.251359,"lon":-110.932104,"geo":"census","ein":"844629144","source_id":"us-az-irs-eo-bmf","lists":{"us-az-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1000","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0"}},
+{"id":"us-az-ein-861933627","name":"Stone Mountain Hemp Farm","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202107","street":"23110 E Williams Field Rd","city":"Mesa","state":"AZ","zip":"85212","lat":33.306369,"lon":-111.585051,"geo":"census","ein":"861933627","source_id":"us-az-irs-eo-bmf","lists":{"us-az-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"8000","DEDUCTIBILITY":"1","FOUNDATION":"16","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202503","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"03","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"H83"}}
+ ]
+}

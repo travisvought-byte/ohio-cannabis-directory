@@ -1,0 +1,38 @@
+{
+ "state": "WY",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 2,
+  "active": 2,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 2,
+  "by_category": {
+   "advocacy": 2
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Wyoming",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "download_url": "https://www.irs.gov/pub/irs-soi/eo_wy.csv",
+   "retrieved_on": "2026-12-08",
+   "sha256": "c09abcdc3dd825b7e9990e21c55e7b3e35e60dc505fbb33ee5febf5dc2f97631",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 2,
+   "kept_rows": 2,
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "id": "us-wy-irs-eo-bmf"
+  }
+ ],
+ "records": [
+{"id":"us-wy-ein-334647979","name":"Indigenous Womens Cannabis Chamber of Commerce","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202508","street":"535 Washington St","city":"Lander","state":"WY","zip":"82520","lat":42.841248,"lon":-108.733127,"geo":"census","ein":"334647979","source_id":"us-wy-irs-eo-bmf","lists":{"us-wy-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1230","DEDUCTIBILITY":"1","FOUNDATION":"16","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"W19"}},
+{"id":"us-wy-ein-992658967","name":"Wyoming Norml Foundation","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202405","street":"535 Washington St","city":"Lander","state":"WY","zip":"82520","lat":42.841248,"lon":-108.733127,"geo":"census","ein":"992658967","source_id":"us-wy-irs-eo-bmf","lists":{"us-wy-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1200","DEDUCTIBILITY":"1","FOUNDATION":"04","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202601","ASSET_CD":"1","INCOME_CD":"1","FILING_REQ_CD":"00","PF_FILING_REQ_CD":"1","ACCT_PD":"01","ASSET_AMT":"479","INCOME_AMT":"617","NTEE_CD":"B12"}}
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "state": "MI",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 3,
+  "active": 3,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 3,
+  "by_category": {
+   "advocacy": 3
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Michigan",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "download_url": "https://www.irs.gov/pub/irs-soi/eo_mi.csv",
+   "retrieved_on": "2026-12-08",
+   "sha256": "c0f5e66fca3c3b4be842d88ce69bf23ec517d85353c5d66638e6e1dea9edca56",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 3,
+   "kept_rows": 3,
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "id": "us-mi-irs-eo-bmf"
+  }
+ ],
+ "records": [
+{"id":"us-mi-ein-832694209","name":"Our Cannabis","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202204","street":"1463 Griggs St SE","city":"Grand Rapids","state":"MI","zip":"49507","lat":42.930807,"lon":-85.631723,"geo":"census","ein":"832694209","source_id":"us-mi-irs-eo-bmf","lists":{"us-mi-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202412","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"B60"}},
+{"id":"us-mi-ein-850775049","name":"Global Healing and Harvest Thc","category":"advocacy","license_type":"501(c)(02) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202209","street":"20320 Superior Rd","city":"Taylor","state":"MI","zip":"48180","lat":42.206557,"lon":-83.231719,"geo":"census","ein":"850775049","source_id":"us-mi-irs-eo-bmf","lists":{"us-mi-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202412","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"S47"}},
+{"id":"us-mi-ein-883329817","name":"Hemp for Humanity Foundation","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202404","street":"16996 Lovers Ln","city":"Three Rivers","state":"MI","zip":"49093","lat":41.969363,"lon":-85.624716,"geo":"census","ein":"883329817","source_id":"us-mi-irs-eo-bmf","lists":{"us-mi-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1200","DEDUCTIBILITY":"1","FOUNDATION":"16","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"2","INCOME_CD":"4","FILING_REQ_CD":"01","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"15765","INCOME_AMT":"103709","REVENUE_AMT":"103709","NTEE_CD":"L20"}}
+ ]
+}

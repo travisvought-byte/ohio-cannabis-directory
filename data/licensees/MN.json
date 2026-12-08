@@ -1,0 +1,43 @@
+{
+ "state": "MN",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 6,
+  "active": 6,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 5,
+  "by_category": {
+   "advocacy": 4,
+   "trade-association": 2
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Internal Revenue Service (IRS), Tax Exempt and Government Entities",
+   "title": "Exempt Organizations Business Master File Extract, Minnesota",
+   "label": "cannabis and hemp nonprofits the IRS lists as tax-exempt",
+   "landing_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "download_url": "https://www.irs.gov/pub/irs-soi/eo_mn.csv",
+   "retrieved_on": "2026-12-08",
+   "sha256": "75aae043866334b8825d2f8d821f329e8799270884bdd40305622bfa95f14756",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 6,
+   "kept_rows": 6,
+   "kept_rule": "Organizations the IRS lists as tax-exempt in this state whose registered name says cannabis, marijuana, NORML, hemp, THC or CBD. 501(c)(6) business leagues are trade associations; the rest are advocacy groups and other nonprofits. An organization missing from a later extract is kept as inactive.",
+   "limitations": "The IRS file lists recognized exempt organizations, not what each one does. Names are matched on cannabis words, so groups without one in their legal name are not here. RULING is the year and month the IRS ruled; ASSET_AMT, INCOME_AMT and REVENUE_AMT are from the last return on file.",
+   "id": "us-mn-irs-eo-bmf"
+  }
+ ],
+ "records": [
+{"id":"us-mn-ein-364689008","name":"Minnesota Norml","category":"advocacy","license_type":"501(c)(04) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"201209","street":"100 3rd Ave S Unit 2507","city":"Minneapolis","state":"MN","zip":"55401","lat":44.981939,"lon":-93.262555,"geo":"census","ein":"364689008","source_id":"us-mn-irs-eo-bmf","lists":{"us-mn-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"E05"}},
+{"id":"us-mn-ein-413036138","name":"The C4 Cancer Cannabis Awareness Foundation Inc","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202512","street":"8435 Congdon Blvd","city":"Duluth","state":"MN","zip":"55804","lat":46.868976,"lon":-91.948851,"geo":"census","ein":"413036138","source_id":"us-mn-irs-eo-bmf","lists":{"us-mn-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1000","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","NTEE_CD":"E31"}},
+{"id":"us-mn-ein-823096231","name":"California Cannabis Tourism Association","category":"trade-association","also":["advocacy"],"license_type":"501(c)(06) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"201908","street":"4525 Grand Ave S","city":"Minneapolis","state":"MN","zip":"55419","lat":44.920929,"lon":-93.284352,"geo":"census","ein":"823096231","source_id":"us-mn-irs-eo-bmf","lists":{"us-mn-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"S41"}},
+{"id":"us-mn-ein-843561255","name":"Minnesota Industrial Hemp Association","category":"trade-association","also":["advocacy"],"license_type":"501(c)(06) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202006","street":"7635 148th St W","city":"Apple Valley","state":"MN","zip":"55124","lat":44.733791,"lon":-93.22101,"geo":"census","ein":"843561255","source_id":"us-mn-irs-eo-bmf","lists":{"us-mn-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"2","FOUNDATION":"00","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"W99"}},
+{"id":"us-mn-ein-862319307","name":"Minnesota Cannabis College","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202110","street":"4912 France Ave N","city":"Brooklyn Center","state":"MN","zip":"55429","lat":45.044815,"lon":-93.329558,"geo":"census","ein":"862319307","source_id":"us-mn-irs-eo-bmf","lists":{"us-mn-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"2000","DEDUCTIBILITY":"1","FOUNDATION":"16","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"B60"}},
+{"id":"us-mn-ein-994103609","name":"Northern Illusion Cannabis Foundation","category":"advocacy","license_type":"501(c)(03) exempt organization","status":"Recognized as tax-exempt","active":true,"issued":"202507","street":"7120 Lone Oak Trl N","city":"Stillwater","state":"MN","zip":"55082","ein":"994103609","source_id":"us-mn-irs-eo-bmf","lists":{"us-mn-irs-eo-bmf":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"AFFILIATION":"3","CLASSIFICATION":"1000","DEDUCTIBILITY":"1","FOUNDATION":"15","ACTIVITY":"000000000","ORGANIZATION":"1","STATUS":"01","TAX_PERIOD":"202512","ASSET_CD":"0","INCOME_CD":"0","FILING_REQ_CD":"02","PF_FILING_REQ_CD":"0","ACCT_PD":"12","ASSET_AMT":"0","INCOME_AMT":"0","REVENUE_AMT":"0","NTEE_CD":"E60"}}
+ ]
+}
