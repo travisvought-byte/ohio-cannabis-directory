@@ -1,0 +1,227 @@
+{
+ "state": "MT",
+ "sources": [
+  {
+   "id": "us-mt-dor-dispensary-locations",
+   "jurisdiction": "MT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Montana Department of Revenue (DOR), Cannabis and Alcohol Regulation Division",
+   "title": "Licensed Dispensary Locations",
+   "landing_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/dispensary-locations",
+   "fetch": {
+    "method": "adapter",
+    "module": "mt",
+    "ext": "json",
+    "url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/dispensary-locations",
+    "owners_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners"
+   },
+   "category": "dispensary",
+   "map": {
+    "name": "Location Name",
+    "licensee": {
+     "column": "_licensee",
+     "regex": "(?i)^(?!\\d+\\s)[^‖]*‖\\s*([^;‖]*\\b(?:L\\.?L\\.?C|L\\.?L\\.?L\\.?P|L\\.?L\\.?P|L\\.?P|P\\.?L\\.?L\\.?C|P\\.?C|INC|INCORPORATED|CORP|CORPORATION|COMPANY|CO|LTD|LIMITED|COOPERATIVE|CO-OP|ASSOCIATION)\\b\\.?)\\s*$"
+    },
+    "address": "City",
+    "city": "City",
+    "phone": "Phone",
+    "license_type": {
+     "template": "Dispensary: {Sales Type}"
+    }
+   },
+   "private": {
+    "owners": [
+     "Licensee’s Name",
+     "Controlling Beneficial Owner(s)"
+    ]
+   },
+   "list_is_active_only": true,
+   "count_columns": [
+    "Sales Type"
+   ],
+   "kept_rule": "Every row of the DOR's Licensed Dispensary Locations list (required by MCA 16-12-104(10)); rows with the same location name in the same town are one record.",
+   "label": "licensed dispensary locations Montana's Department of Revenue lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the DOR's monthly Licensed Dispensary Locations web table, not a live license verification. It gives the licensee, the town, the location name, the sales type (Adult Use, which may sell to registered cardholders, adults 21 and over or both, or Medical Only, which sells only to registered cardholders) and a phone. It has no license numbers, street addresses, counties, license dates or statuses, so these records carry the town as their address and get no map pin (a few location names include a street, but the DOR gives no address column, so none is used as one), and every listed location is treated as licensed and active (the DOR's Currently Suspended Licenses page, https://revenue.mt.gov/card/cannabis/currently-suspended-licenses, listed none on 2026-12-08). Where the DOR lists one location name more than once in one town (separate locations it does not tell apart, or the same name with and without LLC, Inc. or a suite), those rows are one record: 'Locations listed under this name in this town' is the number of rows, and 'Also listed in this town as' and 'Other phones listed for this name in this town' keep the other rows' names and phones. The licensee column sometimes names a person (a sole proprietor), so it is published as licensee only when it names a company (LLC, Inc., Corp., L.L.L.P. and similar) and the location name does not begin with a number; the whole column, and the owners on the DOR's Controlling Beneficial Owners list (https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners, joined by licensee name), go only to the private CRM. A few location names are only the town, or the sole proprietor's own name, as the DOR publishes them. The DOR replaces each list monthly (the page heading names the month: December 2026 on 2026-12-08); licenses that leave it are kept here as inactive."
+  },
+  {
+   "id": "us-mt-dor-cultivator-locations",
+   "jurisdiction": "MT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Montana Department of Revenue (DOR), Cannabis and Alcohol Regulation Division",
+   "title": "Licensed Cultivator Locations",
+   "landing_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/cultivator-locations",
+   "fetch": {
+    "method": "adapter",
+    "module": "mt",
+    "ext": "json",
+    "url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/cultivator-locations",
+    "owners_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners"
+   },
+   "category": "cultivator",
+   "map": {
+    "name": "Location Name",
+    "licensee": {
+     "column": "_licensee",
+     "regex": "(?i)^(?!\\d+\\s)[^‖]*‖\\s*([^;‖]*\\b(?:L\\.?L\\.?C|L\\.?L\\.?L\\.?P|L\\.?L\\.?P|L\\.?P|P\\.?L\\.?L\\.?C|P\\.?C|INC|INCORPORATED|CORP|CORPORATION|COMPANY|CO|LTD|LIMITED|COOPERATIVE|CO-OP|ASSOCIATION)\\b\\.?)\\s*$"
+    },
+    "address": "City",
+    "city": "City",
+    "phone": "Phone",
+    "license_type": {
+     "const": "Cultivator"
+    }
+   },
+   "private": {
+    "owners": [
+     "Licensee’s Name",
+     "Controlling Beneficial Owner(s)"
+    ]
+   },
+   "list_is_active_only": true,
+   "count_columns": [],
+   "kept_rule": "Every row of the DOR's Licensed Cultivator Locations list (required by MCA 16-12-104(11)); rows with the same location name in the same town are one record.",
+   "label": "licensed cultivator locations Montana's Department of Revenue lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the DOR's monthly Licensed Cultivator Locations web table, not a live license verification. It gives the licensee, the town, the location name and a phone; the DOR notes these are not places to buy marijuana. Canopy tiers are not published. It has no license numbers, street addresses, counties, license dates or statuses, so these records carry the town as their address and get no map pin (a few location names include a street, but the DOR gives no address column, so none is used as one), and every listed location is treated as licensed and active (the DOR's Currently Suspended Licenses page, https://revenue.mt.gov/card/cannabis/currently-suspended-licenses, listed none on 2026-12-08). Where the DOR lists one location name more than once in one town (separate locations it does not tell apart, or the same name with and without LLC, Inc. or a suite), those rows are one record: 'Locations listed under this name in this town' is the number of rows, and 'Also listed in this town as' and 'Other phones listed for this name in this town' keep the other rows' names and phones. The licensee column sometimes names a person (a sole proprietor), so it is published as licensee only when it names a company (LLC, Inc., Corp., L.L.L.P. and similar) and the location name does not begin with a number; the whole column, and the owners on the DOR's Controlling Beneficial Owners list (https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners, joined by licensee name), go only to the private CRM. A few location names are only the town, or the sole proprietor's own name, as the DOR publishes them. The DOR replaces each list monthly (the page heading names the month: December 2026 on 2026-12-08); licenses that leave it are kept here as inactive."
+  },
+  {
+   "id": "us-mt-dor-manufacturer-locations",
+   "jurisdiction": "MT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Montana Department of Revenue (DOR), Cannabis and Alcohol Regulation Division",
+   "title": "Licensed Manufacturer Locations",
+   "landing_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/manufacturer-locations",
+   "fetch": {
+    "method": "adapter",
+    "module": "mt",
+    "ext": "json",
+    "url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/manufacturer-locations",
+    "owners_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners"
+   },
+   "category": "processor",
+   "map": {
+    "name": "Location Name",
+    "licensee": {
+     "column": "_licensee",
+     "regex": "(?i)^(?!\\d+\\s)[^‖]*‖\\s*([^;‖]*\\b(?:L\\.?L\\.?C|L\\.?L\\.?L\\.?P|L\\.?L\\.?P|L\\.?P|P\\.?L\\.?L\\.?C|P\\.?C|INC|INCORPORATED|CORP|CORPORATION|COMPANY|CO|LTD|LIMITED|COOPERATIVE|CO-OP|ASSOCIATION)\\b\\.?)\\s*$"
+    },
+    "address": "City",
+    "city": "City",
+    "phone": "Phone",
+    "license_type": {
+     "const": "Manufacturer"
+    }
+   },
+   "private": {
+    "owners": [
+     "Licensee’s Name",
+     "Controlling Beneficial Owner(s)"
+    ]
+   },
+   "list_is_active_only": true,
+   "count_columns": [],
+   "kept_rule": "Every row of the DOR's Licensed Manufacturer Locations list (required by MCA 16-12-104(10)); rows with the same location name in the same town are one record.",
+   "label": "licensed manufacturer locations Montana's Department of Revenue lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the DOR's monthly Licensed Manufacturer Locations web table, not a live license verification. It gives the licensee, the town, the location name and a phone; the DOR notes these are not places to buy marijuana. It has no license numbers, street addresses, counties, license dates or statuses, so these records carry the town as their address and get no map pin (a few location names include a street, but the DOR gives no address column, so none is used as one), and every listed location is treated as licensed and active (the DOR's Currently Suspended Licenses page, https://revenue.mt.gov/card/cannabis/currently-suspended-licenses, listed none on 2026-12-08). Where the DOR lists one location name more than once in one town (separate locations it does not tell apart, or the same name with and without LLC, Inc. or a suite), those rows are one record: 'Locations listed under this name in this town' is the number of rows, and 'Also listed in this town as' and 'Other phones listed for this name in this town' keep the other rows' names and phones. The licensee column sometimes names a person (a sole proprietor), so it is published as licensee only when it names a company (LLC, Inc., Corp., L.L.L.P. and similar) and the location name does not begin with a number; the whole column, and the owners on the DOR's Controlling Beneficial Owners list (https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners, joined by licensee name), go only to the private CRM. A few location names are only the town, or the sole proprietor's own name, as the DOR publishes them. The DOR replaces each list monthly (the page heading names the month: December 2026 on 2026-12-08); licenses that leave it are kept here as inactive."
+  },
+  {
+   "id": "us-mt-dor-testing-laboratories",
+   "jurisdiction": "MT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Montana Department of Revenue (DOR), Cannabis and Alcohol Regulation Division",
+   "title": "Licensed Testing Laboratory List",
+   "landing_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/testing-laboratories",
+   "fetch": {
+    "method": "adapter",
+    "module": "mt",
+    "ext": "json",
+    "url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/testing-laboratories",
+    "owners_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners"
+   },
+   "category": "testing-lab",
+   "map": {
+    "name": "Location Name",
+    "licensee": {
+     "column": "_licensee",
+     "regex": "(?i)^(?!\\d+\\s)[^‖]*‖\\s*([^;‖]*\\b(?:L\\.?L\\.?C|L\\.?L\\.?L\\.?P|L\\.?L\\.?P|L\\.?P|P\\.?L\\.?L\\.?C|P\\.?C|INC|INCORPORATED|CORP|CORPORATION|COMPANY|CO|LTD|LIMITED|COOPERATIVE|CO-OP|ASSOCIATION)\\b\\.?)\\s*$"
+    },
+    "address": "City",
+    "city": "City",
+    "phone": "Phone",
+    "license_type": {
+     "const": "Testing laboratory"
+    }
+   },
+   "private": {
+    "owners": [
+     "Licensee’s Name",
+     "Controlling Beneficial Owner(s)"
+    ]
+   },
+   "list_is_active_only": true,
+   "count_columns": [],
+   "kept_rule": "Every row of the DOR's Licensed Testing Laboratory List list (required by MCA 16-12-104(10)); rows with the same location name in the same town are one record.",
+   "label": "licensed testing laboratories Montana's Department of Revenue lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the DOR's monthly Licensed Testing Laboratory List web table, not a live license verification. It gives the licensee, the town, the location name and a phone. It has no license numbers, street addresses, counties, license dates or statuses, so these records carry the town as their address and get no map pin (a few location names include a street, but the DOR gives no address column, so none is used as one), and every listed location is treated as licensed and active (the DOR's Currently Suspended Licenses page, https://revenue.mt.gov/card/cannabis/currently-suspended-licenses, listed none on 2026-12-08). Where the DOR lists one location name more than once in one town (separate locations it does not tell apart, or the same name with and without LLC, Inc. or a suite), those rows are one record: 'Locations listed under this name in this town' is the number of rows, and 'Also listed in this town as' and 'Other phones listed for this name in this town' keep the other rows' names and phones. The licensee column sometimes names a person (a sole proprietor), so it is published as licensee only when it names a company (LLC, Inc., Corp., L.L.L.P. and similar) and the location name does not begin with a number; the whole column, and the owners on the DOR's Controlling Beneficial Owners list (https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners, joined by licensee name), go only to the private CRM. A few location names are only the town, or the sole proprietor's own name, as the DOR publishes them. The DOR replaces each list monthly (the page heading names the month: December 2026 on 2026-12-08); licenses that leave it are kept here as inactive."
+  },
+  {
+   "id": "us-mt-dor-transporters",
+   "jurisdiction": "MT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Montana Department of Revenue (DOR), Cannabis and Alcohol Regulation Division",
+   "title": "Licensed Transporters",
+   "landing_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/transporters",
+   "fetch": {
+    "method": "adapter",
+    "module": "mt",
+    "ext": "json",
+    "url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/transporters",
+    "owners_url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners"
+   },
+   "category": "distribution",
+   "map": {
+    "name": "Location Name",
+    "licensee": {
+     "column": "_licensee",
+     "regex": "(?i)^(?!\\d+\\s)[^‖]*‖\\s*([^;‖]*\\b(?:L\\.?L\\.?C|L\\.?L\\.?L\\.?P|L\\.?L\\.?P|L\\.?P|P\\.?L\\.?L\\.?C|P\\.?C|INC|INCORPORATED|CORP|CORPORATION|COMPANY|CO|LTD|LIMITED|COOPERATIVE|CO-OP|ASSOCIATION)\\b\\.?)\\s*$"
+    },
+    "address": "City",
+    "city": "City",
+    "phone": "Phone",
+    "license_type": {
+     "const": "Transporter"
+    }
+   },
+   "private": {
+    "owners": [
+     "Licensee’s Name",
+     "Controlling Beneficial Owner(s)"
+    ]
+   },
+   "list_is_active_only": true,
+   "count_columns": [],
+   "kept_rule": "Every row of the DOR's Licensed Transporters list (required by MCA 16-12-104(10)); rows with the same location name in the same town are one record.",
+   "label": "licensed transporters Montana's Department of Revenue lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of the DOR's monthly Licensed Transporters web table, not a live license verification. It gives the licensee, the town, the location name and a phone. It has no license numbers, street addresses, counties, license dates or statuses, so these records carry the town as their address and get no map pin (a few location names include a street, but the DOR gives no address column, so none is used as one), and every listed location is treated as licensed and active (the DOR's Currently Suspended Licenses page, https://revenue.mt.gov/card/cannabis/currently-suspended-licenses, listed none on 2026-12-08). Where the DOR lists one location name more than once in one town (separate locations it does not tell apart, or the same name with and without LLC, Inc. or a suite), those rows are one record: 'Locations listed under this name in this town' is the number of rows, and 'Also listed in this town as' and 'Other phones listed for this name in this town' keep the other rows' names and phones. The licensee column sometimes names a person (a sole proprietor), so it is published as licensee only when it names a company (LLC, Inc., Corp., L.L.L.P. and similar) and the location name does not begin with a number; the whole column, and the owners on the DOR's Controlling Beneficial Owners list (https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/controlling-beneficial-owners, joined by licensee name), go only to the private CRM. A few location names are only the town, or the sole proprietor's own name, as the DOR publishes them. The DOR replaces each list monthly (the page heading names the month: December 2026 on 2026-12-08); licenses that leave it are kept here as inactive."
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "state": "WV",
+ "sources": [
+  {
+   "id": "us-wv-omc-biennial-permittees",
+   "jurisdiction": "WV",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "West Virginia Office of Medical Cannabis (OMC), West Virginia Department of Health",
+   "title": "Growers, processors and dispensaries in OMC's Biennial Report (Tables 13 to 15)",
+   "landing_url": "https://omc.wv.gov/data-and-reports",
+   "fetch": {
+    "method": "adapter",
+    "module": "wv",
+    "ext": "json",
+    "list": "report",
+    "url": "https://omc.wv.gov/data-and-reports"
+   },
+   "map": {
+    "name": "Trade Name",
+    "licensee": "Business Name",
+    "city": "City",
+    "county": "County",
+    "license_number": "License Number",
+    "license_type": "Permit Type",
+    "opened": "Date Operational"
+   },
+   "list_is_active_only": true,
+   "category_rules": [
+    ["grower", "cultivator"],
+    ["processor", "processor"],
+    ["dispensary", "dispensary"]
+   ],
+   "count_columns": [
+    "Permit Type",
+    "County"
+   ],
+   "kept_rule": "Every grower, processor and dispensary license in the newest OMC Biennial Report's Tables 13 to 15, which OMC introduces as \"the current operational growers, processors, and dispensaries that OMC regulates\".",
+   "label": "growers, processors and dispensaries West Virginia's Office of Medical Cannabis lists in its Biennial Report",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of tables in OMC's 2025 Biennial Report (PDF at https://omc.wv.gov/media/9/download?inline; the report covers November 1, 2023 to October 31, 2025), not a live license verification. It is the only list of grower and processor permits OMC publishes; the fetch follows the newest year's Biennial Report link on the Data and Reports page, so a new report replaces this one. The report gives city and county only, no street addresses, phones or websites, so grower and processor records have no map pin; dispensary records get their street address, phone and pin from OMC's Find a Dispensary map when that map lists them. Some rows have no Date Operational; the report does not say why. Names, cities and counties are kept as printed (for example D200004 is listed in Wheeling, Kanawha County). OMC publishes no list of laboratory permits."
+  },
+  {
+   "id": "us-wv-omc-dispensary-map",
+   "jurisdiction": "WV",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "West Virginia Office of Medical Cannabis (OMC), West Virginia Department of Health",
+   "title": "Find a Dispensary map",
+   "landing_url": "https://omc.wv.gov/dispensary",
+   "fetch": {
+    "method": "adapter",
+    "module": "wv",
+    "ext": "json",
+    "list": "dispensary-map",
+    "url": "https://omc.wv.gov/dispensary",
+    "report_url": "https://omc.wv.gov/data-and-reports"
+   },
+   "map": {
+    "name": "Trade Name",
+    "licensee": "Dispensary Name",
+    "street": "Address Line 1",
+    "street2": "Address Line 2",
+    "city": "City",
+    "state": "State",
+    "zip": "ZIP",
+    "county": "County",
+    "phone": "Phone",
+    "status": "Status",
+    "license_number": "License Number (Biennial Report)",
+    "license_type": {
+     "const": "Dispensary"
+    },
+    "lat": "Latitude",
+    "lon": "Longitude"
+   },
+   "list_is_active_only": true,
+   "category_rules": [
+    ["dispensary", "dispensary"]
+   ],
+   "count_columns": [
+    "Status",
+    "County"
+   ],
+   "kept_rule": "Every dispensary on OMC's Find a Dispensary map, which shows dispensaries OMC marks \"Operational with Product\".",
+   "label": "dispensaries West Virginia's Office of Medical Cannabis shows on its Find a Dispensary map",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of OMC's Find a Dispensary map, not a live license verification; OMC asks patients to contact dispensaries for hours and products. The map lists only dispensaries operating with product, so a permitted dispensary that is not open is not on it. Trade name, permit holder (OMC's \"Dispensary Name\"), street address, phone, status and coordinates are read from the map data on the page; the county comes from each dispensary's OMC page (kept as OMC Page). The map gives no license numbers: an entry carries the license number of the one dispensary in the newest OMC Biennial Report with the same city and the best-matching business or trade name. Where one holder has two licenses in a city (Mountaineer Releaf in Beckley and in Huntington), the license the report gives a Date Operational is used, since the map shows only operating dispensaries. Entries with no match (Greenlight, 1000 Highland Ave, Bluefield, which the 2025 report does not list) have no number. Coordinates are OMC's own; at least one (93 Hickory Dr, Beckley) falls outside Raleigh County."
+  },
+  {
+   "id": "us-wv-omc-physicians",
+   "jurisdiction": "WV",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "West Virginia Office of Medical Cannabis (OMC), West Virginia Department of Health",
+   "title": "Registered physicians list (PDF)",
+   "landing_url": "https://omc.wv.gov/schedule-appointment",
+   "fetch": {
+    "method": "adapter",
+    "module": "wv",
+    "ext": "json",
+    "list": "physicians",
+    "url": "https://omc.wv.gov/media/23/download?inline"
+   },
+   "map": {
+    "name": "Physician",
+    "license_number": "Registration Number",
+    "license_type": {
+     "const": "Registered Physician"
+    },
+    "address": "Address",
+    "street": "Street",
+    "city": "City",
+    "state": "State",
+    "zip": "ZIP",
+    "county": "County",
+    "phone": "Phone",
+    "website": "Website"
+   },
+   "private": {
+    "email": [
+     "Email"
+    ]
+   },
+   "list_is_active_only": true,
+   "category_rules": [
+    ["registered physician", "medical-doctor"]
+   ],
+   "count_columns": [
+    "County",
+    "Listed under"
+   ],
+   "kept_rule": "Every physician on OMC's registered physicians list, published for patients looking for a physician who can certify them for medical cannabis.",
+   "label": "physicians West Virginia's Office of Medical Cannabis lists as registered to certify patients",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of OMC's registered physicians PDF (\"Updated -- PHYSICIANS LIST.pdf\"), not a live verification. OMC lists only registered physicians who agreed to be posted, so the list is shorter than OMC's count of registered physicians. The ID comes from the OMC registration number printed after each name (PHY...); one is printed with five digits (PHY00007) and is kept as printed. A physician listed at several offices has one record per office. Each address is one printed line: street and city are split only where a comma separates them, otherwise the line is kept whole in address with its state and ZIP. County is the county heading OMC lists the physician under; physicians under OMC's \"OUT OF STATE Registered Physicians\" heading have practice addresses in other states. Emails are not published. One listed physician with neither a registration number nor an address is left out. The telehealth companies listed at the end of the PDF are not registered physicians and are not included."
+  }
+ ]
+}
