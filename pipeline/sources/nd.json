@@ -1,0 +1,69 @@
+{
+ "state": "ND",
+ "sources": [
+  {
+   "id": "us-nd-hhs-dispensaries",
+   "jurisdiction": "ND",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "North Dakota Department of Health and Human Services (HHS), Medical Marijuana Program",
+   "title": "Dispensary Locations",
+   "landing_url": "https://www.hhs.nd.gov/mm/dispensary-locations",
+   "fetch": {
+    "method": "adapter",
+    "module": "nd",
+    "ext": "json",
+    "url": "https://www.hhs.nd.gov/mm/dispensary-locations"
+   },
+   "map": {
+    "name": "Dispensary",
+    "address": "Address",
+    "street": {"column": "Address", "regex": "^(.+?)(?:,?\\s+#\\s*\\w+|,\\s*(?i:suite|ste|unit)\\b.*)?$"},
+    "street2": {"column": "Address", "regex": "(#\\s*\\w+|(?i:suite|ste|unit)\\b.*)$"},
+    "city": "City",
+    "phone": "Phone",
+    "website": "Website",
+    "license_type": {"const": "Medical marijuana dispensary"}
+   },
+   "category": "dispensary",
+   "list_is_active_only": true,
+   "count_columns": [
+    "City",
+    "Dispensary"
+   ],
+   "kept_rule": "Every dispensary on HHS's Dispensary Locations page (each city block with a dispensary name, street address and phone). A dispensary missing from a later pull is kept as inactive.",
+   "label": "medical marijuana dispensaries North Dakota's Department of Health and Human Services lists",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "A dated copy of HHS's Dispensary Locations page, not a live registration check. The page has no status column and lists only dispensaries now operating, so every listed dispensary is treated as registered and active. It gives no registration certificate numbers, registration dates, ZIP codes, counties or legal entity names, so each record's ID comes from its name and street address, and four records share the trade name Curaleaf (Devils Lake, Dickinson, Jamestown, Minot). The page prints the street on one line (kept as published in 'address'); a suite ('Suite 500') or unit ('#19') is split into street2, and the city is the block's city heading. Store hours are kept as published ('Store hours'); confirm them with the dispensary. HHS's archived Fiscal Year 2024 annual report names the Grand Forks dispensary 'We-Mend (Strive Life)'; that legal name is not copied here because the report is an archived, dated file. The page does not list North Dakota's two manufacturing facilities (the other kind of compassion center); see us-nd-hhs-manufacturing-facilities. HHS publishes no list of practitioners or events."
+  },
+  {
+   "id": "us-nd-hhs-manufacturing-facilities",
+   "jurisdiction": "ND",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "publisher": "North Dakota Department of Health and Human Services (HHS), Medical Marijuana Program",
+   "title": "Medical Marijuana Program Annual Report, Fiscal Year 2024 (Compassion Centers section, archived)",
+   "landing_url": "https://www.hhs.nd.gov/mm/annual-reports",
+   "fetch": {
+    "method": "manual",
+    "url": "https://www.hhs.nd.gov/sites/default/files/documents/DOH%20Legacy/MM/Annual-Report-FY-2024-archive.pdf"
+   },
+   "map": {
+    "name": "Manufacturing facility",
+    "city": "City",
+    "license_type": {"const": "Medical marijuana manufacturing facility"}
+   },
+   "category": "cultivator",
+   "list_is_active_only": true,
+   "queue_note": "Checked 2026-12-08 (HTTP 200 for the Medical Marijuana pages, the HHS sitemap and the PDF). HHS has no page or file listing manufacturing facilities: its Medical Marijuana pages (/mm, Dispensary Locations, Healthcare Providers, Status Updates, Archive) link only the dispensary list. The only official list found is the 'Compassion Centers' section of the archived Fiscal Year 2024 annual report (page 7), which names the two registered manufacturing facilities by name and city only: Grassroots Cannabis in Fargo (legal name GR Vending ND, LLC) and Pure Dakota, LLC in Bismarck. It gives no registration number and no street address, and the pipeline files a record only with one of those; the report is also marked archived (a dated file, not a current list). It waits for a person to decide how name-and-city-only licensees should be shown (as with Utah's cultivators and Maryland's conditional licensees). The map below is a placeholder.",
+   "kept_rule": "Not yet read: the two manufacturing facilities HHS names, once name-and-city-only records can be filed from a current HHS list.",
+   "label": "medical marijuana manufacturing facilities North Dakota's Department of Health and Human Services names",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "limitations": "Not read. The annual report is archived and dated (fiscal year ending June 30, 2024) and names the facilities by city only."
+  }
+ ]
+}

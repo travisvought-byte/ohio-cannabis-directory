@@ -1,0 +1,44 @@
+{
+ "state": "ND",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 8,
+  "active": 8,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 7,
+  "by_category": {
+   "dispensary": 8
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "North Dakota Department of Health and Human Services (HHS), Medical Marijuana Program",
+   "title": "Dispensary Locations",
+   "label": "medical marijuana dispensaries North Dakota's Department of Health and Human Services lists",
+   "landing_url": "https://www.hhs.nd.gov/mm/dispensary-locations",
+   "download_url": "https://www.hhs.nd.gov/mm/dispensary-locations",
+   "retrieved_on": "2026-12-08",
+   "sha256": "700ef61b628342830a724a0d69e710e0e80df0917503b77768fd659695fdb8d0",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 8,
+   "kept_rows": 8,
+   "kept_rule": "Every dispensary on HHS's Dispensary Locations page (each city block with a dispensary name, street address and phone). A dispensary missing from a later pull is kept as inactive.",
+   "limitations": "A dated copy of HHS's Dispensary Locations page, not a live registration check. The page has no status column and lists only dispensaries now operating, so every listed dispensary is treated as registered and active. It gives no registration certificate numbers, registration dates, ZIP codes, counties or legal entity names, so each record's ID comes from its name and street address, and four records share the trade name Curaleaf (Devils Lake, Dickinson, Jamestown, Minot). The page prints the street on one line (kept as published in 'address'); a suite ('Suite 500') or unit ('#19') is split into street2, and the city is the block's city heading. Store hours are kept as published ('Store hours'); confirm them with the dispensary. HHS's archived Fiscal Year 2024 annual report names the Grand Forks dispensary 'We-Mend (Strive Life)'; that legal name is not copied here because the report is an archived, dated file. The page does not list North Dakota's two manufacturing facilities (the other kind of compassion center); see us-nd-hhs-manufacturing-facilities. HHS publishes no list of practitioners or events.",
+   "id": "us-nd-hhs-dispensaries"
+  }
+ ],
+ "records": [
+{"id":"us-nd-x072f689208","name":"Pure Dakota Health of Williston","category":"dispensary","license_type":"Medical marijuana dispensary","active":true,"address":"120 26th Street East, Suite 500","street":"120 26th Street East","street2":"Suite 500","city":"Williston","state":"ND","lat":48.168656,"lon":-103.621007,"geo":"census","phone":"(701) 409-8800","website":"https://www.puredakotahealth.com/","source_id":"us-nd-hhs-dispensaries","lists":{"us-nd-hhs-dispensaries":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Store hours":"Monday: Closed; Tuesday: 10:00a - 6:00p; Wednesday: 10:00a - 6:00p; Thursday: 10:00a - 6:00p; Friday: 10:00a - 6:00p; Saturday 10:00a - 3:00p; Sunday: Closed"}},
+{"id":"us-nd-x0fff1feb89","name":"Pure Dakota Health","category":"dispensary","license_type":"Medical marijuana dispensary","active":true,"address":"4302 13th Ave. S. #19","street":"4302 13th Ave. S.","street2":"#19","city":"Fargo","state":"ND","lat":46.861623,"lon":-96.853543,"geo":"census","phone":"(701) 807-1455","website":"https://www.puredakotahealth.com/","source_id":"us-nd-hhs-dispensaries","lists":{"us-nd-hhs-dispensaries":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Store hours":"Monday: Closed; Tuesday: 10:00a - 8:00p; Wednesday: 10:00a - 8:00p; Thursday: 10:00a - 8:00p; Friday: 10:00a - 8:00p; Saturday 10:00a - 6:00p; Sunday: Closed"}},
+{"id":"us-nd-x43518418e4","name":"Curaleaf","category":"dispensary","license_type":"Medical marijuana dispensary","active":true,"address":"310 Highway 2 East","street":"310 Highway 2 East","city":"Devils Lake","state":"ND","phone":"(701) 864-2797","website":"https://nd.curaleaf.com/","source_id":"us-nd-hhs-dispensaries","lists":{"us-nd-hhs-dispensaries":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Store hours":"Monday: Closed; Tuesday: 11:00a - 6:00p; Wednesday: 11:00a - 6:00p; Thursday: 11:00a - 6:00p; Friday: 11:00a - 6:00p; Saturday 11:00a - 6:00p; Sunday: Closed"}},
+{"id":"us-nd-x4860738f51","name":"Pure Dakota Health of Bismarck","category":"dispensary","license_type":"Medical marijuana dispensary","active":true,"address":"1207 Memorial Highway","street":"1207 Memorial Highway","city":"Bismarck","state":"ND","lat":46.807291,"lon":-100.812147,"geo":"census","phone":"(701) 595-0995","website":"https://www.puredakotahealth.com/","source_id":"us-nd-hhs-dispensaries","lists":{"us-nd-hhs-dispensaries":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Store hours":"Monday: Closed; Tuesday: 10:00a - 8:00p; Wednesday: 10:00a - 8:00p; Thursday: 10:00a - 8:00p; Friday: 10:00a - 8:00p; Saturday 10:00a - 6:00p; Sunday: Closed"}},
+{"id":"us-nd-xbea43c1273","name":"Curaleaf","category":"dispensary","license_type":"Medical marijuana dispensary","active":true,"address":"318 24th Street East","street":"318 24th Street East","city":"Dickinson","state":"ND","lat":46.907546,"lon":-102.780392,"geo":"census","phone":"(701) 660-3174","website":"https://nd.curaleaf.com/","source_id":"us-nd-hhs-dispensaries","lists":{"us-nd-hhs-dispensaries":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Store hours":"Monday: Closed; Tuesday: 11:00a - 3:15p, 4:15p - 6:00p*; Wednesday: 11:00a - 3:15p, 4:15p - 6:00p*; Thursday: 11:00a - 3:15p, 4:15p - 6:00p*; Friday: 11:00a - 3:15p, 4:15p - 6:00p*; Saturday 11:00a - 3:15p, 4:15p - 6:00p*; Sunday: Closed; (*) Mountain Time"}},
+{"id":"us-nd-xd17074630a","name":"Curaleaf","category":"dispensary","license_type":"Medical marijuana dispensary","active":true,"address":"1513 Business Loop East","street":"1513 Business Loop East","city":"Jamestown","state":"ND","lat":46.894577,"lon":-98.687198,"geo":"census","phone":"(701) 404-1897","website":"https://nd.curaleaf.com/","source_id":"us-nd-hhs-dispensaries","lists":{"us-nd-hhs-dispensaries":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Store hours":"Monday: Closed; Tuesday: 11:00a - 6:00p; Wednesday: 11:00a - 6:00p; Thursday: 11:00a - 6:00p; Friday: 11:00a - 6:00p; Saturday 11:00a - 6:00p; Sunday: Closed"}},
+{"id":"us-nd-xf975b539ab","name":"Strive Life","category":"dispensary","license_type":"Medical marijuana dispensary","active":true,"address":"1809 13th Ave. North","street":"1809 13th Ave. North","city":"Grand Forks","state":"ND","lat":47.932112,"lon":-97.052051,"geo":"census","phone":"(701) 335-6124","website":"https://www.strivegrandforks.com/","source_id":"us-nd-hhs-dispensaries","lists":{"us-nd-hhs-dispensaries":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Store hours":"Monday: Closed; Tuesday: 11:00a - 6:00p; Wednesday: 10:00a - 6:00p; Thursday: 11:00a - 6:00p; Friday: 10:00a - 6:00p; Saturday 11:00a - 6:00p; Sunday: Closed"}},
+{"id":"us-nd-xfd6a8f66c7","name":"Curaleaf","category":"dispensary","license_type":"Medical marijuana dispensary","active":true,"address":"2301 16th St. SW","street":"2301 16th St. SW","city":"Minot","state":"ND","lat":48.209376,"lon":-101.317496,"geo":"census","phone":"(701) 248-5310","website":"https://nd.curaleaf.com/","source_id":"us-nd-hhs-dispensaries","lists":{"us-nd-hhs-dispensaries":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Store hours":"Monday: Closed; Tuesday: 10:00a - 7:00p; Wednesday: 10:00a - 7:00p; Thursday: 10:00a - 7:00p; Friday: 10:00a - 7:00p; Saturday 10:00a - 7:00p; Sunday: Closed"}}
+ ]
+}
