@@ -68,14 +68,37 @@ def place_of(code, rec):
     return place
 
 
+def at_home(code, rec):
+    """A record whose address is in the state. Some lists include out-of-state practitioners (Oklahoma's
+    and West Virginia's registered doctors); they are listed on the state page, not mapped or paged there."""
+    return not rec.get('state') or rec['state'] == code
+
+
+def on_map(code, rec):
+    return rec.get('lat') is not None and at_home(code, rec)
+
+
 def _place_as_published(code, rec):
+    if not at_home(code, rec):
+        return None
     if rec.get('county'):
         word = SUBDIVISION.get(code, 'County')
         county = re.sub(r'\s+(county|parish|borough)$', '', rec['county'], flags=re.I).strip()
         return ('county', f'{county} {word}', f'{nat.slug(county)}-{word.lower()}')
     if rec.get('city'):
-        return ('city', rec['city'], nat.slug(rec['city']))
+        city = city_name(rec['city'])
+        return ('city', city, nat.slug(city))
     return None
+
+
+# Postal abbreviations some lists use in town names ("Columbia Fls", "Gallatin Gtwy"), spelled out so a
+# town gets one page. St, Ft and Mt stay as published: both spellings are common in real town names.
+CITY_ABBR = {'fls': 'Falls', 'gtwy': 'Gateway', 'spgs': 'Springs', 'hts': 'Heights', 'jct': 'Junction', 'vly': 'Valley',
+             'mtn': 'Mountain', 'ctr': 'Center'}
+
+
+def city_name(city):
+    return re.sub(r'\b(%s)\b\.?' % '|'.join(CITY_ABBR), lambda m: CITY_ABBR[m.group(1).lower()], city, flags=re.I)
 
 
 def place_page(code, name, place):
@@ -142,6 +165,8 @@ def write_finder_data(ledgers=None):
             place = place_of(code, r)
             r2 = dict(r, page=place_page(code, names[code], place) if place in paged else state_page_name(names[code]),
                       active={True: 1, False: 0}.get(r.get('active')))
+            if not at_home(code, r):
+                r2['lat'] = r2['lon'] = None  # listed and searchable, but not a pin on this state's map
             rows.append([r2.get(f) for f in FINDER_FIELDS])
         data = {'state': code, 'updated_on': led.get('updated_on'), 'fields': list(FINDER_FIELDS),
                 'categories': CATEGORIES, 'rows': rows}
@@ -203,8 +228,8 @@ def link_cell(r):
     return '<br>'.join(out)
 
 
-def table_row(r):
-    pin = (f' data-lat="{r["lat"]}" data-lon="{r["lon"]}" data-sub="{nat.esc(addr(r))}"' if r.get('lat') is not None else '')
+def table_row(r, code):
+    pin = (f' data-lat="{r["lat"]}" data-lon="{r["lon"]}" data-sub="{nat.esc(addr(r))}"' if on_map(code, r) else '')
     legal = f'<span class="sub">{nat.esc(r["licensee"])}</span>' if r.get('licensee') and r['licensee'] != r['name'] else ''
     kind = nat.esc(r.get('license_type') or cat_label(r['category']))
     off = ' class="lic-off"' if r.get('active') is False else ''
@@ -237,7 +262,7 @@ def map_section(table_id, what):
 
 def place_body(code, name, place, recs, led):
     label = f'{place[1]}, {name}'
-    pinned = sum(1 for r in recs if r.get('lat') is not None)
+    pinned = sum(1 for r in recs if on_map(code, r))
     cats = sorted({c for r in recs for c in kinds(r).split()}, key=list(CATEGORIES).index)
     options = ''.join(f'<option value="{c}">{nat.esc(cat_label(c))}</option>' for c in cats)
     head = ''.join(f'<th scope="col">{h}</th>' for h in ('Business', 'License type', 'Status', 'Address', 'License number', 'Phone and website'))
@@ -256,7 +281,7 @@ def place_body(code, name, place, recs, led):
         body.append(MAP_ASSETS + map_section('lic-table', f'licensed cannabis businesses in {label}'))
     body.append(f'<div class="scroll" role="region" aria-label="Licenses in {nat.esc(label)}" tabindex="0"><table id="lic-table" class="lic-table">'
                 f'<caption>Licensed cannabis businesses in {nat.esc(label)}</caption><thead><tr>{head}</tr></thead><tbody>'
-                + ''.join(table_row(r) for r in sorted(recs, key=order)) + '</tbody></table></div>')
+                + ''.join(table_row(r, code) for r in sorted(recs, key=order)) + '</tbody></table></div>')
     body.append(f'<p><a href="{state_page_name(name)}">Search every license in {nat.esc(name)}</a> · <a href="{nat.slug(name)}.html">{nat.esc(name)} cannabis laws</a></p>')
     body.append(related(code, name))
     body.append(sources_section(led))
@@ -267,14 +292,20 @@ def state_body(code, name, led, places, unplaced):
     recs = led['records']
     c = led['counts']
     where = 'Ohio, the Heart of America' if code == 'OH' else name
+    mapped = sum(1 for r in recs if on_map(code, r))
+    away = [r for r in recs if not at_home(code, r)]
+    who = (' (doctors registered here who practice elsewhere)' if away and all(r['category'] == 'medical-doctor' for r in away)
+           else '')
+    away_note = (f' {len(away):,} on the list give an address in another state{who}; they are listed under Other places, '
+                 'without a pin.' if away else '')
     types = sorted({r.get('license_type') for r in recs if r.get('license_type')})
     cats = [k for k in CATEGORIES if any(k in kinds(r).split() for r in recs)]
     body = [f'<p class="crumbs"><a href="{HUB}">Licensed businesses</a> › {nat.esc(name)}</p>',
             f'<h1>Licensed cannabis businesses in {nat.esc(where)}</h1>',
             f'<p>{c["records"]:,} licenses and registered organizations from {nat.esc(name)}’s own lists: '
             f'{c["active"]:,} active, {c["inactive"]:,} inactive (kept as history), {c["status_unknown"]:,} pending or not stated. '
-            f'Updated {nat.long_date(led["updated_on"])}. {c["with_map_pin"]:,} are on the map at their street address; the rest have no '
-            'street address on the state’s list (many cultivation sites, for one).</p>', tiles(recs)]
+            f'Updated {nat.long_date(led["updated_on"])}. {mapped:,} are on the map at their street address; the rest have no '
+            f'street address on the state’s list (many cultivation sites, for one).{away_note}</p>', tiles(recs)]
     if code == 'OH':
         body.append(f'<p><strong>Ohio’s full business directory is at <a href="{nat.OHIO_HOME}/directory.html">OhioWeed.org</a></strong>, '
                     'with every dispensary, cultivator, processor and service business the Ohio team has checked.</p>')
@@ -303,10 +334,10 @@ def state_body(code, name, led, places, unplaced):
     if unplaced:
         head = ''.join(f'<th scope="col">{h}</th>' for h in ('Business', 'License type', 'Status', 'Address', 'License number', 'Phone and website'))
         body.append(f'<h2 id="other-places">Other places</h2><p>{len(unplaced):,} records in places with fewer than {MIN_PLACE} listings, '
-                    'or with no county or city on the state’s list.</p>'
+                    f'with no county or city on the state’s list, or with an address outside {nat.esc(name)}.</p>'
                     '<div class="scroll" role="region" aria-label="Records in other places" tabindex="0"><table class="lic-table">'
                     f'<caption>Records in other places in {nat.esc(name)}</caption><thead><tr>{head}</tr></thead><tbody>'
-                    + ''.join(table_row(r) for r in sorted(unplaced, key=lambda r: (addr(r).split(', ')[-2:-1], order(r)))) + '</tbody></table></div>')
+                    + ''.join(table_row(r, code) for r in sorted(unplaced, key=lambda r: (addr(r).split(', ')[-2:-1], order(r)))) + '</tbody></table></div>')
     body.append(f'<p><a href="{nat.slug(name)}.html">{nat.esc(name)} cannabis laws, medical cards and where to buy</a></p>')
     body.append('<h2 id="about-list">About this list</h2><ul>'
                 '<li>Each record is one license (or one registered nonprofit, from the IRS list) and keeps the state’s own wording for its type and status.</li>'
