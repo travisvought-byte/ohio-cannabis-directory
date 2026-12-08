@@ -219,9 +219,14 @@ def fold(ledger, snap, rows):
             continue
         seen.add(match['id'])
         was_active = match.get('active')
-        changed = any(match.get(k) != new.get(k) for k in DETAIL_FIELDS)
-        moved = any(match.get(k) != new.get(k) for k in ('street', 'zip', 'address'))
-        for k in DETAIL_FIELDS:
+        # A record another list also carries keeps the fields this list leaves out (Illinois: the
+        # open data has status and dates, the PDF has street and phone). A record only this list
+        # carries follows it exactly, so a field the source withdrew is withdrawn here too.
+        shared = bool(set(match.get('lists', {})) - {sid})
+        keys = [k for k in DETAIL_FIELDS if new.get(k) is not None] if shared else DETAIL_FIELDS
+        changed = any(match.get(k) != new.get(k) for k in keys)
+        moved = any(match.get(k) != new.get(k) for k in ('street', 'zip', 'address') if k in keys)
+        for k in keys:
             if new.get(k) is not None:
                 match[k] = new[k]
             else:
@@ -230,7 +235,8 @@ def fold(ledger, snap, rows):
             match['lat'], match['lon'], match['geo'] = new['lat'], new['lon'], 'regulator'
         elif moved or match.get('geo') == 'regulator':
             match.pop('lat', None), match.pop('lon', None), match.pop('geo', None)
-        match['active'] = new['active']
+        if not (shared and new['active'] is None):
+            match['active'] = new['active']
         match.pop('status_note', None)
         match.setdefault('lists', {})[sid] = on
         match['last_seen'] = max(match.get('last_seen') or on, on)
