@@ -99,11 +99,12 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1,
-    "queued": 2
+    "active": 2,
+    "queued": 4
    },
    "last_fetch": {
-    "us-de-irs-eo-bmf": "ok"
+    "us-de-irs-eo-bmf": "ok",
+    "us-de-omc-dispensary-locations": "ok"
    },
    "gaps": [
     "no store list",
@@ -120,10 +121,14 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1
+    "active": 4,
+    "queued": 2
    },
    "last_fetch": {
-    "us-dc-irs-eo-bmf": "ok"
+    "us-dc-irs-eo-bmf": "ok",
+    "us-dc-abca-retailers": "ok",
+    "us-dc-abca-non-retail-facilities": "ok",
+    "us-dc-abca-practitioners": "ok"
    },
    "gaps": [
     "no store list",
@@ -345,11 +350,13 @@
    "store_list_age_days": null,
    "law_answers": "8/10",
    "registry": {
-    "active": 1,
-    "queued": 1
+    "active": 2,
+    "queued": 3,
+    "blocked": 1
    },
    "last_fetch": {
-    "us-ar-irs-eo-bmf": "ok"
+    "us-ar-irs-eo-bmf": "ok",
+    "us-ar-adh-testing-labs": "ok"
    },
    "gaps": [
     "no store list",
@@ -367,11 +374,15 @@
    "store_list_age_days": null,
    "law_answers": "9/10",
    "registry": {
-    "active": 1,
-    "queued": 1
+    "active": 4,
+    "queued": 3,
+    "blocked": 1
    },
    "last_fetch": {
-    "us-hi-irs-eo-bmf": "ok"
+    "us-hi-irs-eo-bmf": "ok",
+    "us-hi-omccr-medical-providers": "ok",
+    "us-hi-omccr-hemp-registrants": "ok",
+    "us-hi-omccr-hemp-temporary-events": "ok"
    },
    "gaps": [
     "no store list",
@@ -389,10 +400,11 @@
    "store_list_age_days": null,
    "law_answers": "9/10",
    "registry": {
-    "active": 1
+    "active": 2
    },
    "last_fetch": {
-    "us-ne-irs-eo-bmf": "ok"
+    "us-ne-irs-eo-bmf": "ok",
+    "us-ne-mcc-cultivator-licenses": "ok"
    },
    "gaps": [
     "no store list",
@@ -478,11 +490,12 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1,
-    "queued": 1
+    "active": 2,
+    "queued": 2
    },
    "last_fetch": {
-    "us-sd-irs-eo-bmf": "ok"
+    "us-sd-irs-eo-bmf": "ok",
+    "us-sd-doh-establishments": "ok"
    },
    "gaps": [
     "no store list",
@@ -786,10 +799,12 @@
    "store_list_age_days": 21,
    "law_answers": "10/10",
    "registry": {
-    "active": 1
+    "active": 2,
+    "queued": 1
    },
    "last_fetch": {
-    "us-nd-irs-eo-bmf": "ok"
+    "us-nd-irs-eo-bmf": "ok",
+    "us-nd-hhs-dispensaries": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -850,10 +865,12 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1
+    "active": 2,
+    "blocked": 1
    },
    "last_fetch": {
-    "us-ga-irs-eo-bmf": "ok"
+    "us-ga-irs-eo-bmf": "ok",
+    "us-ga-gmcc-licenses": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -907,10 +924,12 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1
+    "active": 2,
+    "queued": 1
    },
    "last_fetch": {
-    "us-ia-irs-eo-bmf": "ok"
+    "us-ia-irs-eo-bmf": "ok",
+    "us-ia-hhs-licensees": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -1039,10 +1058,12 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1
+    "active": 2,
+    "queued": 2
    },
    "last_fetch": {
-    "us-tx-irs-eo-bmf": "ok"
+    "us-tx-irs-eo-bmf": "ok",
+    "us-tx-dps-tcup-licenses": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -2825,7 +2846,7 @@
    "jurisdiction": "SD",
    "status": "queued",
    "why": "Published with city only, no street address; needs a second source for addresses.",
-   "landing_url": "https://doh.sd.gov/programs/medical-cannabis/med-cannabis-establishments/establishments-list/"
+   "landing_url": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/establishments-list/"
   },
   {
    "id": "us-al-amcc-dispensaries",
@@ -2908,7 +2929,7 @@
    "id": "us-de-omc-dispensaries",
    "jurisdiction": "DE",
    "status": "queued",
-   "why": "14 addresses as page text; small enough to hand-copy next.",
+   "why": "The 14 store addresses are read into the licensee ledger (us-de-omc-dispensary-locations, data/licensees/DE.json, 2026-12-08); not yet folded into the store list.",
    "landing_url": "https://omc.delaware.gov/dispensaries"
   },
   {
@@ -2996,11 +3017,95 @@
    "landing_url": "https://amcc.alabama.gov/cannabis-business-applicants"
   },
   {
+   "id": "us-ar-mmc-license-report",
+   "jurisdiction": "AR",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200; linked as \"Estimated Operations Report\" under Helpful Links on the MMC page; the server copy was uploaded 2024-10-29). One-page LICENSE REPORT with 37 rows: License#, License Type (5 Cultivating Facility, 32 Dispensary), Operation Status, Applicant (a person; private), BusinessName, Zone, County. No street addresses. The operation statuses date from 2019 (\"Operating 7/9/19\", \"Est. October\", \"Pending\"), and ADH's FY2025 annual report counts 37 licensed dispensaries, 8 cultivation facilities and 8 processor facilities, so this is an old snapshot, not the current license list; loading it would mark 2019 entries as current. Waits for a current MMC list or for a person to decide whether to file it as history only. The map is for that case.",
+   "landing_url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/"
+  },
+  {
+   "id": "us-ar-mmc-dispensary-locations",
+   "jurisdiction": "AR",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200; linked as \"Dispensary Locations\" on the MMC page and from ADH's Medical Marijuana Resources page). Two-page, two-column PDF dated 2020-03-17 in its file name: 33 dispensaries by zone, each with trade name, license number in parentheses, sometimes a former name, street and city (no ZIP), and a phone for most. It is the same 2020 file the store-list source us-ar-mmc-dispensaries is queued on as too old. ADH's FY2025 annual report counts 37 licensed dispensaries, so this list is out of date; it is not loaded as a live list. Not a table, so it would also need an adapter to read.",
+   "landing_url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/"
+  },
+  {
+   "id": "us-ar-dfa-nic-licensing",
+   "jurisdiction": "AR",
+   "status": "blocked",
+   "why": "Checked 2026-12-08. MMC's Licensing and Renewal FAQ sends applicants to the NIC Licensing System (HTTP 200, a JavaScript app). Its license pages (licenses, licenses/<type>/<number>) sit behind an account login; the app has no public license search, roster or download. A login wall, not worked around. The map is a placeholder.",
+   "landing_url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/licensing-and-renewal-faq/"
+  },
+  {
    "id": "us-az-adhs-certified-labs-pdf",
    "jurisdiction": "AZ",
    "status": "queued",
    "why": "Checked 2026-12-08 (HTTP 200, 3 pages, revised 08.25.2026). It lists the same 7 labs as the Marijuana Labs report with each lab's legal name or DBA (for example 'L1 Management, LLC dba: Level One Labs'), suite number, the test methods it is certified for and whether it is full scope (6 yes, 1 no). It has no certificate numbers, and three labs' addresses are written differently from the license report (Encore: '16624 N 90th St' vs '16624 North 90th Street'; Sky Analytical: '1122 E Washington Street' vs '1122 East Washington Street'; Kaycha: ZIP 85234 vs 85284), so loading it would file duplicate lab records rather than add fields to the licensed ones. It waits for a person to decide how to attach the test scope to the licensed labs.",
    "landing_url": "https://www.azdhs.gov/licensing/medical-marijuana/index.php#labs"
+  },
+  {
+   "id": "us-dc-abca-retailer-page",
+   "jurisdiction": "DC",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200). ABCA lists retailers it has verified as operational, by ward, as name and street line only (no license number, no ZIP), so the ledger cannot key them against the map layer's licenses. It names two internet retailers (delivery only, no address): Budz & Blooms and Local'd. Storefronts it lists that the layer (79 licenses) does not carry: Apple Dream Shop Columbia (1748 Columbia Road NW), Street Lawyer Dispensary (3400 Connecticut Ave NW) and BluntSluts Cannabis Parlour (1221 Pennsylvania Ave SE); it gives Kush Embassy as 7350 Georgia Ave NW where the layer has 7530. A person could ask ABCA for those licenses' numbers or wait for the layer to add them.",
+   "landing_url": "https://abca.dc.gov/service/find-medical-cannabis-retailer"
+  },
+  {
+   "id": "us-dc-abca-other-businesses-page",
+   "jurisdiction": "DC",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200). ABCA lists 15 businesses not open to the public as open and operating, by ward, with name and license types only (no license number, no street), so the ledger cannot key them. Two are not on the DC GIS layer: Voyager Club (Cultivation Center, Ward 4) and Bud Appetit DC (Manufacturer, Ward 6). The page does not list two layer licensees, West2East LLC (Cultivation Center - Tier 2) and Abunai (Manufacturer, Type 1); they stay as the layer publishes them until the layer changes.",
+   "landing_url": "https://abca.dc.gov/page/other-licensed-medical-cannabis-businesses"
+  },
+  {
+   "id": "us-de-omc-lottery-selected-applicants",
+   "jurisdiction": "DE",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (page and PDF HTTP 200). The Selected Applicant List from OMC's October 24, 2024 license lottery is a 5-page scan from a copier (no text layer) with columns License Type, Fname, Lname, Lottery Ticket No. and County of Operation. Every row names an individual applicant, not a business: there is no entity name, license number or address, and the lottery ticket number is not a license number. Selected applicants then went through supplemental review before conditional licensing; OMC's 2025 Annual Report says 86 businesses were granted conditional licenses, but OMC publishes no list of them. Not read: the scan would need OCR, the names belong under private only, and the pipeline files a record only with a license number or street address. The Official Drawing Record (licLot-LotterySmartPlayGeneratedSelectionReports.pdf) is also a scan.",
+   "landing_url": "https://omc.delaware.gov/adult-use/licensing-process/licensing-lottery-selected-applicants/"
+  },
+  {
+   "id": "us-de-omc-premises-hearing-decisions",
+   "jurisdiction": "DE",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (page and PDFs HTTP 200). OMC posts one Decision and Order PDF per protested premises hearing; three are posted, issued August 24 and 28, 2026: Diamond State Growers, LLC (Townsend), Shangri-La Farms Delaware LLC (Smyrna) and Althea's Farms LLC (Dover). The two with a text layer give the conditional licensee's entity name, OMC license number (N02091 and K03069), the premises street address, the facility type (social equity cultivation; microbusiness cultivation) and the outcome: premises approved, with each order saying it does not grant an active license. The Shangri-La Farms decision is a scan. These are case decisions about single premises, not a list of licenses, so they are not read; they wait for a person to decide whether conditional licensees named only in decisions should be filed. The map is a placeholder for the fields each decision gives.",
+   "landing_url": "https://omc.delaware.gov/adult-use/licensing-process/publichearingdecisions/"
+  },
+  {
+   "id": "us-ga-gbp-low-thc-pharmacies",
+   "jurisdiction": "GA",
+   "status": "blocked",
+   "why": "Checked 2026-12-08. GMCC's Verify a License page says independent pharmacies that dispense low THC oil are licensed by the Georgia Board of Pharmacy, and sends people to the Board's license verification search (gadch.mylicense.com, HTTP 200), choosing 'Pharmacy' and then the 'Low THC Pharmacy' license type. That is a search form, not a published list, and it carries a Google reCAPTCHA challenge, so it was not submitted and not worked around. No downloadable Board list of low THC oil pharmacies was found. The map is a placeholder.",
+   "landing_url": "https://www.gmcc.ga.gov/licensing/verify-a-license"
+  },
+  {
+   "id": "us-hi-omccr-dispensary-licensees",
+   "jurisdiction": "HI",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200). OMCCR's 'Retail dispensary locations in Hawaii' page (and the Registry Program's Find a Dispensary page, https://health.hawaii.gov/medicalcannabisregistry/dispensaries/, HTTP 200) lists the eight licensed medical cannabis dispensaries by county as links to their websites only: Hawaii County: Hawaiian Ethos (hawaiianethos.com), Big Island Grown (bigislandgrown.com); Kauai County: Green Aloha (greenalohakauai.com); Honolulu County: Aloha Green (alohagreen.org), Cure Oahu (cureoahu.com), Noa Botanicals (noacares.com); Maui County: Maui Grown Therapies (mauigrown.com), Pono Life Maui (ponolifemaui.com). DOH publishes no license numbers, licensee entity names, retail dispensing location or production center addresses, or statuses for them, so the ledger cannot key a record. The Dispensary License Applications page holds only the redacted 2016 applications (applicants, not licenses). A person could add these eight from each dispensary's own website as secondary evidence, or ask OMCCR for its licensee list.",
+   "landing_url": "https://health.hawaii.gov/medicalcannabisdispensary/dispensary-websites-and-locations/"
+  },
+  {
+   "id": "us-hi-omccr-testing-labs",
+   "jurisdiction": "HI",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200). The page lists one certified cannabis testing facility, Spectra Analytical Lab, as a link to its website (spectraanalyticallab.com) only: no certificate number, street address or status. The ledger cannot key a record from a name alone; a person could add it from the lab's own website as secondary evidence.",
+   "landing_url": "https://health.hawaii.gov/medicalcannabisregistry/certified-cannabis-testing-facilities/"
+  },
+  {
+   "id": "us-hi-omccr-events-calendar",
+   "jurisdiction": "HI",
+   "status": "blocked",
+   "why": "Blocked on 2026-12-08: the calendar page answered HTTP 403 with a Cloudflare challenge ('Just a moment...'); the Cannabis Insights home page itself answered HTTP 200 and links it. Not worked around. From its menu title it is likely OMCCR's own education and outreach calendar rather than a list of permitted cannabis events (Hawaii has no cannabis event permits); a person should open it in a browser and say whether it lists anything to add.",
+   "landing_url": "https://health.hawaii.gov/cannabisinsights/"
+  },
+  {
+   "id": "us-ia-hhs-consumable-hemp-registrations",
+   "jurisdiction": "IA",
+   "status": "queued",
+   "why": "Checked 2026-12-08. Iowa HHS's Consumable Hemp page (HTTP 200) links \"Registered Consumable Hemp Retailers\" (https://idph.my.site.com/consumablehemp/s/active-retail-facilities) and \"Registered Consumable Hemp Manufacturers\" (https://idph.my.site.com/consumablehemp/s/active-manufacturer-facilities), both HTTP 200. Both are pages of a Salesforce Experience Cloud (Aura/Lightning) app, the Consumable Hemp License Management Portal: the page holds no registrant data, the list is drawn in by the app's scripts through Salesforce's internal API, and HHS links no CSV, Excel or PDF download. These are registrations for hemp products of 0.3% total THC or less (Iowa Code chapter 204), not medical cannabis licenses. Not mined; needs a downloadable list from Iowa HHS.",
+   "landing_url": "https://hhs.iowa.gov/health-prevention/consumable-hemp"
   },
   {
    "id": "us-il-idoa-cannabis-businesses",
@@ -3045,6 +3150,13 @@
    "landing_url": "https://www.dor.ms.gov/mississippi-medical-cannabis-act"
   },
   {
+   "id": "us-nd-hhs-manufacturing-facilities",
+   "jurisdiction": "ND",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200 for the Medical Marijuana pages, the HHS sitemap and the PDF). HHS has no page or file listing manufacturing facilities: its Medical Marijuana pages (/mm, Dispensary Locations, Healthcare Providers, Status Updates, Archive) link only the dispensary list. The only official list found is the 'Compassion Centers' section of the archived Fiscal Year 2024 annual report (page 7), which names the two registered manufacturing facilities by name and city only: Grassroots Cannabis in Fargo (legal name GR Vending ND, LLC) and Pure Dakota, LLC in Bismarck. It gives no registration number and no street address, and the pipeline files a record only with one of those; the report is also marked archived (a dated file, not a current list). It waits for a person to decide how name-and-city-only licensees should be shown (as with Utah's cultivators and Maryland's conditional licensees). The map below is a placeholder.",
+   "landing_url": "https://www.hhs.nd.gov/mm/annual-reports"
+  },
+  {
    "id": "us-nj-crc-practitioners",
    "jurisdiction": "NJ",
    "status": "blocked",
@@ -3078,6 +3190,27 @@
    "status": "queued",
    "why": "Checked 2026-12-08 (HTTP 200, text/csv, last modified 2026-12-04). OMMA's public record of administrative actions filed against commercial licensees: 295 rows naming 289 license numbers, with columns RESPONDENT (the licensed entity), LICENSE NUMBER, DATE FILED (month and day only, no year), CAUSE FOR ACTION and CATEGORY (Suspension, Embargo, Destruction and combinations). It is not a license list: it has no address, license type or license status, and an action dropping off the list would wrongly mark the license inactive in the ledger. Left for a person to decide whether and how to use it (for example as a status note on licenses once a license list exists).",
    "landing_url": "https://oklahoma.gov/omma/administrative-actions/administrative-actions.html"
+  },
+  {
+   "id": "us-sd-doh-licensing-portal",
+   "jurisdiction": "SD",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200). The department's Medical Cannabis Establishments page links its establishment licensing portal, an Accela Citizen Access site (aca-prod.accela.com/SDDOH) with a Cannabis module, for applicants to log in and apply. Its only public listing would be a record search form, not a downloadable list; the search was not submitted and no record was read. Needs a downloadable list with registration numbers and addresses from the department; the map below is a placeholder (the portal's result columns were not seen).",
+   "landing_url": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/"
+  },
+  {
+   "id": "us-tx-dps-tcup-conditional-licensees",
+   "jurisdiction": "TX",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200). DPS announces its HB 46 expansion awards only in news releases, as a two-column list of name and Public Health Region. The newest, 'DPS Releases Corrected Tabulation for Texas Compassionate Use Program Expansion' (May 8, 2026), replaces the Phase I (December 1, 2025) and Phase II (April 1, 2026) releases: 12 organizations 'will be conditionally awarded TCUP licenses, subject to additional due diligence' (Verano Texas, LLC, PHR 10; GTI Texas, LLC dba RISE Dispensaries, PHR 9; Trulieve, TX, Inc, PHR 1; Lone Star Bioscience, Inc, PHR 8; Lonestar Compassionate Care Group, LLC, PHR 3; Texas Patient Access, LLC, PHR 3; Bluebonnet Technologies, LLC, PHR 6; Sawtooth Texas LLC, PHR 4; Bayou City Medical Dispensary, PHR 5; Dilatso, LLC, PHR 2; Texa OP, dba TexaRx, PHR 11; PC TX OPCO LLC dba PharmaCann, PHR 6), and 12 more are on a 'TCUP license eligibility list' for replacements (Story of Texas, LLC; Cresco Labs Texas, LLC; Lone Star Life, LLC; MSC Lone Star, LLC; Texas Medica Collective, LLC; Village Farms, LP; Sua Vaping Inc dba VI Vape City; Yes TX, LLC; JG Texas LLC dba Justice Cannabis Co; Crown Grove Investments, LLC dba Smoke and Vape; Texas Health Systems, Inc; GB Farms Texas Investments, LLC). DPS says conditional licenses do not permit cultivating, manufacturing, distributing or selling until final approval, and the announcement does not guarantee a final license. The releases give no license number and no address, and the pipeline files a record only with one of those, so this waits for a person to decide how to carry named conditional awards (as Maryland's conditional licensees wait). The applicant score sheet DPS links (https://www.dps.texas.gov/sites/default/files/documents/rsd/cup/docs/tcup_hb_46_exp_applicant_scores.pdf, HTTP 200, 5 pages) carries application numbers and the original (pre-correction) scores, not license numbers. As of 2026-12-08 DPS's Licensed Dispensaries page still lists only the three earlier licenses, and the DPS news feed has no later TCUP release announcing final licenses.",
+   "landing_url": "https://www.dps.texas.gov/news/dps-releases-corrected-tabulation-texas-compassionate-use-program-expansion"
+  },
+  {
+   "id": "us-tx-dps-curt-physicians",
+   "jurisdiction": "TX",
+   "status": "queued",
+   "why": "Checked 2026-12-08 (HTTP 200). CURT's public Physician Search (linked from DPS's Compassionate Use Program and Licensing and Registration pages) is a JSF/PrimeFaces search form: the visitor picks County, City or Zip and submits it, or uses a 'View All' button that posts the form back. The page itself holds no physician data, and it shows only physicians who have granted permission to publish their information. DPS links no file or open-data copy of the list; its Reports and Statistics page gives yearly physician counts only (PDFs, 2017 to 2026). Not submitted. The map is a placeholder until DPS publishes a list.",
+   "landing_url": "https://curt.dps.texas.gov/app/public/searchPhysician.xhtml"
   },
   {
    "id": "us-ut-udaf-cultivators",

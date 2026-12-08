@@ -86,40 +86,6 @@
    ]
   },
   {
-   "state": "AR",
-   "name": "Arkansas",
-   "market": "medical",
-   "records": 0,
-   "active": 0,
-   "inactive": 0,
-   "with_map_pin": 0,
-   "by_category": {},
-   "updated_on": null,
-   "sources": [
-    {
-     "id": "us-ar-irs-eo-bmf",
-     "status": "active"
-    }
-   ]
-  },
-  {
-   "state": "NE",
-   "name": "Nebraska",
-   "market": "medical",
-   "records": 0,
-   "active": 0,
-   "inactive": 0,
-   "with_map_pin": 0,
-   "by_category": {},
-   "updated_on": null,
-   "sources": [
-    {
-     "id": "us-ne-irs-eo-bmf",
-     "status": "active"
-    }
-   ]
-  },
-  {
    "state": "NH",
    "name": "New Hampshire",
    "market": "medical",
@@ -132,23 +98,6 @@
    "sources": [
     {
      "id": "us-nh-irs-eo-bmf",
-     "status": "active"
-    }
-   ]
-  },
-  {
-   "state": "ND",
-   "name": "North Dakota",
-   "market": "medical",
-   "records": 0,
-   "active": 0,
-   "inactive": 0,
-   "with_map_pin": 0,
-   "by_category": {},
-   "updated_on": null,
-   "sources": [
-    {
-     "id": "us-nd-irs-eo-bmf",
      "status": "active"
     }
    ]
@@ -284,11 +233,12 @@
    "state": "DE",
    "name": "Delaware",
    "market": "adult-use",
-   "records": 1,
-   "active": 1,
+   "records": 15,
+   "active": 15,
    "inactive": 0,
-   "with_map_pin": 1,
+   "with_map_pin": 14,
    "by_category": {
+    "dispensary": 14,
     "advocacy": 1
    },
    "updated_on": "2026-12-08",
@@ -296,6 +246,18 @@
     {
      "id": "us-de-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-de-omc-dispensary-locations",
+     "status": "active"
+    },
+    {
+     "id": "us-de-omc-lottery-selected-applicants",
+     "status": "queued"
+    },
+    {
+     "id": "us-de-omc-premises-hearing-decisions",
+     "status": "queued"
     }
    ]
   },
@@ -303,11 +265,17 @@
    "state": "DC",
    "name": "District of Columbia",
    "market": "adult-use",
-   "records": 12,
-   "active": 12,
-   "inactive": 0,
-   "with_map_pin": 11,
+   "records": 611,
+   "active": 110,
+   "inactive": 2,
+   "with_map_pin": 579,
    "by_category": {
+    "dispensary": 79,
+    "cultivator": 9,
+    "processor": 10,
+    "testing-lab": 1,
+    "delivery": 1,
+    "medical-doctor": 499,
     "advocacy": 10,
     "trade-association": 2
    },
@@ -316,6 +284,26 @@
     {
      "id": "us-dc-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-dc-abca-retailers",
+     "status": "active"
+    },
+    {
+     "id": "us-dc-abca-non-retail-facilities",
+     "status": "active"
+    },
+    {
+     "id": "us-dc-abca-practitioners",
+     "status": "active"
+    },
+    {
+     "id": "us-dc-abca-retailer-page",
+     "status": "queued"
+    },
+    {
+     "id": "us-dc-abca-other-businesses-page",
+     "status": "queued"
     }
    ]
   },
@@ -844,6 +832,41 @@
    ]
   },
   {
+   "state": "AR",
+   "name": "Arkansas",
+   "market": "medical",
+   "records": 4,
+   "active": 4,
+   "inactive": 0,
+   "with_map_pin": 4,
+   "by_category": {
+    "testing-lab": 4
+   },
+   "updated_on": "2026-12-08",
+   "sources": [
+    {
+     "id": "us-ar-irs-eo-bmf",
+     "status": "active"
+    },
+    {
+     "id": "us-ar-adh-testing-labs",
+     "status": "active"
+    },
+    {
+     "id": "us-ar-mmc-license-report",
+     "status": "queued"
+    },
+    {
+     "id": "us-ar-mmc-dispensary-locations",
+     "status": "queued"
+    },
+    {
+     "id": "us-ar-dfa-nic-licensing",
+     "status": "blocked"
+    }
+   ]
+  },
+  {
    "state": "FL",
    "name": "Florida",
    "market": "medical",
@@ -882,18 +905,45 @@
    "state": "HI",
    "name": "Hawaii",
    "market": "medical",
-   "records": 2,
-   "active": 2,
+   "records": 166,
+   "active": 161,
    "inactive": 0,
-   "with_map_pin": 1,
+   "with_map_pin": 125,
    "by_category": {
-    "advocacy": 2
+    "medical-doctor": 76,
+    "advocacy": 2,
+    "distribution": 18,
+    "other-license": 70
    },
    "updated_on": "2026-12-08",
    "sources": [
     {
      "id": "us-hi-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-hi-omccr-medical-providers",
+     "status": "active"
+    },
+    {
+     "id": "us-hi-omccr-hemp-registrants",
+     "status": "active"
+    },
+    {
+     "id": "us-hi-omccr-hemp-temporary-events",
+     "status": "active"
+    },
+    {
+     "id": "us-hi-omccr-dispensary-licensees",
+     "status": "queued"
+    },
+    {
+     "id": "us-hi-omccr-testing-labs",
+     "status": "queued"
+    },
+    {
+     "id": "us-hi-omccr-events-calendar",
+     "status": "blocked"
     }
    ]
   },
@@ -966,6 +1016,56 @@
     {
      "id": "us-ms-dor-dispensary-licenses",
      "status": "blocked"
+    }
+   ]
+  },
+  {
+   "state": "NE",
+   "name": "Nebraska",
+   "market": "medical",
+   "records": 4,
+   "active": 4,
+   "inactive": 0,
+   "with_map_pin": 0,
+   "by_category": {
+    "cultivator": 4
+   },
+   "updated_on": "2026-12-08",
+   "sources": [
+    {
+     "id": "us-ne-irs-eo-bmf",
+     "status": "active"
+    },
+    {
+     "id": "us-ne-mcc-cultivator-licenses",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "state": "ND",
+   "name": "North Dakota",
+   "market": "medical",
+   "records": 8,
+   "active": 8,
+   "inactive": 0,
+   "with_map_pin": 7,
+   "by_category": {
+    "dispensary": 8
+   },
+   "updated_on": "2026-12-08",
+   "sources": [
+    {
+     "id": "us-nd-irs-eo-bmf",
+     "status": "active"
+    },
+    {
+     "id": "us-nd-hhs-dispensaries",
+     "status": "active"
+    },
+    {
+     "id": "us-nd-hhs-manufacturing-facilities",
+     "status": "queued"
     }
    ]
   },
@@ -1045,11 +1145,15 @@
    "state": "SD",
    "name": "South Dakota",
    "market": "medical",
-   "records": 1,
-   "active": 1,
+   "records": 96,
+   "active": 96,
    "inactive": 0,
    "with_map_pin": 0,
    "by_category": {
+    "dispensary": 53,
+    "cultivator": 28,
+    "processor": 13,
+    "testing-lab": 1,
     "trade-association": 1
    },
    "updated_on": "2026-12-08",
@@ -1057,6 +1161,14 @@
     {
      "id": "us-sd-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-sd-doh-establishments",
+     "status": "active"
+    },
+    {
+     "id": "us-sd-doh-licensing-portal",
+     "status": "queued"
     }
    ]
   },
@@ -1138,11 +1250,14 @@
    "state": "GA",
    "name": "Georgia",
    "market": "none or limited",
-   "records": 4,
-   "active": 4,
+   "records": 39,
+   "active": 39,
    "inactive": 0,
-   "with_map_pin": 4,
+   "with_map_pin": 26,
    "by_category": {
+    "dispensary": 28,
+    "cultivator": 6,
+    "testing-lab": 1,
     "advocacy": 4
    },
    "updated_on": "2026-12-08",
@@ -1150,6 +1265,14 @@
     {
      "id": "us-ga-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-ga-gmcc-licenses",
+     "status": "active"
+    },
+    {
+     "id": "us-ga-gbp-low-thc-pharmacies",
+     "status": "blocked"
     }
    ]
   },
@@ -1195,11 +1318,13 @@
    "state": "IA",
    "name": "Iowa",
    "market": "none or limited",
-   "records": 1,
-   "active": 1,
+   "records": 8,
+   "active": 8,
    "inactive": 0,
-   "with_map_pin": 1,
+   "with_map_pin": 8,
    "by_category": {
+    "dispensary": 5,
+    "processor": 2,
     "advocacy": 1
    },
    "updated_on": "2026-12-08",
@@ -1207,6 +1332,14 @@
     {
      "id": "us-ia-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-ia-hhs-licensees",
+     "status": "active"
+    },
+    {
+     "id": "us-ia-hhs-consumable-hemp-registrations",
+     "status": "queued"
     }
    ]
   },
@@ -1271,11 +1404,12 @@
    "state": "TX",
    "name": "Texas",
    "market": "none or limited",
-   "records": 10,
-   "active": 10,
+   "records": 13,
+   "active": 13,
    "inactive": 0,
    "with_map_pin": 9,
    "by_category": {
+    "dispensary": 3,
     "advocacy": 8,
     "trade-association": 2
    },
@@ -1284,6 +1418,18 @@
     {
      "id": "us-tx-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-tx-dps-tcup-licenses",
+     "status": "active"
+    },
+    {
+     "id": "us-tx-dps-tcup-conditional-licensees",
+     "status": "queued"
+    },
+    {
+     "id": "us-tx-dps-curt-physicians",
+     "status": "queued"
     }
    ]
   },
@@ -1327,8 +1473,8 @@
   }
  ],
  "totals": {
-  "records": 20100,
-  "active": 17884,
-  "states_with_ledger": 42
+  "records": 21033,
+  "active": 18311,
+  "states_with_ledger": 45
  }
 }
