@@ -51,6 +51,26 @@ class Normalize(unittest.TestCase):
             self.assertIs(out['active'], want, status)
 
 
+    def test_dates_states_and_suffixes_as_published_elsewhere(self):
+        self.assertEqual(normalize.iso_date('11-23-2026'), '2026-11-23')
+        self.assertEqual(normalize.iso_date('1/5/2026'), '2026-01-05')
+        self.assertEqual(normalize.iso_date('4/20/24'), '2024-04-20')
+        r = row('R-1')
+        r['State'] = 'Illinois'
+        out, _ = normalize.normalize_licensee(r, dict(SOURCE, map=dict(SOURCE['map'], state='State')))
+        self.assertEqual(out['state'], 'IL')  # an out-of-state registrant keeps its own state
+        from pipeline.common import title_if_shouting
+        self.assertEqual(title_if_shouting('PETER VASALLO III'), 'Peter Vasallo III')
+        self.assertEqual(title_if_shouting('1200 US-46 W'), '1200 US-46 W')
+
+    def test_squarespace_captcha_settings_is_not_a_bot_check(self):
+        from pipeline.fetch import bot_check
+        self.assertFalse(bot_check('{"captchasettings":{"enabledfordonations":false}}'))
+        self.assertFalse(bot_check('<script src="https://www.google.com/recaptcha/api.js"></script><h1>laboratories</h1>'))
+        self.assertTrue(bot_check('please complete the captcha to continue'))
+        self.assertTrue(bot_check('<script src="/cdn-cgi/challenge-platform/h/b/orchestrate"></script>'))
+
+
 class Ledger(unittest.TestCase):
     def fresh(self):
         return {'state': 'CO', 'sources': [], 'records': []}
@@ -108,6 +128,18 @@ class Ledger(unittest.TestCase):
             self.assertNotIn('added', counts, seed)
             self.assertNotIn('updated', counts, seed)
             self.assertEqual({r['id']: r for r in led['records']}, first)
+
+    def test_a_license_listed_twice_keeps_its_current_term(self):
+        old, new = row('R-7', status='Expired'), row('R-7', status='Active')
+        old['Expires'], new['Expires'] = '2025-06-30', '2027-06-30'
+        src = dict(SOURCE, map=dict(SOURCE['map'], expires='Expires'))
+        for order in ([old, new], [new, old]):
+            led = self.fresh()
+            ledger.fold(led, {'source_id': 'us-co-test', 'retrieved_on': '2026-01-01'},
+                        [normalize.normalize_licensee(r, src)[0] for r in order])
+            self.assertEqual(len(led['records']), 1)
+            self.assertEqual((led['records'][0]['status'], led['records'][0]['expires']), ('Active', '2027-06-30'))
+            self.assertIs(led['records'][0]['active'], True)
 
     def test_no_license_number_matches_by_address_and_name(self):
         led = self.fresh()

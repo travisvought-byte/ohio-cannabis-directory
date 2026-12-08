@@ -148,6 +148,20 @@ def keep(row, rules):
     return True
 
 
+def state_code(name):
+    """'Illinois' -> 'IL' (any jurisdiction in data/state-permissions.json); None when it is not a state name."""
+    global _STATE_CODES
+    if _STATE_CODES is None:
+        from pipeline.common import ROOT
+        names = load_json(ROOT / 'data/state-permissions.json')['jurisdictions']
+        _STATE_CODES = {n.lower(): c for c, n in names.items()}
+        _STATE_CODES.update({'washington dc': 'DC', 'washington, dc': 'DC', 'd.c.': 'DC'})
+    return _STATE_CODES.get(re.sub(r'\s+', ' ', name.strip().lower()))
+
+
+_STATE_CODES = None
+
+
 def normalize_row(row, mapping, state, fields=FIELDS):
     out = {}
     for field in fields:
@@ -173,7 +187,9 @@ def normalize_row(row, mapping, state, fields=FIELDS):
     if out.get('county'):
         out['county'] = re.sub(r'\s+county$', '', out['county'], flags=re.I)
     if out.get('state') and len(out['state']) > 2:
-        out['state'] = state
+        out['state'] = state_code(out['state']) or state
+    elif out.get('state'):
+        out['state'] = out['state'].upper()
     if out.get('licensee') and (not out.get('name') or re.match(r'^\d+\s', out['name'])):
         out['name'] = out.pop('licensee')  # some lists put the street in the trade-name column
     if out.get('address'):  # "Portland Or 97214" after title-casing -> "Portland, OR 97214"
@@ -255,9 +271,10 @@ def iso_date(text):
     m = re.match(r'(\d{4}-\d{2}-\d{2})[T ]', text)
     if m:
         return m.group(1)
-    m = re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})(?:\s.*)?', text)
+    m = re.fullmatch(r'(\d{1,2})([/-])(\d{1,2})\2(\d{4}|\d{2})(?:\s.*)?', text)
     if m:
-        return f'{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}'
+        year = m.group(4) if len(m.group(4)) == 4 else f'20{m.group(4)}'  # "4/20/24": licenses date from this century
+        return f'{year}-{int(m.group(1)):02d}-{int(m.group(3)):02d}'
     return text
 
 

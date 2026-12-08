@@ -165,7 +165,9 @@ def title_if_shouting(text):
     for i, w in enumerate(text.lower().split(' ')):
         if w in ('llc', 'inc', 'ltd', 'lp', 'llp', 'pllc'):
             words.append(w.upper() if w != 'inc' else 'Inc')
-        elif re.fullmatch(r'(n|s|e|w|ne|nw|se|sw)', w):
+        elif re.fullmatch(r'(n|s|e|w|ne|nw|se|sw|ii|iii|iv|vi|vii|viii)', w):
+            words.append(w.upper())
+        elif re.fullmatch(r'[a-z]{2}-\d+[a-z]?', w):  # route numbers: US-46, NJ-66
             words.append(w.upper())
         elif re.fullmatch(r'\d+(st|nd|rd|th)', w):
             words.append(w)

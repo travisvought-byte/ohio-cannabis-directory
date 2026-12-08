@@ -29,8 +29,17 @@ from datetime import datetime, timezone
 from pipeline.common import FETCH_LOG, RAW, load_json, registry, save_json
 
 USER_AGENT = 'TheReeferDirectoryPipeline/1.0 (+https://the-reefer.com/about.html; public regulator lists)'
-BOT_MARKERS = ('captcha', 'cf-challenge', 'challenge-platform', 'are you a robot', 'verify you are human',
+BOT_MARKERS = (re.compile(r'captcha(?!settings)'), 'cf-challenge', 'challenge-platform', 'are you a robot', 'verify you are human',
                'access denied', 'request rejected', 'incapsula', 'akamai bot')
+
+
+def bot_check(text):
+    """True when a page reads like a challenge or access page."""
+    # "captcha" counts only outside <script> tags: pa.gov loads reCAPTCHA for its forms on every page and
+    # Squarespace carries "captchaSettings" in its config, while a challenge page says it in visible text.
+    # Cloudflare's "challenge-platform" sits inside a script, so the other markers still read the whole page.
+    visible = re.sub(r'<script\b[^>]*>.*?</script>', ' ', text, flags=re.S)
+    return any(m.search(visible) if hasattr(m, 'search') else m in text for m in BOT_MARKERS)
 
 
 class Blocked(Exception):
@@ -47,7 +56,7 @@ def get(url, params=None, timeout=90, tries=3):
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = resp.read()
                 ctype = resp.headers.get('Content-Type', '')
-            if 'html' in ctype.lower() and any(m in body[:20000].decode('utf-8', 'ignore').lower() for m in BOT_MARKERS):
+            if 'html' in ctype.lower() and bot_check(body[:20000].decode('utf-8', 'ignore').lower()):
                 raise Blocked(f'bot check or access page at {url}')
             return body, ctype
         except urllib.error.HTTPError as err:

@@ -74,9 +74,10 @@ def census_batch(rows):
     """rows: list of (key, street, city, state, zip). Returns {key: (lat, lon, quality, matched)}."""
     buf = io.StringIO()
     w = csv.writer(buf)
-    ids = {}
+    ids, asked = {}, {}
     for i, (key, street, city, state, zipcode) in enumerate(rows):
         ids[str(i)] = key
+        asked[str(i)] = (state or '').upper()
         w.writerow([i, street, city or '', state, zipcode or ''])
     boundary = uuid.uuid4().hex
     body = (f'--{boundary}\r\nContent-Disposition: form-data; name="benchmark"\r\n\r\n{BENCHMARK}\r\n'
@@ -106,6 +107,9 @@ def census_batch(rows):
             continue
         if not (US_BOUNDS[0] <= lat <= US_BOUNDS[1] and US_BOUNDS[2] <= lon <= US_BOUNDS[3]):
             continue
+        parts = [p.strip().upper() for p in row[4].split(',')]
+        if len(parts) >= 3 and asked.get(row[0]) and parts[-2] != asked[row[0]]:
+            continue  # matched in another state (a ZIP or street from somewhere else), so not this address
         out[ids.get(row[0])] = (round(lat, 6), round(lon, 6), row[3].lower(), row[4])
     return out
 

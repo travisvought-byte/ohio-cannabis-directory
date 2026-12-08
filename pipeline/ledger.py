@@ -107,9 +107,21 @@ def number_of(r):
     return None
 
 
+def _newest_first(date):
+    """'2027-03-01' sorts before '2025-03-01' and both before a missing date."""
+    return tuple(-ord(c) for c in date or '') + (0,)
+
+
+def current_first(r):
+    """When a list repeats one license (an old term and the current one), the current term leads:
+    latest expiry, then latest issue or status date, then active before unknown before inactive."""
+    return (_newest_first(r.get('expires')), _newest_first(r.get('issued') or r.get('status_date')),
+            {True: 0, None: 1, False: 2}[r.get('active')], json.dumps(r, sort_keys=True, ensure_ascii=False))
+
+
 def merge_rows(rows):
     """Several rows of one pull that describe the same record -> one row (order-independent)."""
-    rows = sorted(rows, key=lambda r: json.dumps(r, sort_keys=True, ensure_ascii=False))
+    rows = sorted(rows, key=current_first)
     base = dict(rows[0])
     cats = {base['category'], *base.get('also', [])}
     for r in rows[1:]:
