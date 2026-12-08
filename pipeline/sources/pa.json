@@ -46,7 +46,7 @@
    "jurisdiction": "PA",
    "scope": "state",
    "topic": "licensees",
-   "status": "blocked",
+   "status": "active",
    "publisher": "Pennsylvania Department of Health, Bureau of Medical Marijuana",
    "title": "Approved Laboratories (Medical Marijuana Program, Laboratories page)",
    "landing_url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/laboratories",
@@ -86,8 +86,7 @@
    "label": "testing laboratories Pennsylvania's Department of Health lists as approved",
    "evidence_level": "regulator-list",
    "cadence_days": 30,
-   "limitations": "A dated copy of the Approved Laboratories list on the Department of Health's page, not a live approval check. DOH gives no approval number, so records are keyed by name and address. Each entry names a contact person and a phone printed with them; both go to the private CRM only, so the public record has no phone.",
-   "queue_note": "Fetch on 2026-12-08 stopped as 'bot check or access page': the page answered HTTP 200 with the full Approved Laboratories list, but every www.pa.gov page loads Google's reCAPTCHA script (www.google.com/recaptcha/api.js) in its head, which matches the 'captcha' marker in pipeline/fetch.py. Not worked around. Needs a person to decide whether that marker should ignore a reCAPTCHA script tag on a page that served its content; the pa adapter's 'laboratories' reader is ready (6 entries, 5 laboratories)."
+   "limitations": "A dated copy of the Approved Laboratories list on the Department of Health's page, not a live approval check. DOH gives no approval number, so records are keyed by name and address. Each entry names a contact person and a phone printed with them; both go to the private CRM only, so the public record has no phone."
   },
   {
    "id": "us-pa-doh-practitioners",

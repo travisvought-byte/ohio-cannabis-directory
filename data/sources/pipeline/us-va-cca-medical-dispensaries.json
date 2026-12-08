@@ -1,0 +1,48 @@
+{
+ "source_id": "us-va-cca-medical-dispensaries",
+ "jurisdiction": "VA",
+ "topic": "licensees",
+ "publisher": "Virginia Cannabis Control Authority (CCA)",
+ "title": "Dispensary Locations (Medical Cannabis Program)",
+ "label": "medical cannabis dispensaries Virginia's Cannabis Control Authority lists",
+ "landing_url": "https://cca.virginia.gov/medicalcannabis/dispensaries",
+ "download_url": "https://cca.virginia.gov/medicalcannabis/dispensaries",
+ "retrieved_on": "2026-12-08",
+ "sha256": "bb50d6aa98b6e5698f2592242d095026957febe78c4b7852a7c30e83a169ebc7",
+ "evidence_level": "regulator-list",
+ "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+ "export_rows": 25,
+ "export_counts": {
+  "Region": {
+   "Northern Virginia": 6,
+   "Southwestern Virginia": 6,
+   "Eastern Virginia": 6,
+   "South Central Virginia": 5,
+   "Northwestern Virginia": 2
+  },
+  "Health Service Area": {
+   "Health Service Area 2": 6,
+   "Health Service Area 3": 6,
+   "Health Service Area 5": 6,
+   "Health Service Area 4": 5,
+   "Health Service Area 1": 2
+  },
+  "Processor license owned by": {
+   "AYR Virginia": 7,
+   "Jushi Holdings": 6,
+   "Green Thumb Industries": 6,
+   "Verano": 6
+  }
+ },
+ "kept_rule": "Every dispensary on CCA's Dispensary Locations page, which CCA describes as all licensed cannabis dispensaries in Virginia. A dispensary missing from a later pull is kept as inactive.",
+ "kept_rows": 25,
+ "dropped_incomplete_rows": 0,
+ "by_category": {
+  "dispensary": 25
+ },
+ "by_status": {
+  "Licensed": 25
+ },
+ "limitations": "A dated copy of CCA's web page, not a live license verification. CCA publishes no permit numbers, permit dates or status for dispensaries, so every listed dispensary is treated as licensed and active. Map pins come from the U.S. Census geocoder; the coordinates in the page's embedded maps are not used because at least one (RISE Roanoke) sits about 11 km from its street address. Health Service Area and 'Processor license owned by' are from CCA's Pharmaceutical Processors page (https://cca.virginia.gov/medicalcannabis/processors), matched through that page's links to each region's dispensaries. The five pharmaceutical processor permits (one per health service area) are not separate records because CCA lists them only by region and parent company, with no permit number or facility address. Virginia is medical-only until adult-use licensing begins; CCA's timeline (https://cca.virginia.gov/business/licensing) has applications opening by February 1, 2027 and retail sales on July 1, 2027.",
+ "rows_in": "data/licensees/VA.json"
+}

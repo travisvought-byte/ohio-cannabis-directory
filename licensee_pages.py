@@ -56,8 +56,19 @@ def state_slug(name):
     return nat.slug(name)
 
 
+_LABELS = {}  # (code, kind, slug) -> the one label shown for that page, set by paged_places
+
+
 def place_of(code, rec):
-    """(kind, label, slug) of the county or city page a record goes on, or None."""
+    """(kind, label, slug) of the county or city page a record goes on, or None. Spellings that share
+    a page ("McLeod" and "Mcleod") get one label."""
+    place = _place_as_published(code, rec)
+    if place and (code, place[0], place[2]) in _LABELS:
+        return (place[0], _LABELS[(code, place[0], place[2])], place[2])
+    return place
+
+
+def _place_as_published(code, rec):
     if rec.get('county'):
         word = SUBDIVISION.get(code, 'County')
         county = re.sub(r'\s+(county|parish|borough)$', '', rec['county'], flags=re.I).strip()
@@ -107,6 +118,13 @@ def kinds(rec):
 
 
 def paged_places(code, records):
+    spellings = defaultdict(Counter)
+    for r in records:
+        place = _place_as_published(code, r)
+        if place:
+            spellings[(place[0], place[2])][place[1]] += 1
+    for (kind, slug), labels in spellings.items():  # the most used spelling; ties go to the one with more capitals
+        _LABELS[(code, kind, slug)] = sorted(labels, key=lambda s: (-labels[s], s))[0]
     counts = Counter(place_of(code, r) for r in records)
     return {p for p, n in counts.items() if p and n >= MIN_PLACE}
 
