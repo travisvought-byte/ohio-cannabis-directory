@@ -1,0 +1,40 @@
+{
+ "state": "AR",
+ "updated_on": "2026-12-08",
+ "purpose": "Every cannabis license this state's regulator has listed, one record per license, built by pipeline/ledger.py from the dated lists in \"sources\". Records are never deleted: a license that leaves the list is marked inactive with the date it was last listed. Generated; do not hand-edit.",
+ "counts": {
+  "records": 4,
+  "active": 4,
+  "inactive": 0,
+  "status_unknown": 0,
+  "with_map_pin": 4,
+  "by_category": {
+   "testing-lab": 4
+  }
+ },
+ "sources": [
+  {
+   "topic": "licensees",
+   "publisher": "Arkansas Department of Health (ADH), Medical Marijuana program",
+   "title": "Approved Medical Marijuana Labs (Medical Marijuana Resources page)",
+   "label": "medical marijuana testing labs the Arkansas Department of Health lists as approved",
+   "landing_url": "https://healthy.arkansas.gov/programs-services/data-statistics-registries/medical-marijuana/resources/",
+   "download_url": "https://healthy.arkansas.gov/programs-services/data-statistics-registries/medical-marijuana/resources/",
+   "retrieved_on": "2026-12-08",
+   "sha256": "ea5e2a1366ec2ef4e96ea661afc20453e443fc58767dda2ce4e6c964c351a623",
+   "evidence_level": "regulator-list",
+   "evidence_meaning": "Listed by the state or national regulator's own published list on the date retrieved.",
+   "export_rows": 4,
+   "kept_rows": 4,
+   "kept_rule": "Every lab under the heading \"Approved Medical Marijuana Labs\" on ADH's Medical Marijuana Resources page.",
+   "limitations": "A dated copy of a short list printed on an ADH web page (the page's metadata says it was last modified 2026-08-04), not a live license verification. ADH prints name, street, city, ZIP and phone only: no license or approval number, approval or expiry dates and no status, so records are keyed by name and address and every listed lab counts as currently approved. A former name ADH prints in parentheses (\"formerly known as Steep Hill Arkansas\") is kept in extra. This is the only current Arkansas licensee list found: the Medical Marijuana Commission (DFA) publishes no current list of its dispensary, cultivation, processor or transporter licenses (see the queued Arkansas sources), and ADH says it cannot give out information about certifying physicians, so there is no practitioner list.",
+   "id": "us-ar-adh-testing-labs"
+  }
+ ],
+ "records": [
+{"id":"us-ar-x9f41817e09","name":"AcreLabs","category":"testing-lab","license_type":"Approved medical marijuana testing laboratory","active":true,"street":"11711 Hermitage Road","street2":"Suite 6","city":"Little Rock","state":"AR","zip":"72211","lat":34.747007,"lon":-92.404696,"geo":"census","phone":"(501) 516-8028","source_id":"us-ar-adh-testing-labs","lists":{"us-ar-adh-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true,"extra":{"Formerly Known As":"Steep Hill Arkansas"}},
+{"id":"us-ar-xb498bac949","name":"AA Analytics, LLC","category":"testing-lab","license_type":"Approved medical marijuana testing laboratory","active":true,"street":"807 S. Old Missouri Road","street2":"Suite C","city":"Springdale","state":"AR","zip":"72764","lat":36.177016,"lon":-94.116445,"geo":"census","phone":"(479) 334-5197","source_id":"us-ar-adh-testing-labs","lists":{"us-ar-adh-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true},
+{"id":"us-ar-xc16a09d4bd","name":"Arcanna Analytics","category":"testing-lab","license_type":"Approved medical marijuana testing laboratory","active":true,"street":"4333 East 43rd Street","city":"North Little Rock","state":"AR","zip":"72117","lat":34.793809,"lon":-92.216334,"geo":"census","phone":"(501) 658-7645","source_id":"us-ar-adh-testing-labs","lists":{"us-ar-adh-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true},
+{"id":"us-ar-xeaaf675274","name":"Felling Analytical Services and Technology","category":"testing-lab","license_type":"Approved medical marijuana testing laboratory","active":true,"street":"232 South Broadview Street","city":"Greenbrier","state":"AR","zip":"72058","lat":35.211145,"lon":-92.38839,"geo":"census","phone":"(501) 679-2616","source_id":"us-ar-adh-testing-labs","lists":{"us-ar-adh-testing-labs":"2026-12-08"},"first_seen":"2026-12-08","last_seen":"2026-12-08","on_list":true}
+ ]
+}
