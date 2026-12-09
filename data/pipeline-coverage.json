@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-08",
+ "as_of": "2026-12-09",
  "method": "Rank thin state and country pages, so the next mining batch goes where it matters most.\n\nReads the published data (nothing is fetched) and writes:\n  data/pipeline-coverage.json         machine-readable, one row per state and country\n  architecture/PIPELINE_COVERAGE.md   the same, readable, with the source queue\n\nA page is \"thin\" when it has a legal market but is missing what a visitor needs: a store\nlist from the regulator, a fresh copy of it, the official state link, answers to the\nshared law questions, or a patient guide where medical use is legal.\n\nPriority = market weight x gap points. Market weight: adult use 3, medical only 2,\nlimited or varies locally 1, not permitted 0 (a closed market has nothing to list).",
  "states": [
   {
@@ -329,11 +329,12 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 1,
+    "active": 2,
     "queued": 1
    },
    "last_fetch": {
-    "us-wa-irs-eo-bmf": "ok"
+    "us-wa-irs-eo-bmf": "ok",
+    "us-wa-lcb-renewals-open-data": "ok"
    },
    "gaps": [
     "no store list",
@@ -509,7 +510,7 @@
    "market": "medical-only",
    "stores": 29,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 21,
+   "store_list_age_days": 22,
    "law_answers": "9/10",
    "registry": {
     "active": 1
@@ -529,7 +530,7 @@
    "market": "medical-only",
    "stores": 16,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 22,
+   "store_list_age_days": 23,
    "law_answers": "8/10",
    "registry": {
     "active": 3,
@@ -552,7 +553,7 @@
    "market": "allowed",
    "stores": 76,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -574,7 +575,7 @@
    "market": "allowed",
    "stores": 289,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -596,7 +597,7 @@
    "market": "allowed",
    "stores": 131,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 6,
@@ -624,7 +625,7 @@
    "market": "allowed",
    "stores": 406,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 5,
@@ -648,7 +649,7 @@
    "market": "allowed",
    "stores": 228,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -671,7 +672,7 @@
    "market": "allowed",
    "stores": 109,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 5
@@ -694,7 +695,7 @@
    "market": "allowed",
    "stores": 748,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 3
@@ -715,7 +716,7 @@
    "market": "allowed",
    "stores": 9,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 2
@@ -735,7 +736,7 @@
    "market": "medical-only",
    "stores": 799,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 5
@@ -758,7 +759,7 @@
    "market": "medical-only",
    "stores": 26,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 22,
+   "store_list_age_days": 23,
    "law_answers": "10/10",
    "registry": {
     "active": 1
@@ -777,7 +778,7 @@
    "market": "medical-only",
    "stores": 7,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 21,
+   "store_list_age_days": 22,
    "law_answers": "10/10",
    "registry": {
     "active": 1
@@ -796,7 +797,7 @@
    "market": "medical-only",
    "stores": 8,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 21,
+   "store_list_age_days": 22,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -840,7 +841,7 @@
    "market": "medical-only",
    "stores": 63,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 21,
+   "store_list_age_days": 22,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -2964,7 +2965,7 @@
    "id": "us-wa-lcb-licensees",
    "jurisdiction": "WA",
    "status": "queued",
-   "why": "Held for the owner: the page says lists obtained under the Public Records Act may not be used for commercial purposes (RCW 42.56.070(8)).",
+   "why": "Held for the owner: the page says lists obtained under the Public Records Act may not be used for commercial purposes (RCW 42.56.070(8)). Washington licensees now come from LCB's public-domain Cannabis Renewal dataset on data.wa.gov (pipeline/sources/wa.json, Dec 9 2026).",
    "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists"
   },
   {
