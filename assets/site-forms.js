@@ -148,6 +148,14 @@
 
   function wire(form) {
     var type = form.getAttribute('data-siteform');
+    /* Fields with data-from-query="key" start with ?key=... from the link that opened the page. */
+    try {
+      var qs = new URLSearchParams(location.search);
+      Array.prototype.forEach.call(form.querySelectorAll('[data-from-query]'), function (el) {
+        var v = qs.get(el.getAttribute('data-from-query'));
+        if (v && !el.value) el.value = v.slice(0, 300);
+      });
+    } catch (e) { /* old browser: fields start empty */ }
     var sel = form.querySelector('select[data-hash-select]');
     var target = form.querySelector('[data-hint-target]');
     var hint = function () {
