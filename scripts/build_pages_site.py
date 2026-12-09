@@ -206,23 +206,14 @@ def not_found():
     return page
 
 
-# Owner direction, November 28, 2026: advertise High Ground: Ohio Cannabis Summit on every page where it fits,
-# until the event ends. Every published page (not the forwarding stubs, the game or the 404 page) gets a slim strip
-# just after its skip link; the home page also gets a card with the poster. Both leave the build on SUMMIT_ENDS, and
-# a one-line script takes the strip and card off any copy still served after that, like the home page's cup banner.
+# High Ground: Ohio Cannabis Summit. Owner direction, November 28, 2026: advertise it until the event ends.
+# Owner direction, December 9, 2026: it should not be the first thing on every page. So only the home page gets a
+# card with the poster, below the hero; the other pages carry no strip. The card leaves the build on SUMMIT_ENDS, and
+# a one-line script takes it off any copy still served after that, like the home page's cup banner.
 SUMMIT_URL = f'{OHIO_HOME}/summit.html'
 SUMMIT_ENDS = date(2027, 1, 18)
 _SUMMIT_GONE = ('<script>(function(){if(Date.now()>=Date.parse("2027-01-18T05:00:00Z"))'
                 'document.querySelectorAll("[data-summit]").forEach(function(e){e.remove()})})();</script>')
-SUMMIT_STRIP = (
-    '<div class="summit-strip" data-summit role="region" aria-label="Upcoming event" '
-    'style="background:#d7f080;color:#16221e;font:600 1rem/1.4 system-ui,-apple-system,\'Segoe UI\',sans-serif">'
-    '<div style="max-width:1240px;margin:auto;padding:6px 20px;display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap">'
-    '<span><strong>High Ground: Ohio Cannabis Summit</strong> · A Cannabis Community Event · Jan 16–17, 2027, Columbus · '
-    'Cannabis education for veterans, people with disabilities, moms and patients. $10 a day, free with a veteran ID or patient card.</span>'
-    f'<a href="{SUMMIT_URL}" data-track="summit:strip" style="color:#16221e;font-weight:800;text-decoration:underline;'
-    'text-decoration-thickness:2px;min-height:44px;display:inline-flex;align-items:center">RSVP for High Ground</a>'
-    '</div></div>' + _SUMMIT_GONE)
 SUMMIT_CARD = (
     '<section class="summit-card" data-summit aria-labelledby="summit-card-title" style="padding:28px 0 4px">'
     '<div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;background:var(--card,#fff);'
@@ -249,20 +240,15 @@ SUMMIT_CARD = (
 
 
 def add_summit(text, home=False, today=None):
-    """The High Ground strip after the skip link (or at the top of <body>), and on the home page the card after the hero."""
-    if (today or date.today()) >= SUMMIT_ENDS or 'data-summit' in text or '<body' not in text:
+    """On the home page only, the High Ground card after the hero. Every other page is returned unchanged."""
+    if not home or (today or date.today()) >= SUMMIT_ENDS or 'data-summit' in text or '<body' not in text:
         return text
-    skip = re.search(r'<a class="a11y-skip"[^>]*>[^<]*</a>', text)
-    at = skip.end() if skip else re.search(r'<body\b[^>]*>', text).end()
-    text = text[:at] + SUMMIT_STRIP + text[at:]
-    if home:
-        hero = text.find('<section class="hero"')
-        end = text.find('</section>', hero)
-        if min(hero, end) < 0:
-            raise SystemExit('the home page has no hero to put the High Ground card after; check add_summit()')
-        end += len('</section>')
-        text = text[:end] + SUMMIT_CARD + text[end:]
-    return text
+    hero = text.find('<section class="hero"')
+    end = text.find('</section>', hero)
+    if min(hero, end) < 0:
+        raise SystemExit('the home page has no hero to put the High Ground card after; check add_summit()')
+    end += len('</section>')
+    return text[:end] + SUMMIT_CARD + _SUMMIT_GONE + text[end:]
 
 
 
@@ -377,11 +363,9 @@ def build(out):
         if path.name not in FORWARD and path.name not in national and not (path.name.startswith('google') and len(path.name) == 27):
             path.write_text(rebrand(path.read_text(encoding='utf-8')), encoding='utf-8')
 
-    # High Ground: Ohio Cannabis Summit, on every published page until the event ends (add_summit()).
-    for path in out.glob('*.html'):
-        if path.name not in FORWARD and not (path.name.startswith('google') and len(path.name) == 27):
-            path.write_text(add_summit(path.read_text(encoding='utf-8'), home=path.name == 'index.html'), encoding='utf-8')
+    # High Ground: Ohio Cannabis Summit, on the home page only, below the hero, until the event ends (add_summit()).
     home = out / 'index.html'
+    home.write_text(add_summit(home.read_text(encoding='utf-8'), home=True), encoding='utf-8')
     home.write_text(add_homegrown(home.read_text(encoding='utf-8')), encoding='utf-8')
 
     (out / '404.html').write_text(not_found(), encoding='utf-8')
