@@ -126,7 +126,7 @@ __VHG_CSS__
   __VHG_BRAND__
   <p><a href="index.html">← Cannabis directory</a></p><h1>Directory intake</h1>
   <p class="sub">Capture it standing up. Everything stays on this device until you export.</p>
-  <p class="sub update-contact">For a listing update, <a href="__UPDATE_URL__">email VHG</a>. Attach your CSV if you have several updates.</p>
+  <p class="sub update-contact">For a listing update, <a href="__UPDATE_URL__">send it here</a>. For several updates, export your CSV and email it to VHG.</p>
 </header>
 
 <main id="main-content">

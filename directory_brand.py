@@ -153,12 +153,8 @@ def brand_footer():
             + more_guides() + '</footer>')
 
 def update_url(kind='listing'):
-    subjects = {'listing': 'Ohio Cannabis Directory: listing update',
-                'relationship': 'Ohio Cannabis Directory: relationship update'}
-    body = ('Organization or listing link:\r\n\r\n'
-            'Addition or correction:\r\n\r\n'
-            'Website or source:\r\n\r\n')
-    return 'mailto:' + EMAIL + '?' + urlencode({'subject': subjects[kind], 'body': body}, quote_via=quote)
+    """Updates go to the shared form on the-reefer.com, which saves them to the Wix intake (December 9, 2026)."""
+    return 'https://the-reefer.com/send.html#' + {'listing': 'listing-update', 'relationship': 'relationship-update'}[kind]
 
 # The Ohio pages in this repo are published at ohioweed.org. Both sites build from here,
 # so each page names one canonical address wherever it is served from. Pennsylvania and

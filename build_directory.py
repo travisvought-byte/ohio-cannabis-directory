@@ -256,9 +256,7 @@ def main():
     # One icon per route (owner direction, November 24, 2026: symbols that make the page scannable).
     help_icons = ['bank', 'calculator', 'scale', 'flask', 'package', 'people', 'shield', 'lock']
     page = page.replace('__HELP_ROUTES__', ''.join(f'<a class="btn help-route vic" href="directory.html?{html.escape(urlencode({"category": category}), quote=True)}" data-help="{html.escape(category, quote=True)}" data-track="business-help:{action}">{icon(name)}{html.escape(label)}</a>' for (category, label), action, name in zip(help_routes, help_actions, help_icons)))
-    event_subject = quote('Ohio cannabis event submission')
-    event_body = quote('Event name:\nDate and time:\nVenue, city and county:\nOrganizer and public contact:\nOfficial event or registration link:\nAudience and age requirements:\nCost, if any:\n')
-    page = page.replace('__EVENT_SUBMISSION__', f'mailto:veteranhomeguardians@gmail.com?subject={event_subject}&amp;body={event_body}')
+    page = page.replace('__EVENT_SUBMISSION__', 'https://the-reefer.com/send.html#event')
     page = page.replace("__TYPE_OPTS__", type_opts)
     page = page.replace("__AREA_OPTS__", "".join('<option>'+html.escape(a)+'</option>' for a in ["Ohio statewide","Ohio regional","Nationwide incl. Ohio","Multistate, Ohio unconfirmed","Outside Ohio"]))
     page = page.replace("__N_PUB__", str(n_pub))
@@ -590,7 +588,7 @@ __NOVEMBER_BANNER__
       <a class="btn" href="relationships.html">Who works with whom?</a>
       <button class="btn" id="dl">Download these results as CSV</button>
       <button class="btn" id="scope" aria-pressed="false">Show __N_SCOPE__ out-of-scope records</button>
-      <a class="btn" href="__UPDATE_URL__">Email a listing update</a>
+      <a class="btn" href="__UPDATE_URL__">Send a listing update</a>
     </div>
     </details>
 </div>
@@ -601,7 +599,7 @@ __NOVEMBER_BANNER__
 
 <aside class="wrap page-notes" aria-label="About this directory">
   <p>Listings are not paid placements. Any sponsorship or business relationship with a listed organization is disclosed on its record.</p><p>A Veteran Home Guardians resource, compiled and maintained by Travis Vought. Built __BUILT__ from release v__VERSION__. Every record carries the source used to verify it; open the provenance note on any entry to see it.</p>
-  <p class="update-contact">Additions and corrections: <a href="__UPDATE_URL__">__VHG_EMAIL__</a>.</p>
+  <p class="update-contact">Additions and corrections: <a href="__UPDATE_URL__">send us a note</a>.</p>
   <p><a href="intake.html">Capture organizations offline</a> · <a href="relationships.html">Browse 60 documented relationships</a> · <a href="b2b-relationships.csv">Download relationship data</a></p>
   <p>Out-of-scope records are kept rather than deleted so that renamed, acquired and superseded organizations stay findable. They are hidden by default.</p>
   <p>Released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>. Copy it, build on it, keep the attribution. Corrections and additions are welcome and get verified before they go in.</p>
