@@ -58,12 +58,12 @@ TEMPLATE = r'''<!doctype html>
 <h1>Who works with whom?</h1><p class="standfirst">__LANDING_INTRO__</p>
 <div class="searchbox"><input id="q" type="search" aria-label="Search relationships" placeholder="Company, partner or service…"><button id="clear" aria-label="Clear search" type="button">×</button></div>
 <p><label for="group">Relationship type</label> <select id="group"><option value="">All relationship types</option></select></p>
-<div class="actions"><button class="btn" id="share">Copy search link</button><a class="btn" href="b2b-relationships.csv" download>Download relationships CSV</a><a class="btn" href="__RELATIONSHIP_UPDATE_URL__">Email a relationship update</a><span id="share-status" role="status" aria-live="polite"></span></div>
+<div class="actions"><button class="btn" id="share">Copy search link</button><a class="btn" href="b2b-relationships.csv" download>Download relationships CSV</a><a class="btn" href="__RELATIONSHIP_UPDATE_URL__">Send a relationship update</a><span id="share-status" role="status" aria-live="polite"></span></div>
 <p id="tally" role="status" aria-live="polite"></p></div></header>
 <main class="wrap" id="results"></main>
 <section class="wrap" aria-label="Relationships by type">__CHART__</section>
 <noscript><p class="wrap">Read the <a href="b2b-relationships.csv">relationship CSV</a> for all documented relationships and evidence.</p></noscript>
-<aside class="wrap page-notes" aria-label="About this listing"><p>A Veteran Home Guardians resource, compiled and maintained by Travis Vought. Release v__VERSION__ · __DATE__. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p class="update-contact">Additions and corrections: <a href="__RELATIONSHIP_UPDATE_URL__">__VHG_EMAIL__</a>.</p></aside>
+<aside class="wrap page-notes" aria-label="About this listing"><p>A Veteran Home Guardians resource, compiled and maintained by Travis Vought. Release v__VERSION__ · __DATE__. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p class="update-contact">Additions and corrections: <a href="__RELATIONSHIP_UPDATE_URL__">send us a note</a>.</p></aside>
 <script>
 const RELATIONSHIPS=__DATA__;
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

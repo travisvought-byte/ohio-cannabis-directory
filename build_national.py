@@ -956,8 +956,8 @@ def guides_section(data, code, name):
 
 
 def correction_url(place):
-    body = 'Page or state:\r\n\r\nAddition or correction:\r\n\r\nWebsite or source:\r\n\r\n'
-    return 'mailto:' + EMAIL + '?' + urlencode({'subject': f'{SITE_NAME}: correction for {place}', 'body': body}, quote_via=quote)
+    """Corrections go to the site's own form, which saves them to the shared Wix intake (December 9, 2026)."""
+    return 'send.html#correction'
 
 
 def page_url(name):
@@ -1746,7 +1746,8 @@ def privacy_page():
             icon_heading(2, 'typing', 'What you type or choose', 'lock') + ''
             '<p>The state picker, the filters, the maps and the letter builder work inside your browser. What you type there is not sent to this site '
             'and is not saved: it is gone when you close the page. The pages do not use cookies or your browser’s storage.</p>'
-            '<p>If you email a correction or a question, we receive your message and your email address and use them only to answer you and fix the page.</p>',
+            '<p>If you send a correction, a listing request or a question with a form on this site, what you type is saved in a private Wix form that only Veteran Home Guardians can read. '
+            'We use it only to answer you and fix the page. If the form can’t send, your email app opens instead, and the same applies to that email.</p>',
             icon_heading(2, 'sponsors', 'Sponsors', 'tag') + ''
             '<p>Sponsored spots are labeled “Sponsored” and link to the sponsor’s own site. Their pictures are served from this site, so seeing a spot '
             'does not contact the sponsor. Once you follow a sponsor’s link, that site’s privacy rules apply. This site does not share visitor '
@@ -1808,10 +1809,10 @@ def coverage_page(perm, medical, sources):
 def partners_page(perm, sources):
     """How an organization can be listed or link here. Ground rules first; no organization is called a partner until it agrees."""
     body_mail = 'Organization:\r\nWebsite:\r\nState(s) served:\r\nWho you help (patients, veterans, legal aid, business):\r\nContact person:\r\n'
-    mail = 'mailto:' + EMAIL + '?' + urlencode({'subject': f'{SITE_NAME}: partner or listing request', 'body': body_mail}, quote_via=quote)
+    mail = 'send.html#listing'
     sponsor_body = ('Organization:\r\nWebsite:\r\nLicense and state (if you hold one):\r\nStates you want to reach:\r\n'
                     'What you would like the spot to say:\r\nContact person:\r\n')
-    sponsor_mail = 'mailto:' + EMAIL + '?' + urlencode({'subject': f'{SITE_NAME}: sponsoring or advertising', 'body': sponsor_body}, quote_via=quote)
+    sponsor_mail = 'send.html#sponsor'
     link_html = f'<a href="{ORIGIN or DEFAULT_SITE_ORIGIN}/">Cannabis laws, medical cards and help for every state (The Reefer)</a>'
     orgs = []
     for i in perm['national']:
@@ -2245,6 +2246,8 @@ def pages():
            'privacy.html': privacy_page()}
     import hash_myths  # Hash myths, busted (owner direction, November 24, 2026)
     out[hash_myths.NAME] = hash_myths.page(sys.modules[__name__], load_landing()['national_pages'][hash_myths.NAME])
+    import send_page  # one form for corrections, listings, sponsors and events (owner direction, December 9, 2026)
+    out[send_page.NAME] = send_page.page(sys.modules[__name__])
     import weed_santa  # Weed Santa, free cannabis help in Ohio (owner direction, November 25, 2026)
     out[weed_santa.NAME] = weed_santa.page(sys.modules[__name__], load_landing()['national_pages'][weed_santa.NAME])
     # Federal hemp rules (owner direction, November 30, 2026): the national explainer every state page links.

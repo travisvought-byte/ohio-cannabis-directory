@@ -200,7 +200,7 @@ class AdvertisingWordingTest(unittest.TestCase):
         self.assertRegex(partners[start:], r'^<h2 id="sponsor"[^>]*>(<span class="hi">.*?</span>)?Sponsor or advertise</h2>')
         section = partners[start:partners.index('<h2 id="link"', start)]
         for words in ('Who can sponsor', 'labeled “Sponsored”', 'licensed where they operate', 'No health or medical claims',
-                      'under 21', 'reviewed by a person', 'mailto:' + build_national.EMAIL):
+                      'under 21', 'reviewed by a person', 'send.html#sponsor'):
             self.assertIn(words, section)
         self.assertIsNone(re.search(r'\$\s?\d|\bper (month|year|week)\b|\bprice', section, re.I), 'no prices on the page')
 

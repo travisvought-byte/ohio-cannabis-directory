@@ -61,18 +61,28 @@ CSS = ('.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflo
        '@media (prefers-color-scheme:dark){.mi{color:#a8dfbd}.req{color:#f3b0a6}.ws-done{color:var(--ink)}.ws-cta a.secondary{color:#a8dfbd;border-color:#a8dfbd}}')
 
 # Opens the visitor's own email app with the form's answers; shows the same text to copy when no email app opens.
-SCRIPT = ('<script>(function(){function txt(f){var out=[],seen={};var els=f.elements;'
+SCRIPT = ('<script src="../assets/site-forms.js?v=20261209"></script>'
+          '<script>(function(){function pairs(f){var out=[],seen={};var els=f.elements;'
           'for(var i=0;i<els.length;i++){var e=els[i];if(!e.name||e.type==="submit"||e.type==="button")continue;'
           'var lab=e.getAttribute("data-label")||e.name;'
           'if((e.type==="checkbox"||e.type==="radio")&&!e.checked)continue;var v=(e.type==="checkbox"&&!e.value)?"yes":e.value.trim();if(!v)continue;'
           'if(seen[lab]){seen[lab].push(v)}else{seen[lab]=[v];out.push(lab)}}'
-          'return out.map(function(k){return k+": "+seen[k].join(", ")}).join("\\n")}'
+          'return out.map(function(k){return [k,seen[k].join(", ")]})}'
+          'function txt(p){return p.map(function(x){return x[0]+": "+x[1]}).join("\\n")}'
+          'function show(f,thanks){var done=f.querySelector(".ws-done");done.querySelector(".ws-mail").hidden=!!thanks;'
+          'if(thanks)done.querySelector(".ws-msg").textContent=thanks;done.hidden=false;done.querySelector("[data-focus]").focus()}'
+          'function byEmail(f,body){var to=f.getAttribute("data-to"),sub=f.getAttribute("data-subject");'
+          'f.querySelector(".ws-done textarea").value=body;show(f,"");'
+          'window.location.href="mailto:"+to+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)}'
           'var fs=document.querySelectorAll("form.ws-form");for(var j=0;j<fs.length;j++)(function(f){'
           'f.addEventListener("submit",function(ev){ev.preventDefault();if(!f.reportValidity())return;'
-          'var body=txt(f),to=f.getAttribute("data-to"),sub=f.getAttribute("data-subject");'
-          'var done=f.querySelector(".ws-done"),ta=done.querySelector("textarea");ta.value=body;done.hidden=false;'
-          'done.querySelector("[data-focus]").focus();'
-          'window.location.href="mailto:"+to+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)});'
+          'var p=pairs(f),body=txt(p),btn=f.querySelector("button[type=submit]");'
+          'if(!window.SiteForms){byEmail(f,body);return}'
+          'btn.disabled=true;var was=btn.textContent;btn.textContent="Sending...";'
+          'var nm=f.querySelector("input[autocomplete=given-name],input[autocomplete=name]"),note=f.querySelector("textarea[name]");'
+          'window.SiteForms.send({type:f.getAttribute("data-subject"),fields:p,name:nm?nm.value:"",details:note?note.value:"",place:(f.querySelector("select")||{}).value||""})'
+          '.then(function(){f.reset();show(f,f.getAttribute("data-thanks"))},function(){byEmail(f,body)})'
+          '.then(function(){btn.disabled=false;btn.textContent=was})});'
           'var cp=f.querySelector(".ws-copy");cp.addEventListener("click",function(){var ta=f.querySelector(".ws-done textarea");'
           'ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}'
           'if(navigator.clipboard){navigator.clipboard.writeText(ta.value).then(function(){cp.textContent="Copied"},function(){})}else if(ok){cp.textContent="Copied"}})'
@@ -133,10 +143,10 @@ def page(nat, landing):
                 f'<span>{esc(text)} <span class="req">(required)</span></span></label></div>')
 
     def done(kind):
-        return (f'<div class="ws-done" hidden role="status"><p><strong data-focus tabindex="-1">Your email app should open with your {kind} filled in. Press send there.</strong></p>'
-                f'<p>No email app opened? Copy the text below and email it to <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>'
+        return (f'<div class="ws-done" hidden role="status"><p><strong class="ws-msg" data-focus tabindex="-1">That did not go through, so your email app should open with your {kind} filled in. Press send there.</strong></p>'
+                f'<div class="ws-mail"><p>No email app opened? Copy the text below and email it to <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>'
                 f'<label for="{kind}-copy-text" class="sr">Your {kind}</label><textarea id="{kind}-copy-text" readonly></textarea>'
-                f'<p><button type="button" class="ws-copy">Copy the text</button></p></div>')
+                f'<p><button type="button" class="ws-copy">Copy the text</button></p></div></div>')
 
     body = ['<p class="crumbs"><a href="index.html">Home</a> › <a href="help.html">Get help</a> › Weed Santa</p>',
             '<h1>Weed Santa: free cannabis help for Ohio adults who can\'t afford it</h1>', nat.for_you(esc(landing['intro'])),
@@ -169,7 +179,8 @@ def page(nat, landing):
     body.append('<h2 id="ask">Ask for help</h2>'
                 f'<p>{esc(d["privacy"])}</p>'
                 f'<form class="ws-form" id="ask-form" action="mailto:{esc(email)}" method="post" enctype="text/plain" '
-                f'data-to="{esc(email)}" data-subject="Weed Santa request (Ohio)" aria-labelledby="ask">'
+                f'data-to="{esc(email)}" data-subject="Weed Santa request (Ohio)" '
+                'data-thanks="Thank you. Weed Santa got your request and will reach out the way you asked." aria-labelledby="ask">'
                 + text_field('ask-name', 'First name or nickname', required=True, auto='given-name')
                 + text_field('ask-contact', 'Best way to reach you', 'An email address or a phone number that takes texts.', required=True)
                 + county('ask-county')
@@ -190,7 +201,8 @@ def page(nat, landing):
                 '<h3 id="code">The gifter\'s code</h3><ol class="code">'
                 + ''.join(f'<li><strong>{esc(c["title"])}</strong><p>{esc(c["text"])}</p></li>' for c in d['code']) + '</ol>'
                 f'<form class="ws-form" id="give-form" action="mailto:{esc(email)}" method="post" enctype="text/plain" '
-                f'data-to="{esc(email)}" data-subject="Weed Santa gifter interest (Ohio)" aria-labelledby="give">'
+                f'data-to="{esc(email)}" data-subject="Weed Santa gifter interest (Ohio)" '
+                'data-thanks="Thank you. Weed Santa got your note and will reach out to set up a video call." aria-labelledby="give">'
                 + text_field('give-name', 'Your name', required=True, auto='name')
                 + text_field('give-contact', 'Best way to reach you', 'An email address or a phone number that takes texts.', required=True)
                 + county('give-county')
