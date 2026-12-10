@@ -5,13 +5,21 @@ same storefront can appear on both; those rows are merged into one location that
 both kinds and every license number. Two rows are the same location when they share a
 license number, or the same street address and ZIP with a matching name or licensee.
 
+Some regulators publish their store addresses only in a licensee list (topic "licensees"). Such a
+source can carry "store_list": {"kind": "retail" | "medical-dispensary" | "retail-and-medical",
+"status": regex, "license_type": regex, "kind_by_type": [[regex, kind], ...], "label": text}; its dispensary records in the licensee
+ledger (data/licensees/<ST>.json) that are on the list's latest pull, not marked inactive, match
+the regexes and have a real street address (a house number, not a P.O. box) are then read in as
+that state's store list.
+
 build_national.py renders this file as the "Where to buy" list on each state page.
 
 Run: python -m pipeline.merge
 """
+import re
 from collections import defaultdict
 
-from pipeline.common import OUTPUT, SNAPSHOTS, load_json, norm_key, plus_days, registry, save_json, today
+from pipeline.common import LEDGERS, OUTPUT, SNAPSHOTS, load_json, norm_key, plus_days, registry, save_json, today
 
 KIND = {'retail': 'adult-use', 'medical-dispensary': 'medical', 'retail-and-medical': 'adult-use and medical'}
 
@@ -44,8 +52,8 @@ def merge_state(snaps):
     merged, dupes = [], 0
     by_addr = defaultdict(list)
     for snap in snaps:
-        kind = KIND.get(snap['topic'], snap['topic'])
         for r in snap['rows']:
+            kind = KIND.get(r.get('_topic') or snap['topic'], snap['topic'])
             loc = {k: r[k] for k in ('name', 'licensee', 'phone', 'county', 'website', 'lat', 'lon', 'opened') if r.get(k)}
             if loc.get('licensee') and norm_key(loc['licensee']) == norm_key(loc['name']):
                 loc.pop('licensee')
@@ -81,12 +89,50 @@ def merge_state(snaps):
     return out, dupes
 
 
+HOUSE_NUMBER = re.compile(r'^\d+[A-Za-z]?\b')
+PO_BOX = re.compile(r'\bp\.?\s*o\.?\s*box\b', re.I)
+
+
+def ledger_snapshot(source):
+    """A licensee source's store addresses from the ledger, shaped like a store-list snapshot."""
+    rule = source['store_list']
+    meta = load_json(SNAPSHOTS / f'{source["id"]}.json')
+    ledger = load_json(LEDGERS / f'{source["jurisdiction"]}.json')
+    if not meta or not ledger:
+        return None
+    rows = []
+    for r in ledger['records']:
+        street = (r.get('street') or '').strip()
+        if (r.get('category') != 'dispensary' or r.get('active') is False
+                or r.get('lists', {}).get(source['id']) != meta['retrieved_on']
+                or not HOUSE_NUMBER.match(street) or PO_BOX.search(street)
+                or not re.search(rule.get('status', ''), r.get('status') or '', re.I)
+                or not re.search(rule.get('license_type', ''), r.get('license_type') or '', re.I)):
+            continue
+        row = {k: r[k] for k in ('name', 'licensee', 'phone', 'county', 'website', 'lat', 'lon', 'opened', 'street',
+                                 'city', 'state', 'zip', 'license_number') if r.get(k)}
+        for pattern, kind in rule.get('kind_by_type', []):  # a list that mixes adult-use and medical stores
+            if re.search(pattern, r.get('license_type') or '', re.I):
+                row['_topic'] = kind
+                break
+        rows.append(row)
+    return {**meta, 'topic': rule['kind'], 'label': rule['label'], 'rows': rows, 'kept_rows': len(rows),
+            'kept_rule': rule.get('kept_rule', meta.get('kept_rule'))}
+
+
 def build():
     reg = registry()
     names = reg['us_jurisdictions']
     groups = defaultdict(list)
     for source in reg['sources']:
-        if source['topic'] not in KIND or source['jurisdiction'] not in names:
+        if source['jurisdiction'] not in names:
+            continue
+        if source['topic'] == 'licensees' and source.get('store_list') and source.get('status', 'active') == 'active':
+            snap = ledger_snapshot(source)
+            if snap and snap['rows']:
+                groups[source['jurisdiction']].append(({**source, 'label': snap['label']}, snap))
+            continue
+        if source['topic'] not in KIND:
             continue
         snap = load_json(SNAPSHOTS / f'{source["id"]}.json')
         if snap:
