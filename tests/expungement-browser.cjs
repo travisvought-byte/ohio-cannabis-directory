@@ -1,4 +1,5 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const COURTS=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'..','data','record-clearing-courts.json'),'utf8')).courts.length;
 (async()=>{
  const server=await require('./server.cjs')(),browser=await chromium.launch({headless:true});
  try {
@@ -22,7 +23,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.equal(await page.locator('#court-search-results article:visible').count(),2);
   assert((await page.locator('#court-count').textContent()).includes('Morrow'));
   await page.selectOption('#court-county','');
-  assert.equal(await page.locator('#court-search-results article:visible').count(),9);
+  assert.equal(await page.locator('#court-search-results article:visible').count(),COURTS);
   await page.setViewportSize({width:1280,height:900});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.emulateMedia({media:'print'});
@@ -33,7 +34,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const plain=await browser.newContext({javaScriptEnabled:false}),fallback=await plain.newPage();
   await fallback.goto(server.base+'expungement.html');
   await fallback.locator('#online-search > summary').click();
-  assert.equal(await fallback.locator('#court-search-results article:visible').count(),9);
+  assert.equal(await fallback.locator('#court-search-results article:visible').count(),COURTS);
   await fallback.locator('#filing-help > summary').click();
   assert(await fallback.locator('#filing-help a[href*="affidavits-of-indigency"]').isVisible());
   await plain.close();
