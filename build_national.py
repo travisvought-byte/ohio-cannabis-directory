@@ -568,7 +568,7 @@ def more_links(pairs):
 
 
 def load_medical():
-    """Patient guides for the medical-only states (data/medical-programs.json), keyed by state code."""
+    """Patient guides (data/medical-programs.json) for medical-only, adult-use and narrow-program states, keyed by state code."""
     data = json.loads((ROOT / 'data/medical-programs.json').read_text(encoding='utf-8'))
     return data, {p['state']: p for p in data['states']}
 
@@ -883,7 +883,7 @@ MEDICAL_ROWS = [('who', 'Who can get one'), ('fee', 'Cost'), ('fee_help', 'Help 
 def medical_section(prog, cites, name, medical_only=True):
     """How patients get a card, each fact marked with its regulator source."""
     out = [f'<section class="medcard" id="medical-card" aria-labelledby="medical-card-h"><h2 id="medical-card-h">How patients get a medical card in {esc(name)}</h2>',
-           f'<p class="muted">From {esc(prog["agency"])}. ' + ('Adults without a card cannot buy here.' if medical_only else 'Adults 21 and older can also buy without a card; see the answers below.') + '</p>']
+           f'<p class="muted">From {esc(prog["agency"])}. ' + ('Adults 21 and older can also buy without a card; see the answers below.' if not medical_only else 'Only patients in the program can buy here.') + '</p>']
     if prog.get('note'):
         out.append(f'<p class="mednote">{esc(prog["note"]["text"])} {cites.mark([prog["note"]["source"]])}</p>')
     if prog.get('steps'):
@@ -1186,7 +1186,7 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     body.append(guides_section(guides, code, name))
     # What the visitor most likely came for comes first: where adults can buy the store list, elsewhere the medical card.
     adult_status = state_answers.get('adult-use', {}).get('status')
-    card_html = medical_section(prog, cites, name, adult_status == 'medical-only') if prog else ''
+    card_html = medical_section(prog, cites, name, adult_status != 'allowed') if prog else ''
     card_link = '<a href="#medical-card">Get a medical card</a>' if prog else ''
     shop_link = ''
     stores_first = adult_status == 'allowed'
@@ -1564,14 +1564,15 @@ def medical_page(perm, med_data, medical, answers, sources, dispensaries=None):
     limited = sorted(c for c in names if answers.get(c, {}).get('medical', {}).get('status') == 'limited')
     if limited:
         body.append('<h2>States with narrow programs</h2><p>These states allow only low-THC oil or CBD for certain conditions. Open a state to read its answer and source.</p><ul class="pills" style="list-style:none;padding:0">'
-                    + ''.join(f'<li><a class="pill" href="{slug(names[c])}.html#q-medical">{esc(names[c])} <small>{esc(answers[c]["medical"]["short"])}</small></a></li>' for c in limited) + '</ul>')
+                    + ''.join(f'<li><a class="pill" href="{slug(names[c])}.html#{"medical-card" if c in medical else "q-medical"}">{esc(names[c])} <small>{esc(answers[c]["medical"]["short"])}'
+                              f'{" · patient guide" if c in medical else ""}</small></a></li>' for c in limited) + '</ul>')
     body.append('<h2>Paying for it</h2><p>Medicaid, Medicare and insurance generally do not pay for medical cannabis, but some states cut the card fee. '
                 '<a href="coverage.html">See who pays and where the card costs less</a>.</p>'
                 # Owner direction, November 28, 2026: guides link to each other by how visitors identify.
                 '<p><strong>Living with a disability?</strong> <a href="https://mobilitytalk.org/">Mobility Talk</a> has free disability help in every state: '
                 'benefits, equipment repair, rides, in-home help and your rights.</p>')
     body.append('<h2>States where adults can buy</h2><p>Every adult-use state also has a medical program, often with lower taxes or higher limits for patients. '
-                'Patient guides so far:</p><div class="guides">' + ''.join(guide(c) for c in sorted(set(medical) - only, key=lambda c: names[c]))
+                'Patient guides so far:</p><div class="guides">' + ''.join(guide(c) for c in sorted(set(medical) - only - set(limited), key=lambda c: names[c]))
                 + '</div><p><a href="law-medical.html">See every state’s medical program on one page</a>.</p>')
     body.append('<p class="muted">Summaries of state regulator pages, each linked on the state’s page. Not medical or legal advice. A blank fact means the state page we checked did not say.</p>')
     title = 'How to get a medical cannabis card in each state'

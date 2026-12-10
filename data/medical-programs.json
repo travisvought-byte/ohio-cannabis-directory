@@ -1,2170 +1,2397 @@
 {
-  "schema_version": 1,
-  "as_of": "2026-11-16",
-  "purpose": "How patients get a medical cannabis card, state by state, from the regulator's own pages. Covers every medical-only state and, as they are reviewed, states where adults can also buy. Each fact names its source. A missing fact means the regulator page we checked did not state it; it does not mean the program lacks it.",
-  "fields": [
-    "who",
-    "steps",
-    "fee",
-    "card_length",
-    "caregivers",
-    "visitors",
-    "buy",
-    "note",
-    "fee_help"
-  ],
-  "sources": [
+ "schema_version": 1,
+ "as_of": "2026-12-10",
+ "purpose": "How patients get a medical cannabis card, state by state, from the regulator's own pages. Covers every medical-only state and, as they are reviewed, states where adults can also buy. Each fact names its source. A missing fact means the regulator page we checked did not state it; it does not mean the program lacks it.",
+ "fields": [
+  "who",
+  "steps",
+  "fee",
+  "card_length",
+  "caregivers",
+  "visitors",
+  "buy",
+  "note",
+  "fee_help"
+ ],
+ "sources": [
+  {
+   "id": "med-fl-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
+   "title": "Patients",
+   "url": "https://knowthefactsmmj.com/patients/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-fl-cards",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
+   "title": "Registry identification cards",
+   "url": "https://knowthefactsmmj.com/patients/cards/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-fl-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
+   "title": "Frequently asked questions",
+   "url": "https://knowthefactsmmj.com/about/faq/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ok-apply",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Apply (application requirements and fees)",
+   "url": "https://oklahoma.gov/omma/patients-caregivers/apply.html",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ok-licenses",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Patient licenses",
+   "url": "https://oklahoma.gov/omma/patients-caregivers/patient-licenses.html",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ok-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "FAQs",
+   "url": "https://oklahoma.gov/omma/help/faqs.html",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ms-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Mississippi State Department of Health, Medical Cannabis Program",
+   "title": "Frequently asked questions",
+   "url": "https://www.mmcp.ms.gov/faq",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ms-faq-pdf",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Mississippi State Department of Health, Medical Cannabis Program",
+   "title": "Medical Cannabis FAQs (August 2026 tool kit)",
+   "url": "https://www.mmcp.ms.gov/sites/default/files/2026/MMCP%20Tool%20Kit%20-%20August%202026/MSDH_Medical_Cannabis_FAQ.pdf",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ut-apply",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Utah Department of Health and Human Services, Center for Medical Cannabis",
+   "title": "Apply for a patient card",
+   "url": "https://medicalcannabis.utah.gov/patients/apply-for-patient-card/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ut-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Utah Department of Health and Human Services, Center for Medical Cannabis",
+   "title": "Patients",
+   "url": "https://medicalcannabis.utah.gov/patients/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ut-nonres",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Utah Department of Health and Human Services, Center for Medical Cannabis",
+   "title": "Apply for a non-Utah resident card",
+   "url": "https://medicalcannabis.utah.gov/patients/non-utah-resident-card/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-wv-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "West Virginia Office of Medical Cannabis",
+   "title": "Frequently asked questions",
+   "url": "https://omc.wv.gov/faq",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-wv-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "West Virginia Office of Medical Cannabis",
+   "title": "Patients/Caregivers",
+   "url": "https://omc.wv.gov/patientscaregivers",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-al-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Alabama Medical Cannabis Commission",
+   "title": "Patients, Caregivers, & Physicians",
+   "url": "https://amcc.alabama.gov/patients/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-al-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Alabama Medical Cannabis Commission",
+   "title": "Frequently asked questions",
+   "url": "https://amcc.alabama.gov/frequently-asked-questions/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ar-mmj",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Arkansas Department of Health",
+   "title": "Medical marijuana",
+   "url": "https://www.healthy.arkansas.gov/programs-services/topics/medical-marijuana",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-hi-registry",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Hawaii Department of Health, Medical Cannabis Registry Program",
+   "title": "Medical Cannabis Registry Program",
+   "url": "https://health.hawaii.gov/medicalcannabisregistry/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-hi-fees",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Hawaii Department of Health, Medical Cannabis Registry Program",
+   "title": "Certification fee requirements",
+   "url": "https://health.hawaii.gov/medicalcannabisregistry/fees/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-hi-travel",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Hawaii Department of Health, Medical Cannabis Registry Program",
+   "title": "Out-of-state patient application",
+   "url": "https://health.hawaii.gov/medicalcannabisregistry/travel/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-hi-dispensary",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Hawaii Department of Health, Medical Cannabis Dispensary Program",
+   "title": "Medical Cannabis Dispensary Program",
+   "url": "https://health.hawaii.gov/medicalcannabisdispensary/",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ky-apply",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Kentucky Office of Medical Cannabis",
+   "title": "Apply for a card",
+   "url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/application.aspx",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ky-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Kentucky Office of Medical Cannabis",
+   "title": "General questions",
+   "url": "https://kymedcan.ky.gov/FAQs/Pages/General-Questions.aspx",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-la-ldh",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Louisiana Department of Health",
+   "title": "Medical marijuana",
+   "url": "https://ldh.la.gov/bureau-of-sanitarian-services/medical-marijuana",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-nh-tcp",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "New Hampshire Department of Health and Human Services",
+   "title": "Therapeutic Cannabis Program",
+   "url": "https://www.dhhs.nh.gov/programs-services/population-health/therapeutic-cannabis",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-nd-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "North Dakota Health and Human Services",
+   "title": "ND medical marijuana patients",
+   "url": "https://www.hhs.nd.gov/mm/patients",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-nd-out-of-state",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "North Dakota Health and Human Services",
+   "title": "Out-of-state medical marijuana cardholders",
+   "url": "https://www.hhs.nd.gov/mm/out-of-state",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-sd-program",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "South Dakota Department of Health",
+   "title": "Medical cannabis program",
+   "url": "https://doh.sd.gov/programs/medical-cannabis",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-ne-licensees",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Nebraska Medical Cannabis Commission",
+   "title": "Licensees",
+   "url": "https://mcc.nebraska.gov/licensees",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-pa-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Pennsylvania Department of Health",
+   "title": "Medical marijuana patients and caregivers (FAQs)",
+   "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/medical-marijuana-patients",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-pa-program",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Pennsylvania Department of Health",
+   "title": "Medical marijuana program",
+   "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana",
+   "retrieved_on": "2026-11-16"
+  },
+  {
+   "id": "med-oh-obtain",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Ohio Department of Commerce, Division of Cannabis Control",
+   "title": "How to obtain medical marijuana",
+   "url": "https://com.ohio.gov/divisions-and-programs/cannabis-control/patients-caregivers/obtain-medical-marijuana",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-nj-mcp",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "New Jersey Cannabis Regulatory Commission",
+   "title": "Medicinal Cannabis Program",
+   "url": "https://www.nj.gov/cannabis/medicinalcannabis/",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-dc-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "District of Columbia Alcoholic Beverage and Cannabis Administration",
+   "title": "Medical cannabis patients",
+   "url": "https://abca.dc.gov/page/medical-cannabis-patients",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-wa-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Washington State Department of Health",
+   "title": "Medical cannabis: patient frequently asked questions",
+   "url": "https://doh.wa.gov/you-and-your-family/cannabis/medical-cannabis/patient-information/frequently-asked-questions",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-nm-apply",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "New Mexico Department of Health, Medical Cannabis Program",
+   "title": "Medical Cannabis Program application process",
+   "url": "https://www.nmhealth.org/about/mcp/svcs/",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-md-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Maryland Cannabis Administration",
+   "title": "Patients",
+   "url": "https://cannabis.maryland.gov/Pages/patients.aspx",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-mo-apply",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Missouri Department of Health and Senior Services",
+   "title": "How to apply: patient information",
+   "url": "https://health.mo.gov/safety/cannabis/how-to-apply-pi.php",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-mo-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Missouri Department of Health and Senior Services",
+   "title": "Patient and consumer FAQs",
+   "url": "https://health.mo.gov/citizens/cannabis-patient-services/patient-consumer-faqs",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-va-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Virginia Cannabis Control Authority",
+   "title": "Patients and caregivers",
+   "url": "https://cca.virginia.gov/medicalcannabis/patients",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-vt-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Vermont Cannabis Control Board",
+   "title": "Medical program frequently asked questions",
+   "url": "https://ccb.vermont.gov/med-FAQ",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-co-apply",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Colorado Department of Public Health and Environment",
+   "title": "Apply for a Colorado medical marijuana card",
+   "url": "https://cdphe.colorado.gov/apply-colorado-medical-marijuana-card",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-il-program",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Illinois Department of Public Health",
+   "title": "Medical cannabis",
+   "url": "https://dph.illinois.gov/topics-services/prevention-wellness/medical-cannabis.html",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-il-veterans",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Illinois Department of Public Health",
+   "title": "Medical Cannabis Patient Program: veterans requirements",
+   "url": "https://dph.illinois.gov/topics-services/prevention-wellness/medical-cannabis/mcpp-veterans-requirements.html",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-me-program",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Maine Office of Cannabis Policy",
+   "title": "Maine Medical Use of Cannabis Program",
+   "url": "https://www.maine.gov/dafs/ocp/medical-use",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-me-visiting",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Maine Office of Cannabis Policy",
+   "title": "Visiting patients: approved list of states",
+   "url": "https://www.maine.gov/dafs/ocp/medical-use/visiting-patients",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-ny-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "New York State Office of Cannabis Management",
+   "title": "Medical Cannabis Program FAQs",
+   "url": "https://cannabis.ny.gov/medical-cannabis-program-faqs",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-ca-mmicp-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "California Department of Public Health",
+   "title": "Medical Marijuana Identification Card Program: frequently asked questions",
+   "url": "https://www.cdph.ca.gov/Programs/CHSI/Pages/MMICP-FAQs.aspx",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-or-fees",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Oregon Health Authority",
+   "title": "Oregon Medical Marijuana Program: fees",
+   "url": "https://www.oregon.gov/oha/ph/DiseasesConditions/ChronicDisease/MedicalMarijuanaProgram/Pages/OMMP-Fees.aspx",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-or-apply",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Oregon Health Authority",
+   "title": "Oregon Medical Marijuana Program: patient application",
+   "url": "https://www.oregon.gov/oha/ph/diseasesconditions/chronicdisease/medicalmarijuanaprogram/pages/forms.aspx",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-ma-register",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Massachusetts Cannabis Control Commission",
+   "title": "Register as a new patient",
+   "url": "https://masscannabiscontrol.com/patients-caregivers/for-new-patients/register-as-a-new-patient",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-ma-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Massachusetts Cannabis Control Commission",
+   "title": "New patient questions",
+   "url": "https://masscannabiscontrol.com/new-patients/new-patient-faqs",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-az-renewal",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Arizona Department of Health Services",
+   "title": "Registry identification card renewal fact sheet",
+   "url": "https://www.azdhs.gov/documents/licensing/medical-marijuana/mmj-card-renewal-fact-sheet.pdf",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-az-patient",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Arizona Department of Health Services",
+   "title": "Qualifying patients fact sheet",
+   "url": "https://www.azdhs.gov/documents/licensing/medical-marijuana/mm-patient-factsheet.pdf",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-nv-faq",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Nevada Division of Public and Behavioral Health",
+   "title": "Medical Marijuana Patient Cardholder Registry: questions",
+   "url": "https://www.dpbh.nv.gov/regulatory/medical-marijuana-patient-cardholder-registry/faqs/",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-mi-register",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Michigan Cannabis Regulatory Agency",
+   "title": "How do I register as a patient (over age 18) with the Michigan Medical Marijuana Program?",
+   "url": "https://www.michigan.gov/cra/faq/program-list/applicant-questions/how-do-i-register-as-a-patient-over-age-18-with-the-michigan-medical-marijuana-program-mmmp",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-ct-mmp",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Connecticut Department of Consumer Protection",
+   "title": "Medical Marijuana Program",
+   "url": "https://portal.ct.gov/cannabis/medical-marijuana-program",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-ct-register",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Connecticut Department of Consumer Protection",
+   "title": "Patient registration process",
+   "url": "https://portal.ct.gov/DCP/Medical-Marijuana-Program/Patient-Registration-Process",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-ri-mmp",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Rhode Island Department of Health",
+   "title": "Medical Marijuana Program",
+   "url": "https://health.ri.gov/medical-marijuana-0",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-mt-cardholder",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Montana Department of Revenue, Cannabis Control Division",
+   "title": "Cardholder information",
+   "url": "https://revenue.mt.gov/cannabis/cardholder-information",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-mn-register",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Minnesota Department of Health",
+   "title": "How to become a medical cannabis patient",
+   "url": "https://health.state.mn.us/people/cannabis/patients/registration.html",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-ak-registry",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Alaska Department of Health",
+   "title": "Medical marijuana registry",
+   "url": "https://health.alaska.gov/en/education/drugs-and-alcohol/marijuana/medical-marijuana/",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-ak-packet",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Alaska Department of Health, Health Analytics and Vital Records",
+   "title": "Medical marijuana registry application packet",
+   "url": "https://health.alaska.gov/media/ocjibnfh/medicalmarijuana.pdf",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-de-apply",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Delaware Office of the Marijuana Commissioner",
+   "title": "Patients and caregivers application process",
+   "url": "https://omc.delaware.gov/medical/index.shtml?dc=appProc",
+   "retrieved_on": "2026-11-17"
+  },
+  {
+   "id": "med-tx-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Texas Department of Public Safety, Compassionate Use Program",
+   "title": "Patients (FAQ)",
+   "url": "https://www.dps.texas.gov/section/compassionate-use-program/faq/patients",
+   "retrieved_on": "2026-12-10"
+  },
+  {
+   "id": "med-tx-89th",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Texas Department of Public Safety, Compassionate Use Program",
+   "title": "89th Legislation",
+   "url": "https://www.dps.texas.gov/section/compassionate-use-program/89th-legislation",
+   "retrieved_on": "2026-12-10"
+  },
+  {
+   "id": "med-tx-hb46",
+   "kind": "statute",
+   "scope": "state",
+   "publisher": "Texas Legislature",
+   "title": "H.B. No. 46, 89th Legislature, Regular Session (enrolled; effective September 1, 2025)",
+   "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00046F.htm",
+   "retrieved_on": "2026-12-10"
+  },
+  {
+   "id": "med-ga-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Georgia Department of Public Health",
+   "title": "Medical Cannabis Information for Patients and Caregivers",
+   "url": "https://dph.georgia.gov/node/59026",
+   "retrieved_on": "2026-12-10"
+  },
+  {
+   "id": "med-ga-registry",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Georgia Department of Public Health",
+   "title": "Medical Cannabis Patient Registry",
+   "url": "https://dph.georgia.gov/low-thc-oil-registry",
+   "retrieved_on": "2026-12-10"
+  },
+  {
+   "id": "med-ia-patients",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Iowa Department of Health and Human Services, Medical Cannabis Program",
+   "title": "Patients and Caregivers",
+   "url": "https://hhs.iowa.gov/health-prevention/medical-cannabis/patients-caregivers",
+   "retrieved_on": "2026-12-10"
+  },
+  {
+   "id": "med-ia-apply-guide",
+   "kind": "regulator",
+   "scope": "state",
+   "publisher": "Iowa Department of Health and Human Services, Medical Cannabis Program",
+   "title": "Patient application and renewal guide (PDF)",
+   "url": "https://hhs.iowa.gov/media/173/download?inline",
+   "retrieved_on": "2026-12-10"
+  },
+  {
+   "id": "med-ia-code-124e",
+   "kind": "statute",
+   "scope": "state",
+   "publisher": "Iowa Legislature",
+   "title": "Iowa Code chapter 124E, Medical Cannabidiol Act (2026 code)",
+   "url": "https://www.legis.iowa.gov/docs/code/2026/124E.html",
+   "retrieved_on": "2026-12-10"
+  }
+ ],
+ "states": [
+  {
+   "state": "FL",
+   "agency": "Florida Department of Health, Office of Medical Marijuana Use",
+   "who": {
+    "text": "Permanent or seasonal Florida residents diagnosed with a qualifying medical condition by a qualified physician.",
+    "source": "med-fl-patients"
+   },
+   "steps": {
+    "items": [
+     "See a qualified physician. The physician diagnoses a qualifying condition and enters you in the state’s Medical Marijuana Use Registry.",
+     "Apply for your registry ID card online or by mail.",
+     "Once approved, fill your physician’s order at a licensed medical marijuana treatment center, in person or by delivery."
+    ],
+    "source": "med-fl-cards"
+   },
+   "fee": {
+    "text": "$75 per application (online payments add $2.75).",
+    "source": "med-fl-cards"
+   },
+   "card_length": {
+    "text": "Renew every year. Renewals open 45 days before the card expires.",
+    "source": "med-fl-faq"
+   },
+   "caregivers": {
+    "text": "Allowed. Minor patients must name a caregiver, and every caregiver needs their own registry card.",
+    "source": "med-fl-cards"
+   },
+   "visitors": {
+    "text": "Only permanent or seasonal Florida residents can get a Florida card.",
+    "source": "med-fl-patients"
+   },
+   "buy": {
+    "text": "Only at state-approved medical marijuana treatment centers, which may also deliver.",
+    "source": "med-fl-cards"
+   },
+   "links": [
     {
-      "id": "med-fl-patients",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
-      "title": "Patients",
-      "url": "https://knowthefactsmmj.com/patients/",
-      "retrieved_on": "2026-11-16"
+     "label": "Apply for a card",
+     "url": "https://knowthefactsmmj.com/patients/cards/"
     },
     {
-      "id": "med-fl-cards",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
-      "title": "Registry identification cards",
-      "url": "https://knowthefactsmmj.com/patients/cards/",
-      "retrieved_on": "2026-11-16"
+     "label": "Qualified physician list",
+     "url": "https://knowthefactsmmj.com/physicians/list/"
     },
     {
-      "id": "med-fl-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
-      "title": "Frequently asked questions",
-      "url": "https://knowthefactsmmj.com/about/faq/",
-      "retrieved_on": "2026-11-16"
+     "label": "Licensed treatment centers",
+     "url": "https://knowthefactsmmj.com/mmtc/"
     },
     {
-      "id": "med-ok-apply",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Oklahoma Medical Marijuana Authority",
-      "title": "Apply (application requirements and fees)",
-      "url": "https://oklahoma.gov/omma/patients-caregivers/apply.html",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ok-licenses",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Oklahoma Medical Marijuana Authority",
-      "title": "Patient licenses",
-      "url": "https://oklahoma.gov/omma/patients-caregivers/patient-licenses.html",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ok-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Oklahoma Medical Marijuana Authority",
-      "title": "FAQs",
-      "url": "https://oklahoma.gov/omma/help/faqs.html",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ms-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Mississippi State Department of Health, Medical Cannabis Program",
-      "title": "Frequently asked questions",
-      "url": "https://www.mmcp.ms.gov/faq",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ms-faq-pdf",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Mississippi State Department of Health, Medical Cannabis Program",
-      "title": "Medical Cannabis FAQs (August 2026 tool kit)",
-      "url": "https://www.mmcp.ms.gov/sites/default/files/2026/MMCP%20Tool%20Kit%20-%20August%202026/MSDH_Medical_Cannabis_FAQ.pdf",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ut-apply",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Utah Department of Health and Human Services, Center for Medical Cannabis",
-      "title": "Apply for a patient card",
-      "url": "https://medicalcannabis.utah.gov/patients/apply-for-patient-card/",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ut-patients",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Utah Department of Health and Human Services, Center for Medical Cannabis",
-      "title": "Patients",
-      "url": "https://medicalcannabis.utah.gov/patients/",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ut-nonres",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Utah Department of Health and Human Services, Center for Medical Cannabis",
-      "title": "Apply for a non-Utah resident card",
-      "url": "https://medicalcannabis.utah.gov/patients/non-utah-resident-card/",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-wv-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "West Virginia Office of Medical Cannabis",
-      "title": "Frequently asked questions",
-      "url": "https://omc.wv.gov/faq",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-wv-patients",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "West Virginia Office of Medical Cannabis",
-      "title": "Patients/Caregivers",
-      "url": "https://omc.wv.gov/patientscaregivers",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-al-patients",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Alabama Medical Cannabis Commission",
-      "title": "Patients, Caregivers, & Physicians",
-      "url": "https://amcc.alabama.gov/patients/",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-al-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Alabama Medical Cannabis Commission",
-      "title": "Frequently asked questions",
-      "url": "https://amcc.alabama.gov/frequently-asked-questions/",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ar-mmj",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Arkansas Department of Health",
-      "title": "Medical marijuana",
-      "url": "https://www.healthy.arkansas.gov/programs-services/topics/medical-marijuana",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-hi-registry",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Hawaii Department of Health, Medical Cannabis Registry Program",
-      "title": "Medical Cannabis Registry Program",
-      "url": "https://health.hawaii.gov/medicalcannabisregistry/",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-hi-fees",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Hawaii Department of Health, Medical Cannabis Registry Program",
-      "title": "Certification fee requirements",
-      "url": "https://health.hawaii.gov/medicalcannabisregistry/fees/",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-hi-travel",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Hawaii Department of Health, Medical Cannabis Registry Program",
-      "title": "Out-of-state patient application",
-      "url": "https://health.hawaii.gov/medicalcannabisregistry/travel/",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-hi-dispensary",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Hawaii Department of Health, Medical Cannabis Dispensary Program",
-      "title": "Medical Cannabis Dispensary Program",
-      "url": "https://health.hawaii.gov/medicalcannabisdispensary/",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ky-apply",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Kentucky Office of Medical Cannabis",
-      "title": "Apply for a card",
-      "url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/application.aspx",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ky-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Kentucky Office of Medical Cannabis",
-      "title": "General questions",
-      "url": "https://kymedcan.ky.gov/FAQs/Pages/General-Questions.aspx",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-la-ldh",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Louisiana Department of Health",
-      "title": "Medical marijuana",
-      "url": "https://ldh.la.gov/bureau-of-sanitarian-services/medical-marijuana",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-nh-tcp",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "New Hampshire Department of Health and Human Services",
-      "title": "Therapeutic Cannabis Program",
-      "url": "https://www.dhhs.nh.gov/programs-services/population-health/therapeutic-cannabis",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-nd-patients",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "North Dakota Health and Human Services",
-      "title": "ND medical marijuana patients",
-      "url": "https://www.hhs.nd.gov/mm/patients",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-nd-out-of-state",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "North Dakota Health and Human Services",
-      "title": "Out-of-state medical marijuana cardholders",
-      "url": "https://www.hhs.nd.gov/mm/out-of-state",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-sd-program",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "South Dakota Department of Health",
-      "title": "Medical cannabis program",
-      "url": "https://doh.sd.gov/programs/medical-cannabis",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-ne-licensees",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Nebraska Medical Cannabis Commission",
-      "title": "Licensees",
-      "url": "https://mcc.nebraska.gov/licensees",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-pa-patients",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Pennsylvania Department of Health",
-      "title": "Medical marijuana patients and caregivers (FAQs)",
-      "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/medical-marijuana-patients",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-pa-program",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Pennsylvania Department of Health",
-      "title": "Medical marijuana program",
-      "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana",
-      "retrieved_on": "2026-11-16"
-    },
-    {
-      "id": "med-oh-obtain",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Ohio Department of Commerce, Division of Cannabis Control",
-      "title": "How to obtain medical marijuana",
-      "url": "https://com.ohio.gov/divisions-and-programs/cannabis-control/patients-caregivers/obtain-medical-marijuana",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-nj-mcp",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "New Jersey Cannabis Regulatory Commission",
-      "title": "Medicinal Cannabis Program",
-      "url": "https://www.nj.gov/cannabis/medicinalcannabis/",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-dc-patients",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "District of Columbia Alcoholic Beverage and Cannabis Administration",
-      "title": "Medical cannabis patients",
-      "url": "https://abca.dc.gov/page/medical-cannabis-patients",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-wa-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Washington State Department of Health",
-      "title": "Medical cannabis: patient frequently asked questions",
-      "url": "https://doh.wa.gov/you-and-your-family/cannabis/medical-cannabis/patient-information/frequently-asked-questions",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-nm-apply",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "New Mexico Department of Health, Medical Cannabis Program",
-      "title": "Medical Cannabis Program application process",
-      "url": "https://www.nmhealth.org/about/mcp/svcs/",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-md-patients",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Maryland Cannabis Administration",
-      "title": "Patients",
-      "url": "https://cannabis.maryland.gov/Pages/patients.aspx",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-mo-apply",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Missouri Department of Health and Senior Services",
-      "title": "How to apply: patient information",
-      "url": "https://health.mo.gov/safety/cannabis/how-to-apply-pi.php",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-mo-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Missouri Department of Health and Senior Services",
-      "title": "Patient and consumer FAQs",
-      "url": "https://health.mo.gov/citizens/cannabis-patient-services/patient-consumer-faqs",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-va-patients",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Virginia Cannabis Control Authority",
-      "title": "Patients and caregivers",
-      "url": "https://cca.virginia.gov/medicalcannabis/patients",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-vt-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Vermont Cannabis Control Board",
-      "title": "Medical program frequently asked questions",
-      "url": "https://ccb.vermont.gov/med-FAQ",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-co-apply",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Colorado Department of Public Health and Environment",
-      "title": "Apply for a Colorado medical marijuana card",
-      "url": "https://cdphe.colorado.gov/apply-colorado-medical-marijuana-card",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-il-program",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Illinois Department of Public Health",
-      "title": "Medical cannabis",
-      "url": "https://dph.illinois.gov/topics-services/prevention-wellness/medical-cannabis.html",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-il-veterans",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Illinois Department of Public Health",
-      "title": "Medical Cannabis Patient Program: veterans requirements",
-      "url": "https://dph.illinois.gov/topics-services/prevention-wellness/medical-cannabis/mcpp-veterans-requirements.html",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-me-program",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Maine Office of Cannabis Policy",
-      "title": "Maine Medical Use of Cannabis Program",
-      "url": "https://www.maine.gov/dafs/ocp/medical-use",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-me-visiting",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Maine Office of Cannabis Policy",
-      "title": "Visiting patients: approved list of states",
-      "url": "https://www.maine.gov/dafs/ocp/medical-use/visiting-patients",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-ny-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "New York State Office of Cannabis Management",
-      "title": "Medical Cannabis Program FAQs",
-      "url": "https://cannabis.ny.gov/medical-cannabis-program-faqs",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-ca-mmicp-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "California Department of Public Health",
-      "title": "Medical Marijuana Identification Card Program: frequently asked questions",
-      "url": "https://www.cdph.ca.gov/Programs/CHSI/Pages/MMICP-FAQs.aspx",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-or-fees",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Oregon Health Authority",
-      "title": "Oregon Medical Marijuana Program: fees",
-      "url": "https://www.oregon.gov/oha/ph/DiseasesConditions/ChronicDisease/MedicalMarijuanaProgram/Pages/OMMP-Fees.aspx",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-or-apply",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Oregon Health Authority",
-      "title": "Oregon Medical Marijuana Program: patient application",
-      "url": "https://www.oregon.gov/oha/ph/diseasesconditions/chronicdisease/medicalmarijuanaprogram/pages/forms.aspx",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-ma-register",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Massachusetts Cannabis Control Commission",
-      "title": "Register as a new patient",
-      "url": "https://masscannabiscontrol.com/patients-caregivers/for-new-patients/register-as-a-new-patient",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-ma-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Massachusetts Cannabis Control Commission",
-      "title": "New patient questions",
-      "url": "https://masscannabiscontrol.com/new-patients/new-patient-faqs",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-az-renewal",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Arizona Department of Health Services",
-      "title": "Registry identification card renewal fact sheet",
-      "url": "https://www.azdhs.gov/documents/licensing/medical-marijuana/mmj-card-renewal-fact-sheet.pdf",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-az-patient",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Arizona Department of Health Services",
-      "title": "Qualifying patients fact sheet",
-      "url": "https://www.azdhs.gov/documents/licensing/medical-marijuana/mm-patient-factsheet.pdf",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-nv-faq",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Nevada Division of Public and Behavioral Health",
-      "title": "Medical Marijuana Patient Cardholder Registry: questions",
-      "url": "https://www.dpbh.nv.gov/regulatory/medical-marijuana-patient-cardholder-registry/faqs/",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-mi-register",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Michigan Cannabis Regulatory Agency",
-      "title": "How do I register as a patient (over age 18) with the Michigan Medical Marijuana Program?",
-      "url": "https://www.michigan.gov/cra/faq/program-list/applicant-questions/how-do-i-register-as-a-patient-over-age-18-with-the-michigan-medical-marijuana-program-mmmp",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-ct-mmp",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Connecticut Department of Consumer Protection",
-      "title": "Medical Marijuana Program",
-      "url": "https://portal.ct.gov/cannabis/medical-marijuana-program",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-ct-register",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Connecticut Department of Consumer Protection",
-      "title": "Patient registration process",
-      "url": "https://portal.ct.gov/DCP/Medical-Marijuana-Program/Patient-Registration-Process",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-ri-mmp",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Rhode Island Department of Health",
-      "title": "Medical Marijuana Program",
-      "url": "https://health.ri.gov/medical-marijuana-0",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-mt-cardholder",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Montana Department of Revenue, Cannabis Control Division",
-      "title": "Cardholder information",
-      "url": "https://revenue.mt.gov/cannabis/cardholder-information",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-mn-register",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Minnesota Department of Health",
-      "title": "How to become a medical cannabis patient",
-      "url": "https://health.state.mn.us/people/cannabis/patients/registration.html",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-ak-registry",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Alaska Department of Health",
-      "title": "Medical marijuana registry",
-      "url": "https://health.alaska.gov/en/education/drugs-and-alcohol/marijuana/medical-marijuana/",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-ak-packet",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Alaska Department of Health, Health Analytics and Vital Records",
-      "title": "Medical marijuana registry application packet",
-      "url": "https://health.alaska.gov/media/ocjibnfh/medicalmarijuana.pdf",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "med-de-apply",
-      "kind": "regulator",
-      "scope": "state",
-      "publisher": "Delaware Office of the Marijuana Commissioner",
-      "title": "Patients and caregivers application process",
-      "url": "https://omc.delaware.gov/medical/index.shtml?dc=appProc",
-      "retrieved_on": "2026-11-17"
+     "label": "Qualifying conditions",
+     "url": "https://knowthefactsmmj.com/patients/"
     }
-  ],
-  "states": [
+   ]
+  },
+  {
+   "state": "OK",
+   "agency": "Oklahoma Medical Marijuana Authority",
+   "who": {
+    "text": "Oklahoma residents with a physician recommendation form signed within 30 days of applying.",
+    "source": "med-ok-apply"
+   },
+   "steps": {
+    "items": [
+     "Have a physician complete the patient recommendation form.",
+     "Apply online with OMMA, with proof of identity, proof of Oklahoma residency and a photo.",
+     "Buy from any licensed dispensary with your patient license."
+    ],
+    "source": "med-ok-licenses"
+   },
+   "fee": {
+    "text": "$100 (plus a $4.30 card-processing fee). $20 for patients on Medicaid/SoonerSelect or Medicare and for 100% disabled veterans.",
+    "source": "med-ok-apply"
+   },
+   "card_length": {
+    "text": "Two years, or 60 days for a short-term license.",
+    "source": "med-ok-faq"
+   },
+   "caregivers": {
+    "text": "Allowed, with no application fee. A patient can have one caregiver at a time, and the physician must certify the need for one.",
+    "source": "med-ok-apply"
+   },
+   "visitors": {
+    "text": "Patients with a state-issued card from another state can get a 30-day temporary Oklahoma license ($100) to buy, use and grow.",
+    "source": "med-ok-faq"
+   },
+   "buy": {
+    "text": "Licensed dispensaries. Show your patient license every time you buy.",
+    "source": "med-ok-licenses"
+   },
+   "links": [
     {
-      "state": "FL",
-      "agency": "Florida Department of Health, Office of Medical Marijuana Use",
-      "who": {
-        "text": "Permanent or seasonal Florida residents diagnosed with a qualifying medical condition by a qualified physician.",
-        "source": "med-fl-patients"
-      },
-      "steps": {
-        "items": [
-          "See a qualified physician. The physician diagnoses a qualifying condition and enters you in the state’s Medical Marijuana Use Registry.",
-          "Apply for your registry ID card online or by mail.",
-          "Once approved, fill your physician’s order at a licensed medical marijuana treatment center, in person or by delivery."
-        ],
-        "source": "med-fl-cards"
-      },
-      "fee": {
-        "text": "$75 per application (online payments add $2.75).",
-        "source": "med-fl-cards"
-      },
-      "card_length": {
-        "text": "Renew every year. Renewals open 45 days before the card expires.",
-        "source": "med-fl-faq"
-      },
-      "caregivers": {
-        "text": "Allowed. Minor patients must name a caregiver, and every caregiver needs their own registry card.",
-        "source": "med-fl-cards"
-      },
-      "visitors": {
-        "text": "Only permanent or seasonal Florida residents can get a Florida card.",
-        "source": "med-fl-patients"
-      },
-      "buy": {
-        "text": "Only at state-approved medical marijuana treatment centers, which may also deliver.",
-        "source": "med-fl-cards"
-      },
-      "links": [
-        {
-          "label": "Apply for a card",
-          "url": "https://knowthefactsmmj.com/patients/cards/"
-        },
-        {
-          "label": "Qualified physician list",
-          "url": "https://knowthefactsmmj.com/physicians/list/"
-        },
-        {
-          "label": "Licensed treatment centers",
-          "url": "https://knowthefactsmmj.com/mmtc/"
-        },
-        {
-          "label": "Qualifying conditions",
-          "url": "https://knowthefactsmmj.com/patients/"
-        }
-      ]
+     "label": "Apply for a license",
+     "url": "https://oklahoma.gov/omma/patients-caregivers/apply.html"
     },
     {
-      "state": "OK",
-      "agency": "Oklahoma Medical Marijuana Authority",
-      "who": {
-        "text": "Oklahoma residents with a physician recommendation form signed within 30 days of applying.",
-        "source": "med-ok-apply"
-      },
-      "steps": {
-        "items": [
-          "Have a physician complete the patient recommendation form.",
-          "Apply online with OMMA, with proof of identity, proof of Oklahoma residency and a photo.",
-          "Buy from any licensed dispensary with your patient license."
-        ],
-        "source": "med-ok-licenses"
-      },
-      "fee": {
-        "text": "$100 (plus a $4.30 card-processing fee). $20 for patients on Medicaid/SoonerSelect or Medicare and for 100% disabled veterans.",
-        "source": "med-ok-apply"
-      },
-      "card_length": {
-        "text": "Two years, or 60 days for a short-term license.",
-        "source": "med-ok-faq"
-      },
-      "caregivers": {
-        "text": "Allowed, with no application fee. A patient can have one caregiver at a time, and the physician must certify the need for one.",
-        "source": "med-ok-apply"
-      },
-      "visitors": {
-        "text": "Patients with a state-issued card from another state can get a 30-day temporary Oklahoma license ($100) to buy, use and grow.",
-        "source": "med-ok-faq"
-      },
-      "buy": {
-        "text": "Licensed dispensaries. Show your patient license every time you buy.",
-        "source": "med-ok-licenses"
-      },
-      "links": [
-        {
-          "label": "Apply for a license",
-          "url": "https://oklahoma.gov/omma/patients-caregivers/apply.html"
-        },
-        {
-          "label": "Patient licenses",
-          "url": "https://oklahoma.gov/omma/patients-caregivers/patient-licenses.html"
-        },
-        {
-          "label": "Verify a licensed business",
-          "url": "https://oklahoma.gov/omma/businesses/omma-verify.html"
-        }
-      ],
-      "fee_help": {
-        "text": "$20 instead of $100 with proof of Medicaid (SoonerSelect) or Medicare enrollment, or 100% disabled veteran status.",
-        "source": "med-ok-apply"
-      }
+     "label": "Patient licenses",
+     "url": "https://oklahoma.gov/omma/patients-caregivers/patient-licenses.html"
     },
     {
-      "state": "MS",
-      "agency": "Mississippi State Department of Health, Medical Cannabis Program",
-      "who": {
-        "text": "Patients with a qualifying condition, certified after an in-person visit by a registered practitioner: a physician, physician assistant, certified nurse practitioner or optometrist. Only a physician (MD/DO) may certify a minor.",
-        "source": "med-ms-faq"
-      },
-      "steps": {
-        "items": [
-          "Get certified at an in-person visit with a practitioner registered with the Department of Health. Renewal check-ups may be by telehealth.",
-          "Apply in the Department of Health’s licensing portal. Review takes about 10 days once the application is complete.",
-          "Buy at a licensed dispensary with your registry card."
-        ],
-        "source": "med-ms-faq"
-      },
-      "fee": {
-        "text": "$25 ($15 for Medicaid participants). Disabled veterans and disabled first responders with documentation can have the fee waived.",
-        "source": "med-ms-faq"
-      },
-      "card_length": {
-        "text": "The certification is good for one year unless the practitioner sets a shorter time.",
-        "source": "med-ms-faq"
-      },
-      "caregivers": {
-        "text": "Allowed. A minor’s caregiver must be the custodial parent or legal guardian.",
-        "source": "med-ms-faq"
-      },
-      "visitors": {
-        "text": "Nonresident cardholders can buy, with lower limits: six MMCEUs a week and twelve in any 15 days.",
-        "source": "med-ms-faq-pdf"
-      },
-      "buy": {
-        "text": "Licensed dispensaries. The Mississippi Department of Revenue permits dispensaries; the Department of Health licenses the rest of the program.",
-        "source": "med-ms-faq"
-      },
-      "links": [
-        {
-          "label": "Apply (licensing portal)",
-          "url": "https://ms-doh-public.nls.egov.com/"
-        },
-        {
-          "label": "Qualifying conditions",
-          "url": "https://www.mmcp.ms.gov/patients-caregivers/qualifying-medical-conditions"
-        },
-        {
-          "label": "Registered businesses search",
-          "url": "https://www.mmcp.ms.gov/search_business"
-        },
-        {
-          "label": "Dispensary information (Department of Revenue)",
-          "url": "https://www.dor.ms.gov/abc/medical-cannabis"
-        }
-      ],
-      "fee_help": {
-        "text": "$15 instead of $25 for Medicaid participants. Waived for disabled veterans and disabled first responders with documentation.",
-        "source": "med-ms-faq"
-      }
-    },
-    {
-      "state": "UT",
-      "agency": "Utah Department of Health and Human Services, Center for Medical Cannabis",
-      "who": {
-        "text": "Utah residents 18 or older with an approved medical condition.",
-        "source": "med-ut-apply"
-      },
-      "steps": {
-        "items": [
-          "Create a Utah ID and an account in the state’s electronic verification system (EVS).",
-          "Meet in person with a medical provider, who submits your certification in the EVS.",
-          "Pay the card fee when the emailed instructions arrive.",
-          "Meet with a medical cannabis pharmacist before your first purchase, in person or by phone or video."
-        ],
-        "source": "med-ut-apply"
-      },
-      "card_length": {
-        "text": "One year, unless your provider sets a shorter time.",
-        "source": "med-ut-apply"
-      },
-      "caregivers": {
-        "text": "Caregiver cards and minor patient/guardian cards are available.",
-        "source": "med-ut-patients"
-      },
-      "visitors": {
-        "text": "Visiting patients with a home-state card for a listed condition can get a non-Utah resident card. It lasts 21 days, with up to two a year.",
-        "source": "med-ut-nonres"
-      },
-      "buy": {
-        "text": "Licensed medical cannabis pharmacies or home delivery.",
-        "source": "med-ut-apply"
-      },
-      "links": [
-        {
-          "label": "Apply for a card",
-          "url": "https://medicalcannabis.utah.gov/patients/apply-for-patient-card/"
-        },
-        {
-          "label": "Find a provider",
-          "url": "https://medicalcannabis.utah.gov/find-a-provider/"
-        },
-        {
-          "label": "Pharmacies and delivery",
-          "url": "https://medicalcannabis.utah.gov/pharmacy-locations/"
-        },
-        {
-          "label": "Visiting patients",
-          "url": "https://medicalcannabis.utah.gov/patients/non-utah-resident-card/"
-        }
-      ]
-    },
-    {
-      "state": "WV",
-      "agency": "West Virginia Office of Medical Cannabis",
-      "who": {
-        "text": "West Virginia residents with a serious medical condition, certified by a registered physician.",
-        "source": "med-wv-faq"
-      },
-      "steps": {
-        "items": [
-          "Get certified by a registered physician, in person or through a listed telehealth company.",
-          "Register in the online portal and pay the fee. Applications are reviewed within 30 days.",
-          "Download your digital card and buy at a licensed dispensary."
-        ],
-        "source": "med-wv-faq"
-      },
-      "fee": {
-        "text": "$50. The fee can be waived for income below 200% of the federal poverty level.",
-        "source": "med-wv-faq"
-      },
-      "card_length": {
-        "text": "Renew every year after a visit with a registered physician.",
-        "source": "med-wv-faq"
-      },
-      "caregivers": {
-        "text": "Up to two per patient. Patients under 18 must have one.",
-        "source": "med-wv-patients"
-      },
-      "visitors": {
-        "text": "The program is for West Virginia residents, and cardholders may not take medical cannabis out of the state.",
-        "source": "med-wv-faq"
-      },
-      "buy": {
-        "text": "Dispensaries licensed by the Office of Medical Cannabis.",
-        "source": "med-wv-faq"
-      },
-      "links": [
-        {
-          "label": "Register for a card",
-          "url": "https://omc.wv.gov/patient-registration"
-        },
-        {
-          "label": "Find a registered physician",
-          "url": "https://omc.wv.gov/schedule-appointment"
-        },
-        {
-          "label": "Dispensary list",
-          "url": "https://omc.wv.gov/media/188/download?inline"
-        }
-      ],
-      "fee_help": {
-        "text": "The $50 fee can be waived for household income below 200% of the federal poverty level.",
-        "source": "med-wv-faq"
-      }
-    },
-    {
-      "state": "AL",
-      "agency": "Alabama Medical Cannabis Commission",
-      "who": {
-        "text": "Patients 19 or older with a qualifying condition, recommended by a physician certified by the Alabama Board of Medical Examiners and registered with the Commission. Caregivers register to obtain it for minors.",
-        "source": "med-al-faq"
-      },
-      "steps": {
-        "items": [
-          "See a registered certifying physician.",
-          "Register with the Commission through its online portal.",
-          "Only registered patients and caregivers with a valid Alabama card may enter a dispensary."
-        ],
-        "source": "med-al-patients"
-      },
-      "caregivers": {
-        "text": "Allowed. Parents and others can register as caregivers for minors.",
-        "source": "med-al-faq"
-      },
-      "buy": {
-        "text": "Licensed dispensaries. The first opened on June 4, 2026, and the Commission posts openings on its patients page.",
-        "source": "med-al-faq"
-      },
-      "note": {
-        "text": "Dispensaries are still opening. Check the Commission’s patients page for current locations.",
-        "source": "med-al-patients"
-      },
-      "links": [
-        {
-          "label": "Patients and dispensary openings",
-          "url": "https://amcc.alabama.gov/patients/"
-        },
-        {
-          "label": "Program FAQs",
-          "url": "https://amcc.alabama.gov/frequently-asked-questions/"
-        }
-      ]
-    },
-    {
-      "state": "AR",
-      "agency": "Arkansas Department of Health",
-      "steps": {
-        "items": [
-          "Apply online with the Department of Health’s medical marijuana registry.",
-          "Processing can take up to 14 days. When approved, print your own card."
-        ],
-        "source": "med-ar-mmj"
-      },
-      "fee": {
-        "text": "$50 to apply or renew (non-refundable).",
-        "source": "med-ar-mmj"
-      },
-      "caregivers": {
-        "text": "Allowed. Caregivers pay $50 plus a $40 background-check fee.",
-        "source": "med-ar-mmj"
-      },
-      "visitors": {
-        "text": "Visiting patients apply online and pay $50 for 90 days. Ask the dispensary about its visiting-patient process.",
-        "source": "med-ar-mmj"
-      },
-      "buy": {
-        "text": "Licensed dispensaries. Arkansas Alcoholic Beverage Control licenses them; the Medical Marijuana Commission lists locations.",
-        "source": "med-ar-mmj"
-      },
-      "links": [
-        {
-          "label": "Apply online",
-          "url": "https://healthy.arkansas.gov/programs-services/data-statistics-registries/medical-marijuana/id-card-apply-online/"
-        },
-        {
-          "label": "Qualified patient requirements",
-          "url": "https://healthy.arkansas.gov/programs-services/data-statistics-registries/medical-marijuana/qualified-patient-requirements/"
-        },
-        {
-          "label": "Dispensary locations",
-          "url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/"
-        }
-      ]
-    },
-    {
-      "state": "HI",
-      "agency": "Hawaii Department of Health, Medical Cannabis Registry Program",
-      "who": {
-        "text": "Patients certified by a licensed Hawaii physician or advanced practice registered nurse for a recognized debilitating condition.",
-        "source": "med-hi-registry"
-      },
-      "fee": {
-        "text": "State registration is $35 for a one-year certification or $105 for three years. Providers may charge up to three times that for the certification itself.",
-        "source": "med-hi-fees"
-      },
-      "card_length": {
-        "text": "Certifications run one or three years.",
-        "source": "med-hi-fees"
-      },
-      "visitors": {
-        "text": "Patients with a home-state card can register for up to 60 days, and renew once a calendar year for another 60.",
-        "source": "med-hi-travel"
-      },
-      "buy": {
-        "text": "Licensed retail dispensaries regulated by the Department of Health.",
-        "source": "med-hi-dispensary"
-      },
-      "links": [
-        {
-          "label": "Patient registry",
-          "url": "https://health.hawaii.gov/medicalcannabisregistry/"
-        },
-        {
-          "label": "Visiting patients",
-          "url": "https://health.hawaii.gov/medicalcannabisregistry/travel/"
-        },
-        {
-          "label": "Dispensary program",
-          "url": "https://health.hawaii.gov/medicalcannabisdispensary/"
-        }
-      ]
-    },
-    {
-      "state": "KY",
-      "agency": "Kentucky Office of Medical Cannabis",
-      "who": {
-        "text": "Patients with a qualifying condition and a written certification from a medical cannabis practitioner.",
-        "source": "med-ky-apply"
-      },
-      "steps": {
-        "items": [
-          "Get a written certification from a medical cannabis practitioner (the state’s Find a Practitioner directory lists them).",
-          "Apply in the Patient and Caregiver Registry Portal with a notarized signature page and the fee.",
-          "Buy at an open licensed dispensary."
-        ],
-        "source": "med-ky-apply"
-      },
-      "fee": {
-        "text": "$25.",
-        "source": "med-ky-apply"
-      },
-      "caregivers": {
-        "text": "Allowed. Patients under 18 may use medical cannabis only with a parent or legal guardian as their caregiver.",
-        "source": "med-ky-faq"
-      },
-      "visitors": {
-        "text": "Visitors 21 or older with a valid out-of-state card and a documented qualifying condition can register for a Kentucky card.",
-        "source": "med-ky-apply"
-      },
-      "buy": {
-        "text": "Licensed dispensaries. The Office has issued 48 dispensary licenses; it lists the ones that have opened.",
-        "source": "med-ky-faq"
-      },
-      "note": {
-        "text": "Since July 1, 2026, Kentuckians who buy medical cannabis in another state no longer qualify for the governor’s conditional pardon.",
-        "source": "med-ky-faq"
-      },
-      "links": [
-        {
-          "label": "Apply for a card",
-          "url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/application.aspx"
-        },
-        {
-          "label": "Find a practitioner",
-          "url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/find-a-practitioner.aspx"
-        },
-        {
-          "label": "Open dispensaries",
-          "url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/Find-A-Dispensary.aspx"
-        }
-      ]
-    },
-    {
-      "state": "LA",
-      "agency": "Louisiana Department of Health",
-      "who": {
-        "text": "Any patient with a valid recommendation from an authorized Louisiana clinician in good standing with their licensing board. No state agency keeps a list of recommending clinicians.",
-        "source": "med-la-ldh"
-      },
-      "card_length": {
-        "text": "A recommendation expires no more than 12 months after it is issued.",
-        "source": "med-la-ldh"
-      },
-      "buy": {
-        "text": "Licensed retailers: up to 10 base sites, each with up to two satellite locations. Raw flower is limited to 71 grams every 14 days, and retailers may not deliver outside Louisiana.",
-        "source": "med-la-ldh"
-      },
-      "links": [
-        {
-          "label": "Program page and retailer locations",
-          "url": "https://ldh.la.gov/bureau-of-sanitarian-services/medical-marijuana"
-        }
-      ]
-    },
-    {
-      "state": "NH",
-      "agency": "New Hampshire Department of Health and Human Services, Therapeutic Cannabis Program",
-      "who": {
-        "text": "New Hampshire residents certified by a New Hampshire-licensed provider with prescribing authority.",
-        "source": "med-nh-tcp"
-      },
-      "steps": {
-        "items": [
-          "Have your provider complete a written certification.",
-          "Mail or drop off the patient application, the certification, a $50 check or money order and proof of New Hampshire residency to the Therapeutic Cannabis Program, 29 Hazen Drive, Concord."
-        ],
-        "source": "med-nh-tcp"
-      },
-      "fee": {
-        "text": "$50. The program has no reduced fee for hardship.",
-        "source": "med-nh-tcp"
-      },
-      "card_length": {
-        "text": "A provider may certify a patient for up to three years.",
-        "source": "med-nh-tcp"
-      },
-      "caregivers": {
-        "text": "Caregivers must be 21 or older with no felony conviction. They get their own ID card and pay no fee.",
-        "source": "med-nh-tcp"
-      },
-      "visitors": {
-        "text": "Visiting patients can buy at a New Hampshire treatment center with their out-of-state card and matching photo ID, up to 2 ounces in any 10 days.",
-        "source": "med-nh-tcp"
-      },
-      "buy": {
-        "text": "Seven nonprofit alternative treatment centers, in Chichester, Conway, Dover, Keene, Lebanon, Merrimack and Plymouth.",
-        "source": "med-nh-tcp"
-      },
-      "links": [
-        {
-          "label": "Therapeutic Cannabis Program",
-          "url": "https://www.dhhs.nh.gov/programs-services/population-health/therapeutic-cannabis"
-        }
-      ]
-    },
-    {
-      "state": "ND",
-      "agency": "North Dakota Health and Human Services, Medical Marijuana Program",
-      "who": {
-        "text": "North Dakota residents with a written certification from a healthcare provider licensed in North Dakota. Veterans using VA care and hospice patients have a separate approval route.",
-        "source": "med-nd-patients"
-      },
-      "steps": {
-        "items": [
-          "Create an account in the state’s BioTrackTHC registration system.",
-          "Submit the patient application with a photo, a copy of your North Dakota ID, your provider’s name and email, and a signed release.",
-          "Buy only at one of the state’s eight registered dispensaries."
-        ],
-        "source": "med-nd-patients"
-      },
-      "fee": {
-        "text": "$40, non-refundable.",
-        "source": "med-nd-patients"
-      },
-      "card_length": {
-        "text": "Renew up to 45 days before your card expires.",
-        "source": "med-nd-patients"
-      },
-      "caregivers": {
-        "text": "Up to five per patient. Caregivers pass a criminal history check.",
-        "source": "med-nd-patients"
-      },
-      "visitors": {
-        "text": "Visitors 19 or older with a home-state card can get a 60-day North Dakota card for $40.",
-        "source": "med-nd-out-of-state"
-      },
-      "buy": {
-        "text": "Eight registered dispensaries.",
-        "source": "med-nd-patients"
-      },
-      "links": [
-        {
-          "label": "Patient application",
-          "url": "https://www.hhs.nd.gov/mm/patients"
-        },
-        {
-          "label": "Visiting patients",
-          "url": "https://www.hhs.nd.gov/mm/out-of-state"
-        }
-      ]
-    },
-    {
-      "state": "SD",
-      "agency": "South Dakota Department of Health, Medical Cannabis Program",
-      "who": {
-        "text": "Patients with a debilitating condition certified by a South Dakota-licensed physician, physician assistant or advanced practice registered nurse registered with the program.",
-        "source": "med-sd-program"
-      },
-      "steps": {
-        "items": [
-          "Get certified by a registered practitioner.",
-          "Apply through the online registration system with your medical documentation and the fee."
-        ],
-        "source": "med-sd-program"
-      },
-      "buy": {
-        "text": "Certified dispensaries. The Department of Health publishes a list of certified establishments.",
-        "source": "med-sd-program"
-      },
-      "links": [
-        {
-          "label": "Apply for a card",
-          "url": "https://doh.sd.gov/programs/medical-cannabis/patients-cargivers-practitioners/"
-        },
-        {
-          "label": "Certified establishments",
-          "url": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/establishments-list/"
-        }
-      ]
-    },
-    {
-      "state": "NE",
-      "agency": "Nebraska Medical Cannabis Commission",
-      "note": {
-        "text": "The Commission licenses businesses, and its licensee list shows cultivators. When we checked, its site published no patient card process and no list of open dispensaries.",
-        "source": "med-ne-licensees"
-      },
-      "links": [
-        {
-          "label": "Commission licensees",
-          "url": "https://mcc.nebraska.gov/licensees"
-        }
-      ]
-    },
-    {
-      "state": "PA",
-      "agency": "Pennsylvania Department of Health",
-      "who": {
-        "text": "Pennsylvania residents with one of 23 serious medical conditions, certified by a practitioner approved by the Department.",
-        "source": "med-pa-patients"
-      },
-      "steps": {
-        "items": [
-          "Register online. You can do this before you see a practitioner.",
-          "See an approved practitioner, who certifies you in the system.",
-          "Pay for your ID card within 60 days of the certification. It is printed in about 7 days and mailed in about 14.",
-          "Visit a Pennsylvania dispensary with your ID card."
-        ],
-        "source": "med-pa-patients"
-      },
-      "fee": {
-        "text": "$50. People in Medicaid, PACE/PACENET, CHIP, SNAP or WIC may qualify for a no-cost card.",
-        "source": "med-pa-patients"
-      },
-      "caregivers": {
-        "text": "Allowed. Caregivers pass a background check, and minors get medical marijuana through a caregiver.",
-        "source": "med-pa-patients"
-      },
-      "visitors": {
-        "text": "Registration requires a Pennsylvania driver’s license or state ID.",
-        "source": "med-pa-patients"
-      },
-      "buy": {
-        "text": "Licensed dispensaries. The Department publishes a list of dispensaries with product.",
-        "source": "med-pa-program"
-      },
-      "links": [
-        {
-          "label": "Patients and caregivers",
-          "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/medical-marijuana-patients"
-        },
-        {
-          "label": "Dispensaries",
-          "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/dispensaries"
-        }
-      ],
-      "fee_help": {
-        "text": "People in Medicaid, PACE/PACENET, CHIP, SNAP or WIC may qualify for a no-cost card instead of paying $50.",
-        "source": "med-pa-patients"
-      }
-    },
-    {
-      "state": "OH",
-      "agency": "Ohio Department of Commerce, Division of Cannabis Control",
-      "who": {
-        "text": "Patients with a qualifying condition, confirmed by a physician certified to recommend medical cannabis. The physician needs your Ohio driver’s license, Ohio ID card or another ID the Division approves.",
-        "source": "med-oh-obtain"
-      },
-      "steps": {
-        "items": [
-          "Visit a physician certified to recommend medical cannabis, in person or by telemedicine. The State Medical Board’s search lists them.",
-          "The physician enters the recommendation and your profile into the Patient & Caregiver Registry. Ask them to mark indigent or veteran status if it applies.",
-          "Open the registry’s email (subject “ACTION NEEDED: Ohio MMCP Registry - Account Registration”), follow the link and activate your card.",
-          "Buy at a licensed dispensary with your active card, active recommendation and government-issued ID.",
-          "Renew each year after a visit with your physician."
-        ],
-        "source": "med-oh-obtain"
-      },
-      "fee_help": {
-        "text": "Indigent status (for example SSDI or SSI enrollment) and veteran status are recorded at registration. Send proof to the Division if your physician did not mark it.",
-        "source": "med-oh-obtain"
-      },
-      "card_length": {
-        "text": "Renew every year. A recommendation can cover up to a 90-day supply with three refills, 360 days in all.",
-        "source": "med-oh-obtain"
-      },
-      "caregivers": {
-        "text": "A registered caregiver may possess and administer medical cannabis for the patients listed on their registration. The recommending physician registers the caregiver.",
-        "source": "med-oh-obtain"
-      },
-      "buy": {
-        "text": "Licensed dispensaries. The Division publishes a map of them.",
-        "source": "med-oh-obtain"
-      },
-      "links": [
-        {
-          "label": "Steps from the Division",
-          "url": "https://com.ohio.gov/divisions-and-programs/cannabis-control/patients-caregivers/obtain-medical-marijuana"
-        },
-        {
-          "label": "Find a certified physician",
-          "url": "https://med.ohio.gov/for-the-public/medical-marijuana/ctr-physician-search-1"
-        },
-        {
-          "label": "Ohio dispensary finder (OhioWeed.org)",
-          "url": "https://ohioweed.org/dispensaries.html"
-        },
-        {
-          "label": "Registry helpline: 1-833-464-6627",
-          "url": "tel:+18334646627"
-        }
-      ]
-    },
-    {
-      "state": "NJ",
-      "agency": "New Jersey Cannabis Regulatory Commission, Medicinal Cannabis Program",
-      "who": {
-        "text": "Patients diagnosed with a qualifying condition by a New Jersey healthcare practitioner registered with the program, with whom they have a bona fide relationship.",
-        "source": "med-nj-mcp"
-      },
-      "steps": {
-        "items": [
-          "Check whether your healthcare provider takes part in the program, or find a participating practitioner.",
-          "The practitioner diagnoses a qualifying condition and orders up to 85 grams for each 30-day period.",
-          "Enroll with the Medicinal Cannabis Program and get your ID card.",
-          "Fill the order at a state-licensed Alternative Treatment Center or dispensary."
-        ],
-        "source": "med-nj-mcp"
-      },
-      "fee": {
-        "text": "Digital ID cards are free. A physical card costs $10.",
-        "source": "med-nj-mcp"
-      },
-      "card_length": {
-        "text": "Two years. Renewal reminders go out 60 days before the card expires.",
-        "source": "med-nj-mcp"
-      },
-      "caregivers": {
-        "text": "Patients who cannot travel to a dispensary may designate and register caregivers to buy for them.",
-        "source": "med-nj-mcp"
-      },
-      "buy": {
-        "text": "State-licensed Alternative Treatment Centers and dispensaries.",
-        "source": "med-nj-mcp"
-      },
-      "links": [
-        {
-          "label": "Medicinal Cannabis Program",
-          "url": "https://www.nj.gov/cannabis/medicinalcannabis/"
-        }
-      ]
-    },
-    {
-      "state": "DC",
-      "agency": "District of Columbia Alcoholic Beverage and Cannabis Administration (ABCA)",
-      "who": {
-        "text": "District residents of any age and non-residents 21 or older. Residents 21 and older can self-certify; residents 20 and younger need a healthcare practitioner’s recommendation, and minors need an adult caregiver.",
-        "source": "med-dc-patients"
-      },
-      "steps": {
-        "items": [
-          "Create an account in ABCA’s system and submit the registration.",
-          "District residents get a temporary digital registration right away, good for 90 days while staff review it.",
-          "A two-year digital registration follows a successful review."
-        ],
-        "source": "med-dc-patients"
-      },
-      "fee": {
-        "text": "Free for District residents. Non-residents pay $10 to $100, depending on the period they choose.",
-        "source": "med-dc-patients"
-      },
-      "card_length": {
-        "text": "Two years for District residents. Non-residents choose a period from 30 to 365 days.",
-        "source": "med-dc-patients"
-      },
-      "caregivers": {
-        "text": "A caregiver can be affiliated with an adult or minor resident patient.",
-        "source": "med-dc-patients"
-      },
-      "visitors": {
-        "text": "Non-residents 21 or older can register by self-certifying. Patients from jurisdictions with reciprocity can also use their home registration; ABCA lists the eligible jurisdictions.",
-        "source": "med-dc-patients"
-      },
-      "buy": {
-        "text": "Licensed medical cannabis retailers. Registered patients can buy up to 8 ounces in a rolling 30 days.",
-        "source": "med-dc-patients"
-      },
-      "links": [
-        {
-          "label": "Patient registration",
-          "url": "https://abca.dc.gov/page/medical-cannabis-patients"
-        }
-      ]
-    },
-    {
-      "state": "WA",
-      "agency": "Washington State Department of Health",
-      "who": {
-        "text": "Any patient, regardless of age, whose healthcare practitioner authorizes cannabis as medically appropriate. Minors need a parent or legal guardian as their designated provider.",
-        "source": "med-wa-faq"
-      },
-      "fee": {
-        "text": "At least $1 for the recognition card. Stores may charge more.",
-        "source": "med-wa-faq"
-      },
-      "card_length": {
-        "text": "An authorization can be good for up to a year for an adult and up to six months for a minor.",
-        "source": "med-wa-faq"
-      },
-      "caregivers": {
-        "text": "A designated provider 21 or older, with their own authorization form from the patient’s practitioner, can buy and grow for the patient.",
-        "source": "med-wa-faq"
-      },
-      "buy": {
-        "text": "Medically endorsed retail stores. Patients with a recognition card pay no excise or sales tax on Department of Health medical products there, and may hold up to three times the recreational limits.",
-        "source": "med-wa-faq"
-      },
-      "links": [
-        {
-          "label": "Patient questions and answers",
-          "url": "https://doh.wa.gov/you-and-your-family/cannabis/medical-cannabis/patient-information/frequently-asked-questions"
-        }
-      ]
-    },
-    {
-      "state": "NM",
-      "agency": "New Mexico Department of Health, Medical Cannabis Program",
-      "steps": {
-        "items": [
-          "Visit your medical provider. Only a medical provider can start an application, new or renewal.",
-          "Register or log in to the Online Patient Portal.",
-          "Complete the application online with your New Mexico ID or driver’s license. Your electronic card is available as soon as you are approved."
-        ],
-        "source": "med-nm-apply"
-      },
-      "fee": {
-        "text": "None. The Department of Health charges no fee to enroll, take part or use the patient portal.",
-        "source": "med-nm-apply"
-      },
-      "links": [
-        {
-          "label": "How to apply",
-          "url": "https://www.nmhealth.org/about/mcp/svcs/"
-        }
-      ]
-    },
-    {
-      "state": "MD",
-      "agency": "Maryland Cannabis Administration",
-      "who": {
-        "text": "Anyone living in Maryland whose provider recommends medical cannabis for a qualifying medical condition.",
-        "source": "med-md-patients"
-      },
-      "steps": {
-        "items": [
-          "Create an account at Maryland OneStop and verify your email.",
-          "Complete the patient application online, with your documents ready to upload.",
-          "After approval, you can order a patient ID card."
-        ],
-        "source": "med-md-patients"
-      },
-      "fee": {
-        "text": "$25 for the patient ID card, ordered after approval.",
-        "source": "med-md-patients"
-      },
-      "caregivers": {
-        "text": "A patient may name one caregiver aged 21 or older. Minor patients must have at least one caregiver who is a parent or guardian, and may have up to four.",
-        "source": "med-md-patients"
-      },
-      "buy": {
-        "text": "Licensed Maryland dispensaries.",
-        "source": "med-md-patients"
-      },
-      "links": [
-        {
-          "label": "Patient registration",
-          "url": "https://cannabis.maryland.gov/Pages/patients.aspx"
-        },
-        {
-          "label": "Maryland OneStop",
-          "url": "https://onestop.md.gov/"
-        }
-      ]
-    },
-    {
-      "state": "MO",
-      "agency": "Missouri Department of Health and Senior Services",
-      "who": {
-        "text": "Patients with a qualifying condition certified by an MD, DO or nurse practitioner licensed and in good standing in Missouri.",
-        "source": "med-mo-faq"
-      },
-      "steps": {
-        "items": [
-          "Have an MD, DO or nurse practitioner complete the Physician Certification Form.",
-          "Register in the department’s secure online registry portal and submit the patient application.",
-          "Renew in the window from 60 to 30 days before the card expires, with a new certification."
-        ],
-        "source": "med-mo-apply"
-      },
-      "card_length": {
-        "text": "Three years for applications approved on or after December 8, 2022.",
-        "source": "med-mo-faq"
-      },
-      "caregivers": {
-        "text": "Caregivers apply online with a Patient Authorization Form and the patient’s ID card number. A minor’s parent or legal guardian must apply as caregiver.",
-        "source": "med-mo-apply"
-      },
-      "visitors": {
-        "text": "A person with an equivalent card or authorization from another state is not subject to arrest under Missouri law for possessing less than the limits set for Missouri patients.",
-        "source": "med-mo-faq"
-      },
-      "buy": {
-        "text": "Licensed dispensaries. A patient may buy up to 6 ounces in 30 days unless certified for more.",
-        "source": "med-mo-faq"
-      },
-      "links": [
-        {
-          "label": "How to apply",
-          "url": "https://health.mo.gov/safety/cannabis/how-to-apply-pi.php"
-        },
-        {
-          "label": "Patient FAQs and fee schedule",
-          "url": "https://health.mo.gov/citizens/cannabis-patient-services/patient-consumer-faqs"
-        }
-      ]
-    },
-    {
-      "state": "VA",
-      "agency": "Virginia Cannabis Control Authority",
-      "who": {
-        "text": "Permanent or temporary Virginia residents, 18 or older or with a parent or guardian’s consent, with a valid government-issued ID and a condition a licensed practitioner finds may benefit.",
-        "source": "med-va-patients"
-      },
-      "steps": {
-        "items": [
-          "Meet the basic qualifications.",
-          "See an eligible practitioner: a physician, physician assistant or advanced practice registered nurse. If you are a good candidate, they issue a written certification.",
-          "Take the certification and your government-issued ID to a licensed dispensary, which scans the certification’s QR code."
-        ],
-        "source": "med-va-patients"
-      },
-      "card_length": {
-        "text": "The practitioner sets how long the written certification lasts, up to one year.",
-        "source": "med-va-patients"
-      },
-      "caregivers": {
-        "text": "The practitioner can add a registered agent to the certification for patients who need help. Parents or guardians can receive a certification for a minor or vulnerable adult.",
-        "source": "med-va-patients"
-      },
-      "buy": {
-        "text": "Licensed medical cannabis dispensaries.",
-        "source": "med-va-patients"
-      },
-      "links": [
-        {
-          "label": "How to take part",
-          "url": "https://cca.virginia.gov/medicalcannabis/patients"
-        }
-      ]
-    },
-    {
-      "state": "VT",
-      "agency": "Vermont Cannabis Control Board, Medical Cannabis Program",
-      "who": {
-        "text": "Vermont residents with a debilitating medical condition, verified by a healthcare professional: a physician, osteopathic or naturopathic physician, physician assistant or nurse practitioner.",
-        "source": "med-vt-faq"
-      },
-      "fee": {
-        "text": "$50 with each initial or renewal application, non-refundable.",
-        "source": "med-vt-faq"
-      },
-      "card_length": {
-        "text": "Three years.",
-        "source": "med-vt-faq"
-      },
-      "caregivers": {
-        "text": "A registered caregiver is a Vermont resident over 21 who can go to the dispensary, receive deliveries and help grow for up to two registered patients.",
-        "source": "med-vt-faq"
-      },
-      "buy": {
-        "text": "Dispensaries. Medical patients pay no tax on their purchases.",
-        "source": "med-vt-faq"
-      },
-      "links": [
-        {
-          "label": "Medical program questions",
-          "url": "https://ccb.vermont.gov/med-FAQ"
-        },
-        {
-          "label": "Medical program",
-          "url": "https://ccb.vermont.gov/medical"
-        }
-      ]
-    },
-    {
-      "state": "CO",
-      "agency": "Colorado Department of Public Health and Environment, Medical Marijuana Registry",
-      "who": {
-        "text": "Colorado residents 18 or older with a qualifying medical condition. Minors qualify with a Colorado-resident parent and two provider certifications.",
-        "source": "med-co-apply"
-      },
-      "steps": {
-        "items": [
-          "See your health care provider, who submits a provider certification electronically. You need a new one each time you apply.",
-          "Complete your application online within 6 months of the certification, with your Colorado ID or driver’s license.",
-          "Complete applications are approved in 1 to 3 business days.",
-          "Print or display your card from your online account."
-        ],
-        "source": "med-co-apply"
-      },
-      "fee": {
-        "text": "$52 per application, non-refundable.",
-        "source": "med-co-apply"
-      },
-      "fee_help": {
-        "text": "The fee can be waived for household income at or below 185% of the federal poverty level, shown by a tax return.",
-        "source": "med-co-apply"
-      },
-      "links": [
-        {
-          "label": "Apply for a card",
-          "url": "https://cdphe.colorado.gov/apply-colorado-medical-marijuana-card"
-        }
-      ]
-    },
-    {
-      "state": "IL",
-      "agency": "Illinois Department of Public Health, Medical Cannabis Patient Program",
-      "who": {
-        "text": "Illinois residents who meet the program requirements. The Department reviews applications and issues registry cards, which patients print or download from their online account.",
-        "source": "med-il-program"
-      },
-      "fee_help": {
-        "text": "Veterans with an honorable or general discharge who are eligible for VA services get a reduced application fee, with a copy of their DD-214.",
-        "source": "med-il-veterans"
-      },
-      "note": {
-        "text": "Veterans who get their care at a VA facility do not need a physician’s written certification. They submit their VA medical records for the last 12 months instead.",
-        "source": "med-il-veterans"
-      },
-      "links": [
-        {
-          "label": "Medical cannabis program",
-          "url": "https://dph.illinois.gov/topics-services/prevention-wellness/medical-cannabis.html"
-        },
-        {
-          "label": "Veterans requirements",
-          "url": "https://dph.illinois.gov/topics-services/prevention-wellness/medical-cannabis/mcpp-veterans-requirements.html"
-        }
-      ]
-    },
-    {
-      "state": "ME",
-      "agency": "Maine Office of Cannabis Policy, Medical Use of Cannabis Program",
-      "visitors": {
-        "text": "Visiting patients show their home state’s registry card or other state-issued patient document, if their home state allows it. They may buy up to 2.5 ounces every 15 days. The Office lists the approved states.",
-        "source": "med-me-visiting"
-      },
-      "buy": {
-        "text": "Registered caregivers and medical dispensaries. Medical cannabis in Maine is not subject to mandatory contaminant testing or statewide inventory tracking.",
-        "source": "med-me-program"
-      },
-      "links": [
-        {
-          "label": "Medical use program",
-          "url": "https://www.maine.gov/dafs/ocp/medical-use"
-        },
-        {
-          "label": "Visiting patients: approved states",
-          "url": "https://www.maine.gov/dafs/ocp/medical-use/visiting-patients"
-        },
-        {
-          "label": "Certification process",
-          "url": "https://www.maine.gov/dafs/ocp/medical-use/certification-process"
-        }
-      ]
-    },
-    {
-      "state": "NY",
-      "agency": "New York State Office of Cannabis Management, Medical Cannabis Program",
-      "who": {
-        "text": "Patients with any condition their healthcare provider deems clinically appropriate.",
-        "source": "med-ny-faq"
-      },
-      "steps": {
-        "items": [
-          "Talk with your treating healthcare provider. If medical cannabis is appropriate, the provider may issue a certification.",
-          "The certification carries a registry ID number. Registry ID cards are no longer issued.",
-          "Bring the certification and a government-issued photo ID to a Registered Organization dispensary."
-        ],
-        "source": "med-ny-faq"
-      },
-      "caregivers": {
-        "text": "Certified patients and designated caregivers 21 or older who are registered with the program may grow cannabis at home for personal use.",
-        "source": "med-ny-faq"
-      },
-      "visitors": {
-        "text": "Out-of-state patients can buy with proof of a certification, registration or equivalent from their state and a government-issued photo ID. Confirm requirements with the dispensary.",
-        "source": "med-ny-faq"
-      },
-      "buy": {
-        "text": "Any Registered Organization dispensary in New York, some with home delivery. They may dispense up to a 60-day supply.",
-        "source": "med-ny-faq"
-      },
-      "links": [
-        {
-          "label": "Program FAQs",
-          "url": "https://cannabis.ny.gov/medical-cannabis-program-faqs"
-        },
-        {
-          "label": "Designated caregivers",
-          "url": "https://cannabis.ny.gov/designated-caregivers"
-        }
-      ]
-    },
-    {
-      "state": "CA",
-      "agency": "California Department of Public Health, Medical Marijuana Identification Card Program",
-      "who": {
-        "text": "Patients diagnosed with a serious medical condition whose physician’s recommendation is documented in their medical records. The card is voluntary.",
-        "source": "med-ca-mmicp-faq"
-      },
-      "steps": {
-        "items": [
-          "Get your physician’s recommendation.",
-          "Make an appointment with the health department program in the county where you live. You can apply only at the county program.",
-          "Bring the application form, the recommendation, a government-issued photo ID and proof of county residency. The county takes your photo."
-        ],
-        "source": "med-ca-mmicp-faq"
-      },
-      "fee": {
-        "text": "Set by each county, up to $100 per application or renewal.",
-        "source": "med-ca-mmicp-faq"
-      },
-      "fee_help": {
-        "text": "Medi-Cal beneficiaries get a 50 percent reduction (no more than $50). Fees are waived for indigent patients in the County Medical Services Program.",
-        "source": "med-ca-mmicp-faq"
-      },
-      "card_length": {
-        "text": "Up to one year.",
-        "source": "med-ca-mmicp-faq"
-      },
-      "caregivers": {
-        "text": "The patient applies for a primary caregiver’s card, and the caregiver applies in person at the patient’s county program. The caregiver’s card expires with the patient’s.",
-        "source": "med-ca-mmicp-faq"
-      },
-      "buy": {
-        "text": "Patients with a valid card pay no sales and use tax on retail purchases of medical cannabis products.",
-        "source": "med-ca-mmicp-faq"
-      },
-      "links": [
-        {
-          "label": "Card program questions",
-          "url": "https://www.cdph.ca.gov/Programs/CHSI/Pages/MMICP-FAQs.aspx"
-        },
-        {
-          "label": "Card program",
-          "url": "https://www.cdph.ca.gov/Programs/CHSI/Pages/MMICP.aspx"
-        }
-      ]
-    },
-    {
-      "state": "OR",
-      "agency": "Oregon Health Authority, Oregon Medical Marijuana Program",
-      "who": {
-        "text": "Oregon residents with an Attending Provider’s Statement signed within 90 days of applying.",
-        "source": "med-or-apply"
-      },
-      "steps": {
-        "items": [
-          "Have your provider sign the Attending Provider’s Statement.",
-          "Create an account and apply online at ommpsystem.oregon.gov, or apply by mail.",
-          "Submit the application, the provider statement, a copy of your photo ID and the fee. Online applicants can print a 30-day receipt once the application is complete."
-        ],
-        "source": "med-or-apply"
-      },
-      "fee": {
-        "text": "$200 basic application fee when you grow for yourself or list no grower.",
-        "source": "med-or-fees"
-      },
-      "fee_help": {
-        "text": "Reduced fees with current proof: $60 with SNAP, $50 with the Oregon Health Plan, $20 with SSI, $20 for veterans. No fee for veterans with a service-connected total disability rating of at least 50 percent and a discharge under other than dishonorable conditions.",
-        "source": "med-or-fees"
-      },
-      "caregivers": {
-        "text": "You can designate a caregiver on your application; include a copy of the caregiver’s photo ID. The caregiver’s card is mailed to you.",
-        "source": "med-or-apply"
-      },
-      "note": {
-        "text": "Questions: the program’s customer service line is open 12:00 to 4:00 PM, Monday to Friday.",
-        "source": "med-or-apply"
-      },
-      "links": [
-        {
-          "label": "Apply online",
-          "url": "https://ommpsystem.oregon.gov/"
-        },
-        {
-          "label": "Fees and reduced fees",
-          "url": "https://www.oregon.gov/oha/ph/DiseasesConditions/ChronicDisease/MedicalMarijuanaProgram/Pages/OMMP-Fees.aspx"
-        },
-        {
-          "label": "Call the program",
-          "url": "tel:+19716731234"
-        }
-      ]
-    },
-    {
-      "state": "MA",
-      "agency": "Massachusetts Cannabis Control Commission, Medical Use of Marijuana Program",
-      "who": {
-        "text": "Massachusetts residents with a qualifying medical condition and a written recommendation from a Certifying Health Care Provider. Patients under 18 need two certifying providers, one a pediatrician or pediatric specialist, and a parent or guardian as caregiver.",
-        "source": "med-ma-register"
-      },
-      "steps": {
-        "items": [
-          "Get certified by a registered Certifying Health Care Provider.",
-          "Have a valid driver’s license or government-issued ID and proof of Massachusetts residency.",
-          "Apply online with the PIN the program sends you. Paper applications take considerably longer."
-        ],
-        "source": "med-ma-register"
-      },
-      "fee": {
-        "text": "No fee for a registration card. A replacement card is $10, and that fee can be waived for verified financial hardship. Providers set their own fees for certification visits.",
-        "source": "med-ma-register"
-      },
-      "caregivers": {
-        "text": "You may designate up to two Personal Caregivers when you register. If you name a second, one must be an immediate family member. A caregiver can serve up to five patients.",
-        "source": "med-ma-register"
-      },
-      "buy": {
-        "text": "At a Medical Marijuana Treatment Center, with your registration card and a valid ID. You can print a temporary card once approved. Patients may possess a 60-day supply, up to 10 ounces.",
-        "source": "med-ma-register"
-      },
-      "note": {
-        "text": "The Commission says medical marijuana is not covered by insurance.",
-        "source": "med-ma-faq"
-      },
-      "links": [
-        {
-          "label": "Register as a new patient",
-          "url": "https://masscannabiscontrol.com/patients-caregivers/for-new-patients/register-as-a-new-patient"
-        },
-        {
-          "label": "Call the program",
-          "url": "tel:+18338696820"
-        }
-      ]
-    },
-    {
-      "state": "AZ",
-      "agency": "Arizona Department of Health Services, Medical Marijuana Program",
-      "steps": {
-        "items": [
-          "Get a current physician certification.",
-          "Have a current photograph and a signed, dated Patient Attestation Form.",
-          "Apply through the Individual Licensing Portal, where you can also track the application and view, download and print your electronic card."
-        ],
-        "source": "med-az-renewal"
-      },
-      "fee": {
-        "text": "$150 for a qualifying patient application. A minor patient application, which includes the caregiver, is $350. Renewals cost the same as new applications.",
-        "source": "med-az-renewal"
-      },
-      "fee_help": {
-        "text": "$75 if you are eligible for SNAP and submit current documentation; $275 for a minor patient application with SNAP.",
-        "source": "med-az-renewal"
-      },
-      "card_length": {
-        "text": "Two years. You cannot renew more than 90 days before the card expires.",
-        "source": "med-az-renewal"
-      },
-      "caregivers": {
-        "text": "A designated caregiver application is $200. If the patient’s card expires, the caregiver’s card is voided.",
-        "source": "med-az-renewal"
-      },
-      "buy": {
-        "text": "A patient may purchase up to 2.5 ounces of medical marijuana in any 14-day window. The portal shows your purchase history.",
-        "source": "med-az-patient"
-      },
-      "links": [
-        {
-          "label": "Individual Licensing Portal",
-          "url": "https://individual-licensing.azdhs.gov"
-        },
-        {
-          "label": "Medical Marijuana Program",
-          "url": "https://azdhs.gov/licensing/medical-marijuana"
-        },
-        {
-          "label": "Call the program",
-          "url": "tel:+16023641793"
-        }
-      ]
-    },
-    {
-      "state": "NV",
-      "agency": "Nevada Division of Public and Behavioral Health, Medical Marijuana Patient Cardholder Registry",
-      "who": {
-        "text": "People with a qualifying condition, including anxiety disorder, autism spectrum disorder, autoimmune disease, cancer, glaucoma, nausea, seizures, and severe or chronic pain. Any provider licensed to prescribe and in good standing with their Nevada board can sign the provider statement.",
-        "source": "med-nv-faq"
-      },
-      "steps": {
-        "items": [
-          "Register as a cardholder on the online registry and upload your Nevada driver’s license or ID.",
-          "Download and print the application and have your provider complete the Attending Healthcare Provider Statement.",
-          "Upload the completed application and pay online. You can also request a paper application."
-        ],
-        "source": "med-nv-faq"
-      },
-      "fee": {
-        "text": "$50 for a one-year registration or $100 for two years. The registry says the fee cannot be waived or paid in installments, and insurance does not cover it.",
-        "source": "med-nv-faq"
-      },
-      "card_length": {
-        "text": "One or two years. Your provider sets the term on the provider statement.",
-        "source": "med-nv-faq"
-      },
-      "caregivers": {
-        "text": "You add a caregiver to your account after you register. For a child under 18, call the registry.",
-        "source": "med-nv-faq"
-      },
-      "note": {
-        "text": "Cardholders may grow at home only in listed cases, such as living more than 25 miles from a dispensary or being unable to travel to one.",
-        "source": "med-nv-faq"
-      },
-      "links": [
-        {
-          "label": "Online registry",
-          "url": "https://mmportal.nv.gov/Account/Login"
-        },
-        {
-          "label": "Registry questions",
-          "url": "https://www.dpbh.nv.gov/regulatory/medical-marijuana-patient-cardholder-registry/faqs/"
-        },
-        {
-          "label": "Call the registry",
-          "url": "tel:+17756877594"
-        }
-      ]
-    },
-    {
-      "state": "MI",
-      "agency": "Michigan Cannabis Regulatory Agency, Michigan Medical Marijuana Program",
-      "who": {
-        "text": "Michigan residents with a medical evaluation, within the last six months, from an active Michigan physician who certifies the medical need.",
-        "source": "med-mi-register"
-      },
-      "steps": {
-        "items": [
-          "Get a medical evaluation and physician certification.",
-          "Without a caregiver: create a secure online account and apply online.",
-          "With a caregiver: mail a paper application packet with the physician certification form, proof of Michigan residency and proof of the caregiver’s identity."
-        ],
-        "source": "med-mi-register"
-      },
-      "fee": {
-        "text": "$40 application fee.",
-        "source": "med-mi-register"
-      },
-      "caregivers": {
-        "text": "Patients who have or want a caregiver must apply on paper, with a copy of the caregiver’s state-issued driver license or ID.",
-        "source": "med-mi-register"
-      },
-      "links": [
-        {
-          "label": "Michigan Medical Marijuana Program",
-          "url": "https://www.michigan.gov/mmp"
-        },
-        {
-          "label": "How to register",
-          "url": "https://www.michigan.gov/cra/faq/program-list/applicant-questions/how-do-i-register-as-a-patient-over-age-18-with-the-michigan-medical-marijuana-program-mmmp"
-        }
-      ]
-    },
-    {
-      "state": "CT",
-      "agency": "Connecticut Department of Consumer Protection, Medical Marijuana Program",
-      "who": {
-        "text": "Patients whose physician, physician assistant or advanced practice registered nurse certifies a qualifying medical condition. Only that provider can start the application.",
-        "source": "med-ct-register"
-      },
-      "steps": {
-        "items": [
-          "See your physician, physician assistant or advanced practice registered nurse, who certifies you to the Department. Give them an email address and phone number.",
-          "Submit proof of identity and proof of Connecticut residency with your online registration.",
-          "If your certification says you need a primary caregiver, the caregiver must register and be approved before you get your certificate."
-        ],
-        "source": "med-ct-register"
-      },
-      "fee": {
-        "text": "No fee for patients or caregivers to register.",
-        "source": "med-ct-mmp"
-      },
-      "visitors": {
-        "text": "Since October 1, 2026, patients and caregivers registered for medical cannabis in another state or jurisdiction may purchase medical cannabis in Connecticut.",
-        "source": "med-ct-mmp"
-      },
-      "buy": {
-        "text": "At a dispensary facility or hybrid retailer. Registered patients buy tax-free, can buy up to 5 ounces, and get priority entry at hybrid retailers.",
-        "source": "med-ct-mmp"
-      },
-      "links": [
-        {
-          "label": "Register for a card",
-          "url": "https://portal.ct.gov/cannabis/knowledge-base/articles/mmp/register-for-a-medical-marijuana-card"
-        },
-        {
-          "label": "Patient questions",
-          "url": "https://portal.ct.gov/cannabis/mmppatientfaq"
-        }
-      ]
-    },
-    {
-      "state": "RI",
-      "agency": "Rhode Island Department of Health, Medical Marijuana Program",
-      "who": {
-        "text": "Patients with an approved condition, including cancer, glaucoma, HIV, hepatitis C, autism spectrum disorder, PTSD (18 or older), or a condition causing severe chronic pain, severe nausea, seizures or wasting. The practitioner’s written certification must include a physical examination, not a telemedicine visit.",
-        "source": "med-ri-mmp"
-      },
-      "steps": {
-        "items": [
-          "Get a written certification from your practitioner after a physical examination.",
-          "Apply through the Department of Health’s online portal.",
-          "Say on the application whether you plan to grow for yourself."
-        ],
-        "source": "med-ri-mmp"
-      },
-      "fee": {
-        "text": "No fee for a patient, caregiver or authorized purchaser application.",
-        "source": "med-ri-mmp"
-      },
-      "card_length": {
-        "text": "One year from the date of issuance.",
-        "source": "med-ri-mmp"
-      },
-      "caregivers": {
-        "text": "A patient can have one primary caregiver, who must be at least 21 and live in Rhode Island, and one authorized purchaser, who must be 21, pass a criminal identification check, and may live out of state.",
-        "source": "med-ri-mmp"
-      },
-      "note": {
-        "text": "Applications for patients receiving chemotherapy or eligible for hospice care are expedited and approved within 72 hours.",
-        "source": "med-ri-mmp"
-      },
-      "links": [
-        {
-          "label": "Medical Marijuana Program",
-          "url": "https://health.ri.gov/medical-marijuana-0"
-        }
-      ]
-    },
-    {
-      "state": "MT",
-      "agency": "Montana Department of Revenue, Cannabis Control Division",
-      "who": {
-        "text": "Montana residents with a recommendation signed by a Montana-licensed physician (MD or DO) within 60 days of applying. Minors need two physician approvals unless the physician is an oncologist, neurologist or epileptologist.",
-        "source": "med-mt-cardholder"
-      },
-      "steps": {
-        "items": [
-          "Get the Physician Statement signed.",
-          "Have a recent photo and proof of Montana residency, such as a Montana driver’s license or state ID.",
-          "Apply through the TransAction Portal. All applications must be completed there; you can print a temporary card."
-        ],
-        "source": "med-mt-cardholder"
-      },
-      "fee": {
-        "text": "$20 for a new or renewal registration; $10 for a replacement card. Fees are non-refundable.",
-        "source": "med-mt-cardholder"
-      },
-      "card_length": {
-        "text": "Up to one year from approval, or shorter if the physician specifies.",
-        "source": "med-mt-cardholder"
-      },
-      "caregivers": {
-        "text": "You may designate up to two purchasers, each at least 21, when you apply or renew. They must have the medical card to buy for you.",
-        "source": "med-mt-cardholder"
-      },
-      "buy": {
-        "text": "Registered cardholders can purchase at any licensed dispensary in Montana.",
-        "source": "med-mt-cardholder"
-      },
-      "links": [
-        {
-          "label": "Apply in the TransAction Portal",
-          "url": "https://tap.dor.mt.gov/?Link=CannabisMedCardMenu"
-        },
-        {
-          "label": "Cardholder information",
-          "url": "https://revenue.mt.gov/cannabis/cardholder-information"
-        },
-        {
-          "label": "Call the Helena office",
-          "url": "tel:+14064446900"
-        }
-      ]
-    },
-    {
-      "state": "MN",
-      "agency": "Minnesota Medical Cannabis Program",
-      "steps": {
-        "items": [
-          "Have a Minnesota-licensed physician, physician assistant or advanced practice registered nurse certify your condition in the Medical Cannabis Registry.",
-          "Enroll using the link in your certification email. Staff review can take up to 30 days.",
-          "After approval, complete a Patient Self-Evaluation and see a dispensary pharmacist to pick up medical cannabis."
-        ],
-        "source": "med-mn-register"
-      },
-      "fee": {
-        "text": "None. The annual enrollment fee was eliminated effective July 1, 2023.",
-        "source": "med-mn-register"
-      },
-      "card_length": {
-        "text": "Enrollment is yearly; you re-enroll each year to continue.",
-        "source": "med-mn-register"
-      },
-      "caregivers": {
-        "text": "You can add a caregiver, parent or legal guardian, or spouse to your account when you enroll. A caregiver must bring their own photo ID to pick up medicine.",
-        "source": "med-mn-register"
-      },
-      "buy": {
-        "text": "At a Medical Cannabis Dispensary.",
-        "source": "med-mn-register"
-      },
-      "links": [
-        {
-          "label": "How to become a patient",
-          "url": "https://health.state.mn.us/people/cannabis/patients/registration.html"
-        }
-      ]
-    },
-    {
-      "state": "AK",
-      "agency": "Alaska Department of Health, Bureau of Vital Statistics",
-      "who": {
-        "text": "Alaska residents whose physician states they have a qualifying debilitating medical condition and might benefit from medical marijuana. The card is valid only in Alaska.",
-        "source": "med-ak-registry"
-      },
-      "steps": {
-        "items": [
-          "Download the application packet and have your physician sign the physician’s statement. Originals are required; photocopies are not accepted.",
-          "Sign and date the application in front of a witness, who also signs.",
-          "Include a photocopy of your Alaska driver’s license or ID and the fee."
-        ],
-        "source": "med-ak-packet"
-      },
-      "fee": {
-        "text": "$25 for an initial application; $20 for a timely renewal, before the current card expires.",
-        "source": "med-ak-packet"
-      },
-      "caregivers": {
-        "text": "You can name a primary caregiver on the application. For a minor, a parent or guardian living in Alaska must consent and register as the primary caregiver.",
-        "source": "med-ak-packet"
-      },
-      "note": {
-        "text": "An incomplete application may be denied, and you cannot reapply for at least six months.",
-        "source": "med-ak-registry"
-      },
-      "links": [
-        {
-          "label": "Medical marijuana registry",
-          "url": "https://health.alaska.gov/en/education/drugs-and-alcohol/marijuana/medical-marijuana/"
-        },
-        {
-          "label": "Application packet (PDF)",
-          "url": "https://health.alaska.gov/media/ocjibnfh/medicalmarijuana.pdf"
-        },
-        {
-          "label": "Call the Registration Unit",
-          "url": "tel:+19074655423"
-        }
-      ]
-    },
-    {
-      "state": "DE",
-      "agency": "Delaware Office of the Marijuana Commissioner, Medical Marijuana Program",
-      "who": {
-        "text": "Delaware residents 18 or older, or pediatric patients with parental consent, certified by a Delaware-licensed MD, DO, APRN or PA. Patients 65 and older may self-certify.",
-        "source": "med-de-apply"
-      },
-      "steps": {
-        "items": [
-          "Meet with your health care practitioner. To apply online, your practitioner must be registered for online applications and have seen you in the past 90 days; otherwise apply on paper.",
-          "Complete the patient application and pay the fee.",
-          "Provide a Delaware driver’s license or state ID as proof of age and residency."
-        ],
-        "source": "med-de-apply"
-      },
-      "fee": {
-        "text": "$50 for one year, $75 for two years or $100 for three years. Non-refundable.",
-        "source": "med-de-apply"
-      },
-      "card_length": {
-        "text": "One, two or three years, depending on the fee you choose.",
-        "source": "med-de-apply"
-      },
-      "caregivers": {
-        "text": "A caregiver must be a Delaware resident and 21 or older, or the parent or legal guardian of a minor patient, and completes a caregiver application with the patient’s registry number.",
-        "source": "med-de-apply"
-      },
-      "links": [
-        {
-          "label": "Application process",
-          "url": "https://omc.delaware.gov/medical/index.shtml?dc=appProc"
-        }
-      ]
+     "label": "Verify a licensed business",
+     "url": "https://oklahoma.gov/omma/businesses/omma-verify.html"
     }
-  ]
+   ],
+   "fee_help": {
+    "text": "$20 instead of $100 with proof of Medicaid (SoonerSelect) or Medicare enrollment, or 100% disabled veteran status.",
+    "source": "med-ok-apply"
+   }
+  },
+  {
+   "state": "MS",
+   "agency": "Mississippi State Department of Health, Medical Cannabis Program",
+   "who": {
+    "text": "Patients with a qualifying condition, certified after an in-person visit by a registered practitioner: a physician, physician assistant, certified nurse practitioner or optometrist. Only a physician (MD/DO) may certify a minor.",
+    "source": "med-ms-faq"
+   },
+   "steps": {
+    "items": [
+     "Get certified at an in-person visit with a practitioner registered with the Department of Health. Renewal check-ups may be by telehealth.",
+     "Apply in the Department of Health’s licensing portal. Review takes about 10 days once the application is complete.",
+     "Buy at a licensed dispensary with your registry card."
+    ],
+    "source": "med-ms-faq"
+   },
+   "fee": {
+    "text": "$25 ($15 for Medicaid participants). Disabled veterans and disabled first responders with documentation can have the fee waived.",
+    "source": "med-ms-faq"
+   },
+   "card_length": {
+    "text": "The certification is good for one year unless the practitioner sets a shorter time.",
+    "source": "med-ms-faq"
+   },
+   "caregivers": {
+    "text": "Allowed. A minor’s caregiver must be the custodial parent or legal guardian.",
+    "source": "med-ms-faq"
+   },
+   "visitors": {
+    "text": "Nonresident cardholders can buy, with lower limits: six MMCEUs a week and twelve in any 15 days.",
+    "source": "med-ms-faq-pdf"
+   },
+   "buy": {
+    "text": "Licensed dispensaries. The Mississippi Department of Revenue permits dispensaries; the Department of Health licenses the rest of the program.",
+    "source": "med-ms-faq"
+   },
+   "links": [
+    {
+     "label": "Apply (licensing portal)",
+     "url": "https://ms-doh-public.nls.egov.com/"
+    },
+    {
+     "label": "Qualifying conditions",
+     "url": "https://www.mmcp.ms.gov/patients-caregivers/qualifying-medical-conditions"
+    },
+    {
+     "label": "Registered businesses search",
+     "url": "https://www.mmcp.ms.gov/search_business"
+    },
+    {
+     "label": "Dispensary information (Department of Revenue)",
+     "url": "https://www.dor.ms.gov/abc/medical-cannabis"
+    }
+   ],
+   "fee_help": {
+    "text": "$15 instead of $25 for Medicaid participants. Waived for disabled veterans and disabled first responders with documentation.",
+    "source": "med-ms-faq"
+   }
+  },
+  {
+   "state": "UT",
+   "agency": "Utah Department of Health and Human Services, Center for Medical Cannabis",
+   "who": {
+    "text": "Utah residents 18 or older with an approved medical condition.",
+    "source": "med-ut-apply"
+   },
+   "steps": {
+    "items": [
+     "Create a Utah ID and an account in the state’s electronic verification system (EVS).",
+     "Meet in person with a medical provider, who submits your certification in the EVS.",
+     "Pay the card fee when the emailed instructions arrive.",
+     "Meet with a medical cannabis pharmacist before your first purchase, in person or by phone or video."
+    ],
+    "source": "med-ut-apply"
+   },
+   "card_length": {
+    "text": "One year, unless your provider sets a shorter time.",
+    "source": "med-ut-apply"
+   },
+   "caregivers": {
+    "text": "Caregiver cards and minor patient/guardian cards are available.",
+    "source": "med-ut-patients"
+   },
+   "visitors": {
+    "text": "Visiting patients with a home-state card for a listed condition can get a non-Utah resident card. It lasts 21 days, with up to two a year.",
+    "source": "med-ut-nonres"
+   },
+   "buy": {
+    "text": "Licensed medical cannabis pharmacies or home delivery.",
+    "source": "med-ut-apply"
+   },
+   "links": [
+    {
+     "label": "Apply for a card",
+     "url": "https://medicalcannabis.utah.gov/patients/apply-for-patient-card/"
+    },
+    {
+     "label": "Find a provider",
+     "url": "https://medicalcannabis.utah.gov/find-a-provider/"
+    },
+    {
+     "label": "Pharmacies and delivery",
+     "url": "https://medicalcannabis.utah.gov/pharmacy-locations/"
+    },
+    {
+     "label": "Visiting patients",
+     "url": "https://medicalcannabis.utah.gov/patients/non-utah-resident-card/"
+    }
+   ]
+  },
+  {
+   "state": "WV",
+   "agency": "West Virginia Office of Medical Cannabis",
+   "who": {
+    "text": "West Virginia residents with a serious medical condition, certified by a registered physician.",
+    "source": "med-wv-faq"
+   },
+   "steps": {
+    "items": [
+     "Get certified by a registered physician, in person or through a listed telehealth company.",
+     "Register in the online portal and pay the fee. Applications are reviewed within 30 days.",
+     "Download your digital card and buy at a licensed dispensary."
+    ],
+    "source": "med-wv-faq"
+   },
+   "fee": {
+    "text": "$50. The fee can be waived for income below 200% of the federal poverty level.",
+    "source": "med-wv-faq"
+   },
+   "card_length": {
+    "text": "Renew every year after a visit with a registered physician.",
+    "source": "med-wv-faq"
+   },
+   "caregivers": {
+    "text": "Up to two per patient. Patients under 18 must have one.",
+    "source": "med-wv-patients"
+   },
+   "visitors": {
+    "text": "The program is for West Virginia residents, and cardholders may not take medical cannabis out of the state.",
+    "source": "med-wv-faq"
+   },
+   "buy": {
+    "text": "Dispensaries licensed by the Office of Medical Cannabis.",
+    "source": "med-wv-faq"
+   },
+   "links": [
+    {
+     "label": "Register for a card",
+     "url": "https://omc.wv.gov/patient-registration"
+    },
+    {
+     "label": "Find a registered physician",
+     "url": "https://omc.wv.gov/schedule-appointment"
+    },
+    {
+     "label": "Dispensary list",
+     "url": "https://omc.wv.gov/media/188/download?inline"
+    }
+   ],
+   "fee_help": {
+    "text": "The $50 fee can be waived for household income below 200% of the federal poverty level.",
+    "source": "med-wv-faq"
+   }
+  },
+  {
+   "state": "AL",
+   "agency": "Alabama Medical Cannabis Commission",
+   "who": {
+    "text": "Patients 19 or older with a qualifying condition, recommended by a physician certified by the Alabama Board of Medical Examiners and registered with the Commission. Caregivers register to obtain it for minors.",
+    "source": "med-al-faq"
+   },
+   "steps": {
+    "items": [
+     "See a registered certifying physician.",
+     "Register with the Commission through its online portal.",
+     "Only registered patients and caregivers with a valid Alabama card may enter a dispensary."
+    ],
+    "source": "med-al-patients"
+   },
+   "caregivers": {
+    "text": "Allowed. Parents and others can register as caregivers for minors.",
+    "source": "med-al-faq"
+   },
+   "buy": {
+    "text": "Licensed dispensaries. The first opened on June 4, 2026, and the Commission posts openings on its patients page.",
+    "source": "med-al-faq"
+   },
+   "note": {
+    "text": "Dispensaries are still opening. Check the Commission’s patients page for current locations.",
+    "source": "med-al-patients"
+   },
+   "links": [
+    {
+     "label": "Patients and dispensary openings",
+     "url": "https://amcc.alabama.gov/patients/"
+    },
+    {
+     "label": "Program FAQs",
+     "url": "https://amcc.alabama.gov/frequently-asked-questions/"
+    }
+   ]
+  },
+  {
+   "state": "AR",
+   "agency": "Arkansas Department of Health",
+   "steps": {
+    "items": [
+     "Apply online with the Department of Health’s medical marijuana registry.",
+     "Processing can take up to 14 days. When approved, print your own card."
+    ],
+    "source": "med-ar-mmj"
+   },
+   "fee": {
+    "text": "$50 to apply or renew (non-refundable).",
+    "source": "med-ar-mmj"
+   },
+   "caregivers": {
+    "text": "Allowed. Caregivers pay $50 plus a $40 background-check fee.",
+    "source": "med-ar-mmj"
+   },
+   "visitors": {
+    "text": "Visiting patients apply online and pay $50 for 90 days. Ask the dispensary about its visiting-patient process.",
+    "source": "med-ar-mmj"
+   },
+   "buy": {
+    "text": "Licensed dispensaries. Arkansas Alcoholic Beverage Control licenses them; the Medical Marijuana Commission lists locations.",
+    "source": "med-ar-mmj"
+   },
+   "links": [
+    {
+     "label": "Apply online",
+     "url": "https://healthy.arkansas.gov/programs-services/data-statistics-registries/medical-marijuana/id-card-apply-online/"
+    },
+    {
+     "label": "Qualified patient requirements",
+     "url": "https://healthy.arkansas.gov/programs-services/data-statistics-registries/medical-marijuana/qualified-patient-requirements/"
+    },
+    {
+     "label": "Dispensary locations",
+     "url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/"
+    }
+   ]
+  },
+  {
+   "state": "HI",
+   "agency": "Hawaii Department of Health, Medical Cannabis Registry Program",
+   "who": {
+    "text": "Patients certified by a licensed Hawaii physician or advanced practice registered nurse for a recognized debilitating condition.",
+    "source": "med-hi-registry"
+   },
+   "fee": {
+    "text": "State registration is $35 for a one-year certification or $105 for three years. Providers may charge up to three times that for the certification itself.",
+    "source": "med-hi-fees"
+   },
+   "card_length": {
+    "text": "Certifications run one or three years.",
+    "source": "med-hi-fees"
+   },
+   "visitors": {
+    "text": "Patients with a home-state card can register for up to 60 days, and renew once a calendar year for another 60.",
+    "source": "med-hi-travel"
+   },
+   "buy": {
+    "text": "Licensed retail dispensaries regulated by the Department of Health.",
+    "source": "med-hi-dispensary"
+   },
+   "links": [
+    {
+     "label": "Patient registry",
+     "url": "https://health.hawaii.gov/medicalcannabisregistry/"
+    },
+    {
+     "label": "Visiting patients",
+     "url": "https://health.hawaii.gov/medicalcannabisregistry/travel/"
+    },
+    {
+     "label": "Dispensary program",
+     "url": "https://health.hawaii.gov/medicalcannabisdispensary/"
+    }
+   ]
+  },
+  {
+   "state": "KY",
+   "agency": "Kentucky Office of Medical Cannabis",
+   "who": {
+    "text": "Patients with a qualifying condition and a written certification from a medical cannabis practitioner.",
+    "source": "med-ky-apply"
+   },
+   "steps": {
+    "items": [
+     "Get a written certification from a medical cannabis practitioner (the state’s Find a Practitioner directory lists them).",
+     "Apply in the Patient and Caregiver Registry Portal with a notarized signature page and the fee.",
+     "Buy at an open licensed dispensary."
+    ],
+    "source": "med-ky-apply"
+   },
+   "fee": {
+    "text": "$25.",
+    "source": "med-ky-apply"
+   },
+   "caregivers": {
+    "text": "Allowed. Patients under 18 may use medical cannabis only with a parent or legal guardian as their caregiver.",
+    "source": "med-ky-faq"
+   },
+   "visitors": {
+    "text": "Visitors 21 or older with a valid out-of-state card and a documented qualifying condition can register for a Kentucky card.",
+    "source": "med-ky-apply"
+   },
+   "buy": {
+    "text": "Licensed dispensaries. The Office has issued 48 dispensary licenses; it lists the ones that have opened.",
+    "source": "med-ky-faq"
+   },
+   "note": {
+    "text": "Since July 1, 2026, Kentuckians who buy medical cannabis in another state no longer qualify for the governor’s conditional pardon.",
+    "source": "med-ky-faq"
+   },
+   "links": [
+    {
+     "label": "Apply for a card",
+     "url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/application.aspx"
+    },
+    {
+     "label": "Find a practitioner",
+     "url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/find-a-practitioner.aspx"
+    },
+    {
+     "label": "Open dispensaries",
+     "url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/Find-A-Dispensary.aspx"
+    }
+   ]
+  },
+  {
+   "state": "LA",
+   "agency": "Louisiana Department of Health",
+   "who": {
+    "text": "Any patient with a valid recommendation from an authorized Louisiana clinician in good standing with their licensing board. No state agency keeps a list of recommending clinicians.",
+    "source": "med-la-ldh"
+   },
+   "card_length": {
+    "text": "A recommendation expires no more than 12 months after it is issued.",
+    "source": "med-la-ldh"
+   },
+   "buy": {
+    "text": "Licensed retailers: up to 10 base sites, each with up to two satellite locations. Raw flower is limited to 71 grams every 14 days, and retailers may not deliver outside Louisiana.",
+    "source": "med-la-ldh"
+   },
+   "links": [
+    {
+     "label": "Program page and retailer locations",
+     "url": "https://ldh.la.gov/bureau-of-sanitarian-services/medical-marijuana"
+    }
+   ]
+  },
+  {
+   "state": "NH",
+   "agency": "New Hampshire Department of Health and Human Services, Therapeutic Cannabis Program",
+   "who": {
+    "text": "New Hampshire residents certified by a New Hampshire-licensed provider with prescribing authority.",
+    "source": "med-nh-tcp"
+   },
+   "steps": {
+    "items": [
+     "Have your provider complete a written certification.",
+     "Mail or drop off the patient application, the certification, a $50 check or money order and proof of New Hampshire residency to the Therapeutic Cannabis Program, 29 Hazen Drive, Concord."
+    ],
+    "source": "med-nh-tcp"
+   },
+   "fee": {
+    "text": "$50. The program has no reduced fee for hardship.",
+    "source": "med-nh-tcp"
+   },
+   "card_length": {
+    "text": "A provider may certify a patient for up to three years.",
+    "source": "med-nh-tcp"
+   },
+   "caregivers": {
+    "text": "Caregivers must be 21 or older with no felony conviction. They get their own ID card and pay no fee.",
+    "source": "med-nh-tcp"
+   },
+   "visitors": {
+    "text": "Visiting patients can buy at a New Hampshire treatment center with their out-of-state card and matching photo ID, up to 2 ounces in any 10 days.",
+    "source": "med-nh-tcp"
+   },
+   "buy": {
+    "text": "Seven nonprofit alternative treatment centers, in Chichester, Conway, Dover, Keene, Lebanon, Merrimack and Plymouth.",
+    "source": "med-nh-tcp"
+   },
+   "links": [
+    {
+     "label": "Therapeutic Cannabis Program",
+     "url": "https://www.dhhs.nh.gov/programs-services/population-health/therapeutic-cannabis"
+    }
+   ]
+  },
+  {
+   "state": "ND",
+   "agency": "North Dakota Health and Human Services, Medical Marijuana Program",
+   "who": {
+    "text": "North Dakota residents with a written certification from a healthcare provider licensed in North Dakota. Veterans using VA care and hospice patients have a separate approval route.",
+    "source": "med-nd-patients"
+   },
+   "steps": {
+    "items": [
+     "Create an account in the state’s BioTrackTHC registration system.",
+     "Submit the patient application with a photo, a copy of your North Dakota ID, your provider’s name and email, and a signed release.",
+     "Buy only at one of the state’s eight registered dispensaries."
+    ],
+    "source": "med-nd-patients"
+   },
+   "fee": {
+    "text": "$40, non-refundable.",
+    "source": "med-nd-patients"
+   },
+   "card_length": {
+    "text": "Renew up to 45 days before your card expires.",
+    "source": "med-nd-patients"
+   },
+   "caregivers": {
+    "text": "Up to five per patient. Caregivers pass a criminal history check.",
+    "source": "med-nd-patients"
+   },
+   "visitors": {
+    "text": "Visitors 19 or older with a home-state card can get a 60-day North Dakota card for $40.",
+    "source": "med-nd-out-of-state"
+   },
+   "buy": {
+    "text": "Eight registered dispensaries.",
+    "source": "med-nd-patients"
+   },
+   "links": [
+    {
+     "label": "Patient application",
+     "url": "https://www.hhs.nd.gov/mm/patients"
+    },
+    {
+     "label": "Visiting patients",
+     "url": "https://www.hhs.nd.gov/mm/out-of-state"
+    }
+   ]
+  },
+  {
+   "state": "SD",
+   "agency": "South Dakota Department of Health, Medical Cannabis Program",
+   "who": {
+    "text": "Patients with a debilitating condition certified by a South Dakota-licensed physician, physician assistant or advanced practice registered nurse registered with the program.",
+    "source": "med-sd-program"
+   },
+   "steps": {
+    "items": [
+     "Get certified by a registered practitioner.",
+     "Apply through the online registration system with your medical documentation and the fee."
+    ],
+    "source": "med-sd-program"
+   },
+   "buy": {
+    "text": "Certified dispensaries. The Department of Health publishes a list of certified establishments.",
+    "source": "med-sd-program"
+   },
+   "links": [
+    {
+     "label": "Apply for a card",
+     "url": "https://doh.sd.gov/programs/medical-cannabis/patients-cargivers-practitioners/"
+    },
+    {
+     "label": "Certified establishments",
+     "url": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/establishments-list/"
+    }
+   ]
+  },
+  {
+   "state": "NE",
+   "agency": "Nebraska Medical Cannabis Commission",
+   "note": {
+    "text": "The Commission licenses businesses, and its licensee list shows cultivators. When we checked, its site published no patient card process and no list of open dispensaries.",
+    "source": "med-ne-licensees"
+   },
+   "links": [
+    {
+     "label": "Commission licensees",
+     "url": "https://mcc.nebraska.gov/licensees"
+    }
+   ]
+  },
+  {
+   "state": "PA",
+   "agency": "Pennsylvania Department of Health",
+   "who": {
+    "text": "Pennsylvania residents with one of 23 serious medical conditions, certified by a practitioner approved by the Department.",
+    "source": "med-pa-patients"
+   },
+   "steps": {
+    "items": [
+     "Register online. You can do this before you see a practitioner.",
+     "See an approved practitioner, who certifies you in the system.",
+     "Pay for your ID card within 60 days of the certification. It is printed in about 7 days and mailed in about 14.",
+     "Visit a Pennsylvania dispensary with your ID card."
+    ],
+    "source": "med-pa-patients"
+   },
+   "fee": {
+    "text": "$50. People in Medicaid, PACE/PACENET, CHIP, SNAP or WIC may qualify for a no-cost card.",
+    "source": "med-pa-patients"
+   },
+   "caregivers": {
+    "text": "Allowed. Caregivers pass a background check, and minors get medical marijuana through a caregiver.",
+    "source": "med-pa-patients"
+   },
+   "visitors": {
+    "text": "Registration requires a Pennsylvania driver’s license or state ID.",
+    "source": "med-pa-patients"
+   },
+   "buy": {
+    "text": "Licensed dispensaries. The Department publishes a list of dispensaries with product.",
+    "source": "med-pa-program"
+   },
+   "links": [
+    {
+     "label": "Patients and caregivers",
+     "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/medical-marijuana-patients"
+    },
+    {
+     "label": "Dispensaries",
+     "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/dispensaries"
+    }
+   ],
+   "fee_help": {
+    "text": "People in Medicaid, PACE/PACENET, CHIP, SNAP or WIC may qualify for a no-cost card instead of paying $50.",
+    "source": "med-pa-patients"
+   }
+  },
+  {
+   "state": "OH",
+   "agency": "Ohio Department of Commerce, Division of Cannabis Control",
+   "who": {
+    "text": "Patients with a qualifying condition, confirmed by a physician certified to recommend medical cannabis. The physician needs your Ohio driver’s license, Ohio ID card or another ID the Division approves.",
+    "source": "med-oh-obtain"
+   },
+   "steps": {
+    "items": [
+     "Visit a physician certified to recommend medical cannabis, in person or by telemedicine. The State Medical Board’s search lists them.",
+     "The physician enters the recommendation and your profile into the Patient & Caregiver Registry. Ask them to mark indigent or veteran status if it applies.",
+     "Open the registry’s email (subject “ACTION NEEDED: Ohio MMCP Registry - Account Registration”), follow the link and activate your card.",
+     "Buy at a licensed dispensary with your active card, active recommendation and government-issued ID.",
+     "Renew each year after a visit with your physician."
+    ],
+    "source": "med-oh-obtain"
+   },
+   "fee_help": {
+    "text": "Indigent status (for example SSDI or SSI enrollment) and veteran status are recorded at registration. Send proof to the Division if your physician did not mark it.",
+    "source": "med-oh-obtain"
+   },
+   "card_length": {
+    "text": "Renew every year. A recommendation can cover up to a 90-day supply with three refills, 360 days in all.",
+    "source": "med-oh-obtain"
+   },
+   "caregivers": {
+    "text": "A registered caregiver may possess and administer medical cannabis for the patients listed on their registration. The recommending physician registers the caregiver.",
+    "source": "med-oh-obtain"
+   },
+   "buy": {
+    "text": "Licensed dispensaries. The Division publishes a map of them.",
+    "source": "med-oh-obtain"
+   },
+   "links": [
+    {
+     "label": "Steps from the Division",
+     "url": "https://com.ohio.gov/divisions-and-programs/cannabis-control/patients-caregivers/obtain-medical-marijuana"
+    },
+    {
+     "label": "Find a certified physician",
+     "url": "https://med.ohio.gov/for-the-public/medical-marijuana/ctr-physician-search-1"
+    },
+    {
+     "label": "Ohio dispensary finder (OhioWeed.org)",
+     "url": "https://ohioweed.org/dispensaries.html"
+    },
+    {
+     "label": "Registry helpline: 1-833-464-6627",
+     "url": "tel:+18334646627"
+    }
+   ]
+  },
+  {
+   "state": "NJ",
+   "agency": "New Jersey Cannabis Regulatory Commission, Medicinal Cannabis Program",
+   "who": {
+    "text": "Patients diagnosed with a qualifying condition by a New Jersey healthcare practitioner registered with the program, with whom they have a bona fide relationship.",
+    "source": "med-nj-mcp"
+   },
+   "steps": {
+    "items": [
+     "Check whether your healthcare provider takes part in the program, or find a participating practitioner.",
+     "The practitioner diagnoses a qualifying condition and orders up to 85 grams for each 30-day period.",
+     "Enroll with the Medicinal Cannabis Program and get your ID card.",
+     "Fill the order at a state-licensed Alternative Treatment Center or dispensary."
+    ],
+    "source": "med-nj-mcp"
+   },
+   "fee": {
+    "text": "Digital ID cards are free. A physical card costs $10.",
+    "source": "med-nj-mcp"
+   },
+   "card_length": {
+    "text": "Two years. Renewal reminders go out 60 days before the card expires.",
+    "source": "med-nj-mcp"
+   },
+   "caregivers": {
+    "text": "Patients who cannot travel to a dispensary may designate and register caregivers to buy for them.",
+    "source": "med-nj-mcp"
+   },
+   "buy": {
+    "text": "State-licensed Alternative Treatment Centers and dispensaries.",
+    "source": "med-nj-mcp"
+   },
+   "links": [
+    {
+     "label": "Medicinal Cannabis Program",
+     "url": "https://www.nj.gov/cannabis/medicinalcannabis/"
+    }
+   ]
+  },
+  {
+   "state": "DC",
+   "agency": "District of Columbia Alcoholic Beverage and Cannabis Administration (ABCA)",
+   "who": {
+    "text": "District residents of any age and non-residents 21 or older. Residents 21 and older can self-certify; residents 20 and younger need a healthcare practitioner’s recommendation, and minors need an adult caregiver.",
+    "source": "med-dc-patients"
+   },
+   "steps": {
+    "items": [
+     "Create an account in ABCA’s system and submit the registration.",
+     "District residents get a temporary digital registration right away, good for 90 days while staff review it.",
+     "A two-year digital registration follows a successful review."
+    ],
+    "source": "med-dc-patients"
+   },
+   "fee": {
+    "text": "Free for District residents. Non-residents pay $10 to $100, depending on the period they choose.",
+    "source": "med-dc-patients"
+   },
+   "card_length": {
+    "text": "Two years for District residents. Non-residents choose a period from 30 to 365 days.",
+    "source": "med-dc-patients"
+   },
+   "caregivers": {
+    "text": "A caregiver can be affiliated with an adult or minor resident patient.",
+    "source": "med-dc-patients"
+   },
+   "visitors": {
+    "text": "Non-residents 21 or older can register by self-certifying. Patients from jurisdictions with reciprocity can also use their home registration; ABCA lists the eligible jurisdictions.",
+    "source": "med-dc-patients"
+   },
+   "buy": {
+    "text": "Licensed medical cannabis retailers. Registered patients can buy up to 8 ounces in a rolling 30 days.",
+    "source": "med-dc-patients"
+   },
+   "links": [
+    {
+     "label": "Patient registration",
+     "url": "https://abca.dc.gov/page/medical-cannabis-patients"
+    }
+   ]
+  },
+  {
+   "state": "WA",
+   "agency": "Washington State Department of Health",
+   "who": {
+    "text": "Any patient, regardless of age, whose healthcare practitioner authorizes cannabis as medically appropriate. Minors need a parent or legal guardian as their designated provider.",
+    "source": "med-wa-faq"
+   },
+   "fee": {
+    "text": "At least $1 for the recognition card. Stores may charge more.",
+    "source": "med-wa-faq"
+   },
+   "card_length": {
+    "text": "An authorization can be good for up to a year for an adult and up to six months for a minor.",
+    "source": "med-wa-faq"
+   },
+   "caregivers": {
+    "text": "A designated provider 21 or older, with their own authorization form from the patient’s practitioner, can buy and grow for the patient.",
+    "source": "med-wa-faq"
+   },
+   "buy": {
+    "text": "Medically endorsed retail stores. Patients with a recognition card pay no excise or sales tax on Department of Health medical products there, and may hold up to three times the recreational limits.",
+    "source": "med-wa-faq"
+   },
+   "links": [
+    {
+     "label": "Patient questions and answers",
+     "url": "https://doh.wa.gov/you-and-your-family/cannabis/medical-cannabis/patient-information/frequently-asked-questions"
+    }
+   ]
+  },
+  {
+   "state": "NM",
+   "agency": "New Mexico Department of Health, Medical Cannabis Program",
+   "steps": {
+    "items": [
+     "Visit your medical provider. Only a medical provider can start an application, new or renewal.",
+     "Register or log in to the Online Patient Portal.",
+     "Complete the application online with your New Mexico ID or driver’s license. Your electronic card is available as soon as you are approved."
+    ],
+    "source": "med-nm-apply"
+   },
+   "fee": {
+    "text": "None. The Department of Health charges no fee to enroll, take part or use the patient portal.",
+    "source": "med-nm-apply"
+   },
+   "links": [
+    {
+     "label": "How to apply",
+     "url": "https://www.nmhealth.org/about/mcp/svcs/"
+    }
+   ]
+  },
+  {
+   "state": "MD",
+   "agency": "Maryland Cannabis Administration",
+   "who": {
+    "text": "Anyone living in Maryland whose provider recommends medical cannabis for a qualifying medical condition.",
+    "source": "med-md-patients"
+   },
+   "steps": {
+    "items": [
+     "Create an account at Maryland OneStop and verify your email.",
+     "Complete the patient application online, with your documents ready to upload.",
+     "After approval, you can order a patient ID card."
+    ],
+    "source": "med-md-patients"
+   },
+   "fee": {
+    "text": "$25 for the patient ID card, ordered after approval.",
+    "source": "med-md-patients"
+   },
+   "caregivers": {
+    "text": "A patient may name one caregiver aged 21 or older. Minor patients must have at least one caregiver who is a parent or guardian, and may have up to four.",
+    "source": "med-md-patients"
+   },
+   "buy": {
+    "text": "Licensed Maryland dispensaries.",
+    "source": "med-md-patients"
+   },
+   "links": [
+    {
+     "label": "Patient registration",
+     "url": "https://cannabis.maryland.gov/Pages/patients.aspx"
+    },
+    {
+     "label": "Maryland OneStop",
+     "url": "https://onestop.md.gov/"
+    }
+   ]
+  },
+  {
+   "state": "MO",
+   "agency": "Missouri Department of Health and Senior Services",
+   "who": {
+    "text": "Patients with a qualifying condition certified by an MD, DO or nurse practitioner licensed and in good standing in Missouri.",
+    "source": "med-mo-faq"
+   },
+   "steps": {
+    "items": [
+     "Have an MD, DO or nurse practitioner complete the Physician Certification Form.",
+     "Register in the department’s secure online registry portal and submit the patient application.",
+     "Renew in the window from 60 to 30 days before the card expires, with a new certification."
+    ],
+    "source": "med-mo-apply"
+   },
+   "card_length": {
+    "text": "Three years for applications approved on or after December 8, 2022.",
+    "source": "med-mo-faq"
+   },
+   "caregivers": {
+    "text": "Caregivers apply online with a Patient Authorization Form and the patient’s ID card number. A minor’s parent or legal guardian must apply as caregiver.",
+    "source": "med-mo-apply"
+   },
+   "visitors": {
+    "text": "A person with an equivalent card or authorization from another state is not subject to arrest under Missouri law for possessing less than the limits set for Missouri patients.",
+    "source": "med-mo-faq"
+   },
+   "buy": {
+    "text": "Licensed dispensaries. A patient may buy up to 6 ounces in 30 days unless certified for more.",
+    "source": "med-mo-faq"
+   },
+   "links": [
+    {
+     "label": "How to apply",
+     "url": "https://health.mo.gov/safety/cannabis/how-to-apply-pi.php"
+    },
+    {
+     "label": "Patient FAQs and fee schedule",
+     "url": "https://health.mo.gov/citizens/cannabis-patient-services/patient-consumer-faqs"
+    }
+   ]
+  },
+  {
+   "state": "VA",
+   "agency": "Virginia Cannabis Control Authority",
+   "who": {
+    "text": "Permanent or temporary Virginia residents, 18 or older or with a parent or guardian’s consent, with a valid government-issued ID and a condition a licensed practitioner finds may benefit.",
+    "source": "med-va-patients"
+   },
+   "steps": {
+    "items": [
+     "Meet the basic qualifications.",
+     "See an eligible practitioner: a physician, physician assistant or advanced practice registered nurse. If you are a good candidate, they issue a written certification.",
+     "Take the certification and your government-issued ID to a licensed dispensary, which scans the certification’s QR code."
+    ],
+    "source": "med-va-patients"
+   },
+   "card_length": {
+    "text": "The practitioner sets how long the written certification lasts, up to one year.",
+    "source": "med-va-patients"
+   },
+   "caregivers": {
+    "text": "The practitioner can add a registered agent to the certification for patients who need help. Parents or guardians can receive a certification for a minor or vulnerable adult.",
+    "source": "med-va-patients"
+   },
+   "buy": {
+    "text": "Licensed medical cannabis dispensaries.",
+    "source": "med-va-patients"
+   },
+   "links": [
+    {
+     "label": "How to take part",
+     "url": "https://cca.virginia.gov/medicalcannabis/patients"
+    }
+   ]
+  },
+  {
+   "state": "VT",
+   "agency": "Vermont Cannabis Control Board, Medical Cannabis Program",
+   "who": {
+    "text": "Vermont residents with a debilitating medical condition, verified by a healthcare professional: a physician, osteopathic or naturopathic physician, physician assistant or nurse practitioner.",
+    "source": "med-vt-faq"
+   },
+   "fee": {
+    "text": "$50 with each initial or renewal application, non-refundable.",
+    "source": "med-vt-faq"
+   },
+   "card_length": {
+    "text": "Three years.",
+    "source": "med-vt-faq"
+   },
+   "caregivers": {
+    "text": "A registered caregiver is a Vermont resident over 21 who can go to the dispensary, receive deliveries and help grow for up to two registered patients.",
+    "source": "med-vt-faq"
+   },
+   "buy": {
+    "text": "Dispensaries. Medical patients pay no tax on their purchases.",
+    "source": "med-vt-faq"
+   },
+   "links": [
+    {
+     "label": "Medical program questions",
+     "url": "https://ccb.vermont.gov/med-FAQ"
+    },
+    {
+     "label": "Medical program",
+     "url": "https://ccb.vermont.gov/medical"
+    }
+   ]
+  },
+  {
+   "state": "CO",
+   "agency": "Colorado Department of Public Health and Environment, Medical Marijuana Registry",
+   "who": {
+    "text": "Colorado residents 18 or older with a qualifying medical condition. Minors qualify with a Colorado-resident parent and two provider certifications.",
+    "source": "med-co-apply"
+   },
+   "steps": {
+    "items": [
+     "See your health care provider, who submits a provider certification electronically. You need a new one each time you apply.",
+     "Complete your application online within 6 months of the certification, with your Colorado ID or driver’s license.",
+     "Complete applications are approved in 1 to 3 business days.",
+     "Print or display your card from your online account."
+    ],
+    "source": "med-co-apply"
+   },
+   "fee": {
+    "text": "$52 per application, non-refundable.",
+    "source": "med-co-apply"
+   },
+   "fee_help": {
+    "text": "The fee can be waived for household income at or below 185% of the federal poverty level, shown by a tax return.",
+    "source": "med-co-apply"
+   },
+   "links": [
+    {
+     "label": "Apply for a card",
+     "url": "https://cdphe.colorado.gov/apply-colorado-medical-marijuana-card"
+    }
+   ]
+  },
+  {
+   "state": "IL",
+   "agency": "Illinois Department of Public Health, Medical Cannabis Patient Program",
+   "who": {
+    "text": "Illinois residents who meet the program requirements. The Department reviews applications and issues registry cards, which patients print or download from their online account.",
+    "source": "med-il-program"
+   },
+   "fee_help": {
+    "text": "Veterans with an honorable or general discharge who are eligible for VA services get a reduced application fee, with a copy of their DD-214.",
+    "source": "med-il-veterans"
+   },
+   "note": {
+    "text": "Veterans who get their care at a VA facility do not need a physician’s written certification. They submit their VA medical records for the last 12 months instead.",
+    "source": "med-il-veterans"
+   },
+   "links": [
+    {
+     "label": "Medical cannabis program",
+     "url": "https://dph.illinois.gov/topics-services/prevention-wellness/medical-cannabis.html"
+    },
+    {
+     "label": "Veterans requirements",
+     "url": "https://dph.illinois.gov/topics-services/prevention-wellness/medical-cannabis/mcpp-veterans-requirements.html"
+    }
+   ]
+  },
+  {
+   "state": "ME",
+   "agency": "Maine Office of Cannabis Policy, Medical Use of Cannabis Program",
+   "visitors": {
+    "text": "Visiting patients show their home state’s registry card or other state-issued patient document, if their home state allows it. They may buy up to 2.5 ounces every 15 days. The Office lists the approved states.",
+    "source": "med-me-visiting"
+   },
+   "buy": {
+    "text": "Registered caregivers and medical dispensaries. Medical cannabis in Maine is not subject to mandatory contaminant testing or statewide inventory tracking.",
+    "source": "med-me-program"
+   },
+   "links": [
+    {
+     "label": "Medical use program",
+     "url": "https://www.maine.gov/dafs/ocp/medical-use"
+    },
+    {
+     "label": "Visiting patients: approved states",
+     "url": "https://www.maine.gov/dafs/ocp/medical-use/visiting-patients"
+    },
+    {
+     "label": "Certification process",
+     "url": "https://www.maine.gov/dafs/ocp/medical-use/certification-process"
+    }
+   ]
+  },
+  {
+   "state": "NY",
+   "agency": "New York State Office of Cannabis Management, Medical Cannabis Program",
+   "who": {
+    "text": "Patients with any condition their healthcare provider deems clinically appropriate.",
+    "source": "med-ny-faq"
+   },
+   "steps": {
+    "items": [
+     "Talk with your treating healthcare provider. If medical cannabis is appropriate, the provider may issue a certification.",
+     "The certification carries a registry ID number. Registry ID cards are no longer issued.",
+     "Bring the certification and a government-issued photo ID to a Registered Organization dispensary."
+    ],
+    "source": "med-ny-faq"
+   },
+   "caregivers": {
+    "text": "Certified patients and designated caregivers 21 or older who are registered with the program may grow cannabis at home for personal use.",
+    "source": "med-ny-faq"
+   },
+   "visitors": {
+    "text": "Out-of-state patients can buy with proof of a certification, registration or equivalent from their state and a government-issued photo ID. Confirm requirements with the dispensary.",
+    "source": "med-ny-faq"
+   },
+   "buy": {
+    "text": "Any Registered Organization dispensary in New York, some with home delivery. They may dispense up to a 60-day supply.",
+    "source": "med-ny-faq"
+   },
+   "links": [
+    {
+     "label": "Program FAQs",
+     "url": "https://cannabis.ny.gov/medical-cannabis-program-faqs"
+    },
+    {
+     "label": "Designated caregivers",
+     "url": "https://cannabis.ny.gov/designated-caregivers"
+    }
+   ]
+  },
+  {
+   "state": "CA",
+   "agency": "California Department of Public Health, Medical Marijuana Identification Card Program",
+   "who": {
+    "text": "Patients diagnosed with a serious medical condition whose physician’s recommendation is documented in their medical records. The card is voluntary.",
+    "source": "med-ca-mmicp-faq"
+   },
+   "steps": {
+    "items": [
+     "Get your physician’s recommendation.",
+     "Make an appointment with the health department program in the county where you live. You can apply only at the county program.",
+     "Bring the application form, the recommendation, a government-issued photo ID and proof of county residency. The county takes your photo."
+    ],
+    "source": "med-ca-mmicp-faq"
+   },
+   "fee": {
+    "text": "Set by each county, up to $100 per application or renewal.",
+    "source": "med-ca-mmicp-faq"
+   },
+   "fee_help": {
+    "text": "Medi-Cal beneficiaries get a 50 percent reduction (no more than $50). Fees are waived for indigent patients in the County Medical Services Program.",
+    "source": "med-ca-mmicp-faq"
+   },
+   "card_length": {
+    "text": "Up to one year.",
+    "source": "med-ca-mmicp-faq"
+   },
+   "caregivers": {
+    "text": "The patient applies for a primary caregiver’s card, and the caregiver applies in person at the patient’s county program. The caregiver’s card expires with the patient’s.",
+    "source": "med-ca-mmicp-faq"
+   },
+   "buy": {
+    "text": "Patients with a valid card pay no sales and use tax on retail purchases of medical cannabis products.",
+    "source": "med-ca-mmicp-faq"
+   },
+   "links": [
+    {
+     "label": "Card program questions",
+     "url": "https://www.cdph.ca.gov/Programs/CHSI/Pages/MMICP-FAQs.aspx"
+    },
+    {
+     "label": "Card program",
+     "url": "https://www.cdph.ca.gov/Programs/CHSI/Pages/MMICP.aspx"
+    }
+   ]
+  },
+  {
+   "state": "OR",
+   "agency": "Oregon Health Authority, Oregon Medical Marijuana Program",
+   "who": {
+    "text": "Oregon residents with an Attending Provider’s Statement signed within 90 days of applying.",
+    "source": "med-or-apply"
+   },
+   "steps": {
+    "items": [
+     "Have your provider sign the Attending Provider’s Statement.",
+     "Create an account and apply online at ommpsystem.oregon.gov, or apply by mail.",
+     "Submit the application, the provider statement, a copy of your photo ID and the fee. Online applicants can print a 30-day receipt once the application is complete."
+    ],
+    "source": "med-or-apply"
+   },
+   "fee": {
+    "text": "$200 basic application fee when you grow for yourself or list no grower.",
+    "source": "med-or-fees"
+   },
+   "fee_help": {
+    "text": "Reduced fees with current proof: $60 with SNAP, $50 with the Oregon Health Plan, $20 with SSI, $20 for veterans. No fee for veterans with a service-connected total disability rating of at least 50 percent and a discharge under other than dishonorable conditions.",
+    "source": "med-or-fees"
+   },
+   "caregivers": {
+    "text": "You can designate a caregiver on your application; include a copy of the caregiver’s photo ID. The caregiver’s card is mailed to you.",
+    "source": "med-or-apply"
+   },
+   "note": {
+    "text": "Questions: the program’s customer service line is open 12:00 to 4:00 PM, Monday to Friday.",
+    "source": "med-or-apply"
+   },
+   "links": [
+    {
+     "label": "Apply online",
+     "url": "https://ommpsystem.oregon.gov/"
+    },
+    {
+     "label": "Fees and reduced fees",
+     "url": "https://www.oregon.gov/oha/ph/DiseasesConditions/ChronicDisease/MedicalMarijuanaProgram/Pages/OMMP-Fees.aspx"
+    },
+    {
+     "label": "Call the program",
+     "url": "tel:+19716731234"
+    }
+   ]
+  },
+  {
+   "state": "MA",
+   "agency": "Massachusetts Cannabis Control Commission, Medical Use of Marijuana Program",
+   "who": {
+    "text": "Massachusetts residents with a qualifying medical condition and a written recommendation from a Certifying Health Care Provider. Patients under 18 need two certifying providers, one a pediatrician or pediatric specialist, and a parent or guardian as caregiver.",
+    "source": "med-ma-register"
+   },
+   "steps": {
+    "items": [
+     "Get certified by a registered Certifying Health Care Provider.",
+     "Have a valid driver’s license or government-issued ID and proof of Massachusetts residency.",
+     "Apply online with the PIN the program sends you. Paper applications take considerably longer."
+    ],
+    "source": "med-ma-register"
+   },
+   "fee": {
+    "text": "No fee for a registration card. A replacement card is $10, and that fee can be waived for verified financial hardship. Providers set their own fees for certification visits.",
+    "source": "med-ma-register"
+   },
+   "caregivers": {
+    "text": "You may designate up to two Personal Caregivers when you register. If you name a second, one must be an immediate family member. A caregiver can serve up to five patients.",
+    "source": "med-ma-register"
+   },
+   "buy": {
+    "text": "At a Medical Marijuana Treatment Center, with your registration card and a valid ID. You can print a temporary card once approved. Patients may possess a 60-day supply, up to 10 ounces.",
+    "source": "med-ma-register"
+   },
+   "note": {
+    "text": "The Commission says medical marijuana is not covered by insurance.",
+    "source": "med-ma-faq"
+   },
+   "links": [
+    {
+     "label": "Register as a new patient",
+     "url": "https://masscannabiscontrol.com/patients-caregivers/for-new-patients/register-as-a-new-patient"
+    },
+    {
+     "label": "Call the program",
+     "url": "tel:+18338696820"
+    }
+   ]
+  },
+  {
+   "state": "AZ",
+   "agency": "Arizona Department of Health Services, Medical Marijuana Program",
+   "steps": {
+    "items": [
+     "Get a current physician certification.",
+     "Have a current photograph and a signed, dated Patient Attestation Form.",
+     "Apply through the Individual Licensing Portal, where you can also track the application and view, download and print your electronic card."
+    ],
+    "source": "med-az-renewal"
+   },
+   "fee": {
+    "text": "$150 for a qualifying patient application. A minor patient application, which includes the caregiver, is $350. Renewals cost the same as new applications.",
+    "source": "med-az-renewal"
+   },
+   "fee_help": {
+    "text": "$75 if you are eligible for SNAP and submit current documentation; $275 for a minor patient application with SNAP.",
+    "source": "med-az-renewal"
+   },
+   "card_length": {
+    "text": "Two years. You cannot renew more than 90 days before the card expires.",
+    "source": "med-az-renewal"
+   },
+   "caregivers": {
+    "text": "A designated caregiver application is $200. If the patient’s card expires, the caregiver’s card is voided.",
+    "source": "med-az-renewal"
+   },
+   "buy": {
+    "text": "A patient may purchase up to 2.5 ounces of medical marijuana in any 14-day window. The portal shows your purchase history.",
+    "source": "med-az-patient"
+   },
+   "links": [
+    {
+     "label": "Individual Licensing Portal",
+     "url": "https://individual-licensing.azdhs.gov"
+    },
+    {
+     "label": "Medical Marijuana Program",
+     "url": "https://azdhs.gov/licensing/medical-marijuana"
+    },
+    {
+     "label": "Call the program",
+     "url": "tel:+16023641793"
+    }
+   ]
+  },
+  {
+   "state": "NV",
+   "agency": "Nevada Division of Public and Behavioral Health, Medical Marijuana Patient Cardholder Registry",
+   "who": {
+    "text": "People with a qualifying condition, including anxiety disorder, autism spectrum disorder, autoimmune disease, cancer, glaucoma, nausea, seizures, and severe or chronic pain. Any provider licensed to prescribe and in good standing with their Nevada board can sign the provider statement.",
+    "source": "med-nv-faq"
+   },
+   "steps": {
+    "items": [
+     "Register as a cardholder on the online registry and upload your Nevada driver’s license or ID.",
+     "Download and print the application and have your provider complete the Attending Healthcare Provider Statement.",
+     "Upload the completed application and pay online. You can also request a paper application."
+    ],
+    "source": "med-nv-faq"
+   },
+   "fee": {
+    "text": "$50 for a one-year registration or $100 for two years. The registry says the fee cannot be waived or paid in installments, and insurance does not cover it.",
+    "source": "med-nv-faq"
+   },
+   "card_length": {
+    "text": "One or two years. Your provider sets the term on the provider statement.",
+    "source": "med-nv-faq"
+   },
+   "caregivers": {
+    "text": "You add a caregiver to your account after you register. For a child under 18, call the registry.",
+    "source": "med-nv-faq"
+   },
+   "note": {
+    "text": "Cardholders may grow at home only in listed cases, such as living more than 25 miles from a dispensary or being unable to travel to one.",
+    "source": "med-nv-faq"
+   },
+   "links": [
+    {
+     "label": "Online registry",
+     "url": "https://mmportal.nv.gov/Account/Login"
+    },
+    {
+     "label": "Registry questions",
+     "url": "https://www.dpbh.nv.gov/regulatory/medical-marijuana-patient-cardholder-registry/faqs/"
+    },
+    {
+     "label": "Call the registry",
+     "url": "tel:+17756877594"
+    }
+   ]
+  },
+  {
+   "state": "MI",
+   "agency": "Michigan Cannabis Regulatory Agency, Michigan Medical Marijuana Program",
+   "who": {
+    "text": "Michigan residents with a medical evaluation, within the last six months, from an active Michigan physician who certifies the medical need.",
+    "source": "med-mi-register"
+   },
+   "steps": {
+    "items": [
+     "Get a medical evaluation and physician certification.",
+     "Without a caregiver: create a secure online account and apply online.",
+     "With a caregiver: mail a paper application packet with the physician certification form, proof of Michigan residency and proof of the caregiver’s identity."
+    ],
+    "source": "med-mi-register"
+   },
+   "fee": {
+    "text": "$40 application fee.",
+    "source": "med-mi-register"
+   },
+   "caregivers": {
+    "text": "Patients who have or want a caregiver must apply on paper, with a copy of the caregiver’s state-issued driver license or ID.",
+    "source": "med-mi-register"
+   },
+   "links": [
+    {
+     "label": "Michigan Medical Marijuana Program",
+     "url": "https://www.michigan.gov/mmp"
+    },
+    {
+     "label": "How to register",
+     "url": "https://www.michigan.gov/cra/faq/program-list/applicant-questions/how-do-i-register-as-a-patient-over-age-18-with-the-michigan-medical-marijuana-program-mmmp"
+    }
+   ]
+  },
+  {
+   "state": "CT",
+   "agency": "Connecticut Department of Consumer Protection, Medical Marijuana Program",
+   "who": {
+    "text": "Patients whose physician, physician assistant or advanced practice registered nurse certifies a qualifying medical condition. Only that provider can start the application.",
+    "source": "med-ct-register"
+   },
+   "steps": {
+    "items": [
+     "See your physician, physician assistant or advanced practice registered nurse, who certifies you to the Department. Give them an email address and phone number.",
+     "Submit proof of identity and proof of Connecticut residency with your online registration.",
+     "If your certification says you need a primary caregiver, the caregiver must register and be approved before you get your certificate."
+    ],
+    "source": "med-ct-register"
+   },
+   "fee": {
+    "text": "No fee for patients or caregivers to register.",
+    "source": "med-ct-mmp"
+   },
+   "visitors": {
+    "text": "Since October 1, 2026, patients and caregivers registered for medical cannabis in another state or jurisdiction may purchase medical cannabis in Connecticut.",
+    "source": "med-ct-mmp"
+   },
+   "buy": {
+    "text": "At a dispensary facility or hybrid retailer. Registered patients buy tax-free, can buy up to 5 ounces, and get priority entry at hybrid retailers.",
+    "source": "med-ct-mmp"
+   },
+   "links": [
+    {
+     "label": "Register for a card",
+     "url": "https://portal.ct.gov/cannabis/knowledge-base/articles/mmp/register-for-a-medical-marijuana-card"
+    },
+    {
+     "label": "Patient questions",
+     "url": "https://portal.ct.gov/cannabis/mmppatientfaq"
+    }
+   ]
+  },
+  {
+   "state": "RI",
+   "agency": "Rhode Island Department of Health, Medical Marijuana Program",
+   "who": {
+    "text": "Patients with an approved condition, including cancer, glaucoma, HIV, hepatitis C, autism spectrum disorder, PTSD (18 or older), or a condition causing severe chronic pain, severe nausea, seizures or wasting. The practitioner’s written certification must include a physical examination, not a telemedicine visit.",
+    "source": "med-ri-mmp"
+   },
+   "steps": {
+    "items": [
+     "Get a written certification from your practitioner after a physical examination.",
+     "Apply through the Department of Health’s online portal.",
+     "Say on the application whether you plan to grow for yourself."
+    ],
+    "source": "med-ri-mmp"
+   },
+   "fee": {
+    "text": "No fee for a patient, caregiver or authorized purchaser application.",
+    "source": "med-ri-mmp"
+   },
+   "card_length": {
+    "text": "One year from the date of issuance.",
+    "source": "med-ri-mmp"
+   },
+   "caregivers": {
+    "text": "A patient can have one primary caregiver, who must be at least 21 and live in Rhode Island, and one authorized purchaser, who must be 21, pass a criminal identification check, and may live out of state.",
+    "source": "med-ri-mmp"
+   },
+   "note": {
+    "text": "Applications for patients receiving chemotherapy or eligible for hospice care are expedited and approved within 72 hours.",
+    "source": "med-ri-mmp"
+   },
+   "links": [
+    {
+     "label": "Medical Marijuana Program",
+     "url": "https://health.ri.gov/medical-marijuana-0"
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "agency": "Montana Department of Revenue, Cannabis Control Division",
+   "who": {
+    "text": "Montana residents with a recommendation signed by a Montana-licensed physician (MD or DO) within 60 days of applying. Minors need two physician approvals unless the physician is an oncologist, neurologist or epileptologist.",
+    "source": "med-mt-cardholder"
+   },
+   "steps": {
+    "items": [
+     "Get the Physician Statement signed.",
+     "Have a recent photo and proof of Montana residency, such as a Montana driver’s license or state ID.",
+     "Apply through the TransAction Portal. All applications must be completed there; you can print a temporary card."
+    ],
+    "source": "med-mt-cardholder"
+   },
+   "fee": {
+    "text": "$20 for a new or renewal registration; $10 for a replacement card. Fees are non-refundable.",
+    "source": "med-mt-cardholder"
+   },
+   "card_length": {
+    "text": "Up to one year from approval, or shorter if the physician specifies.",
+    "source": "med-mt-cardholder"
+   },
+   "caregivers": {
+    "text": "You may designate up to two purchasers, each at least 21, when you apply or renew. They must have the medical card to buy for you.",
+    "source": "med-mt-cardholder"
+   },
+   "buy": {
+    "text": "Registered cardholders can purchase at any licensed dispensary in Montana.",
+    "source": "med-mt-cardholder"
+   },
+   "links": [
+    {
+     "label": "Apply in the TransAction Portal",
+     "url": "https://tap.dor.mt.gov/?Link=CannabisMedCardMenu"
+    },
+    {
+     "label": "Cardholder information",
+     "url": "https://revenue.mt.gov/cannabis/cardholder-information"
+    },
+    {
+     "label": "Call the Helena office",
+     "url": "tel:+14064446900"
+    }
+   ]
+  },
+  {
+   "state": "MN",
+   "agency": "Minnesota Medical Cannabis Program",
+   "steps": {
+    "items": [
+     "Have a Minnesota-licensed physician, physician assistant or advanced practice registered nurse certify your condition in the Medical Cannabis Registry.",
+     "Enroll using the link in your certification email. Staff review can take up to 30 days.",
+     "After approval, complete a Patient Self-Evaluation and see a dispensary pharmacist to pick up medical cannabis."
+    ],
+    "source": "med-mn-register"
+   },
+   "fee": {
+    "text": "None. The annual enrollment fee was eliminated effective July 1, 2023.",
+    "source": "med-mn-register"
+   },
+   "card_length": {
+    "text": "Enrollment is yearly; you re-enroll each year to continue.",
+    "source": "med-mn-register"
+   },
+   "caregivers": {
+    "text": "You can add a caregiver, parent or legal guardian, or spouse to your account when you enroll. A caregiver must bring their own photo ID to pick up medicine.",
+    "source": "med-mn-register"
+   },
+   "buy": {
+    "text": "At a Medical Cannabis Dispensary.",
+    "source": "med-mn-register"
+   },
+   "links": [
+    {
+     "label": "How to become a patient",
+     "url": "https://health.state.mn.us/people/cannabis/patients/registration.html"
+    }
+   ]
+  },
+  {
+   "state": "AK",
+   "agency": "Alaska Department of Health, Bureau of Vital Statistics",
+   "who": {
+    "text": "Alaska residents whose physician states they have a qualifying debilitating medical condition and might benefit from medical marijuana. The card is valid only in Alaska.",
+    "source": "med-ak-registry"
+   },
+   "steps": {
+    "items": [
+     "Download the application packet and have your physician sign the physician’s statement. Originals are required; photocopies are not accepted.",
+     "Sign and date the application in front of a witness, who also signs.",
+     "Include a photocopy of your Alaska driver’s license or ID and the fee."
+    ],
+    "source": "med-ak-packet"
+   },
+   "fee": {
+    "text": "$25 for an initial application; $20 for a timely renewal, before the current card expires.",
+    "source": "med-ak-packet"
+   },
+   "caregivers": {
+    "text": "You can name a primary caregiver on the application. For a minor, a parent or guardian living in Alaska must consent and register as the primary caregiver.",
+    "source": "med-ak-packet"
+   },
+   "note": {
+    "text": "An incomplete application may be denied, and you cannot reapply for at least six months.",
+    "source": "med-ak-registry"
+   },
+   "links": [
+    {
+     "label": "Medical marijuana registry",
+     "url": "https://health.alaska.gov/en/education/drugs-and-alcohol/marijuana/medical-marijuana/"
+    },
+    {
+     "label": "Application packet (PDF)",
+     "url": "https://health.alaska.gov/media/ocjibnfh/medicalmarijuana.pdf"
+    },
+    {
+     "label": "Call the Registration Unit",
+     "url": "tel:+19074655423"
+    }
+   ]
+  },
+  {
+   "state": "DE",
+   "agency": "Delaware Office of the Marijuana Commissioner, Medical Marijuana Program",
+   "who": {
+    "text": "Delaware residents 18 or older, or pediatric patients with parental consent, certified by a Delaware-licensed MD, DO, APRN or PA. Patients 65 and older may self-certify.",
+    "source": "med-de-apply"
+   },
+   "steps": {
+    "items": [
+     "Meet with your health care practitioner. To apply online, your practitioner must be registered for online applications and have seen you in the past 90 days; otherwise apply on paper.",
+     "Complete the patient application and pay the fee.",
+     "Provide a Delaware driver’s license or state ID as proof of age and residency."
+    ],
+    "source": "med-de-apply"
+   },
+   "fee": {
+    "text": "$50 for one year, $75 for two years or $100 for three years. Non-refundable.",
+    "source": "med-de-apply"
+   },
+   "card_length": {
+    "text": "One, two or three years, depending on the fee you choose.",
+    "source": "med-de-apply"
+   },
+   "caregivers": {
+    "text": "A caregiver must be a Delaware resident and 21 or older, or the parent or legal guardian of a minor patient, and completes a caregiver application with the patient’s registry number.",
+    "source": "med-de-apply"
+   },
+   "links": [
+    {
+     "label": "Application process",
+     "url": "https://omc.delaware.gov/medical/index.shtml?dc=appProc"
+    }
+   ]
+  },
+  {
+   "state": "TX",
+   "agency": "Texas Department of Public Safety, Compassionate Use Program",
+   "who": {
+    "text": "Patients with a qualifying condition. Since September 1, 2025, these are epilepsy, a seizure disorder, multiple sclerosis, spasticity, ALS, autism, cancer, an incurable neurodegenerative disease, post-traumatic stress disorder, a condition that causes chronic pain, traumatic brain injury, Crohn’s disease or other inflammatory bowel disease, a terminal illness or a condition treated in hospice or palliative care, and conditions approved for a state research program.",
+    "source": "med-tx-hb46"
+   },
+   "steps": {
+    "items": [
+     "See a qualified physician registered with the Compassionate Use Registry of Texas (CURT).",
+     "The physician enters a prescription for low-THC cannabis in CURT.",
+     "Fill the prescription at any licensed dispensing organization, showing identification."
+    ],
+    "source": "med-tx-patients"
+   },
+   "fee": {
+    "text": "No state fee. State law does not require patients to register or pay a fee.",
+    "source": "med-tx-patients"
+   },
+   "caregivers": {
+    "text": "Patients under 18 may need a legal guardian. The physician records the guardian, and the guardian shows identification at the dispensing organization.",
+    "source": "med-tx-patients"
+   },
+   "visitors": {
+    "text": "Only permanent Texas residents qualify.",
+    "source": "med-tx-patients"
+   },
+   "buy": {
+    "text": "Only from a licensed dispensing organization.",
+    "source": "med-tx-patients"
+   },
+   "note": {
+    "text": "There is no patient card: the prescription in CURT is the authorization. House Bill 46, effective September 1, 2025, has DPS issue 15 dispensing organization licenses in all and lets them open satellite locations within public health regions.",
+    "source": "med-tx-89th"
+   },
+   "links": [
+    {
+     "label": "Patient questions (DPS)",
+     "url": "https://www.dps.texas.gov/section/compassionate-use-program/faq/patients"
+    },
+    {
+     "label": "Find a registered physician (CURT)",
+     "url": "https://curt.dps.texas.gov/app/public/searchPhysician.xhtml"
+    },
+    {
+     "label": "2025 law changes (DPS)",
+     "url": "https://www.dps.texas.gov/section/compassionate-use-program/89th-legislation"
+    }
+   ]
+  },
+  {
+   "state": "GA",
+   "agency": "Georgia Department of Public Health, Medical Cannabis Patient Registry",
+   "who": {
+    "text": "Georgia residents 18 or older with a qualifying condition. A patient under 18 is served through a parent, guardian or legal custodian as caregiver.",
+    "source": "med-ga-registry"
+   },
+   "steps": {
+    "items": [
+     "See a physician with a principal practice location in Georgia, who certifies you in the registry.",
+     "The Department of Public Health verifies the information and emails payment instructions.",
+     "Pay the card fee. The card is usually mailed by UPS; without a secure home address it goes to the nearest health department, where you show valid ID to pick it up.",
+     "Buy at a licensed dispensary listed by the Georgia Access to Medical Cannabis Commission."
+    ],
+    "source": "med-ga-patients"
+   },
+   "fee": {
+    "text": "$75 per card for new, renewal and replacement cards, plus a $4.88 service fee, from December 5, 2026 (before that, $30 plus a $3.75 service fee). Health insurance does not cover it.",
+    "source": "med-ga-patients"
+   },
+   "card_length": {
+    "text": "Five years. Renewing requires a visit with your physician.",
+    "source": "med-ga-patients"
+   },
+   "caregivers": {
+    "text": "Allowed. Caregivers include a minor patient’s parent, guardian or legal custodian, an adult the patient designates to help buy, possess and give the medicine, and a care facility that agrees to allow use on its premises.",
+    "source": "med-ga-registry"
+   },
+   "visitors": {
+    "text": "Only Georgia residents qualify.",
+    "source": "med-ga-registry"
+   },
+   "buy": {
+    "text": "Licensed dispensaries listed on the Georgia Access to Medical Cannabis Commission website.",
+    "source": "med-ga-registry"
+   },
+   "note": {
+    "text": "Patients and caregivers may possess medical cannabis containing up to 12,000 milligrams of THC.",
+    "source": "med-ga-patients"
+   },
+   "links": [
+    {
+     "label": "Patients and caregivers (DPH)",
+     "url": "https://dph.georgia.gov/node/59026"
+    },
+    {
+     "label": "Patient registry (DPH)",
+     "url": "https://dph.georgia.gov/low-thc-oil-registry"
+    }
+   ]
+  },
+  {
+   "state": "IA",
+   "agency": "Iowa Department of Health and Human Services, Medical Cannabis Program",
+   "who": {
+    "text": "Permanent Iowa residents 18 or older whose health care practitioner certifies a qualifying condition. Minors and adults who need help register through a primary caregiver.",
+    "source": "med-ia-code-124e"
+   },
+   "steps": {
+    "items": [
+     "Print the Health Care Practitioner Certification Form and take it to your certifying provider.",
+     "Apply online through the program's Online Patient Registration, uploading the signed form and a photo of your Iowa driver's license or non-operator ID.",
+     "Pay the fee. Approved applicants get a digital card by email as a PDF."
+    ],
+    "source": "med-ia-apply-guide"
+   },
+   "fee": {
+    "text": "$100. The fee is $25 for patients who receive Social Security disability benefits or Supplemental Security Income, or are enrolled in Medicaid.",
+    "source": "med-ia-code-124e"
+   },
+   "card_length": {
+    "text": "One year. Cards must be renewed every year.",
+    "source": "med-ia-patients"
+   },
+   "caregivers": {
+    "text": "Allowed. A primary caregiver must be 18 or older and live in Iowa or a bordering state, and pays a $25 card fee.",
+    "source": "med-ia-code-124e"
+   },
+   "visitors": {
+    "text": "Iowa recognizes other states' cards for possession, but out-of-state patients cannot buy at Iowa dispensaries.",
+    "source": "med-ia-code-124e"
+   },
+   "buy": {
+    "text": "At the state's licensed dispensaries, five as of December 2026: two Bud & Mary's and three Iowa Cannabis Company locations.",
+    "source": "med-ia-patients"
+   },
+   "note": {
+    "text": "A dispensary may sell a patient and their caregiver no more than 4.5 grams of total THC in 90 days, unless the practitioner certifies a higher amount or the patient is terminally ill.",
+    "source": "med-ia-code-124e"
+   },
+   "links": [
+    {
+     "label": "Patients and caregivers (HHS)",
+     "url": "https://hhs.iowa.gov/health-prevention/medical-cannabis/patients-caregivers"
+    },
+    {
+     "label": "How to apply (PDF)",
+     "url": "https://hhs.iowa.gov/media/173/download?inline"
+    },
+    {
+     "label": "Program phone",
+     "url": "tel:+18772149313"
+    }
+   ]
+  }
+ ]
 }

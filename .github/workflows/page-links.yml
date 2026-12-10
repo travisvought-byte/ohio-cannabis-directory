@@ -1,0 +1,44 @@
+name: List data-file links
+
+# Prints the data-file links (CSV, Excel, PDF, JSON) on public regulator landing pages, and with
+# "headers" the column names of each CSV or Excel file, to write a pipeline/sources entry.
+# Read-only: it commits nothing. Run by hand (Actions > List data-file links > Run workflow).
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Landing page addresses, separated by spaces'
+        required: true
+      pattern:
+        description: 'Also list links whose address or text matches this regular expression'
+        required: false
+        default: ''
+      headers:
+        description: 'Download each CSV or Excel file and print its header row'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install -r requirements.txt -r pipeline/requirements.txt
+      - name: List links
+        env:
+          URLS: ${{ inputs.urls }}
+          PATTERN: ${{ inputs.pattern }}
+          HEADERS: ${{ inputs.headers }}
+        run: |
+          args=()
+          [ -n "$PATTERN" ] && args+=(--pattern "$PATTERN")
+          [ "$HEADERS" = "true" ] && args+=(--headers)
+          python -m pipeline.links $URLS "${args[@]}"
