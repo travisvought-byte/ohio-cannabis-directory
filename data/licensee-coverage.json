@@ -1,5 +1,5 @@
 {
- "generated_on": "2026-12-09",
+ "generated_on": "2026-12-10",
  "categories": {
   "dispensary": "Dispensaries",
   "cultivator": "Cultivators",
@@ -18,23 +18,6 @@
  },
  "states": [
   {
-   "state": "AK",
-   "name": "Alaska",
-   "market": "adult-use",
-   "records": 0,
-   "active": 0,
-   "inactive": 0,
-   "with_map_pin": 0,
-   "by_category": {},
-   "updated_on": null,
-   "sources": [
-    {
-     "id": "us-ak-irs-eo-bmf",
-     "status": "active"
-    }
-   ]
-  },
-  {
    "state": "ME",
    "name": "Maine",
    "market": "adult-use",
@@ -48,40 +31,14 @@
     {
      "id": "us-me-irs-eo-bmf",
      "status": "active"
-    }
-   ]
-  },
-  {
-   "state": "RI",
-   "name": "Rhode Island",
-   "market": "adult-use",
-   "records": 0,
-   "active": 0,
-   "inactive": 0,
-   "with_map_pin": 0,
-   "by_category": {},
-   "updated_on": null,
-   "sources": [
+    },
     {
-     "id": "us-ri-irs-eo-bmf",
-     "status": "active"
-    }
-   ]
-  },
-  {
-   "state": "VT",
-   "name": "Vermont",
-   "market": "adult-use",
-   "records": 0,
-   "active": 0,
-   "inactive": 0,
-   "with_map_pin": 0,
-   "by_category": {},
-   "updated_on": null,
-   "sources": [
+     "id": "us-me-ocp-adult-use-establishments",
+     "status": "blocked"
+    },
     {
-     "id": "us-vt-irs-eo-bmf",
-     "status": "active"
+     "id": "us-me-ocp-medical-establishments",
+     "status": "blocked"
     }
    ]
   },
@@ -115,6 +72,32 @@
    "sources": [
     {
      "id": "us-nc-irs-eo-bmf",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "state": "AK",
+   "name": "Alaska",
+   "market": "adult-use",
+   "records": 469,
+   "active": 0,
+   "inactive": 0,
+   "with_map_pin": 0,
+   "by_category": {
+    "dispensary": 202,
+    "cultivator": 197,
+    "processor": 68,
+    "testing-lab": 2
+   },
+   "updated_on": "2026-12-10",
+   "sources": [
+    {
+     "id": "us-ak-irs-eo-bmf",
+     "status": "active"
+    },
+    {
+     "id": "us-ak-amco-renewal-list",
      "status": "active"
     }
    ]
@@ -746,6 +729,62 @@
    ]
   },
   {
+   "state": "RI",
+   "name": "Rhode Island",
+   "market": "adult-use",
+   "records": 64,
+   "active": 64,
+   "inactive": 0,
+   "with_map_pin": 0,
+   "by_category": {
+    "dispensary": 9,
+    "cultivator": 55
+   },
+   "updated_on": "2026-12-10",
+   "sources": [
+    {
+     "id": "us-ri-irs-eo-bmf",
+     "status": "active"
+    },
+    {
+     "id": "us-ri-ccc-compassion-center-licenses",
+     "status": "active"
+    },
+    {
+     "id": "us-ri-ccc-cultivators",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "state": "VT",
+   "name": "Vermont",
+   "market": "adult-use",
+   "records": 168,
+   "active": 168,
+   "inactive": 0,
+   "with_map_pin": 0,
+   "by_category": {
+    "dispensary": 5,
+    "cultivator": 138,
+    "processor": 18,
+    "testing-lab": 1,
+    "distribution": 4,
+    "other-license": 2
+   },
+   "updated_on": "2026-12-10",
+   "sources": [
+    {
+     "id": "us-vt-irs-eo-bmf",
+     "status": "active"
+    },
+    {
+     "id": "us-vt-ccb-license-list",
+     "status": "active"
+    }
+   ]
+  },
+  {
    "state": "VA",
    "name": "Virginia",
    "market": "adult-use",
@@ -799,6 +838,14 @@
     {
      "id": "us-wa-lcb-renewals-open-data",
      "status": "active"
+    },
+    {
+     "id": "us-wa-lcb-cannabis-applicants",
+     "status": "queued"
+    },
+    {
+     "id": "us-wa-lcb-testing-labs",
+     "status": "queued"
     }
    ]
   },
@@ -973,6 +1020,10 @@
     {
      "id": "us-ky-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-ky-omc-licensees",
+     "status": "queued"
     }
    ]
   },
@@ -992,6 +1043,10 @@
     {
      "id": "us-la-irs-eo-bmf",
      "status": "active"
+    },
+    {
+     "id": "us-la-ldh-permits",
+     "status": "blocked"
     }
    ]
   },
@@ -1482,8 +1537,8 @@
   }
  ],
  "totals": {
-  "records": 21566,
-  "active": 18311,
-  "states_with_ledger": 45
+  "records": 22267,
+  "active": 18543,
+  "states_with_ledger": 48
  }
 }
