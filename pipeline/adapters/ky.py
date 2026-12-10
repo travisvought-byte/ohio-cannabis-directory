@@ -57,7 +57,7 @@ class Walker(HTMLParser):
 
 
 def _text(value):
-    return re.sub(r'\s+', ' ', htmllib.unescape(str(value or '')).replace('\xa0', ' ')).strip()
+    return re.sub(r'\s+', ' ', re.sub('[\u200b-\u200d\ufeff]', '', htmllib.unescape(str(value or ''))).replace('\xa0', ' ')).strip()
 
 
 def _walk(page):
@@ -78,14 +78,14 @@ def open_dispensaries(page):
             continue
         hit = OPEN_ITEM.match(item)
         if not hit:
-            unread.append(item[:80])
+            unread.append(item[:160])
             continue
         g = hit.groupdict()
         rows.append({'Name': g['name'].strip().rstrip(','), 'DBA': (g['dba'] or '').strip(), 'Street': g['street'].strip(),
                      'City': g['city'].strip(), 'State': 'KY', 'ZIP': g['zip'], 'Open Date': g['opened'],
                      'Listed As Of': as_of})
     if unread:
-        raise RuntimeError(f'{len(unread)} dispensary items did not read as name, address and opening date, e.g. {unread[0]!r}')
+        raise RuntimeError(f'{len(unread)} dispensary items did not read as name, address and opening date, {unread!r}')
     return rows
 
 
