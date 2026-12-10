@@ -22,7 +22,8 @@ class MedicalPrograms(unittest.TestCase):
         self.assertEqual(len(covered), len(set(covered)))
         self.assertFalse(medical_only - set(covered))
         for state in covered:
-            self.assertIn(status['medical'].get(state), ('allowed', 'medical-only'), state)
+            # 'limited': a narrow low-THC or CBD program that still has a patient registry (Texas, Georgia).
+            self.assertIn(status['medical'].get(state), ('allowed', 'medical-only', 'limited'), state)
 
     def test_every_fact_names_an_existing_regulator_source(self):
         sources = {s['id']: s for s in DATA['sources']}
@@ -65,7 +66,8 @@ class MedicalPrograms(unittest.TestCase):
             for link in p['links']:
                 self.assertIn(build_national.esc(link['url']), page)
         self.assertNotIn('id="medical-card"', pages['idaho.html'])
-        self.assertNotIn('Adults without a card cannot buy here', pages['ohio.html'])
+        self.assertNotIn('Only patients in the program can buy here', pages['ohio.html'])
+        self.assertIn('Only patients in the program can buy here', pages['texas.html'])
         self.assertIn('href="medical.html"', pages['index.html'])
 
     def test_coverage_answers_cite_known_sources_and_render(self):
