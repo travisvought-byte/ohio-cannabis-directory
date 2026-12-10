@@ -105,7 +105,7 @@
    "evidence_level": "regulator-list",
    "cadence_days": 30,
    "publisher": "Washington State Liquor and Cannabis Board (LCB)",
-   "title": "Frequently Requested Lists: Cannabis License Applicants (Excel, updated monthly)",
+   "title": "Frequently Requested Lists: Cannabis License Applicants, retailers sheet (Excel, updated monthly)",
    "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists",
    "fetch": {
     "method": "page-link",
@@ -114,7 +114,7 @@
     "then": "xlsx"
    },
    "parse": {
-    "header_contains": "License"
+    "header_contains": "Tradename"
    },
    "map": {
     "name": "Tradename",
@@ -122,17 +122,11 @@
     "street2": "Suite Rm",
     "city": "City",
     "zip": "Zip Code",
-    "county": "County",
-    "license_number": "License #",
-    "license_type": "Privilege",
-    "status": "Privilege Status",
-    "status_date": "Status Date"
-   },
-   "private": {
-    "contact": [
-     "Day Phone",
-     "Email"
-    ]
+    "county": "county",
+    "phone": "Day Phone",
+    "license_number": "License",
+    "license_type": "Priv Desc",
+    "status": "Privilege Status"
    },
    "category_rules": [
     [
@@ -162,12 +156,55 @@
    ],
    "active_status": "^(active|pending \\(issued\\))",
    "count_columns": [
-    "Privilege",
+    "Priv Desc",
     "Privilege Status"
    ],
-   "kept_rule": "Every row of the LCB's Cannabis License Applicants list: issued licenses and applications, with the LCB's status for each.",
+   "kept_rule": "Every row of the Retailers sheet of the LCB's Cannabis License Applicants list: issued licenses and applications, with the LCB's status for each.",
    "label": "cannabis licenses and applications Washington's Liquor and Cannabis Board lists",
    "limitations": "A dated copy of the LCB's monthly Excel list, not a live license verification. The LCB says 'Pending (Issued)' licenses are active and warns that its lists may contain data transfer errors. The file's address changes every month, so it is found by its link on the LCB's Frequently Requested Lists page."
+  },
+  {
+   "id": "us-wa-lcb-testing-labs",
+   "jurisdiction": "WA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "publisher": "Washington State Liquor and Cannabis Board (LCB)",
+   "title": "Frequently Requested Lists: Cannabis Approved Testing Labs (Excel)",
+   "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists",
+   "fetch": {
+    "method": "page-link",
+    "url": "https://lcb.wa.gov/records/frequently-requested-lists",
+    "link_pattern": "Lab-List[^/]*\\.xlsx",
+    "then": "xlsx"
+   },
+   "parse": {
+    "header_contains": "Lab Name"
+   },
+   "map": {
+    "name": "Lab Name",
+    "license_number": "Lab #",
+    "street": "Address 1",
+    "street2": "Address 2",
+    "city": "City",
+    "zip": "Zip",
+    "phone": "Phone",
+    "status": "Status",
+    "issued": "Certification Start Date",
+    "expires": "Certification Valid Through",
+    "license_type": {
+     "const": "Certified cannabis testing lab"
+    }
+   },
+   "category": "testing-lab",
+   "count_columns": [
+    "Status"
+   ],
+   "kept_rule": "Every row of the LCB's approved testing lab list.",
+   "label": "cannabis testing labs Washington's Liquor and Cannabis Board lists as approved",
+   "limitations": "A dated copy of the LCB's lab list, not a live certification check. The file's address changes, so it is found by its link on the LCB's Frequently Requested Lists page."
   }
  ]
 }
