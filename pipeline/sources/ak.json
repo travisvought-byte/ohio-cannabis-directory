@@ -1,0 +1,57 @@
+{
+ "state": "AK",
+ "sources": [
+  {
+   "id": "us-ak-amco-renewal-list",
+   "jurisdiction": "AK",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "evidence_level": "regulator-list",
+   "cadence_days": 90,
+   "list_is_active_only": false,
+   "publisher": "Alaska Department of Commerce, Community, and Economic Development, Alcohol and Marijuana Control Office (AMCO)",
+   "title": "Marijuana Control Board: 2026-2027 list of licenses up for renewal, due by June 30, 2026 (PDF)",
+   "landing_url": "https://www.commerce.alaska.gov/web/amco/",
+   "fetch": {
+    "method": "pdf",
+    "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/MCB/MarijuanaApplication/MCB_2026-2027_List_of_%20Licenses_%20up_%20for_%20renewal_due_by_6.30.2026.pdf"
+   },
+   "parse": {
+    "header_contains": "License"
+   },
+   "map": {
+    "name": "DBA",
+    "license_number": "LicenseNum",
+    "license_type": "LicenseType",
+    "status": {
+     "const": "Listed for 2026-2027 renewal"
+    }
+   },
+   "category_rules": [
+    [
+     "retail",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "test",
+     "testing-lab"
+    ]
+   ],
+   "count_columns": [
+    "LicenseType"
+   ],
+   "kept_rule": "Every license on AMCO's list of marijuana licenses up for renewal by June 30, 2026.",
+   "label": "marijuana business licenses Alaska's Alcohol and Marijuana Control Office lists for 2026 renewal",
+   "limitations": "AMCO's renewal list for the 2026-2027 license year: license number, business name (DBA) and license type only, with no address, so these records have no map pin. A license on the list was due for renewal by June 30, 2026; the list does not say which renewed. AMCO's license search shows each license's current status but has no export."
+  }
+ ]
+}

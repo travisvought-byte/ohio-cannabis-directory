@@ -1,0 +1,93 @@
+{
+ "state": "RI",
+ "sources": [
+  {
+   "id": "us-ri-ccc-compassion-center-licenses",
+   "jurisdiction": "RI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "list_is_active_only": true,
+   "publisher": "Rhode Island Cannabis Control Commission (CCC), Office of Cannabis Regulation",
+   "title": "Licensed Compassion Centers (table on the CCC page)",
+   "landing_url": "https://ccc.ri.gov/cannabis-office/compassion-centers/licensed-compassion-centers",
+   "fetch": {
+    "method": "html",
+    "url": "https://ccc.ri.gov/cannabis-office/compassion-centers/licensed-compassion-centers"
+   },
+   "parse": {
+    "header": 0,
+    "match": "License"
+   },
+   "map": {
+    "name": "Name",
+    "license_number": "License #",
+    "address": "Address",
+    "street": {
+     "column": "Address",
+     "regex": "^([^,]+),\\s*[^,]+,\\s*RI\\.?\\s+\\d{5}(?:-\\d{4})?$"
+    },
+    "city": {
+     "column": "Address",
+     "regex": "^[^,]+,\\s*([^,]+),\\s*RI\\.?\\s+\\d{5}(?:-\\d{4})?$"
+    },
+    "zip": {
+     "column": "Address",
+     "regex": "\\bRI\\.?\\s+(\\d{5})(?:-\\d{4})?$"
+    },
+    "phone": "Phone",
+    "website": "Web Page",
+    "license_type": {
+     "template": "Compassion center (hybrid: {Hybrid})"
+    },
+    "expires": "Date of Renewal"
+   },
+   "category": "dispensary",
+   "count_columns": [
+    "Hybrid"
+   ],
+   "kept_rule": "Every compassion center in the CCC's Licensed Compassion Centers table.",
+   "label": "licensed compassion centers (medical and hybrid retail) Rhode Island's Cannabis Control Commission lists",
+   "limitations": "A dated copy of the CCC's web table, not a live license verification. The table gives license number, name, address, phone, web page, renewal date and whether the center is a hybrid (also selling to adults 21 and older). It has no issue date or status column; every listed center is treated as active."
+  },
+  {
+   "id": "us-ri-ccc-cultivators",
+   "jurisdiction": "RI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "list_is_active_only": true,
+   "publisher": "Rhode Island Cannabis Control Commission (CCC), Office of Cannabis Regulation",
+   "title": "Cultivators: Approved Applicants & Licenses (table on the CCC page)",
+   "landing_url": "https://ccc.ri.gov/office-cannabis-regulation/cultivators/approved-applicants-licenses",
+   "fetch": {
+    "method": "html",
+    "url": "https://ccc.ri.gov/office-cannabis-regulation/cultivators/approved-applicants-licenses"
+   },
+   "parse": {
+    "header": 0,
+    "match": "License Number"
+   },
+   "map": {
+    "name": "Name of Applicant",
+    "license_number": "License Number",
+    "city": "License to be Held In",
+    "license_type": {
+     "template": "Cultivator, {Class}"
+    }
+   },
+   "category": "cultivator",
+   "count_columns": [
+    "Class",
+    "Hybrid"
+   ],
+   "kept_rule": "Every cultivator in the CCC's Approved Applicants & Licenses table.",
+   "label": "licensed cannabis cultivators Rhode Island's Cannabis Control Commission lists",
+   "limitations": "A dated copy of the CCC's web table. It gives the license number, applicant name, the city the license is held in, the license class and dates, but no street address, so these records have no map pin."
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "state": "KY",
+ "sources": [
+  {
+   "id": "us-ky-omc-licensees",
+   "jurisdiction": "KY",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "list_is_active_only": true,
+   "publisher": "Kentucky Cabinet for Health and Family Services, Office of Medical Cannabis (OMC)",
+   "title": "Licensees (table on the Kentucky Medical Cannabis Program page)",
+   "landing_url": "https://kymedcan.ky.gov/businesses/Pages/Licensees.aspx",
+   "fetch": {
+    "method": "html",
+    "url": "https://kymedcan.ky.gov/businesses/Pages/Licensees.aspx"
+   },
+   "parse": {
+    "header": 0
+   },
+   "map": {
+    "name": "Licensee",
+    "dba": "DBA",
+    "county": "County",
+    "license_type": "License Type"
+   },
+   "category_rules": [
+    [
+     "dispens",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "process",
+     "processor"
+    ],
+    [
+     "produc",
+     "processor"
+    ],
+    [
+     "safety|test",
+     "testing-lab"
+    ]
+   ],
+   "count_columns": [
+    "License Type",
+    "County"
+   ],
+   "kept_rule": "Every row of the OMC's licensee table.",
+   "label": "medical cannabis business licenses Kentucky's Office of Medical Cannabis lists",
+   "limitations": "A dated copy of the OMC's web table, not a live license verification. Column names are checked on each pull."
+  },
+  {
+   "id": "us-ky-omc-open-dispensaries",
+   "jurisdiction": "KY",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "list_is_active_only": true,
+   "publisher": "Kentucky Cabinet for Health and Family Services, Office of Medical Cannabis (OMC)",
+   "title": "Find a Dispensary (table on the Kentucky Medical Cannabis Program page)",
+   "landing_url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/Find-A-Dispensary.aspx",
+   "fetch": {
+    "method": "html",
+    "url": "https://kymedcan.ky.gov/patients-and-caregivers/Pages/Find-A-Dispensary.aspx"
+   },
+   "parse": {
+    "header": 0
+   },
+   "map": {
+    "name": "Dispensary",
+    "street": "Address",
+    "city": "City",
+    "zip": "ZIP",
+    "opened": "Open Date"
+   },
+   "category": "dispensary",
+   "count_columns": [
+    "City"
+   ],
+   "kept_rule": "Every dispensary the OMC lists as open to patients.",
+   "label": "medical cannabis dispensaries open to patients that Kentucky's Office of Medical Cannabis lists",
+   "limitations": "A dated copy of the OMC's web table of open dispensaries. Column names are checked on each pull."
+  }
+ ]
+}
