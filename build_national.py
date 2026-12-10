@@ -27,6 +27,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode, urlparse
 
 from directory_brand import DEFAULT_SITE_ORIGIN, EMAIL, OHIO_HOME, made_for_you, more_guides
+from family_states import state_section as family_state_section
 from permissions_page import KIND_LABEL, LEVEL_TEXT, chip
 from validate_permissions import evidence_level
 
@@ -1102,17 +1103,10 @@ def law_section(perm, code, state_answers, cites, sources):
 # Earth Rules' support group finder (owner direction, December 6, 2026): AA, NA, Marijuana Anonymous, SMART Recovery,
 # Al-Anon, NAMI, gambling and grief groups, with one page per state and DC named by the state's full name
 # (help-groups/<slug>.html) and a hub whose #drugs section lists NA and Marijuana Anonymous. Offered as help for anyone
-# who wants it: one line in each state's local help section and one on the help page, never a banner or a warning.
+# who wants it, never a banner or a warning. Since December 10, 2026 a state's page links its support group page once,
+# in the "More for <State> from our other free guides" list (family_state_section), and the help page keeps its line.
 # Earth Rules is a sister guide (directory_brand.GUIDES), so it is linked the way the other sister guides are.
 HELP_GROUPS = 'https://earthrules.org/help-groups'
-
-
-def support_groups_line(code, name):
-    """The one line in a state's local help section that sends visitors to that state's support group finder."""
-    place = 'the District of Columbia' if code == 'DC' else name
-    return (f'<p data-support-groups><a href="{HELP_GROUPS}/{slug(name)}.html">Support groups in {esc(place)}</a>: '
-            'NA, Marijuana Anonymous, SMART Recovery, AA, Al-Anon and more, for anyone who wants one. '
-            'Listed by Earth Rules, a free sister guide.</p>')
 
 
 def support_groups_hub():
@@ -1131,7 +1125,6 @@ def pathway_section(code, name, pathways, card, pack):
         out.append(f'<p>The {esc(name)} directory has not been started. Ohio is the template: these are the seven parts every state guide is built toward. '
                    '“Not started” means no records have been reviewed yet, not that help does not exist. '
                    '<a href="help.html">National resources that cover every state</a> are available now.</p>')
-    out.append(support_groups_line(code, name))
     for p in pathways:
         row = (card or {}).get('pathways', {}).get(p['id'])
         if row:
@@ -1220,6 +1213,8 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
                 '<li><a href="help.html">National help</a>: travel, veterans, legal aid, health and safety</li>'
                 '<li><a href="index.html#compare">Compare a rule across every state</a></li>'
                 '<li><a href="index.html#map">Pick another state</a></li></ul></aside>')
+    # The same state on every sister guide (owner direction, November 28 and December 10, 2026), in the shared order and words.
+    body.append(family_state_section(code, name, slug(name), leave_out=('reefer',), cls='og', icon=icon('people')))
     body.append(cites.render())
     answered = len(state_answers)
     short = {k: state_answers[k]['short'].rstrip('.') for k in ('adult-use', 'medical') if k in state_answers}
