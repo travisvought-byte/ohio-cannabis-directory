@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-16",
+  "as_of": "2026-12-10",
   "purpose": "How patients get a medical cannabis card, state by state, from the regulator's own pages. Covers every medical-only state and, as they are reviewed, states where adults can also buy. Each fact names its source. A missing fact means the regulator page we checked did not state it; it does not mean the program lacks it.",
   "fields": [
     "who",
@@ -580,6 +580,51 @@
       "title": "Patients and caregivers application process",
       "url": "https://omc.delaware.gov/medical/index.shtml?dc=appProc",
       "retrieved_on": "2026-11-17"
+    },
+    {
+      "id": "med-tx-patients",
+      "kind": "regulator",
+      "scope": "state",
+      "publisher": "Texas Department of Public Safety, Compassionate Use Program",
+      "title": "Patients (FAQ)",
+      "url": "https://www.dps.texas.gov/section/compassionate-use-program/faq/patients",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "med-tx-89th",
+      "kind": "regulator",
+      "scope": "state",
+      "publisher": "Texas Department of Public Safety, Compassionate Use Program",
+      "title": "89th Legislation",
+      "url": "https://www.dps.texas.gov/section/compassionate-use-program/89th-legislation",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "med-tx-hb46",
+      "kind": "statute",
+      "scope": "state",
+      "publisher": "Texas Legislature",
+      "title": "H.B. No. 46, 89th Legislature, Regular Session (enrolled; effective September 1, 2025)",
+      "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00046F.htm",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "med-ga-patients",
+      "kind": "regulator",
+      "scope": "state",
+      "publisher": "Georgia Department of Public Health",
+      "title": "Medical Cannabis Information for Patients and Caregivers",
+      "url": "https://dph.georgia.gov/node/59026",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "med-ga-registry",
+      "kind": "regulator",
+      "scope": "state",
+      "publisher": "Georgia Department of Public Health",
+      "title": "Medical Cannabis Patient Registry",
+      "url": "https://dph.georgia.gov/low-thc-oil-registry",
+      "retrieved_on": "2026-12-10"
     }
   ],
   "states": [
@@ -2163,6 +2208,107 @@
         {
           "label": "Application process",
           "url": "https://omc.delaware.gov/medical/index.shtml?dc=appProc"
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "agency": "Texas Department of Public Safety, Compassionate Use Program",
+      "who": {
+        "text": "Patients with a qualifying condition. Since September 1, 2025, these are epilepsy, a seizure disorder, multiple sclerosis, spasticity, ALS, autism, cancer, an incurable neurodegenerative disease, post-traumatic stress disorder, a condition that causes chronic pain, traumatic brain injury, Crohn’s disease or other inflammatory bowel disease, a terminal illness or a condition treated in hospice or palliative care, and conditions approved for a state research program.",
+        "source": "med-tx-hb46"
+      },
+      "steps": {
+        "items": [
+          "See a qualified physician registered with the Compassionate Use Registry of Texas (CURT).",
+          "The physician enters a prescription for low-THC cannabis in CURT.",
+          "Fill the prescription at any licensed dispensing organization, showing identification."
+        ],
+        "source": "med-tx-patients"
+      },
+      "fee": {
+        "text": "No state fee. State law does not require patients to register or pay a fee.",
+        "source": "med-tx-patients"
+      },
+      "caregivers": {
+        "text": "Patients under 18 may need a legal guardian. The physician records the guardian, and the guardian shows identification at the dispensing organization.",
+        "source": "med-tx-patients"
+      },
+      "visitors": {
+        "text": "Only permanent Texas residents qualify.",
+        "source": "med-tx-patients"
+      },
+      "buy": {
+        "text": "Only from a licensed dispensing organization.",
+        "source": "med-tx-patients"
+      },
+      "note": {
+        "text": "There is no patient card: the prescription in CURT is the authorization. House Bill 46, effective September 1, 2025, has DPS issue 15 dispensing organization licenses in all and lets them open satellite locations within public health regions.",
+        "source": "med-tx-89th"
+      },
+      "links": [
+        {
+          "label": "Patient questions (DPS)",
+          "url": "https://www.dps.texas.gov/section/compassionate-use-program/faq/patients"
+        },
+        {
+          "label": "Find a registered physician (CURT)",
+          "url": "https://curt.dps.texas.gov/app/public/searchPhysician.xhtml"
+        },
+        {
+          "label": "2025 law changes (DPS)",
+          "url": "https://www.dps.texas.gov/section/compassionate-use-program/89th-legislation"
+        }
+      ]
+    },
+    {
+      "state": "GA",
+      "agency": "Georgia Department of Public Health, Medical Cannabis Patient Registry",
+      "who": {
+        "text": "Georgia residents 18 or older with a qualifying condition. A patient under 18 is served through a parent, guardian or legal custodian as caregiver.",
+        "source": "med-ga-registry"
+      },
+      "steps": {
+        "items": [
+          "See a physician with a principal practice location in Georgia, who certifies you in the registry.",
+          "The Department of Public Health verifies the information and emails payment instructions.",
+          "Pay the card fee. The card is usually mailed by UPS; without a secure home address it goes to the nearest health department, where you show valid ID to pick it up.",
+          "Buy at a licensed dispensary listed by the Georgia Access to Medical Cannabis Commission."
+        ],
+        "source": "med-ga-patients"
+      },
+      "fee": {
+        "text": "$75 per card for new, renewal and replacement cards, plus a $4.88 service fee, from December 5, 2026 (before that, $30 plus a $3.75 service fee). Health insurance does not cover it.",
+        "source": "med-ga-patients"
+      },
+      "card_length": {
+        "text": "Five years. Renewing requires a visit with your physician.",
+        "source": "med-ga-patients"
+      },
+      "caregivers": {
+        "text": "Allowed. Caregivers include a minor patient’s parent, guardian or legal custodian, an adult the patient designates to help buy, possess and give the medicine, and a care facility that agrees to allow use on its premises.",
+        "source": "med-ga-registry"
+      },
+      "visitors": {
+        "text": "Only Georgia residents qualify.",
+        "source": "med-ga-registry"
+      },
+      "buy": {
+        "text": "Licensed dispensaries listed on the Georgia Access to Medical Cannabis Commission website.",
+        "source": "med-ga-registry"
+      },
+      "note": {
+        "text": "Patients and caregivers may possess medical cannabis containing up to 12,000 milligrams of THC.",
+        "source": "med-ga-patients"
+      },
+      "links": [
+        {
+          "label": "Patients and caregivers (DPH)",
+          "url": "https://dph.georgia.gov/node/59026"
+        },
+        {
+          "label": "Patient registry (DPH)",
+          "url": "https://dph.georgia.gov/low-thc-oil-registry"
         }
       ]
     }
