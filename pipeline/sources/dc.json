@@ -81,7 +81,13 @@
    "label": "medical cannabis retailer licenses the District's Alcoholic Beverage and Cannabis Administration lists",
    "evidence_level": "official-portal",
    "cadence_days": 7,
-   "limitations": "A dated copy of the map layer DC GIS publishes for ABCA (opendata.dc.gov item 5ba8ab8a14d8481192df0edad0ca59a9, the layer ABCA's Find a Medical Cannabis Retailer map draws), not a live license verification. ABCA publishes the street line only; the city is Washington for every row and the layer gives no ZIP code. Pins are ABCA's own coordinates from the District's Master Address Repository (MAR_ID). 'Safekeeping with Location' (a license ABCA holds while the business is not operating) and 'Emergency Closure' are kept as inactive. A Delivery endorsement adds the delivery category. APPLICANT_TYPE is ABCA's own wording (SEA is a social equity applicant; Unlicensed Operator is a business that applied under the 2023 path for operators that were not yet licensed). Internet (delivery-only) retailers have no premises and are not on the layer; ABCA's retailer page names them separately (see us-dc-abca-retailer-page)."
+   "limitations": "A dated copy of the map layer DC GIS publishes for ABCA (opendata.dc.gov item 5ba8ab8a14d8481192df0edad0ca59a9, the layer ABCA's Find a Medical Cannabis Retailer map draws), not a live license verification. ABCA publishes the street line only; the city is Washington for every row and the layer gives no ZIP code. Pins are ABCA's own coordinates from the District's Master Address Repository (MAR_ID). 'Safekeeping with Location' (a license ABCA holds while the business is not operating) and 'Emergency Closure' are kept as inactive. A Delivery endorsement adds the delivery category. APPLICANT_TYPE is ABCA's own wording (SEA is a social equity applicant; Unlicensed Operator is a business that applied under the 2023 path for operators that were not yet licensed). Internet (delivery-only) retailers have no premises and are not on the layer; ABCA's retailer page names them separately (see us-dc-abca-retailer-page).",
+   "store_list": {
+    "kind": "medical-dispensary",
+    "status": "^active$",
+    "label": "medical cannabis retailers the Alcoholic Beverage and Cannabis Administration lists as active",
+    "kept_rule": "Dispensary records from this list, on its latest pull, not marked inactive, with a street address (no P.O. boxes)."
+   }
   },
   {
    "id": "us-dc-abca-non-retail-facilities",

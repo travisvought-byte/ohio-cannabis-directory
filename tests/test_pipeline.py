@@ -77,6 +77,34 @@ class Normalizing(unittest.TestCase):
         self.assertEqual(joined['kind'], 'adult-use and medical')
         self.assertEqual(joined['licenses'], ['M-9', 'R-1'])
 
+    def test_store_list_from_a_licensee_ledger_keeps_only_open_street_addresses(self):
+        source = {'id': 'us-zz-test', 'jurisdiction': 'ZZ', 'store_list': {
+            'kind': 'retail-and-medical', 'status': '^open$', 'label': 'stores the test list shows',
+            'kind_by_type': [['medical', 'medical-dispensary']]}}
+        meta = {'retrieved_on': '2026-12-08', 'title': 'Test list', 'topic': 'licensees'}
+        base = {'category': 'dispensary', 'status': 'Open', 'city': 'Town', 'state': 'ZZ', 'zip': '00001',
+                'lists': {'us-zz-test': '2026-12-08'}}
+        records = [
+            {**base, 'name': 'Kept', 'street': '12 Main St', 'license_type': 'Medical'},
+            {**base, 'name': 'Box', 'street': 'P.O. Box 4'},
+            {**base, 'name': 'No number', 'street': 'Main St'},
+            {**base, 'name': 'Closed', 'street': '3 Elm St', 'status': 'Closed'},
+            {**base, 'name': 'Inactive', 'street': '4 Elm St', 'active': False},
+            {**base, 'name': 'Old pull', 'street': '5 Elm St', 'lists': {'us-zz-test': '2026-11-01'}},
+            {**base, 'name': 'Grower', 'street': '6 Elm St', 'category': 'cultivator'},
+        ]
+        loads = {'pipeline/us-zz-test.json': meta, 'licensees/ZZ.json': {'records': records}}
+        real = merge.load_json
+        merge.load_json = lambda path, *a: loads.get(f'{path.parent.name}/{path.name}')
+        try:
+            snap = merge.ledger_snapshot(source)
+        finally:
+            merge.load_json = real
+        self.assertEqual([r['name'] for r in snap['rows']], ['Kept'])
+        self.assertEqual(snap['rows'][0]['_topic'], 'medical-dispensary')
+        locs, _ = merge.merge_state([snap])
+        self.assertEqual(locs[0]['kind'], 'medical')
+
 
 class Published(unittest.TestCase):
     def test_every_published_state_traces_to_a_regulator_list(self):

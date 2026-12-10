@@ -1,0 +1,121 @@
+{
+ "state": "ME",
+ "sources": [
+  {
+   "id": "us-me-ocp-adult-use-establishments",
+   "jurisdiction": "ME",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "publisher": "Maine Department of Administrative and Financial Services, Office of Cannabis Policy (OCP)",
+   "title": "Adult Use Program open data: Adult Use Establishments (CSV, updated monthly)",
+   "landing_url": "https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search",
+   "fetch": {
+    "method": "page-link",
+    "url": "https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search",
+    "link_pattern": "Adult_Use_Establishments[^/]*\\.csv",
+    "then": "csv"
+   },
+   "map": {
+    "name": "DBA",
+    "licensee": "Licensee Name",
+    "license_number": "License Number",
+    "license_type": "License Type",
+    "status": "License Status",
+    "street": "Physical Address",
+    "city": "City",
+    "zip": "Zip",
+    "county": "County",
+    "issued": "Issue Date",
+    "expires": "Expiration Date"
+   },
+   "category_rules": [
+    [
+     "store|retail",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "test",
+     "testing-lab"
+    ]
+   ],
+   "count_columns": [
+    "License Type",
+    "License Status"
+   ],
+   "kept_rule": "Every row of the OCP's monthly Adult Use Establishments file.",
+   "label": "adult-use cannabis establishment licenses Maine's Office of Cannabis Policy lists",
+   "limitations": "A dated copy of the OCP's monthly file, not a live license verification. The file also names contacts; only business fields are copied. The file's address changes every month, so it is found by its link on the OCP's licensee search page.",
+   "queue_note": "The state site answered 403 to GitHub's runner on Nov 23 and again on Dec 10, 2026; a person can download the file and run normalize."
+  },
+  {
+   "id": "us-me-ocp-medical-establishments",
+   "jurisdiction": "ME",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "publisher": "Maine Department of Administrative and Financial Services, Office of Cannabis Policy (OCP)",
+   "title": "Medical Use Program open data: Medical Use Establishments (CSV, updated monthly)",
+   "landing_url": "https://www.maine.gov/dafs/ocp/open-data/medical-use/registrant-search",
+   "fetch": {
+    "method": "page-link",
+    "url": "https://www.maine.gov/dafs/ocp/open-data/medical-use/registrant-search",
+    "link_pattern": "Medical_Use_Establishments[^/]*\\.csv",
+    "then": "csv"
+   },
+   "map": {
+    "name": "DBA",
+    "licensee": "Registrant Name",
+    "license_number": "Registration Number",
+    "license_type": "Registration Type",
+    "status": "Registration Status",
+    "street": "Physical Address",
+    "city": "City",
+    "zip": "Zip",
+    "county": "County"
+   },
+   "category_rules": [
+    [
+     "dispens|store|retail",
+     "dispensary"
+    ],
+    [
+     "caregiver",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "test",
+     "testing-lab"
+    ]
+   ],
+   "count_columns": [
+    "Registration Type",
+    "Registration Status"
+   ],
+   "kept_rule": "Every row of the OCP's monthly Medical Use Establishments file.",
+   "label": "medical cannabis registrations Maine's Office of Cannabis Policy lists",
+   "limitations": "A dated copy of the OCP's monthly file, not a live registration verification. Only business fields are copied. Found by its link on the OCP's registrant search page.",
+   "queue_note": "The state site answered 403 to GitHub's runner on Nov 23 and again on Dec 10, 2026; a person can download the file and run normalize."
+  }
+ ]
+}

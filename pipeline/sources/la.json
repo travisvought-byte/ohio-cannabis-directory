@@ -1,0 +1,58 @@
+{
+ "state": "LA",
+ "sources": [
+  {
+   "id": "us-la-ldh-permits",
+   "jurisdiction": "LA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "blocked",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "list_is_active_only": true,
+   "publisher": "Louisiana Department of Health (LDH), Medical Marijuana Program",
+   "title": "Medical Marijuana Program: pharmacy, producer and laboratory tables (LDH page 4518)",
+   "landing_url": "https://ldh.la.gov/page/4518",
+   "fetch": {
+    "method": "html",
+    "url": "https://ldh.la.gov/page/4518"
+   },
+   "parse": {
+    "header": 0,
+    "tables": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "map": {
+    "name": "Name",
+    "address": "Address",
+    "phone": "Phone",
+    "license_type": "Region"
+   },
+   "category_rules": [
+    [
+     "satellite|pharm|region",
+     "dispensary"
+    ],
+    [
+     "produc",
+     "cultivator"
+    ],
+    [
+     "lab",
+     "testing-lab"
+    ]
+   ],
+   "count_columns": [
+    "Region"
+   ],
+   "kept_rule": "Every row of the LDH Medical Marijuana Program's permit tables.",
+   "label": "medical marijuana permits Louisiana's Department of Health lists",
+   "limitations": "A dated copy of LDH's web tables, not a live permit verification. Column names are checked on each pull.",
+   "queue_note": "ldh.la.gov answered 403 to GitHub's runner on Dec 10, 2026; a person can save the page and run normalize."
+  }
+ ]
+}

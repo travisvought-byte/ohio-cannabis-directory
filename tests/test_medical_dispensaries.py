@@ -30,7 +30,8 @@ class MedicalDispensaries(unittest.TestCase):
 
     def test_state_pages_show_every_location(self):
         pages = build_national.pages()
-        for entry in DATA['states']:
+        _, shown = build_national.load_dispensaries()  # a state's pipeline copy replaces its hand-copied list
+        for entry in (shown[s['state']] for s in DATA['states']):
             page = pages[build_national.slug(PERM['jurisdictions'][entry['state']]) + '.html']
             self.assertEqual(page.count('<li><strong>'), len(entry['locations']))
             for loc in entry['locations']:

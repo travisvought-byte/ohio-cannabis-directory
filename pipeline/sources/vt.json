@@ -1,0 +1,65 @@
+{
+ "state": "VT",
+ "sources": [
+  {
+   "id": "us-vt-ccb-license-list",
+   "jurisdiction": "VT",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "list_is_active_only": true,
+   "publisher": "Vermont Cannabis Control Board (CCB)",
+   "title": "Licenses (table on the CCB licenses page)",
+   "landing_url": "https://ccb.vermont.gov/licenses",
+   "fetch": {
+    "method": "html",
+    "url": "https://ccb.vermont.gov/licenses"
+   },
+   "parse": {
+    "header": 0,
+    "match": "License"
+   },
+   "map": {
+    "name": "Business Name",
+    "license_number": "License #",
+    "city": "City",
+    "license_type": "License Type",
+    "expires": "Expiration Date"
+   },
+   "category_rules": [
+    [
+     "retail",
+     "dispensary"
+    ],
+    [
+     "cultivat",
+     "cultivator"
+    ],
+    [
+     "manufactur",
+     "processor"
+    ],
+    [
+     "wholesal",
+     "distribution"
+    ],
+    [
+     "test",
+     "testing-lab"
+    ],
+    [
+     "integrated",
+     "dispensary"
+    ]
+   ],
+   "count_columns": [
+    "License Type"
+   ],
+   "kept_rule": "Every row of the CCB's licenses table.",
+   "label": "adult-use cannabis licenses Vermont's Cannabis Control Board lists",
+   "limitations": "A dated copy of the CCB's web table, not a live license verification. It gives license number, business name, town, license type and expiration date, with no street address, so these records have no map pin. A license past its expiration date may be in renewal."
+  }
+ ]
+}

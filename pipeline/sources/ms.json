@@ -96,7 +96,13 @@
    "label": "medical cannabis licenses the Mississippi State Department of Health lists",
    "evidence_level": "regulator-list",
    "cadence_days": 30,
-   "limitations": "A dated copy of MSDH's Business Search list, not a live license verification. The list has no status column and shows current licenses only (every license listed on 2026-12-08 had an expiration date after that day), so a license missing from a later pull is marked inactive. MSDH publishes a street address (Physical Address) only for dispensaries; cultivation, processing, testing, transportation, disposal and research licenses show a county only, so they have no map pin. Street, unit (street2: Apt, Ste, Suite, Unit or # as published) and city are split from the one-line Physical Address using the city names on the 2026-12-08 list (the split was checked on all 190 addresses); an address in any other city keeps only the full line in address. Mailing Address is kept in extra as published and is never pinned. License-number prefixes (for example CULV and MCUL, PROC and MPRC) are kept as published; the list does not say what each prefix means. Owner names (ownerName, legalEntityName) and email addresses go only to the private CRM; the separate first, middle and last name columns repeat ownerName and are dropped."
+   "limitations": "A dated copy of MSDH's Business Search list, not a live license verification. The list has no status column and shows current licenses only (every license listed on 2026-12-08 had an expiration date after that day), so a license missing from a later pull is marked inactive. MSDH publishes a street address (Physical Address) only for dispensaries; cultivation, processing, testing, transportation, disposal and research licenses show a county only, so they have no map pin. Street, unit (street2: Apt, Ste, Suite, Unit or # as published) and city are split from the one-line Physical Address using the city names on the 2026-12-08 list (the split was checked on all 190 addresses); an address in any other city keeps only the full line in address. Mailing Address is kept in extra as published and is never pinned. License-number prefixes (for example CULV and MCUL, PROC and MPRC) are kept as published; the list does not say what each prefix means. Owner names (ownerName, legalEntityName) and email addresses go only to the private CRM; the separate first, middle and last name columns repeat ownerName and are dropped.",
+   "store_list": {
+    "kind": "medical-dispensary",
+    "license_type": "^dispensary$",
+    "label": "dispensaries Mississippi's Medical Cannabis Program lists",
+    "kept_rule": "Dispensary records from this list, on its latest pull, not marked inactive, with a street address (no P.O. boxes)."
+   }
   },
   {
    "id": "us-ms-dor-dispensary-licenses",

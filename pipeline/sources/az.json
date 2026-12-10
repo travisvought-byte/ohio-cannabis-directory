@@ -48,7 +48,14 @@
    "label": "adult-use marijuana establishment licenses the Arizona Department of Health Services lists",
    "evidence_level": "regulator-list",
    "cadence_days": 30,
-   "limitations": "A dated copy of ADHS's monthly report (run date 2026-12-01), not a live license verification. ADHS posts a new file on the first business day of each month in a folder named for the month, so the fetch URL must be updated to the newest month. ADHS lists licensed facilities only and warns that some active facilities may be unintentionally omitted after its move to a new licensing system, so a license missing from a later report may still be active. A Marijuana Establishment license covers one retail site (ADHS's definition); the report gives only that retail address, not the offsite cultivation or manufacturing sites a license may use. AccountName is the account name ADHS publishes, usually the licensed entity. The effective and expiration dates are those of the current two-year certificate, not the first license date. ADHS removed its coordinates from these reports after August 2026 because they may not be precise, so pins come from the Census geocoder. ADHS's AZ Care Check search app carries inspection and enforcement history; it is not copied here."
+   "limitations": "A dated copy of ADHS's monthly report (run date 2026-12-01), not a live license verification. ADHS posts a new file on the first business day of each month in a folder named for the month, so the fetch URL must be updated to the newest month. ADHS lists licensed facilities only and warns that some active facilities may be unintentionally omitted after its move to a new licensing system, so a license missing from a later report may still be active. A Marijuana Establishment license covers one retail site (ADHS's definition); the report gives only that retail address, not the offsite cultivation or manufacturing sites a license may use. AccountName is the account name ADHS publishes, usually the licensed entity. The effective and expiration dates are those of the current two-year certificate, not the first license date. ADHS removed its coordinates from these reports after August 2026 because they may not be precise, so pins come from the Census geocoder. ADHS's AZ Care Check search app carries inspection and enforcement history; it is not copied here.",
+   "store_list": {
+    "kind": "retail",
+    "status": "^open$",
+    "label": "stores the Arizona Department of Health Services lists as open",
+    "kept_rule": "Dispensary records from this list, on its latest pull, not marked inactive, with a street address (no P.O. boxes)."
+   },
+   "merged_label": "stores the Arizona Department of Health Services lists as open"
   },
   {
    "id": "us-az-adhs-medical-dispensaries",
@@ -97,7 +104,14 @@
    "label": "medical marijuana dispensary registrations the Arizona Department of Health Services lists",
    "evidence_level": "regulator-list",
    "cadence_days": 30,
-   "limitations": "A dated copy of ADHS's monthly report (run date 2026-12-01), not a live license verification. ADHS posts a new file on the first business day of each month in a folder named for the month, so the fetch URL must be updated to the newest month. ADHS lists licensed facilities only and warns that some active facilities may be unintentionally omitted after its move to a new licensing system, so a license missing from a later report may still be active. A dual licensee appears on both the dispensaries and establishments reports under one certificate number and is one record here. The report gives the retail address only, not offsite cultivation or manufacturing sites. AccountName is the account name ADHS publishes, usually the registered entity. The effective and expiration dates are those of the current two-year certificate. ADHS removed its coordinates after August 2026 because they may not be precise, so pins come from the Census geocoder."
+   "limitations": "A dated copy of ADHS's monthly report (run date 2026-12-01), not a live license verification. ADHS posts a new file on the first business day of each month in a folder named for the month, so the fetch URL must be updated to the newest month. ADHS lists licensed facilities only and warns that some active facilities may be unintentionally omitted after its move to a new licensing system, so a license missing from a later report may still be active. A dual licensee appears on both the dispensaries and establishments reports under one certificate number and is one record here. The report gives the retail address only, not offsite cultivation or manufacturing sites. AccountName is the account name ADHS publishes, usually the registered entity. The effective and expiration dates are those of the current two-year certificate. ADHS removed its coordinates after August 2026 because they may not be precise, so pins come from the Census geocoder.",
+   "store_list": {
+    "kind": "medical-dispensary",
+    "status": "^open$",
+    "label": "stores the Arizona Department of Health Services lists as open",
+    "kept_rule": "Dispensary records from this list, on its latest pull, not marked inactive, with a street address (no P.O. boxes)."
+   },
+   "merged_label": "stores the Arizona Department of Health Services lists as open"
   },
   {
    "id": "us-az-adhs-testing-labs",

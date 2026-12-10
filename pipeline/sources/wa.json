@@ -95,6 +95,118 @@
    "evidence_level": "official-portal",
    "cadence_days": 30,
    "limitations": "A dated copy of LCB's public-domain open data, not a live license verification. The dataset lists renewal notices sent to local authorities, so it carries no license status; a license appears once it has come up for renewal. Applicant and designated-signee names and mailing addresses are kept only in the private CRM. Map pins are LCB's coordinates where it gives them, otherwise the Census geocoder's match of the street address. LCB's separate Frequently Requested Lists carry a Public Records Act note (RCW 42.56.070(8)) against commercial use; this open-data copy is marked Public Domain."
+  },
+  {
+   "id": "us-wa-lcb-cannabis-applicants",
+   "jurisdiction": "WA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "publisher": "Washington State Liquor and Cannabis Board (LCB)",
+   "title": "Frequently Requested Lists: Cannabis License Applicants, retailers sheet (Excel, updated monthly)",
+   "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists",
+   "fetch": {
+    "method": "page-link",
+    "url": "https://lcb.wa.gov/records/frequently-requested-lists",
+    "link_pattern": "CannabisApplicants[^/]*\\.xlsx",
+    "then": "xlsx"
+   },
+   "parse": {
+    "header_contains": "Tradename"
+   },
+   "map": {
+    "name": "Tradename",
+    "street": "Street Address",
+    "street2": "Suite Rm",
+    "city": "City",
+    "zip": "Zip Code",
+    "county": "county",
+    "phone": "Day Phone",
+    "license_number": "License",
+    "license_type": "Priv Desc",
+    "status": "Privilege Status"
+   },
+   "category_rules": [
+    [
+     "retail",
+     "dispensary"
+    ],
+    [
+     "producer",
+     "cultivator"
+    ],
+    [
+     "processor",
+     "processor"
+    ],
+    [
+     "transport",
+     "transport"
+    ],
+    [
+     "lab",
+     "testing-lab"
+    ],
+    [
+     "research",
+     "other"
+    ]
+   ],
+   "active_status": "^(active|pending \\(issued\\))",
+   "count_columns": [
+    "Priv Desc",
+    "Privilege Status"
+   ],
+   "kept_rule": "Every row of the Retailers sheet of the LCB's Cannabis License Applicants list: issued licenses and applications, with the LCB's status for each.",
+   "label": "cannabis licenses and applications Washington's Liquor and Cannabis Board lists",
+   "limitations": "A dated copy of the LCB's monthly Excel list, not a live license verification. The LCB says 'Pending (Issued)' licenses are active and warns that its lists may contain data transfer errors. The file's address changes every month, so it is found by its link on the LCB's Frequently Requested Lists page.",
+   "queue_note": "Held for the owner, like us-wa-lcb-licensees: the Frequently Requested Lists page says lists obtained under the Public Records Act may not be used for commercial purposes (RCW 42.56.070(8)). The reader is tested (Dec 10, 2026); turn it on only if Travis decides the directory's use is fine."
+  },
+  {
+   "id": "us-wa-lcb-testing-labs",
+   "jurisdiction": "WA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "publisher": "Washington State Liquor and Cannabis Board (LCB)",
+   "title": "Frequently Requested Lists: Cannabis Approved Testing Labs (Excel)",
+   "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists",
+   "fetch": {
+    "method": "page-link",
+    "url": "https://lcb.wa.gov/records/frequently-requested-lists",
+    "link_pattern": "Lab-List[^/]*\\.xlsx",
+    "then": "xlsx"
+   },
+   "parse": {
+    "header_contains": "Lab Name"
+   },
+   "map": {
+    "name": "Lab Name",
+    "license_number": "Lab #",
+    "street": "Address 1",
+    "street2": "Address 2",
+    "city": "City",
+    "zip": "Zip",
+    "phone": "Phone",
+    "status": "Status",
+    "issued": "Certification Start Date",
+    "expires": "Certification Valid Through",
+    "license_type": {
+     "const": "Certified cannabis testing lab"
+    }
+   },
+   "category": "testing-lab",
+   "count_columns": [
+    "Status"
+   ],
+   "kept_rule": "Every row of the LCB's approved testing lab list.",
+   "label": "cannabis testing labs Washington's Liquor and Cannabis Board lists as approved",
+   "limitations": "A dated copy of the LCB's lab list, not a live certification check. The file's address changes, so it is found by its link on the LCB's Frequently Requested Lists page.",
+   "queue_note": "Held for the owner, like us-wa-lcb-licensees: the Frequently Requested Lists page says lists obtained under the Public Records Act may not be used for commercial purposes (RCW 42.56.070(8)). The reader is tested (Dec 10, 2026); turn it on only if Travis decides the directory's use is fine."
   }
  ]
 }
