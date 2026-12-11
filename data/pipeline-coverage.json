@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "method": "Rank thin state and country pages, so the next mining batch goes where it matters most.\n\nReads the published data (nothing is fetched) and writes:\n  data/pipeline-coverage.json         machine-readable, one row per state and country\n  architecture/PIPELINE_COVERAGE.md   the same, readable, with the source queue\n\nA page is \"thin\" when it has a legal market but is missing what a visitor needs: a store\nlist from the regulator, a fresh copy of it, the official state link, answers to the\nshared law questions, or a patient guide where medical use is legal.\n\nPriority = market weight x gap points. Market weight: adult use 3, medical only 2,\nlimited or varies locally 1, not permitted 0 (a closed market has nothing to list).",
  "states": [
   {
@@ -214,14 +214,14 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 2,
-    "queued": 3
+    "active": 4,
+    "queued": 1
    },
    "last_fetch": {
     "us-wa-irs-eo-bmf": "ok",
     "us-wa-lcb-renewals-open-data": "ok",
-    "us-wa-lcb-cannabis-applicants": "not run",
-    "us-wa-lcb-testing-labs": "not run"
+    "us-wa-lcb-cannabis-applicants": "ok",
+    "us-wa-lcb-testing-labs": "ok"
    },
    "gaps": [
     "no store list",
@@ -371,7 +371,7 @@
    "market": "allowed",
    "stores": 172,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -395,7 +395,7 @@
    "market": "allowed",
    "stores": 76,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -417,7 +417,7 @@
    "market": "allowed",
    "stores": 14,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -438,7 +438,7 @@
    "market": "allowed",
    "stores": 77,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -461,7 +461,7 @@
    "market": "allowed",
    "stores": 289,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -483,7 +483,7 @@
    "market": "allowed",
    "stores": 131,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 6,
@@ -511,7 +511,7 @@
    "market": "allowed",
    "stores": 406,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 5,
@@ -535,7 +535,7 @@
    "market": "allowed",
    "stores": 228,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -558,7 +558,7 @@
    "market": "allowed",
    "stores": 109,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 5
@@ -581,7 +581,7 @@
    "market": "allowed",
    "stores": 331,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 5,
@@ -606,7 +606,7 @@
    "market": "allowed",
    "stores": 748,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 3
@@ -627,7 +627,7 @@
    "market": "allowed",
    "stores": 9,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -649,7 +649,7 @@
    "market": "allowed",
    "stores": 25,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -670,7 +670,7 @@
    "market": "medical-only",
    "stores": 799,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 5
@@ -693,7 +693,7 @@
    "market": "medical-only",
    "stores": 28,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 1,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -715,7 +715,7 @@
    "market": "medical-only",
    "stores": 29,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 23,
+   "store_list_age_days": 24,
    "law_answers": "10/10",
    "registry": {
     "active": 1,
@@ -736,7 +736,7 @@
    "market": "medical-only",
    "stores": 190,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -758,7 +758,7 @@
    "market": "medical-only",
    "stores": 7,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 23,
+   "store_list_age_days": 24,
    "law_answers": "10/10",
    "registry": {
     "active": 1
@@ -777,7 +777,7 @@
    "market": "medical-only",
    "stores": 8,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 23,
+   "store_list_age_days": 24,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -798,7 +798,7 @@
    "market": "medical-only",
    "stores": 16,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 24,
+   "store_list_age_days": 25,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -820,7 +820,7 @@
    "market": "medical-only",
    "stores": 63,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 23,
+   "store_list_age_days": 24,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -842,7 +842,7 @@
    "market": "not-permitted",
    "stores": 22,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -901,7 +901,7 @@
    "market": "not-permitted",
    "stores": 5,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 2,
+   "store_list_age_days": 3,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -1111,82 +1111,17 @@
  ],
  "countries": [
   {
-   "code": "GU",
-   "name": "Guam",
-   "market": "allowed",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "5 law questions unanswered"
-   ],
-   "priority": 15
-  },
-  {
-   "code": "MP",
-   "name": "Northern Mariana Islands",
-   "market": "allowed",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "6 law questions unanswered"
-   ],
-   "priority": 15
-  },
-  {
    "code": "VI",
    "name": "U.S. Virgin Islands",
    "market": "allowed",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
     "no official store or club list",
-    "5 law questions unanswered"
-   ],
-   "priority": 15
-  },
-  {
-   "code": "PR",
-   "name": "Puerto Rico",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "1/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "8 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 12
-  },
-  {
-   "code": "CR",
-   "name": "Costa Rica",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "5 law questions unanswered"
-   ],
-   "priority": 10
-  },
-  {
-   "code": "PY",
-   "name": "Paraguay",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "5 law questions unanswered"
-   ],
-   "priority": 10
   },
   {
    "code": "VC",
@@ -1198,19 +1133,6 @@
    "gaps": [
     "no official store or club list",
     "5 law questions unanswered"
-   ],
-   "priority": 10
-  },
-  {
-   "code": "UA",
-   "name": "Ukraine",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "6 law questions unanswered"
    ],
    "priority": 10
   },
@@ -1227,8 +1149,32 @@
    "priority": 9
   },
   {
-   "code": "AG",
-   "name": "Antigua and Barbuda",
+   "code": "GU",
+   "name": "Guam",
+   "market": "allowed",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 9
+  },
+  {
+   "code": "MP",
+   "name": "Northern Mariana Islands",
+   "market": "allowed",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 9
+  },
+  {
+   "code": "CR",
+   "name": "Costa Rica",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "8/9",
@@ -1240,8 +1186,8 @@
    "priority": 8
   },
   {
-   "code": "AU",
-   "name": "Australia",
+   "code": "HR",
+   "name": "Croatia",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "8/9",
@@ -1253,47 +1199,8 @@
    "priority": 8
   },
   {
-   "code": "BB",
-   "name": "Barbados",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "3 law questions unanswered"
-   ],
-   "priority": 8
-  },
-  {
-   "code": "CL",
-   "name": "Chile",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "8/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "1 law questions unanswered"
-   ],
-   "priority": 8
-  },
-  {
-   "code": "DK",
-   "name": "Denmark",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "3 law questions unanswered"
-   ],
-   "priority": 8
-  },
-  {
-   "code": "FO",
-   "name": "Faroe Islands",
+   "code": "EE",
+   "name": "Estonia",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "8/9",
@@ -1318,47 +1225,34 @@
    "priority": 8
   },
   {
+   "code": "IS",
+   "name": "Iceland",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list",
+    "1 law questions unanswered"
+   ],
+   "priority": 8
+  },
+  {
    "code": "IL",
    "name": "Israel",
    "market": "medical-only",
    "store_list": false,
-   "law_answers": "6/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
     "no official store or club list",
-    "3 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 8
   },
   {
-   "code": "IT",
-   "name": "Italy",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "8/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "1 law questions unanswered"
-   ],
-   "priority": 8
-  },
-  {
-   "code": "JM",
-   "name": "Jamaica",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "8/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "1 law questions unanswered"
-   ],
-   "priority": 8
-  },
-  {
-   "code": "LU",
-   "name": "Luxembourg",
+   "code": "MW",
+   "name": "Malawi",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "7/9",
@@ -1370,8 +1264,8 @@
    "priority": 8
   },
   {
-   "code": "MX",
-   "name": "Mexico",
+   "code": "PY",
+   "name": "Paraguay",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "8/9",
@@ -1383,21 +1277,8 @@
    "priority": 8
   },
   {
-   "code": "NL",
-   "name": "Netherlands",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 1,
-   "gaps": [
-    "no official store or club list",
-    "3 law questions unanswered"
-   ],
-   "priority": 8
-  },
-  {
-   "code": "PE",
-   "name": "Peru",
+   "code": "RW",
+   "name": "Rwanda",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "7/9",
@@ -1409,21 +1290,8 @@
    "priority": 8
   },
   {
-   "code": "PL",
-   "name": "Poland",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "3 law questions unanswered"
-   ],
-   "priority": 8
-  },
-  {
-   "code": "PT",
-   "name": "Portugal",
+   "code": "SC",
+   "name": "Seychelles",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "8/9",
@@ -1435,21 +1303,8 @@
    "priority": 8
   },
   {
-   "code": "KN",
-   "name": "Saint Kitts and Nevis",
-   "market": "medical-only",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 0,
-   "gaps": [
-    "no official store or club list",
-    "3 law questions unanswered"
-   ],
-   "priority": 8
-  },
-  {
-   "code": "AX",
-   "name": "Åland Islands",
+   "code": "SI",
+   "name": "Slovenia",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "8/9",
@@ -1459,6 +1314,96 @@
     "1 law questions unanswered"
    ],
    "priority": 8
+  },
+  {
+   "code": "LK",
+   "name": "Sri Lanka",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list",
+    "1 law questions unanswered"
+   ],
+   "priority": 8
+  },
+  {
+   "code": "TW",
+   "name": "Taiwan",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list",
+    "1 law questions unanswered"
+   ],
+   "priority": 8
+  },
+  {
+   "code": "TK",
+   "name": "Tokelau",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list",
+    "1 law questions unanswered"
+   ],
+   "priority": 8
+  },
+  {
+   "code": "UA",
+   "name": "Ukraine",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list",
+    "1 law questions unanswered"
+   ],
+   "priority": 8
+  },
+  {
+   "code": "VA",
+   "name": "Vatican City",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "7/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list",
+    "2 law questions unanswered"
+   ],
+   "priority": 8
+  },
+  {
+   "code": "ZW",
+   "name": "Zimbabwe",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "7/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list",
+    "2 law questions unanswered"
+   ],
+   "priority": 8
+  },
+  {
+   "code": "AG",
+   "name": "Antigua and Barbuda",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
   },
   {
    "code": "AR",
@@ -1473,8 +1418,44 @@
    "priority": 6
   },
   {
+   "code": "AU",
+   "name": "Australia",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "BB",
+   "name": "Barbados",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
    "code": "BR",
    "name": "Brazil",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "CL",
+   "name": "Chile",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "9/9",
@@ -1521,6 +1502,30 @@
    "priority": 6
   },
   {
+   "code": "DK",
+   "name": "Denmark",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "FO",
+   "name": "Faroe Islands",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
    "code": "GL",
    "name": "Greenland",
    "market": "medical-only",
@@ -1557,12 +1562,72 @@
    "priority": 6
   },
   {
+   "code": "IT",
+   "name": "Italy",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "JM",
+   "name": "Jamaica",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
    "code": "JE",
    "name": "Jersey",
    "market": "medical-only",
    "store_list": false,
    "law_answers": "9/9",
    "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "LU",
+   "name": "Luxembourg",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "MX",
+   "name": "Mexico",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 1,
    "gaps": [
     "no official store or club list"
    ],
@@ -1581,88 +1646,160 @@
    "priority": 6
   },
   {
-   "code": "UY",
-   "name": "Uruguay",
-   "market": "allowed",
-   "store_list": true,
-   "law_answers": "5/9",
-   "registry_sources": 1,
+   "code": "NF",
+   "name": "Norfolk Island",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
    "gaps": [
-    "4 law questions unanswered"
+    "no official store or club list"
    ],
    "priority": 6
   },
   {
-   "code": "TH",
-   "name": "Thailand",
+   "code": "PE",
+   "name": "Peru",
    "market": "medical-only",
-   "store_list": true,
-   "law_answers": "5/9",
-   "registry_sources": 1,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 4
-  },
-  {
-   "code": "AQ",
-   "name": "Antarctica",
-   "market": "varies-locally",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "no official store or club list"
    ],
-   "priority": 2
+   "priority": 6
   },
   {
-   "code": "BZ",
-   "name": "Belize",
-   "market": "limited",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 2
-  },
-  {
-   "code": "DM",
-   "name": "Dominica",
-   "market": "limited",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 2
-  },
-  {
-   "code": "LC",
-   "name": "Saint Lucia",
-   "market": "limited",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 2
-  },
-  {
-   "code": "CH",
-   "name": "Switzerland",
+   "code": "PL",
+   "name": "Poland",
    "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "PT",
+   "name": "Portugal",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "PR",
+   "name": "Puerto Rico",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "KN",
+   "name": "Saint Kitts and Nevis",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "SH",
+   "name": "St Helena, Ascension and Tristan da Cunha",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "EH",
+   "name": "Western Sahara",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "AX",
+   "name": "Åland Islands",
+   "market": "medical-only",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [
+    "no official store or club list"
+   ],
+   "priority": 6
+  },
+  {
+   "code": "UY",
+   "name": "Uruguay",
+   "market": "allowed",
    "store_list": true,
    "law_answers": "8/9",
    "registry_sources": 1,
    "gaps": [
     "1 law questions unanswered"
    ],
+   "priority": 3
+  },
+  {
+   "code": "TH",
+   "name": "Thailand",
+   "market": "medical-only",
+   "store_list": true,
+   "law_answers": "7/9",
+   "registry_sources": 1,
+   "gaps": [
+    "2 law questions unanswered"
+   ],
    "priority": 2
+  },
+  {
+   "code": "AQ",
+   "name": "Antarctica",
+   "market": "varies-locally",
+   "store_list": false,
+   "law_answers": "6/9",
+   "registry_sources": 0,
+   "gaps": [
+    "3 law questions unanswered"
+   ],
+   "priority": 1
   },
   {
    "code": "EC",
@@ -1681,28 +1818,16 @@
    "name": "Georgia",
    "market": "limited",
    "store_list": false,
-   "law_answers": "6/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "3 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 1
   },
   {
-   "code": "GD",
-   "name": "Grenada",
-   "market": "limited",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 0,
-   "gaps": [
-    "3 law questions unanswered"
-   ],
-   "priority": 1
-  },
-  {
-   "code": "ES",
-   "name": "Spain",
+   "code": "LC",
+   "name": "Saint Lucia",
    "market": "limited",
    "store_list": false,
    "law_answers": "8/9",
@@ -1717,10 +1842,10 @@
    "name": "Trinidad and Tobago",
    "market": "limited",
    "store_list": false,
-   "law_answers": "6/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "3 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 1
   },
@@ -1741,10 +1866,10 @@
    "name": "Albania",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1753,10 +1878,10 @@
    "name": "Algeria",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "2 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1789,66 +1914,6 @@
    "name": "Angola",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "AI",
-   "name": "Anguilla",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 0,
-   "gaps": [
-    "3 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "AM",
-   "name": "Armenia",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "AW",
-   "name": "Aruba",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 0,
-   "gaps": [
-    "3 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "AT",
-   "name": "Austria",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 0,
-   "gaps": [
-    "3 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "AZ",
-   "name": "Azerbaijan",
-   "market": "not-permitted",
-   "store_list": false,
    "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
@@ -1857,8 +1922,18 @@
    "priority": 0
   },
   {
-   "code": "BS",
-   "name": "Bahamas",
+   "code": "AI",
+   "name": "Anguilla",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "AM",
+   "name": "Armenia",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "5/9",
@@ -1869,14 +1944,56 @@
    "priority": 0
   },
   {
+   "code": "AW",
+   "name": "Aruba",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "AT",
+   "name": "Austria",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "AZ",
+   "name": "Azerbaijan",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "5/9",
+   "registry_sources": 0,
+   "gaps": [
+    "4 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "BS",
+   "name": "Bahamas",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
    "code": "BH",
    "name": "Bahrain",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1885,11 +2002,9 @@
    "name": "Bangladesh",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "2 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -1897,10 +2012,10 @@
    "name": "Belarus",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "6/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "3 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1909,11 +2024,19 @@
    "name": "Belgium",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "2 law questions unanswered"
-   ],
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "BZ",
+   "name": "Belize",
+   "market": "limited",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
    "priority": 0
   },
   {
@@ -1933,11 +2056,9 @@
    "name": "Bermuda",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "5/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -1945,10 +2066,10 @@
    "name": "Bhutan",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "5 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1957,10 +2078,10 @@
    "name": "Bolivia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "2 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -1969,40 +2090,14 @@
    "name": "Bonaire, St Eustatius and Saba",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "5/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
    "code": "BA",
    "name": "Bosnia and Herzegovina",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "BW",
-   "name": "Botswana",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "IO",
-   "name": "British Indian Ocean Territory",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "6/9",
@@ -2013,15 +2108,37 @@
    "priority": 0
   },
   {
+   "code": "BW",
+   "name": "Botswana",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "1 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "IO",
+   "name": "British Indian Ocean Territory",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "1 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "VG",
    "name": "British Virgin Islands",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2029,10 +2146,10 @@
    "name": "Brunei",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2041,10 +2158,10 @@
    "name": "Bulgaria",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2053,10 +2170,10 @@
    "name": "Burkina Faso",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "5/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "4 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2065,10 +2182,10 @@
    "name": "Burundi",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "5/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "4 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2077,10 +2194,10 @@
    "name": "Cambodia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2089,10 +2206,10 @@
    "name": "Cameroon",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2111,18 +2228,6 @@
    "name": "Cape Verde",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "KY",
-   "name": "Cayman Islands",
-   "market": "not-permitted",
-   "store_list": false,
    "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
@@ -2131,20 +2236,18 @@
    "priority": 0
   },
   {
-   "code": "CF",
-   "name": "Central African Republic",
+   "code": "KY",
+   "name": "Cayman Islands",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
-   "code": "TD",
-   "name": "Chad",
+   "code": "CF",
+   "name": "Central African Republic",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "3/9",
@@ -2155,15 +2258,25 @@
    "priority": 0
   },
   {
+   "code": "TD",
+   "name": "Chad",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "4/9",
+   "registry_sources": 0,
+   "gaps": [
+    "5 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "CN",
    "name": "China",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "8/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "1 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2183,23 +2296,9 @@
    "name": "Cook Islands",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "HR",
-   "name": "Croatia",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2219,10 +2318,10 @@
    "name": "Curaçao",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "6/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "3 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2231,28 +2330,16 @@
    "name": "Cyprus",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
   {
    "code": "CI",
    "name": "Côte d'Ivoire",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "CD",
-   "name": "Democratic Republic of the Congo",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "7/9",
@@ -2263,15 +2350,37 @@
    "priority": 0
   },
   {
+   "code": "CD",
+   "name": "Democratic Republic of the Congo",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "1 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "DJ",
    "name": "Djibouti",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "5 law questions unanswered"
    ],
+   "priority": 0
+  },
+  {
+   "code": "DM",
+   "name": "Dominica",
+   "market": "limited",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2301,11 +2410,9 @@
    "name": "El Salvador",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2333,26 +2440,14 @@
    "priority": 0
   },
   {
-   "code": "EE",
-   "name": "Estonia",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
    "code": "SZ",
    "name": "Eswatini",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2361,10 +2456,10 @@
    "name": "Ethiopia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2385,11 +2480,9 @@
    "name": "Federated States of Micronesia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2397,10 +2490,10 @@
    "name": "Fiji",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2409,11 +2502,9 @@
    "name": "Finland",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2431,11 +2522,9 @@
    "name": "French Guiana",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "8/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "1 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2443,11 +2532,9 @@
    "name": "French Polynesia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "8/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "1 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2455,10 +2542,10 @@
    "name": "French Southern Territories",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2467,10 +2554,10 @@
    "name": "Gabon",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "3/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "6 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2489,28 +2576,16 @@
    "name": "Ghana",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
   {
    "code": "GI",
    "name": "Gibraltar",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "GP",
-   "name": "Guadeloupe",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "8/9",
@@ -2521,14 +2596,34 @@
    "priority": 0
   },
   {
+   "code": "GD",
+   "name": "Grenada",
+   "market": "limited",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "GP",
+   "name": "Guadeloupe",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
    "code": "GT",
    "name": "Guatemala",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "2 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2537,10 +2632,10 @@
    "name": "Guinea",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "5 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2549,10 +2644,10 @@
    "name": "Guinea-Bissau",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "6/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "3 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2561,10 +2656,10 @@
    "name": "Guyana",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2581,14 +2676,26 @@
    "priority": 0
   },
   {
+   "code": "HM",
+   "name": "Heard Island and McDonald Islands",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "1 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "HN",
    "name": "Honduras",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "2 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2597,11 +2704,9 @@
    "name": "Hong Kong",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2609,22 +2714,10 @@
    "name": "Hungary",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "6/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "3 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "IS",
-   "name": "Iceland",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2643,18 +2736,6 @@
    "name": "Indonesia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
-   "registry_sources": 0,
-   "gaps": [
-    "2 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "IR",
-   "name": "Iran",
-   "market": "not-permitted",
-   "store_list": false,
    "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
@@ -2663,15 +2744,23 @@
    "priority": 0
   },
   {
+   "code": "IR",
+   "name": "Iran",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
    "code": "IQ",
    "name": "Iraq",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "5/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2679,11 +2768,9 @@
    "name": "Ireland",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "2 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2713,10 +2800,10 @@
    "name": "Kazakhstan",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "5 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2735,10 +2822,10 @@
    "name": "Kiribati",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2759,10 +2846,10 @@
    "name": "Kyrgyzstan",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "5 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2771,10 +2858,10 @@
    "name": "Laos",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "5/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "4 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2783,10 +2870,10 @@
    "name": "Latvia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2795,10 +2882,10 @@
    "name": "Lebanon",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2807,10 +2894,10 @@
    "name": "Lesotho",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2819,10 +2906,10 @@
    "name": "Liberia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2831,10 +2918,10 @@
    "name": "Libya",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "5 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2843,64 +2930,14 @@
    "name": "Liechtenstein",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
    "code": "LT",
    "name": "Lithuania",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "MO",
-   "name": "Macao",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "MG",
-   "name": "Madagascar",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "MW",
-   "name": "Malawi",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "MY",
-   "name": "Malaysia",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "6/9",
@@ -2911,14 +2948,46 @@
    "priority": 0
   },
   {
+   "code": "MO",
+   "name": "Macao",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "MG",
+   "name": "Madagascar",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "1 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "MY",
+   "name": "Malaysia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
    "code": "MV",
    "name": "Maldives",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "6/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "3 law questions unanswered"
    ],
    "priority": 0
   },
@@ -2949,11 +3018,9 @@
    "name": "Marshall Islands",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2961,11 +3028,9 @@
    "name": "Martinique",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "8/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "1 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -2985,16 +3050,74 @@
    "name": "Mauritius",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
   {
    "code": "YT",
    "name": "Mayotte",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "MD",
+   "name": "Moldova",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "6/9",
+   "registry_sources": 0,
+   "gaps": [
+    "3 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "MC",
+   "name": "Monaco",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "7/9",
+   "registry_sources": 0,
+   "gaps": [
+    "2 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "MN",
+   "name": "Mongolia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "7/9",
+   "registry_sources": 0,
+   "gaps": [
+    "2 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "ME",
+   "name": "Montenegro",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "4/9",
+   "registry_sources": 0,
+   "gaps": [
+    "5 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "MS",
+   "name": "Montserrat",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "8/9",
@@ -3005,74 +3128,14 @@
    "priority": 0
   },
   {
-   "code": "MD",
-   "name": "Moldova",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "MC",
-   "name": "Monaco",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "MN",
-   "name": "Mongolia",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "ME",
-   "name": "Montenegro",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "MS",
-   "name": "Montserrat",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
    "code": "MA",
    "name": "Morocco",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "6/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "3 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3093,10 +3156,10 @@
    "name": "Myanmar",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "2 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3105,11 +3168,9 @@
    "name": "Namibia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -3117,28 +3178,14 @@
    "name": "Nauru",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "5/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
    "code": "NP",
    "name": "Nepal",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "7/9",
-   "registry_sources": 0,
-   "gaps": [
-    "2 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "NC",
-   "name": "New Caledonia",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "8/9",
@@ -3149,14 +3196,24 @@
    "priority": 0
   },
   {
+   "code": "NC",
+   "name": "New Caledonia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
    "code": "NI",
    "name": "Nicaragua",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3177,11 +3234,9 @@
    "name": "Nigeria",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "8/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "1 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -3189,22 +3244,10 @@
    "name": "Niue",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "5/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "NF",
-   "name": "Norfolk Island",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "6/9",
-   "registry_sources": 0,
-   "gaps": [
-    "3 law questions unanswered"
+    "4 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3225,10 +3268,10 @@
    "name": "North Macedonia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "6/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "3 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3237,11 +3280,9 @@
    "name": "Norway",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -3249,11 +3290,9 @@
    "name": "Oman",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -3273,10 +3312,10 @@
    "name": "Palau",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "3/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "6 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3285,10 +3324,10 @@
    "name": "Palestine",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3297,10 +3336,10 @@
    "name": "Panama",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "6/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "3 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3309,10 +3348,10 @@
    "name": "Papua New Guinea",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3327,20 +3366,20 @@
    "priority": 0
   },
   {
-   "code": "QA",
-   "name": "Qatar",
+   "code": "PN",
+   "name": "Pitcairn",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "5 law questions unanswered"
    ],
    "priority": 0
   },
   {
-   "code": "CG",
-   "name": "Republic of the Congo",
+   "code": "QA",
+   "name": "Qatar",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "5/9",
@@ -3351,14 +3390,26 @@
    "priority": 0
   },
   {
+   "code": "CG",
+   "name": "Republic of the Congo",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "8/9",
+   "registry_sources": 0,
+   "gaps": [
+    "1 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
    "code": "RO",
    "name": "Romania",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "6/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "3 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3373,27 +3424,13 @@
    "priority": 0
   },
   {
-   "code": "RW",
-   "name": "Rwanda",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
    "code": "RE",
    "name": "Réunion",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "8/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "1 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -3401,10 +3438,10 @@
    "name": "Saint Barthélemy",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "2 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3413,16 +3450,56 @@
    "name": "Saint Martin (French part)",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "2 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
    "code": "PM",
    "name": "Saint Pierre and Miquelon",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "WS",
+   "name": "Samoa",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "SM",
+   "name": "San Marino",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "ST",
+   "name": "Sao Tome & Príncipe",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "4/9",
+   "registry_sources": 0,
+   "gaps": [
+    "5 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "SA",
+   "name": "Saudi Arabia",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "8/9",
@@ -3433,62 +3510,14 @@
    "priority": 0
   },
   {
-   "code": "WS",
-   "name": "Samoa",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "SM",
-   "name": "San Marino",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "ST",
-   "name": "Sao Tome & Príncipe",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "SA",
-   "name": "Saudi Arabia",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
    "code": "SN",
    "name": "Senegal",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "5/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "4 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3497,22 +3526,10 @@
    "name": "Serbia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "SC",
-   "name": "Seychelles",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3533,11 +3550,9 @@
    "name": "Singapore",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -3545,22 +3560,10 @@
    "name": "Slovakia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "SI",
-   "name": "Slovenia",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3569,10 +3572,10 @@
    "name": "Solomon Islands",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "2/9",
+   "law_answers": "7/9",
    "registry_sources": 0,
    "gaps": [
-    "7 law questions unanswered"
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3599,18 +3602,6 @@
    "priority": 0
   },
   {
-   "code": "KR",
-   "name": "South Korea",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
    "code": "SS",
    "name": "South Sudan",
    "market": "not-permitted",
@@ -3623,27 +3614,13 @@
    "priority": 0
   },
   {
-   "code": "LK",
-   "name": "Sri Lanka",
-   "market": "not-permitted",
+   "code": "ES",
+   "name": "Spain",
+   "market": "limited",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "SH",
-   "name": "St Helena, Ascension and Tristan da Cunha",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -3663,10 +3640,10 @@
    "name": "Sudan",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3675,10 +3652,10 @@
    "name": "Suriname",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "6/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "3 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3687,10 +3664,10 @@
    "name": "Svalbard and Jan Mayen",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3699,11 +3676,19 @@
    "name": "Sweden",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "2 law questions unanswered"
-   ],
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "CH",
+   "name": "Switzerland",
+   "market": "medical-only",
+   "store_list": true,
+   "law_answers": "9/9",
+   "registry_sources": 1,
+   "gaps": [],
    "priority": 0
   },
   {
@@ -3711,22 +3696,10 @@
    "name": "Syria",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "5/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "TW",
-   "name": "Taiwan",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
+    "4 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3735,10 +3708,10 @@
    "name": "Tajikistan",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "4/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "5 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3757,112 +3730,16 @@
    "name": "The Gambia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "3/9",
+   "law_answers": "5/9",
    "registry_sources": 0,
    "gaps": [
-    "6 law questions unanswered"
+    "4 law questions unanswered"
    ],
    "priority": 0
   },
   {
    "code": "TL",
    "name": "Timor-Leste",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "TG",
-   "name": "Togo",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "TK",
-   "name": "Tokelau",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "TO",
-   "name": "Tonga",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "TN",
-   "name": "Tunisia",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "TM",
-   "name": "Turkmenistan",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "2/9",
-   "registry_sources": 0,
-   "gaps": [
-    "7 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "TC",
-   "name": "Turks and Caicos Islands",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "TV",
-   "name": "Tuvalu",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "TR",
-   "name": "Türkiye",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "8/9",
@@ -3873,14 +3750,90 @@
    "priority": 0
   },
   {
+   "code": "TG",
+   "name": "Togo",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "6/9",
+   "registry_sources": 0,
+   "gaps": [
+    "3 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "TO",
+   "name": "Tonga",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "TN",
+   "name": "Tunisia",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "7/9",
+   "registry_sources": 0,
+   "gaps": [
+    "2 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "TM",
+   "name": "Turkmenistan",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "7/9",
+   "registry_sources": 0,
+   "gaps": [
+    "2 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "TC",
+   "name": "Turks and Caicos Islands",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "TV",
+   "name": "Tuvalu",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "TR",
+   "name": "Türkiye",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
    "code": "UG",
    "name": "Uganda",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "4/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "5 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -3889,11 +3842,9 @@
    "name": "United Arab Emirates",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "5/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
@@ -3911,76 +3862,14 @@
    "name": "United States Minor Outlying Islands",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "8/9",
+   "law_answers": "9/9",
    "registry_sources": 0,
-   "gaps": [
-    "1 law questions unanswered"
-   ],
+   "gaps": [],
    "priority": 0
   },
   {
    "code": "UZ",
    "name": "Uzbekistan",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "4/9",
-   "registry_sources": 0,
-   "gaps": [
-    "5 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "VU",
-   "name": "Vanuatu",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "VA",
-   "name": "Vatican City",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "VE",
-   "name": "Venezuela",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "7/9",
-   "registry_sources": 0,
-   "gaps": [
-    "2 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "VN",
-   "name": "Vietnam",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "5/9",
-   "registry_sources": 0,
-   "gaps": [
-    "4 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "WF",
-   "name": "Wallis and Futuna",
    "market": "not-permitted",
    "store_list": false,
    "law_answers": "6/9",
@@ -3991,14 +3880,46 @@
    "priority": 0
   },
   {
-   "code": "EH",
-   "name": "Western Sahara",
+   "code": "VU",
+   "name": "Vanuatu",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "5/9",
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "VE",
+   "name": "Venezuela",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "4 law questions unanswered"
+    "1 law questions unanswered"
+   ],
+   "priority": 0
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "9/9",
+   "registry_sources": 0,
+   "gaps": [],
+   "priority": 0
+  },
+  {
+   "code": "WF",
+   "name": "Wallis and Futuna",
+   "market": "not-permitted",
+   "store_list": false,
+   "law_answers": "7/9",
+   "registry_sources": 0,
+   "gaps": [
+    "2 law questions unanswered"
    ],
    "priority": 0
   },
@@ -4007,10 +3928,10 @@
    "name": "Yemen",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "2 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   },
@@ -4019,22 +3940,10 @@
    "name": "Zambia",
    "market": "not-permitted",
    "store_list": false,
-   "law_answers": "7/9",
+   "law_answers": "8/9",
    "registry_sources": 0,
    "gaps": [
-    "2 law questions unanswered"
-   ],
-   "priority": 0
-  },
-  {
-   "code": "ZW",
-   "name": "Zimbabwe",
-   "market": "not-permitted",
-   "store_list": false,
-   "law_answers": "3/9",
-   "registry_sources": 0,
-   "gaps": [
-    "6 law questions unanswered"
+    "1 law questions unanswered"
    ],
    "priority": 0
   }
@@ -4289,7 +4198,7 @@
    "id": "us-wa-lcb-licensees",
    "jurisdiction": "WA",
    "status": "queued",
-   "why": "Held for the owner: the page says lists obtained under the Public Records Act may not be used for commercial purposes (RCW 42.56.070(8)). Washington licensees now come from LCB's public-domain Cannabis Renewal dataset on data.wa.gov (pipeline/sources/wa.json, Dec 9 2026).",
+   "why": "Manual entry for the Frequently Requested Lists page, which says lists obtained under the Public Records Act may not be used for commercial purposes (RCW 42.56.070(8)). On the owner's decision (Dec 11, 2026) the applicants and testing-lab lists are read by pipeline/sources/wa.json with business names, license numbers and statuses only. Washington licensees with addresses come from LCB's public-domain Cannabis Renewal dataset on data.wa.gov (pipeline/sources/wa.json, Dec 9 2026).",
    "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists"
   },
   {
@@ -4592,20 +4501,6 @@
    "status": "queued",
    "why": "Checked 2026-12-08. CCA's list is a Jotform Tables embed (table 262303622658052 on CCA's own Jotform account, titled 'Participating Practitioners (as of 8/12/2026)'). The rows load only inside Jotform's browser app; CCA has turned off download, print and export, and there is no file or open-data copy. Not fetched. Needs a person to decide whether reading the embed is acceptable or to ask CCA for the list. Columns: first name, last name, telehealth, phone, email, practice, city, state, ZIP (no street address, no license number). CCA says the list is opt-in and does not include every certifying practitioner.",
    "landing_url": "https://cca.virginia.gov/medicalcannabis/practitionerlist"
-  },
-  {
-   "id": "us-wa-lcb-cannabis-applicants",
-   "jurisdiction": "WA",
-   "status": "queued",
-   "why": "Held for the owner, like us-wa-lcb-licensees: the Frequently Requested Lists page says lists obtained under the Public Records Act may not be used for commercial purposes (RCW 42.56.070(8)). The reader is tested (Dec 10, 2026); turn it on only if Travis decides the directory's use is fine.",
-   "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists"
-  },
-  {
-   "id": "us-wa-lcb-testing-labs",
-   "jurisdiction": "WA",
-   "status": "queued",
-   "why": "Held for the owner, like us-wa-lcb-licensees: the Frequently Requested Lists page says lists obtained under the Public Records Act may not be used for commercial purposes (RCW 42.56.070(8)). The reader is tested (Dec 10, 2026); turn it on only if Travis decides the directory's use is fine.",
-   "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists"
   }
  ]
 }
