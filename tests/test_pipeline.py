@@ -77,6 +77,24 @@ class Normalizing(unittest.TestCase):
         self.assertEqual(joined['kind'], 'adult-use and medical')
         self.assertEqual(joined['licenses'], ['M-9', 'R-1'])
 
+    def test_business_fields_only_publishes_nothing_but_the_mapped_fields(self):
+        source = {'id': 'us-zz-test', 'jurisdiction': 'WA', 'topic': 'licensees', 'business_fields_only': True,
+                  'map': {'name': 'Tradename', 'license_number': 'License', 'license_type': 'Priv Desc',
+                          'status': 'Privilege Status'}}
+        row = {'Tradename': 'GREEN LEAF', 'License': '412345', 'Priv Desc': 'CANNABIS RETAILER',
+               'Privilege Status': 'ACTIVE (ISSUED)', 'Street Address': '12 MAIN ST', 'City': 'SEATTLE',
+               'Day Phone': '2065550100', 'Zip Code': '98101'}
+        out, private = normalize.normalize_licensee(row, source)
+        self.assertLessEqual(set(out), {'name', 'license_number', 'license_type', 'status', 'state', 'category', 'also', 'active'})
+        self.assertNotIn('extra', out)
+        for value in ('12 MAIN ST', 'SEATTLE', '2065550100', '98101'):
+            self.assertNotIn(value.lower(), json.dumps(out).lower())
+        self.assertIsNone(private)
+        for spec in json.loads((ROOT / 'pipeline/sources/wa.json').read_text())['sources']:
+            if spec['id'] in ('us-wa-lcb-cannabis-applicants', 'us-wa-lcb-testing-labs'):
+                self.assertTrue(spec.get('business_fields_only'), spec['id'])
+                self.assertLessEqual(set(spec['map']), {'name', 'license_number', 'license_type', 'status'}, spec['id'])
+
     def test_store_list_from_a_licensee_ledger_keeps_only_open_street_addresses(self):
         source = {'id': 'us-zz-test', 'jurisdiction': 'ZZ', 'store_list': {
             'kind': 'retail-and-medical', 'status': '^open$', 'label': 'stores the test list shows',

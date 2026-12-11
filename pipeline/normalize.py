@@ -255,6 +255,8 @@ def normalize_licensee(row, source):
     used_keys = {_key(c) for c in used}
     extra = {}
     for col, raw in row.items():
+        if source.get('business_fields_only'):
+            break  # the owner chose to publish only the mapped business fields from this list
         if _key(col) in used_keys or INTERNAL_COLUMN.match(str(col)):
             continue
         if PERSONAL_COLUMN.search(str(col)) and col not in source.get('public_columns', []):
