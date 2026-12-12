@@ -1,0 +1,96 @@
+name: Cannabis votes in every state
+
+# Pulls every state's cannabis bills, sponsors and roll-call votes from LegiScan's bulk datasets
+# (pipeline/legiscan_votes.py), rebuilds the state vote pages and publishes them. Owner direction,
+# December 12, 2026: "Add votes for all states".
+#
+# Needs the free LegiScan API key as the Actions secret LEGISCAN_API_KEY. Without it the run says so
+# and changes nothing. Runs every Wednesday, by hand (Actions > Cannabis votes in every state), and
+# whenever the puller or this file changes on main.
+
+on:
+  schedule:
+    - cron: '17 11 * * 3'   # Wednesdays, about 6:17 a.m. Eastern
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/legiscan_votes.py'
+      - '.github/workflows/state-votes.yml'
+      - 'data/state-votes/REQUEST'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'State codes separated by spaces (blank = every state)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: state-votes
+  cancel-in-progress: false
+
+jobs:
+  votes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Is the key there?
+        id: key
+        env:
+          KEY: ${{ secrets.LEGISCAN_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::notice::LEGISCAN_API_KEY is not set yet, so no votes were pulled. Add the free LegiScan key as an Actions secret."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'true'
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        if: steps.key.outputs.ok == 'true'
+        with:
+          python-version: '3.12'
+      - name: Install
+        if: steps.key.outputs.ok == 'true'
+        run: pip install -r requirements.txt
+      - name: Keep downloaded datasets between runs (only changed sessions are fetched again)
+        if: steps.key.outputs.ok == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/legiscan-cache
+          key: legiscan-${{ github.run_id }}
+          restore-keys: legiscan-
+      - name: Pull every state's cannabis bills and roll calls
+        if: steps.key.outputs.ok == 'true'
+        env:
+          LEGISCAN_API_KEY: ${{ secrets.LEGISCAN_API_KEY }}
+          ONLY: ${{ inputs.only }}
+        run: python -m pipeline.legiscan_votes ${ONLY:+--only $ONLY}
+      - name: Run log
+        if: steps.key.outputs.ok == 'true'
+        run: cat data/state-votes/_run-log.json || true
+      - name: Rebuild, check and publish
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/votes && cp data/state-votes/*.json /tmp/votes/
+          git fetch origin main && git reset --hard origin/main
+          mkdir -p data/state-votes && cp /tmp/votes/*.json data/state-votes/
+          python build_national.py
+          python build_lawmakers.py
+          python tests/check_data.py
+          python -m unittest discover -s tests -p 'test_*.py'
+          git config user.name 'the-reefer votes pipeline'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/state-votes national lawmakers.html
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          git commit -m "Cannabis votes: refresh state roll calls from LegiScan (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

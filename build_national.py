@@ -989,6 +989,11 @@ def website_node():
             'creator': {'@type': 'Person', 'name': 'Travis Vought', 'url': 'https://travisvought.com/'}}
 
 
+def _has_votes():
+    import vote_pages
+    return bool(vote_pages.load())
+
+
 def shell(title, description, body, name, place, hero='', ld=None, css=''):
     head = ['<!doctype html><html lang="en"><head><meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">',
@@ -1016,7 +1021,7 @@ def shell(title, description, body, name, place, hero='', ld=None, css=''):
     family = ''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label, _, _ in FAMILY)
     foot = ('<footer class="site"><div class="wrap"><div class="cols">'
             '<nav aria-label="This site"><h2>This site</h2><ul><li><a href="index.html#map">Pick your state</a></li>'
-            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="cannabis-licenses.html">Licensed businesses</a></li><li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="hemp-science.html">Hemp science and research</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="https://travisvought.com/truth/">Truth in a Field of Lies (video)</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
+            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="cannabis-licenses.html">Licensed businesses</a></li>' + ('<li><a href="cannabis-votes.html">How lawmakers voted</a></li>' if _has_votes() else '') + '<li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="hemp-science.html">Hemp science and research</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="https://travisvought.com/truth/">Truth in a Field of Lies (video)</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
             f'<nav aria-label="Our other sites"><h2>Our other sites</h2><ul>{family}</ul></nav>'
             '<nav aria-label="Corrections and data"><h2>Fix or reuse</h2><ul>'
             f'<li><a href="{esc(correction_url(place))}">Suggest a correction</a></li>'
@@ -1209,7 +1214,7 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     body.append(sponsor_slot(active_sponsor(sponsors, 'state', code)))
     guide = (f'<li><a href="{guide_link(code, name)}">The full {esc(name)} guide</a>: directory and local help</li>' if card else '')
     body.append(f'<aside class="next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{guide}'
-                + topic_links(adult_status) + licensee_state_link(code, name) +
+                + topic_links(adult_status) + licensee_state_link(code, name) + vote_state_link(code, name) +
                 '<li><a href="help.html">National help</a>: travel, veterans, legal aid, health and safety</li>'
                 '<li><a href="index.html#compare">Compare a rule across every state</a></li>'
                 '<li><a href="index.html#map">Pick another state</a></li></ul></aside>')
@@ -1231,6 +1236,11 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
 def licensee_state_link(code, name):
     import licensee_pages
     return licensee_pages.state_link(code, name)
+
+
+def vote_state_link(code, name):
+    import vote_pages  # how the state's lawmakers voted on cannabis, from data/state-votes/ (December 12, 2026)
+    return vote_pages.state_link(code, name)
 
 
 def state_title(name, place, adult_status, prog, shops, year=''):
@@ -2276,6 +2286,12 @@ def pages():
     if clash:
         raise SystemExit(f'licensee pages would overwrite: {clash}')
     out.update(licenses)
+    import vote_pages  # every state's cannabis roll calls, from data/state-votes/ (owner direction, December 12, 2026)
+    votes = vote_pages.pages()
+    clash = sorted(set(votes) & set(out))
+    if clash:
+        raise SystemExit(f'vote pages would overwrite: {clash}')
+    out.update(votes)
     return out
 
 
