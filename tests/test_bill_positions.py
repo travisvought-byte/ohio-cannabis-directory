@@ -77,6 +77,23 @@ class Puller(unittest.TestCase):
         self.assertEqual(bp.match_name('Dylan Consulting dba Good Chemistry'), 'dylan consulting')
         self.assertNotEqual(bp.match_name('Colorado Counties'), bp.match_name('Colorado Municipal League'))
 
+    def test_ohio_boards(self):
+        import json, tempfile
+        import on_the_record as otr
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'b.json'
+            f.write_text(json.dumps({'boards': {'833732401': {'form': '990', 'tax_year': '2025', 'object_id': '1', 'read_on': '2026-12-12',
+                         'source': 'https://apps.irs.gov/x.zip', 'people': [{'name': 'JANE <DOE>', 'title': 'CHAIR', 'roles': ['officer']}]}}}))
+            old, otr.BOARDS = otr.BOARDS, f
+            try:
+                html_out = otr.board_block({'ein': '83-3732401'})
+            finally:
+                otr.BOARDS = old
+        self.assertIn('1 listed', html_out)
+        self.assertIn('Jane &lt;doe&gt;, Chair', html_out)
+        self.assertIn('(officer)', html_out)
+        self.assertEqual(otr.board_block({'ein': '00-0000000'}), '')
+
     def test_990(self):
         got = bp.officers_from_990(XML)
         self.assertEqual(got['form'], '990')

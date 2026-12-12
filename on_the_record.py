@@ -18,6 +18,7 @@ from site_visuals import count_bars, stat_tiles
 
 ROOT = Path(__file__).resolve().parent
 RECORD = ROOT / 'data/on-the-record.json'
+BOARDS = ROOT / 'data/on-the-record-boards.json'
 NATIONAL_HOME = 'https://the-reefer.com'
 DETAIL_URL = NATIONAL_HOME + '/on-the-record.html'
 LOBBY_URL = NATIONAL_HOME + '/lobbyists.html'
@@ -37,6 +38,26 @@ CSS = ('.otr h3{margin-top:28px}.otr .table-wrap{overflow-x:auto;max-width:100%;
 
 def load():
     return json.loads(RECORD.read_text(encoding='utf-8'))
+
+
+def boards():
+    if not BOARDS.exists():
+        return {}
+    return json.loads(BOARDS.read_text(encoding='utf-8')).get('boards', {})
+
+
+def board_block(org):
+    """Every officer, director and trustee on the group's latest Form 990, as listed (owner direction, Dec 12, 2026)."""
+    b = boards().get(org['ein'].replace('-', ''))
+    if not b or not b.get('people'):
+        return ''
+    rows = ''.join(f'<li>{esc(name_case(x["name"]))}, {esc(name_case(x["title"]) or "title not given")}'
+                   f'{" (" + esc(", ".join(x["roles"])) + ")" if x.get("roles") else ""}</li>' for x in b['people'])
+    when = f', tax year {esc(b["tax_year"])}' if b.get('tax_year') else ''
+    return (f'<details class="board"><summary>Board and officers on the latest return: {len(b["people"])} listed '
+            f'(Form {esc(b.get("form", ""))}{when})</summary><ul>{rows}</ul>'
+            f'<p class="review">Source: {a("IRS Form 990 e-file release", b["source"])}, return {esc(b["object_id"])}, read {esc(day(b["read_on"]))}. '
+            f'Names and titles as the return lists them.</p></details>')
 
 
 def esc(value):
@@ -201,7 +222,7 @@ def nonprofit_section(data):
     for org in data['nonprofit_filings']:
         blocks.append(f'<details class="org990" id="f990-{esc(org["ein"])}"><summary>{esc(org["label"])} · EIN {esc(org["ein"])}</summary>'
                       f'<p class="review">Appears in the testimony as: {esc("; ".join(org["appears_as"]))}. {a("All filings on ProPublica Nonprofit Explorer", org["propublica_url"])}.</p>'
-                      f'{filing_rows(org)}</details>')
+                      f'{board_block(org)}{filing_rows(org)}</details>')
     missing = ''.join(f'<li>{esc(m["organization"])}{" (EIN " + esc(m["ein"]) + ")" if m["ein"] else ""}: {esc(m["finding"])}</li>' for m in data['no_990_found'])
     return (f'<section id="form-990"><h2>Form 990 filings of the trade and advocacy groups that testified</h2>'
             f'<p>{esc(data["nonprofit_filings_source"])} Companies, governments and hospitals are not included. Amounts, names and titles are as the return '

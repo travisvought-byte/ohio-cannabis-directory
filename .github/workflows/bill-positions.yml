@@ -2,7 +2,7 @@ name: Positions on cannabis bills
 
 # Who registered a position on each state's cannabis bills (Colorado Secretary of State lobbyist filings,
 # Iowa lobbyist declarations), with officers and directors from each organization's IRS Form 990
-# (pipeline/bill_positions.py). Owner direction, December 12, 2026. Needs no key. Runs every Thursday,
+# (pipeline/bill_positions.py), and the boards of the Ohio groups on the record (pipeline/otr_boards.py). Owner direction, December 12, 2026. Needs no key. Runs every Thursday,
 # by hand, and whenever the puller, this file or data/bill-positions/REQUEST changes on main.
 
 on:
@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'pipeline/bill_positions.py'
+      - 'pipeline/otr_boards.py'
       - '.github/workflows/bill-positions.yml'
       - 'data/bill-positions/REQUEST'
   workflow_dispatch:
@@ -46,19 +47,22 @@ jobs:
         env:
           ONLY: ${{ inputs.only }}
         run: python -m pipeline.bill_positions ${ONLY:+--only $ONLY}
+      - name: Read the boards of the Ohio groups on the record
+        run: python -m pipeline.otr_boards
       - name: Rebuild, check and publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p /tmp/pos && cp data/bill-positions/*.json /tmp/pos/
+          mkdir -p /tmp/pos && cp data/bill-positions/*.json /tmp/pos/ && cp data/on-the-record-boards.json /tmp/
           git fetch origin main && git reset --hard origin/main
-          mkdir -p data/bill-positions && cp /tmp/pos/*.json data/bill-positions/
+          mkdir -p data/bill-positions && cp /tmp/pos/*.json data/bill-positions/ && cp /tmp/on-the-record-boards.json data/
           python build_national.py
+          python build_on_the_record.py
           python tests/check_data.py
           python -m unittest discover -s tests -p 'test_*.py'
           git config user.name 'the-reefer positions pipeline'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/bill-positions national
+          git add data/bill-positions data/on-the-record-boards.json on-the-record.html national
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
           git commit -m "Positions on cannabis bills: refresh filings and Form 990 officers (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
           git push origin HEAD:main
