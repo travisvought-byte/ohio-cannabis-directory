@@ -39,5 +39,39 @@ def main():
         print('  rows', len(re.findall(r'<tr', sub, re.I)))
 
 
+def california():
+    """Table layout of the California Legislature's pubinfo database, and the member files of the 2025 archive."""
+    import io
+    import zipfile
+    from pipeline.bill_positions import RangeFile
+    base = 'https://downloads.leginfo.legislature.ca.gov/'
+    try:
+        z = zipfile.ZipFile(io.BytesIO(fetch(base + 'pubinfo_load.zip')))
+        for info in z.infolist():
+            text = z.read(info).decode('utf-8', 'replace')
+            if info.filename.lower().endswith('.sql') and any(t in text.lower() for t in ('bill_tbl', 'vote', 'motion', 'analysis', 'location_code', 'legislator')):
+                print('==', info.filename); print(text[:2500])
+            else:
+                print('-- member', info.filename, info.file_size)
+    except Exception as e:
+        print('pubinfo_load failed:', e)
+    try:
+        z = zipfile.ZipFile(RangeFile(base + 'pubinfo_2025.zip'))
+        for info in z.infolist():
+            if not info.filename.lower().endswith('.lob'):
+                print('2025 member', info.filename, info.file_size, info.compress_size, info.compress_type)
+        lobs = [i for i in z.infolist() if i.filename.lower().endswith('.lob')]
+        print('2025 lob files', len(lobs), sorted({i.filename.split('/')[-1].split('_')[0] for i in lobs})[:10])
+        for name in ('BILL_DETAIL_VOTE_TBL.dat', 'BILL_ANALYSIS_TBL.dat', 'BILL_MOTION_TBL.dat', 'LOCATION_CODE_TBL.dat'):
+            hit = [i for i in z.infolist() if i.filename.upper().endswith(name.upper())]
+            if hit and hit[0].compress_type != 9:
+                with z.open(hit[0]) as f:
+                    line = f.readline().decode('utf-8', 'replace')
+                print('first line of', name, ':', line[:400].replace('\t', ' <TAB> ') if 'LEGISLATOR' not in name else len(line))
+    except Exception as e:
+        print('pubinfo_2025 failed:', e)
+
+
 if __name__ == '__main__':
     main()
+    california()
