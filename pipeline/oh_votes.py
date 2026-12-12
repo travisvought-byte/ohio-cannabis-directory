@@ -85,6 +85,7 @@ class VotesParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.rows, self.row, self.cell, self.heading, self.in_h4, self.in_name, self.href = [], None, None, None, False, False, None
+        self.depth = 0  # div depth inside the current vote-breakdown; 0 means outside
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -97,12 +98,18 @@ class VotesParser(HTMLParser):
             for c in ('chamber', 'result', 'vote'):
                 if f'{c}-cell' in cls:
                     self.cell = 'counts' if c == 'vote' else c
+        elif self.row is not None and tag == 'div' and ('vote-breakdown' in cls.split() or self.depth):
+            self.depth += 1
         elif self.row is not None and tag == 'h4':
             self.in_h4, self.heading = True, ''
-        elif self.row is not None and self.heading and tag in ('a', 'span') and not a.get('aria-hidden') and 'vote-count' not in cls:
+        elif self.depth and self.heading and tag in ('a', 'span') and not a.get('aria-hidden') and 'vote-count' not in cls:
             self.in_name, self.href = True, a.get('href')
 
     def handle_endtag(self, tag):
+        if tag == 'div' and self.depth:
+            self.depth -= 1
+            if not self.depth:
+                self.heading = None
         if tag == 'h4':
             self.in_h4 = False
         elif tag in ('a', 'span'):
@@ -118,7 +125,7 @@ class VotesParser(HTMLParser):
             return
         if self.in_h4:
             self.heading = (self.heading + ' ' + text).strip()
-        elif self.in_name and self.heading:
+        elif self.in_name and self.heading and self.depth:
             self.row['groups'][self.heading].append((text, self.href))
             self.in_name = False
         elif self.cell in ('date', 'chamber', 'result'):
@@ -152,27 +159,36 @@ def name_key(name):
 
 
 def member_index(legislators):
-    idx = {}
+    """Keys: (chamber, first, last) from the first and last names and from the display name, and (chamber, '', last)
+    holding every member with that last name, used only when one member has it."""
+    idx = defaultdict(list)
     for m in legislators:
-        ch = m.get('chamber') or ''
-        first = (m.get('firstname') or '').lower().split(' ')[0]
-        last = (m.get('lastname') or '').lower().split()[-1:] or ['']
-        idx[(ch, first, last[0])] = m
-        idx.setdefault((ch, '', last[0]), [])
-        if isinstance(idx[(ch, '', last[0])], list):
-            idx[(ch, '', last[0])].append(m)
-    return idx
+        ch = (m.get('chamber') or '').strip().title()
+        keys = set()
+        first = (m.get('firstname') or '').strip().lower().split(' ')[0].strip('.')
+        last = ((m.get('lastname') or '').strip().lower().split() or [''])[-1]
+        if first and last:
+            keys.add((ch, first, last))
+        f2, l2 = name_key(m.get('displayname'))
+        if f2 and l2:
+            keys.add((ch, f2, l2))
+        for k in keys:
+            idx[k].append(m)
+        for l in {last, l2} - {None, ''}:
+            if m not in idx[(ch, '', l)]:
+                idx[(ch, '', l)].append(m)
+    return dict(idx)
 
 
 def find_member(idx, chamber, name):
     first, last = name_key(name)
     if not last:
         return None
-    m = idx.get((chamber, first, last))
-    if m:
-        return m
-    same = idx.get((chamber, '', last))
-    return same[0] if isinstance(same, list) and len(same) == 1 else None
+    for key in ((chamber, first, last), (chamber, '', last)):
+        found = idx.get(key) or []
+        if len(found) == 1:
+            return found[0]
+    return None
 
 
 def slug(href, name):
@@ -276,8 +292,13 @@ def run(gas):
     if not assemblies:
         return 1
     rec = state_record(assemblies)
-    matched = sum(1 for p in rec['people'].values() if p.get('party'))
-    print(f"people {len(rec['people'])}, with party {matched}")
+    missing = [p['name'] for p in rec['people'].values() if not p.get('party')]
+    print(f"people {len(rec['people'])}, without party {len(missing)}: {missing[:40]}")
+    idx = assemblies[0][3]
+    for nm in missing[:8]:
+        f, l = name_key(nm)
+        print('  ', nm, (f, l), [(k, [(m.get('firstname'), m.get('lastname'), m.get('displayname'), m.get('chamber')) for m in v])
+                                 for k, v in idx.items() if k[2] == l][:4])
     rec['retrievals'] = log
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'OH.json').write_text(json.dumps(rec, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
