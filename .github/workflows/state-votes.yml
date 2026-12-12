@@ -4,8 +4,9 @@ name: Cannabis votes in every state
 # (pipeline/legiscan_votes.py), rebuilds the state vote pages and publishes them. Owner direction,
 # December 12, 2026: "Add votes for all states".
 #
-# Needs the free LegiScan API key as the Actions secret LEGISCAN_API_KEY. Without it the run says so
-# and changes nothing. Runs every Wednesday, by hand (Actions > Cannabis votes in every state), and
+# California comes from the Legislature's own pubinfo tables (pipeline/ca_votes.py) and needs no key.
+# Every other state needs the free LegiScan API key as the Actions secret LEGISCAN_API_KEY; without it the run
+# says so and pulls California only. Runs every Wednesday, by hand (Actions > Cannabis votes in every state), and
 # whenever the puller or this file changes on main.
 
 on:
@@ -15,6 +16,7 @@ on:
     branches: [main]
     paths:
       - 'pipeline/legiscan_votes.py'
+      - 'pipeline/ca_votes.py'
       - '.github/workflows/state-votes.yml'
       - 'data/state-votes/REQUEST'
   workflow_dispatch:
@@ -49,15 +51,12 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
-        if: steps.key.outputs.ok == 'true'
         with:
           fetch-depth: 0
       - uses: actions/setup-python@v5
-        if: steps.key.outputs.ok == 'true'
         with:
           python-version: '3.12'
       - name: Install
-        if: steps.key.outputs.ok == 'true'
         run: pip install -r requirements.txt
       - name: Keep downloaded datasets between runs (only changed sessions are fetched again)
         if: steps.key.outputs.ok == 'true'
@@ -72,11 +71,13 @@ jobs:
           LEGISCAN_API_KEY: ${{ secrets.LEGISCAN_API_KEY }}
           ONLY: ${{ inputs.only }}
         run: python -m pipeline.legiscan_votes ${ONLY:+--only $ONLY}
+      - name: Pull California's cannabis bills and roll calls from the Legislature's own tables
+        if: inputs.only == '' || contains(inputs.only, 'CA')
+        continue-on-error: true
+        run: python -m pipeline.ca_votes
       - name: Run log
-        if: steps.key.outputs.ok == 'true'
         run: cat data/state-votes/_run-log.json || true
       - name: Rebuild, check and publish
-        if: steps.key.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -91,6 +92,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/state-votes national lawmakers.html
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
-          git commit -m "Cannabis votes: refresh state roll calls from LegiScan (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
+          git commit -m "Cannabis votes: refresh state roll calls (California pubinfo, LegiScan) (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
           git push origin HEAD:main
           gh workflow run pages.yml --ref main

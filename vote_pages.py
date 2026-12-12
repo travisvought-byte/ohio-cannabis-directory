@@ -188,8 +188,9 @@ def sources_section(rec, name):
     sess = ''.join(f'<li>{esc(x.get("session_name"))}: {x.get("cannabis_bills", 0):,} cannabis bills of {x.get("bills_total", 0):,}, '
                    f'dataset of {long_or(x.get("dataset_date"))}</li>' for x in rec['sessions'])
     return (f'<h2 id="sources">Sources</h2><ol class="sources"><li>The {esc(name)} legislature’s own bill and roll-call pages, linked on every row above.</li>'
-            f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["name"])}</a> bulk datasets, '
-            f'<a href="{esc(s["license_url"])}" target="_blank" rel="noopener">{esc(s["license"])}</a>, retrieved {long_or(rec["checked_on"])}. '
+            f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["name"])}</a> bulk datasets'
+            + (f', <a href="{esc(s["license_url"])}" target="_blank" rel="noopener">{esc(s["license"])}</a>' if s.get('license') else '')
+            + f', retrieved {long_or(rec["checked_on"])}. '
             f'{esc(s.get("note", ""))}<ul>{sess}</ul></li></ol>')
 
 

@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/state-votes'
 CACHE = Path(os.environ.get('LEGISCAN_CACHE', '/tmp/legiscan-cache'))
 API = 'https://api.legiscan.com/'
+OWN_SOURCE = {'CA'}  # pipeline/ca_votes.py reads California's own pubinfo tables
 FROM_YEAR = 2017  # sessions ending this year or later: the years most states voted on medical, adult-use and hemp-THC laws
 STATES = ('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND '
           'OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY').split()
@@ -198,6 +199,8 @@ def run(codes):
     OUT.mkdir(parents=True, exist_ok=True)
     log = []
     for code in codes:
+        if code in OWN_SOURCE:  # read from the legislature's own files by its own puller
+            continue
         try:
             listing = call('getDatasetList', state=code)['datasetlist']
             chosen = [e for e in listing if int(e.get('year_end') or 0) >= FROM_YEAR]
