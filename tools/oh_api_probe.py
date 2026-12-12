@@ -5,7 +5,10 @@ import urllib.request
 
 BASE = 'https://search-prod.lis.state.oh.us'
 URLS = [
-    'https://www.legislature.ohio.gov/robots.txt',
+    'https://ohiohouse.gov/robots.txt',
+    'https://ohiosenate.gov/robots.txt',
+]
+OLDER = [
     '/api/v2/general_assembly_136/legislation/sb56/05_EN/',
     '/api/v2/general_assembly_136/legislation/sb56/meetings/',
     '/api/v2/general_assembly_136/legislation/sb56/votes',
@@ -48,11 +51,11 @@ for u in URLS:
 
 
 # the public votes page, rendered on the server: print the part around the vote tables
-req = urllib.request.Request('https://www.legislature.ohio.gov/legislation/136/sb56/votes', headers={'User-Agent': 'the-reefer.com public-record directory'})
+req = urllib.request.Request('https://ohiohouse.gov/legislation/136/sb56/votes', headers={'User-Agent': 'the-reefer.com public-record directory'})
 try:
     html = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
-    i = html.find('Yeas')
+    i = html.find('Breakdown')
     print('== votes page', len(html), 'first Yeas at', i)
-    print(html[max(0, i - 3000):i + 2500])
+    print(html[max(0, i - 2500):i + 4000])
 except Exception as e:  # noqa: BLE001
     print('== votes page failed', e)
