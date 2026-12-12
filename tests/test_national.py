@@ -31,7 +31,8 @@ class NationalPagesTest(unittest.TestCase):
         store_pages = sum(1 for c in where['countries'].values() if c.get('page'))
         store_pages += len(json.loads((ROOT / 'data/world-starter.json').read_text(encoding='utf-8'))['countries'])  # starter pages
         import licensee_pages  # licensed-business hub, one page per state with a ledger, and its county and city pages
-        self.assertEqual(len(PAGES) - len(licensee_pages.pages()), len(PERM["jurisdictions"]) + 39 + len(PERM["questions"]) + 4 + len(world['countries']) + store_pages)
+        import positions_pages, vote_pages  # per-state vote and position pages, only where data exists (December 12, 2026)
+        self.assertEqual(len(PAGES) - len(licensee_pages.pages()) - len(vote_pages.pages()) - len(positions_pages.pages()), len(PERM["jurisdictions"]) + 39 + len(PERM["questions"]) + 4 + len(world['countries']) + store_pages)
         for name in PERM['jurisdictions'].values():
             page = build_national.slug(name) + '.html'
             self.assertIn(page, PAGES)

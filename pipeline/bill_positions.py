@@ -248,11 +248,11 @@ def find_nonprofit(name, state):
     want = norm_name(name)
     if not want:
         return None
-    url = PP_SEARCH.format(q=urllib.parse.quote(f'"{name}"'), st=state)
-    data = json.loads(fetch(url))
-    for org in data.get('organizations', []):
-        if norm_name(org.get('name')) == want and (org.get('state') or '').upper() == state:
-            return org
+    for q in (f'"{name}"', name):
+        data = json.loads(fetch(PP_SEARCH.format(q=urllib.parse.quote(q), st=state)))
+        for org in data.get('organizations', []):
+            if norm_name(org.get('name')) == want and (org.get('state') or '').upper() == state:
+                return org
     return None
 
 
@@ -320,8 +320,12 @@ def run(codes, officer_limit=600):
                'rules': 'Every position an organization registered on a cannabis bill, as filed. Officers and directors come '
                         'from the organization\'s latest e-filed IRS Form 990 where an exact name match exists.'}
         path.write_text(json.dumps(rec, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        tally = {}
+        for o in orgs.values():
+            r = re.sub(r'\d+ people listed', 'people listed', o.get('result', ''))[:160]
+            tally[r] = tally.get(r, 0) + 1
         log['states'][code] = {'positions': len(positions), 'organizations_looked_up': len(orgs),
-                               'with_officers': sum(1 for o in orgs.values() if o.get('people'))}
+                               'with_officers': sum(1 for o in orgs.values() if o.get('people')), 'lookup_results': tally}
     (OUT / '_run-log.json').write_text(json.dumps(log, indent=1), encoding='utf-8')
     print(json.dumps(log, indent=1)[:4000])
     return 0

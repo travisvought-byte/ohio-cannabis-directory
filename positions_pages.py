@@ -145,9 +145,14 @@ def hub_body(data, names):
         f'<tr><th scope="row"><a href="{page_name(names[c])}">{nat.esc(names[c])}</a></th>'
         f'<td>{len({p["organization"].lower() for p in r["positions"]}):,}</td><td>{len(r["positions"]):,}</td>'
         f'<td>{long_date(r["checked_on"])}</td></tr>' for c, r in sorted(data.items(), key=lambda kv: names[kv[0]]))
-    return ('<h1>Who took a position on cannabis bills, state by state</h1>'
+    filings = sum(len(r['positions']) for r in data.values())
+    orgs = sum(len({p['organization'].lower() for p in r['positions']}) for r in data.values())
+    return ('<p class="crumbs"><a href="index.html">Home</a> › Positions on cannabis bills</p>'
+            '<h1>Who took a position on cannabis bills, state by state</h1>'
             '<p>Companies and organizations that registered support, opposition, amendments or monitoring on cannabis bills, '
-            'as filed with each state, with the officers and directors their IRS filings list.</p>'
+            'as filed with each state, with the officers and directors their IRS filings list. Nothing here is scored or ranked.</p>'
+            + nat.stat_tiles([('capitol', str(len(data)), 'states'), ('people', f'{orgs:,}', 'organizations'),
+                              ('form', f'{filings:,}', 'filings')], 'The record at a glance') +
             f'<p><a href="{nat.OHIO_HOME}/on-the-record.html">Ohio’s record</a> covers testimony, registered lobbying and Form 990s '
             'on Ohio’s cannabis bills.</p>'
             '<div class="scroll" role="region" aria-label="States with records" tabindex="0"><table><caption>States with records</caption>'
