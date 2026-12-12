@@ -416,19 +416,36 @@ class IrsEfile:
     def zip_url(self, filing):
         return self.BASE.format(year=filing['_year']) + f"{filing['XML_BATCH_ID']}.zip"
 
+    def batches(self, filing):
+        """The batch the index names, then its neighbours (05A -> 05B, 05C), since the index sometimes names the wrong one."""
+        first = self.zip_url(filing)
+        yield first
+        m = re.match(r'(.*_)(\d\d)([A-Z])$', filing['XML_BATCH_ID'])
+        if m:
+            for k in range(1, 4):
+                yield self.BASE.format(year=filing['_year']) + f'{m.group(1)}{m.group(2)}{chr(ord(m.group(3)) + k)}.zip'
+
     def xml(self, filing):
         import zipfile
-        url = self.zip_url(filing)
-        if url not in self._zips:
-            self._zips[url] = zipfile.ZipFile(RangeFile(url))
-        zf = self._zips[url]
         want = f"{filing['OBJECT_ID']}_public.xml"
-        for info in zf.infolist():
-            if info.filename.endswith(want):
-                if info.compress_type == 9:  # Deflate64, which zipfile can't read; some IRS batches use it
-                    return self.deflate64(url, info)
-                return zf.read(info)
-        raise RuntimeError(f'{want} not in {url}')
+        tried = []
+        for url in self.batches(filing):
+            try:
+                if url not in self._zips:
+                    self._zips[url] = zipfile.ZipFile(RangeFile(url))
+            except Exception as e:  # a neighbour batch that doesn't exist ends the search
+                if tried:
+                    break
+                raise
+            tried.append(url)
+            zf = self._zips[url]
+            for info in zf.infolist():
+                if info.filename.endswith(want):
+                    filing['_zip'] = url
+                    if info.compress_type == 9:  # Deflate64, which zipfile can't read; some IRS batches use it
+                        return self.deflate64(url, info)
+                    return zf.read(info)
+        raise RuntimeError(f'{want} not in {", ".join(tried)}')
 
 
     @staticmethod
@@ -495,7 +512,7 @@ def officers_for(name, state, cache):
                 entry['result'] = 'nonprofit found; no e-filed return in the IRS files for the last three years'
             else:
                 got = officers_from_990(IRS.xml(filing))
-                entry.update(got, source=IRS.zip_url(filing), object_id=filing['OBJECT_ID'], tax_period=filing.get('TAX_PERIOD', ''),
+                entry.update(got, source=filing.get('_zip') or IRS.zip_url(filing), object_id=filing['OBJECT_ID'], tax_period=filing.get('TAX_PERIOD', ''),
                              read_on=TODAY, result=f"{len(got['people'])} people listed")
                 entry.pop('tried_on', None)
     except (RuntimeError, ValueError, ET.ParseError) as e:
