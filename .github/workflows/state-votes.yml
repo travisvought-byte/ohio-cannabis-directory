@@ -93,5 +93,16 @@ jobs:
           git add data/state-votes national lawmakers.html
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
           git commit -m "Cannabis votes: refresh state roll calls (California pubinfo, LegiScan) (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
-          git push origin HEAD:main
+          # main can move while the tests run; rebuild on the newest main and try again
+          for try in 1 2 3 4; do
+            git push origin HEAD:main && break
+            [ "$try" = 4 ] && exit 1
+            sleep $((try * 15))
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/votes/*.json data/state-votes/
+            python build_national.py && python build_lawmakers.py && python tests/check_data.py
+            git add data/state-votes national lawmakers.html
+            if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+            git commit -m "Cannabis votes: refresh state roll calls (California pubinfo, LegiScan) (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
+          done
           gh workflow run pages.yml --ref main

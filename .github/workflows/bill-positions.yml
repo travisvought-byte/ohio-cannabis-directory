@@ -65,5 +65,16 @@ jobs:
           git add data/bill-positions data/on-the-record-boards.json on-the-record.html national
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
           git commit -m "Positions on cannabis bills: refresh filings and Form 990 officers (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
-          git push origin HEAD:main
+          # main can move while the tests run; rebuild on the newest main and try again
+          for try in 1 2 3 4; do
+            git push origin HEAD:main && break
+            [ "$try" = 4 ] && exit 1
+            sleep $((try * 15))
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/pos/*.json data/bill-positions/ && cp /tmp/on-the-record-boards.json data/
+            python build_national.py && python build_on_the_record.py && python tests/check_data.py
+            git add data/bill-positions data/on-the-record-boards.json on-the-record.html national
+            if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+            git commit -m "Positions on cannabis bills: refresh filings and Form 990 officers (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
+          done
           gh workflow run pages.yml --ref main
