@@ -57,6 +57,13 @@
    ],
    "kept_rule": "Every license on AMCC's License Status Summary, every type and status (active and expired). A dispensary license gets one record per dispensing site AMCC announces on its Patients page under that dispensary's trade name; a dispensary with no announced site has one record without an address.",
    "label": "licenses the Alabama Medical Cannabis Commission lists",
+   "store_list": {
+    "kind": "medical-dispensary",
+    "status": "^active$",
+    "license_type": "dispensary",
+    "label": "medical cannabis dispensaries the Alabama Medical Cannabis Commission has announced as open",
+    "kept_rule": "Dispensary records from this list, on its latest pull, not marked inactive, at a site AMCC announces on its Patients page with a street address (no P.O. boxes). A license with several announced sites is listed once per site."
+   },
    "evidence_level": "regulator-list",
    "cadence_days": 30,
    "limitations": "A dated copy of AMCC's License Status Summary (a PDF that prints its own 'Last Updated' date), not a live license verification. The summary gives no premises addresses, so cultivators, processors, testing laboratories and secure transporters have no street address and no map pin. Dispensing-site addresses, opening dates and hours come from the 'Dispensary Opening Announcements' on AMCC's Patients page and are joined to a dispensary license only when the announced name is that license's DBA or licensee name; the opening date is the date AMCC announced. The summary's Email column and the announcements' contact emails go to the private CRM only. Integrated facility licenses are not on the summary: AMCC lists integrated facility applicants separately, with issuance stayed. The fetch follows the newest 'License-Status-Summary-<date>.pdf' link on the Cannabis Businesses page."
