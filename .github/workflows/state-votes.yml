@@ -4,7 +4,7 @@ name: Cannabis votes in every state
 # (pipeline/legiscan_votes.py), rebuilds the state vote pages and publishes them. Owner direction,
 # December 12, 2026: "Add votes for all states".
 #
-# California (pipeline/ca_votes.py, pubinfo tables), Ohio (pipeline/oh_votes.py, LIS API and ohiohouse.gov vote pages)
+# California (pipeline/ca_votes.py, pubinfo tables), New Jersey (pipeline/nj_votes.py, pub.njleg.gov vote files), Ohio (pipeline/oh_votes.py, LIS API and ohiohouse.gov vote pages)
 # and Washington (pipeline/wa_votes.py, Legislative Web Services) come from the legislatures' own files and need no key.
 # Every other state needs the free LegiScan API key as the Actions secret LEGISCAN_API_KEY; without it the run
 # says so and pulls California only. Runs every Wednesday, by hand (Actions > Cannabis votes in every state), and
@@ -20,6 +20,7 @@ on:
       - 'pipeline/ca_votes.py'
       - 'pipeline/wa_votes.py'
       - 'pipeline/oh_votes.py'
+      - 'pipeline/nj_votes.py'
       - '.github/workflows/state-votes.yml'
       - 'data/state-votes/REQUEST'
   workflow_dispatch:
@@ -78,6 +79,10 @@ jobs:
         if: inputs.only == '' || contains(inputs.only, 'OH')
         continue-on-error: true
         run: python -m pipeline.oh_votes
+      - name: Pull New Jersey's cannabis bills and roll calls from the Legislature's own vote files
+        if: inputs.only == '' || contains(inputs.only, 'NJ')
+        continue-on-error: true
+        run: python -m pipeline.nj_votes
       - name: Pull Washington's cannabis bills and roll calls from the Legislature's own web services
         if: inputs.only == '' || contains(inputs.only, 'WA')
         continue-on-error: true
@@ -103,7 +108,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/state-votes national lawmakers.html
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
-          git commit -m "Cannabis votes: refresh state roll calls (California, Ohio, Washington official sources, LegiScan) (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
+          git commit -m "Cannabis votes: refresh state roll calls (California, New Jersey, Ohio, Washington official sources, LegiScan) (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
           # main can move while the tests run; rebuild on the newest main and try again
           for try in 1 2 3 4; do
             git push origin HEAD:main && break
@@ -114,6 +119,6 @@ jobs:
             python build_national.py && python build_lawmakers.py && python tests/check_data.py
             git add data/state-votes national lawmakers.html
             if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
-            git commit -m "Cannabis votes: refresh state roll calls (California, Ohio, Washington official sources, LegiScan) (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
+            git commit -m "Cannabis votes: refresh state roll calls (California, New Jersey, Ohio, Washington official sources, LegiScan) (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
           done
           gh workflow run pages.yml --ref main
