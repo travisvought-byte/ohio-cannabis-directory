@@ -77,6 +77,16 @@ class Normalizing(unittest.TestCase):
         self.assertEqual(joined['kind'], 'adult-use and medical')
         self.assertEqual(joined['licenses'], ['M-9', 'R-1'])
 
+    def test_one_license_at_several_sites_on_one_list_stays_several_stores(self):
+        a = {'topic': 'medical-dispensary', 'rows': [
+            {'name': 'Bloom', 'street': '1 Main St', 'city': 'A', 'state': 'AL', 'zip': '35001', 'license_number': 'D-1'},
+            {'name': 'Bloom', 'street': '9 Oak Ave', 'city': 'B', 'state': 'AL', 'zip': '35002', 'license_number': 'D-1'}]}
+        b = {'topic': 'retail', 'rows': [{'name': 'Bloom', 'street': '1 Main Street', 'city': 'A', 'state': 'AL', 'zip': '35001', 'license_number': 'D-1'}]}
+        locs, dupes = merge.merge_state([a])
+        self.assertEqual((len(locs), dupes), (2, 0))
+        locs, dupes = merge.merge_state([a, b])
+        self.assertEqual((len(locs), dupes), (2, 1))
+
     def test_business_fields_only_publishes_nothing_but_the_mapped_fields(self):
         source = {'id': 'us-zz-test', 'jurisdiction': 'WA', 'topic': 'licensees', 'business_fields_only': True,
                   'map': {'name': 'Tradename', 'license_number': 'License', 'license_type': 'Priv Desc',

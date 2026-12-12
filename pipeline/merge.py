@@ -51,7 +51,7 @@ def same(x, y):
 def merge_state(snaps):
     merged, dupes = [], 0
     by_addr = defaultdict(list)
-    for snap in snaps:
+    for si, snap in enumerate(snaps):
         for r in snap['rows']:
             kind = KIND.get(r.get('_topic') or snap['topic'], snap['topic'])
             loc = {k: r[k] for k in ('name', 'licensee', 'phone', 'county', 'website', 'lat', 'lon', 'opened') if r.get(k)}
@@ -61,10 +61,15 @@ def merge_state(snaps):
             loc['city'] = r.get('city')
             loc['kinds'] = [kind]
             loc['_licenses'] = [r['license_number']] if r.get('license_number') else []
+            loc['_snap'] = si
             loc['_addr'] = norm_key(r.get('street') or r.get('address')) + (r.get('zip') or '') if (r.get('street') or r.get('address')) else ''
             match = next((m for m in by_addr.get(loc['_addr'], []) if same(m, loc)), None) if loc['_addr'] else None
             if match is None:
-                match = next((m for m in merged if set(m['_licenses']) & set(loc['_licenses'])), None) if loc['_licenses'] else None
+                # A license seen again at another street on the same list is another site under one license
+                # (Alabama lists each dispensing site of a license); across lists it is the same store.
+                match = next((m for m in merged if set(m['_licenses']) & set(loc['_licenses'])
+                              and not (m['_snap'] == si and m['_addr'] and loc['_addr'] and m['_addr'] != loc['_addr'])),
+                             None) if loc['_licenses'] else None
             if match is not None:
                 dupes += 1
                 for k in ('phone', 'county', 'website', 'lat', 'lon', 'licensee', 'opened'):
@@ -79,6 +84,7 @@ def merge_state(snaps):
     for m in merged:
         m['licenses'] = m.pop('_licenses')
         m.pop('_addr')
+        m.pop('_snap')
         m['kind'] = ' and '.join(m.pop('kinds'))
         if not m['licenses']:
             m.pop('licenses')
