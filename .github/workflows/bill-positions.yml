@@ -13,7 +13,6 @@ on:
     paths:
       - 'pipeline/bill_positions.py'
       - 'pipeline/otr_boards.py'
-      - 'pipeline/il_probe.py'
       - '.github/workflows/bill-positions.yml'
       - 'data/bill-positions/REQUEST'
   workflow_dispatch:
@@ -48,9 +47,6 @@ jobs:
         env:
           ONLY: ${{ inputs.only }}
         run: python -m pipeline.bill_positions ${ONLY:+--only $ONLY}
-      - name: Look at Illinois witness slips (temporary)
-        continue-on-error: true
-        run: python -m pipeline.il_probe
       - name: Read the boards of the Ohio groups on the record
         run: python -m pipeline.otr_boards
       - name: Rebuild, check and publish
