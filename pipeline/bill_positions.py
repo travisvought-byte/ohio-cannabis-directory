@@ -6,6 +6,9 @@ that registered a position on cannabis legislation, with their officers and dire
 Sources (each primary, each recorded with the address read and the date):
 - Colorado: Secretary of State lobbyist disclosure file "Client positions - subjects and bills"
   (prof_bills_5_years.txt and prof_bills_current_fiscal_year.txt), tab-separated.
+- Texas: Texas Legislature committee witness lists, one per bill and chamber (capitol.texas.gov/tlodocs/<session>/
+  witlistbill/html/), for the cannabis bills in data/state-votes/TX.json. Organizations only; people who appeared
+  for themselves are left out.
 - Iowa: Iowa Legislature lobbyist declarations, one page per bill (legis.iowa.gov/lobbyist/reports/declarations),
   for the cannabis bills found in data/state-votes/IA.json.
 - Officers and directors: the organization's latest e-filed IRS Form 990, 990-EZ or 990-PF (Part VII or the
@@ -222,6 +225,86 @@ def iowa():
     return out, attempts
 
 
+# ---------------------------------------------------------------- Texas
+
+TX_PAGE = 'https://capitol.texas.gov/tlodocs/{sess}/witlistbill/html/{kind}{num:05d}{chamber}.htm'
+TX_LABELS = re.compile(r'(Registering, but not testifying:|Providing written testimony:|FOR:|AGAINST:|ON:)')
+TX_WITNESS = re.compile(r"([A-Z][A-Za-z'’.\- ]{0,40}),\s+([^()]{0,160}?)\(((?:[^()]|\([^()]*\)){1,200})\)\s*,\s*"
+                        r"([A-Za-z .'’-]{2,40}),\s*([A-Z]{2})\b")
+TX_POS = {'FOR:': 'Support', 'AGAINST:': 'Oppose', 'ON:': 'On (neither for nor against)'}
+
+
+def tx_session(name):
+    """'89th Legislature Regular Session' -> '89R'; '89th Legislature 2nd Special Session' -> '892'."""
+    m = re.search(r'(\d+)(?:st|nd|rd|th)? Legislature(?: (\d)\w* (?:Called|Special))?', name or '')
+    if not m:
+        return None
+    return m.group(1) + (m.group(2) or 'R')
+
+
+def html_text(page):
+    page = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', page)
+    return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', page)).split())
+
+
+def texas_parse(page, url, bill):
+    """Organizations on one Texas committee witness list. Witnesses who appeared for themselves are left out."""
+    text = html_text(page)
+    date = re.search(r'([A-Z][a-z]+ \d{1,2}, \d{4})(?: - [\d:]+ [AP]M)?', text)
+    committee = re.search(r'(House|Senate) Committee Report (.+?) (?:[A-Z][a-z]+ \d{1,2}, \d{4})', text)
+    out, mode, pos = [], 'Testifying', None
+    parts = TX_LABELS.split(text)
+    for part in parts:
+        if part in ('Registering, but not testifying:', 'Providing written testimony:'):
+            mode = 'Registering, not testifying' if part.startswith('Registering') else 'Written testimony'
+            continue
+        if part in TX_POS:
+            pos = part
+            continue
+        if not pos:
+            continue
+        for m in TX_WITNESS.finditer(part):
+            org = ' '.join(m.group(3).split())
+            if org.lower() in ('self', 'self and others'):
+                continue
+            first_title = ' '.join(m.group(2).split())
+            out.append({'organization': org, 'bill': bill['bill_number'], 'bill_title': bill.get('title', ''),
+                        'topic': bill.get('topic') or topic_of(bill.get('title', '')), 'position': TX_POS[pos],
+                        'position_as_filed': pos.rstrip(':'), 'appearance': mode,
+                        'position_dates': date.group(1) if date else '',
+                        'committee': ' '.join(committee.groups()) if committee else '',
+                        'witnesses': [{'name': f"{first_title} {m.group(1).strip()}".strip(), 'city': f'{m.group(4).strip()}, {m.group(5)}'}],
+                        'session': bill.get('session_name', ''),
+                        'source': {'name': 'Texas Legislature, committee witness list', 'url': url}})
+    return out
+
+
+def texas():
+    path = VOTES / 'TX.json'
+    if not path.exists():
+        return None, [{'source': 'Texas committee witness lists', 'tried_on': TODAY,
+                       'result': 'waiting: needs the Texas cannabis bill list from the votes pull (LegiScan key)'}]
+    rec = json.loads(path.read_text(encoding='utf-8'))
+    out, attempts = [], []
+    for bill in rec.get('bills', []):
+        sess = tx_session(bill.get('session_name', ''))
+        m = re.match(r'([A-Z]+)\s*0*(\d+)$', (bill.get('bill_number') or '').replace(' ', ''))
+        if not sess or not m:
+            continue
+        for chamber in ('H', 'S'):
+            url = TX_PAGE.format(sess=sess, kind=m.group(1), num=int(m.group(2)), chamber=chamber)
+            try:
+                rows = texas_parse(fetch(url, tries=1, pause=1.0).decode('cp1252', 'replace'), url, bill)
+                out.extend(rows)
+                attempts.append({'url': url, 'read_on': TODAY, 'result': f'{len(rows)} organizations'})
+            except RuntimeError as e:
+                if 'HTTP Error 404' not in str(e):  # no hearing in that chamber: no witness list, nothing to record
+                    attempts.append({'url': url, 'tried_on': TODAY, 'result': f'failed: {e}'})
+    if not any(a.get('read_on') for a in attempts):
+        return None, attempts or [{'source': 'Texas committee witness lists', 'tried_on': TODAY, 'result': 'no witness lists found'}]
+    return out, attempts
+
+
 # ---------------------------------------------------------------- officers and directors (IRS Form 990)
 
 def strip_ns(tree):
@@ -342,8 +425,25 @@ class IrsEfile:
         want = f"{filing['OBJECT_ID']}_public.xml"
         for info in zf.infolist():
             if info.filename.endswith(want):
+                if info.compress_type == 9:  # Deflate64, which zipfile can't read; some IRS batches use it
+                    return self.deflate64(url, info)
                 return zf.read(info)
         raise RuntimeError(f'{want} not in {url}')
+
+
+    @staticmethod
+    def deflate64(url, info):
+        import struct
+        try:
+            import inflate64
+        except ImportError:
+            raise RuntimeError('return is Deflate64-compressed; install inflate64 to read it')
+        f = RangeFile(url)
+        f.seek(info.header_offset)
+        head = f.read(30)
+        name_len, extra_len = struct.unpack('<HH', head[26:30])
+        f.seek(info.header_offset + 30 + name_len + extra_len)
+        return inflate64.Inflater().inflate(f.read(info.compress_size))
 
 
 IRS = IrsEfile()
@@ -394,7 +494,7 @@ def officers_for(name, state, cache):
 
 # ---------------------------------------------------------------- run
 
-ADAPTERS = {'CO': colorado, 'IA': iowa}
+ADAPTERS = {'CO': colorado, 'IA': iowa, 'TX': texas}
 
 
 def run(codes, officer_limit=600):

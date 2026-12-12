@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import pipeline.bill_positions as bp  # noqa: E402
+from pipeline.bill_positions import texas_parse  # noqa: E402
 import positions_pages  # noqa: E402
 
 HEAD = ('lobbyistName\tlobbyistLastName\tlobbyistFirstName\tlobbyistFirmName\tlobbyistZip\tprimaryLobbyistID\t'
@@ -54,6 +55,21 @@ class Puller(unittest.TestCase):
         self.assertEqual(rows[0]['position'], 'Oppose')
         self.assertEqual(rows[0]['organization'], 'Iowa Group & Friends')
         self.assertEqual(rows[0]['lsb_number'], '1234XX')
+
+    def test_texas(self):
+        page = ('<html><body><p>WITNESS LIST</p><p>Senate Committee Report State Affairs July 21, 2017 - 9:00 AM</p>'
+                '<p>FOR:</p><p>Cannon,</p><p>Tina Sr. Director of Gov. Affairs (Austin Chamber), Austin, TX</p>'
+                '<p>AGAINST:</p><p>Ayala,</p><p>Caryl (Self), Austin, TX</p>'
+                '<p>Doe, Jan (Texans for Safe Kids (TSK)), Dallas, TX</p>'
+                '<p>Registering, but not testifying:</p><p>ON:</p><p>Roe, Ray  Analyst (Comptroller of Public Accounts), Austin, TX</p></body></html>')
+        rows = texas_parse(page, 'https://example.test/tx', {'bill_number': 'SB 3', 'title': 'Hemp-derived THC products'})
+        self.assertEqual([(r['organization'], r['position'], r['appearance']) for r in rows],
+                         [('Austin Chamber', 'Support', 'Testifying'), ('Texans for Safe Kids (TSK)', 'Oppose', 'Testifying'),
+                          ('Comptroller of Public Accounts', 'On (neither for nor against)', 'Registering, not testifying')])
+        self.assertEqual(rows[0]['committee'], 'Senate State Affairs')
+        self.assertEqual(rows[0]['position_dates'], 'July 21, 2017')
+        self.assertEqual(bp.tx_session('89th Legislature 2nd Special Session'), '892')
+        self.assertEqual(bp.tx_session('89th Legislature Regular Session'), '89R')
 
     def test_990(self):
         got = bp.officers_from_990(XML)
