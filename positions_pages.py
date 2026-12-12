@@ -72,7 +72,7 @@ def officers_html(org):
     form = f'IRS Form {nat.esc(org.get("form", ""))}, tax year {nat.esc(org.get("tax_year", ""))}'
     return (f'<details><summary>{len(org["people"])} listed</summary><ul>{people}</ul>'
             f'<p class="muted">{form}, EIN {nat.esc(org.get("ein", ""))}. '
-            f'<a href="{nat.esc(org.get("source", ""))}">The filing</a> · <a href="{nat.esc(org.get("profile", ""))}">Nonprofit profile</a></p></details>')
+            f'<a href="{nat.esc(org.get("profile", ""))}">Nonprofit profile</a> · <a href="{nat.esc(org.get("source", ""))}">IRS e-file release</a> (return {nat.esc(org.get("object_id", ""))})</p></details>')
 
 
 def org_rows(rec):
@@ -132,7 +132,8 @@ def state_body(code, name, rec):
             '<li>Officers and directors come from the organization’s most recent e-filed IRS Form 990, matched only when the IRS name and state '
             f'match exactly. {with_people:,} organizations had one. Businesses that file no Form 990 list no officers here.</li>'
             '<li>Bills are matched by cannabis terms in the bill’s title or summary, as the state lists it.</li>'
-            f'<li>Something wrong? <a href="{nat.esc(nat.correction_url(name))}">Suggest a correction</a>.</li></ul>',
+            + ('<li>Some Colorado filings name a rulemaking (RULES) or another subject (OTHER) in place of a bill, as filed.</li>' if code == 'CO' else '')
+            + f'<li>Something wrong? <a href="{nat.esc(nat.correction_url(name))}">Suggest a correction</a>.</li></ul>',
             f'<h2 id="more">More on {nat.esc(name)}</h2><ul><li><a href="{nat.slug(name)}.html">{nat.esc(name)} cannabis laws</a></li>'
             + nat.vote_state_link(code, name) +
             '<li><a href="https://abuseofoffice.org/">Abuse of Office</a>: the public record on officials charged or found to have abused their office.</li></ul>',

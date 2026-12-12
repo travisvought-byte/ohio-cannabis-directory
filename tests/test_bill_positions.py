@@ -25,6 +25,7 @@ CO = '\n'.join([HEAD,
                 co_row('HB25-1001', 'Regulated Marijuana Hospitality', 'Smart Approaches Group', 'Opposing 01/15/2025 to 05/07/2025', 'January'),
                 co_row('HB25-1001', 'Regulated Marijuana Hospitality', 'Smart Approaches Group', 'Opposing 01/15/2025 to 05/07/2025', 'February'),
                 co_row('HB25-1001', 'Regulated Marijuana Hospitality', 'Dispensary Co, Inc.', 'Supporting 01/15/2025 to 05/07/2025', 'January'),
+                co_row('HB25-1003', 'Marijuana Delivery', 'Town Group', 'Amending 01/15/2025 to 02/01/2025, Opposing 02/01/2025 to 05/07/2025', 'March'),
                 co_row('SB25-0002', 'School Finance', 'Smart Approaches Group', 'Monitoring 01/15/2025 to Ongoing', 'January')])
 
 IA = ('<table><tr><th>Bill</th><th>LSB Number</th><th>Lobbyist</th><th>Declaration</th><th>Client</th><th>Date</th><th>Comments</th></tr>'
@@ -40,7 +41,8 @@ XML = b'''<?xml version="1.0"?><Return xmlns="http://www.irs.gov/efile"><ReturnH
 class Puller(unittest.TestCase):
     def test_colorado_groups_and_filters(self):
         rows = bp.colorado_record([(CO, 'https://example.test/co.txt')])
-        self.assertEqual(len(rows), 2)  # two monthly rows merge; the school finance bill is not cannabis
+        self.assertEqual(len(rows), 4)  # two monthly rows merge; a change of position splits; school finance is not cannabis
+        self.assertEqual(sorted(r['position'] for r in rows if r['organization'] == 'Town Group'), ['Amend', 'Oppose'])
         opp = [r for r in rows if r['position'] == 'Oppose'][0]
         self.assertEqual(opp['report_months'], ['January 2025-2026', 'February 2025-2026'])
         self.assertEqual(opp['position_dates'], '01/15/2025 to 05/07/2025')

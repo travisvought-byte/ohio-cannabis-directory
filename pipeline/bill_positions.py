@@ -9,8 +9,10 @@ Sources (each primary, each recorded with the address read and the date):
 - Iowa: Iowa Legislature lobbyist declarations, one page per bill (legis.iowa.gov/lobbyist/reports/declarations),
   for the cannabis bills found in data/state-votes/IA.json.
 - Officers and directors: the organization's latest e-filed IRS Form 990, 990-EZ or 990-PF (Part VII or the
-  officer list), read from ProPublica Nonprofit Explorer's copy of the IRS XML. An organization is matched only
-  when its name matches the IRS name exactly (after dropping Inc., LLC and punctuation) in the same state.
+  officer list), read from the IRS's own Form 990 Series Downloads (apps.irs.gov). The EIN comes from ProPublica
+  Nonprofit Explorer's search API, and an organization is matched only when its name matches the IRS name exactly
+  (after dropping Inc., LLC and punctuation) in the same state. ProPublica refuses automated XML downloads
+  (HTTP 403, December 12, 2026), so its copies are not used.
 
 Every registered position is kept: support, oppose, amend and monitor. The record states what was filed and judges
 none of it (AGENTS.md: present the record factually; visitors decide).
@@ -50,7 +52,6 @@ CO_FILES = ('https://www.coloradosos.gov/pubs/lobby/downloadFiles/prof_bills_5_y
 IA_PAGE = 'https://www.legis.iowa.gov/lobbyist/reports/declarations?ba={bill}&ga={ga}'
 PP_SEARCH = 'https://projects.propublica.org/nonprofits/api/v2/search.json?q={q}&state%5Bid%5D={st}'
 PP_ORG = 'https://projects.propublica.org/nonprofits/organizations/{ein}'
-PP_XML = 'https://projects.propublica.org/nonprofits/download-xml?object_id={oid}'
 POSITION_WORD = {'support': 'Support', 'supporting': 'Support', 'for': 'Support', 'oppose': 'Oppose', 'opposing': 'Oppose',
                  'against': 'Oppose', 'amend': 'Amend', 'amending': 'Amend', 'monitor': 'Monitor', 'monitoring': 'Monitor',
                  'undecided': 'Undecided', 'neutral': 'Neutral'}
@@ -105,26 +106,32 @@ def colorado_record(texts):
     groups = {}
     for text, url in texts:
         for row in colorado_rows(text):
-            pos, dates = position_of(row.get('position'))
-            key = (norm_name(row.get('clientName')), row.get('billNumber', ''), pos, dates)
-            g = groups.setdefault(key, {
-                'organization': row.get('clientName', ''), 'organization_zip': row.get('clientZip', ''),
-                'bill': row.get('billNumber', ''), 'bill_title': row.get('billInformation', ''),
-                'topic': topic_of(row.get('billInformation', '')), 'position': pos, 'position_dates': dates,
-                'position_as_filed': row.get('position', ''), 'lobbyists': [], 'report_months': [], 'fiscal_years': [],
-                'source': {'name': 'Colorado Secretary of State, lobbyist disclosure: client positions on bills', 'url': url}})
-            who = row.get('lobbyistFirmName') or row.get('lobbyistName') or ''
-            lob = {'name': row.get('lobbyistName', ''), 'firm': row.get('lobbyistFirmName', ''),
-                   'zip': row.get('lobbyistZip', ''), 'primary_lobbyist_id': row.get('primaryLobbyistID', ''),
-                   'registration_id': row.get('annualLobbyistRegistrationID', '')}
-            if who and lob not in g['lobbyists']:
-                g['lobbyists'].append(lob)
-            month = ' '.join(x for x in (row.get('reportMonth'), row.get('fiscalYear')) if x)
-            if month and month not in g['report_months']:
-                g['report_months'].append(month)
-            if row.get('fiscalYear') and row['fiscalYear'] not in g['fiscal_years']:
-                g['fiscal_years'].append(row['fiscalYear'])
+            # one filing can list a change of position: 'Amend 01/25/2023 to 02/23/2023, Opposing 02/23/2023 to 06/07/2023'
+            for part in re.split(r',\s*(?=[A-Za-z])', row.get('position') or '') or ['']:
+                add_colorado(groups, row, part, url)
     return sorted(groups.values(), key=lambda p: (p['bill'], p['organization'].lower(), p['position']))
+
+
+def add_colorado(groups, row, part, url):
+    pos, dates = position_of(part)
+    key = (norm_name(row.get('clientName')), row.get('billNumber', ''), pos, dates)
+    g = groups.setdefault(key, {
+        'organization': row.get('clientName', ''), 'organization_zip': row.get('clientZip', ''),
+        'bill': row.get('billNumber', ''), 'bill_title': row.get('billInformation', ''),
+        'topic': topic_of(row.get('billInformation', '')), 'position': pos, 'position_dates': dates,
+        'position_as_filed': row.get('position', ''), 'lobbyists': [], 'report_months': [], 'fiscal_years': [],
+        'source': {'name': 'Colorado Secretary of State, lobbyist disclosure: client positions on bills', 'url': url}})
+    who = row.get('lobbyistFirmName') or row.get('lobbyistName') or ''
+    lob = {'name': row.get('lobbyistName', ''), 'firm': row.get('lobbyistFirmName', ''),
+           'zip': row.get('lobbyistZip', ''), 'primary_lobbyist_id': row.get('primaryLobbyistID', ''),
+           'registration_id': row.get('annualLobbyistRegistrationID', '')}
+    if who and lob not in g['lobbyists']:
+        g['lobbyists'].append(lob)
+    month = ' '.join(x for x in (row.get('reportMonth'), row.get('fiscalYear')) if x)
+    if month and month not in g['report_months']:
+        g['report_months'].append(month)
+    if row.get('fiscalYear') and row['fiscalYear'] not in g['fiscal_years']:
+        g['fiscal_years'].append(row['fiscalYear'])
 
 
 def colorado():
@@ -244,12 +251,115 @@ def officers_from_990(xml_bytes):
     return {'form': form, 'tax_year': year, 'people': people}
 
 
+class RangeFile:
+    """A remote file read by HTTP range requests (read ahead 1 MB), so zipfile can pull one return out of a large IRS batch."""
+    AHEAD = 1 << 20
+
+    def __init__(self, url):
+        self.url, self.pos, self.buf_start, self.buf = url, 0, 0, b''
+        req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': UA})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            self.size = int(r.headers['Content-Length'])
+            if r.headers.get('Accept-Ranges', '').lower() != 'bytes':
+                raise RuntimeError(f'{url}: no byte ranges')
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, off, whence=0):
+        self.pos = off if whence == 0 else self.pos + off if whence == 1 else self.size + off
+        return self.pos
+
+    def _get(self, start, end):
+        for i in range(4):
+            try:
+                req = urllib.request.Request(self.url, headers={'User-Agent': UA, 'Range': f'bytes={start}-{end}'})
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return r.read()
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                if i == 3:
+                    raise
+                time.sleep(5 * (i + 1))
+        return b''
+
+    def read(self, n=-1):
+        if n is None or n < 0:
+            n = self.size - self.pos
+        n = min(n, self.size - self.pos)
+        if n <= 0:
+            return b''
+        if not (self.buf_start <= self.pos and self.pos + n <= self.buf_start + len(self.buf)):
+            end = min(self.size, self.pos + max(n, self.AHEAD)) - 1
+            self.buf_start, self.buf = self.pos, self._get(self.pos, end)
+        off = self.pos - self.buf_start
+        data = self.buf[off:off + n]
+        self.pos += len(data)
+        return data
+
+
+class IrsEfile:
+    """The IRS's own Form 990 e-file releases (Form 990 Series Downloads): a yearly index, and zip batches of XML returns."""
+    BASE = 'https://apps.irs.gov/pub/epostcard/990/xml/{year}/'
+
+    def __init__(self):
+        self._index = None
+        self._zips = {}
+
+    def index(self):
+        if self._index is None:
+            self._index = {}
+            this = dt.date.today().year
+            for year in (this - 2, this - 1, this):  # later years overwrite earlier ones
+                url = self.BASE.format(year=year) + f'index_{year}.csv'
+                try:
+                    text = fetch(url, tries=2).decode('utf-8', 'replace')
+                except RuntimeError:
+                    continue
+                for row in csv.DictReader(io.StringIO(text)):
+                    row = {k.strip(): (v or '').strip() for k, v in row.items() if k}
+                    if row.get('EIN') and row.get('OBJECT_ID') and row.get('RETURN_TYPE', '').startswith('990'):
+                        row['_year'] = str(year)
+                        old = self._index.get(row['EIN'].zfill(9))
+                        if not old or (row.get('TAX_PERIOD', ''), row['_year']) >= (old.get('TAX_PERIOD', ''), old['_year']):
+                            self._index[row['EIN'].zfill(9)] = row
+        return self._index
+
+    def latest(self, ein):
+        return self.index().get(str(ein).zfill(9))
+
+    def zip_url(self, filing):
+        return self.BASE.format(year=filing['_year']) + f"{filing['XML_BATCH_ID']}.zip"
+
+    def xml(self, filing):
+        import zipfile
+        url = self.zip_url(filing)
+        if url not in self._zips:
+            self._zips[url] = zipfile.ZipFile(RangeFile(url))
+        zf = self._zips[url]
+        want = f"{filing['OBJECT_ID']}_public.xml"
+        for info in zf.infolist():
+            if info.filename.endswith(want):
+                return zf.read(info)
+        raise RuntimeError(f'{want} not in {url}')
+
+
+IRS = IrsEfile()
+
+
 def find_nonprofit(name, state):
     want = norm_name(name)
     if not want:
         return None
     for q in (f'"{name}"', name):
-        data = json.loads(fetch(PP_SEARCH.format(q=urllib.parse.quote(q), st=state)))
+        try:
+            data = json.loads(fetch(PP_SEARCH.format(q=urllib.parse.quote(q), st=state)))
+        except RuntimeError as e:
+            if 'HTTP Error 404' in str(e):  # the search answers 404 when nothing matches
+                continue
+            raise
         for org in data.get('organizations', []):
             if norm_name(org.get('name')) == want and (org.get('state') or '').upper() == state:
                 return org
@@ -267,16 +377,14 @@ def officers_for(name, state, cache):
             entry['result'] = 'no exact name match among IRS-registered nonprofits in this state'
         else:
             ein = str(org['ein']).zfill(9)
-            page_url = PP_ORG.format(ein=ein)
-            page = fetch(page_url).decode('utf-8', 'replace')
-            oids = re.findall(r'download-xml\?object_id=(\d+)', page)
-            entry.update({'ein': ein, 'irs_name': org.get('name'), 'city': org.get('city'), 'profile': page_url})
-            if not oids:
-                entry['result'] = 'nonprofit found; no e-filed return to read officers from'
+            entry.update({'ein': ein, 'irs_name': org.get('name'), 'city': org.get('city'), 'profile': PP_ORG.format(ein=ein)})
+            filing = IRS.latest(ein)
+            if not filing:
+                entry['result'] = 'nonprofit found; no e-filed return in the IRS files for the last three years'
             else:
-                xml_url = PP_XML.format(oid=oids[0])
-                got = officers_from_990(fetch(xml_url))
-                entry.update(got, source=xml_url, read_on=TODAY, result=f"{len(got['people'])} people listed")
+                got = officers_from_990(IRS.xml(filing))
+                entry.update(got, source=IRS.zip_url(filing), object_id=filing['OBJECT_ID'], tax_period=filing.get('TAX_PERIOD', ''),
+                             read_on=TODAY, result=f"{len(got['people'])} people listed")
                 entry.pop('tried_on', None)
     except (RuntimeError, ValueError, ET.ParseError) as e:
         entry['result'] = f'failed: {e}'
