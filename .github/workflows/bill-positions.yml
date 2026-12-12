@@ -1,0 +1,65 @@
+name: Positions on cannabis bills
+
+# Who registered a position on each state's cannabis bills (Colorado Secretary of State lobbyist filings,
+# Iowa lobbyist declarations), with officers and directors from each organization's IRS Form 990
+# (pipeline/bill_positions.py). Owner direction, December 12, 2026. Needs no key. Runs every Thursday,
+# by hand, and whenever the puller, this file or data/bill-positions/REQUEST changes on main.
+
+on:
+  schedule:
+    - cron: '41 11 * * 4'   # Thursdays, about 6:41 a.m. Eastern, the day after the votes pull
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/bill_positions.py'
+      - '.github/workflows/bill-positions.yml'
+      - 'data/bill-positions/REQUEST'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'State codes separated by spaces (blank = every state with a source)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: state-votes
+  cancel-in-progress: false
+
+jobs:
+  positions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Read every state's position filings and the filers' Form 990s
+        env:
+          ONLY: ${{ inputs.only }}
+        run: python -m pipeline.bill_positions ${ONLY:+--only $ONLY}
+      - name: Rebuild, check and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/pos && cp data/bill-positions/*.json /tmp/pos/
+          git fetch origin main && git reset --hard origin/main
+          mkdir -p data/bill-positions && cp /tmp/pos/*.json data/bill-positions/
+          python build_national.py
+          python tests/check_data.py
+          python -m unittest discover -s tests -p 'test_*.py'
+          git config user.name 'the-reefer positions pipeline'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/bill-positions national
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          git commit -m "Positions on cannabis bills: refresh filings and Form 990 officers (${{ inputs.only || 'every state' }}, ${{ github.event_name }})"
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

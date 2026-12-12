@@ -1,0 +1,95 @@
+"""Bill-position puller and pages: Colorado disclosure rows, Iowa declarations, Form 990 officers, page output."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import pipeline.bill_positions as bp  # noqa: E402
+import positions_pages  # noqa: E402
+
+HEAD = ('lobbyistName\tlobbyistLastName\tlobbyistFirstName\tlobbyistFirmName\tlobbyistZip\tprimaryLobbyistID\t'
+        'annualLobbyistRegistrationID\tbillNumber\tbillInformation\tclientName\tclientZip\tposition\treportMonth\t'
+        'reportDueDate\tfiscalYear\trunDate')
+
+
+def co_row(bill, info, client, pos, month, firm='Capitol Firm LLC'):
+    return '\t'.join(['Lee Lobby', 'Lobby', 'Lee', firm, '80203', '111', '222', bill, info, client, '80202', pos, month,
+                      '12/15/2025', '2025-2026', '12/01/2025'])
+
+
+CO = '\n'.join([HEAD,
+                co_row('HB25-1001', 'Regulated Marijuana Hospitality', 'Smart Approaches Group', 'Opposing 01/15/2025 to 05/07/2025', 'January'),
+                co_row('HB25-1001', 'Regulated Marijuana Hospitality', 'Smart Approaches Group', 'Opposing 01/15/2025 to 05/07/2025', 'February'),
+                co_row('HB25-1001', 'Regulated Marijuana Hospitality', 'Dispensary Co, Inc.', 'Supporting 01/15/2025 to 05/07/2025', 'January'),
+                co_row('SB25-0002', 'School Finance', 'Smart Approaches Group', 'Monitoring 01/15/2025 to Ongoing', 'January')])
+
+IA = ('<table><tr><th>Bill</th><th>LSB Number</th><th>Lobbyist</th><th>Declaration</th><th>Client</th><th>Date</th><th>Comments</th></tr>'
+      '<tr><td><a href="/x">HF 100</a></td><td>1234XX</td><td><a href="/l">Pat Doe</a></td><td>Against</td>'
+      '<td>Iowa Group &amp; Friends</td><td>02/01/2025 09:00 AM</td><td></td></tr></table>')
+
+XML = b'''<?xml version="1.0"?><Return xmlns="http://www.irs.gov/efile"><ReturnHeader><ReturnTypeCd>990</ReturnTypeCd>
+<TaxYr>2024</TaxYr></ReturnHeader><ReturnData><IRS990><Form990PartVIISectionAGrp><PersonNm>Jane Q Chair</PersonNm>
+<TitleTxt>PRESIDENT</TitleTxt><IndividualTrusteeOrDirectorInd>X</IndividualTrusteeOrDirectorInd><OfficerInd>X</OfficerInd>
+</Form990PartVIISectionAGrp></IRS990></ReturnData></Return>'''
+
+
+class Puller(unittest.TestCase):
+    def test_colorado_groups_and_filters(self):
+        rows = bp.colorado_record([(CO, 'https://example.test/co.txt')])
+        self.assertEqual(len(rows), 2)  # two monthly rows merge; the school finance bill is not cannabis
+        opp = [r for r in rows if r['position'] == 'Oppose'][0]
+        self.assertEqual(opp['report_months'], ['January 2025-2026', 'February 2025-2026'])
+        self.assertEqual(opp['position_dates'], '01/15/2025 to 05/07/2025')
+        self.assertEqual(opp['lobbyists'][0]['registration_id'], '222')  # every source field kept
+        self.assertEqual(bp.norm_name('Dispensary Co, Inc.'), 'dispensary')
+
+    def test_iowa(self):
+        rows = bp.iowa_parse(IA, 'https://example.test/ia', {'bill_number': 'HF 100', 'title': 'Medical cannabidiol', 'topic': 'medical'})
+        self.assertEqual(rows[0]['position'], 'Oppose')
+        self.assertEqual(rows[0]['organization'], 'Iowa Group & Friends')
+        self.assertEqual(rows[0]['lsb_number'], '1234XX')
+
+    def test_990(self):
+        got = bp.officers_from_990(XML)
+        self.assertEqual(got['form'], '990')
+        self.assertEqual(got['people'], [{'name': 'Jane Q Chair', 'title': 'PRESIDENT', 'roles': ['director or trustee', 'officer']}])
+
+
+class Pages(unittest.TestCase):
+    def test_pages(self):
+        positions = bp.colorado_record([(CO, 'https://example.test/co.txt')])
+        rec = {'state': 'CO', 'checked_on': '2026-12-12', 'positions': positions,
+               'organizations': {'smart approaches group': {'searched': 'Smart Approaches Group', 'state': 'CO', 'ein': '123456789',
+                                                            'form': '990', 'tax_year': '2024', 'source': 'https://example.test/x.xml',
+                                                            'profile': 'https://example.test/p', 'read_on': '2026-12-12',
+                                                            'people': [{'name': 'Jane <Q> Chair', 'title': 'PRESIDENT'}]}},
+               'sources_read': [{'url': 'https://example.test/co.txt', 'read_on': '2026-12-12', 'result': 'read'}]}
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'CO.json').write_text(json.dumps(rec))
+            old = positions_pages.DATA
+            positions_pages.DATA = Path(d)
+            positions_pages.load.cache_clear()
+            try:
+                out = positions_pages.pages()
+                link = positions_pages.state_link('CO', 'Colorado')
+            finally:
+                positions_pages.DATA = old
+                positions_pages.load.cache_clear()
+        self.assertEqual(sorted(out), ['cannabis-positions.html', 'colorado-cannabis-positions.html'])
+        page = out['colorado-cannabis-positions.html']
+        self.assertIn('Who took a position on Colorado cannabis bills', page)
+        self.assertIn('Jane &lt;Q&gt; Chair', page)
+        self.assertNotIn('Jane <Q> Chair', page)
+        self.assertIn('<caption>Positions filed on Colorado cannabis bills</caption>', page)
+        self.assertIn('Oppose 1', page)
+        self.assertIn('analytics.js', page)
+        self.assertNotIn('School Finance', page)
+        self.assertIn('colorado-cannabis-positions.html', link)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -195,12 +195,13 @@ def sources_section(rec, name):
 
 def related(code, name):
     import licensee_pages
+    import positions_pages
     extra = ('<h2 id="more">More on {0}</h2><ul><li><a href="{1}.html">{0} cannabis laws, medical cards and where to buy</a></li>'
              '{2}<li><a href="https://libertarianenough.org/">Libertarian Enough</a>: a quiz on where you stand, whatever your party.</li>'
              '<li><a href="https://abuseofoffice.org/">Abuse of Office</a>: the public record on officials charged or found to have abused their office.</li></ul>'
              ).format(nat.esc(name), nat.slug(name),
-                      f'<li><a href="{nat.OHIO_HOME}/lawmakers.html">Ohio lawmakers, the official roster with contact links</a> and '
-                      f'<a href="{nat.OHIO_HOME}/on-the-record.html">who testified and lobbied on Ohio’s cannabis bills</a></li>' if code == 'OH' else '')
+                      (f'<li><a href="{nat.OHIO_HOME}/lawmakers.html">Ohio lawmakers, the official roster with contact links</a> and '
+                      f'<a href="{nat.OHIO_HOME}/on-the-record.html">who testified and lobbied on Ohio’s cannabis bills</a></li>' if code == 'OH' else '') + positions_pages.state_link(code, name))
     return extra + licensee_pages.related(code, name)
 
 
