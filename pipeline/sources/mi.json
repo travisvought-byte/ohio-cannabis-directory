@@ -1,0 +1,40 @@
+{
+ "sources": [
+  {
+   "id": "us-mi-cra-adult-use-licenses",
+   "jurisdiction": "MI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "publisher": "Michigan Cannabis Regulatory Agency",
+   "title": "Accela Citizen Access: adult-use license search, all results downloaded (CSV)",
+   "landing_url": "https://www.michigan.gov/cra/verify-a-license-1",
+   "fetch": {
+    "method": "adapter",
+    "module": "mi",
+    "url": "https://aca-prod.accela.com/MIMM/Cap/CapHome.aspx?module=Adult_Use&TabName=Adult_Use"
+   },
+   "queue_note": "Reader written Dec 12, 2026 (blank search, then the grid's Download results); columns not yet mapped."
+  },
+  {
+   "id": "us-mi-cra-medical-licenses",
+   "jurisdiction": "MI",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "queued",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "publisher": "Michigan Cannabis Regulatory Agency",
+   "title": "Accela Citizen Access: medical facility license search, all results downloaded (CSV)",
+   "landing_url": "https://www.michigan.gov/cra/verify-a-license-1",
+   "fetch": {
+    "method": "adapter",
+    "module": "mi",
+    "url": "https://aca-prod.accela.com/MIMM/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+   },
+   "queue_note": "Reader written Dec 12, 2026 (blank search, then the grid's Download results); columns not yet mapped."
+  }
+ ]
+}

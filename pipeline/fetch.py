@@ -69,6 +69,35 @@ def get(url, params=None, timeout=90, tries=3):
     raise RuntimeError(f'{url}: {last}')
 
 
+
+def form_session(timeout=120):
+    """A cookie-keeping reader for public search forms that publish their results only after a
+    blank search (ASP.NET postbacks). Same rules as get(): a 401/403/407/429/451, a login wall
+    or a bot check raises Blocked and is never worked around. Returns request(url, data=None)
+    -> (body, content_type, final_url); data (a dict) is sent as a form POST."""
+    import http.cookiejar
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+    def request(url, data=None):
+        body = urllib.parse.urlencode(data).encode() if data is not None else None
+        req = urllib.request.Request(url, data=body, headers={'User-Agent': USER_AGENT, 'Accept': '*/*'})
+        try:
+            with opener.open(req, timeout=timeout) as resp:
+                out, ctype, final = resp.read(), resp.headers.get('Content-Type', ''), resp.geturl()
+        except urllib.error.HTTPError as err:
+            if err.code in (401, 403, 407, 429, 451):
+                raise Blocked(f'HTTP {err.code} at {url}') from err
+            raise RuntimeError(f'{url}: HTTP {err.code}') from err
+        if 'html' in ctype.lower() and bot_check(out[:20000].decode('utf-8', 'ignore').lower()):
+            raise Blocked(f'bot check or access page at {url}')
+        if re.search(r'/Login\.aspx', final, re.I):
+            raise Blocked(f'login page at {final}')
+        return out, ctype, final
+    return request
+
+
+get.session = form_session
+
 def fetch_socrata(spec):
     rows, offset, limit = [], 0, int(spec.get('page_size', 5000))
     params = dict(spec.get('params', {}))
