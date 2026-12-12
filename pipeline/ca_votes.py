@@ -7,7 +7,7 @@ needed are read, by HTTP range requests, so the 1 GB archives are never download
 BILL_TBL, BILL_VERSION_TBL (subjects), BILL_SUMMARY_VOTE_TBL, BILL_DETAIL_VOTE_TBL, BILL_MOTION_TBL,
 LOCATION_CODE_TBL and LEGISLATOR_TBL.
 
-A bill counts as a cannabis bill when the subject of any of its versions names cannabis, marijuana, hemp or THC (the
+A bill counts as a cannabis bill when the subject of its latest version names cannabis, marijuana, hemp or THC (the
 same pattern as the LegiScan puller). Floor votes on third reading, concurrence or a conference report are marked as
 passage votes; committee votes and other motions are listed as other motions."""
 import argparse
@@ -87,14 +87,22 @@ def session(zf, start):
     picked = {}
     for bid, b in bills.items():
         subjects = [v.get('subject') or '' for v in versions.get(bid, [])]
-        if any(CANNABIS.search(s) for s in subjects):
-            latest = max(versions[bid], key=lambda v: (v.get('bill_version_action_date') or '', v.get('version_num') or ''))
+        if not subjects:
+            continue
+        latest = max(versions[bid], key=lambda v: (v.get('bill_version_action_date') or '', v.get('version_num') or ''))
+        if CANNABIS.search(latest.get('subject') or ''):  # the bill as it stands; a bill amended into another subject is left out
             picked[bid] = (b, latest, subjects)
     places = {r['location_code']: r for r in rows(zf, 'LOCATION_CODE_TBL')}
     motions = {r['motion_id']: r['motion_text'] for r in rows(zf, 'BILL_MOTION_TBL')}
     members = {}
-    for m in rows(zf, 'LEGISLATOR_TBL'):
-        members[(m.get('house_type') or '', m.get('legislator_name') or '')] = m
+    table = rows(zf, 'LEGISLATOR_TBL')
+    for m in table:  # votes name members as the vote tally does; index every name form the table gives
+        house = (m.get('house_type') or m.get('district') or ' ')[0].upper()
+        for n in (m.get('legislator_name'), m.get('author_name'), m.get('last_name'),
+                  ' '.join(x for x in (m.get('first_name'), m.get('last_name')) if x)):
+            if n:
+                members.setdefault((house, ' '.join(n.split()).lower()), m)
+    print(f'{start}: {len(table)} member rows; sample keys', [(k, v.get('house_type'), v.get('district'), v.get('party')) for k, v in list(members.items())[:3]])
     summaries = rows(zf, 'BILL_SUMMARY_VOTE_TBL', keep=lambda r: r['bill_id'] in picked)
     detail = defaultdict(list)
     for r in rows(zf, 'BILL_DETAIL_VOTE_TBL', keep=lambda r: r['bill_id'] in picked):
@@ -124,7 +132,7 @@ def state_record(sessions):
             floor = 'FLOOR' in (s['location_code'] or '')
             votes = []
             for d in detail.get((bid, s['location_code'], s['vote_date_time'], s['vote_date_seq'], s['motion_id']), []):
-                m = members.get((house, d['legislator_name'])) if house else None
+                m = members.get((house, ' '.join((d['legislator_name'] or '').split()).lower())) if house else None
                 pid = person_id(house, m, d['legislator_name'])
                 if pid not in out_people:
                     out_people[pid] = {
@@ -149,7 +157,7 @@ def state_record(sessions):
         for bid, (b, latest, subjects) in picked.items():
             title = latest.get('subject') or next((s for s in subjects if s), '')
             out_bills.append({
-                'bill_id': bid, 'bill_number': bill_number(b), 'title': title, 'topic': topic_of(' '.join(subjects)),
+                'bill_id': bid, 'bill_number': bill_number(b), 'title': title, 'topic': topic_of(title),
                 'matched_on': 'subject', 'session_name': name, 'status': b.get('current_status'),
                 'status_date': (latest.get('bill_version_action_date') or '')[:10], 'last_version_action': latest.get('bill_version_action'),
                 'chapter': f"Chapter {b['chapter_num']}, Statutes of {b['chapter_year']}" if b.get('chapter_num') else None,
