@@ -1,41 +1,29 @@
-"""Temporary: print the shape of a few legislatures' own public data (Arizona, New Jersey, New York Assembly), to
-write more no-key roll-call pullers. Read-only; prints status, type and the start of each reply. Removed after."""
-import json
+"""Temporary: print the layout of New Jersey's vote files (pub.njleg.gov/votes/, robots.txt allows all), to write a
+no-key New Jersey roll-call puller. Read-only. Removed after."""
+import csv
+import io
 import re
 import urllib.request
+import zipfile
+from collections import Counter
 
-UA = {'User-Agent': 'the-reefer.com public-record directory', 'Accept': 'application/json, text/html, */*'}
-URLS = [
-    'https://pub.njleg.gov/',
-    'https://pub.njleg.gov/votes/_Readme.txt',
-    'https://pub.njleg.gov/votes/_CommRdme.txt',
-    'https://pub.njleg.gov/votes/',
-    'https://nyassembly.gov/leg/?default_fld=&bn=S00854&term=2021&Floor%26nbspVotes=Y',
-]
-for u in URLS:
-    try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r:
-            raw = r.read()
-            print(f'== {u} {r.status} {r.headers.get("Content-Type")} {len(raw)} bytes')
-            try:
-                d = json.loads(raw)
-                def shape(x, depth=0):
-                    if isinstance(x, dict):
-                        return {k: shape(v, depth + 1) if depth < 2 else str(v)[:40] for k, v in list(x.items())[:30]}
-                    if isinstance(x, list):
-                        return [len(x), shape(x[0], depth + 1) if x else None]
-                    return str(x)[:80]
-                print(json.dumps(shape(d))[:3000])
-            except ValueError:
-                t = raw.decode('utf-8', 'replace')
-                links = sorted(set(re.findall(r'(?:href|src)="([^"]+)"', t)))
-                print(t[:600] if 'njleg' not in u else t[:20000])
-                print('LINKS', [l for l in links if any(k in l.lower() for k in ('vote', 'download', '.zip', '.txt', '.csv', 'api', '.js'))][:60])
-                i = t.find('Votes')
-                if 'nyassembly' in u:
-                    i = t.find('Floor Votes', t.find('Floor&nbspVotes') + 50)
-                    print('NYBODY', re.sub(r'<[^>]+>', ' ', re.sub(r'\s+', ' ', t[t.find('<body'):]))[:6000])
-                if False:
-                    print('VOTES@', re.sub(r'\s+', ' ', t[i:i + 4000]))
-    except Exception as e:  # noqa: BLE001
-        print(f'== {u} failed: {e}')
+CANNABIS = re.compile(r'cannabi|marijuana|marihuana|\bhemp\b|tetrahydrocannabinol|\bTHC\b|\bCBD\b|cannabidiol|delta[- ]?[89]', re.I)
+for name in ('S2020.zip', 'A2025.zip', 'CS2020-2021.zip'):
+    u = 'https://pub.njleg.gov/votes/' + name
+    raw = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'the-reefer.com public-record directory'}), timeout=300).read()
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    print('==', name, len(raw), [(i.filename, i.file_size) for i in z.infolist()])
+    for info in z.infolist():
+        text = z.read(info).decode('latin-1')
+        rows = list(csv.reader(io.StringIO(text)))
+        print('  HEADER', rows[0])
+        for r in rows[1:4]:
+            print('  ROW', r)
+        hit = [r for r in rows[1:] if CANNABIS.search(' '.join(r))]
+        print('  cannabis rows', len(hit), 'bills', sorted({r[0] for r in hit})[:30])
+        for r in hit[:6]:
+            print('  HIT', r)
+        h = [c.strip().lower() for c in rows[0]]
+        for col in ('vote', 'action', 'legislatorvote', 'billaction', 'party', 'currentstatus'):
+            if col in h:
+                print('  ', col, Counter(r[h.index(col)] for r in rows[1:] if len(r) == len(h)).most_common(15))
