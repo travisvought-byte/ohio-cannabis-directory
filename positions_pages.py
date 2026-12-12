@@ -18,7 +18,7 @@ HUB = 'cannabis-positions.html'
 ORDER = ('Support', 'Oppose', 'Amend', 'Monitor', 'Undecided', 'Neutral')
 TOPIC_LABEL = {'adult-use': 'Adult use', 'medical': 'Medical', 'hemp': 'Hemp and THC products', 'record': 'Record clearing',
                'decrim': 'Decriminalization', 'banking': 'Banking and taxes', 'other': 'Other cannabis'}
-CSS = ('.p-table td{vertical-align:top}.p-table details{margin:.2rem 0}.p-pos{font-weight:700}'
+CSS = ('.p-table td{vertical-align:top}.p-table details{margin:.2rem 0}.p-also{font-weight:normal;font-size:.9em}.p-pos{font-weight:700}'
        '.p-find input{width:100%;max-width:28rem;padding:.4rem;font-size:1rem}')
 FIND_JS = ('<script>(function(){var q=document.getElementById("p-q"),t=document.getElementById("p-orgs"),n=document.getElementById("p-count");'
            'if(!q||!t)return;q.parentNode.hidden=false;var rows=[].slice.call(t.tBodies[0].rows);'
@@ -37,6 +37,11 @@ def load():
     return out
 
 
+def org_count(rec):
+    import pipeline.bill_positions as bp
+    return len({bp.norm_name(p['organization']) or p['organization'].lower() for p in rec['positions']})
+
+
 def page_name(name):
     return f'{nat.slug(name)}-cannabis-positions.html'
 
@@ -45,7 +50,7 @@ def state_link(code, name):
     rec = load().get(code)
     if not rec:
         return ''
-    orgs = len({nat.esc(p['organization']).lower() for p in rec['positions']})
+    orgs = org_count(rec)
     return (f'<li><a href="{page_name(name)}">Who took a position on {nat.esc(name)} cannabis bills</a>: '
             f'{orgs:,} organizations, as filed with the state, with their officers and directors where the IRS lists them</li>')
 
@@ -76,14 +81,14 @@ def officers_html(org):
 
 
 def org_rows(rec):
-    by_org = defaultdict(list)
-    names = {}
-    for p in rec['positions']:
-        key = ' '.join(p['organization'].lower().split())
-        by_org[key].append(p)
-        names.setdefault(key, p['organization'])
-    lookups = rec.get('organizations', {})
     import pipeline.bill_positions as bp
+    by_org = defaultdict(list)
+    for p in rec['positions']:
+        by_org[bp.norm_name(p['organization']) or p['organization'].lower()].append(p)
+    # one row per organization however its name was spelled on each filing; the most used spelling leads
+    spellings = {k: Counter(p['organization'] for p in v) for k, v in by_org.items()}
+    names = {k: c.most_common(1)[0][0] for k, c in spellings.items()}
+    lookups = rec.get('organizations', {})
     rows = []
     for key in sorted(by_org, key=lambda k: names[k].lower()):
         items = by_org[key]
@@ -94,10 +99,12 @@ def org_rows(rec):
             f'{" (" + nat.esc(p["position_dates"]) + ")" if p.get("position_dates") else ""}'
             f'{"; lobbyist " + nat.esc(", ".join(sorted({l.get("firm") or l.get("name") or "" for l in p.get("lobbyists", [])} - {""}))) if p.get("lobbyists") else ""}'
             f'. {link(p.get("source"), "Filing")}</li>' for p in sorted(items, key=lambda p: (p['bill'], p['position'])))
-        org = lookups.get(bp.norm_name(names[key]))
+        org = lookups.get(key)
         people = ' '.join(x['name'] for x in (org or {}).get('people', []))
-        find = ' '.join([names[key], summary, people, ' '.join(p['bill'] for p in items)]).lower()
-        rows.append(f'<tr data-find="{nat.esc(find)}"><th scope="row">{nat.esc(names[key])}</th><td>{nat.esc(summary)}</td>'
+        others = sorted(set(spellings[key]) - {names[key]})
+        also = f'<br><span class="p-also">Also filed as {nat.esc("; ".join(others))}</span>' if others else ''
+        find = ' '.join([names[key], *others, summary, people, ' '.join(p['bill'] for p in items)]).lower()
+        rows.append(f'<tr data-find="{nat.esc(find)}"><th scope="row">{nat.esc(names[key])}{also}</th><td>{nat.esc(summary)}</td>'
                     f'<td><details><summary>{len(items)} filed</summary><ul>{lines}</ul></details></td><td>{officers_html(org)}</td></tr>')
     return rows
 
@@ -147,7 +154,7 @@ def hub_body(data, names):
         f'<td>{len({p["organization"].lower() for p in r["positions"]}):,}</td><td>{len(r["positions"]):,}</td>'
         f'<td>{long_date(r["checked_on"])}</td></tr>' for c, r in sorted(data.items(), key=lambda kv: names[kv[0]]))
     filings = sum(len(r['positions']) for r in data.values())
-    orgs = sum(len({p['organization'].lower() for p in r['positions']}) for r in data.values())
+    orgs = sum(org_count(r) for r in data.values())
     return ('<p class="crumbs"><a href="index.html">Home</a> › Positions on cannabis bills</p>'
             '<h1>Who took a position on cannabis bills, state by state</h1>'
             '<p>Companies and organizations that registered support, opposition, amendments or monitoring on cannabis bills, '

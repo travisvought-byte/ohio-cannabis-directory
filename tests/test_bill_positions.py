@@ -71,6 +71,12 @@ class Puller(unittest.TestCase):
         self.assertEqual(bp.tx_session('89th Legislature 2nd Special Session'), '892')
         self.assertEqual(bp.tx_session('89th Legislature Regular Session'), '89R')
 
+    def test_match_name(self):
+        self.assertEqual(bp.match_name('COLO MINING ASSN'), bp.match_name('Colorado Mining Association'))
+        self.assertEqual(bp.match_name('Colorado Psychiatric Society (CPS)'), bp.match_name('Colorado Psychiatric Society'))
+        self.assertEqual(bp.match_name('Dylan Consulting dba Good Chemistry'), 'dylan consulting')
+        self.assertNotEqual(bp.match_name('Colorado Counties'), bp.match_name('Colorado Municipal League'))
+
     def test_990(self):
         got = bp.officers_from_990(XML)
         self.assertEqual(got['form'], '990')

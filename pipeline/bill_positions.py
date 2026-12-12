@@ -44,7 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/bill-positions'
 VOTES = ROOT / 'data/state-votes'
-UA = 'the-reefer.com public-record directory (corrections: travis@vethomeguard.org)'
+UA = 'the-reefer.com public-record directory'
 TODAY = dt.date.today().isoformat()
 
 sys.path.insert(0, str(ROOT))
@@ -449,11 +449,23 @@ class IrsEfile:
 IRS = IrsEfile()
 
 
+ABBREV = {'colo': 'colorado', 'assn': 'association', 'assoc': 'association', 'asscociation': 'association',
+          'natl': 'national', 'intl': 'international', 'dept': 'department', 'ctr': 'center', 'svcs': 'services'}
+
+
+def match_name(name):
+    """A name as compared with the IRS's: no bracketed acronym, the legal name before any dba, common abbreviations spelled out."""
+    name = re.sub(r'\([^)]*\)', ' ', html.unescape(name or ''))
+    name = re.split(r'\b(?:dba|d/b/a|c/o)\b', name, flags=re.I)[0]
+    return ' '.join(ABBREV.get(w, w) for w in norm_name(name).split())
+
+
 def find_nonprofit(name, state):
-    want = norm_name(name)
+    want = match_name(name)
     if not want:
         return None
-    for q in (f'"{name}"', name):
+    clean = re.sub(r'\s+', ' ', re.split(r'\b(?:dba|d/b/a|c/o)\b', re.sub(r'\([^)]*\)', ' ', name), flags=re.I)[0]).strip()
+    for q in dict.fromkeys((f'"{clean}"', clean, want)):
         try:
             data = json.loads(fetch(PP_SEARCH.format(q=urllib.parse.quote(q), st=state)))
         except RuntimeError as e:
@@ -461,7 +473,7 @@ def find_nonprofit(name, state):
                 continue
             raise
         for org in data.get('organizations', []):
-            if norm_name(org.get('name')) == want and (org.get('state') or '').upper() == state:
+            if match_name(org.get('name')) == want and (org.get('state') or '').upper() == state:
                 return org
     return None
 
