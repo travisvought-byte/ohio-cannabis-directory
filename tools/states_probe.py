@@ -6,21 +6,11 @@ import urllib.request
 
 UA = {'User-Agent': 'the-reefer.com public-record directory', 'Accept': 'application/json, text/html, */*'}
 URLS = [
-    'https://apps.azleg.gov/robots.txt',
-    'https://www.azleg.gov/robots.txt',
-    'https://apps.azleg.gov/api/Session/',
-    'https://apps.azleg.gov/api/Bill/?billNumber=HB2010&sessionId=125&legislativeBody=H',
-    'https://apps.azleg.gov/api/Member/?sessionId=125&legislativeBody=H',
-    'https://apps.azleg.gov/api/DocType/?billStatusId=0',
-    'https://pub.njleg.gov/robots.txt',
-    'https://www.njleg.gov/robots.txt',
+    'https://pub.njleg.gov/',
+    'https://pub.njleg.gov/votes/_Readme.txt',
+    'https://pub.njleg.gov/votes/_CommRdme.txt',
     'https://pub.njleg.gov/votes/',
-    'https://pub.njleg.gov/votes/_READ_ME.txt',
-    'https://pub.njleg.gov/votes/2024/',
-    'https://pub.njleg.gov/bill_tracking/',
-    'https://www.njleg.gov/legislative-downloads?downloadType=Votes',
-    'https://nyassembly.gov/robots.txt',
-    'https://nyassembly.gov/leg/?default_fld=&bn=S00854&term=2021&Votes=Y',
+    'https://nyassembly.gov/leg/?default_fld=&bn=S00854&term=2021&Floor%26nbspVotes=Y',
 ]
 for u in URLS:
     try:
@@ -39,10 +29,13 @@ for u in URLS:
             except ValueError:
                 t = raw.decode('utf-8', 'replace')
                 links = sorted(set(re.findall(r'(?:href|src)="([^"]+)"', t)))
-                print(t[:600])
+                print(t[:600] if 'njleg' not in u else t[:20000])
                 print('LINKS', [l for l in links if any(k in l.lower() for k in ('vote', 'download', '.zip', '.txt', '.csv', 'api', '.js'))][:60])
                 i = t.find('Votes')
-                if 'nyassembly' in u and i >= 0:
+                if 'nyassembly' in u:
+                    i = t.find('Floor Votes', t.find('Floor&nbspVotes') + 50)
+                    print('NYBODY', re.sub(r'<[^>]+>', ' ', re.sub(r'\s+', ' ', t[t.find('<body'):]))[:6000])
+                if False:
                     print('VOTES@', re.sub(r'\s+', ' ', t[i:i + 4000]))
     except Exception as e:  # noqa: BLE001
         print(f'== {u} failed: {e}')
