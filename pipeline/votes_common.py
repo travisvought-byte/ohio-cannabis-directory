@@ -53,6 +53,7 @@ class Fetcher:
 
     def __init__(self, delay=1.0, timeout=90):
         self.delay, self.timeout, self.log, self._robots, self._last = delay, timeout, [], {}, {}
+        self.host_delay = {}  # hosts that answered 429 get a longer wait
 
     def allowed(self, url):
         p = urlsplit(url)
@@ -77,7 +78,7 @@ class Fetcher:
             self.log.append({'url': url, 'tried_on': date.today().isoformat(), 'result': 'skipped: robots.txt disallows'})
             raise PermissionError(f'robots.txt disallows {url}')
         host = urlsplit(url).netloc
-        wait = max(self.delay, self._robots.get(f'{urlsplit(url).scheme}://{host}', (None, None))[1] or 0)
+        wait = max(self.delay, self.host_delay.get(host, 0), self._robots.get(f'{urlsplit(url).scheme}://{host}', (None, None))[1] or 0)
         since = time.time() - self._last.get(host, 0)
         if since < wait:
             time.sleep(wait - since)
@@ -98,6 +99,14 @@ class Fetcher:
                 self._last[host] = time.time()
                 if e.code in (403, 404, 410, 401):
                     break
+                if e.code == 429:  # asked to slow down: wait as long as the site says (or a minute), and slow later requests
+                    try:
+                        wait = min(int(e.headers.get('Retry-After') or 60), 300)
+                    except ValueError:
+                        wait = 60
+                    self.host_delay[host] = min(max(self.host_delay.get(host, self.delay), self.delay, 0.5) * 2, 30)
+                    time.sleep(wait)
+                    continue
                 time.sleep(5 * (attempt + 1))
             except Exception as e:  # noqa: BLE001
                 err = e
