@@ -48,6 +48,9 @@ for line in open('tools/debug_urls.txt'):
             flat = journal_flat(text)
             for n, (lead, votes, tally, problem) in enumerate(journal_votes(pdf_text(raw)), 1):
                 print('VOTE', n, problem, tally, len(votes), lead[-120:])
+                if problem and n < 3:
+                    lt = pdf_text(raw); ms = list(__import__('re').finditer(r'by\s+the\s+following\s+vote\s*:', lt))
+                    print('LAYOUT>>'); print(lt[ms[n-1].end():ms[n-1].end()+1400])
                 if False:
                     i = flat.find(lead[-60:].replace(' by the following vote', ''))
                     print('FLAT>>', flat[i:i+1600])
