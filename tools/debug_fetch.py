@@ -23,7 +23,9 @@ for line in open('tools/debug_urls.txt'):
     if 'robots' in url:
         print(txt[:3000]); continue
     body = re.sub(r'(?s)<script.*?</script>|<style.*?</style>', ' ', txt)
-    print('TEXT>>', re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', body))[:HEAD])
+    flat = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', body))
+    m = re.search(os.environ.get('START', r'(?!x)x'), flat)
+    print('TEXT>>', flat[m.start() if m else 0:][:HEAD])
     hrefs = sorted(set(re.findall(r'href="([^"#]+)"', txt)))
     keep = [h for h in hrefs if re.search(os.environ.get('HREF_RE', r'(?i)vote|journal|roll|bill'), h)]
-    print('HREFS>>', len(hrefs), keep[:60])
+    print('HREFS>>', len(hrefs), keep[:80])
