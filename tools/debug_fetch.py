@@ -41,6 +41,20 @@ for line in open('tools/debug_urls.txt'):
                     if shown >= 1:
                         break
             continue
+        if raw[:4] == b'%PDF' and os.environ.get('MOJ'):
+            from pipeline.mo_votes import pdf_text, journal_flat, journal_votes, journal_date
+            text = pdf_text(raw, layout=False)
+            print('date', journal_date(text))
+            flat = journal_flat(text)
+            for n, (lead, votes, tally, problem) in enumerate(journal_votes(flat), 1):
+                print('VOTE', n, problem, tally, lead[-200:])
+                if problem:
+                    i = flat.find(lead[-60:].replace(' by the following vote', ''))
+                    print('FLAT>>', flat[i:i+1600])
+                    j = text.find('passed by the following vote')
+            for m in __import__('re').finditer(r'following vote', text):
+                print('RAW>>', repr(text[m.start():m.start()+900])); break
+            continue
         if raw[:4] == b'%PDF':
             with tempfile.NamedTemporaryFile(suffix='.pdf') as t:
                 t.write(raw); t.flush()
