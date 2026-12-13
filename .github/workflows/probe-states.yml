@@ -1,0 +1,25 @@
+name: Probe more legislatures' public data (temporary)
+
+# Temporary and read-only: prints the layout of state legislatures' own public vote pages and files, to write more
+# no-key roll-call pullers. Removed once the pullers exist.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/states_probe.py'
+      - '.github/workflows/probe-states.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/states_probe.py
