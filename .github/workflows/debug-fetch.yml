@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {HEAD: "3000", RAW: "journal_list|bill.php", RAWAT: "Senate|journals/", RAWN: "6000", HREF_RE: "journal|pdf|ls=|biennium"}
+        env: {HEAD: "300", RAW: "bill.php", RAWAT: "34-33|vote:|Third Reading", RAWN: "5000", HREF_RE: "journals/|ls=|biennium|session"}
