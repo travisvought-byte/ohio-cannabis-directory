@@ -23,10 +23,12 @@ for line in open('tools/debug_urls.txt'):
             names = z.namelist()
             print('zip entries', len(names), names[:3], names[-25:])
 
+            import collections
+            print('patterns', collections.Counter(_re.sub(r'[0-9]+','#',n) for n in names).most_common(30))
             shown = 0
             for n in names:
                 data = z.read(n)
-                if _re.search(r'-(HB|SB)[0-9]+[.]xml$', n) and _re.search(rb'(?i)marijuana|cannabis', data) and b'RollCall' in data:
+                if _re.search(rb'(?i)marijuana', data) and _re.search(rb'<BillNumber>|<Bill>', data):
                     print('==== ', n, len(data)); print(data[:12000].decode('utf-8', 'replace'))
                     shown += 1
                     if shown >= 1:
