@@ -25,7 +25,13 @@ for line in open('tools/debug_urls.txt'):
 
             import collections
             print('patterns', collections.Counter(_re.sub(r'[0-9]+','#',n) for n in names).most_common(30))
-            shown = 0
+            hb = [n for n in names if _re.search(r'-HB[0-9]+[.]xml$', n)]
+            big = max(hb, key=lambda n: z.getinfo(n).file_size)
+            d = z.read(big)
+            print('biggest', big, len(d), collections.Counter(_re.findall(rb'<([A-Za-z]+)[ >]', d)).most_common(60))
+            i = d.find(b'RollCall'); print(d[max(0,i-1500):i+2500].decode('utf-8','replace'))
+            print('mj', [(n, z.getinfo(n).file_size) for n in hb if _re.search(rb'(?i)marijuana|cannabis', z.read(n))][:40])
+            shown = 9
             for n in names:
                 data = z.read(n)
                 if _re.search(r'-HB[0-9]+[.]xml$', n) and _re.search(rb'(?i)marijuana', data) and len(data) > 30000:
