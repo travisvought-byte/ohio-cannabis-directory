@@ -323,7 +323,6 @@ def journal_date(text):
 
 RUNNING_HEAD = re.compile(r'(?i)^\s*(\d+\s+)?journal of the senate(\s+\d+)?\s*$|'
                           r'^\s*(\d+\s+)?[a-z]+(?:-[a-z]+)*\s+day\s*[—–-]+\s*[a-z]+day,\s+[a-z]+\s+\d{1,2},\s+\d{4}(\s+\d+)?\s*$')
-SECTION = re.compile(r'\s*(YEAS|NAYS|Absent with leave|Absent|Present|PRESENT)\s*—\s*Senators?\s*(?:—\s*None\b|([^—]+?)\s*—\s*(\d+))')
 SENTENCE_END = re.compile(r'(?<!No)(?<!Nos)(?<!RSMo)\.\s+(?=[A-Z])')
 
 
@@ -336,38 +335,65 @@ def journal_flat(text):
     return re.sub(r'\s+', ' ', flat)
 
 
-def senate_names(text):
-    out = []
-    for tok in text.split():
-        if out and re.fullmatch(r'\(\d+\)', tok):
-            out[-1] += ' ' + tok
+HEAD_LINE = re.compile(r'^\s*(YEAS|NAYS|Absent with leave|Absent|Present|PRESENT)\s*[—–-]+\s*Senators?\b\s*(.*)$')
+COUNT_END = re.compile(r'\s*[—–-]+\s*(\d+|None)\s*$')
+FOLLOWING_VOTE = re.compile(r'by\s+the\s+following\s+vote\s*:', re.I)
+
+
+def _block_names(chunk):
+    """Names on one line of a vote list: the journal sets them in columns two or more spaces apart."""
+    # a long name such as "Brown (26th Dist.)" can fill its column and leave one space before the next
+    return [n.strip() for n in re.split(r'\s{2,}|\t|(?<=\))\s+', chunk.strip()) if n.strip()]
+
+
+def vote_block(lines):
+    """(votes, tally, problem) from the layout lines that follow 'by the following vote:'."""
+    votes, tally, problem, label, names = [], {}, None, None, []
+
+    def close(count):
+        nonlocal problem, label, names
+        code = SENATE_CODES[label]
+        n = 0 if count == 'None' else int(count)
+        if len(names) != n:
+            problem = problem or f'{label}: printed {n}, read {len(names)}'
+        tally[label.lower().replace(' ', '_')] = n
+        votes.extend((x, code) for x in names)
+        label, names = None, []
+
+    for ln in lines:
+        if not ln.strip() or RUNNING_HEAD.match(ln) or re.fullmatch(r'\s*\d+\s*', ln):
+            continue
+        h = HEAD_LINE.match(ln)
+        if h:
+            if label:
+                problem = problem or f'{label.upper()}: no count printed'
+                close(len(names))
+            label, rest = h[1].upper(), h[2]
+        elif label:
+            rest = ln
         else:
-            out.append(tok)
-    return out
+            break  # the list is over ("Vacancies—None", or the next sentence)
+        c = COUNT_END.search(rest)
+        names += _block_names(rest[:c.start()] if c else rest)
+        if c:
+            close(c[1])
+    if label:
+        problem = problem or f'{label}: list ran off the page'
+    return votes, tally, problem
 
 
-def journal_votes(flat):
-    """[(lead sentence, votes, tally, problem)] for every 'by the following vote:' block of a journal's flat text."""
+def journal_votes(text):
+    """[(lead sentence, votes, tally, problem)] for every 'by the following vote:' block of a journal's layout text."""
     out, prev = [], 0
-    for m in re.finditer(r'by the following vote\s*:', flat, re.I):
-        window = flat[max(prev, m.start() - 700):m.start()]
+    for m in FOLLOWING_VOTE.finditer(text):
+        window = journal_flat(text[max(prev, m.start() - 1500):m.start()])
         ends = list(SENTENCE_END.finditer(window))
         lead = (window[ends[-1].end():] if ends else window).strip() + ' by the following vote'
-        pos, votes, tally, problem = m.end(), [], {}, None
-        while True:
-            s = SECTION.match(flat, pos)
-            if not s:
-                break
-            label = s[1].upper()
-            code = SENATE_CODES[label]
-            names = senate_names(s[2]) if s[2] else []
-            count = int(s[3]) if s[3] else 0
-            if len(names) != count:
-                problem = f'{label}: printed {count}, read {len(names)}'
-            tally[label.lower().replace(' ', '_')] = count
-            votes += [(n, code) for n in names]
-            pos = s.end()
-        prev = pos
+        after = text[m.end():]
+        first, _, rest = after.partition('\n')
+        lines = ([first] if first.strip() else []) + rest.splitlines()[:120]
+        votes, tally, problem = vote_block(lines)
+        prev = m.end()
         if 'YEAS' not in {k.upper() for k in tally}:
             problem = problem or 'no YEAS list after "by the following vote"'
         out.append((lead, votes, tally, problem))
@@ -380,8 +406,9 @@ def names_bill(sentence, bill):
 
 
 def senate_person(name):
-    m = re.fullmatch(r'(.+?)\s+\((\d+)\)', name)
+    m = re.fullmatch(r'(.+?)\s+\((\d+)(?:st|nd|rd|th)?(?:\s+Dist\.?)?\)', name)
     last, district = (m[1], m[2]) if m else (name, None)
+    name = f'{last} ({district})' if district else name
     return f'S-{slug(name)}', {'name': name, 'last_name': last, 'party': None, 'district': district, 'role': 'Sen'}
 
 
@@ -395,9 +422,10 @@ class Journals:
         url = JOURNAL.format(yy=year % 100, day=day)
         if url not in self.dates:
             try:
-                text = pdf_text(self.f.get(url), layout=False)
-                self.texts[url] = text
-                self.dates[url] = journal_date(text)
+                raw = self.f.get(url)
+                # the vote lists are set in columns, which only the layout text keeps in rows
+                self.texts[url] = pdf_text(raw)
+                self.dates[url] = journal_date(pdf_text(raw, layout=False)) or journal_date(self.texts[url])
             except Exception as e:  # noqa: BLE001
                 print(f'MO Senate journal {url}: {e}')
                 self.dates[url] = None
@@ -408,10 +436,15 @@ class Journals:
         while lo <= hi and not self.deadline.over():
             mid = (lo + hi) // 2
             url, d = self.fetch(year, mid)
+            probe = mid
+            # a missing journal (a gap in the numbering) is not the end of the session: look a day or two on
+            while d is None and probe < min(hi, mid + 2):
+                probe += 1
+                url, d = self.fetch(year, probe)
             if d is None or d > when:
                 hi = mid - 1
             elif d < when:
-                lo = mid + 1
+                lo = probe + 1
             else:
                 return url, self.texts.get(url)
         return None, None
@@ -465,7 +498,7 @@ def senate_worker(tasks, f, deadline, out):
             f.log.append({'url': f"{SENATE}{t['year'] % 100:02d}info/pdf-jrnl/", 'tried_on': date.today().isoformat(),
                           'result': f"no Senate journal found for {t['date']} ({t['bill']['bill']})"})
             continue
-        for n, (lead, names, tally, problem) in enumerate(journal_votes(journal_flat(text)), 1):
+        for n, (lead, names, tally, problem) in enumerate(journal_votes(text), 1):
             if not names_bill(lead, t['bill']['bill']) or (url, n) in done:
                 continue
             done.add((url, n))

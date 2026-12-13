@@ -163,7 +163,7 @@ class TestHouse(unittest.TestCase):
 class TestSenate(unittest.TestCase):
     def test_journal(self):
         self.assertEqual(mo.journal_date(JOURNAL), '2017-04-10')
-        blocks = mo.journal_votes(mo.journal_flat(JOURNAL))
+        blocks = mo.journal_votes(JOURNAL)
         self.assertEqual(len(blocks), 2)
         lead, names, tally, problem = blocks[0]
         self.assertIsNone(problem)
@@ -179,6 +179,57 @@ class TestSenate(unittest.TestCase):
         self.assertEqual(len(votes), 9)
         key, p = mo.senate_person('Brown (26)')
         self.assertEqual((key, p['district'], p['last_name']), ('S-brown-26', '26', 'Brown'))
+
+
+COLUMNS = """    On motion of Senator Gregory (15), SS for HCS for HB 2641, as amended, was read the 3rd time and
+passed by the following vote:
+     YEAS—Senators
+Bean             Beck               Black              Brattin
+Fitzwater        Gregory (15)       Gregory (21)       Thompson Rehder
+                           Forty-Second Day - Tuesday, March 31, 2026                          831
+
+Brown (16th Dist.) Williams—10
+
+    NAYS—Senators
+Brown (26)     Coleman—2
+
+    Absent—Senators—None
+
+    Absent with leave—Senator Roberts—1
+
+    Vacancies—None
+
+    The President declared the bill passed.
+"""
+
+
+class TestSenateColumns(unittest.TestCase):
+    """The journal sets vote lists in rows of columns; the plain text reads them down each column."""
+
+    def test_columns(self):
+        (lead, names, tally, problem), = mo.journal_votes(COLUMNS)
+        self.assertIsNone(problem)
+        self.assertTrue(mo.names_bill(lead, 'HB 2641'))
+        self.assertEqual(tally, {'yeas': 10, 'nays': 2, 'absent': 0, 'absent_with_leave': 1})
+        votes = dict(names)
+        self.assertEqual(votes['Thompson Rehder'], 'Yea')
+        self.assertEqual(votes['Roberts'], 'Excused')
+        self.assertEqual(mo.senate_person('Brown (16th Dist.)')[0], mo.senate_person('Brown (16)')[0])
+
+    def test_count_mismatch(self):
+        (_, _, _, problem), = mo.journal_votes(COLUMNS.replace('Williams—10', 'Williams—11'))
+        self.assertEqual(problem, 'YEAS: printed 11, read 10')
+
+    def test_gap_in_numbering(self):
+        dates = {1: '2026-01-07', 2: '2026-01-08', 3: None, 4: '2026-01-12', 5: '2026-01-13'}
+
+        class J(mo.Journals):
+            def fetch(self, year, day):
+                return f'DAY{day}', dates.get(day)
+
+        j = J(None, mo.Deadline(5))
+        self.assertEqual(j.find(2026, '2026-01-12', hi=5)[0], 'DAY4')
+        self.assertEqual(j.find(2026, '2026-01-07', hi=5)[0], 'DAY1')
 
 
 class TestRecord(unittest.TestCase):
@@ -202,7 +253,7 @@ class TestRecord(unittest.TestCase):
             mo.house_worker([task], F(), mo.Deadline(5), out)
         finally:
             mo.pdf_text = real
-        lead, names, tally, _ = mo.journal_votes(mo.journal_flat(JOURNAL))[0]
+        lead, names, tally, _ = mo.journal_votes(JOURNAL)[0]
         votes = []
         for n, v in names:
             k, p = mo.senate_person(n)
