@@ -34,6 +34,12 @@ class TestDetails(unittest.TestCase):
         self.assertIn('b=House&f=HF0100&ssn=0&y=2023', rolls[0]['bill_link'])
         self.assertEqual(people['H93-anderson-p-e']['last_name'], 'Anderson')
 
+    def test_refuse_to_adopt_is_not_passage(self):
+        page = self.page.replace('CALENDAR FOR THE DAY<br>Passage, as amended',
+                                 'CONFERENCE COMMITTEE REPORT<br>West motion Refuse to Adopt', 1)
+        rolls = mn.rolls_for(300, 'S', 2023, 2024, 'HF0100', {}, page, {}, 'u')
+        self.assertFalse(rolls[1]['passage'])
+
     def test_mismatch_skipped(self):
         page = self.page.replace('>130<', '>131<', 1)
         rolls = mn.rolls_for(300, 'S', 2023, 2024, 'HF0100', {}, page, {}, 'u')

@@ -41,6 +41,7 @@ on:
       - 'pipeline/md_votes.py'
       - 'pipeline/mo_votes.py'
       - 'pipeline/mn_votes.py'
+      - 'pipeline/mi_votes.py'
       - 'pipeline/nm_votes.py'
       - '.github/workflows/open-state-votes.yml'
   workflow_dispatch:
@@ -68,7 +69,7 @@ jobs:
         env:
           WANT: ${{ github.event.inputs.states }}
         run: |
-          all="ar co de fl ia id ks ky la ma md mn mo ms mt nc nd ne nh nm nv ny pa ri sd va wv"
+          all="ar co de fl ia id ks ky la ma md mi mn mo ms mt nc nd ne nh nm nv ny pa ri sd va wv"
           want="${WANT:-all}"
           [ "$want" = all ] && want="$all"
           out=""

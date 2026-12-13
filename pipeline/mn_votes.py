@@ -21,7 +21,7 @@ import json
 import re
 from datetime import date
 
-from pipeline.votes_common import CANNABIS, FROM_YEAR, Fetcher, build_record, is_passage, slug, write
+from pipeline.votes_common import CANNABIS, FROM_YEAR, Fetcher, build_record, slug, write
 
 STATE = 'MN'
 BASE = 'https://www.house.mn.gov'
@@ -120,7 +120,8 @@ def rolls_for(key, sname, y1, y2, bill, info, page, people, source_url):
                                    'role': 'Rep'})
             votes.append((pk, vt))
         motion = motion_of(rc)
-        passage = not rc['amendment'] and is_passage(' '.join(rc['action']))
+        last = rc['action'][-1] if rc['action'] else ''
+        passage = not rc['amendment'] and bool(re.match(r'(?i)(re)?passage\b', last.strip()))
         out.append({'session_name': sname, 'year_start': y1, 'year_end': y2, 'bill': label,
                     'title': info.get('ShortDescription') or '', 'bill_link': link, 'date': rc['date'], 'chamber': 'H',
                     'committee': None, 'motion': motion, 'source': source_url, 'votes': votes, 'passage': passage,
