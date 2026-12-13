@@ -1,0 +1,210 @@
+"""Fills a lawmaker's party (and district, when blank) on a state votes file from the Open States people dataset.
+
+Many legislatures print roll calls with surnames only, so the vote pullers leave party blank. Open States keeps a
+public-domain (CC0) record of every current and past legislator by state, compiled from the legislatures' own member
+rosters: github.com/openstates/people, files data/<state>/legislature/*.yml and data/<state>/retired/*.yml. It is a
+secondary source, and the page says so.
+
+A lawmaker gets a party only when exactly one Open States person in that state:
+  - held a seat in the same chamber during the years the lawmaker cast the votes on file,
+  - has the same surname (accents, spaces, hyphens and apostrophes ignored), and
+  - agrees with every other detail the roll call gives: district, first name or initials.
+Anyone with no match or more than one is left blank. Nothing is guessed.
+
+Usage: python -m pipeline.party_fill --people <path to openstates people 'data' folder> data/state-votes/XX.json ...
+"""
+import argparse
+import json
+import re
+import unicodedata
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+SOURCE = {'name': 'Open States people dataset (secondary source, compiled from the legislatures’ own member rosters)',
+          'url': 'https://github.com/openstates/people', 'license': 'CC0 1.0',
+          'license_url': 'https://creativecommons.org/publicdomain/zero/1.0/'}
+PARTY = {'democratic': 'D', 'democrat': 'D', 'republican': 'R', 'independent': 'I', 'green': 'G', 'libertarian': 'L',
+         'nonpartisan': 'N'}
+UPPER = {'sen', 'senator', 'senate'}
+LOWER = {'rep', 'representative', 'del', 'delegate', 'assembly member', 'assemblymember', 'house', 'assembly'}
+SKIP_STATES = {'NE'}  # one nonpartisan chamber
+
+
+def norm(text):
+    t = unicodedata.normalize('NFKD', text or '').encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z]', '', t)
+
+
+def year(d):
+    m = re.match(r'(\d{4})', str(d or ''))
+    return int(m[1]) if m else None
+
+
+def chamber(role):
+    r = (role or '').strip().lower().rstrip('.')
+    return 'upper' if r in UPPER else 'lower' if r in LOWER else None
+
+
+def load_people(folder, state):
+    """Open States people of one state: [{'name', 'family', 'given', 'others', 'roles', 'party', 'id'}]."""
+    out = []
+    base = Path(folder) / state.lower()
+    for sub in ('legislature', 'retired'):
+        for f in sorted((base / sub).glob('*.yml')):
+            try:
+                y = yaml.safe_load(f.read_text(encoding='utf-8')) or {}
+            except Exception:  # noqa: BLE001
+                continue
+            out.append({'id': y.get('id'), 'name': y.get('name') or '', 'family': y.get('family_name') or '',
+                        'given': y.get('given_name') or '',
+                        'others': [o.get('name', '') for o in y.get('other_names') or [] if isinstance(o, dict)],
+                        'roles': [r for r in y.get('roles') or [] if isinstance(r, dict)],
+                        'party': [p for p in y.get('party') or [] if isinstance(p, dict)]})
+    return out
+
+
+def surnames(p):
+    names = {norm(p['family'])} if p['family'] else set()
+    for full in [p['name']] + p['others']:
+        parts = full.replace(',', ' ').split()
+        # a surname may be one word or the last two or three ("Ortiz y Pino", "Van Schoiack")
+        for k in (1, 2, 3):
+            if len(parts) > k:
+                names.add(norm(' '.join(parts[-k:])))
+    return {n for n in names if n}
+
+
+def held(p, ch, lo, hi):
+    """Districts of the person's roles in that chamber that overlap the years lo..hi (None when no overlap)."""
+    hits = []
+    for r in p['roles']:
+        if r.get('type') != ch:
+            continue
+        start, end = year(r.get('start_date')) or 0, year(r.get('end_date')) or 9999
+        if start <= hi and end >= lo:
+            hits.append(str(r.get('district') or '').lstrip('0'))
+    return hits or None
+
+
+def party_at(p, lo, hi):
+    best = None
+    for e in p['party']:
+        start, end = year(e.get('start_date')) or 0, year(e.get('end_date')) or 9999
+        if start <= hi and end >= lo:
+            best = e  # the last listed overlapping entry is the latest
+    e = best or (p['party'][-1] if p['party'] else None)
+    return PARTY.get((e or {}).get('name', '').lower()) if e else None
+
+
+def hints(person, pid):
+    """(surname, first-name or initial hint, district) the roll call gives for one of our lawmakers."""
+    name = person.get('name') or ''
+    last = person.get('last_name')
+    first = None
+    m = re.match(r'^\s*([^,]+),\s*([A-Za-z])', name)  # 'Adams, D.M.'
+    if m:
+        last, first = m[1], m[2]
+    elif not last:
+        parts = re.sub(r'\(.*?\)', ' ', name).split()
+        if len(parts) >= 2:
+            last, first = parts[-1], parts[0][0]
+        elif parts:
+            last = parts[0]
+    last = re.sub(r'\(.*?\)', ' ', last or '').strip()
+    district = str(person.get('district') or '').lstrip('0') or None
+    if not district:
+        m = re.search(r'\((\d+)(?:st|nd|rd|th)?\)', name) or re.search(r'-(\d+)$', pid)
+        district = m[1].lstrip('0') if m else None
+    return last, (first or '').lower() or None, district
+
+
+def vote_years(rec):
+    years = {}
+    for rc in rec['roll_calls']:
+        y = year(rc.get('date'))
+        if not y:
+            continue
+        for v in rc.get('votes') or []:
+            years.setdefault(v.get('people_id'), set()).add(y)
+    return years
+
+
+def fill(rec, people):
+    """Fills party (and a blank district) in place; returns (filled, still blank, ambiguous)."""
+    years = vote_years(rec)
+    index = {}
+    for p in people:
+        for s in surnames(p):
+            index.setdefault(s, []).append(p)
+    filled = blank = ambiguous = 0
+    for pid, person in rec['people'].items():
+        if person.get('party'):
+            continue
+        ch = chamber(person.get('role'))
+        ys = years.get(pid) or ({year(person.get('source_session'))} - {None})
+        last, first, district = hints(person, pid)
+        if not ch or not ys or not last:
+            blank += 1
+            continue
+        lo, hi = min(ys), max(ys)
+        found = []
+        for p in index.get(norm(last), []):
+            seats = held(p, ch, lo, hi)
+            if seats is None:
+                continue
+            if district and any(seats) and district not in seats:
+                continue
+            if first and p['given'] and norm(p['given'])[:1] != first:
+                continue
+            found.append((p, seats))
+        uniq = {id(p): (p, s) for p, s in found}
+        if len(uniq) != 1:
+            ambiguous += len(uniq) > 1
+            blank += 1
+            continue
+        p, seats = next(iter(uniq.values()))
+        party = party_at(p, lo, hi)
+        if not party:
+            blank += 1
+            continue
+        person['party'] = party
+        person['party_source'] = {'dataset': 'openstates/people', 'person': p['id']}
+        if not person.get('district') and len(set(seats)) == 1 and seats[0]:
+            person['district'] = seats[0]
+        filled += 1
+    return filled, blank, ambiguous
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--people', required=True, help='the openstates/people data folder')
+    ap.add_argument('files', nargs='+')
+    a = ap.parse_args(argv)
+    for f in a.files:
+        path = Path(f)
+        rec = json.loads(path.read_text(encoding='utf-8'))
+        st = (rec.get('state') or path.stem).upper()
+        if st in SKIP_STATES:
+            continue
+        missing = sum(1 for p in rec['people'].values() if not p.get('party'))
+        if not missing:
+            continue
+        people = load_people(a.people, st)
+        if not people:
+            print(f'{st}: no Open States people found')
+            continue
+        filled, blank, ambiguous = fill(rec, people)
+        if filled:
+            rec['party_source'] = dict(SOURCE, read_on=date.today().isoformat(), filled=filled, still_blank=blank,
+                                       note='Party, and district where the roll call gave none, come from this dataset '
+                                            'only when exactly one legislator of that state held a seat in the same '
+                                            'chamber in the years of the votes, with the same surname and no conflicting '
+                                            'district or first initial. Anyone else is left blank.')
+            path.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        print(f'{st}: party filled for {filled} of {missing}; {blank} still blank ({ambiguous} with more than one match)')
+
+
+if __name__ == '__main__':
+    main()

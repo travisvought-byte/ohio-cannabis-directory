@@ -191,7 +191,17 @@ def sources_section(rec, name):
             f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["name"])}</a> bulk datasets'
             + (f', <a href="{esc(s["license_url"])}" target="_blank" rel="noopener">{esc(s["license"])}</a>' if s.get('license') else '')
             + f', retrieved {long_or(rec["checked_on"])}. '
-            f'{esc(s.get("note", ""))}<ul>{sess}</ul></li></ol>')
+            f'{esc(s.get("note", ""))}<ul>{sess}</ul></li>' + party_source(rec) + '</ol>')
+
+
+def party_source(rec):
+    ps = rec.get('party_source')
+    if not ps:
+        return ''
+    return (f'<li>Party: <a href="{esc(ps["url"])}" target="_blank" rel="noopener">{esc(ps["name"])}</a>, '
+            f'<a href="{esc(ps["license_url"])}" target="_blank" rel="noopener">{esc(ps["license"])}</a>, read '
+            f'{long_or(ps.get("read_on"))}. {esc(ps.get("note", ""))} Filled for {ps.get("filled", 0):,} lawmakers; '
+            f'{ps.get("still_blank", 0):,} left blank.</li>')
 
 
 def related(code, name):

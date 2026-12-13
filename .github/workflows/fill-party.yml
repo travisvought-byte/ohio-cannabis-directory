@@ -1,0 +1,60 @@
+name: Fill lawmakers' party from Open States people
+
+# Fills party on the published state votes files where the legislature prints none (see pipeline/party_fill.py).
+# The vote pulls do the same for each state they refresh; this runs it over every file at once.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/party_fill.py'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: open-state-votes
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Open States people
+        run: curl -sSfL --retry 3 https://github.com/openstates/people/archive/refs/heads/main.tar.gz | tar -xz -C /tmp && ls -d /tmp/people-main/data
+      - name: Fill, rebuild, check and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          refresh() {
+            python -m pipeline.party_fill --people /tmp/people-main/data data/state-votes/*.json
+            python build_national.py && python build_lawmakers.py && python tests/check_data.py
+            git add data/state-votes national lawmakers.html
+          }
+          git config user.name 'the-reefer votes pipeline'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          refresh
+          python -m unittest discover -s tests -p 'test_*.py'
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          msg="Cannabis votes: party from the Open States people dataset where roll calls print none (${{ github.event_name }})"
+          git commit -m "$msg"
+          for try in 1 2 3 4; do
+            git push origin HEAD:main && break
+            [ "$try" = 4 ] && exit 1
+            sleep $((try * 15))
+            git fetch origin main && git reset --hard origin/main
+            refresh
+            if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+            git commit -m "$msg"
+          done
+          gh workflow run pages.yml --ref main

@@ -1,0 +1,75 @@
+"""Party fill from the Open States people dataset (pipeline/party_fill.py). Fixture people are made up in the
+dataset's own YAML layout (github.com/openstates/people, data/<state>/legislature and retired). No network."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import pipeline.party_fill as pf  # noqa: E402
+import vote_pages  # noqa: E402
+
+PEOPLE = ROOT / 'tests' / 'fixtures' / 'openstates' / 'people'
+
+
+def record():
+    people = {
+        'FL-H-abruzzo': {'name': 'Abruzzo', 'last_name': 'Abruzzo', 'role': 'Rep', 'party': None, 'district': '81'},
+        'FL-H-albritton': {'name': 'Albritton', 'last_name': 'Albritton', 'role': 'Rep', 'party': None, 'district': None},
+        'FL-S-albritton': {'name': 'Albritton', 'last_name': 'Albritton', 'role': 'Sen', 'party': None, 'district': None},
+        'FL-H-smith': {'name': 'Smith', 'last_name': 'Smith', 'role': 'Rep', 'party': None, 'district': None},
+        'FL-H-smith-20': {'name': 'Smith', 'last_name': 'Smith', 'role': 'Rep', 'party': None, 'district': None},
+        'FL-H-amesty': {'name': 'Amesty', 'last_name': 'Amesty', 'role': 'Rep', 'party': None, 'district': '12'},
+        'FL-S-ortiz-y-pino': {'name': 'ORTIZ y PINO', 'last_name': 'ORTIZ y PINO', 'role': 'Sen', 'party': None, 'district': None},
+        'FL-H-known': {'name': 'Known', 'last_name': 'Known', 'role': 'Rep', 'party': 'R', 'district': '1'},
+    }
+    def rc(d, ids):
+        return {'date': d, 'votes': [{'people_id': i, 'vote_text': 'Yea'} for i in ids]}
+    return {'state': 'FL', 'people': people, 'roll_calls': [
+        rc('2017-03-01', ['FL-H-abruzzo', 'FL-H-albritton', 'FL-H-smith', 'FL-H-smith-20', 'FL-H-known']),
+        rc('2021-03-01', ['FL-S-albritton', 'FL-S-ortiz-y-pino']),
+        rc('2024-03-01', ['FL-H-amesty'])]}
+
+
+class TestFill(unittest.TestCase):
+    def test_fill(self):
+        rec = record()
+        people = pf.load_people(PEOPLE, 'FL')
+        self.assertEqual(len(people), 6)
+        filled, blank, ambiguous = pf.fill(rec, people)
+        p = rec['people']
+        self.assertEqual(p['FL-H-abruzzo']['party'], 'D')
+        self.assertEqual(p['FL-H-albritton']['party'], 'R')
+        self.assertEqual(p['FL-H-albritton']['district'], '56')  # blank district filled from the one seat held
+        self.assertEqual(p['FL-S-albritton']['district'], '26')
+        self.assertEqual(p['FL-S-ortiz-y-pino']['party'], 'D')  # multi-word surname, any case
+        self.assertIsNone(p['FL-H-smith']['party'])  # two Smiths in the House then: left blank
+        self.assertEqual(p['FL-H-smith-20']['party'], 'R')  # the district in the id settles it
+        self.assertIsNone(p['FL-H-amesty']['party'])  # printed district 12 conflicts with the one seat held (45)
+        self.assertEqual(p['FL-H-known']['party'], 'R')
+        self.assertEqual((filled, ambiguous), (5, 1))
+        self.assertEqual(p['FL-H-abruzzo']['party_source']['person'], 'ocd-person/aaaa-0002')
+
+    def test_hints(self):
+        self.assertEqual(pf.hints({'name': 'Adams, D.M.', 'last_name': 'Adams'}, 'VA-H-adams-dm'), ('Adams', 'd', None))
+        self.assertEqual(pf.hints({'name': 'Adrienne Benavidez', 'last_name': None}, 'CO-H-x'), ('Benavidez', 'a', None))
+        self.assertEqual(pf.hints({'name': 'Anderson (110th)', 'last_name': 'Anderson'}, 'MS-H-a'), ('Anderson', None, '110'))
+        self.assertEqual(pf.hints({'name': 'Adams(LaNier)', 'last_name': 'Adams(LaNier)'}, 'ID-H-a'), ('Adams', None, None))
+
+    def test_main_and_page(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / 'FL.json'
+            f.write_text(json.dumps(record()))
+            pf.main(['--people', str(PEOPLE), str(f)])
+            rec = json.loads(f.read_text())
+            self.assertEqual(rec['party_source']['filled'], 5)
+            html = pf.SOURCE['url'] in vote_pages.party_source(rec)
+            self.assertTrue(html)
+            self.assertEqual(vote_pages.party_source({}), '')
+
+
+if __name__ == '__main__':
+    unittest.main()
