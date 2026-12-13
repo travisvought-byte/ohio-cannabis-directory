@@ -28,7 +28,8 @@ for line in open('tools/debug_urls.txt'):
             shown = 0
             for n in names:
                 data = z.read(n)
-                if _re.search(rb'(?i)marijuana', data) and _re.search(rb'<BillNumber>|<Bill>', data):
+                if _re.search(r'-HB[0-9]+[.]xml$', n) and _re.search(rb'(?i)marijuana', data) and len(data) > 30000:
+                    print('tags', collections.Counter(_re.findall(rb'<([A-Za-z]+)[ >]', data)).most_common(60))
                     print('==== ', n, len(data)); print(data[:12000].decode('utf-8', 'replace'))
                     shown += 1
                     if shown >= 1:
