@@ -23,6 +23,7 @@ ROSTER = ROOT / 'data/world-roster.json'
 NL_SHOPS = ROOT / 'data/world-coffeeshops-nl.json'
 WHERE = ROOT / 'data/world-where-to-buy.json'
 STARTER = ROOT / 'data/world-starter.json'
+FACTS = ROOT / 'data/world-factsheets.json'
 LANDING = json.loads((ROOT / 'data/landing-pages.json').read_text(encoding='utf-8'))['national_pages']
 
 CSS = ('<style>.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}'
@@ -323,6 +324,36 @@ def starter_page(world, sources, code, st, licence):
     return nat.shell(title, desc, ''.join(body), st['page'], name, ld=ld)
 
 
+def load_facts():
+    return json.loads(FACTS.read_text(encoding='utf-8'))
+
+
+def facts_section(world, facts, code, name, cites):
+    """Key facts read from official sources only (a legislation site, ministry, regulator, court or police):
+    the law's name and date, then one row per field the source states. Fields no official source stated are left out."""
+    fs = facts['countries'].get(code)
+    if not fs:
+        return ''
+    labels = {f['id']: f['label'] for f in facts['fields']}
+    law = fs['law']
+    if law:
+        when = f' ({nat.long_date(law["date"])})' if law['date'] else ''
+        law_line = f'<p><strong>The law:</strong> {nat.esc(law["name"])}{when}. {nat.esc(law["citation"])}. {cites.mark(law["source_ids"])}</p>'
+    else:
+        law_line = ''
+    rows = []
+    for key, fact in fs['facts'].items():
+        status = f'{chip(world, fact["status"])} ' if fact.get('status') else ''
+        rows.append(f'<tr><th scope="row">{nat.esc(labels[key])}</th><td>{status}{nat.esc(fact["text"])} {cites.mark(fact["source_ids"])}</td></tr>')
+    return ('<style>.keyfacts th[scope=row]{width:11em;vertical-align:top;text-align:left}.keyfacts td{vertical-align:top}</style>'
+            f'<h2 id="key-facts">Key facts from official sources</h2>'
+            + law_line
+            + scroll_box(f'Key facts for {name}') + '<table class="keyfacts"><thead><tr><th scope="col">Topic</th><th scope="col">What the official source says</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+            f'<p class="muted">Each row is a plain-English summary of a government, legislation or regulator source, read on {nat.long_date(fs["reviewed_on"])}. '
+            'Topics not listed were not stated in an official source we have read yet; the answers below may cover them from other sources.</p>')
+
+
 def country_page(world, sources, code):
     c = world['countries'][code]
     cites = nat.Cites(sources)
@@ -342,6 +373,7 @@ def country_page(world, sources, code):
     where = load_where()['countries'].get(code)
     if where:
         body.append(where_section(where, cites, page_link=bool(where.get('page'))))
+    body.append(facts_section(world, load_facts(), code, c['name'], cites))
     # The answer cards are h3s; they sit under their own h2 so headings never skip a level (WCAG 1.3.1).
     body.append(f'<h2 id="the-law">The law in {nat.esc(in_sentence(c["name"]))}</h2>')
     for q in world['questions']:
@@ -602,6 +634,7 @@ def pages(perm, base_sources):
     sources.update({s['id']: s for s in load_where()['sources']})
     starter = load_starter()
     sources.update({s['id']: s for s in starter['sources']})
+    sources.update({s['id']: s for s in load_facts()['sources']})
     out = {'world.html': hub_page(world, sources), 'travel-warnings.html': warnings_page(world, perm, sources),
            'heritage.html': heritage_page(her, sources), 'learn.html': learn_page()}
     for code, c in world['countries'].items():

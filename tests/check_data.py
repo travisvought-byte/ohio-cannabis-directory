@@ -90,6 +90,8 @@ assert 'relationships.html' in (ROOT / 'sitemap.xml').read_text()
 assert 'compare.html' in (ROOT / 'sitemap.xml').read_text()
 from validate_comparison import validate as validate_comparison
 validate_comparison(json.loads((ROOT / 'data/state-comparison.json').read_text(encoding='utf-8')))
+from validate_world_factsheets import validate as validate_world_factsheets
+validate_world_factsheets(json.loads((ROOT / 'data/world-factsheets.json').read_text(encoding='utf-8')))
 from validate_permissions import validate as validate_permissions
 import permissions_page
 permissions = validate_permissions(json.loads((ROOT / 'data/state-permissions.json').read_text(encoding='utf-8')))
