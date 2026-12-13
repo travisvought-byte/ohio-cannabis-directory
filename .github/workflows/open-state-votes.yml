@@ -131,6 +131,11 @@ jobs:
             st=$(basename "$d" | sed 's/votes-//' | tr a-z A-Z)
             if [ -f "$d/$st.json" ]; then cp "$d/$st.json" /tmp/votes/; echo "$st: $(python -c "import json;r=json.load(open('$d/$st.json'));print(len(r.get('bills',[])),'bills',len(r.get('roll_calls',[])),'roll calls')")"; else echo "$st: no file"; fi
           done
+      - name: Open States people, for party where roll calls print none
+        run: |
+          curl -sSfL --retry 3 https://github.com/openstates/people/archive/refs/heads/main.tar.gz | tar -xz -C /tmp \
+            && ls -d /tmp/people-main/data \
+            || echo 'Open States people could not be read; party stays as the legislatures print it.'
       - name: Rebuild, check and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -138,6 +143,9 @@ jobs:
           ls /tmp/votes/*.json >/dev/null 2>&1 || { echo 'No state produced a file.'; exit 0; }
           refresh() {
             mkdir -p data/state-votes && cp /tmp/votes/*.json data/state-votes/
+            if [ -d /tmp/people-main/data ]; then
+              python -m pipeline.party_fill --people /tmp/people-main/data $(for f in /tmp/votes/*.json; do echo "data/state-votes/$(basename "$f")"; done)
+            fi
             python build_national.py && python build_lawmakers.py && python tests/check_data.py
             git add data/state-votes national lawmakers.html
           }
