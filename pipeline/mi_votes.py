@@ -3,8 +3,8 @@ through pipeline.votes_common.build_record, so vote_pages.py builds the page. Ow
 Run in GitHub Actions (.github/workflows/open-state-votes.yml): python -m pipeline.mi_votes
 
 Source: www.legislature.mi.gov. Its Automated Data Collection Policy (legislature.mi.gov/Home/AutomatedDataCollectionPolicy,
-read December 13, 2026) permits automated collection at no more than one request per second; the Fetcher waits longer
-than that between requests. The site has no robots.txt.
+read December 13, 2026) permits automated collection at no more than one request per second; the Fetcher waits 1.1 seconds
+between requests. The site has no robots.txt.
 - Bills: the Legislative Document Search, /Search/ExecuteSearch?docTypes=Bills&sessions=2023-2024, lists every bill of
   a two-year session with its official description ("Marihuana: licensing; ...") and last action. A bill counts when
   that description names marihuana, cannabis, hemp or THC (votes_common.CANNABIS).
@@ -120,6 +120,18 @@ def names_in(fragment):
     return [n.strip() for n in re.split(r'\s{2,}', t) if n.strip()]
 
 
+FIRST_STEP = re.compile(r'^(referred to committee|introduced by|read a first time)', re.I)
+
+
+def never_left_committee(obj, kind, last):
+    """True when a bill's last action is still its first step in its own chamber (House actions are printed in lower
+    case, Senate actions in UPPER CASE), so it has had no floor roll call and its page need not be opened."""
+    if not last or not FIRST_STEP.match(last):
+        return False
+    senate_text = last.upper() == last
+    return senate_text == ('-SB-' in obj)
+
+
 def biennium_of(obj):
     y = int(obj[:4])
     s = y if y % 2 else y - 1
@@ -173,7 +185,7 @@ def rolls_for(obj, desc, last, rows, journals, people):
 
 
 def run(today=None):
-    f = Fetcher(delay=1.3, timeout=180)
+    f = Fetcher(delay=1.1, timeout=180)
     rolls, people, cache, t0 = [], {}, {}, time.monotonic()
     for s in reversed(bienniums(today)):
         if time.monotonic() - t0 > BUDGET:
@@ -185,7 +197,8 @@ def run(today=None):
         except Exception as e:  # noqa: BLE001
             print(f'MI {s}: bill list failed ({e})')
             continue
-        picked = [it for it in items if CANNABIS.search(it[2])]
+        matched = [it for it in items if CANNABIS.search(it[2])]
+        picked = [it for it in matched if not never_left_committee(*it[:2], it[3])]
         got = 0
         for i, (obj, _kind, desc, last) in enumerate(picked):
             if time.monotonic() - t0 > BUDGET + 5 * 60:
@@ -209,7 +222,8 @@ def run(today=None):
             new = rolls_for(obj, desc, last, rows, cache, people)
             rolls += new
             got += len(new)
-        print(f'MI {s}: {len(items)} bills, {len(picked)} cannabis bills, {got} roll calls')
+        print(f'MI {s}: {len(items)} bills, {len(matched)} cannabis bills, {len(picked)} past their first committee, '
+              f'{got} roll calls', flush=True)
     for x in SKIPPED:
         print('MI skipped:', x)
     return write(STATE, record(rolls, people, f.log))
@@ -224,7 +238,8 @@ def record(rolls, people, log=None):
          'note': 'Floor roll calls as printed in the House and Senate Journals, matched to each bill through its history. '
                  'Collected under the Legislature’s Automated Data Collection Policy (no more than one request per second).',
          'retrieved_on': date.today().isoformat()},
-        {'bill_match': 'official bill description names marihuana, cannabis, hemp or THC',
+        {'bill_match': 'official bill description names marihuana, cannabis, hemp or THC; bills whose last action is '
+                       'still their first referral in their own chamber are not opened (no floor vote yet)',
          'chambers': 'House and Senate floor votes', 'skipped': SKIPPED,
          'sessions_not_read': NOT_READ},
         log)

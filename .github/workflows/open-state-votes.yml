@@ -98,6 +98,8 @@ jobs:
           esac
       - name: Pull ${{ matrix.state }} cannabis bills and roll calls
         run: python -m pipeline.${{ matrix.state }}_votes
+        env:
+          PYTHONUNBUFFERED: '1'
       - name: Keep the result for the publish job
         if: always()
         uses: actions/upload-artifact@v4

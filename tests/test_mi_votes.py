@@ -53,6 +53,13 @@ class TestMichigan(unittest.TestCase):
         self.assertEqual(mi.rolls_for('2023-HB-4127', 'd', 'x', rows, {'2024-SJ-02-29-021': self.journal}, {}), [])
         self.assertIn('yeas printed 21 (history 22)', mi.SKIPPED[0])
 
+    def test_never_left_committee(self):
+        self.assertTrue(mi.never_left_committee('2023-HB-4001', 'House Bill', 'referred to Committee on Regulatory Reform'))
+        self.assertFalse(mi.never_left_committee('2023-HB-4001', 'House Bill', 'REFERRED TO COMMITTEE ON REGULATORY AFFAIRS'))
+        self.assertTrue(mi.never_left_committee('2023-SB-0001', 'Senate Bill', 'REFERRED TO COMMITTEE ON REGULATORY AFFAIRS'))
+        self.assertFalse(mi.never_left_committee('2023-SB-0001', 'Senate Bill', 'referred to Committee on Judiciary'))
+        self.assertFalse(mi.never_left_committee('2023-HB-4001', 'House Bill', 'passed; given immediate effect'))
+
     def test_bienniums(self):
         self.assertEqual(mi.bienniums(date(2026, 12, 13))[0], '2017-2018')
         self.assertEqual(mi.bienniums(date(2026, 12, 13))[-1], '2025-2026')
