@@ -40,7 +40,7 @@ HEAD = re.compile(r'(Yeas|Nays|Excused|Not Voting)\s*[—–-]\s*(\d+)', re.I)
 SECTION_VOTE = {'yeas': 'Yea', 'nays': 'Nay', 'excused': 'Excused', 'not voting': 'Not voting'}
 SKIPPED = []
 NOT_READ = []
-BUDGET = 50 * 60  # seconds; the pull job stops at 60 minutes, so the newest sessions are read first
+BUDGET = 105 * 60  # seconds; the pull job stops at 120 minutes, so the newest sessions are read first
 
 
 def bienniums(today=None):
@@ -108,6 +108,43 @@ def journal_rolls(page):
             continue
         if t and cur is not None:
             cur, sec = None, None
+    if not out and re.search(r'Roll Call No\.', text(page)):
+        return journal_rolls_table(page)
+    return out
+
+
+BLOCK = re.compile(r'(?is)<(p|h4)\b[^>]*>(.*?)</\1>')
+NAMEISH = re.compile(r"(?:(?:[A-Z][\w'’.\-]*|de|van|von|la|du|del)(?:\s+|$))+")
+
+
+def journal_rolls_table(page):
+    """The same, for the journal layout used from 2025: each roll call is a table whose heading cells read
+    "Roll Call No. 339" and "Yeas—30", with the names in cells one per line (single spaces), followed by "Excused—2"
+    and "Not Voting—0" headings with their names. A two-word surname cannot be told from two names in that layout, so
+    the counts check below catches it and the roll call is skipped rather than guessed."""
+    out, cur, sec = {}, None, None
+    for _, body in BLOCK.findall(page):
+        t = text(body)
+        if not t:
+            continue
+        m = re.search(r'Roll Call No\.\s*(\d+)', t)
+        if m:
+            cur, sec = out.setdefault(int(m[1]), {}), None
+            for h, n in HEAD.findall(t):
+                sec = h.lower()
+                cur[sec] = (int(n), [])
+            continue
+        heads = HEAD.findall(t)
+        if heads and cur is not None and HEAD.sub('', t).strip() == '':
+            for h, n in heads:
+                sec = h.lower()
+                cur[sec] = (int(n), [])
+            continue
+        if cur is not None and sec and NAMEISH.fullmatch(t.strip() + ' '):
+            parts = re.split(r'\s{2,}', t) if re.search(r'\s{2,}', t) else t.split()
+            cur[sec][1].extend(x.strip() for x in parts if x.strip())
+            continue
+        cur, sec = None, None
     return out
 
 
@@ -157,8 +194,12 @@ def rolls_for(obj, desc, last, rows, journals, people):
             continue
         votes, ok = [], True
         for sec, vt in SECTION_VOTE.items():
-            n, names = block.get(sec, (0, []))
             printed = r['tally'].get({'yeas': 'yea', 'nays': 'nay', 'excused': 'excused', 'not voting': 'not_voting'}[sec])
+            if ch == 'H' and sec in ('excused', 'not voting') and sec not in block:
+                # The House Journal names only the yeas and nays (then "In The Chair"); members excused or not voting
+                # are counted in the bill history but not named, so they stay counts only.
+                continue
+            n, names = block.get(sec, (0, []))
             if len(names) != n or (printed is not None and printed != n):
                 SKIPPED.append(f'{label}: {sec} printed {n} (history {printed}), names {len(names)}')
                 ok = False
@@ -236,6 +277,8 @@ def record(rolls, people, log=None):
          'url': BASE + '/Legislature/Journals', 'publisher': 'Michigan Legislative Service Bureau, Michigan House and Senate',
          'policy': POLICY,
          'note': 'Floor roll calls as printed in the House and Senate Journals, matched to each bill through its history. '
+                 'The House Journal names only members voting yea or nay; members excused or not voting in the House are '
+                 'counted from the bill history but not named. '
                  'Collected under the Legislature’s Automated Data Collection Policy (no more than one request per second).',
          'retrieved_on': date.today().isoformat()},
         {'bill_match': 'official bill description names marihuana, cannabis, hemp or THC; bills whose last action is '

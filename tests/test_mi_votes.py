@@ -53,6 +53,25 @@ class TestMichigan(unittest.TestCase):
         self.assertEqual(mi.rolls_for('2023-HB-4127', 'd', 'x', rows, {'2024-SJ-02-29-021': self.journal}, {}), [])
         self.assertIn('yeas printed 21 (history 22)', mi.SKIPPED[0])
 
+    def test_house_counts_only_for_absent(self):
+        # House Journals (2021 layout) print the yeas and nays, then "In The Chair", and name no one excused or not voting.
+        page = ("<p class=RollCallHeading><span>Roll Call No. 235    Yeas\u20142</span></p>"
+                "<p class=YeasRC><span>Albert          Ellison</span></p>"
+                "<p class=RollCallHeading><span>Nays\u20141</span></p>"
+                "<p class=YeasRC><span>Aiyash</span></p>"
+                "<p class=MsoNormal>In The Chair: Hornberger</p>")
+        block = mi.journal_rolls(page)
+        self.assertEqual(sorted(block[235]), ['nays', 'yeas'])
+        rows = [{'journal': '2021-HJ-05-25-047', 'number': 235, 'date': '2021-05-25', 'page': '1000',
+                 'action': 'passed; given immediate effect',
+                 'tally': {'yea': 2, 'nay': 1, 'excused': 0, 'not_voting': 2}}]
+        people = {}
+        rolls = mi.rolls_for('2021-HB-4517', 'Marihuana: licenses.', 'x', rows, {'2021-HJ-05-25-047': block}, people)
+        self.assertEqual(len(rolls), 1)
+        self.assertEqual(len(rolls[0]['votes']), 3)
+        self.assertEqual(rolls[0]['tally']['not_voting'], 2)
+        self.assertIn('H2021-aiyash', people)
+
     def test_never_left_committee(self):
         self.assertTrue(mi.never_left_committee('2023-HB-4001', 'House Bill', 'referred to Committee on Regulatory Reform'))
         self.assertFalse(mi.never_left_committee('2023-HB-4001', 'House Bill', 'REFERRED TO COMMITTEE ON REGULATORY AFFAIRS'))
@@ -68,3 +87,17 @@ class TestMichigan(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestJournal2025(unittest.TestCase):
+    """journal_2025.html is roll call 339 from the Senate Journal of December 16, 2025 (2025-SJ-12-16-112), in the
+    table layout the journals use from 2025."""
+
+    def test_table_layout(self):
+        page = (FIX / 'journal_2025.html').read_text(encoding='utf-8')
+        rc = mi.journal_rolls(page)[339]
+        self.assertEqual((rc['yeas'][0], len(rc['yeas'][1])), (30, 30))
+        self.assertEqual(rc['nays'], (5, ['Albert', 'Bellino', 'Hoitenga', 'Lindsey', 'Victory']))
+        self.assertEqual(rc['excused'], (2, ['Geiss', 'Santana']))
+        self.assertEqual(rc['not voting'], (0, []))
+        self.assertIn('McBroom', rc['yeas'][1])
