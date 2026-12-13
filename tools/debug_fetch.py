@@ -22,7 +22,7 @@ for line in open('tools/debug_urls.txt'):
             t.write(raw); t.flush()
             txt = subprocess.run(['pdftotext', '-layout', t.name, '-'], capture_output=True, text=True).stdout
     else:
-        txt = raw.decode('cp1252', 'replace') if b'HJ-' in url.encode() else raw.decode('utf-8', 'replace')
+        txt = raw.decode('cp1252', 'replace') if b'J-' in url.encode() else raw.decode('utf-8', 'replace')
     print(f'[{len(raw)} bytes]')
     if os.environ.get('RAW') and re.search(os.environ['RAW'], url):
         i = max([txt.find(a) for a in os.environ.get('RAWAT', '').split('|')] + [0]); print('RAW>>', txt[max(i, 0):max(i, 0) + int(os.environ.get('RAWN', '8000'))]); continue
