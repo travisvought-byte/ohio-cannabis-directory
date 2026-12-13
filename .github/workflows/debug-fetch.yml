@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {GREP: 'Roll\s*Call|235', GREPMAX: '4', GREPB: '200', GREPN: '3000'}
+        env: {GREP: 'Roll Call No\.\s*235', GREPMAX: '2', GREPB: '200', GREPN: '9000'}
