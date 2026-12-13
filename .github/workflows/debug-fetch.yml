@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {GREP: 'class="?RollCallHeading', GREPMAX: '1', GREPB: '0', GREPN: '14000'}
+        env: {GREP: '(?i)vote', GREPMAX: '8', GREPB: '150', GREPN: '400', HEAD: '1500'}
