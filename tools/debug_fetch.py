@@ -26,7 +26,7 @@ for line in open('tools/debug_urls.txt'):
         print(f'[{len(raw)} bytes]')
         import os, re
         find = os.environ.get("FIND")
-        if find:
+        if find and raw[:4] != b"%PDF":
             for i, m in enumerate(re.finditer(find, txt)):
                 if i >= 3: break
                 print(f"---- match {i} at {m.start()}"); print(txt[max(0, m.start()-1500):m.start()+2500])
