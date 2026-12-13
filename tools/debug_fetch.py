@@ -17,6 +17,20 @@ for line in open('tools/debug_urls.txt'):
             raw = f.get(url, data=body.encode(), headers={'Content-Type': 'application/json'}, method='POST')
         else:
             raw = f.get(url)
+        if raw[:2] == b'PK':
+            import io, zipfile, re as _re
+            z = zipfile.ZipFile(io.BytesIO(raw))
+            names = z.namelist()
+            print('zip entries', len(names), names[:15])
+            shown = 0
+            for n in names:
+                data = z.read(n)
+                if n.lower().endswith('.xml') and _re.search(rb'(?i)marijuana|cannabis', data) and b'RollCall' in data:
+                    print('==== ', n, len(data)); print(data[:7000].decode('utf-8', 'replace'))
+                    shown += 1
+                    if shown >= 1:
+                        break
+            continue
         if raw[:4] == b'%PDF':
             with tempfile.NamedTemporaryFile(suffix='.pdf') as t:
                 t.write(raw); t.flush()
