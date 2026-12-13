@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {GREP: '(?i)vote', GREPMAX: '8', GREPB: '150', GREPN: '400', HEAD: '1500'}
+        env: {GREP: '(?i)\.load\(|url\s*[:=]|data-url|/liz/[^"]*\b(Vote|History)', GREPMAX: '25', GREPB: '120', GREPN: '250'}
