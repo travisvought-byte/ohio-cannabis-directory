@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {RAW: 'MeasureVotes', RAWN: '6000', HEAD: '1500', HREF_RE: 'liz/20|Measures'}
+        env: {GREP: 'data-load-action|HB 3000-3099', GREPMAX: '6', GREPB: '300', GREPN: '500'}
