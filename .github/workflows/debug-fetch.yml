@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {GREP: 'data-load-action|HB 3000-3099', GREPMAX: '6', GREPB: '300', GREPN: '500'}
+        env: {GREP: 'HB 3000-3099', GREPMAX: '2', GREPB: '600', GREPN: '400'}
