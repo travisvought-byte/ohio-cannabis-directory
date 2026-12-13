@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {GREP: 'S\.F\. No\. 2370|The roll was called', GREPMAX: '10', GREPB: '1600', GREPN: '700'}
+        env: {HEAD: '1500', HREF_RE: '(?i)journal|vote|pdf|htm'}
