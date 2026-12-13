@@ -17,4 +17,4 @@ jobs:
       - run: pip install -q pyyaml
       - run: |
           curl -sSfL --retry 3 https://github.com/openstates/people/archive/refs/heads/main.tar.gz | tar -xz -C /tmp
-          python -m pipeline.party_fill --dry --explain --people /tmp/people-main/data data/state-votes/NY.json data/state-votes/CO.json data/state-votes/VA.json data/state-votes/MD.json
+          python -m pipeline.party_fill --dry --people /tmp/people-main/data $(ls data/state-votes/*.json)
