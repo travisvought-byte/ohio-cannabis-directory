@@ -9,6 +9,12 @@ A lawmaker gets a party only when exactly one Open States person in that state:
   - held a seat in the same chamber during the years the lawmaker cast the votes on file,
   - has the same surname (accents, spaces, hyphens and apostrophes ignored), and
   - agrees with every other detail the roll call gives: district, first name or initials.
+When no one matches only because the dataset's role dates stop short (its dates for former members are often
+incomplete: a member it shows leaving at the end of 2016 who voted in 2017), the years are widened by two on each side,
+and the lawmaker gets a party only if exactly one person of that surname held a seat in that chamber in the wider
+window and agrees with every detail above. When the dataset shows no one of that surname in that chamber at all but
+exactly one in the other chamber in that window (it sometimes files a member who moved between chambers under one
+chamber only), that one person counts. Those matches are marked on the lawmaker (party_source.match).
 Anyone with no match or more than one is left blank. Nothing is guessed.
 
 Usage: python -m pipeline.party_fill --people <path to openstates people 'data' folder> data/state-votes/XX.json ...
@@ -130,6 +136,26 @@ def hints(person, pid):
     return last, (first or '').lower() or None, district
 
 
+def candidates(pool, ch, lo, hi, district, first):
+    """{id: (person, seats)} for the people in pool who held a seat in chamber ch in lo..hi and agree with the hints."""
+    found = []
+    for p in pool:
+        seats = held(p, ch, lo, hi) if ch != 'either' else (held(p, 'upper', lo, hi) or held(p, 'lower', lo, hi))
+        if seats is None:
+            continue
+        if district and any(seats) and district not in seats:
+            continue
+        if first and p['given'] and norm(p['given'])[:1] != first:
+            continue
+        found.append((p, seats))
+    uniq = {id(p): (p, s) for p, s in found}
+    if len(uniq) > 1:  # the dataset sometimes holds one legislator twice; same full name and party is one person
+        kinds = {(norm(p['name']), party_at(p, lo, hi)) for p, _ in uniq.values()}
+        if len(kinds) == 1 and None not in next(iter(kinds)):
+            uniq = dict([next(iter(uniq.items()))])
+    return uniq
+
+
 def vote_years(rec):
     years = {}
     for rc in rec['roll_calls']:
@@ -162,24 +188,21 @@ def fill(rec, people, explain=False):
                 print(f'  {pid}: no chamber, years or surname ({ch}, {ys}, {last})')
             continue
         lo, hi = min(ys), max(ys)
-        found = []
         pool = index.get(norm(last), [])
         if not pool and len(norm(last)) >= 12:  # a name cut short by the source ('Chandler-Waterm')
             pool = [p for k, ps in index.items() if k.startswith(norm(last)) for p in ps]
-        for p in pool:
-            seats = held(p, ch, lo, hi) if ch != 'either' else (held(p, 'upper', lo, hi) or held(p, 'lower', lo, hi))
-            if seats is None:
-                continue
-            if district and any(seats) and district not in seats:
-                continue
-            if first and p['given'] and norm(p['given'])[:1] != first:
-                continue
-            found.append((p, seats))
-        uniq = {id(p): (p, s) for p, s in found}
-        if len(uniq) > 1:  # the dataset sometimes holds one legislator twice; same full name and party is one person
-            kinds = {(norm(p['name']), party_at(p, lo, hi)) for p, _ in uniq.values()}
-            if len(kinds) == 1 and None not in next(iter(kinds)):
-                uniq = dict([next(iter(uniq.items()))])
+        uniq = candidates(pool, ch, lo, hi, district, first)
+        widened = False
+        if not uniq:  # the dataset's role dates may stop short; widen by two years, but only a lone candidate counts
+            near = candidates(pool, ch, lo - 2, hi + 2, None, None)
+            wide = candidates(pool, ch, lo - 2, hi + 2, district, first)
+            if len(near) == 1 and len(wide) == 1:
+                uniq, widened = wide, 'years'
+            elif not near and ch != 'either':  # the dataset may file the member under the other chamber
+                near = candidates(pool, 'either', lo - 2, hi + 2, None, None)
+                wide = candidates(pool, 'either', lo - 2, hi + 2, None, first)
+                if len(near) == 1 and len(wide) == 1:
+                    uniq, widened = wide, 'chamber'
         if explain and len(uniq) != 1:
             near = [(p['name'], [(r.get('type'), r.get('start_date'), r.get('end_date'), r.get('district'))
                                  for r in p['roles']]) for p in index.get(norm(last), [])]
@@ -198,6 +221,12 @@ def fill(rec, people, explain=False):
             up, low = held(p, 'upper', lo, hi), held(p, 'lower', lo, hi)
             person['role'] = 'Sen' if up and not low else 'Rep' if low and not up else 'Legislator'
         person['party_source'] = {'dataset': 'openstates/people', 'person': p['id']}
+        if widened == 'years':
+            person['party_source']['match'] = ('the only member of that surname in that chamber within two years of '
+                                               'the votes; the dataset\'s role dates stop short of the votes')
+        elif widened == 'chamber':
+            person['party_source']['match'] = ('the only member of that surname in either chamber within two years of '
+                                               'the votes; the dataset lists this member under the other chamber')
         if not person.get('district') and len(set(seats)) == 1 and seats[0]:
             person['district'] = seats[0]
         filled += 1
@@ -230,7 +259,11 @@ def main(argv=None):
                                        note='Party, and district where the roll call gave none, come from this dataset '
                                             'only when exactly one legislator of that state held a seat in the same '
                                             'chamber in the years of the votes, with the same surname and no conflicting '
-                                            'district or first initial. Anyone else is left blank.')
+                                            'district or first initial. Where the dataset\'s role dates stop short, '
+                                            'the years are widened by two and only a lone member of that surname '
+                                            '(in that chamber, or failing that in either chamber) counts; those '
+                                            'lawmakers are marked. Anyone else is left '
+                                            'blank.')
             path.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
         print(f'{st}: party filled for {filled} of {missing}; {blank} still blank ({ambiguous} with more than one match)')
 

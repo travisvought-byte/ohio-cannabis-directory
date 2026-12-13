@@ -87,6 +87,32 @@ class TestFill(unittest.TestCase):
         self.assertEqual(p['XX-A-weinstein']['party'], 'D')
         self.assertEqual(p['XX-A-chandler-waterm']['party'], 'D')
 
+    def test_short_role_dates_and_other_chamber(self):
+        def person(pid, given, family, roles, party='Democratic'):
+            return {'id': pid, 'name': f'{given} {family}', 'family': family, 'given': given, 'others': [],
+                    'roles': roles, 'party': [{'name': party}]}
+        people = [person('p1', 'Shelley', 'Mayer', [{'type': 'lower', 'start_date': '2013-01-01',
+                                                     'end_date': '2016-12-31', 'district': '90'}]),
+                  person('p2', 'Dalya', 'Attar', [{'type': 'upper', 'start_date': '2019-01-09', 'district': '41'}]),
+                  person('p3', 'Ann', 'Miller', [{'type': 'lower', 'end_date': '2016-12-31'}]),
+                  person('p4', 'Bo', 'Miller', [{'type': 'lower', 'start_date': '2019-01-01'}], 'Republican'),
+                  person('p5', 'Cy', 'Kelly', [{'type': 'lower', 'end_date': '2010-12-31'}])]
+        rec = {'state': 'XX', 'people': {
+            'XX-A-mayer': {'name': 'Mayer', 'last_name': 'Mayer', 'role': 'Assembly member', 'party': None},
+            'XX-H-attar': {'name': 'Attar', 'last_name': 'Attar', 'role': 'Rep', 'party': None},
+            'XX-H-miller': {'name': 'Miller', 'last_name': 'Miller', 'role': 'Rep', 'party': None},
+            'XX-H-kelly': {'name': 'Kelly', 'last_name': 'Kelly', 'role': 'Rep', 'party': None}},
+            'roll_calls': [{'date': '2017-05-01', 'votes': [{'people_id': k} for k in
+                                                            ('XX-A-mayer', 'XX-H-attar', 'XX-H-miller', 'XX-H-kelly')]}]}
+        pf.fill(rec, people)
+        p = rec['people']
+        self.assertEqual(p['XX-A-mayer']['party'], 'D')
+        self.assertIn('two years', p['XX-A-mayer']['party_source']['match'])
+        self.assertEqual(p['XX-H-attar']['party'], 'D')
+        self.assertIn('other chamber', p['XX-H-attar']['party_source']['match'])
+        self.assertIsNone(p['XX-H-miller']['party'])  # two Millers within two years: left blank
+        self.assertIsNone(p['XX-H-kelly']['party'])  # too far from the votes
+
     def test_main_and_page(self):
         with tempfile.TemporaryDirectory() as t:
             f = Path(t) / 'FL.json'
