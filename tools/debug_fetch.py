@@ -55,7 +55,7 @@ for line in open('tools/debug_urls.txt'):
         if find:
             for i, m in enumerate(re.finditer(find, txt)):
                 if i >= 4: break
-                print(f"---- match {i} at {m.start()}"); print(txt[max(0, m.start()-1500):m.start()+2500])
+                print(f"---- match {i} at {m.start()}"); print(txt[max(0, m.start()-300):m.start()+1800])
             opts = re.findall(r'<option[^>]*>[^<]*</option>', txt)
             print("---- options:", len(opts)); print("\n".join(opts[:40]))
         else:
