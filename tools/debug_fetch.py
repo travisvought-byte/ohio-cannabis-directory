@@ -8,9 +8,13 @@ for line in open('tools/debug_urls.txt'):
     url = line.strip()
     if not url or url.startswith('#'):
         continue
+    data = None
+    if url.startswith('POST '):
+        _, url, body = url.split(' ', 2)
+        data = body.encode()
     print(f'\n######## {url}')
     try:
-        raw = f.get(url)
+        raw = f.get(url, data=data, headers={'Content-Type': 'application/json; charset=utf-8'} if data else None)
     except Exception as e:  # noqa: BLE001
         print('FAILED', e); continue
     if raw[:4] == b'%PDF':
@@ -20,6 +24,8 @@ for line in open('tools/debug_urls.txt'):
     else:
         txt = raw.decode('utf-8', 'replace')
     print(f'[{len(raw)} bytes]')
+    if os.environ.get('RAW') and re.search(os.environ['RAW'], url):
+        i = max(txt.find('Vote Details'), txt.find('<h2'), 0) if 'Details' in url else 0; print('RAW>>', txt[max(i, 0):max(i, 0) + int(os.environ.get('RAWN', '8000'))]); continue
     if 'robots' in url:
         print(txt[:3000]); continue
     body = re.sub(r'(?s)<script.*?</script>|<style.*?</style>', ' ', txt)

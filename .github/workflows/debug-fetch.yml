@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {HEAD: "6000", START: "(?i)Automated Data Collection Policy[^R]|Select a Bill|Official Title|Description|Roll Call No. 545", HREF_RE: "(?i)Details|xml|ftp|api|feed|csv"}
+        env: {HEAD: "6000", RAW: "GetVoteSummary|Details|asmx", RAWAT: "", RAWN: "9000"}
