@@ -1,7 +1,7 @@
 name: Probe more legislatures' public data (temporary)
 
-# Temporary and read-only: prints the layout of state legislatures' own public vote pages and files, to write more
-# no-key roll-call pullers. Removed once the pullers exist.
+# Temporary and read-only: saves raw samples of state legislatures' own public vote pages and files (robots.txt
+# respected) as a build artifact, to write more no-key roll-call pullers. Removed once the pullers exist.
 
 on:
   push:
@@ -16,10 +16,15 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python tools/states_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-out
+          path: probe-out
+          retention-days: 3
