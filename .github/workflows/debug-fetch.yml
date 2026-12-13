@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {HEAD: "4000"}
+        env: {HEAD: "4000", FIND: "Legislation\\?|Session|HB|<table"}

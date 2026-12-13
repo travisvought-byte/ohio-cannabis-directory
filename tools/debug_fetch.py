@@ -24,7 +24,16 @@ for line in open('tools/debug_urls.txt'):
         else:
             txt = raw.decode('utf-8', 'replace')
         print(f'[{len(raw)} bytes]')
-        print(txt[:int(__import__("os").environ.get("HEAD", "9000"))])
+        import os, re
+        find = os.environ.get("FIND")
+        if find:
+            for i, m in enumerate(re.finditer(find, txt)):
+                if i >= 3: break
+                print(f"---- match {i} at {m.start()}"); print(txt[max(0, m.start()-1500):m.start()+2500])
+            opts = re.findall(r'<option[^>]*>[^<]*</option>', txt)
+            print("---- options:", len(opts)); print("\n".join(opts[:40]))
+        else:
+            print(txt[:int(os.environ.get("HEAD", "9000"))])
         if len(txt) > 12000:
             print("....[cut]....")
             print(txt[-3000:])
