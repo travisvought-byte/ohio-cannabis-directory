@@ -24,7 +24,7 @@ for line in open('tools/debug_urls.txt'):
         else:
             txt = raw.decode('utf-8', 'replace')
         print(f'[{len(raw)} bytes]')
-        print(txt[:9000])
+        print(txt[:int(__import__("os").environ.get("HEAD", "9000"))])
         if len(txt) > 12000:
             print("....[cut]....")
             print(txt[-3000:])
