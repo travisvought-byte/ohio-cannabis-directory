@@ -26,7 +26,7 @@ for line in open('tools/debug_urls.txt'):
             shown = 0
             for n in names:
                 data = z.read(n)
-                if _re.search(r'-(HB|SB)[0-9]+[.]xml$', n) and _re.search(rb'(?i)marijuana|cannabis', data) and b'RollCallPDF' in data:
+                if _re.search(r'-(HB|SB)[0-9]+[.]xml$', n) and _re.search(rb'(?i)marijuana|cannabis', data) and b'RollCall' in data:
                     print('==== ', n, len(data)); print(data[:12000].decode('utf-8', 'replace'))
                     shown += 1
                     if shown >= 1:
