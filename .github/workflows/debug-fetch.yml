@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {RAW: 'GetHistory|MeasureVotes', RAWN: '30000'}
+        env: {GREP: '(?i)roll ?call|yea and nay|\.pdf', GREPMAX: '12', GREPB: '200', GREPN: '250'}
