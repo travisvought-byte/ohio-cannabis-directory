@@ -92,7 +92,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           case " ky wv ms fl la ia mo id nm md de " in
-            *" ${{ matrix.state }} "*) sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils;;
+            *" ${{ matrix.state }} "*) { sudo apt-get update -qq || echo "apt-get update had errors; installing from the cached lists"; } && sudo apt-get install -y -qq poppler-utils;;
           esac
       - name: Pull ${{ matrix.state }} cannabis bills and roll calls
         run: python -m pipeline.${{ matrix.state }}_votes
