@@ -15,6 +15,7 @@ Source: https://malegislature.gov/api (swagger at /api/swagger/v1/swagger.json; 
 
 The API serves the Senate's roll calls. It does not serve the House's (the House roll-call list returns an error), so
 this record holds Senate floor votes and committee votes only."""
+from urllib.parse import quote
 import argparse
 import json
 import re
@@ -215,7 +216,7 @@ def run(first_court, last_court, max_bills=None):
     people = {}
     for code, court in sorted(newest.items()):
         try:
-            people[code] = person(get_json(f'{API}/GeneralCourts/{court}/LegislativeMembers/{code}'))
+            people[code] = person(get_json(f'{API}/GeneralCourts/{court}/LegislativeMembers/{quote(code)}'))
         except Exception as e:  # noqa: BLE001
             print(f'MA member {code}: failed: {e}')
             people[code] = {'name': code, 'last_name': None, 'party': None, 'district': None, 'role': None, 'member_code': code}

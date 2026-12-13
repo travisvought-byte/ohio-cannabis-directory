@@ -201,5 +201,18 @@ class WestVirginiaVotes(unittest.TestCase):
         self.assertIn('wvlegislature.gov', html)
 
 
+class RealSenateFile(unittest.TestCase):
+    """pdftotext output of a real 2021 Senate roll call with proxy votes (MARTIN*) and MR PRESIDENT."""
+    def test_proxy_and_president(self):
+        from pathlib import Path
+        from pipeline import wv_votes
+        text = (Path(__file__).parent / 'fixtures/votes/wv_senate_2021_0184.txt').read_text()
+        r, p = wv_votes.parse_senate(text)
+        self.assertIsNone(p)
+        self.assertEqual(r['tally'], {'yea': 26, 'nay': 8, 'absent': 0, 'excused': 0})
+        self.assertIn(('MARTIN', 'Nay'), r['votes'])
+        self.assertIn(('MR PRESIDENT', 'Yea'), r['votes'])
+
+
 if __name__ == '__main__':
     unittest.main()

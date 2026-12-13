@@ -35,7 +35,7 @@ SENATE_CODES = {'Y': 'Yea', 'N': 'Nay', 'A': 'Absent', 'E': 'Excused'}
 SENATE_TALLY = {'Y': 'yea', 'N': 'nay', 'A': 'absent', 'E': 'excused'}
 HOUSE_HEADING = re.compile(r'^\s*(YEAS|NAYS|NOT VOTING|ABSENT|EXCUSED|ABSTAINING|PRESENT)\s*:\s*(\d+)\s*$')
 SENATE_TOTALS = re.compile(r'Yea:\s*(\d+)\s+Nay:\s*(\d+)\s+Absent:\s*(\d+)\s+Excused:\s*(\d+)', re.I)
-SENATE_NAME = r"[A-Z][A-Za-z'.\-]*(?: [A-Z][A-Za-z'.\-]*)*?"
+SENATE_NAME = r"[A-Z][A-Za-z'.\-]*(?: [A-Z][A-Za-z'.\-]*)*?\*?"  # a trailing * marks a proxy vote
 SENATE_CELL = re.compile(rf'([YNAE]) +({SENATE_NAME})(?=\s{{2,}}|\s+[YNAE] +[A-Z]|\s*$)')
 SENATE_LINE = re.compile(rf'\s*(?:[YNAE] +{SENATE_NAME}(?:\s{{2,}}|\s+(?=[YNAE] +[A-Z])|\s*$))+')
 PASSAGE_LABEL = re.compile(r'\bpass(ed|age)?\b|\bconcur', re.I)
@@ -165,7 +165,7 @@ def parse_senate(text):
     votes = []
     for ln in text.replace('\f', '\n').splitlines():
         if ln.strip() and SENATE_LINE.fullmatch(ln):
-            votes += [(name.strip(), code) for code, name in SENATE_CELL.findall(ln)]
+            votes += [(name.strip().rstrip('*').strip(), code) for code, name in SENATE_CELL.findall(ln)]
     got = {c: sum(1 for _, v in votes if v == c) for c in 'YNAE'}
     if got != printed:
         return None, f'printed {printed}, read {got}'

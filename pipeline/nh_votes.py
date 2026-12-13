@@ -34,7 +34,8 @@ BILL_PAGE = LEGACY + 'bill_status.aspx?lsr={lsr}&sy={sy}&txtsessionyear={sy}&txt
 TERMS = ('cannabi', 'marijuana', 'marihuana', 'hemp')
 DELAY = 11  # robots.txt crawl-delay
 FIRST_YEAR = 2017
-VOTE_TEXT = {'yea': 'Yea', 'nay': 'Nay', 'excused': 'Excused', 'not voting': 'Not voting', 'absent': 'Absent', 'present': 'Present'}
+VOTE_TEXT = {'yea': 'Yea', 'nay': 'Nay', 'excused': 'Excused', 'not voting': 'Not voting', 'absent': 'Absent', 'present': 'Present',
+             'presiding': 'Not voting'}  # the Speaker presiding does not vote
 PARTY = {'republican': 'R', 'democrat': 'D', 'democratic': 'D', 'libertarian': 'L', 'independent': 'I'}
 PASSAGE = re.compile(r'ought to pass|^\s*otp\b|\bconcur|conference (committee )?report|notwithstanding|override|overturn|'
                      r'third reading|final passage|\bpass\b', re.I)
@@ -296,7 +297,7 @@ SOURCE = {'name': 'New Hampshire General Court: bill status and roll calls on gc
           'note': 'The General Court’s own bill-status pages; every roll call links to its roll-call page, which gives each '
                   'member’s party, county and district. Committee votes are reported as totals only and are not listed. The '
                   'site notes that official voting records come from each chamber’s Clerk.'}
-RULES = {'vote_codes': 'Roll-call pages print Yea, Nay, Excused and Not Voting (and Present or Absent where shown); they are '
+RULES = {'vote_codes': 'Roll-call pages print Yea, Nay, Excused and Not Voting (and Present or Absent where shown; "Presiding" for the Speaker in the chair is shown as Not voting; a blank entry is left out); they are '
                        'kept as printed (Not Voting = Not voting). The printed summary counts Excused members as Absent.',
          'passage': 'floor votes on Ought to Pass (with or without amendment), concurrence, conference committee reports and '
                     'veto overrides; motions to table, refer, postpone, send to interim study, reconsider, floor amendments and '

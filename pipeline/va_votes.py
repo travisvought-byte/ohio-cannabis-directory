@@ -65,6 +65,20 @@ class VAFetcher(Fetcher):
     Azure blob host answers 400 or 404 for /robots.txt) counts as no robots.txt, as crawlers conventionally treat it.
     401, 403 and 5xx answers still count as disallow-all, as in votes_common."""
 
+    def text(self, url, encoding='utf-8'):
+        """Legacy LIS sometimes answers a busy moment with a short "could not be processed" page instead of an error
+        code; wait and ask again (up to three more times) before treating the page as read."""
+        page = super().text(url, encoding=encoding)
+        if 'legacylis.virginia.gov' not in url:
+            return page
+        for wait in (30, 90, 180):
+            if len(page) > 2000 and 'could not be processed' not in page.lower():
+                break
+            print(f'VA: short or error page for {url}; asking again in {wait} s')
+            time.sleep(wait)
+            page = super().text(url, encoding=encoding)
+        return page
+
     def allowed(self, url):
         p = urlsplit(url)
         base = f'{p.scheme}://{p.netloc}'
@@ -408,8 +422,8 @@ def record(rolls, people, log=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--budget-minutes', type=float, default=40)
-    ap.add_argument('--delay', type=float, default=0.5)
+    ap.add_argument('--budget-minutes', type=float, default=50)
+    ap.add_argument('--delay', type=float, default=2.0)
     a = ap.parse_args(argv)
     return write(STATE, run(a.budget_minutes, a.delay))
 

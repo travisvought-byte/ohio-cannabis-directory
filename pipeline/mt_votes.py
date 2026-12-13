@@ -242,7 +242,7 @@ def search_bills(f, session_id):
     """Every bill and draft of a session from the paged search; stops when a page repeats or runs out."""
     items, seen, page = [], set(), 0
     while True:
-        url = f'{API}bills/v1/bills/search?page={page}&size={PAGE_SIZE}'
+        url = f'{API}bills/v1/bills/search?offset={page}&limit={PAGE_SIZE}'  # the API pages with offset (page number) and limit (page size)
         body = json.dumps({'sessionIds': [session_id]}).encode()
         headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
         try:
@@ -256,7 +256,7 @@ def search_bills(f, session_id):
             return content
         content = data.get('content') if isinstance(data, dict) else data
         new = [b for b in content or [] if b.get('id') not in seen]
-        if not new:
+        if not content:
             break
         seen.update(b.get('id') for b in new)
         items += new

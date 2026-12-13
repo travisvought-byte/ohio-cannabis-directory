@@ -218,5 +218,21 @@ class MississippiVotes(unittest.TestCase):
         self.assertIn('billstatus.ls.state.ms.us', html)
 
 
+class RealVoteFiles(unittest.TestCase):
+    """pdftotext output of two real 2025 vote files (vacancies, '----None.' and 'Voting Present' sections)."""
+    def test_house_and_senate(self):
+        from pathlib import Path
+        from pipeline import ms_votes
+        d = Path(__file__).parent / 'fixtures/votes'
+        r, p = ms_votes.parse_vote((d / 'ms_house_2025_0220010.txt').read_text())
+        self.assertIsNone(p)
+        self.assertEqual(r['tally'], {'yea': 113, 'nay': 5, 'absent_or_not_voting': 2})
+        self.assertEqual(r['vacancies'], 2)
+        r, p = ms_votes.parse_vote((d / 'ms_senate_2025_0640017.txt').read_text())
+        self.assertIsNone(p)
+        self.assertEqual(r['tally'], {'yea': 40, 'nay': 10, 'absent_or_not_voting': 0, 'present': 1})
+        self.assertIn(('Ladner', 'Present'), r['votes'])
+
+
 if __name__ == '__main__':
     unittest.main()

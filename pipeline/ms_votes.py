@@ -27,11 +27,11 @@ from urllib.parse import urljoin
 from pipeline.votes_common import CANNABIS, FROM_YEAR, Fetcher, build_record, slug, write
 
 SITE = 'https://billstatus.ls.state.ms.us/'
-SECTION = re.compile(r'(Yeas|Nays|Absent or those not voting|Those not voting|Absent|Present|Those voting present|Excused)'
+SECTION = re.compile(r'(Yeas|Nays|Absent or those not voting|Absent and those not voting|Those not voting|Absent|Those voting present|Voting present|Present|Excused)'
                      r'\s*--(.*?)Total\s*--\s*(\d+)\s*\.', re.I | re.S)
-CODES = {'yeas': 'Yea', 'nays': 'Nay', 'absent or those not voting': 'Not voting', 'those not voting': 'Not voting',
+CODES = {'yeas': 'Yea', 'nays': 'Nay', 'absent or those not voting': 'Not voting', 'absent and those not voting': 'Not voting', 'voting present': 'Present', 'those not voting': 'Not voting',
          'absent': 'Absent', 'present': 'Present', 'those voting present': 'Present', 'excused': 'Excused'}
-TALLY = {'yeas': 'yea', 'nays': 'nay', 'absent or those not voting': 'absent_or_not_voting', 'those not voting': 'not_voting',
+TALLY = {'yeas': 'yea', 'nays': 'nay', 'absent or those not voting': 'absent_or_not_voting', 'absent and those not voting': 'absent_or_not_voting', 'voting present': 'present', 'those not voting': 'not_voting',
          'absent': 'absent', 'present': 'present', 'those voting present': 'present', 'excused': 'excused'}
 PASSAGE_ACT = re.compile(r'\bpass|conference report adopted|\bconcurred\b|overrid|\bfailed\b', re.I)
 NOT_PASSAGE_ACT = re.compile(r'reconsider|\btable|recommit|suspend|\bamendment\b', re.I)
@@ -120,6 +120,7 @@ def parse_vote(text):
     body = text.split('DISCLAIMER')[0]
     body = re.sub(r'(?<=[A-Za-z])-[ \t]*\n\s*(?=[A-Za-z])', '-', body.replace('\f', '\n'))  # a name broken at its hyphen
     body = re.sub(r'\s*\n\s*', ' ', body)
+    body = re.sub(r'--+\s*None\s*\.(?!\s*Total)', '--None. Total--0.', body)  # 'Absent and those not voting----None.'
     head = re.search(r'(.*?) by the following vote:', body)
     votes, tally = [], {}
     for label, names, total in SECTION.findall(body):
@@ -136,11 +137,13 @@ def parse_vote(text):
         return None, 'no vote sections'
     leftover = SECTION.sub('', body.split('by the following vote:', 1)[-1])
     leftover = re.sub(r'(?i)Necessary for [A-Za-z ]+--\s*\d+', '', leftover)
+    vac = re.search(r'(?i)Vacanc(?:y|ies)\s*--\s*(\d+)', leftover)
+    leftover = re.sub(r'(?i)Vacanc(?:y|ies)\s*--\s*\d+\s*\.?', '', leftover)
     if '--' in leftover:
         return None, 'a vote section that is not recognised'
     result = re.search(r'(\w+)\s*$', head[1]) if head else None
     return {'heading': head[1].strip() if head else None, 'result': result[1].title() if result else None,
-            'votes': votes, 'tally': tally}, None
+            'votes': votes, 'tally': tally, 'vacancies': int(vac[1]) if vac else None}, None
 
 
 def person(chamber, name, sname):
