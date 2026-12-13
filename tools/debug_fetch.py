@@ -30,3 +30,6 @@ for line in open('tools/debug_urls.txt'):
             print(txt[-3000:])
     except Exception as e:  # noqa: BLE001
         print('FAILED', e)
+        body = getattr(e, 'read', None)
+        if body:
+            print(body()[:3000].decode('utf-8', 'replace'))
