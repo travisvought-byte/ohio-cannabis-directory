@@ -33,8 +33,21 @@ on:
       - 'pipeline/sd_votes.py'
       - 'pipeline/va_votes.py'
       - 'pipeline/wv_votes.py'
+      - 'pipeline/de_votes.py'
+      - 'pipeline/fl_votes.py'
+      - 'pipeline/ia_votes.py'
+      - 'pipeline/id_votes.py'
+      - 'pipeline/la_votes.py'
+      - 'pipeline/md_votes.py'
+      - 'pipeline/mo_votes.py'
+      - 'pipeline/nm_votes.py'
       - '.github/workflows/open-state-votes.yml'
   workflow_dispatch:
+    inputs:
+      states:
+        description: 'Lower-case state codes separated by spaces, or "all"'
+        required: false
+        default: all
 
 permissions:
   contents: write
@@ -45,14 +58,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      states: ${{ steps.pick.outputs.states }}
+    steps:
+      - id: pick
+        env:
+          WANT: ${{ github.event.inputs.states }}
+        run: |
+          all="ar co de fl ia id ks ky la ma md mo ms mt nc nd ne nh nm nv ny pa ri sd va wv"
+          want="${WANT:-all}"
+          [ "$want" = all ] && want="$all"
+          out=""
+          for st in $want; do case " $all " in *" $st "*) out="$out\"$st\",";; *) echo "Unknown state: $st";; esac; done
+          echo "states=[${out%,}]" >> "$GITHUB_OUTPUT"
+
   pull:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 26
       matrix:
-        state: [ar, co, ks, ky, ma, ms, mt, nc, nd, ne, nh, nv, ny, pa, ri, sd, va, wv]
+        state: ${{ fromJSON(needs.plan.outputs.states) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,9 +91,9 @@ jobs:
       - name: Install
         run: |
           pip install -r requirements.txt
-          if [ "${{ matrix.state }}" = ky ] || [ "${{ matrix.state }}" = wv ] || [ "${{ matrix.state }}" = ms ]; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-          fi
+          case " ky wv ms fl la ia mo id nm md de " in
+            *" ${{ matrix.state }} "*) sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils;;
+          esac
       - name: Pull ${{ matrix.state }} cannabis bills and roll calls
         run: python -m pipeline.${{ matrix.state }}_votes
       - name: Keep the result for the publish job
