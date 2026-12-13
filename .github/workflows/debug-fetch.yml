@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {GREP: '(?i)roll ?call|yea and nay|\.pdf', GREPMAX: '12', GREPB: '200', GREPN: '250'}
+        env: {GREP: '(?i)yea and nay|roll ?call|Journal/House/192/[^"]+', GREPMAX: '10', GREPB: '150', GREPN: '250'}
