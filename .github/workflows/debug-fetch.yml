@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {HEAD: "300", RAW: ".", RAWAT: "Those who voted in the affirmative|vote: ", RAWN: "3500"}
+        env: {GREP: "(?:S\.F\. No\. 2370|[SH]\.F\. No\. \d+: A bill)", GREPMAX: "14", GREPB: "400", GREPN: "1100"}
