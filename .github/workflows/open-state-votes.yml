@@ -1,0 +1,130 @@
+name: Cannabis votes from legislatures' own sites
+
+# Pulls cannabis bills and member-by-member roll calls straight from the state legislatures that publish them
+# openly (no account, no key, no terms to accept; robots.txt and crawl delays respected by
+# pipeline/votes_common.Fetcher). One job per state runs side by side; a final job rebuilds the state vote
+# pages, runs the checks and publishes. Owner direction, December 12-13, 2026: "Add votes for all states".
+#
+# States whose legislatures publish no open vote data, or whose sites refuse automated readers, are left to
+# pipeline/legiscan_votes.py (state-votes.yml), which needs the LEGISCAN_API_KEY secret.
+
+on:
+  schedule:
+    - cron: '41 12 * * 3'   # Wednesdays, about 7:41 a.m. Eastern
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/votes_common.py'
+      - 'pipeline/ar_votes.py'
+      - 'pipeline/co_votes.py'
+      - 'pipeline/ks_votes.py'
+      - 'pipeline/ky_votes.py'
+      - 'pipeline/ma_votes.py'
+      - 'pipeline/ms_votes.py'
+      - 'pipeline/mt_votes.py'
+      - 'pipeline/nc_votes.py'
+      - 'pipeline/nd_votes.py'
+      - 'pipeline/ne_votes.py'
+      - 'pipeline/nh_votes.py'
+      - 'pipeline/nv_votes.py'
+      - 'pipeline/ny_votes.py'
+      - 'pipeline/pa_votes.py'
+      - 'pipeline/ri_votes.py'
+      - 'pipeline/sd_votes.py'
+      - 'pipeline/va_votes.py'
+      - 'pipeline/wv_votes.py'
+      - '.github/workflows/open-state-votes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: open-state-votes
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        state: [ar, co, ks, ky, ma, ms, mt, nc, nd, ne, nh, nv, ny, pa, ri, sd, va, wv]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          if [ "${{ matrix.state }}" = ky ] || [ "${{ matrix.state }}" = wv ] || [ "${{ matrix.state }}" = ms ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          fi
+      - name: Pull ${{ matrix.state }} cannabis bills and roll calls
+        run: python -m pipeline.${{ matrix.state }}_votes
+      - name: Keep the result for the publish job
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: votes-${{ matrix.state }}
+          path: data/state-votes/*.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    needs: pull
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: votes-*
+          path: /tmp/dl
+      - name: Gather each state's own file
+        run: |
+          mkdir -p /tmp/votes
+          for d in /tmp/dl/votes-*; do
+            [ -d "$d" ] || continue
+            st=$(basename "$d" | sed 's/votes-//' | tr a-z A-Z)
+            if [ -f "$d/$st.json" ]; then cp "$d/$st.json" /tmp/votes/; echo "$st: $(python -c "import json;r=json.load(open('$d/$st.json'));print(len(r.get('bills',[])),'bills',len(r.get('roll_calls',[])),'roll calls')")"; else echo "$st: no file"; fi
+          done
+      - name: Rebuild, check and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/votes/*.json >/dev/null 2>&1 || { echo 'No state produced a file.'; exit 0; }
+          refresh() {
+            mkdir -p data/state-votes && cp /tmp/votes/*.json data/state-votes/
+            python build_national.py && python build_lawmakers.py && python tests/check_data.py
+            git add data/state-votes national lawmakers.html
+          }
+          git config user.name 'the-reefer votes pipeline'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          refresh
+          python -m unittest discover -s tests -p 'test_*.py'
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          msg="Cannabis votes: refresh roll calls from legislatures' own sites ($(ls /tmp/votes | sed 's/.json//' | tr '\n' ' ')) (${{ github.event_name }})"
+          git commit -m "$msg"
+          for try in 1 2 3 4; do
+            git push origin HEAD:main && break
+            [ "$try" = 4 ] && exit 1
+            sleep $((try * 15))
+            git fetch origin main && git reset --hard origin/main
+            refresh
+            if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+            git commit -m "$msg"
+          done
+          gh workflow run pages.yml --ref main
