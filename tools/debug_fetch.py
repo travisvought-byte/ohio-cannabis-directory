@@ -46,9 +46,9 @@ for line in open('tools/debug_urls.txt'):
             text = pdf_text(raw, layout=False)
             print('date', journal_date(text))
             flat = journal_flat(text)
-            for n, (lead, votes, tally, problem) in enumerate(journal_votes(flat), 1):
-                print('VOTE', n, problem, tally, lead[-200:])
-                if problem:
+            for n, (lead, votes, tally, problem) in enumerate(journal_votes(pdf_text(raw)), 1):
+                print('VOTE', n, problem, tally, len(votes), lead[-120:])
+                if False:
                     i = flat.find(lead[-60:].replace(' by the following vote', ''))
                     print('FLAT>>', flat[i:i+1600])
                     j = text.find('passed by the following vote')
