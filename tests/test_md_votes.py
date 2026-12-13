@@ -200,5 +200,28 @@ class MarylandVotes(unittest.TestCase):
         self.assertIn('mgaleg.maryland.gov', html)
 
 
+class LiveCommitteeSheet(unittest.TestCase):
+    """Layout of the live 2026 Economic Matters sheet for HB 622 (read December 13, 2026): the chair's row says
+    "Chair generally does not vote", and "Vice Chair" wraps so the name cell ends in "Vice"."""
+    TEXT = """Economic Matters Committee                             Bill/Resolution Number:                    HB 622
+Voting Record - 2026 Regular Session                   Vote Date:                               3/13/2026
+                                                       Final Action:                                FWA
+          Name            Yea       Nay      Abstain     Excused         Absent      Amendment Numbers,
+Valderrama, K., Chair                Chair generally does not vote
+Charkoudian, L., Vice      \u2713
+Turner, V.                 \u2713
+Howard, S.                                                   \u2713
+Wivell, W.                           \u2713
+                 Totals    2          1        0            1             0
+"""
+
+    def test_chair_and_vice(self):
+        rc, problem = md.parse_committee(self.TEXT)[0]
+        self.assertIsNone(problem)
+        self.assertEqual([(n, v) for n, v, _ in rc['votes']],
+                         [('Charkoudian, L.', 'Yea'), ('Turner, V.', 'Yea'), ('Howard, S.', 'Excused'), ('Wivell, W.', 'Nay')])
+        self.assertEqual(rc['votes'][0][2], 'Vice Chair')
+
+
 if __name__ == '__main__':
     unittest.main()

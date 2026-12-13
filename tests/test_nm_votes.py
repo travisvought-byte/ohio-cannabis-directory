@@ -31,7 +31,7 @@ BILL_HTML = '''<a href="https://www.nmlegis.gov/Sessions/21%20Regular/bills/hous
 
 class NewMexicoVotes(unittest.TestCase):
     def roll(self):
-        pages = nm.parse_pdf_text((FIX / 'nm_house_rollcall_layout.txt').read_text(encoding='utf-8'))
+        pages = nm.parse_boxes((FIX / 'nm_house_2021_HB0002HVOTE.bbox.xml').read_text(encoding='utf-8'))
         self.assertEqual(len(pages), 1)
         rc, problem = pages[0]
         self.assertIsNone(problem)
@@ -61,27 +61,42 @@ class NewMexicoVotes(unittest.TestCase):
         self.assertEqual(nm.files_for(('HB', 4), files), [])  # the odd "MOTION ... HB4" file is not a standard roll call
 
     def test_parse(self):
-        rc = self.roll()
-        self.assertEqual((rc['date'], rc['rcs'], rc['chamber']), ('2021-02-26', '102', 'H'))
+        rc = self.roll()  # the live House sheet for HB 2, 2021 Regular (read December 13, 2026)
+        self.assertEqual((rc['date'], rc['rcs'], rc['chamber']), ('2021-02-24', '83', 'H'))
         self.assertEqual(rc['motion'], 'FINAL PASSAGE')
         self.assertTrue(nm.is_passage(rc['motion']))
-        self.assertEqual(dict(rc['votes']), {'Alcon': 'Yea', 'Lara': 'Nay', 'Armstrong, D.': 'Nay', 'Martínez, J.': 'Yea',
-                                             'Cadena': 'Yea', 'Roybal Caballero': 'Excused'})
-        self.assertTrue(all(v in VOTE_TEXTS for _, v in rc['votes']))
-        self.assertEqual(rc['tally'], {'yea': 3, 'nay': 2, 'excused': 1, 'absent': 0, 'present': 0})
+        votes = dict(rc['votes'])
+        self.assertEqual(len(votes), 70)
+        self.assertEqual((votes['Alcon'], votes['Black'], votes['Lord'], votes['Armstrong, D.'], votes['Roybal Caballero']),
+                         ('Yea', 'Nay', 'Nay', 'Yea', 'Yea'))
+        self.assertTrue(all(v in VOTE_TEXTS for v in votes.values()))
+        self.assertEqual(rc['tally'], {'yea': 60, 'nay': 10, 'present': 0, 'excused': 0, 'absent': 0})
+
+    def test_senate_sheet(self):
+        pages = nm.parse_boxes((FIX / 'nm_senate_2021_HB0002SVOTE.bbox.xml').read_text(encoding='utf-8'))
+        rc, problem = pages[0]
+        self.assertIsNone(problem)
+        self.assertEqual((rc['date'], rc['rcs'], rc['chamber'], rc['motion'], rc['result']),
+                         ('2021-03-17', '304', 'S', None, 'Passed 29-13'))
+        votes = dict(rc['votes'])
+        self.assertEqual(len(votes), 42)
+        self.assertEqual((votes['BACA'], votes['MUÑOZ'], votes['ORTIZ y PINO'], votes['PIRTLE']), ('Nay', 'Yea', 'Yea', 'Nay'))
+        self.assertEqual(rc['tally'], {'yea': 29, 'nay': 13, 'absent': 0, 'excused': 0, 'abstain': 0})
 
     def test_bad_totals_skipped(self):
-        text = (FIX / 'nm_house_rollcall_layout.txt').read_text(encoding='utf-8').replace('YEAS: 3', 'YEAS: 4')
-        rc, problem = nm.parse_page(text)
+        xml = (FIX / 'nm_house_2021_HB0002HVOTE.bbox.xml').read_text(encoding='utf-8').replace('>60<', '>61<')
+        rc, problem = nm.parse_boxes(xml)[0]
         self.assertIsNone(rc)
         self.assertIn('printed', problem)
-        self.assertEqual(nm.parse_page('a scanned page with no text layer'), (None, 'no column header'))
+        self.assertEqual(nm.parse_boxes('<page></page>'), [])
 
     def test_helpers(self):
-        self.assertEqual(nm.chunks('Cadena X      Lara'), [(0, 'Cadena'), (7, 'X'), (14, 'Lara')])
         self.assertEqual(nm.motion_of(['   F I N A L P A S S A G E   ']), 'FINAL PASSAGE')
         self.assertFalse(nm.is_passage('M O T I O N T O T A B L E'))
         self.assertEqual(nm.bill_code('*HJR 3'), ('HJR', 3))
+        html = ('<a class="btn" href="/Sessions/21%20Regular/votes/HB0002SVOTE.pdf"><span id="x">Final Senate Vote</span></a>')
+        self.assertEqual(nm.vote_labels(html, PAGE),
+                         {'https://www.nmlegis.gov/Sessions/21%20Regular/votes/HB0002SVOTE.pdf': 'Final Senate Vote'})
 
     def test_page(self):
         rc = self.roll()
@@ -96,11 +111,27 @@ class NewMexicoVotes(unittest.TestCase):
                 'tally': rc['tally'], 'passage': True}
         rec = build_record('NM', [roll], people, source={'name': 'New Mexico Legislature', 'url': nm.LIST, 'note': 'test'},
                            rules={'vote_codes': 'test', 'passage': 'test'})
-        self.assertEqual((rec['roll_calls'][0]['yea'], rec['roll_calls'][0]['nay'], rec['roll_calls'][0]['excused']), (3, 2, 1))
+        self.assertEqual((rec['roll_calls'][0]['yea'], rec['roll_calls'][0]['nay'], rec['roll_calls'][0]['excused']), (60, 10, 0))
         self.assertEqual(rec['people']['NM-H-armstrong-d']['last_name'], 'Armstrong')
         html = vote_pages.state_body('NM', 'New Mexico', rec)
         self.assertIn('CANNABIS REGULATION ACT', html)
         self.assertIn('nmlegis.gov', html)
+
+
+class RealListRow(unittest.TestCase):
+    """The live list (Dec 13, 2026) links bills relative to the page: href="Legislation?chamber=...". """
+    ROW = ('<tr><td class="padding-5px"><font color="Black"><a id="MainContent_gridViewLegislation_linkBillID_913" '
+           'href="Legislation?chamber=S&amp;legType=R&amp;legNo=2&amp;year=20">SR 2</a></font></td>'
+           '<td class="padding-5px"><font color="Black"><span id="MainContent_gridViewLegislation_lblTitle_913">'
+           'PHOTOGRAPHY IN SENATE COMMITTEES</span></font></td><td>Jeff Steinborn</td><td>Passed</td>'
+           '<td>2020 Regular</td></tr>')
+
+    def test_relative_link(self):
+        rows = nm.bill_list(self.ROW, 'https://www.nmlegis.gov/Legislation/Legislation_List?Session=58')
+        self.assertEqual(rows[0][0], 'SR 2')
+        self.assertEqual(rows[0][1], 'https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=R&legNo=2&year=20')
+        self.assertEqual(rows[0][2], 'PHOTOGRAPHY IN SENATE COMMITTEES')
+        self.assertEqual(nm.list_label(self.ROW), '2020 Regular')
 
 
 if __name__ == '__main__':

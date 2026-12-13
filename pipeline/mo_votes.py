@@ -50,7 +50,7 @@ SENATE_CODES = {'YEAS': 'Yea', 'NAYS': 'Nay', 'PRESENT': 'Present', 'ABSENT': 'A
 TOTAL_FOR = {'yes': 'Y', 'no': 'N', 'present': 'P', 'absent': '@'}
 PARTY = {'republican': 'R', 'democrat': 'D', 'democratic': 'D', 'independent': 'I', 'libertarian': 'L'}
 BILL_RE = re.compile(r'\b(HJR|SJR|HCR|SCR|HB|SB|HR|SR)\s*0*(\d+)\b', re.I)
-HOUSE_PASSAGE = re.compile(r'third reading|3rd reading|final passage|truly agreed|finally passed|concur|conference|'
+HOUSE_PASSAGE = re.compile(r'third read|3rd read|final passage|truly agreed|finally passed|concur|conference|'
                            r'override|veto', re.I)
 SENATE_ACTION = re.compile(r'third read|passed|adopted|concur|override|truly agreed|perfected', re.I)
 MONTHS = {m: i for i, m in enumerate(('JANUARY FEBRUARY MARCH APRIL MAY JUNE JULY AUGUST SEPTEMBER OCTOBER NOVEMBER '
@@ -157,15 +157,21 @@ def read_bill(root, file_name=''):
                 house_rolls.append({'url': url, 'kind': where, 'day': _text(rc, 'SessionDay'),
                                     'number': _text(rc, 'RollCallNumber'),
                                     'totals': {k: _text(rc, f'Total{k.title()}') for k in ('yes', 'no', 'present')}})
-    senate_dates = set()
+    senate_dates, house_actions = set(), []
     for act in [c for c in root if _local(c.tag) == 'Action']:
         desc = _text(act, 'Description') or ''
+        rc = _child(act, 'RollCall')
+        if rc is not None and '(H)' in desc:
+            d = parse_date(_text(act, 'PubDate'))
+            yes, no = _text(rc, 'TotalYes'), _text(rc, 'TotalNo')
+            if d and (yes or '').isdigit() and (no or '').isdigit():
+                house_actions.append({'date': d, 'yes': int(yes), 'no': int(no), 'description': desc.strip()})
         if '(S)' in desc and SENATE_ACTION.search(desc) and not re.search(r'do pass', desc, re.I):
             d = parse_date(_text(act, 'PubDate'))
             if d:
                 senate_dates.add(d)
     return {'bill': bill, 'title': long_t or short_t, 'short_title': short_t, 'status': _text(root, 'LastAction'),
-            'house_rolls': house_rolls, 'senate_dates': sorted(senate_dates)}
+            'house_rolls': house_rolls, 'senate_dates': sorted(senate_dates), 'house_actions': house_actions}
 
 
 def read_member(root):
@@ -261,6 +267,14 @@ def parse_house_roll(text):
     return {'date': f'{d[3]}-{int(d[1]):02d}-{int(d[2]):02d}', 'session_day': day[1] if day else None,
             'number': num[1] if num else None, 'motion': ' — '.join(motion), 'tally': totals,
             'votes': [(name, HOUSE_CODES[c]) for c, name in entries]}, None
+
+
+def house_action(bill, parsed):
+    """The bill's House action that printed this roll call's date, yeas and nays, when exactly one does."""
+    tally = parsed.get('tally') or {}
+    hits = [a for a in bill.get('house_actions') or []
+            if a['date'] == parsed['date'] and a['yes'] == tally.get('yes') and a['no'] == tally.get('no')]
+    return hits[0]['description'] if len(hits) == 1 else None
 
 
 def house_passage(kind, motion):
@@ -425,12 +439,19 @@ def house_worker(tasks, f, deadline, out):
             out['people'].setdefault(key, p)
             votes.append((key, vote))
         b = t['bill']
+        motion = parsed['motion'] or ('Amendment' if t['kind'] == 'Amendment' else '')
+        action = house_action(b, parsed)
+        passage = house_passage(t['kind'], parsed['motion'])
+        if action:
+            # The bill's own action line names the motion; the sheet's heading follows it.
+            motion = f'{action} — {motion}' if motion else action
+            passage = passage or house_passage(t['kind'], action.split(' (H)')[0])
         out['rolls'].append({
             'session_name': t['session'], 'year_start': t['year'], 'year_end': t['year'], 'bill': b['bill'],
             'title': b['title'], 'bill_link': t['bill_link'], 'status': b['status'], 'date': parsed['date'],
-            'chamber': 'H', 'committee': None, 'motion': parsed['motion'] or ('Amendment' if t['kind'] == 'Amendment' else ''),
+            'chamber': 'H', 'committee': None, 'motion': motion,
             'source': t['url'], 'seq': f"{parsed['session_day'] or t['day']}.{parsed['number'] or t['number']}",
-            'votes': votes, 'tally': parsed['tally'], 'passage': house_passage(t['kind'], parsed['motion'])})
+            'votes': votes, 'tally': parsed['tally'], 'passage': passage})
 
 
 def senate_worker(tasks, f, deadline, out):

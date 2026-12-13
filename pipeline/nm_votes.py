@@ -17,8 +17,8 @@ Source: www.nmlegis.gov (robots.txt disallows only *.axd for all agents).
 
 The roll calls give surnames (with initials where two members share one) and no party or district, so those are left
 blank. Committee votes are in committee reports, not roll call files, and are not read. The X marks are matched to their
-columns from pdftotext's layout text; a page whose marks cannot be placed with certainty, or whose marks do not add up
-to the printed totals, is skipped and logged rather than guessed."""
+columns by their position on the page (pdftotext -bbox); a page whose marks cannot be placed with certainty, or whose
+marks do not add up to the printed totals, is skipped and logged rather than guessed."""
 import argparse
 import re
 import shutil
@@ -39,7 +39,7 @@ VOTES_DIR = SITE + '/Sessions/{folder}/votes/'
 SESSION_LABEL = re.compile(r'^(\d{4}) (Regular|(?:\d(?:st|nd|rd|th) )?Special|Extraordinary)\b')
 VOTE_FILE = re.compile(r'^([A-Z]+?)0*(\d+)([HS])VOTE([A-Z0-9]*)\.PDF$', re.I)
 COLUMN = {'YEA': 'Yea', 'YEAS': 'Yea', 'YES': 'Yea', 'NAY': 'Nay', 'NAYS': 'Nay', 'NO': 'Nay', 'PNV': 'Present',
-          'EXC': 'Excused', 'EXCUSED': 'Excused', 'ABS': 'Absent', 'ABSENT': 'Absent'}
+          'EXC': 'Excused', 'EXCUSED': 'Excused', 'ABS': 'Absent', 'ABSENT': 'Absent', 'REC': 'Abstain'}
 TOTAL_KEY = {'YEAS': 'Yea', 'NAYS': 'Nay', 'EXCUSED': 'Excused', 'ABSENT': 'Absent', 'PNV': 'Present'}
 NAME_LABEL = re.compile(r'\b(REPRESENTATIVE|SENATOR|MEMBER|NAME)\b')
 END_ROWS = re.compile(r'CERTIFIED|\((Speaker|Chief Clerk|President|Presiding Officer)\)|via Virtual|^\s*X\*?\s*-', re.I)
@@ -87,7 +87,7 @@ def bill_list(html, page_url):
     for row in re.findall(r'(?is)<tr[^>]*>(.*?)</tr>', html):
         cells = re.findall(r'(?is)<td[^>]*>(.*?)</td>', row)
         for i, cell in enumerate(cells):
-            m = re.search(r'''(?is)<a[^>]+href=["']([^"']*Legislation/Legislation\?[^"']*)["'][^>]*>(.*?)</a>''', cell)
+            m = re.search(r'''(?is)<a[^>]+href=["']((?:[^"']*/)?Legislation\?[^"']*)["'][^>]*>(.*?)</a>''', cell)
             if not m:
                 continue
             code = bill_code(strip_tags(m[2]))
@@ -106,7 +106,7 @@ def list_label(html):
     labels = Counter()
     for row in re.findall(r'(?is)<tr[^>]*>(.*?)</tr>', html):
         cells = re.findall(r'(?is)<td[^>]*>(.*?)</td>', row)
-        if cells and 'Legislation/Legislation?' in row:
+        if cells and re.search(r'''href=["'](?:[^"']*/)?Legislation\?''', row):
             label = re.sub(r'\s+', ' ', strip_tags(cells[-1])).replace('*', '').strip()
             if SESSION_LABEL.match(label):
                 labels[label] += 1
@@ -133,6 +133,16 @@ def bill_page_votes(html, page_url):
     return (folders.most_common(1)[0][0] if folders else None), list(dict.fromkeys(votes))
 
 
+def vote_labels(html, page_url):
+    """{vote pdf url: the bill page's own label for it, e.g. "Final Senate Vote"}."""
+    out = {}
+    for href, inner in re.findall(r'''(?is)<a[^>]+href=["']([^"']*/votes/[^"']+\.pdf)["'][^>]*>(.*?)</a>''', html):
+        label = re.sub(r'\s+', ' ', strip_tags(inner)).strip()
+        if label:
+            out.setdefault(norm_url(urljoin(page_url, unescape(href))), label)
+    return out
+
+
 def folder_files(html, page_url):
     """{file name upper case: url} from an IIS folder listing."""
     out = {}
@@ -154,26 +164,132 @@ def files_for(code, files):
 
 # ---- roll call PDFs -------------------------------------------------------------------------------------------------
 
-def pdf_text(raw):
+def pdf_boxes(raw):
+    """pdftotext -bbox output: every word with its position on the page, in points."""
     exe = shutil.which('pdftotext')
     if not exe:
         raise RuntimeError('pdftotext is not installed')
-    return subprocess.run([exe, '-layout', '-enc', 'UTF-8', '-', '-'], input=raw, capture_output=True, check=True,
+    return subprocess.run([exe, '-bbox', '-enc', 'UTF-8', '-', '-'], input=raw, capture_output=True, check=True,
                           timeout=120).stdout.decode('utf-8', 'replace')
 
 
-def chunks(line):
-    """[(start, text)] of the cells on a layout line (cells are two or more spaces apart); a mark that sits one space
-    after a name ('Cadena X') is split off."""
-    out = []
-    for m in re.finditer(r'\S+(?: \S+)*', line):
-        text, start = m.group(), m.start()
-        t = re.match(r'^(.*\S) (X\*?)$', text)
-        if t and not MARK.match(text):
-            out += [(start, t[1]), (start + len(t[1]) + 1, t[2])]
+# ---- roll calls from word positions (the live PDFs, read December 13, 2026) ---------------------------------------
+# pdftotext's layout text does not keep the X marks under their headings (the House sheet's NAY marks land under PNV),
+# so the marks are placed by their true position on the page: each X goes to the column heading whose centre is
+# nearest, and must sit within that heading's width. House sheets print "YEAS: 60  NAYS: 10 ..." above the grid;
+# Senate sheets print a "TOTAL =>" row under it, with each count under its column.
+
+WORD = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="[\d.]+">(.*?)</word>', re.S)
+
+
+def box_lines(page_xml):
+    """[[(x0, x1, text)]] lines of one page, top to bottom, words left to right (words within 3 pt of a line's top)."""
+    words = sorted(((float(b), float(a), float(c), unescape(w)) for a, b, c, w in WORD.findall(page_xml)))
+    lines = []
+    for y, x0, x1, w in words:
+        if lines and abs(lines[-1][0] - y) <= 3:
+            lines[-1][1].append((x0, x1, w))
         else:
-            out.append((start, text))
+            lines.append((y, [(x0, x1, w)]))
+    return [sorted(ws) for _, ws in lines]
+
+
+def line_text(ws):
+    """A line's words with spacing kept roughly as printed (one space per ~4 pt of gap), so letter-spaced motions
+    and two-space cell breaks read as they do in layout text."""
+    out, last = '', None
+    for x0, x1, w in ws:
+        if last is not None:
+            out += ' ' * max(1, round((x0 - last) / 4))
+        out += w
+        last = x1
     return out
+
+
+def parse_box_page(page_xml):
+    """(roll, problem) for one page of a roll call PDF, from word positions."""
+    lines = box_lines(page_xml)
+    texts = [line_text(ws) for ws in lines]
+    head = None
+    for i, ws in enumerate(lines):
+        kinds = {COLUMN.get(w) for _, _, w in ws}
+        if 'Yea' in kinds and 'Nay' in kinds:
+            head = i
+            break
+    if head is None:
+        return None, 'no column header'
+    cols = sorted({(x0, x1, COLUMN[w]) for x0, x1, w in lines[head] if w in COLUMN})
+    # each panel of the sheet starts at a Yea column; its names sit left of it, after the panel before
+    starts = [i for i, c in enumerate(cols) if c[2] == 'Yea']
+    panels = []
+    for n, i in enumerate(starts):
+        j = starts[n + 1] if n + 1 < len(starts) else len(cols)
+        left = cols[i - 1][1] + 3 if i else 0
+        panels.append((left, cols[i:j]))
+
+    def panel_of(x):
+        return max(n for n, (left, _) in enumerate(panels) if x >= left - 0.5) if x >= panels[0][0] - 0.5 else 0
+
+    printed = {}
+    for k, v in re.findall(r'\b(YEAS|NAYS|EXCUSED|ABSENT|PNV)\s*:\s*(\d+)', '\n'.join(texts)):
+        printed.setdefault(TOTAL_KEY[k], int(v))
+    votes, end = [], len(lines)
+    for i in range(head + 1, len(lines)):
+        ws, text = lines[i], texts[i]
+        if re.match(r'\s*TOTAL\b', text) or any(w == 'TOTAL' for _, _, w in ws):
+            end = i
+            for x0, x1, w in ws:
+                if w.isdigit():
+                    mid = (x0 + x1) / 2
+                    dist, vote = min((abs(mid - (a + b) / 2), v) for a, b, v in cols)
+                    if dist <= 12:
+                        printed[vote] = printed.get(vote, 0) + int(w)
+            break
+        if END_ROWS.search(text) or re.match(r'\s*(PASSED|FAILED)\s*:', text):
+            end = i
+            break
+        by_panel = {}
+        for x0, x1, w in ws:
+            by_panel.setdefault(panel_of(x0), []).append((x0, x1, w))
+        for p, items in sorted(by_panel.items()):
+            pcols = panels[p][1]
+            names = [w for x0, x1, w in items if not MARK.match(w) and x1 <= pcols[0][0] + 1]
+            marks = [(x0 + x1) / 2 for x0, x1, w in items if MARK.match(w)]
+            stray = [w for x0, x1, w in items if not MARK.match(w) and x1 > pcols[0][0] + 1]
+            if stray:
+                return None, f'text inside the vote columns: {text.strip()!r}'
+            if not marks and all(re.match(r'(?i)vacan|page \d', w) for w in names):
+                continue
+            if not names or len(marks) != 1:
+                return None, f'row not one name and one mark: {text.strip()!r}'
+            dist, vote, a, b = min((abs(marks[0] - (a + b) / 2), v, a, b) for a, b, v in pcols)
+            if not (a - 6 <= marks[0] <= b + 6):
+                return None, f'mark not under a column: {text.strip()!r}'
+            votes.append((' '.join(names), vote))
+    if 'Yea' not in printed or 'Nay' not in printed:
+        return None, 'no printed totals'
+    if not votes:
+        return None, 'no names'
+    got = Counter(v for _, v in votes)
+    for k in ('Yea', 'Nay', 'Excused', 'Absent', 'Present', 'Abstain'):
+        if got.get(k, 0) != printed.get(k, 0):
+            return None, f'printed {printed}, read {dict(got)}'
+    top = '\n'.join(texts[:head])
+    d = re.search(r'DATE:\s*(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})\b', top)
+    rcs = re.search(r'RCS#\s*(\d+)', top)
+    title = '\n'.join(texts[:3])
+    chamber = 'H' if 'HOUSE OF REPRESENTATIVES' in title else 'S' if 'SENATE' in title else None
+    year = (int(d[3]) + 2000 if len(d[3]) == 2 else int(d[3])) if d else None
+    result = re.search(r'\b(PASSED|FAILED)\s*:\s*(\d+)\s*-\s*(\d+)', '\n'.join(texts[end:]))
+    return {'date': f'{year}-{int(d[1]):02d}-{int(d[2]):02d}' if d else None, 'rcs': rcs[1] if rcs else '',
+            'chamber': chamber, 'motion': motion_of(texts[:head]),
+            'result': f'{result[1].title()} {result[2]}-{result[3]}' if result else None,
+            'votes': votes, 'tally': {k.lower(): v for k, v in printed.items()}}, None
+
+
+def parse_boxes(xml):
+    """[(roll or None, problem)] for each page of a roll call PDF's pdftotext -bbox output."""
+    return [parse_box_page(pg) for pg in re.findall(r'(?s)<page\b.*?</page>', xml) if WORD.search(pg)]
 
 
 WORDS = ('CONCURRENCE', 'RECONSIDER', 'AMENDMENTS', 'AMENDMENT', 'COMMITTEE', 'SUBSTITUTE', 'ADOPTION', 'OVERRIDE',
@@ -206,76 +322,6 @@ def motion_of(lines):
         if re.search(r'\b(FINAL PASSAGE|CONCUR|ADOPTION|OVERRIDE)\b', ln):
             return ln.strip()
     return None
-
-
-def parse_page(text):
-    """(roll, problem) for one page of a roll call PDF."""
-    lines = text.splitlines()
-    head = next((i for i, ln in enumerate(lines) if NAME_LABEL.search(ln) and re.search(r'\bYEAS?\b', ln) and re.search(r'\bNAYS?\b', ln)), None)
-    if head is None:
-        return None, 'no column header'
-    header = lines[head]
-    panels = [m.start() for m in NAME_LABEL.finditer(header)]
-    cols = [(m.start(), m.end(), COLUMN[m[1]]) for m in re.finditer(r'\b(YEAS?|YES|NAYS?|NO|PNV|EXC(?:USED)?|ABS(?:ENT)?)\b', header)]
-    top = '\n'.join(lines[:head])
-    printed = {}
-    for k, n in re.findall(r'\b(YEAS|NAYS|EXCUSED|ABSENT|PNV)\s*:\s*(\d+)', text):
-        printed.setdefault(TOTAL_KEY[k], int(n))
-    if 'Yea' not in printed or 'Nay' not in printed:
-        return None, 'no printed totals'
-
-    # A panel starts just after the last vote column of the panel before it, so names set a little left of their
-    # header still fall in the right panel.
-    bounds = [0]
-    for p in panels[1:]:
-        before = [b for a, b, _ in cols if a < p]
-        bounds.append((max(before) + 2) if before else p - 2)
-
-    def panel_of(pos):
-        return max(i for i, b in enumerate(bounds) if pos >= b)
-
-    votes = []
-    for ln in lines[head + 1:]:
-        if END_ROWS.search(ln):
-            break
-        cells = chunks(ln)
-        if not cells:
-            continue
-        by_panel = {}
-        for start, cell in cells:
-            by_panel.setdefault(panel_of(start), []).append((start, cell))
-        for p, items in sorted(by_panel.items()):
-            names = [c for s, c in items if not MARK.match(c)]
-            marks = [s for s, c in items if MARK.match(c)]
-            if not marks and all(re.match(r'(?i)vacan|page \d', c) for c in names):
-                continue  # a vacant seat or a page number, not a member
-            if len(names) != 1 or len(marks) != 1:
-                return None, f'row not one name and one mark: {ln.strip()!r}'
-            near = [(abs(marks[0] - (a + b) / 2), v, a, b) for a, b, v in cols if panel_of(a) == p]
-            if not near:
-                return None, 'mark outside the vote columns'
-            dist, vote, a, b = min(near)
-            if not (a - 3 <= marks[0] <= b + 1):
-                return None, f'mark not under a column: {ln.strip()!r}'
-            votes.append((names[0], vote))
-    if not votes:
-        return None, 'no names'
-    got = Counter(v for _, v in votes)
-    for k in ('Yea', 'Nay', 'Excused', 'Absent', 'Present'):
-        if got.get(k, 0) != printed.get(k, 0):
-            return None, f'printed {printed}, read {dict(got)}'
-    d = re.search(r'DATE:\s*(\d{1,2})/(\d{1,2})/(\d{4})', text)
-    rcs = re.search(r'RCS#\s*(\d+)', text)
-    chamber = 'S' if re.search(r'\bSENATE\b', top) and not re.search(r'HOUSE OF REPRESENTATIVES', top) else \
-              'H' if re.search(r'HOUSE OF REPRESENTATIVES', top) else None
-    motion = motion_of(lines[:head])
-    return {'date': f'{d[3]}-{int(d[1]):02d}-{int(d[2]):02d}' if d else None, 'rcs': rcs[1] if rcs else '', 'chamber': chamber,
-            'motion': motion, 'votes': votes, 'tally': {k.lower(): v for k, v in printed.items()}}, None
-
-
-def parse_pdf_text(text):
-    """[(roll or None, problem)] for each page of a roll call PDF's layout text."""
-    return [parse_page(page) for page in text.split('\f') if page.strip()]
 
 
 def is_passage(motion):
@@ -344,7 +390,9 @@ def run(budget_minutes=40, delay=1.0):
                 f.log.append({'url': page, 'tried_on': today, 'result': 'skipped: run time budget used up'})
                 continue
             try:
-                folder, linked = bill_page_votes(f.text(page), page)
+                bill_html = f.text(page)
+                folder, linked = bill_page_votes(bill_html, page)
+                labels = vote_labels(bill_html, page)
             except Exception as e:  # noqa: BLE001
                 print(f'NM {sname} {bill}: bill page failed: {e}')
                 continue
@@ -362,7 +410,7 @@ def run(budget_minutes=40, delay=1.0):
             code = bill_code(bill)
             for ch, pdf_url in files_for(code, files):
                 try:
-                    pages = parse_pdf_text(pdf_text(f.get(pdf_url)))
+                    pages = parse_boxes(pdf_boxes(f.get(pdf_url)))
                 except Exception as e:  # noqa: BLE001
                     print(f'NM {sname} {bill}: vote PDF failed {pdf_url}: {e}')
                     continue
@@ -377,6 +425,14 @@ def run(budget_minutes=40, delay=1.0):
                         skipped.append({'url': pdf_url, 'page': n, 'reason': problem})
                         f.log.append({'url': pdf_url, 'tried_on': today, 'result': f'skipped page {n}: {problem}'})
                         continue
+                    label = labels.get(norm_url(pdf_url))
+                    if rc['motion']:
+                        motion, passage = rc['motion'], is_passage(rc['motion'])
+                    else:  # Senate sheets print no motion; the bill page names the file ("Final Senate Vote")
+                        motion = label or 'Roll call'
+                        passage = bool(label and re.match(r'(?i)final (house|senate) vote$', label))
+                    if rc.get('result'):
+                        motion = f"{motion} ({rc['result']})"
                     votes = []
                     for name, vote in rc['votes']:
                         key, p = person(ch, name)
@@ -384,8 +440,8 @@ def run(budget_minutes=40, delay=1.0):
                         votes.append((key, vote))
                     rolls.append({'session_name': sname, 'year_start': year, 'year_end': year, 'bill': bill, 'title': title,
                                   'bill_link': page, 'status': actions, 'date': rc['date'], 'chamber': ch, 'committee': None,
-                                  'motion': rc['motion'] or 'Roll call', 'source': pdf_url, 'seq': rc['rcs'] or n,
-                                  'votes': votes, 'tally': rc['tally'], 'passage': is_passage(rc['motion'])})
+                                  'motion': motion, 'source': pdf_url, 'seq': rc['rcs'] or n,
+                                  'votes': votes, 'tally': rc['tally'], 'passage': passage})
     if skipped:
         print(f'NM: {len(skipped)} roll call pages skipped as unreadable: {skipped[:20]}')
     if not lists_read:
@@ -396,10 +452,13 @@ def run(budget_minutes=40, delay=1.0):
         'note': 'Official roll call PDFs linked from each bill’s page or kept in the session’s votes folder; every roll call '
                 'links to the PDF it came from. The roll calls list surnames (with initials where two members share one) and '
                 'no party or district. Committee votes are in committee reports, not roll call files, and are not included.'},
-        rules={'vote_codes': 'An X (or X*, a vote cast on the virtual console) under YEA → Yea, NAY → Nay, PNV (present, not '
-                             'voting) → Present, EXC → Excused, ABSENT → Absent.',
-               'passage': 'The motion printed on the roll call names final passage, concurrence, adoption or a veto override '
-                          '(“F I N A L  P A S S A G E”); amendment, tabling and other motions are not passage votes.',
+        rules={'vote_codes': 'An X (or X*, a vote cast on the virtual console) under YEA or YES → Yea, NAY or NO → Nay, PNV '
+                             '(present, not voting) → Present, EXC → Excused, ABSENT or ABS → Absent, REC (the Senate '
+                             'sheet’s recused column) → Abstain. Marks are placed by their position on the page.',
+               'passage': 'House sheets print the motion (“F I N A L  P A S S A G E”): final passage, concurrence, adoption or a '
+                          'veto override counts; amendment, tabling and other motions do not. Senate sheets print no motion; '
+                          'there a roll call counts when the bill’s own page labels the file “Final Senate Vote”, and the '
+                          'sheet’s printed result (“PASSED: 29-13”) is added to the motion.',
                'unreadable': 'A roll call page whose marks cannot be placed under a column, or do not add up to the printed '
                              'totals, is skipped and logged.'},
         retrievals=f.log)

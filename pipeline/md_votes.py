@@ -237,7 +237,7 @@ def parse_floor(text, url=''):
 
 # ---- committee voting record PDFs ---------------------------------------------------------------------------------
 
-NAME_CELL = re.compile(r"^([A-Z][A-Za-z'\-]+(?: [A-Z][A-Za-z'\-]+)*, [A-Z]\.?(?: ?[A-Z]\.)?)(?:,\s*(Vice Chair|Chair|Co-Chair))?$")
+NAME_CELL = re.compile(r"^([A-Z][A-Za-z'\-]+(?: [A-Z][A-Za-z'\-]+)*, [A-Z]\.?(?: ?[A-Z]\.)?)(?:,\s*(Vice Chair|Vice|Chair|Co-Chair))?$")
 
 
 def parse_committee(text):
@@ -268,8 +268,11 @@ def parse_committee(text):
             cs = cells(ln)
             if cs:
                 m = NAME_CELL.match(cs[0][1].strip())
+                if m and any(re.search(r'(?i)does not vote', c) for _, c in cs[1:]):
+                    continue  # "Chair generally does not vote": not a vote, and not in the Totals row
                 if m:
-                    rows.append((m[1], m[2], cs[1:]))
+                    role = 'Vice Chair' if m[2] == 'Vice' else m[2]  # the sheet wraps "Vice Chair" onto two lines
+                    rows.append((m[1], role, cs[1:]))
     return out
 
 

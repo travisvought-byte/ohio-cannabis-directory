@@ -135,6 +135,15 @@ class TestHouse(unittest.TestCase):
         self.assertTrue(mo.house_passage('BillText', rc['motion']))
         self.assertFalse(mo.house_passage('Amendment', rc['motion']))
         self.assertFalse(mo.house_passage('BillText', 'HB 461 — HBs FOR PERFECTION : MEDICAL MARIJUANA'))
+        # Real sheets print the sponsor and title, not the motion: the bill's own action line names it.
+        b = mo.read_zip(zip_bytes())[0][0]
+        self.assertEqual(b['house_actions'], [{'date': '2017-03-08', 'yes': 4, 'no': 2,
+                                               'description': 'Third Read and Passed (H)'}])
+        sheet = {'date': '2017-03-08', 'tally': {'yes': 4, 'no': 2, 'present': 1}}
+        self.assertEqual(mo.house_action(b, sheet), 'Third Read and Passed (H)')
+        self.assertIsNone(mo.house_action(b, dict(sheet, tally={'yes': 5, 'no': 2})))
+        self.assertTrue(mo.house_passage('BillText', 'Third Read and Passed'))
+        self.assertFalse(mo.house_passage('BillText', 'HINMAN (103) — CANNABIS — 6366H.02P'))
         bad, why = mo.parse_house_roll(ROLL.replace('Total No : 2', 'Total No : 3'))
         self.assertIsNone(bad)
         self.assertIn('no', why)
