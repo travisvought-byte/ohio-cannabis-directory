@@ -68,6 +68,8 @@ for line in open('tools/debug_urls.txt'):
             txt = raw.decode('utf-8', 'replace')
         print(f'[{len(raw)} bytes]')
         import os, re
+        if os.environ.get('HREFS'):
+            print('HREFS', sorted(set(re.findall(r'href="([^"#]+)"', txt))))
         find = os.environ.get("FIND")
         if find:
             for i, m in enumerate(re.finditer(find, txt)):
