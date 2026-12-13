@@ -1,5 +1,5 @@
 """Temporary: print what a few public legislature pages return, to fix pullers. Raw pages stay in the job log only."""
-import json, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from pipeline.votes_common import Fetcher
 
 f = Fetcher(delay=2)
@@ -21,6 +21,8 @@ for line in open('tools/debug_urls.txt'):
             with tempfile.NamedTemporaryFile(suffix='.pdf') as t:
                 t.write(raw); t.flush()
                 txt = subprocess.run(['pdftotext', '-layout', t.name, '-'], capture_output=True, text=True).stdout
+                if os.environ.get("BBOX"):
+                    txt = subprocess.run(['pdftotext', '-bbox', t.name, '-'], capture_output=True, text=True).stdout
         else:
             txt = raw.decode('utf-8', 'replace')
         print(f'[{len(raw)} bytes]')
