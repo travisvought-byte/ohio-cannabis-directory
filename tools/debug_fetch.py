@@ -1,0 +1,29 @@
+"""Temporary: print what a few public legislature pages return, to plan pullers. Raw pages stay in the job log only."""
+import os, re, subprocess, tempfile
+from pipeline.votes_common import Fetcher
+
+f = Fetcher(delay=2)
+HEAD = int(os.environ.get('HEAD', '1500'))
+for line in open('tools/debug_urls.txt'):
+    url = line.strip()
+    if not url or url.startswith('#'):
+        continue
+    print(f'\n######## {url}')
+    try:
+        raw = f.get(url)
+    except Exception as e:  # noqa: BLE001
+        print('FAILED', e); continue
+    if raw[:4] == b'%PDF':
+        with tempfile.NamedTemporaryFile(suffix='.pdf') as t:
+            t.write(raw); t.flush()
+            txt = subprocess.run(['pdftotext', '-layout', t.name, '-'], capture_output=True, text=True).stdout
+    else:
+        txt = raw.decode('utf-8', 'replace')
+    print(f'[{len(raw)} bytes]')
+    if 'robots' in url:
+        print(txt[:3000]); continue
+    body = re.sub(r'(?s)<script.*?</script>|<style.*?</style>', ' ', txt)
+    print('TEXT>>', re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', body))[:HEAD])
+    hrefs = sorted(set(re.findall(r'href="([^"#]+)"', txt)))
+    keep = [h for h in hrefs if re.search(os.environ.get('HREF_RE', r'(?i)vote|journal|roll|bill'), h)]
+    print('HREFS>>', len(hrefs), keep[:60])
