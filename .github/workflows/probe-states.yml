@@ -11,7 +11,7 @@ on:
       - '.github/workflows/probe-states.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probe:
@@ -23,8 +23,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/states_probe.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe-out
-          path: probe-out
-          retention-days: 3
+      - name: Keep the samples on the work branch (not main) so they can be read
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan probe-tmp
+          git rm -rq --cached .
+          git add -f probe-out
+          git commit -qm "Temporary raw samples of legislatures' public vote pages"
+          git push -f origin HEAD:refs/heads/claude/project-thread-z5pp76

@@ -97,6 +97,8 @@ P = [
     ('OK', 'https://oksenate.gov/senate-votes'),
     ('LA', 'https://legis.la.gov/legis/BillInfo.aspx?s=19RS&b=HB358'),
     ('MA', 'https://malegislature.gov/api/GeneralCourts/192/Branches/Senate/RollCalls'),
+    ('SD', 'https://sdlegislature.gov/api/Votes/1'),
+    ('NC', 'https://www.ncleg.gov/Legislation/Votes/RollCallVoteTranscript/2021/S/500'),
 ]
 
 robots = {}
