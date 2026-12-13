@@ -21,7 +21,7 @@ TOPIC_LABEL = {'adult-use': 'Adult use', 'medical': 'Medical', 'hemp': 'Hemp and
 STATUS = {0: 'Pre-filed or not stated', 1: 'Introduced', 2: 'Passed one chamber', 3: 'Passed both chambers', 4: 'Signed into law',
           5: 'Vetoed', 6: 'Failed', 7: 'Veto overridden', 8: 'Chaptered', 9: 'Referred', 10: 'Reported favorably',
           11: 'Reported unfavorably', 12: 'Draft'}
-PARTY = {'D': 'Democrat', 'R': 'Republican', 'I': 'Independent', 'G': 'Green', 'L': 'Libertarian', 'N': 'Nonpartisan'}
+PARTY = {'D': 'Democrat', 'R': 'Republican', 'I': 'Independent', 'G': 'Green', 'L': 'Libertarian', 'N': 'Nonpartisan', 'DFL': 'Democratic-Farmer-Labor'}
 CSS = ('.v-y{font-weight:700}.v-n{font-weight:700;text-decoration:underline dotted}.v-o{font-style:italic}'
        '.v-tally{white-space:nowrap}.v-find{max-width:520px;margin:10px 0}.v-find label{display:block;font-weight:700;margin-bottom:4px}'
        '.v-find input{width:100%;min-height:44px;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px;'

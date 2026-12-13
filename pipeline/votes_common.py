@@ -67,9 +67,17 @@ class Fetcher:
             except urllib.error.HTTPError as e:
                 rp.parse([] if e.code in (404, 410) else ['User-agent: *', 'Disallow: /'])
                 crawl = None
-            except Exception:  # noqa: BLE001  (no robots.txt reachable: treat as no rules)
-                rp.parse([])
-                crawl = None
+            except Exception:  # noqa: BLE001  (robots.txt unreachable: try once more, then stay off the host)
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(base + '/robots.txt', headers={'User-Agent': UA}), timeout=60) as r:
+                        rp.parse(r.read().decode('utf-8', 'replace').splitlines())
+                    crawl = rp.crawl_delay(UA)
+                except urllib.error.HTTPError as e:
+                    rp.parse([] if e.code in (404, 410) else ['User-agent: *', 'Disallow: /'])
+                    crawl = None
+                except Exception:  # noqa: BLE001
+                    rp.parse(['User-agent: *', 'Disallow: /'])
+                    crawl = None
             self._robots[base] = (rp, float(crawl) if crawl else None)
         return self._robots[base][0].can_fetch(UA, url)
 

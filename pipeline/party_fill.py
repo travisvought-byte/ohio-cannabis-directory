@@ -25,7 +25,7 @@ import yaml
 SOURCE = {'name': 'Open States people dataset (secondary source, compiled from the legislatures’ own member rosters)',
           'url': 'https://github.com/openstates/people', 'license': 'CC0 1.0',
           'license_url': 'https://creativecommons.org/publicdomain/zero/1.0/'}
-PARTY = {'democratic': 'D', 'democrat': 'D', 'republican': 'R', 'independent': 'I', 'green': 'G', 'libertarian': 'L',
+PARTY = {'democratic': 'D', 'democrat': 'D', 'democratic-farmer-labor': 'DFL', 'dfl': 'DFL', 'republican': 'R', 'independent': 'I', 'green': 'G', 'libertarian': 'L',
          'nonpartisan': 'N'}
 UPPER = {'sen', 'senator', 'senate'}
 LOWER = {'rep', 'representative', 'del', 'delegate', 'assembly member', 'assemblymember', 'house', 'assembly'}
