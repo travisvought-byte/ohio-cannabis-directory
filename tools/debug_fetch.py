@@ -22,8 +22,7 @@ for line in open('tools/debug_urls.txt'):
             z = zipfile.ZipFile(io.BytesIO(raw))
             names = z.namelist()
             print('zip entries', len(names), names[:3], names[-25:])
-            for n in names[:2] + names[-3:]:
-                print('#### head of', n); print(z.read(n)[:1500].decode('utf-8', 'replace'))
+
             shown = 0
             for n in names:
                 data = z.read(n)
