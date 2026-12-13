@@ -20,6 +20,7 @@ source. A roll call whose names do not add up to the totals printed in the journ
 and logged rather than guessed. Committee votes are not printed member by member in the journals and are not read."""
 import html as _html
 import re
+import time
 from datetime import date
 
 from pipeline.votes_common import CANNABIS, FROM_YEAR, Fetcher, build_record, slug, write
@@ -38,6 +39,8 @@ PARA = re.compile(r'(?is)<p\b([^>]*)>(.*?)</p>')
 HEAD = re.compile(r'(Yeas|Nays|Excused|Not Voting)\s*[—–-]\s*(\d+)', re.I)
 SECTION_VOTE = {'yeas': 'Yea', 'nays': 'Nay', 'excused': 'Excused', 'not voting': 'Not voting'}
 SKIPPED = []
+NOT_READ = []
+BUDGET = 50 * 60  # seconds; the pull job stops at 60 minutes, so the newest sessions are read first
 
 
 def bienniums(today=None):
@@ -171,8 +174,12 @@ def rolls_for(obj, desc, last, rows, journals, people):
 
 def run(today=None):
     f = Fetcher(delay=1.3, timeout=180)
-    rolls, people, cache = [], {}, {}
-    for s in bienniums(today):
+    rolls, people, cache, t0 = [], {}, {}, time.monotonic()
+    for s in reversed(bienniums(today)):
+        if time.monotonic() - t0 > BUDGET:
+            NOT_READ.append(s)
+            print(f'MI {s}: not read this run (time budget)')
+            continue
         try:
             items = bill_list(decode(f.get(SEARCH.format(s=s))))
         except Exception as e:  # noqa: BLE001
@@ -180,7 +187,11 @@ def run(today=None):
             continue
         picked = [it for it in items if CANNABIS.search(it[2])]
         got = 0
-        for obj, _kind, desc, last in picked:
+        for i, (obj, _kind, desc, last) in enumerate(picked):
+            if time.monotonic() - t0 > BUDGET + 5 * 60:
+                NOT_READ.append(f'{s} (bills after {picked[i - 1][0] if i else "the first"})')
+                print(f'MI {s}: stopped at {obj} (time budget)')
+                break
             try:
                 rows = history(decode(f.get(BILL.format(obj=obj))))
             except Exception as e:  # noqa: BLE001
@@ -214,7 +225,8 @@ def record(rolls, people, log=None):
                  'Collected under the Legislature’s Automated Data Collection Policy (no more than one request per second).',
          'retrieved_on': date.today().isoformat()},
         {'bill_match': 'official bill description names marihuana, cannabis, hemp or THC',
-         'chambers': 'House and Senate floor votes', 'skipped': SKIPPED},
+         'chambers': 'House and Senate floor votes', 'skipped': SKIPPED,
+         'sessions_not_read': NOT_READ},
         log)
 
 

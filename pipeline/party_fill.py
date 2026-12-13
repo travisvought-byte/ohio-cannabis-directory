@@ -32,6 +32,10 @@ LOWER = {'rep', 'representative', 'del', 'delegate', 'assembly member', 'assembl
 SKIP_STATES = {'NE'}  # one nonpartisan chamber
 
 
+def slug(text):
+    return re.sub(r'[^a-z0-9]+', '-', (text or '').lower()).strip('-')
+
+
 def norm(text):
     t = unicodedata.normalize('NFKD', text or '').encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z]', '', t)
@@ -113,6 +117,12 @@ def hints(person, pid):
         elif parts:
             last = parts[0]
     last = re.sub(r'\(.*?\)', ' ', last or '').strip()
+    m = re.match(r'^(.+?),?\s+([A-Z]{1,3})\.?$', last)  # 'Brown E', 'Giglio JA': surname and initials (New York)
+    if m and not first:
+        last, first = m[1], m[2][0]
+    m = re.search(r'-([a-z]{1,2})$', pid)  # 'CO-H-stewart-k': the puller kept the initial in the key only
+    if m and not first and pid.endswith(f'-{slug(last)}-{m[1]}'):
+        first = m[1][0]
     district = str(person.get('district') or '').lstrip('0') or None
     if not district:
         m = re.search(r'\((\d+)(?:st|nd|rd|th)?\)', name) or re.search(r'-(\d+)$', pid)
@@ -131,7 +141,7 @@ def vote_years(rec):
     return years
 
 
-def fill(rec, people):
+def fill(rec, people, explain=False):
     """Fills party (and a blank district) in place; returns (filled, still blank, ambiguous)."""
     years = vote_years(rec)
     index = {}
@@ -142,16 +152,22 @@ def fill(rec, people):
     for pid, person in rec['people'].items():
         if person.get('party'):
             continue
-        ch = chamber(person.get('role'))
+        joint = re.match(r'^[A-Z]{2}-J-', pid) or (person.get('role') or '').lower() == 'legislator'
+        ch = 'either' if joint else chamber(person.get('role'))  # conference-committee members sit in either chamber
         ys = years.get(pid) or ({year(person.get('source_session'))} - {None})
         last, first, district = hints(person, pid)
         if not ch or not ys or not last:
             blank += 1
+            if explain:
+                print(f'  {pid}: no chamber, years or surname ({ch}, {ys}, {last})')
             continue
         lo, hi = min(ys), max(ys)
         found = []
-        for p in index.get(norm(last), []):
-            seats = held(p, ch, lo, hi)
+        pool = index.get(norm(last), [])
+        if not pool and len(norm(last)) >= 12:  # a name cut short by the source ('Chandler-Waterm')
+            pool = [p for k, ps in index.items() if k.startswith(norm(last)) for p in ps]
+        for p in pool:
+            seats = held(p, ch, lo, hi) if ch != 'either' else (held(p, 'upper', lo, hi) or held(p, 'lower', lo, hi))
             if seats is None:
                 continue
             if district and any(seats) and district not in seats:
@@ -160,6 +176,14 @@ def fill(rec, people):
                 continue
             found.append((p, seats))
         uniq = {id(p): (p, s) for p, s in found}
+        if len(uniq) > 1:  # the dataset sometimes holds one legislator twice; same full name and party is one person
+            kinds = {(norm(p['name']), party_at(p, lo, hi)) for p, _ in uniq.values()}
+            if len(kinds) == 1 and None not in next(iter(kinds)):
+                uniq = dict([next(iter(uniq.items()))])
+        if explain and len(uniq) != 1:
+            near = [(p['name'], [(r.get('type'), r.get('start_date'), r.get('end_date'), r.get('district'))
+                                 for r in p['roles']]) for p in index.get(norm(last), [])]
+            print(f'  {pid}: {len(uniq)} matches for {last!r} {first} d{district} {ch} {lo}-{hi}; same surname: {near}')
         if len(uniq) != 1:
             ambiguous += len(uniq) > 1
             blank += 1
@@ -170,6 +194,9 @@ def fill(rec, people):
             blank += 1
             continue
         person['party'] = party
+        if ch == 'either':  # a conference-committee member: the chamber comes from the seat held then
+            up, low = held(p, 'upper', lo, hi), held(p, 'lower', lo, hi)
+            person['role'] = 'Sen' if up and not low else 'Rep' if low and not up else 'Legislator'
         person['party_source'] = {'dataset': 'openstates/people', 'person': p['id']}
         if not person.get('district') and len(set(seats)) == 1 and seats[0]:
             person['district'] = seats[0]
@@ -180,6 +207,8 @@ def fill(rec, people):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--people', required=True, help='the openstates/people data folder')
+    ap.add_argument('--explain', action='store_true', help='print why each blank stayed blank')
+    ap.add_argument('--dry', action='store_true', help='write nothing')
     ap.add_argument('files', nargs='+')
     a = ap.parse_args(argv)
     for f in a.files:
@@ -195,8 +224,8 @@ def main(argv=None):
         if not people:
             print(f'{st}: no Open States people found')
             continue
-        filled, blank, ambiguous = fill(rec, people)
-        if filled:
+        filled, blank, ambiguous = fill(rec, people, a.explain)
+        if filled and not a.dry:
             rec['party_source'] = dict(SOURCE, read_on=date.today().isoformat(), filled=filled, still_blank=blank,
                                        note='Party, and district where the roll call gave none, come from this dataset '
                                             'only when exactly one legislator of that state held a seat in the same '

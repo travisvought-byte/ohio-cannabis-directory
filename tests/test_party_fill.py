@@ -59,6 +59,34 @@ class TestFill(unittest.TestCase):
         self.assertEqual(pf.hints({'name': 'Anderson (110th)', 'last_name': 'Anderson'}, 'MS-H-a'), ('Anderson', None, '110'))
         self.assertEqual(pf.hints({'name': 'Adams(LaNier)', 'last_name': 'Adams(LaNier)'}, 'ID-H-a'), ('Adams', None, None))
 
+    def test_hints_initials(self):
+        self.assertEqual(pf.hints({'name': 'Brown E', 'last_name': 'Brown E'}, 'NY-A-brown-e'), ('Brown', 'e', None))
+        self.assertEqual(pf.hints({'name': 'Giglio JA', 'last_name': 'Giglio JA'}, 'NY-A-giglio-ja'), ('Giglio', 'j', None))
+        self.assertEqual(pf.hints({'name': 'Stewart', 'last_name': 'Stewart'}, 'CO-H-stewart-k'), ('Stewart', 'k', None))
+        self.assertEqual(pf.hints({'name': 'Lee', 'last_name': 'Lee'}, 'MN-H93-lee'), ('Lee', None, None))
+
+    def test_joint_duplicate_and_cut_names(self):
+        def person(pid, given, family, roles, party='Democratic'):
+            return {'id': pid, 'name': f'{given} {family}', 'family': family, 'given': given, 'others': [],
+                    'roles': roles, 'party': [{'name': party}]}
+        people = [person('p1', 'Bob', 'Gardner', [{'type': 'upper', 'start_date': '2017-01-11', 'district': '12'}],
+                         'Republican'),
+                  person('p2', 'Helene', 'Weinstein', [{'type': 'lower', 'end_date': '2020-12-31', 'district': '41'}]),
+                  person('p3', 'Helene', 'Weinstein', [{'type': 'lower', 'start_date': '1981-01-03', 'district': '41'}]),
+                  person('p4', 'Karines', 'Chandler-Waterman', [{'type': 'lower', 'start_date': '2023-01-01'}])]
+        rec = {'state': 'XX', 'people': {
+            'XX-J-bob-gardner': {'name': 'Bob Gardner', 'last_name': None, 'role': 'Rep', 'party': None},
+            'XX-A-weinstein': {'name': 'Weinstein', 'last_name': 'Weinstein', 'role': 'Assembly member', 'party': None},
+            'XX-A-chandler-waterm': {'name': 'Chandler-Waterm', 'last_name': 'Chandler-Waterm',
+                                     'role': 'Assembly member', 'party': None}},
+            'roll_calls': [{'date': '2018-05-01', 'votes': [{'people_id': 'XX-J-bob-gardner'}, {'people_id': 'XX-A-weinstein'}]},
+                           {'date': '2024-05-01', 'votes': [{'people_id': 'XX-A-chandler-waterm'}]}]}
+        pf.fill(rec, people)
+        p = rec['people']
+        self.assertEqual((p['XX-J-bob-gardner']['party'], p['XX-J-bob-gardner']['role']), ('R', 'Sen'))
+        self.assertEqual(p['XX-A-weinstein']['party'], 'D')
+        self.assertEqual(p['XX-A-chandler-waterm']['party'], 'D')
+
     def test_main_and_page(self):
         with tempfile.TemporaryDirectory() as t:
             f = Path(t) / 'FL.json'

@@ -269,7 +269,7 @@ class Run:
         key = f'{chamber}-{vc.slug(printed)}'
         last = re.sub(r',?\s+[A-Z]\.$', '', printed).strip() if surname_only else None
         self.people.setdefault(key, {'name': printed, 'last_name': last, 'party': None, 'district': None,
-                                     'role': 'Sen' if chamber == 'S' else 'Rep'})
+                                     'role': {'S': 'Sen', 'H': 'Rep'}.get(chamber, 'Legislator')})
         return key
 
     def add(self, b, chamber, date_, committee, motion, url, printed_votes, passage, tally, seq):
