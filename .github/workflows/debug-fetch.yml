@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {GREP: '(?i)histor|GetMeasure|Vote[A-Z]', GREPMAX: '15', GREPB: '150', GREPN: '300'}
+        env: {GREP: '(?i)ayes', GREPMAX: '6', GREPB: '600', GREPN: '1200'}
