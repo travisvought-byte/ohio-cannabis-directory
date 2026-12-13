@@ -15,4 +15,4 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python -m tools.debug_fetch
-        env: {GREP: 'Roll Call No\.(?:\s|&nbsp;|&#160;|<[^>]*>)*235', GREPMAX: '2', GREPB: '200', GREPN: '9000'}
+        env: {GREP: 'Not(?:\s|&nbsp;|&#160;)+Voting', GREPMAX: '3', GREPB: '2500', GREPN: '1200'}
