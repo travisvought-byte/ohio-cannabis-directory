@@ -36,8 +36,8 @@ ROW = re.compile(r'(?s)<tr>(.*?)</tr>')
 WHEN = re.compile(r'(\d{1,2})-(\d{1,2})\s*\((H|S)\)')
 VOTE_LINK = re.compile(r'MeasureVotes\?id=(\d+)')
 MEMBER = re.compile(r'(?s)<li[^>]*>\s*<span[^>]*>(.*?)</span>\s*<span class="[^"]*\bvote-([\w-]+)[^"]*"[^>]*>(.*?)</span>')
-TALLY = re.compile(r'(Ayes|Nays|Excused for Business of the House|Excused|Absent|Attending Legislative Business)'
-                   r',?\s*(\d+)')
+TALLY = re.compile(r'(?i)\b(Ayes|Nays|Excused for Business of the House|Excused|Absent|Attending Legislative Business)'
+                   r',?\s*(\d+)')  # 2017 histories write "Ayes, 22; nays, 8"
 TALLY_KEY = {'Ayes': 'yea', 'Nays': 'nay', 'Excused': 'excused', 'Excused for Business of the House': 'excused_business',
              'Absent': 'absent', 'Attending Legislative Business': 'legislative_business'}
 VOTE_CLASS = {'aye': 'Yea', 'yea': 'Yea', 'nay': 'Nay', 'no': 'Nay', 'excused': 'Excused', 'exc': 'Excused',
@@ -73,7 +73,8 @@ def measures(page):
 def tally_of(text):
     t = {}
     for k, n in TALLY.findall(text):
-        t[TALLY_KEY[k]] = t.get(TALLY_KEY[k], 0) + int(n)
+        key = TALLY_KEY[next(x for x in TALLY_KEY if x.lower() == k.lower())]
+        t[key] = t.get(key, 0) + int(n)
     return t
 
 

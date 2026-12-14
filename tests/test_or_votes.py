@@ -47,6 +47,10 @@ class TestOregon(unittest.TestCase):
                                      (FIX / 'votes_532283.html').read_text(), {}))
         self.assertEqual(len(o.SKIPPED), 1)
 
+    def test_tally_lower_case(self):
+        self.assertEqual(o.tally_of('Passed. Ayes, 22; nays, 8--Baertschiger Jr., Boquist. Excused, 1--Kruse.'),
+                         {'yea': 22, 'nay': 8, 'excused': 1})
+
     def test_passage_words(self):
         self.assertFalse(o.is_passage('Motion to refer to Rules failed. Ayes, 10; Nays, 20.'))
         self.assertIsNone(o.result_of('Motion to substitute minority report. Ayes, 10'))
