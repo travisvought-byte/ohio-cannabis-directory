@@ -113,7 +113,7 @@ def journal_rolls(page):
     return out
 
 
-BLOCK = re.compile(r'(?is)<(p|h4)\b[^>]*>(.*?)</\1>')
+BLOCK = re.compile(r'(?is)<(p|h4)\b[^>]*>(.*?)</\1\s*>')  # the 2017-18 journals write "</P\n>"
 NAMEISH = re.compile(r"(?:(?:[A-Z][\w'’.\-]*|de|van|von|la|du|del)(?:\s+|$))+")
 
 
@@ -141,7 +141,8 @@ def journal_rolls_table(page):
                 cur[sec] = (int(n), [])
             continue
         if cur is not None and sec and NAMEISH.fullmatch(t.strip() + ' '):
-            parts = re.split(r'\s{2,}', t) if re.search(r'\s{2,}', t) else t.split()
+            parts = (t.split('\t') if '\t' in t else  # 2017-18: names separated by tabs
+                     re.split(r'\s{2,}', t) if re.search(r'\s{2,}', t) else t.split())
             cur[sec][1].extend(x.strip() for x in parts if x.strip())
             continue
         cur, sec = None, None

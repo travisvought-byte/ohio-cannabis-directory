@@ -85,6 +85,19 @@ class TestMichigan(unittest.TestCase):
         self.assertFalse(mi.rolls_for('2023-HB-4127', 'd', 'x', [], {}, {}))
 
 
+class TestJournal2018(unittest.TestCase):
+    """journal_2018.html is roll call 108 from the House Journal of February 28, 2018 (2018-HJ-02-28-022): paragraphs
+    closed with "</P" and ">" on the next line, names separated by tabs."""
+
+    def test_tab_layout(self):
+        page = (FIX / 'journal_2018.html').read_text(encoding='utf-8')
+        rc = mi.journal_rolls(page)[108]
+        self.assertEqual((rc['yeas'][0], len(rc['yeas'][1])), (104, 104))
+        self.assertEqual(rc['nays'], (5, ['Brann', 'Johnson', 'Reilly', 'Singh', 'Greimel']))
+        self.assertIn('Gay-Dagnogo', rc['yeas'][1])
+        self.assertIn('VanSingel', rc['yeas'][1])
+
+
 if __name__ == '__main__':
     unittest.main()
 
