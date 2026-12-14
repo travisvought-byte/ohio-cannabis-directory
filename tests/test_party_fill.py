@@ -53,6 +53,20 @@ class TestFill(unittest.TestCase):
         self.assertEqual((filled, ambiguous), (5, 1))
         self.assertEqual(p['FL-H-abruzzo']['party_source']['person'], 'ocd-person/aaaa-0002')
 
+    def test_same_party_namesakes(self):
+        rec = record()
+        people = pf.load_people(PEOPLE, 'FL')
+        for p in people:
+            if p['name'] == 'Ann Smith':
+                p['party'] = [{'name': 'Republican'}]  # both House Smiths now sat as Republicans
+        filled, blank, ambiguous = pf.fill(rec, people)
+        smith = rec['people']['FL-H-smith']
+        self.assertEqual(smith['party'], 'R')
+        self.assertIsNone(smith['district'])  # which Smith voted is still unknown, so no district
+        self.assertEqual(sorted(smith['party_source']['people']), ['ocd-person/aaaa-0004', 'ocd-person/aaaa-0005'])
+        self.assertIn('same party', smith['party_source']['match'])
+        self.assertEqual((filled, ambiguous), (6, 0))
+
     def test_hints(self):
         self.assertEqual(pf.hints({'name': 'Adams, D.M.', 'last_name': 'Adams'}, 'VA-H-adams-dm'), ('Adams', 'd', None))
         self.assertEqual(pf.hints({'name': 'Adrienne Benavidez', 'last_name': None}, 'CO-H-x'), ('Benavidez', 'a', None))

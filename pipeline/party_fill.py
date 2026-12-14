@@ -207,6 +207,16 @@ def fill(rec, people, explain=False):
             near = [(p['name'], [(r.get('type'), r.get('start_date'), r.get('end_date'), r.get('district'))
                                  for r in p['roles']]) for p in index.get(norm(last), [])]
             print(f'  {pid}: {len(uniq)} matches for {last!r} {first} d{district} {ch} {lo}-{hi}; same surname: {near}')
+        if len(uniq) > 1:  # two or more members share the surname; if they all sat for one party, the party is known
+            parties = {party_at(p, lo, hi) for p, _ in uniq.values()}
+            if len(parties) == 1 and None not in parties:
+                person['party'] = parties.pop()
+                person['party_source'] = {
+                    'dataset': 'openstates/people', 'people': sorted(p['id'] for p, _ in uniq.values()),
+                    'match': f'the roll call does not say which of {len(uniq)} members of that surname in that chamber '
+                             'voted; all of them belonged to the same party then'}
+                filled += 1
+                continue
         if len(uniq) != 1:
             ambiguous += len(uniq) > 1
             blank += 1
@@ -262,7 +272,9 @@ def main(argv=None):
                                             'district or first initial. Where the dataset\'s role dates stop short, '
                                             'the years are widened by two and only a lone member of that surname '
                                             '(in that chamber, or failing that in either chamber) counts; those '
-                                            'lawmakers are marked. Anyone else is left '
+                                            'lawmakers are marked. Where two or more members of that surname sat in '
+                                            'that chamber then and all belonged to one party, that party is given '
+                                            'and marked, with no district. Anyone else is left '
                                             'blank.')
             path.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
         print(f'{st}: party filled for {filled} of {missing}; {blank} still blank ({ambiguous} with more than one match)')
