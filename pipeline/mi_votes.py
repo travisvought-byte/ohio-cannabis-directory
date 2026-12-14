@@ -23,7 +23,7 @@ import re
 import time
 from datetime import date
 
-from pipeline.votes_common import CANNABIS, FROM_YEAR, Fetcher, build_record, slug, write
+from pipeline.votes_common import CANNABIS, FROM_YEAR, Fetcher, build_record, carry_forward, slug, write
 
 STATE = 'MI'
 BASE = 'https://www.legislature.mi.gov'
@@ -229,6 +229,7 @@ def rolls_for(obj, desc, last, rows, journals, people):
 def run(today=None):
     f = Fetcher(delay=1.1, timeout=180)
     rolls, people, cache, t0 = [], {}, {}, time.monotonic()
+    failed_bills, failed_links = set(), set()
     for s in reversed(bienniums(today)):
         if time.monotonic() - t0 > BUDGET:
             NOT_READ.append(s)
@@ -251,6 +252,7 @@ def run(today=None):
                 rows = history(decode(f.get(BILL.format(obj=obj))))
             except Exception as e:  # noqa: BLE001
                 print(f'MI {obj}: bill page failed ({e})')
+                failed_bills.add(f'{STATE}|{s} Regular Session|{bill_label(obj)}')
                 continue
             for r in rows:
                 j = r['journal']
@@ -260,6 +262,7 @@ def run(today=None):
                         cache[j] = journal_rolls(decode(f.get(JOURNAL.format(s=biennium_of(j), body=body, obj=j))))
                     except Exception as e:  # noqa: BLE001
                         print(f'MI journal {j}: failed ({e})')
+                        failed_links.add(JOURNAL.format(s=biennium_of(j), body=body, obj=j))
                         cache[j] = {}
             new = rolls_for(obj, desc, last, rows, cache, people)
             rolls += new
@@ -268,7 +271,7 @@ def run(today=None):
               f'{got} roll calls', flush=True)
     for x in SKIPPED:
         print('MI skipped:', x)
-    return write(STATE, record(rolls, people, f.log))
+    return write(STATE, carry_forward(STATE, record(rolls, people, f.log), failed_bills, failed_links))
 
 
 def record(rolls, people, log=None):

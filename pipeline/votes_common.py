@@ -185,6 +185,56 @@ def build_record(state, rolls, people, source, rules, retrievals=None):
     }
 
 
+def carry_forward(state, rec, failed_bills=(), failed_links=()):
+    """Keeps roll calls from the last published file when this run could not read their bill page (bill ids in
+    failed_bills) or their journal (source links in failed_links): a failed retrieval is not a review, so a vote is not
+    dropped because a site refused a connection that day. Each kept roll call is marked with the date it was last
+    read, and the record lists what was kept."""
+    import json
+    failed_bills, failed_links = set(failed_bills), set(failed_links)
+    path = OUT / f'{state}.json'
+    if not (failed_bills or failed_links) or not path.exists():
+        return rec
+    old = json.loads(path.read_text(encoding='utf-8'))
+    have = {r['roll_call_id'] for r in rec['roll_calls']}
+    bills = {b['bill_id']: b for b in rec['bills']}
+    old_bills = {b['bill_id']: b for b in old.get('bills', [])}
+    kept = []
+    for r in old.get('roll_calls', []):
+        if r['roll_call_id'] in have or not (r['bill_id'] in failed_bills or r.get('source_file') in failed_links):
+            continue
+        r = dict(r, carried_forward_from=r.get('carried_forward_from') or old.get('checked_on'))
+        rec['roll_calls'].append(r)
+        kept.append(r['roll_call_id'])
+        for v in r['votes']:
+            if v['people_id'] not in rec['people'] and v['people_id'] in old.get('people', {}):
+                rec['people'][v['people_id']] = old['people'][v['people_id']]
+        b = bills.get(r['bill_id'])
+        if not b and r['bill_id'] in old_bills:
+            b = bills[r['bill_id']] = dict(old_bills[r['bill_id']], votes=[])
+            rec['bills'].append(b)
+        if b is not None and {'roll_call_id': r['roll_call_id']} not in b['votes']:
+            b['votes'].append({'roll_call_id': r['roll_call_id']})
+    if kept:
+        names = {b['session_name'] for b in rec['bills']}
+        for sname in names - {x['session_name'] for x in rec['sessions']}:
+            prev = next((x for x in old.get('sessions', []) if x['session_name'] == sname), None)
+            if prev:
+                rec['sessions'].append(dict(prev))
+        for x in rec['sessions']:
+            x['cannabis_bills'] = sum(1 for b in rec['bills'] if b['session_name'] == x['session_name'])
+        rec['sessions'].sort(key=lambda x: (x['year_start'] or 0, x['session_name']), reverse=True)
+        rec['bills'].sort(key=lambda b: (b['session_name'], b['bill_number']), reverse=True)
+        rec['roll_calls'].sort(key=lambda r: (r['date'], r['roll_call_id']), reverse=True)
+        rec['people'] = dict(sorted(rec['people'].items()))
+        rec['rules']['carried_forward'] = {
+            'count': len(kept),
+            'note': 'Roll calls kept from the previous file because this run could not reach their bill page or '
+                    'journal; each is marked with the date it was last read.'}
+        print(f'{state}: kept {len(kept)} roll calls from the previous file (sources unreachable this run)')
+    return rec
+
+
 def write(state, rec):
     import json
     missing = sum(1 for p in rec['people'].values() if not p.get('party'))
