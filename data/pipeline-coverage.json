@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-15",
  "method": "Rank thin state and country pages, so the next mining batch goes where it matters most.\n\nReads the published data (nothing is fetched) and writes:\n  data/pipeline-coverage.json         machine-readable, one row per state and country\n  architecture/PIPELINE_COVERAGE.md   the same, readable, with the source queue\n\nA page is \"thin\" when it has a legal market but is missing what a visitor needs: a store\nlist from the regulator, a fresh copy of it, the official state link, answers to the\nshared law questions, or a patient guide where medical use is legal.\n\nPriority = market weight x gap points. Market weight: adult use 3, medical only 2,\nlimited or varies locally 1, not permitted 0 (a closed market has nothing to list).",
  "states": [
   {
@@ -126,8 +126,8 @@
    "last_fetch": {
     "us-mn-ocm-licensees": "not run",
     "us-mn-irs-eo-bmf": "ok",
-    "us-mn-ocm-cannabis-licenses": "ok",
-    "us-mn-ocm-lphe-licenses": "ok"
+    "us-mn-ocm-cannabis-licenses": "failed",
+    "us-mn-ocm-lphe-licenses": "failed"
    },
    "gaps": [
     "no store list",
@@ -149,11 +149,11 @@
    },
    "last_fetch": {
     "us-mt-irs-eo-bmf": "ok",
-    "us-mt-dor-dispensary-locations": "not run",
-    "us-mt-dor-cultivator-locations": "not run",
-    "us-mt-dor-manufacturer-locations": "not run",
-    "us-mt-dor-testing-laboratories": "not run",
-    "us-mt-dor-transporters": "not run"
+    "us-mt-dor-dispensary-locations": "ok",
+    "us-mt-dor-cultivator-locations": "ok",
+    "us-mt-dor-manufacturer-locations": "ok",
+    "us-mt-dor-testing-laboratories": "ok",
+    "us-mt-dor-transporters": "ok"
    },
    "gaps": [
     "no store list",
@@ -230,29 +230,6 @@
    "priority": 12
   },
   {
-   "code": "AL",
-   "name": "Alabama",
-   "market": "medical-only",
-   "stores": 0,
-   "store_list_from": null,
-   "store_list_age_days": null,
-   "law_answers": "10/10",
-   "registry": {
-    "active": 3,
-    "queued": 2
-   },
-   "last_fetch": {
-    "us-al-irs-eo-bmf": "ok",
-    "us-al-amcc-license-status": "ok",
-    "us-al-amcc-certifying-physicians": "ok"
-   },
-   "gaps": [
-    "no store list",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 8
-  },
-  {
    "code": "AR",
    "name": "Arkansas",
    "market": "medical-only",
@@ -268,31 +245,6 @@
    "last_fetch": {
     "us-ar-irs-eo-bmf": "ok",
     "us-ar-adh-testing-labs": "ok"
-   },
-   "gaps": [
-    "no store list",
-    "no full state guide (business, records, community)"
-   ],
-   "priority": 8
-  },
-  {
-   "code": "HI",
-   "name": "Hawaii",
-   "market": "medical-only",
-   "stores": 0,
-   "store_list_from": null,
-   "store_list_age_days": null,
-   "law_answers": "10/10",
-   "registry": {
-    "active": 4,
-    "queued": 3,
-    "blocked": 1
-   },
-   "last_fetch": {
-    "us-hi-irs-eo-bmf": "ok",
-    "us-hi-omccr-medical-providers": "ok",
-    "us-hi-omccr-hemp-registrants": "ok",
-    "us-hi-omccr-hemp-temporary-events": "ok"
    },
    "gaps": [
     "no store list",
@@ -335,7 +287,7 @@
    },
    "last_fetch": {
     "us-ok-irs-eo-bmf": "ok",
-    "us-ok-omma-registered-physicians": "not run"
+    "us-ok-omma-registered-physicians": "ok"
    },
    "gaps": [
     "no store list",
@@ -371,7 +323,7 @@
    "market": "allowed",
    "stores": 172,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -379,9 +331,9 @@
    },
    "last_fetch": {
     "us-az-irs-eo-bmf": "ok",
-    "us-az-adhs-adult-use-establishments": "not run",
-    "us-az-adhs-medical-dispensaries": "not run",
-    "us-az-adhs-testing-labs": "not run",
+    "us-az-adhs-adult-use-establishments": "ok",
+    "us-az-adhs-medical-dispensaries": "ok",
+    "us-az-adhs-testing-labs": "ok",
     "us-az-adhs-certified-labs-pdf": "not run"
    },
    "gaps": [
@@ -395,16 +347,16 @@
    "market": "allowed",
    "stores": 76,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 4
    },
    "last_fetch": {
-    "us-ct-dcp-retail-locations": "failed",
+    "us-ct-dcp-retail-locations": "ok",
     "us-ct-irs-eo-bmf": "ok",
-    "us-ct-dcp-establishments": "not run",
-    "us-ct-dcp-dispensary-licenses": "not run"
+    "us-ct-dcp-establishments": "ok",
+    "us-ct-dcp-dispensary-licenses": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -417,7 +369,7 @@
    "market": "allowed",
    "stores": 14,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -438,7 +390,7 @@
    "market": "allowed",
    "stores": 77,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -459,16 +411,16 @@
    "code": "IL",
    "name": "Illinois",
    "market": "allowed",
-   "stores": 289,
+   "stores": 290,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
     "queued": 1
    },
    "last_fetch": {
-    "us-il-idfpr-dispensary-map": "failed",
+    "us-il-idfpr-dispensary-map": "ok",
     "us-il-irs-eo-bmf": "ok",
     "us-il-idfpr-dispensing-licenses": "ok"
    },
@@ -483,7 +435,7 @@
    "market": "allowed",
    "stores": 131,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 6,
@@ -491,7 +443,7 @@
     "blocked": 1
    },
    "last_fetch": {
-    "us-md-mca-dispensaries": "failed",
+    "us-md-mca-dispensaries": "ok",
     "us-md-irs-eo-bmf": "ok",
     "us-md-mca-growers": "ok",
     "us-md-mca-processors": "ok",
@@ -511,14 +463,14 @@
    "market": "allowed",
    "stores": 406,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 5,
     "queued": 1
    },
    "last_fetch": {
-    "us-ma-ccc-retailers": "failed",
+    "us-ma-ccc-retailers": "ok",
     "us-ma-irs-eo-bmf": "ok",
     "us-ma-ccc-licenses": "ok",
     "us-ma-ccc-commence-ops": "ok",
@@ -533,9 +485,9 @@
    "code": "MO",
    "name": "Missouri",
    "market": "allowed",
-   "stores": 228,
+   "stores": 226,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -543,9 +495,9 @@
     "blocked": 1
    },
    "last_fetch": {
-    "us-mo-dcr-dispensaries": "failed",
+    "us-mo-dcr-dispensaries": "ok",
     "us-mo-irs-eo-bmf": "ok",
-    "us-mo-dcr-dispensary-licensees": "not run"
+    "us-mo-dcr-dispensary-licensees": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -558,13 +510,13 @@
    "market": "allowed",
    "stores": 109,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 5
    },
    "last_fetch": {
-    "us-nv-ccb-retail-stores": "failed",
+    "us-nv-ccb-retail-stores": "ok",
     "us-nv-irs-eo-bmf": "ok",
     "us-nv-ccb-active-licenses": "ok",
     "us-nv-ccb-conditional-licenses": "ok",
@@ -581,7 +533,7 @@
    "market": "allowed",
    "stores": 331,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 5,
@@ -606,7 +558,7 @@
    "market": "allowed",
    "stores": 748,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 7,
    "law_answers": "10/10",
    "registry": {
     "active": 3
@@ -614,7 +566,7 @@
    "last_fetch": {
     "us-or-olcc-retailers": "failed",
     "us-or-irs-eo-bmf": "ok",
-    "us-or-olcc-licenses": "not run"
+    "us-or-olcc-licenses": "failed"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -627,13 +579,13 @@
    "market": "allowed",
    "stores": 9,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 4
    },
    "last_fetch": {
-    "us-ri-ccc-compassion-centers": "failed",
+    "us-ri-ccc-compassion-centers": "ok",
     "us-ri-irs-eo-bmf": "ok",
     "us-ri-ccc-compassion-center-licenses": "ok",
     "us-ri-ccc-cultivators": "ok"
@@ -649,7 +601,7 @@
    "market": "allowed",
    "stores": 25,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -665,22 +617,68 @@
    "priority": 3
   },
   {
+   "code": "AL",
+   "name": "Alabama",
+   "market": "medical-only",
+   "stores": 5,
+   "store_list_from": "source pipeline",
+   "store_list_age_days": 0,
+   "law_answers": "10/10",
+   "registry": {
+    "active": 3,
+    "queued": 2
+   },
+   "last_fetch": {
+    "us-al-irs-eo-bmf": "ok",
+    "us-al-amcc-license-status": "ok",
+    "us-al-amcc-certifying-physicians": "ok"
+   },
+   "gaps": [
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 2
+  },
+  {
    "code": "FL",
    "name": "Florida",
    "market": "medical-only",
-   "stores": 799,
+   "stores": 801,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 5
    },
    "last_fetch": {
-    "us-fl-ommu-dispensing-locations": "failed",
+    "us-fl-ommu-dispensing-locations": "ok",
     "us-fl-irs-eo-bmf": "ok",
     "us-fl-ommu-mmtc-licenses": "ok",
     "us-fl-ommu-cmtl": "ok",
     "us-fl-ommu-qualified-physicians": "ok"
+   },
+   "gaps": [
+    "no full state guide (business, records, community)"
+   ],
+   "priority": 2
+  },
+  {
+   "code": "HI",
+   "name": "Hawaii",
+   "market": "medical-only",
+   "stores": 24,
+   "store_list_from": "hand-copied regulator list",
+   "store_list_age_days": 3,
+   "law_answers": "10/10",
+   "registry": {
+    "active": 4,
+    "queued": 3,
+    "blocked": 1
+   },
+   "last_fetch": {
+    "us-hi-irs-eo-bmf": "ok",
+    "us-hi-omccr-medical-providers": "ok",
+    "us-hi-omccr-hemp-registrants": "ok",
+    "us-hi-omccr-hemp-temporary-events": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -693,7 +691,7 @@
    "market": "medical-only",
    "stores": 28,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 1,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -715,7 +713,7 @@
    "market": "medical-only",
    "stores": 29,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 24,
+   "store_list_age_days": 28,
    "law_answers": "10/10",
    "registry": {
     "active": 1,
@@ -736,7 +734,7 @@
    "market": "medical-only",
    "stores": 190,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -758,7 +756,7 @@
    "market": "medical-only",
    "stores": 7,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 24,
+   "store_list_age_days": 28,
    "law_answers": "10/10",
    "registry": {
     "active": 1
@@ -777,7 +775,7 @@
    "market": "medical-only",
    "stores": 8,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 24,
+   "store_list_age_days": 28,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -798,7 +796,7 @@
    "market": "medical-only",
    "stores": 16,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 25,
+   "store_list_age_days": 29,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -806,8 +804,8 @@
    },
    "last_fetch": {
     "us-ut-irs-eo-bmf": "ok",
-    "us-ut-udaf-pharmacies": "not run",
-    "us-ut-udaf-medical-providers": "not run"
+    "us-ut-udaf-pharmacies": "ok",
+    "us-ut-udaf-medical-providers": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -820,7 +818,7 @@
    "market": "medical-only",
    "stores": 63,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 24,
+   "store_list_age_days": 28,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -840,9 +838,9 @@
    "code": "GA",
    "name": "Georgia",
    "market": "not-permitted",
-   "stores": 22,
+   "stores": 23,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -901,7 +899,7 @@
    "market": "not-permitted",
    "stores": 5,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 3,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -1063,7 +1061,7 @@
    },
    "last_fetch": {
     "us-tx-irs-eo-bmf": "ok",
-    "us-tx-dps-tcup-licenses": "ok"
+    "us-tx-dps-tcup-licenses": "failed"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -4034,20 +4032,6 @@
    "landing_url": "https://www.dtam.moph.go.th/"
   },
   {
-   "id": "us-mo-dcr-dispensaries",
-   "jurisdiction": "MO",
-   "status": "active",
-   "why": "normalize: FileNotFoundError: /home/user/ohio-cannabis-directory/.pipeline-cache/raw/us-mo-dcr-dispensaries.json",
-   "landing_url": "https://health.mo.gov/safety/cannabis/licensed-facilities.php"
-  },
-  {
-   "id": "us-il-idfpr-dispensary-map",
-   "jurisdiction": "IL",
-   "status": "active",
-   "why": "normalize: FileNotFoundError: /home/user/ohio-cannabis-directory/.pipeline-cache/raw/us-il-idfpr-dispensary-map.csv",
-   "landing_url": "https://cannabis.illinois.gov/about/locations.html"
-  },
-  {
    "id": "us-mn-ocm-licensees",
    "jurisdiction": "MN",
    "status": "blocked",
@@ -4086,7 +4070,7 @@
    "id": "us-al-amcc-dispensaries",
    "jurisdiction": "AL",
    "status": "queued",
-   "why": "Announced sites are joined to their dispensary licenses in the licensee ledger (us-al-amcc-license-status, data/licensees/AL.json, 2026-12-08); not yet folded into the store list.",
+   "why": "Folded in: the store list is read from the licensee ledger's announced dispensing sites (us-al-amcc-license-status store_list, Dec 12, 2026).",
    "landing_url": "https://amcc.alabama.gov/patients/"
   },
   {
@@ -4097,13 +4081,6 @@
    "landing_url": "https://www.mmcp.ms.gov/search_business"
   },
   {
-   "id": "us-ma-ccc-retailers",
-   "jurisdiction": "MA",
-   "status": "active",
-   "why": "normalize: FileNotFoundError: /home/user/ohio-cannabis-directory/.pipeline-cache/raw/us-ma-ccc-retailers.csv",
-   "landing_url": "https://masscannabiscontrol.com/open-data/data-catalog/"
-  },
-  {
    "id": "us-ma-ccc-treatment-centers",
    "jurisdiction": "MA",
    "status": "queued",
@@ -4111,39 +4088,11 @@
    "landing_url": "https://masscannabiscontrol.com/open-data/data-catalog/"
   },
   {
-   "id": "us-ct-dcp-retail-locations",
-   "jurisdiction": "CT",
-   "status": "active",
-   "why": "normalize: FileNotFoundError: /home/user/ohio-cannabis-directory/.pipeline-cache/raw/us-ct-dcp-retail-locations.json",
-   "landing_url": "https://data.ct.gov/d/42yd-3x3d"
-  },
-  {
-   "id": "us-md-mca-dispensaries",
-   "jurisdiction": "MD",
-   "status": "active",
-   "why": "normalize: FileNotFoundError: /home/user/ohio-cannabis-directory/.pipeline-cache/raw/us-md-mca-dispensaries.json",
-   "landing_url": "https://cannabis.maryland.gov/Pages/licensed-dispensary-locations.aspx"
-  },
-  {
    "id": "us-me-ocp-adult-use",
    "jurisdiction": "ME",
    "status": "blocked",
    "why": "The state site answered 403 to GitHub's runner on Nov 23; a person can download the file and run normalize.",
    "landing_url": "https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search"
-  },
-  {
-   "id": "us-fl-ommu-dispensing-locations",
-   "jurisdiction": "FL",
-   "status": "active",
-   "why": "normalize: FileNotFoundError: /home/user/ohio-cannabis-directory/.pipeline-cache/raw/us-fl-ommu-dispensing-locations.html",
-   "landing_url": "https://knowthefactsmmj.com/mmtc/"
-  },
-  {
-   "id": "us-ri-ccc-compassion-centers",
-   "jurisdiction": "RI",
-   "status": "active",
-   "why": "normalize: FileNotFoundError: /home/user/ohio-cannabis-directory/.pipeline-cache/raw/us-ri-ccc-compassion-centers.html",
-   "landing_url": "https://ccc.ri.gov/cannabis-office/compassion-centers/licensed-compassion-centers"
   },
   {
    "id": "us-va-cca-dispensaries",
@@ -4184,15 +4133,8 @@
    "id": "us-or-olcc-retailers",
    "jurisdiction": "OR",
    "status": "active",
-   "why": "normalize: FileNotFoundError: /home/user/ohio-cannabis-directory/.pipeline-cache/raw/us-or-olcc-retailers.json",
+   "why": "normalize: RuntimeError: us-or-olcc-retailers: no rows kept from 0 (columns: none)",
    "landing_url": "https://data.oregon.gov/stories/s/h9xu-m9mv"
-  },
-  {
-   "id": "us-nv-ccb-retail-stores",
-   "jurisdiction": "NV",
-   "status": "active",
-   "why": "normalize: FileNotFoundError: /home/user/ohio-cannabis-directory/.pipeline-cache/raw/us-nv-ccb-retail-stores.html",
-   "landing_url": "https://ccb.nv.gov/list-of-licensees/"
   },
   {
    "id": "us-wa-lcb-licensees",
@@ -4391,6 +4333,20 @@
    "landing_url": "https://www.maine.gov/dafs/ocp/open-data/medical-use/registrant-search"
   },
   {
+   "id": "us-mn-ocm-cannabis-licenses",
+   "jurisdiction": "MN",
+   "status": "active",
+   "why": "RuntimeError: https://mn.gov/ocm/assets/MN_OCM_licensed_businesses_113026_tcm1202-714418.xlsx: HTTP Error 404: ",
+   "landing_url": "https://mn.gov/ocm/businesses/licensing/application-data/index.jsp"
+  },
+  {
+   "id": "us-mn-ocm-lphe-licenses",
+   "jurisdiction": "MN",
+   "status": "active",
+   "why": "RuntimeError: https://mn.gov/ocm/assets/MN_OCM_licensed_businesses_113026_tcm1202-714418.xlsx: HTTP Error 404: ",
+   "landing_url": "https://mn.gov/ocm/businesses/licensing/application-data/index.jsp"
+  },
+  {
    "id": "us-mo-dcr-licensee-contact-list",
    "jurisdiction": "MO",
    "status": "blocked",
@@ -4454,11 +4410,25 @@
    "landing_url": "https://oklahoma.gov/omma/administrative-actions/administrative-actions.html"
   },
   {
+   "id": "us-or-olcc-licenses",
+   "jurisdiction": "OR",
+   "status": "active",
+   "why": "normalize: RuntimeError: us-or-olcc-licenses: no rows kept from 0 (columns: none)",
+   "landing_url": "https://data.oregon.gov/business/OLCC-Cannabis-Business-Licenses-Endorsements/q32u-cmam"
+  },
+  {
    "id": "us-sd-doh-licensing-portal",
    "jurisdiction": "SD",
    "status": "queued",
    "why": "Checked 2026-12-08 (HTTP 200). The department's Medical Cannabis Establishments page links its establishment licensing portal, an Accela Citizen Access site (aca-prod.accela.com/SDDOH) with a Cannabis module, for applicants to log in and apply. Its only public listing would be a record search form, not a downloadable list; the search was not submitted and no record was read. Needs a downloadable list with registration numbers and addresses from the department; the map below is a placeholder (the portal's result columns were not seen).",
    "landing_url": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/"
+  },
+  {
+   "id": "us-tx-dps-tcup-licenses",
+   "jurisdiction": "TX",
+   "status": "active",
+   "why": "RuntimeError: https://www.dps.texas.gov/section/compassionate-use-program/licensed-dispensaries: <urlopen error [Errno 111] Connection refused>",
+   "landing_url": "https://www.dps.texas.gov/section/compassionate-use-program/licensed-dispensaries"
   },
   {
    "id": "us-tx-dps-tcup-conditional-licensees",
