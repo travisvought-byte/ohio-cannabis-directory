@@ -1,32 +1,37 @@
 {
- "run_on": "2026-12-12",
+ "run_on": "2026-12-17",
  "states": {
   "CO": {
-   "positions": 990,
-   "organizations_looked_up": 216,
-   "with_officers": 39,
-   "lookup_results": {
-    "no exact name match among IRS-registered nonprofits in this state": 175,
-    "people listed": 40,
-    "nonprofit found; no e-filed return in the IRS files for the last three years": 1
-   }
-  },
-  "IA": {
-   "result": "no data",
+   "result": "kept previous data",
    "attempts": [
     {
-     "source": "Iowa lobbyist declarations",
-     "tried_on": "2026-12-12",
-     "result": "waiting: needs the Iowa cannabis bill list from the votes pull (LegiScan key)"
+     "url": "https://www.coloradosos.gov/pubs/lobby/downloadFiles/prof_bills_5_years.txt",
+     "tried_on": "2026-12-17",
+     "result": "failed: https://www.coloradosos.gov/pubs/lobby/downloadFiles/prof_bills_5_years.txt: HTTP Error 403: Forbidden"
+    },
+    {
+     "url": "https://www.coloradosos.gov/pubs/lobby/downloadFiles/prof_bills_current_fiscal_year.txt",
+     "tried_on": "2026-12-17",
+     "result": "failed: https://www.coloradosos.gov/pubs/lobby/downloadFiles/prof_bills_current_fiscal_year.txt: HTTP Error 403: Forbidden"
     }
    ]
+  },
+  "IA": {
+   "positions": 246,
+   "organizations_looked_up": 47,
+   "with_officers": 17,
+   "lookup_results": {
+    "no exact name match among IRS-registered nonprofits in this state": 26,
+    "people listed": 17,
+    "nonprofit found; no e-filed return in the IRS files for the last three years": 4
+   }
   },
   "TX": {
    "result": "no data",
    "attempts": [
     {
      "source": "Texas committee witness lists",
-     "tried_on": "2026-12-12",
+     "tried_on": "2026-12-17",
      "result": "waiting: needs the Texas cannabis bill list from the votes pull (LegiScan key)"
     }
    ]
