@@ -169,3 +169,30 @@ class Published(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Corrections(unittest.TestCase):
+    """A correction a licensee asked for survives a fresh pull of the regulator's list."""
+
+    def test_corrections_are_complete(self):
+        from pipeline import ledger
+        data = json.loads(ledger.CORRECTIONS.read_text(encoding='utf-8'))
+        for c in data['corrections']:
+            for k in ('state', 'license_number', 'fields', 'reason', 'requested_by', 'evidence', 'checked_on'):
+                self.assertTrue(c.get(k), f'{c.get("license_number")}: missing {k}')
+            self.assertRegex(c['checked_on'], r'^\d{4}-\d{2}-\d{2}$')
+            led = ledger.load_ledger(c['state'])
+            hits = [r for r in led['records'] if r.get('license_number') == c['license_number']]
+            self.assertTrue(hits, f'{c["license_number"]} not in the {c["state"]} ledger')
+            for r in hits:
+                for k, v in c['fields'].items():
+                    self.assertEqual(r.get(k), v, f'{r["id"]}: {k} not corrected')
+                self.assertIn('corrected', r)
+
+    def test_a_fresh_pull_cannot_undo_a_correction(self):
+        from pipeline import ledger
+        c = json.loads(ledger.CORRECTIONS.read_text(encoding='utf-8'))['corrections'][0]
+        led = {'state': c['state'], 'records': [{'id': 'x', 'license_number': c['license_number'], 'phone': '(000) 000-0000'}]}
+        self.assertEqual(ledger.apply_corrections(led), 1)
+        for k, v in c['fields'].items():
+            self.assertEqual(led['records'][0].get(k), v)

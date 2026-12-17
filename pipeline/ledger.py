@@ -23,16 +23,17 @@ import json
 import re
 from collections import Counter, defaultdict
 
-from pipeline.common import (CATEGORIES, LEDGERS, NORMALIZED, licensee_id, load_json, norm_key, registry, today)
+from pipeline.common import (CATEGORIES, LEDGERS, ROOT, NORMALIZED, licensee_id, load_json, norm_key, registry, today)
 
 RECORD_ORDER = ('id', 'name', 'licensee', 'dba', 'category', 'also', 'license_type', 'license_number', 'status', 'active',
                 'status_note', 'status_date', 'issued', 'expires', 'address', 'street', 'street2', 'city', 'county',
                 'state', 'zip', 'lat', 'lon', 'geo', 'phone', 'website', 'ein', 'business_structure', 'opened',
-                'source_id', 'lists', 'first_seen', 'last_seen', 'on_list', 'extra')
+                'source_id', 'lists', 'first_seen', 'last_seen', 'on_list', 'corrected', 'extra')
 DETAIL_FIELDS = ('name', 'licensee', 'dba', 'category', 'also', 'license_type', 'license_number', 'status', 'status_date',
                  'issued', 'expires', 'address', 'street', 'street2', 'city', 'county', 'state', 'zip', 'phone',
                  'website', 'ein', 'business_structure', 'opened', 'extra')
 HOLD_BACK_RATIO = 0.5
+CORRECTIONS = ROOT / 'data/licensee-corrections.json'
 
 
 class SuspiciousDrop(Exception):
@@ -47,8 +48,32 @@ def load_ledger(code):
     return load_json(ledger_path(code), {'state': code.upper(), 'updated_on': None, 'sources': [], 'records': []})
 
 
+def apply_corrections(ledger):
+    """Apply data/licensee-corrections.json to this state's records (matched by license number,
+    then by ID). Runs on every save, so a regulator's fresh pull can never undo a correction a
+    licensee asked for. A null value hides the field. Returns how many records it touched."""
+    touched = 0
+    for c in load_json(CORRECTIONS, {'corrections': []})['corrections']:
+        if c['state'].upper() != ledger['state']:
+            continue
+        hits = [r for r in ledger['records']
+                if (c.get('license_number') and norm_key(number_of(r)) == norm_key(c['license_number']))
+                or (c.get('id') and r['id'] == c['id'])]
+        for r in hits:
+            for k, v in c['fields'].items():
+                if v is None:
+                    r.pop(k, None)
+                else:
+                    r[k] = v
+            r['corrected'] = {'fields': sorted(c['fields']), 'checked_on': c['checked_on'],
+                              'note': 'Corrected at the licensee\'s request; see data/licensee-corrections.json.'}
+            touched += 1
+    return touched
+
+
 def save_ledger(ledger):
     """One record per line: small files, readable diffs, and safe to merge state by state."""
+    apply_corrections(ledger)
     recs = sorted(ledger['records'], key=lambda r: r['id'])
     counts = Counter(r['category'] for r in recs)
     ledger['counts'] = {
@@ -308,8 +333,16 @@ def update(code, only_sources=None, log=print):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--only', nargs='*')
+    ap.add_argument('--corrections', action='store_true', help='only re-apply data/licensee-corrections.json')
     args = ap.parse_args(argv)
     wanted = {o.upper() for o in (args.only or [])}
+    if args.corrections:
+        for st in sorted({c['state'].upper() for c in load_json(CORRECTIONS, {'corrections': []})['corrections']}):
+            if ledger_path(st).exists() and (not wanted or st in wanted):
+                led = load_ledger(st)
+                save_ledger(led)
+                print(f'corrected {st}')
+        return
     states = sorted({s['jurisdiction'] for s in registry()['sources'] if s['topic'] == 'licensees' and s['scope'] == 'state'})
     for code in states:
         if wanted and code not in wanted and not any(w.lower().startswith(f'us-{code.lower()}-') for w in wanted):

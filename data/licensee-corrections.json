@@ -1,0 +1,19 @@
+{
+ "purpose": "Field corrections a licensee asked for and that were checked against a named source. pipeline/ledger.py applies them every time it saves a state's ledger, so a fresh pull of the regulator's list can never put the old value back. A value of null hides the field. Keyed by license number within a state. Never record the value being replaced here.",
+ "corrections": [
+  {
+   "state": "MA",
+   "license_number": "MP281932",
+   "id": "us-ma-mp281932",
+   "name": "Good Feels Inc",
+   "fields": {"phone": "(617) 404-0000"},
+   "reason": "The phone on the Massachusetts Cannabis Control Commission list is a personal cell; the licensee asked that the company's business number be shown instead while the Commission corrects its data.",
+   "requested_by": "Good Feels Inc (founder), by email from the company's own domain, 2026-12-17",
+   "evidence": [
+    {"title": "BevNET launch article on Good Feels, giving getgoodfeels.com and 617-404-0000 as the company's number", "level": "secondary", "checked_on": "2026-12-17"},
+    {"title": "Written request from Good Feels Inc's founder, sent from getgoodfeels.com", "level": "business-own", "checked_on": "2026-12-17"}
+   ],
+   "checked_on": "2026-12-17"
+  }
+ ]
+}
