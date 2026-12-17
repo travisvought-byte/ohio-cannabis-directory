@@ -48,6 +48,7 @@ nav a{min-height:44px;display:inline-flex;align-items:center}
 <a href="resources.html">More resources</a>
 <a href="expungement.html">Record clearing</a>
 <a href="assessment.html">Business self-check</a>
+<a href="compliance.html">Compliance policies</a>
 <a href="advocacy.html">Advocacy</a>
 <a href="cannabis-prisoners.html">Cannabis prisoners</a>
 <a href="compare.html">Compare states</a>

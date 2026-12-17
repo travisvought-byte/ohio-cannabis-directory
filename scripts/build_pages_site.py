@@ -34,7 +34,7 @@ TEXT_SUFFIXES = {'.html', '.json', '.xml', '.txt', '.csv', '.md', '.js'}
 # Ohio pages keep their own address at ohioweed.org; each one here forwards to it.
 FORWARD = [
     'advocacy.html', 'ancestry.html', 'assessment.html', 'buyer-guide.html', 'compare.html',
-    'directory.html', 'expungement.html', 'intake.html', 'knowledge.html', 'lawmakers.html',
+    'compliance.html', 'directory.html', 'expungement.html', 'intake.html', 'knowledge.html', 'lawmakers.html',
     'locations.html', 'november-campaign.html', 'relationships.html', 'resources.html',
     'seeds.html', 'work-with-travis.html',
 ]

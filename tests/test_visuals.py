@@ -103,7 +103,7 @@ class EveryUsPage(unittest.TestCase):
     def test_every_us_page_has_a_visual(self):
         for path in US_PAGES:
             self.assertRegex(path.read_text(encoding='utf-8'), VISUAL, path.name)
-        for name in ('advocacy', 'expungement', 'resources', 'knowledge', 'directory', 'buyer-guide', 'assessment', 'lawmakers', 'seeds',
+        for name in ('advocacy', 'expungement', 'resources', 'knowledge', 'directory', 'buyer-guide', 'assessment', 'compliance', 'lawmakers', 'seeds',
                      'on-the-record', 'lobbyists', 'cannabis-prisoners', 'relationships', 'pennsylvania-advocacy', 'pennsylvania-directory', 'november-campaign', 'ancestry'):
             self.assertRegex((ROOT / f'{name}.html').read_text(encoding='utf-8'), VISUAL, name)
 

@@ -51,6 +51,7 @@ def brand_header():
     # Works without JavaScript (details/summary).
     groups = [
         ('Businesses', [('relationships.html', 'Who works with whom'), ('assessment.html', 'Business self-check'),
+                        ('compliance.html', 'Compliance policies'),
                         ('directory.html#upcoming-card', 'Events'), (update_url(), 'Get listed or fix a listing')]),
         ('Buying and the law', [('buyer-guide.html', 'Shop smart'), ('knowledge.html#hemp', 'Hemp, CBD and THC'),
                                 ('ancestry.html', 'Strains'), ('seeds.html', 'Seeds &amp; growing')]),
@@ -162,7 +163,8 @@ def update_url(kind='listing'):
 # which index.html forwards to) is the OhioWeed home, so it names ohioweed.org too.
 OHIO_HOME = 'https://ohioweed.org'
 OHIO_PAGES = frozenset({
-    'advocacy.html', 'ancestry.html', 'assessment.html', 'buyer-guide.html', 'compare.html', 'directory.html',
+    'advocacy.html', 'ancestry.html', 'assessment.html', 'buyer-guide.html', 'compare.html', 'compliance.html',
+    'directory.html',
     'expungement.html', 'intake.html', 'knowledge.html', 'lawmakers.html', 'locations.html',
     'november-campaign.html', 'relationships.html', 'resources.html', 'seeds.html',
     'work-with-travis.html',
