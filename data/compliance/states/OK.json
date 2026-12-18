@@ -1,0 +1,955 @@
+{
+ "state": "OK",
+ "name": "Oklahoma",
+ "program": "medical-only",
+ "as_of": "2026-12-18",
+ "summary": "The Oklahoma Medical Marijuana Authority (OMMA) licenses growers, processors, dispensaries, transporters, labs and waste facilities under State Question 788 and OAC 442:10. Entry fees are low and scale with size (from $2,500), but no new grower, processor or dispensary licenses have been issued since August 26, 2022, and the moratorium now runs to August 1, 2028. Day-to-day compliance centers on Metrc tagging, monthly reporting, batch testing and keeping records for seven years.",
+ "regulator": {
+  "name": "Oklahoma Medical Marijuana Authority (OMMA)",
+  "url": "https://oklahoma.gov/omma.html",
+  "rules_url": "https://oklahoma.gov/omma/rules-and-legislation/rules.html",
+  "contact_url": "https://oklahoma.gov/omma/contact-us.html",
+  "source_ids": [
+   "ok-omma",
+   "ok-omma-rules"
+  ]
+ },
+ "license_types": [
+  {
+   "id": "grower",
+   "name": "Commercial grower",
+   "category": "cultivation",
+   "plain": "Grow medical marijuana indoors, in a greenhouse or outdoors. The fee depends on canopy size or acreage. New licenses are on hold until August 1, 2028; current licensees may renew.",
+   "annual_fee": "$2,500 (Tier 1: up to 10,000 sq ft indoor or 2.5 acres outdoor) up to $50,000 plus extra per square foot or acre",
+   "application_fee": "Same as the tier fee, plus a card processing fee (about $58 at Tier 1)",
+   "source_ids": [
+    "ok-omma-tiers",
+    "ok-omma-apply"
+   ]
+  },
+  {
+   "id": "processor",
+   "name": "Commercial processor",
+   "category": "manufacturing",
+   "plain": "Turn plant material into concentrates, edibles and other products. The fee depends on yearly biomass or concentrate volume. New licenses are on hold until August 1, 2028.",
+   "annual_fee": "$2,500 (Tier 1: up to 10,000 lbs biomass or 100 L concentrate) to $20,000",
+   "application_fee": "Same as the tier fee",
+   "source_ids": [
+    "ok-omma-tiers",
+    "ok-omma-apply"
+   ]
+  },
+  {
+   "id": "dispensary",
+   "name": "Dispensary",
+   "category": "retail",
+   "plain": "Sell to licensed patients and caregivers. New licenses are on hold until August 1, 2028.",
+   "annual_fee": "10% of the prior year's state sales and excise tax, minimum $2,500, maximum $10,000",
+   "application_fee": "$2,500 (nonrefundable)",
+   "source_ids": [
+    "ok-omma-tiers",
+    "ok-omma-apply"
+   ]
+  },
+  {
+   "id": "transporter",
+   "name": "Transporter and transporter agent",
+   "category": "distribution",
+   "plain": "Move product between licensees. The business needs a transporter license, and each driver needs a transporter agent license.",
+   "annual_fee": null,
+   "application_fee": "$25 a year for a transporter agent license",
+   "source_ids": [
+    "ok-omma-commercial",
+    "ok-oac-442-10-emerg"
+   ]
+  },
+  {
+   "id": "testing-lab",
+   "name": "Testing laboratory",
+   "category": "testing",
+   "plain": "Test medical marijuana for licensees.",
+   "annual_fee": null,
+   "application_fee": null,
+   "source_ids": [
+    "ok-omma-commercial"
+   ]
+  },
+  {
+   "id": "waste-facility",
+   "name": "Waste disposal facility",
+   "category": "all",
+   "plain": "Take and destroy medical marijuana waste. Needs a license and a permit for each site.",
+   "annual_fee": null,
+   "application_fee": null,
+   "source_ids": [
+    "ok-omma-commercial",
+    "ok-oac-442-10-emerg"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "licensing",
+   "title": "Licenses and the moratorium",
+   "applies_to": [
+    "cultivation",
+    "manufacturing",
+    "retail"
+   ],
+   "plain": "Fees scale with size, starting at $2,500. But OMMA is not issuing new grower, processor or dispensary licenses. The hold began August 26, 2022 and was extended to August 1, 2028 by HB 3143 (2026). Existing licensees can renew and can move to a different tier at renewal.",
+   "qa": [
+    {
+     "q": "Can I apply for a new grower license today?",
+     "a": "no",
+     "detail": "New grower, processor and dispensary licenses are on hold until August 1, 2028, unless OMMA's director finds all pending reviews, inspections and investigations complete.",
+     "citation": "HB 3208 (2022), HB 2095 (2023), HB 3143 (2026)",
+     "source_ids": [
+      "ok-omma-apply"
+     ]
+    },
+    {
+     "q": "Can I renew my existing license?",
+     "a": "yes",
+     "detail": "Current licensees are not affected by the moratorium and can renew.",
+     "citation": "OMMA apply page",
+     "source_ids": [
+      "ok-omma-apply"
+     ]
+    },
+    {
+     "q": "Is the smallest grower fee $2,500?",
+     "a": "yes",
+     "detail": "Tier 1 covers up to 10,000 sq ft of indoor or greenhouse canopy, or up to 2.5 acres outdoors.",
+     "citation": "63 O.S. § 427.14",
+     "source_ids": [
+      "ok-omma-tiers"
+     ]
+    },
+    {
+     "q": "Do I need to post signs at my grow?",
+     "a": "yes",
+     "detail": "Signs at least 18 by 24 inches, black on white, 2-inch letters, with business name, address, phone and license number, visible from the road and at the main entrance.",
+     "citation": "OAC 442:10-6-1(c)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-apply",
+    "ok-omma-tiers"
+   ]
+  },
+  {
+   "id": "track-trace",
+   "title": "Metrc tracking and monthly reporting",
+   "applies_to": [
+    "cultivation",
+    "manufacturing",
+    "retail",
+    "distribution"
+   ],
+   "plain": "Metrc is the state tracking system. Report in real time or at each sale. Tag plants and packages, keep enough tags on hand and replace lost ones. Even with zero inventory you must file a monthly report in Metrc by the 15th.",
+   "qa": [
+    {
+     "q": "Is Metrc required?",
+     "a": "yes",
+     "detail": "Metrc is the state inventory tracking system and handles monthly reporting of sales, transports and waste.",
+     "citation": "OAC 442:10-5-6",
+     "source_ids": [
+      "ok-omma",
+      "ok-omma-inspections"
+     ]
+    },
+    {
+     "q": "Do I report if I had no inventory that month?",
+     "a": "yes",
+     "detail": "Use Metrc's Operational Exception function by the 15th of the next month (for example, June is due July 15).",
+     "citation": "OMMA inspections and compliance page",
+     "source_ids": [
+      "ok-omma-inspections"
+     ]
+    },
+    {
+     "q": "Must the account administrator be an owner or manager?",
+     "a": "yes",
+     "detail": "The owner or a manager must be the system administrator, and the user list must be kept current.",
+     "citation": "OAC 442:10-5-6(g)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Do I have to replace lost tags?",
+     "a": "yes",
+     "detail": "Replace destroyed, stolen or lost tags and show it in the system.",
+     "citation": "OAC 442:10-5-6(f)(3)(G)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-inspections",
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "id": "security",
+   "title": "Security",
+   "applies_to": [
+    "cultivation",
+    "manufacturing",
+    "retail"
+   ],
+   "plain": "Licensees must have security measures to stop unauthorized entry, theft and diversion, and keep the current license posted. You also need a valid OBNDD (state narcotics bureau) registration when marijuana is on site.",
+   "qa": [
+    {
+     "q": "Do I need an OBNDD registration?",
+     "a": "yes",
+     "detail": "A valid Oklahoma Bureau of Narcotics and Dangerous Drugs registration is required if marijuana is on site.",
+     "citation": "OAC 442:10-1-5(c)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Must my license be posted?",
+     "a": "yes",
+     "detail": "Keep the current license conspicuously posted.",
+     "citation": "OAC 442:10-5-1.1(1)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "id": "inventory-records",
+   "title": "Records and how long to keep them",
+   "applies_to": [
+    "cultivation",
+    "manufacturing",
+    "retail",
+    "distribution"
+   ],
+   "plain": "Oklahoma's main retention period is seven years. That covers manifests and inventory records, certificates of analysis, sampling records, transport and GPS records, and waste records.",
+   "qa": [
+    {
+     "q": "Do I keep manifests and inventory records for 7 years?",
+     "a": "yes",
+     "detail": "On site and readily accessible for at least seven years from receipt.",
+     "citation": "OAC 442:10-3-6(f)",
+     "source_ids": [
+      "ok-oac-442-10-emerg"
+     ]
+    },
+    {
+     "q": "Do I keep vehicle GPS records?",
+     "a": "yes",
+     "detail": "Vehicle records, including GPS data, are kept on site for at least seven years.",
+     "citation": "OAC 442:10-3-2(c)",
+     "source_ids": [
+      "ok-oac-442-10-emerg"
+     ]
+    },
+    {
+     "q": "Do lab certificates stay on file for 7 years?",
+     "a": "yes",
+     "detail": "COAs for the last 7 years must be on site.",
+     "citation": "OAC 442:10-8-1(h)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-oac-442-10-emerg",
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "id": "testing",
+   "title": "Sampling, testing and failed batches",
+   "applies_to": [
+    "cultivation",
+    "manufacturing",
+    "testing"
+   ],
+   "plain": "Final harvest batches are fully tested before transfer or sale. Flower batches are capped at 15 lbs, and shake and trim at 50 lbs. Failed flower or trim may be remediated into a solvent-based concentrate and retested; what cannot be fixed becomes waste.",
+   "qa": [
+    {
+     "q": "Is there a batch size limit?",
+     "a": "yes",
+     "detail": "15 lbs for harvest batches and kief, 50 lbs for shake and trim.",
+     "citation": "OAC 442:10-8-1(b)(1), (l)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Can failed flower be remediated?",
+     "a": "yes",
+     "detail": "Failed flower or trim may be made into a solvent-based concentrate and retested. Keep detailed remediation records and give them to the lab before retesting.",
+     "citation": "OAC 442:10-8-1(k)",
+     "source_ids": [
+      "ok-oac-442-10-emerg",
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Do samplers need documented training?",
+     "a": "yes",
+     "detail": "Sampler training must be documented, sampling done on your premises with a tamper-proof seal, and samples delivered to the lab the same day.",
+     "citation": "OAC 442:10-8-3(a)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Can I sell product that failed testing?",
+     "a": "no",
+     "detail": "Transferring or selling product that failed required testing is a violation.",
+     "citation": "OAC 442:10-8-1(d)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-grower-form",
+    "ok-oac-442-10-emerg"
+   ]
+  },
+  {
+   "id": "packaging-labeling",
+   "title": "Packaging and labels",
+   "applies_to": [
+    "cultivation",
+    "manufacturing",
+    "retail"
+   ],
+   "plain": "Retail packages run from half a gram to 3 ounces, are child-resistant, and carry the Oklahoma uniform symbol (at least half an inch square), potency and required statements. No images beyond your logo and product image, nothing attractive to minors, no health or 'pesticide-free' claims.",
+   "qa": [
+    {
+     "q": "Must packages be child-resistant?",
+     "a": "yes",
+     "detail": "Hard for children under five to open, resealable for multi-use products, with an opaque exit package for clear containers.",
+     "citation": "OAC 442:10-7-1(d)(3)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Can I call my product organic or pesticide-free?",
+     "a": "no",
+     "detail": "False, health, organic or pesticide-free claims are not allowed.",
+     "citation": "OAC 442:10-7-1(d)(5), (8)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Can I use the OMMA logo?",
+     "a": "no",
+     "detail": "The OMMA logo may not appear on packages or labels.",
+     "citation": "OAC 442:10-7-1(d)(9)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Are pre-rolls over one gram allowed?",
+     "a": "no",
+     "detail": "Inspectors check for pre-rolls over one gram.",
+     "citation": "OAC 442:10-5-16(o)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "id": "advertising",
+   "title": "Advertising",
+   "applies_to": [
+    "all"
+   ],
+   "plain": "Ads may not be deceptive, claim cures, promote overconsumption, suggest the product is from another state, or appeal to minors.",
+   "qa": [
+    {
+     "q": "Can an ad say cannabis cures a disease?",
+     "a": "no",
+     "detail": "Curative and deceptive claims are not allowed.",
+     "citation": "OAC 442:10-7-3(b)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Can an ad appeal to kids?",
+     "a": "no",
+     "detail": "Advertising appealing to minors is not allowed.",
+     "citation": "OAC 442:10-7-3(b)(5)-(7)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "id": "waste",
+   "title": "Waste",
+   "applies_to": [
+    "cultivation",
+    "manufacturing",
+    "retail"
+   ],
+   "plain": "Keep plant waste in a locked receptacle, tag it in Metrc, log each disposal with a signed attestation, and dispose of it within 90 days through an OMMA-licensed waste facility. Keep waste records 7 years.",
+   "qa": [
+    {
+     "q": "Do I have to use a licensed waste facility?",
+     "a": "yes",
+     "detail": "Disposal within 90 days through an OMMA-licensed facility.",
+     "citation": "OAC 442:10-5-6(b); 442:10-9-9(a)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Do I need a disposal log?",
+     "a": "yes",
+     "detail": "A plant waste log with a signed attestation.",
+     "citation": "OAC 442:10-5-10(b)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Does waste need a Metrc tag?",
+     "a": "yes",
+     "detail": "Waste packages carry inventory tags and contents are reported in the system.",
+     "citation": "OAC 442:10-5-6(f)(8)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "id": "employees",
+   "title": "Employees",
+   "applies_to": [
+    "all"
+   ],
+   "plain": "Employees must be over 18 and hold active employee credentials linked to your license, worn at work. Owners and principal officers get a fingerprint background check within 30 days before applying.",
+   "qa": [
+    {
+     "q": "Can I hire someone under 18?",
+     "a": "no",
+     "detail": "All employees must be over 18.",
+     "citation": "OAC 442:10-5-16(b)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Do workers need a state credential?",
+     "a": "yes",
+     "detail": "Active credentials, linked to the commercial license and worn or displayed while working.",
+     "citation": "OAC 442:10-5-16(v)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    },
+    {
+     "q": "Do owners need fingerprint checks?",
+     "a": "yes",
+     "detail": "Within 30 days before the application, for individual applicants, principal officers and owners.",
+     "citation": "OAC 442:10-1-5",
+     "source_ids": [
+      "ok-oac-442-10-emerg"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-grower-form",
+    "ok-oac-442-10-emerg"
+   ]
+  },
+  {
+   "id": "delivery-transport",
+   "title": "Transport",
+   "applies_to": [
+    "distribution",
+    "cultivation",
+    "manufacturing",
+    "retail"
+   ],
+   "plain": "Product moves in a locked container out of public view, in a part of the vehicle the driver cannot reach. Vehicles need a dedicated GPS tracker. Every trip needs a Metrc manifest that cannot be changed after departure.",
+   "qa": [
+    {
+     "q": "Can a phone count as the GPS tracker?",
+     "a": "no",
+     "detail": "Vehicles need active GPS trackers that are not mobile phones.",
+     "citation": "OAC 442:10-3-2(b)(1)",
+     "source_ids": [
+      "ok-oac-442-10-emerg"
+     ]
+    },
+    {
+     "q": "Does every load need a manifest?",
+     "a": "yes",
+     "detail": "Created in the state system, a separate one for each receiving licensee. The receiver must refuse product without one.",
+     "citation": "OAC 442:10-3-6",
+     "source_ids": [
+      "ok-oac-442-10-emerg"
+     ]
+    },
+    {
+     "q": "Do I tell OMMA when a driver leaves?",
+     "a": "yes",
+     "detail": "Within 14 days after a transporter agent stops transporting for you.",
+     "citation": "OAC 442:10-3-4(a)",
+     "source_ids": [
+      "ok-oac-442-10-emerg"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-oac-442-10-emerg"
+   ]
+  },
+  {
+   "id": "taxes",
+   "title": "Taxes",
+   "applies_to": [
+    "retail"
+   ],
+   "plain": "Patients pay a 7% excise tax at the point of sale under State Question 788, plus state and local sales tax.",
+   "qa": [
+    {
+     "q": "Is there a 7% excise tax on sales?",
+     "a": "yes",
+     "detail": "Collected at the point of sale on retail medical marijuana sales.",
+     "citation": "State Question 788",
+     "source_ids": [
+      "ok-omma-tax-data"
+     ]
+    },
+    {
+     "q": "Do patients also pay sales tax?",
+     "a": "yes",
+     "detail": "State and local sales tax apply; the rate varies by city and county.",
+     "citation": "OMMA licensing and tax data",
+     "source_ids": [
+      "ok-omma-tax-data"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-tax-data"
+   ]
+  },
+  {
+   "id": "inspections-recalls",
+   "title": "Inspections",
+   "applies_to": [
+    "all"
+   ],
+   "plain": "OMMA does one compliance inspection and one audit each year for every licensee, plus complaint follow-ups. Inspectors must get access to the whole premises and vehicles.",
+   "qa": [
+    {
+     "q": "Will I be inspected every year?",
+     "a": "yes",
+     "detail": "Expect one annual compliance inspection and one annual audit, plus complaint follow-ups.",
+     "citation": "OMMA inspections and compliance page",
+     "source_ids": [
+      "ok-omma-inspections"
+     ]
+    },
+    {
+     "q": "Can I refuse an inspector access to part of the site?",
+     "a": "no",
+     "detail": "Inspectors must get access to the entire premises and transport vehicles.",
+     "citation": "OAC 442:10-5-1.1(3); 442:10-5-4(a)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-inspections",
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "id": "ownership-changes",
+   "title": "Material changes",
+   "applies_to": [
+    "all"
+   ],
+   "plain": "Do not operate under a change in premises address or ownership until OMMA approves it.",
+   "qa": [
+    {
+     "q": "Can I operate after an ownership change before approval?",
+     "a": "no",
+     "detail": "Operating under an unapproved material change (address or ownership) is a violation.",
+     "citation": "OAC 442:10-5-2(e)(2)",
+     "source_ids": [
+      "ok-omma-grower-form"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-grower-form"
+   ]
+  }
+ ],
+ "policies": [
+  {
+   "policy": "quality-testing",
+   "required": "expected",
+   "applies_to": [
+    "cultivation",
+    "manufacturing"
+   ],
+   "citation": "OAC 442:10-8-1(k); 442:10-8-3(a)",
+   "must_include": [
+    "Detailed remediation and decontamination procedures",
+    "Records after a failed test: resampling, retesting, remediation",
+    "Documented sampler training and a field log",
+    "Batch size limits"
+   ],
+   "source_ids": [
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "policy": "waste",
+   "required": "expected",
+   "applies_to": [
+    "cultivation",
+    "manufacturing",
+    "retail"
+   ],
+   "citation": "OAC 442:10-5-10(b); 442:10-9-6(b)",
+   "must_include": [
+    "Disposal log with signed attestation",
+    "Locked waste receptacle with limited access",
+    "Disposal within 90 days via an OMMA-licensed facility",
+    "Records kept 7 years"
+   ],
+   "source_ids": [
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "policy": "transport",
+   "required": "expected",
+   "applies_to": [
+    "distribution",
+    "cultivation",
+    "manufacturing",
+    "retail"
+   ],
+   "citation": "OAC 442:10-3-2; 442:10-3-6",
+   "must_include": [
+    "Security measures against theft and diversion in transit",
+    "Locked, shielded container out of driver's reach",
+    "Dedicated GPS tracker (not a phone)",
+    "Metrc manifests, records kept 7 years"
+   ],
+   "source_ids": [
+    "ok-oac-442-10-emerg"
+   ]
+  },
+  {
+   "policy": "record-retention",
+   "required": "required",
+   "applies_to": [
+    "all"
+   ],
+   "citation": "OAC 442:10-3-6(f); 442:10-3-2(c); 442:10-8-1(h)",
+   "must_include": [
+    "Manifests and inventory records: 7 years",
+    "Vehicle and GPS records: 7 years",
+    "COAs and sampling records: 7 years"
+   ],
+   "source_ids": [
+    "ok-oac-442-10-emerg",
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "policy": "security",
+   "required": "expected",
+   "applies_to": [
+    "cultivation",
+    "manufacturing",
+    "retail"
+   ],
+   "citation": "OAC 442:10-6-1",
+   "must_include": [
+    "Measures to prevent unauthorized entry, theft and diversion",
+    "Required perimeter and entrance signage",
+    "Posted license"
+   ],
+   "source_ids": [
+    "ok-omma-grower-form"
+   ]
+  }
+ ],
+ "pain_points": [
+  {
+   "id": "moratorium",
+   "title": "No new licenses since 2022",
+   "who": "New small growers, processors and dispensaries",
+   "problem": "OMMA has issued no new grower, processor or dispensary licenses since August 26, 2022. Lawmakers extended the hold three times; it now runs to August 1, 2028. As of December 1, 2026 there were 1,495 licensed growers, 521 processors and 1,194 dispensaries.",
+   "elsewhere": "Florida adds four treatment-center licenses for every 100,000 new patients.",
+   "reform_ideas": [
+    {
+     "idea": "Ask lawmakers for a limited small-grower application window, or a rule that reopens licensing when set conditions are met.",
+     "example": "Florida's statute opens new licenses automatically as patient counts grow.",
+     "source_ids": [
+      "fl-stat-381-986"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-omma-apply",
+    "ok-omma-tax-data"
+   ]
+  },
+  {
+   "id": "seven-year-records",
+   "title": "Seven years of records",
+   "who": "All licensees, especially small growers",
+   "problem": "Manifests, inventory records, GPS data, lab certificates and sampling records all must stay on site for seven years.",
+   "elsewhere": "Florida keeps transport manifests 3 years and test records 9 months.",
+   "reform_ideas": [
+    {
+     "idea": "Propose shorter retention for routine records, or allow secure digital storage off site.",
+     "example": "Florida's 3-year manifest rule (Fla. Stat. 381.986(8)(g)).",
+     "source_ids": [
+      "fl-stat-381-986"
+     ]
+    }
+   ],
+   "source_ids": [
+    "ok-oac-442-10-emerg",
+    "ok-omma-grower-form"
+   ]
+  },
+  {
+   "id": "zero-reporting",
+   "title": "Monthly reports even with nothing to report",
+   "who": "Licensees with no active inventory",
+   "problem": "A licensee with zero inventory must still file a monthly report in Metrc by the 15th. Late reports go through the same exception function.",
+   "elsewhere": null,
+   "reform_ideas": [],
+   "source_ids": [
+    "ok-omma-inspections"
+   ]
+  },
+  {
+   "id": "rule-churn",
+   "title": "Rules that keep changing",
+   "who": "All licensees",
+   "problem": "Permanent rules adopted July 11, 2026 were replaced by emergency rules on August 28, 2026, and new permanent rules were proposed in November 2026 (comments closed December 8, 2026). Operators must retrain staff and update procedures each time.",
+   "elsewhere": null,
+   "reform_ideas": [],
+   "source_ids": [
+    "ok-omma-rules"
+   ]
+  }
+ ],
+ "comparison": {
+  "smallest_cultivation_annual_fee": {
+   "display": "$2,500 (Tier 1: up to 10,000 sq ft indoor or 2.5 acres outdoor)",
+   "usd": 2500,
+   "source_ids": [
+    "ok-omma-tiers"
+   ]
+  },
+  "application_fee": {
+   "display": "Tiered: $2,500 to $50,000+ for growers; $2,500 for dispensaries (new licenses paused until Aug. 1, 2028)",
+   "usd": 2500,
+   "source_ids": [
+    "ok-omma-tiers",
+    "ok-omma-apply"
+   ]
+  },
+  "retail_excise_tax": {
+   "display": "7% excise at the point of sale on medical sales (no adult-use program)",
+   "pct": 7,
+   "source_ids": [
+    "ok-omma-tax-data"
+   ]
+  },
+  "other_cannabis_taxes": {
+   "display": "State and local sales tax also apply",
+   "source_ids": [
+    "ok-omma-tax-data"
+   ]
+  },
+  "track_trace_system": {
+   "display": "Metrc",
+   "source_ids": [
+    "ok-omma",
+    "ok-omma-inspections"
+   ]
+  },
+  "small_or_craft_cultivation_license": {
+   "display": "No separate craft license, but grower fees scale by size from $2,500",
+   "yes": false,
+   "source_ids": [
+    "ok-omma-tiers"
+   ]
+  },
+  "microbusiness_license": {
+   "display": "No",
+   "yes": false,
+   "source_ids": [
+    "ok-omma-commercial"
+   ]
+  },
+  "license_cap": {
+   "display": "Yes: moratorium on new grower, processor and dispensary licenses since Aug. 26, 2022, now to Aug. 1, 2028",
+   "yes": true,
+   "source_ids": [
+    "ok-omma-apply"
+   ]
+  },
+  "local_opt_out": null,
+  "delivery_allowed": null,
+  "social_equity_program": null,
+  "direct_to_consumer_from_farm": {
+   "display": "No: inspectors check growers for retail sales to patients; sales go through dispensaries",
+   "yes": false,
+   "source_ids": [
+    "ok-omma-grower-form"
+   ]
+  }
+ },
+ "legislature": {
+  "find_legislator_url": "https://www.oklegislature.gov/",
+  "legislature_url": "https://www.oklegislature.gov/",
+  "committees": [],
+  "source_ids": [
+   "ok-leg-home"
+  ]
+ },
+ "sources": [
+  {
+   "id": "ok-omma",
+   "kind": "regulator",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Oklahoma Medical Marijuana Authority home page",
+   "url": "https://oklahoma.gov/omma.html",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "ok-omma-commercial",
+   "kind": "regulator",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Commercial licenses",
+   "url": "https://oklahoma.gov/omma/businesses/commercial-licenses.html",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "ok-omma-tiers",
+   "kind": "regulator",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Tiered licensing (grower, processor and dispensary fees; 63 O.S. § 427.14)",
+   "url": "https://oklahoma.gov/omma/businesses/tiered-licensing.html",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "ok-omma-apply",
+   "kind": "regulator",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Apply for a business license (moratorium status)",
+   "url": "https://oklahoma.gov/omma/businesses/apply.html",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "ok-omma-rules",
+   "kind": "regulator",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Rules (current emergency rules effective August 28, 2026)",
+   "url": "https://oklahoma.gov/omma/rules-and-legislation/rules.html",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "ok-oac-442-10-emerg",
+   "kind": "statute",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "OAC 442:10, emergency rules effective August 28, 2026 (subchapters 1-4 read)",
+   "url": "https://oklahoma.gov/content/dam/ok/en/omma/content/rulemaking-process/rules/2026-8-28/August%2028%202026%20Emergency%20Rules.pdf",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "ok-omma-inspections",
+   "kind": "regulator",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Inspections and compliance",
+   "url": "https://oklahoma.gov/omma/businesses/inspections-and-compliance.html",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "ok-omma-grower-form",
+   "kind": "regulator",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Grower Inspection Form (73 items with OAC 442:10 citations)",
+   "url": "https://oklahoma.gov/content/dam/ok/en/omma/forms/Grower%20Inspection%20Form.pdf",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "ok-omma-tax-data",
+   "kind": "regulator",
+   "publisher": "Oklahoma Medical Marijuana Authority",
+   "title": "Licensing and tax data (counts as of December 1, 2026)",
+   "url": "https://oklahoma.gov/omma/about/licensing-and-tax-data.html",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "ok-leg-home",
+   "kind": "government",
+   "publisher": "Oklahoma Legislature",
+   "title": "Oklahoma Legislature home page (Find My Legislator form)",
+   "url": "https://www.oklegislature.gov/",
+   "retrieved_on": "2026-12-18"
+  },
+  {
+   "id": "fl-stat-381-986",
+   "kind": "statute",
+   "publisher": "The Florida Senate",
+   "title": "2026 Florida Statutes, s. 381.986, Medical use of marijuana",
+   "url": "https://m.flsenate.gov/statutes/381.986",
+   "retrieved_on": "2026-12-18"
+  }
+ ],
+ "attempts": [],
+ "gaps": [
+  "The rules PDF (August 28, 2026 emergency rules) could only be read through subchapter 4; grower, processor, dispensary, packaging, testing and waste rules are taken from OMMA's Grower Inspection Form, which cites each OAC 442:10 section.",
+  "Camera and video retention requirements not established (the inspection form has no camera item).",
+  "Dispensary purchase limits, delivery rules and school setback distance not established.",
+  "Whether cities and counties may ban medical marijuana businesses not established.",
+  "Find-my-legislator form is on the Legislature home page; its direct URL and the committees handling medical marijuana were not established.",
+  "Fetch budget for web reading ran out repeatedly today, limiting depth.",
+  "Statute section for the 7% excise tax not given on the OMMA page (cited as SQ 788)."
+ ]
+}

@@ -125,7 +125,10 @@ def main():
           'policy comes out complete. The others come out as an outline of what the rule expects, with blanks for how you actually '
           'do it. Download them as a Word document and edit from there.</p>'
           '<p class="muted">A starting point, not legal advice. Check each rule as it reads today and have counsel review a policy before '
-          'you adopt it.</p>' + form + '</section>'
+          'you adopt it.</p>' + form
+        + '<p>Want full procedures instead of outlines, or another state? The Reefer&#39;s free builder writes complete policies for every license type in '
+          '40 state programs, Ohio included: <a href="https://the-reefer.com/cannabis-compliance-templates.html?state=OH">the-reefer.com policy builder</a> · '
+          '<a href="https://the-reefer.com/ohio-cannabis-compliance.html">Ohio rules in plain words</a>.</p></section>'
         + '<section id="tailored" aria-labelledby="tailored-h"><h2 id="tailored-h">Policies fitted to your business</h2>'
           f'<p>If you would rather have policies written around your own licenses, people and systems, {E(tailored["by"])} does this. '
           f'{E(tailored["background"])}</p><div class="offers">' + offers + '</div>'

@@ -1,0 +1,31 @@
+// The-reefer.com compliance hub: the policy builder follows state and business type, fills and escapes what is typed,
+// shows each state's rule above a policy, and sends nothing anywhere; the lawmaker letter is built in the page.
+const assert=require('node:assert/strict'),fs=require('node:fs');const {JSDOM}=require('jsdom');
+function open(page,script){
+  const dom=new JSDOM(fs.readFileSync('national/'+page,'utf8'),{runScripts:'outside-only',url:'https://example.org/'+page+'?state=CA&type=retail'});
+  const w=dom.window;let sent=0;w.fetch=()=>{sent++;return Promise.resolve()};w.navigator.sendBeacon=()=>{sent++;return true};
+  w.eval(fs.readFileSync('assets/'+script,'utf8'));return {w,d:w.document,sent:()=>sent};
+}
+let {w,d,sent}=open('cannabis-compliance-templates.html','compliance-builder.js');
+assert.equal(d.getElementById('cb-state').value,'CA','state from the address');
+assert(d.querySelector('input[name=type][value=retail]').checked,'type from the address');
+const boxes=()=>[...d.querySelectorAll('input[name=pol]')];
+assert(boxes().some(b=>b.value==='sales-id'),'retail gets the ID policy');assert(!boxes().some(b=>b.value==='pesticide-ipm'),'retail skips pest control');
+assert(d.getElementById('cb-policies').textContent.includes('Required in California'));
+d.getElementById('f-business').value='Golden <b>Leaf</b> Co';d.getElementById('cb-make').click();
+const out=d.getElementById('cb-out');assert(!out.hidden);
+assert(out.textContent.includes('Golden <b>Leaf</b> Co'));assert(!out.querySelector('b'),'typed text is escaped');
+assert(out.textContent.includes('What California requires'));assert(!/\{[a-z_]+\}/.test(out.innerHTML),'every fill-in replaced');
+assert(out.textContent.includes('__________'),'blanks print as lines');
+const s=d.getElementById('cb-state');s.value='NONE';s.dispatchEvent(new w.Event('change'));
+d.querySelector('input[name=type][value=hemp]').checked=true;d.querySelector('input[name=type][value=hemp]').dispatchEvent(new w.Event('change'));
+d.getElementById('cb-make').click();assert(out.textContent.includes('hemp businesses answer to the USDA'));
+assert.equal(sent(),0);assert.equal(w.localStorage.length,0);
+({w,d,sent}=open('california-cannabis-compliance.html','compliance-letter.js'));
+d.getElementById('l-town').value='Arcata';d.getElementById('l-make').click();
+const t=d.getElementById('l-text').value;assert(t.includes('in California, in Arcata'));assert(t.startsWith('Dear'));
+assert(d.getElementById('l-mail').href.startsWith('mailto:?subject='));assert.equal(sent(),0);
+const hub=fs.readFileSync('national/cannabis-compliance.html','utf8');
+const price=JSON.parse(fs.readFileSync('data/compliance/hub.json','utf8')).review.price;
+if(!price)assert(!/id="review"[\s\S]*?\$\d/.test(hub.split('</section>').find(x=>x.includes('id="review"'))),'no price published until the owner picks one');
+console.log('PASS: compliance builder follows state and type, escapes and fills, shows state rules, stays in the browser; letter builds; no review price yet.');

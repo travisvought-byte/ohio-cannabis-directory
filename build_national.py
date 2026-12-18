@@ -1026,7 +1026,7 @@ def shell(title, description, body, name, place, hero='', ld=None, css=''):
     family = ''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label, _, _ in FAMILY)
     foot = ('<footer class="site"><div class="wrap"><div class="cols">'
             '<nav aria-label="This site"><h2>This site</h2><ul><li><a href="index.html#map">Pick your state</a></li>'
-            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="cannabis-licenses.html">Licensed businesses</a></li>' + ('<li><a href="cannabis-votes.html">How lawmakers voted</a></li>' if _has_votes() else '') + ('<li><a href="cannabis-positions.html">Who took a position on cannabis bills</a></li>' if _has_positions() else '') + '<li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="hemp-science.html">Hemp science and research</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="https://travisvought.com/truth/">Truth in a Field of Lies (video)</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
+            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="cannabis-licenses.html">Licensed businesses</a></li><li><a href="cannabis-compliance.html">Business compliance and free policies</a></li>' + ('<li><a href="cannabis-votes.html">How lawmakers voted</a></li>' if _has_votes() else '') + ('<li><a href="cannabis-positions.html">Who took a position on cannabis bills</a></li>' if _has_positions() else '') + '<li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="hemp-science.html">Hemp science and research</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="https://travisvought.com/truth/">Truth in a Field of Lies (video)</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
             f'<nav aria-label="Our other sites"><h2>Our other sites</h2><ul>{family}</ul></nav>'
             '<nav aria-label="Corrections and data"><h2>Fix or reuse</h2><ul>'
             f'<li><a href="{esc(correction_url(place))}">Suggest a correction</a></li>'
@@ -1219,7 +1219,7 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     body.append(sponsor_slot(active_sponsor(sponsors, 'state', code)))
     guide = (f'<li><a href="{guide_link(code, name)}">The full {esc(name)} guide</a>: directory and local help</li>' if card else '')
     body.append(f'<aside class="next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{guide}'
-                + topic_links(adult_status) + licensee_state_link(code, name) + vote_state_link(code, name) + position_state_link(code, name) +
+                + topic_links(adult_status) + licensee_state_link(code, name) + compliance_state_link(code, name) + vote_state_link(code, name) + position_state_link(code, name) +
                 '<li><a href="help.html">National help</a>: travel, veterans, legal aid, health and safety</li>'
                 '<li><a href="index.html#compare">Compare a rule across every state</a></li>'
                 '<li><a href="index.html#map">Pick another state</a></li></ul></aside>')
@@ -1241,6 +1241,11 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
 def licensee_state_link(code, name):
     import licensee_pages
     return licensee_pages.state_link(code, name)
+
+
+def compliance_state_link(code, name):
+    import compliance_hub  # plain-language business rules and free policies (December 18, 2026)
+    return compliance_hub.state_link(sys.modules[__name__], code, name)
 
 
 def vote_state_link(code, name):
@@ -2133,6 +2138,9 @@ def home_page(perm, score, directory, answers, sources, sponsors=()):
              '<li class="path med"><span class="pi" aria-hidden="true">' + icon('card') + '</span><h2>Medical cards</h2>'
              '<p>Who qualifies for a medical cannabis card in each state, the steps, what it costs and the rules for visiting patients.</p>'
              '<a class="go" href="medical.html" data-track="home:medical">How to get a card</a></li>'
+             '<li class="path biz"><span class="pi" aria-hidden="true">' + icon('scale') + '</span><h2>Run a cannabis business?</h2>'
+             '<p>Your state’s rules in plain words with yes and no answers, free written policies you can tailor and print, and how to get a bad rule changed.</p>'
+             '<a class="go" href="cannabis-compliance.html" data-track="home:compliance">Compliance made plain</a></li>'
              + mjbizcon_card(directory) + '</ul></section>')
 
     joke = (jokes_data(jokes) + JOKE_SCRIPT) if jokes else ''
@@ -2302,6 +2310,12 @@ def pages():
     if clash:
         raise SystemExit(f'vote pages would overwrite: {clash}')
     out.update(votes)
+    import compliance_hub  # business compliance: plain rules, free policy builder, state comparison, letters to lawmakers (owner direction, December 18, 2026)
+    compliance = compliance_hub.pages(sys.modules[__name__])
+    clash = sorted(set(compliance) & set(out))
+    if clash:
+        raise SystemExit(f'compliance pages would overwrite: {clash}')
+    out.update(compliance)
     import positions_pages  # who filed positions on each state's cannabis bills, from data/bill-positions/ (December 12, 2026)
     positions = positions_pages.pages()
     clash = sorted(set(positions) & set(out))

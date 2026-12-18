@@ -1,0 +1,682 @@
+"""Compliance hub on the-reefer.com: data checks and pages (hub, compare, policy builder, one page per state).
+
+Owner direction, December 18, 2026. Data: data/compliance/ (see data/compliance/SCHEMA.md).
+Usage: python3 compliance_hub.py --check data/compliance/states/CA.json [more files]
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / 'data/compliance'
+
+CATEGORIES = {'cultivation', 'manufacturing', 'distribution', 'retail', 'delivery', 'testing', 'microbusiness', 'all'}
+TOPICS = ['licensing', 'local-approval', 'track-trace', 'security', 'inventory-records', 'testing', 'packaging-labeling',
+          'advertising', 'waste', 'pesticides-environment', 'employees', 'sales-limits', 'delivery-transport', 'taxes',
+          'inspections-recalls', 'ownership-changes', 'banking']
+POLICIES = ['security', 'inventory', 'track-trace', 'waste', 'recall', 'quality-testing', 'packaging-labeling', 'advertising',
+            'employee-training', 'visitor-access', 'transport', 'sales-id', 'delivery', 'pesticide-ipm', 'emergency',
+            'record-retention', 'diversion-prevention', 'odor-control', 'patient-privacy', 'complaints', 'bank-aml',
+            'sanitation', 'water-environment', 'ownership-reporting']
+METRICS = ['smallest_cultivation_annual_fee', 'application_fee', 'retail_excise_tax', 'other_cannabis_taxes', 'track_trace_system',
+           'small_or_craft_cultivation_license', 'microbusiness_license', 'license_cap', 'local_opt_out', 'delivery_allowed',
+           'social_equity_program', 'direct_to_consumer_from_farm']
+KINDS = {'statute', 'regulator', 'government', 'organization', 'compilation', 'news', 'research'}
+DATE = re.compile(r'^20\d\d-\d\d-\d\d$')
+
+
+def check_state(path):
+    errors = []
+    try:
+        d = json.loads(Path(path).read_text(encoding='utf-8'))
+    except Exception as exc:  # noqa: BLE001
+        return [f'{path}: not valid JSON: {exc}']
+    p = Path(path).stem
+    err = errors.append
+    if d.get('state') != p:
+        err(f'{p}: "state" should be {p}')
+    for key in ('name', 'program', 'as_of', 'summary', 'regulator', 'license_types', 'topics', 'policies', 'pain_points',
+                'comparison', 'legislature', 'sources'):
+        if key not in d:
+            err(f'{p}: missing "{key}"')
+    if d.get('program') not in ('adult-use', 'medical-only'):
+        err(f'{p}: program must be adult-use or medical-only')
+    srcs = {}
+    for s in d.get('sources', []):
+        sid = s.get('id')
+        if not sid or sid in srcs:
+            err(f'{p}: source id missing or repeated: {sid}')
+        srcs[sid] = s
+        if s.get('kind') not in KINDS:
+            err(f'{p}: source {sid} kind {s.get("kind")!r}')
+        if not str(s.get('url', '')).startswith('https://') and not str(s.get('url', '')).startswith('http://'):
+            err(f'{p}: source {sid} needs a url')
+        if not DATE.match(str(s.get('retrieved_on', ''))):
+            err(f'{p}: source {sid} retrieved_on must be YYYY-MM-DD')
+        for f in ('title', 'publisher'):
+            if not s.get(f):
+                err(f'{p}: source {sid} needs {f}')
+    used = set()
+
+    def refs(where, ids, required=True):
+        if required and not ids:
+            err(f'{p}: {where} has no source_ids')
+        for sid in ids or []:
+            used.add(sid)
+            if sid not in srcs:
+                err(f'{p}: {where} cites unknown source {sid}')
+
+    refs('regulator', (d.get('regulator') or {}).get('source_ids'))
+    for lt in d.get('license_types', []):
+        if lt.get('category') not in CATEGORIES:
+            err(f'{p}: license {lt.get("id")} category {lt.get("category")!r}')
+        refs(f'license {lt.get("id")}', lt.get('source_ids'))
+    seen = set()
+    for t in d.get('topics', []):
+        tid = t.get('id')
+        if tid not in TOPICS:
+            err(f'{p}: topic id {tid!r} is not a standard topic')
+        if tid in seen:
+            err(f'{p}: topic {tid} repeated')
+        seen.add(tid)
+        for c in t.get('applies_to', []):
+            if c not in CATEGORIES:
+                err(f'{p}: topic {tid} applies_to {c!r}')
+        if not t.get('plain'):
+            err(f'{p}: topic {tid} needs plain')
+        refs(f'topic {tid}', t.get('source_ids'))
+        for q in t.get('qa', []):
+            if q.get('a') not in ('yes', 'no', 'depends'):
+                err(f'{p}: topic {tid} answer must be yes/no/depends: {q.get("q")}')
+            if not q.get('q') or not q.get('detail'):
+                err(f'{p}: topic {tid} question needs q and detail')
+            refs(f'topic {tid} question', q.get('source_ids'))
+    for pol in d.get('policies', []):
+        if pol.get('policy') not in POLICIES:
+            err(f'{p}: policy id {pol.get("policy")!r} is not standard')
+        if pol.get('required') not in ('required', 'expected'):
+            err(f'{p}: policy {pol.get("policy")} required must be required/expected')
+        for c in pol.get('applies_to', []):
+            if c not in CATEGORIES:
+                err(f'{p}: policy {pol.get("policy")} applies_to {c!r}')
+        refs(f'policy {pol.get("policy")}', pol.get('source_ids'))
+    for pp in d.get('pain_points', []):
+        for f in ('id', 'title', 'who', 'problem'):
+            if not pp.get(f):
+                err(f'{p}: pain point needs {f}')
+        refs(f'pain point {pp.get("id")}', pp.get('source_ids'))
+        for r in pp.get('reform_ideas', []):
+            if not r.get('idea'):
+                err(f'{p}: pain point {pp.get("id")} reform idea needs idea')
+            refs(f'pain point {pp.get("id")} reform', r.get('source_ids'), required=False)
+    comp = d.get('comparison', {})
+    for m in METRICS:
+        if m not in comp:
+            err(f'{p}: comparison missing {m} (use null when not established)')
+        elif comp[m] is not None:
+            if not comp[m].get('display'):
+                err(f'{p}: comparison {m} needs display')
+            refs(f'comparison {m}', comp[m].get('source_ids'))
+    leg = d.get('legislature') or {}
+    if not str(leg.get('find_legislator_url', '')).startswith('http'):
+        err(f'{p}: legislature.find_legislator_url missing')
+    refs('legislature', leg.get('source_ids'))
+    unused = set(srcs) - used
+    if unused:
+        err(f'{p}: sources never cited (cite them or remove): {sorted(unused)}')
+    return errors
+
+
+# ---------------------------------------------------------------- pages
+# Built through build_national.pages(), so these share the national shell (menu, footer, visit counter).
+HUB = 'cannabis-compliance.html'
+TEMPLATES = 'cannabis-compliance-templates.html'
+COMPARE = 'cannabis-compliance-compare.html'
+OHIO_PAGE = 'https://ohioweed.org/compliance.html'
+ALLOWED_FILLS = {'business', 'owner', 'owner_title', 'license', 'address', 'state_name', 'regulator', 'track_system',
+                 'effective', 'review_date', 'phone', 'email', 'retention', 'camera_days'}
+
+CAT_LABEL = {'cultivation': 'Growers', 'manufacturing': 'Manufacturers', 'distribution': 'Distributors', 'retail': 'Retailers',
+             'delivery': 'Delivery', 'testing': 'Labs', 'microbusiness': 'Microbusinesses', 'all': 'Every license', 'hemp': 'Hemp'}
+TOPIC_ICON = {'licensing': 'id', 'local-approval': 'pin', 'track-trace': 'tag', 'security': 'lock', 'inventory-records': 'box',
+              'testing': 'flask', 'packaging-labeling': 'tag', 'advertising': 'chat', 'waste': 'trash', 'pesticides-environment': 'drop',
+              'employees': 'people', 'sales-limits': 'scale', 'delivery-transport': 'truck', 'taxes': 'dollar',
+              'inspections-recalls': 'alert', 'ownership-changes': 'doc', 'banking': 'dollar'}
+METRIC_LABEL = {
+    'smallest_cultivation_annual_fee': 'Smallest grow license, yearly fee', 'application_fee': 'Application fee',
+    'retail_excise_tax': 'Cannabis tax on retail sales', 'other_cannabis_taxes': 'Other cannabis taxes',
+    'track_trace_system': 'Track-and-trace system', 'small_or_craft_cultivation_license': 'Small or craft grow license',
+    'microbusiness_license': 'Microbusiness license', 'license_cap': 'Cap on licenses', 'local_opt_out': 'Towns can say no',
+    'delivery_allowed': 'Delivery allowed', 'social_equity_program': 'Social equity program',
+    'direct_to_consumer_from_farm': 'Farms can sell straight to customers'}
+
+EXTRA_PATHS = {
+    'pin': 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    'trash': 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',
+    'truck': 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    'store': 'M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6',
+    'doc': 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',
+    'wind': 'M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7',
+    'fire': 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z',
+    'megaphone': 'M3 10v4h4l7 4V6L7 10zM17 9a4 4 0 0 1 0 6M7 14l1 6h3l-1-5',
+    'pen': 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',
+    'compare': 'M4 20V10M10 20V4M16 20v-8M22 20H2',
+    'question': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01',
+}
+
+
+def _paths():
+    import budtender_guide
+    out = dict(budtender_guide.PATHS)
+    out.update(EXTRA_PATHS)
+    return out
+
+
+def svg(name, size=None):
+    d = _paths().get(name) or _paths()['doc']
+    s = f' width="{size}" height="{size}"' if size else ''
+    return (f'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"{s} fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg>')
+
+
+def load_states():
+    out = {}
+    for f in sorted((DATA / 'states').glob('*.json')):
+        d = json.loads(f.read_text(encoding='utf-8'))
+        out[d['state']] = d
+    return out
+
+
+def load_templates():
+    pols, srcs = [], {}
+    for f in sorted(DATA.glob('templates-*.json')):
+        d = json.loads(f.read_text(encoding='utf-8'))
+        pols += d['policies']
+        for s in d.get('sources', []):
+            srcs[s['id']] = s
+    return pols, srcs
+
+
+def load_hub():
+    return json.loads((DATA / 'hub.json').read_text(encoding='utf-8'))
+
+
+def state_page_name(nat, name):
+    return nat.slug(name) + '-cannabis-compliance.html'
+
+
+def state_link(nat, code, name):
+    """The line a state's main page carries when the state has compliance data."""
+    if not (DATA / 'states' / f'{code}.json').exists():
+        return ''
+    return (f'<li><a href="{state_page_name(nat, name)}">Run a cannabis business in {nat.esc(name)}?</a> The rules in plain words, '
+            'yes and no answers, free written policies to tailor, and how to ask lawmakers to fix rules that don’t work</li>')
+
+
+class Cites:
+    def __init__(self, nat, sources, prefix='src'):
+        self.nat, self.sources, self.order, self.prefix = nat, sources, [], prefix
+
+    def __call__(self, ids):
+        out = []
+        for sid in ids or []:
+            if sid not in self.sources:
+                raise SystemExit(f'compliance: unknown source {sid}')
+            if sid not in self.order:
+                self.order.append(sid)
+            n = self.order.index(sid) + 1
+            out.append(f'<a href="#{self.prefix}-{n}" aria-label="Source {n}">[{n}]</a>')
+        return (' <span class="cites">' + ''.join(out) + '</span>') if out else ''
+
+    def render(self, heading='Sources'):
+        from permissions_page import KIND_LABEL
+        esc = self.nat.esc
+        if not self.order:
+            return ''
+        rows = []
+        for n, sid in enumerate(self.order, 1):
+            s = self.sources[sid]
+            rows.append(f'<li id="{self.prefix}-{n}"><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["title"])}</a> · '
+                        f'{esc(s["publisher"])} · {esc(KIND_LABEL.get(s["kind"], s["kind"]))} · checked {self.nat.long_date(s["retrieved_on"])}</li>')
+        return f'<h2 id="sources">{heading}</h2><ol class="sources">' + ''.join(rows) + '</ol>'
+
+
+CSS = (
+    '.ch-hero{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:14px 20px;margin:12px 0}'
+    '.ch-hero p{margin:.35em 0}.ch-hero .big{font-size:1.18rem;font-weight:750}'
+    '.mi{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--mint);color:var(--green);flex:none}.mi svg{width:24px;height:24px}'
+    '.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:0;list-style:none}.jump a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;'
+    'background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:650}.jump a svg{width:18px;height:18px;color:var(--green2)}'
+    '.jump a:hover,.jump a:focus-visible{border-color:var(--green2);background:var(--mint)}'
+    '.cta{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;background:var(--green);color:#fff;font-weight:800;text-decoration:none;margin:6px 10px 6px 0}'
+    '.cta.gold{background:var(--gold);color:#221c08}.cta svg{width:22px;height:22px}.cta:hover,.cta:focus-visible{outline:3px solid var(--ink);outline-offset:2px}'
+    '.paths3{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}'
+    '.paths3 li{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--green2);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}'
+    '.paths3 li.gold{border-top-color:var(--gold)}.paths3 h2,.paths3 h3{margin:.2em 0;font-size:1.3rem}.paths3 p{margin:0}.paths3 .cta{margin-top:auto;align-self:flex-start}'
+    '.stgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin:10px 0}'
+    '.stgrid a{display:flex;flex-direction:column;min-height:64px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}'
+    '.stgrid a strong{color:var(--link);text-decoration:underline;text-underline-offset:3px}.stgrid a span{font-size:.88rem;color:var(--soft)}'
+    '.stgrid a:hover,.stgrid a:focus-visible{border-color:var(--green2);box-shadow:0 6px 18px rgba(23,35,30,.1)}'
+    '.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin:16px 0;scroll-margin-top:12px}'
+    '.topic>header{display:flex;gap:12px;align-items:center}.topic>header h3{margin:0;font-size:1.25rem}.who{font-size:.9rem;color:var(--soft);margin:2px 0 0}'
+    '.qa{list-style:none;padding:0;margin:10px 0}.qa li{display:grid;grid-template-columns:76px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}'
+    '.qa .q{font-weight:700;margin:0}.qa p{margin:.15em 0}.qa .cit{font-size:.88rem;color:var(--soft)}'
+    '.yn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:2px 8px;border-radius:999px;font-weight:800;font-size:.85rem;color:#fff;align-self:start}'
+    '.yn svg{width:16px;height:16px}.yn.yes{background:#2f6b28}.yn.no{background:#9a3b27}.yn.depends{background:#7a5b00}'
+    '.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px}.tbl:focus-visible{outline:3px solid var(--link)}'
+    '.tbl table{border-collapse:collapse;width:100%;min-width:640px;background:var(--card)}.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);font-size:.95rem}'
+    '.tbl thead th{background:var(--mint)}.tbl tbody th{font-weight:700}'
+    '.pain{background:var(--card);border:1px solid var(--line);border-left:6px solid #b4513a;border-radius:14px;padding:12px 20px;margin:16px 0}'
+    '.pain h3{margin:.3em 0}.pain .else{background:var(--mint);border-radius:10px;padding:8px 12px}.pain ul{margin:.3em 0}'
+    '.req{background:var(--note);border-radius:10px;padding:8px 14px;margin:8px 0}'
+    '.pol{border-top:1px solid var(--line);padding:10px 0}.pol h3{display:flex;gap:8px;align-items:center;margin:.2em 0;font-size:1.08rem}'
+    '.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.8rem;font-weight:800;color:#fff;background:#2f6b28;vertical-align:2px}.badge.exp{background:#5a5a5a}'
+    'details.more summary{cursor:pointer;font-weight:700;color:var(--link);min-height:44px;display:flex;align-items:center}'
+    '.offer{background:var(--card);border:3px solid var(--gold);border-radius:16px;padding:12px 22px 16px;margin:24px 0}.offer h2{display:flex;align-items:center;gap:10px}'
+    '.bars{list-style:none;padding:0;margin:10px 0;max-width:760px}.bars li{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:4px 0;font-size:.93rem}'
+    '.bars .bar{background:var(--mint);border-radius:6px;min-height:26px;position:relative}.bars .bar span{display:block;height:100%;min-height:26px;background:var(--green2);border-radius:6px}'
+    '.bars b{color:var(--ink)}'
+    '.letter label{display:block;font-weight:700;margin:10px 0 4px}.letter input[type=text],.letter select,.letter textarea{font:inherit;width:100%;max-width:640px;padding:8px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink)}'
+    '.letter textarea{min-height:280px;max-width:820px}.letter fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0}'
+    '.letter fieldset label{display:flex;gap:8px;align-items:flex-start;font-weight:600;min-height:44px}.letter input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:3px}'
+    '.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.btns button,.btns a.b{font:inherit;font-weight:800;min-height:48px;padding:0 18px;border-radius:10px;border:2px solid var(--green);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}'
+    '.btns button.primary{background:var(--green);color:#fff}.btns button:focus-visible,.btns a.b:focus-visible{outline:3px solid var(--link);outline-offset:2px}'
+    '.sources{font-size:.9rem}.sources li{margin:.3em 0;overflow-wrap:anywhere}'
+    '@media(max-width:560px){.qa li{grid-template-columns:1fr}.bars li{grid-template-columns:1fr 70px}.bars li a{grid-column:1/-1}}'
+    '@media(prefers-color-scheme:dark){.cta{background:#2f6d50}}'
+)
+
+
+def yn(a):
+    label = {'yes': 'Yes', 'no': 'No', 'depends': 'Depends'}[a]
+    ic = {'yes': 'check', 'no': 'x', 'depends': 'question'}[a]
+    return f'<span class="yn {a}">{svg(ic)}{label}</span>'
+
+
+def money(v):
+    return f'${v:,.0f}' if v is not None else ''
+
+
+def metric_stats(states, key, field):
+    vals = sorted(d['comparison'][key][field] for d in states.values()
+                  if d['comparison'].get(key) and isinstance(d['comparison'][key].get(field), (int, float)))
+    if not vals:
+        return None
+    mid = len(vals) // 2
+    med = vals[mid] if len(vals) % 2 else (vals[mid - 1] + vals[mid]) / 2
+    return {'n': len(vals), 'median': med, 'min': vals[0], 'max': vals[-1], 'vals': vals}
+
+
+def standing(value, stats):
+    """A measurable comparison: how many programs with a figure charge less, the same, or more."""
+    lower = sum(1 for v in stats['vals'] if v < value)
+    higher = sum(1 for v in stats['vals'] if v > value)
+    return lower, higher
+
+
+def template_names():
+    pols, _ = load_templates()
+    return {p['id']: p['name'] for p in pols}
+
+
+def state_page(nat, d, states, hub):
+    esc = nat.esc
+    code, name = d['state'], d['name']
+    cite = Cites(nat, {s['id']: s for s in d['sources']})
+    names = template_names()
+    page = state_page_name(nat, name)
+    small = [p for p in d['pain_points'] if re.search(r'small|craft|micro|cottage|tier 1|caregiver', p['who'] + ' ' + p['title'], re.I)]
+    prog = 'adult use and medical' if d['program'] == 'adult-use' else 'medical only'
+    reg = d['regulator']
+    body = [f'<p class="crumbs"><a href="index.html">Home</a> › <a href="{HUB}">Cannabis business compliance</a> › {esc(name)}</p>',
+            f'<h1>{esc(name)} cannabis compliance, in plain words</h1>',
+            nat.for_you(f'Running a licensed cannabis business in {esc(name)}, or thinking about it? Here is what the rules ask of you, '
+                        'in everyday words with straight yes and no answers, the written policies you need, and what you can do when a rule '
+                        'doesn’t work in real life.'),
+            f'<div class="ch-hero"><p class="big">{esc(d["summary"])}</p>'
+            f'<p>Program: <strong>{prog}</strong> · Regulator: <a href="{esc(reg["url"])}" target="_blank" rel="noopener">{esc(reg["name"])}</a>{cite(reg["source_ids"])}'
+            + (f' · <a href="{esc(reg["rules_url"])}" target="_blank" rel="noopener">The rules</a>' if reg.get('rules_url') else '')
+            + (f' · <a href="{esc(reg["contact_url"])}" target="_blank" rel="noopener">Contact the regulator</a>' if reg.get('contact_url') else '')
+            + f'</p><p class="muted">Researched {nat.long_date(d["as_of"])} from the sources listed at the bottom. Rules change: check the regulator’s current rules before you rely on any one answer.</p></div>',
+            f'<a class="cta gold" href="{TEMPLATES}?state={code}">{svg("doc")}Build your written policies for {esc(name)}</a>'
+            f'<a class="cta" href="#lawmakers">{svg("megaphone")}Tell lawmakers what to fix</a>']
+    jump = [('licenses', 'id', 'Licenses and fees'), ('rules', 'book', 'The rules, plain'), ('policies', 'doc', 'Written policies'),
+            ('pain', 'alert', 'Where the rules pinch'), ('compare', 'compare', 'How it compares'), ('lawmakers', 'megaphone', 'Tell your lawmakers')]
+    if small:
+        jump.insert(0, ('small', 'leaf', 'Small operators'))
+    body.append('<nav aria-label="On this page"><ul class="jump">' + ''.join(f'<li><a href="#{a}">{svg(i)}{t}</a></li>' for a, i, t in jump) + '</ul></nav>')
+    if code == 'OH':
+        body.append(f'<p class="req">Ohio businesses: <a href="{OHIO_PAGE}">OhioWeed.org’s policy page</a> has Ohio’s written-policy rules by license type and Travis’s Ohio policy builder.</p>')
+    if small:
+        body.append('<section id="small" aria-labelledby="small-h"><h2 id="small-h">If you’re a small operator</h2>'
+                    '<p>These are the rules that land hardest on the smallest businesses here. Each one is below with the numbers, how other states handle it, '
+                    'and changes you could ask for.</p><ul>' + ''.join(f'<li><a href="#pain-{esc(p["id"])}">{esc(p["title"])}</a> ({esc(p["who"])})</li>' for p in small)
+                    + '</ul></section>')
+    # licenses
+    body.append('<section id="licenses" aria-labelledby="lic-h"><h2 id="lic-h">' + svg('id', 26) + ' Licenses and fees</h2>'
+                f'<div class="tbl" tabindex="0" role="region" aria-label="{esc(name)} license types and fees"><table><thead><tr><th scope="col">License</th><th scope="col">Who it’s for</th>'
+                '<th scope="col">What it lets you do</th><th scope="col">Application</th><th scope="col">Each year</th></tr></thead><tbody>')
+    for lt in d['license_types']:
+        body.append(f'<tr><th scope="row">{esc(lt["name"])}</th><td>{CAT_LABEL.get(lt["category"], lt["category"])}</td>'
+                    f'<td>{esc(lt.get("plain") or "")}{cite(lt["source_ids"])}</td><td>{esc(lt.get("application_fee") or "Not found")}</td>'
+                    f'<td>{esc(lt.get("annual_fee") or "Not found")}</td></tr>')
+    body.append('</tbody></table></div><p class="muted">“Not found” means the sources we read did not give the figure, not that there is no fee.</p></section>')
+    # topics
+    body.append('<section id="rules" aria-labelledby="rules-h"><h2 id="rules-h">' + svg('book', 26) + f' The rules, in plain words</h2>'
+                '<p>Each topic says who it applies to, what it means, and answers the questions owners ask most. '
+                '<strong>Yes</strong> means the rule requires or allows it, <strong>No</strong> means it doesn’t, and <strong>Depends</strong> tells you what it turns on.</p>'
+                '<nav aria-label="Topics"><ul class="jump">' + ''.join(f'<li><a href="#t-{esc(t["id"])}">{svg(TOPIC_ICON.get(t["id"], "doc"))}{esc(t["title"])}</a></li>' for t in d['topics'])
+                + '</ul></nav>')
+    for t in d['topics']:
+        who = ', '.join(CAT_LABEL.get(c, c) for c in t.get('applies_to', [])) or 'Every license'
+        body.append(f'<section class="topic" id="t-{esc(t["id"])}" aria-labelledby="t-{esc(t["id"])}-h"><header><span class="mi">{svg(TOPIC_ICON.get(t["id"], "doc"))}</span>'
+                    f'<div><h3 id="t-{esc(t["id"])}-h">{esc(t["title"])}</h3><p class="who">Applies to: {esc(who)}</p></div></header>'
+                    f'<p>{esc(t["plain"])}{cite(t["source_ids"])}</p>')
+        if t.get('qa'):
+            body.append('<ul class="qa">')
+            for q in t['qa']:
+                body.append(f'<li>{yn(q["a"])}<div><p class="q">{esc(q["q"])}</p><p>{esc(q["detail"])}{cite(q.get("source_ids"))}</p>'
+                            + (f'<p class="cit">Rule: {esc(q["citation"])}</p>' if q.get('citation') else '') + '</div></li>')
+            body.append('</ul>')
+        body.append('</section>')
+    body.append('</section>')
+    # policies
+    body.append('<section id="policies" aria-labelledby="pol-h"><h2 id="pol-h">' + svg('doc', 26) + ' Written policies you need</h2>'
+                f'<p>These are the written plans and procedures {esc(name)}’s rules require (or that inspectors expect to see). '
+                f'<a href="{TEMPLATES}?state={code}">The free builder</a> turns each one into a ready-to-edit document for your business, with these requirements printed above it.</p>')
+    for pol in d['policies']:
+        who = ', '.join(CAT_LABEL.get(c, c) for c in pol.get('applies_to', []))
+        badge = '<span class="badge">Required</span>' if pol['required'] == 'required' else '<span class="badge exp">Expected</span>'
+        items = ''.join(f'<li>{esc(i)}</li>' for i in pol.get('must_include') or [])
+        body.append(f'<div class="pol"><h3>{svg("doc", 20)} {esc(names.get(pol["policy"], pol["policy"]))} {badge}</h3>'
+                    f'<p class="who">For: {esc(who)}' + (f' · Rule: {esc(pol["citation"])}' if pol.get('citation') else '') + f'{cite(pol["source_ids"])}</p>'
+                    + (f'<details class="more"><summary>What it must cover ({len(pol["must_include"])})</summary><ul>{items}</ul></details>' if items else '') + '</div>')
+    body.append(f'<p><a class="cta gold" href="{TEMPLATES}?state={code}">{svg("doc")}Build these policies free</a></p></section>')
+    # pain points
+    body.append('<section id="pain" aria-labelledby="pain-h"><h2 id="pain-h">' + svg('alert', 26) + ' Where the rules pinch</h2>'
+                '<p>Rules are written by lawmakers and regulators, and they can be changed. These are the places where following the rules here costs '
+                'businesses the most, with how other states handle the same thing and changes people could propose.</p>')
+    for p in d['pain_points']:
+        ideas = ''.join(f'<li>{esc(r["idea"])}' + (f' <span class="muted">({esc(r["example"])})</span>' if r.get('example') else '')
+                        + f'{cite(r.get("source_ids"))}</li>' for r in p.get('reform_ideas', []))
+        body.append(f'<article class="pain" id="pain-{esc(p["id"])}" aria-labelledby="pain-{esc(p["id"])}-h"><h3 id="pain-{esc(p["id"])}-h">{esc(p["title"])}</h3>'
+                    f'<p class="who">Who it hits: {esc(p["who"])}</p><p>{esc(p["problem"])}{cite(p["source_ids"])}</p>'
+                    + (f'<p class="else"><strong>Elsewhere:</strong> {esc(p["elsewhere"])}</p>' if p.get('elsewhere') else '')
+                    + (f'<h4>Changes you could propose</h4><ul>{ideas}</ul>' if ideas else '') + '</article>')
+    body.append('</section>')
+    # comparison
+    body.append('<section id="compare" aria-labelledby="cmp-h"><h2 id="cmp-h">' + svg('compare', 26) + f' How {esc(name)} compares</h2>')
+    for key, field, label, fmt in (('smallest_cultivation_annual_fee', 'usd', 'smallest grow license costs', money),
+                                   ('retail_excise_tax', 'pct', 'cannabis tax on retail sales is', lambda v: f'{v:g}%')):
+        c = d['comparison'].get(key)
+        st = metric_stats(states, key, field)
+        if c and isinstance(c.get(field), (int, float)) and st and st['n'] > 2:
+            lower, higher = standing(c[field], st)
+            body.append(f'<p class="req">{esc(name)}’s {label} <strong>{fmt(c[field])}</strong>. Of the {st["n"]} programs where we found the figure, '
+                        f'{lower} are lower and {higher} are higher; the middle figure is {fmt(st["median"])}. '
+                        f'<a href="{COMPARE}">See every state</a>.</p>')
+    body.append(f'<div class="tbl" tabindex="0" role="region" aria-label="{esc(name)} compared"><table><thead><tr><th scope="col">Measure</th><th scope="col">{esc(name)}</th></tr></thead><tbody>')
+    for key in METRICS:
+        c = d['comparison'].get(key)
+        val = (esc(c['display']) + cite(c.get('source_ids'))) if c else '<span class="muted">Not established yet</span>'
+        body.append(f'<tr><th scope="row">{METRIC_LABEL[key]}</th><td>{val}</td></tr>')
+    body.append(f'</tbody></table></div><p><a href="{COMPARE}">Compare all {len(states)} programs side by side</a>.</p></section>')
+    # lawmakers + letter
+    leg = d['legislature']
+    comm = ''.join(f'<li>' + (f'<a href="{esc(c["url"])}" target="_blank" rel="noopener">{esc(c["name"])}</a>' if c.get('url') else esc(c['name'])) + '</li>'
+                   for c in leg.get('committees') or [])
+    letter_data = [{'id': p['id'], 'title': p['title'], 'problem': p['problem'],
+                    'ideas': [r['idea'] + (f' ({r["example"]})' if r.get('example') else '') for r in p.get('reform_ideas', [])]}
+                   for p in d['pain_points']]
+    boxes = ''.join(f'<label><input type="checkbox" name="pain" value="{esc(p["id"])}"' + (' checked' if i == 0 else '') + f'> {esc(p["title"])}</label>'
+                    for i, p in enumerate(d['pain_points']))
+    body.append('<section id="lawmakers" aria-labelledby="law-h"><h2 id="law-h">' + svg('megaphone', 26) + ' Tell your lawmakers</h2>'
+                '<p>If a rule makes it too hard to run an honest business, the people who can change it need to hear it from the people living with it. '
+                'A short letter in your own words, with the numbers from your own business, gets read.</p>'
+                f'<a class="cta" href="{esc(leg["find_legislator_url"])}" target="_blank" rel="noopener">{svg("pin")}Find who represents you in {esc(name)}</a>{cite(leg["source_ids"])}'
+                + (f'<p>Committees that handle cannabis bills:</p><ul>{comm}</ul>' if comm else '')
+                + (f'<p>The legislature: <a href="{esc(leg["legislature_url"])}" target="_blank" rel="noopener">{esc(leg["legislature_url"])}</a></p>' if leg.get('legislature_url') else '')
+                + '<form class="letter" id="letter" aria-labelledby="letter-h"><h3 id="letter-h">Write a letter</h3>'
+                '<p>Pick the issues, add your details, then edit the letter into your own words. Nothing you type leaves this page unless you send it yourself.</p>'
+                f'<fieldset><legend>What do you want to raise?</legend>{boxes}</fieldset>'
+                '<label for="l-who">I am</label><select id="l-who"><option value="run">running a licensed cannabis business</option><option value="work">working in the cannabis industry</option>'
+                '<option value="apply">trying to get a cannabis license</option><option value="patient">a patient or customer</option><option value="care">a voter who cares how cannabis is regulated</option></select>'
+                '<label for="l-town">Your town or district (optional)</label><input type="text" id="l-town" autocomplete="address-level2">'
+                '<label for="l-name">Your name (optional)</label><input type="text" id="l-name" autocomplete="name">'
+                '<div class="btns"><button type="button" class="primary" id="l-make">Write my letter</button></div>'
+                '<label for="l-text">Your letter (edit it freely)</label><textarea id="l-text"></textarea>'
+                '<div class="btns"><button type="button" id="l-copy">Copy</button><a class="b" id="l-mail" href="mailto:">Open in my email</a>'
+                '<button type="button" id="l-print">Print</button></div><p id="l-status" role="status" aria-live="polite" class="muted"></p></form>'
+                f'<script type="application/json" id="letter-data">{_json_script({"state": name, "issues": letter_data})}</script>'
+                '<script src="../assets/compliance-letter.js" defer></script></section>')
+    body.append(review_box(nat, hub, short=True))
+    body.append(f'<p class="also">More: <a href="{HUB}">Compliance in every state</a> · <a href="{nat.slug(name)}.html">{esc(name)} cannabis law for everyone</a>'
+                f' · <a href="cannabis-veterans.html">Veterans and cannabis</a> · <a href="https://ohioweed.org/">OhioWeed.org</a></p>')
+    body.append(cite.render())
+    title = f'{name} cannabis compliance: rules in plain words, free policies'
+    desc = (f'{name} cannabis business compliance in plain words: licenses and fees, {sum(len(t["qa"]) for t in d["topics"])} yes and no answers, '
+            'the written policies the rules require, free templates, and how to ask lawmakers to fix rules that don’t work.')
+    return nat.shell(title, desc[:300], ''.join(body), page, name, css=CSS,
+                     ld=[nat.breadcrumbs([('Home', ''), ('Cannabis business compliance', HUB)], page, f'{name} compliance')])
+
+
+def _json_script(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+
+def review_box(nat, hub, short=False):
+    esc = nat.esc
+    r = hub['review']
+    price = (f'<p><strong>Fee:</strong> {esc(r["price"])}</p>' if r.get('price') else '<p><strong>Fee:</strong> email for a quote.</p>')
+    mail = f'mailto:{r["email"]}?subject=' + r['subject'].replace(' ', '%20')
+    if short:
+        return (f'<aside class="offer" aria-labelledby="rv-h"><h2 id="rv-h">{svg("check", 28)} Want someone to check your policies?</h2>'
+                f'<p>{esc(r["who"])} reviews and signs off on procedures people build here. {esc(r["limits"])}</p>'
+                f'<p><a href="{HUB}#review">How the review works</a> · <a href="{esc(mail)}">{esc(r["email"])}</a></p></aside>')
+    steps = ''.join(f'<li>{esc(s)}</li>' for s in r['what'])
+    return (f'<section class="offer" id="review" aria-labelledby="rv-h"><h2 id="rv-h">{svg("check", 28)} Get your procedures reviewed and signed off</h2>'
+            '<p>Building your own policies here is free and always will be. If you want a second set of eyes before an inspection, a bank meeting or a sale, '
+            f'{esc(r["who"])} will review them.</p><p>{esc(r["background"])}</p><ol>{steps}</ol>{price}'
+            f'<p class="muted">{esc(r["limits"])}</p><a class="cta gold" href="{esc(mail)}">{svg("chat")}Ask for a review</a></section>')
+
+
+def updated(nat, states):
+    return f'<p class="muted">Updated {nat.long_date(max(d["as_of"] for d in states.values()))}.</p>'
+
+
+def hub_page(nat, states, hub):
+    esc = nat.esc
+    pols, _ = load_templates()
+    total_qa = sum(len(t['qa']) for d in states.values() for t in d['topics'])
+    groups = [('adult-use', 'Adult use and medical'), ('medical-only', 'Medical only')]
+    body = ['<p class="crumbs"><a href="index.html">Home</a> › Cannabis business compliance</p>',
+            '<h1>Cannabis compliance, made plain: free policies, straight answers, and a say in the rules</h1>',
+            nat.for_you('Licensed growers, makers, shops, labs and hemp farms: the rules don’t have to be a mystery, and you shouldn’t need a consultant to write '
+                        'your first set of policies. Everything here is free.'),
+            f'<div class="ch-hero"><p class="big">{len(states)} state programs · {total_qa:,} yes and no answers · {len(pols)} policy templates you can tailor and print</p>'
+            '<p>Every answer links to the rule or the regulator’s own page it came from, with the date we read it.</p></div>', updated(nat, states),
+            '<ul class="paths3">'
+            f'<li class="gold"><span class="mi">{svg("doc")}</span><h2>Build your written policies</h2><p>Pick your state and license type, fill in your business details, and get a full set of '
+            'policies and procedures with your state’s requirements above each one. Print it or download it for Word.</p>'
+            f'<a class="cta gold" href="{TEMPLATES}">Start the free builder</a></li>'
+            f'<li><span class="mi">{svg("book")}</span><h2>Understand your state’s rules</h2><p>Licenses and fees, track and trace, cameras, waste, labels, taxes and more, '
+            'in everyday words with yes and no answers.</p><a class="cta" href="#states">Pick your state</a></li>'
+            f'<li><span class="mi">{svg("megaphone")}</span><h2>Change a rule that doesn’t work</h2><p>See how your state stacks up, what other states do differently, '
+            'and write your lawmakers with changes that already work somewhere else.</p>'
+            f'<a class="cta" href="{COMPARE}">Compare the states</a></li></ul>']
+    body.append('<section id="states" aria-labelledby="st-h"><h2 id="st-h">' + svg('pin', 26) + ' Pick your state</h2>')
+    for prog, label in groups:
+        items = [d for d in states.values() if d['program'] == prog]
+        body.append(f'<h3>{label} ({len(items)})</h3><ul class="stgrid">')
+        for d in sorted(items, key=lambda x: x['name']):
+            body.append(f'<li><a href="{state_page_name(nat, d["name"])}"><strong>{esc(d["name"])}</strong>'
+                        f'<span>{len(d["topics"])} topics · {sum(len(t["qa"]) for t in d["topics"])} answers · {len(d["policies"])} written policies</span></a></li>')
+        body.append('</ul>')
+    body.append(f'<p class="muted">Ohio businesses: <a href="{OHIO_PAGE}">OhioWeed.org</a> also has Ohio’s written-policy rules by license type. '
+                'States not listed here have no licensed cannabis market yet; <a href="hemp.html">federal hemp rules</a> still apply to hemp.</p></section>')
+    # small growers
+    ca = states.get('CA')
+    if ca:
+        body.append('<section aria-labelledby="sg-h"><h2 id="sg-h">' + svg('leaf', 26) + ' Small and craft growers</h2>'
+                    '<p>Small farms carry the same rulebook as big operators with a fraction of the staff. We started with California, where small growers stack state, '
+                    'water board and county costs. The state pages lead with what lands hardest on small operators and what other states do instead.</p>'
+                    '<ul>' + ''.join(f'<li><a href="{state_page_name(nat, "California")}#pain-{esc(p["id"])}">{esc(p["title"])}</a></li>' for p in ca['pain_points'])
+                    + '</ul></section>')
+    # what each business needs
+    body.append('<section aria-labelledby="bt-h"><h2 id="bt-h">' + svg('people', 26) + ' What each kind of business needs on paper</h2><ul class="stgrid">')
+    for bt in hub['business_types']:
+        n = sum(1 for p in pols if bt['category'] in p['applies_to'])
+        body.append(f'<li><a href="{TEMPLATES}?type={bt["id"]}"><strong>{esc(bt["name"])}</strong><span>{esc(bt["plain"])} {n} templates.</span></a></li>')
+    body.append('</ul></section>')
+    body.append('<section aria-labelledby="why-h"><h2 id="why-h">' + svg('scale', 26) + ' Following the rules, and changing them</h2>'
+                '<p>Compliance keeps your license, your bank account and your people safe. But rules are written by people, and some of them cost small '
+                'businesses more than they protect anyone. When a rule doesn’t work in real life, the fix is to tell the lawmakers and regulators who wrote it, '
+                'with your own numbers. Each state page lists the costliest rules, how other states handle them, and a letter you can edit and send.</p>'
+                f'<p><a href="{COMPARE}">See how all {len(states)} programs compare</a> · <a href="cannabis-votes.html">How lawmakers voted on cannabis</a></p></section>')
+    body.append(review_box(nat, hub))
+    body.append('<section aria-labelledby="faq-h"><h2 id="faq-h">' + svg('question', 26) + ' Questions</h2>'
+                '<h3>Is this legal advice?</h3><p>No. It is a plain-language summary of the cited rules, with the date each was read. Rules change and every license is '
+                'different. For legal questions, talk to a lawyer licensed in your state.</p>'
+                '<h3>Does the builder keep what I type?</h3><p>No. It runs in your browser. Nothing you type is sent to us or saved.</p>'
+                '<h3>Can I copy this for my association or my clients?</h3><p>Yes. It’s free under CC BY 4.0; credit The Reefer.</p>'
+                f'<h3>Something’s wrong or out of date?</h3><p><a href="send.html#correction">Send a correction</a> and we’ll check it against the source.</p></section>')
+    body.append('<p class="also">More help: <a href="cannabis-veterans.html">Veterans and cannabis</a> · <a href="cannabis-home-loans.html">Cannabis jobs and home loans</a>'
+                ' · <a href="budtender-guide.html">Budtender training guide</a> · <a href="https://ohioweed.org/">OhioWeed.org</a> · <a href="https://mobilitytalk.org/">Mobility Talk</a> (disability)</p>')
+    ld = [nat.breadcrumbs([('Home', '')], HUB, 'Cannabis business compliance'), {'@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': 'Is this legal advice?', 'acceptedAnswer': {'@type': 'Answer', 'text': 'No. It is a plain-language summary of cited rules.'}},
+        {'@type': 'Question', 'name': 'Does the builder keep what I type?', 'acceptedAnswer': {'@type': 'Answer', 'text': 'No. It runs in your browser and nothing is sent or saved.'}}]}]
+    return nat.shell('Cannabis business compliance in every state: free policies and plain answers',
+                     f'Free cannabis compliance help: {len(pols)} policy and procedure templates to tailor, {total_qa:,} yes and no answers across {len(states)} state programs, '
+                     'state comparisons and letters to lawmakers.', ''.join(body), HUB, 'cannabis business compliance', ld=ld, css=CSS)
+
+
+def compare_page(nat, states, hub):
+    esc = nat.esc
+    body = [f'<p class="crumbs"><a href="index.html">Home</a> › <a href="{HUB}">Cannabis business compliance</a> › Compare the states</p>',
+            '<h1>How state cannabis programs compare for businesses</h1>',
+            nat.for_you('Fees, taxes, license types and who can sell what, side by side. Use it to see where your state is costlier or stricter than others, '
+                        'and to find a change that already works somewhere else.'),
+            '<p class="muted">Each figure comes from that state’s page, where the source and the date it was read are listed. Blank means we haven’t confirmed it yet.</p>', updated(nat, states)]
+    for key, field, label, fmt in (('smallest_cultivation_annual_fee', 'usd', 'Smallest grow license, yearly fee', money),
+                                   ('retail_excise_tax', 'pct', 'Cannabis tax on retail sales (percent)', lambda v: f'{v:g}%')):
+        rows = sorted(((d['comparison'][key][field], d) for d in states.values()
+                       if d['comparison'].get(key) and isinstance(d['comparison'][key].get(field), (int, float))), key=lambda x: x[0])
+        if not rows:
+            continue
+        top = max(v for v, _ in rows) or 1
+        body.append(f'<h2>{svg("compare", 24)} {label}</h2><ul class="bars" aria-label="{label}, lowest to highest">')
+        for v, d in rows:
+            w = max(3, round(100 * v / top))
+            body.append(f'<li><a href="{state_page_name(nat, d["name"])}#compare">{esc(d["name"])}</a><span class="bar" aria-hidden="true"><span style="width:{w}%"></span></span><b>{fmt(v)}</b></li>')
+        body.append('</ul>')
+    body.append('<h2>' + svg('compare', 24) + ' Every measure, every state</h2>'
+                '<div class="tbl" tabindex="0" role="region" aria-label="All states compared"><table style="min-width:1400px"><thead><tr><th scope="col">State</th>'
+                + ''.join(f'<th scope="col">{METRIC_LABEL[m]}</th>' for m in METRICS) + '</tr></thead><tbody>')
+    for d in sorted(states.values(), key=lambda x: x['name']):
+        cells = ''.join('<td>' + (esc(d['comparison'][m]['display']) if d['comparison'].get(m) else '') + '</td>' for m in METRICS)
+        body.append(f'<tr><th scope="row"><a href="{state_page_name(nat, d["name"])}">{esc(d["name"])}</a></th>{cells}</tr>')
+    body.append('</tbody></table></div>')
+    body.append('<h2>' + svg('megaphone', 24) + ' Changes people could propose, state by state</h2>'
+                '<p>Each idea is tied to a state that already does it or a bill that was filed. Open a state to see the numbers behind it and to write your lawmakers.</p>')
+    for d in sorted(states.values(), key=lambda x: x['name']):
+        ideas = [(p, r) for p in d['pain_points'] for r in p.get('reform_ideas', [])]
+        if not ideas:
+            continue
+        body.append(f'<details class="more"><summary>{esc(d["name"])}: {len(ideas)} ideas</summary><ul>'
+                    + ''.join(f'<li><a href="{state_page_name(nat, d["name"])}#pain-{esc(p["id"])}">{esc(p["title"])}</a>: {esc(r["idea"])}'
+                              + (f' <span class="muted">({esc(r["example"])})</span>' if r.get('example') else '') + '</li>' for p, r in ideas)
+                    + '</ul></details>')
+    body.append(review_box(nat, hub, short=True))
+    return nat.shell('Cannabis business rules compared, state by state', 'Cannabis license fees, taxes, license types and local rules for businesses, compared across '
+                     f'{len(states)} state programs, with reform ideas other states already use.', ''.join(body), COMPARE, 'cannabis compliance comparison', css=CSS,
+                     ld=[nat.breadcrumbs([('Home', ''), ('Cannabis business compliance', HUB)], COMPARE, 'Compare the states')])
+
+
+def builder_data(states, hub):
+    pols, srcs = load_templates()
+    st = {}
+    for code, d in states.items():
+        smap = {s['id']: s for s in d['sources']}
+        track = (d['comparison'].get('track_trace_system') or {}).get('display') or ''
+        st[code] = {'name': d['name'], 'regulator': d['regulator']['name'], 'track': re.split(r' \(|;|:', track)[0].strip(),
+                    'policies': [{'policy': p['policy'], 'required': p['required'], 'applies_to': p.get('applies_to', []),
+                                  'citation': p.get('citation') or '', 'must': p.get('must_include') or [],
+                                  'src': [{'title': smap[s]['title'], 'url': smap[s]['url']} for s in p['source_ids'][:2] if s in smap]}
+                                 for p in d['policies']]}
+    fed = {k: {'title': v['title'], 'url': v['url']} for k, v in srcs.items()}
+    return {'templates': pols, 'federal': fed, 'states': st, 'types': hub['business_types'], 'sizes': hub['sizes']}
+
+
+def templates_page(nat, states, hub):
+    esc = nat.esc
+    data = builder_data(states, hub)
+    opts = ''.join(f'<option value="{c}">{esc(d["name"])}</option>' for c, d in sorted(states.items(), key=lambda x: x[1]['name']))
+    types = ''.join(f'<label class="tcard"><input type="radio" name="type" value="{bt["id"]}"' + (' checked' if i == 0 else '') + f'><span class="mi">{svg(bt["icon"])}</span>'
+                    f'<span><strong>{esc(bt["name"])}</strong><br><span class="muted">{esc(bt["plain"])}</span></span></label>' for i, bt in enumerate(hub['business_types']))
+    sizes = ''.join(f'<label><input type="radio" name="size" value="{s["id"]}"' + (' checked' if i == 0 else '') + f'> {esc(s["name"])}</label>' for i, s in enumerate(hub['sizes']))
+    fields = [('business', 'Business name', 'organization'), ('owner', 'Person responsible for compliance', 'name'), ('owner_title', 'Their title', 'organization-title'),
+              ('license', 'License number', 'off'), ('address', 'Licensed premises address', 'street-address'), ('phone', 'Phone', 'tel'), ('email', 'Email', 'email'),
+              ('effective', 'Effective date', 'off'), ('review_date', 'Next review date', 'off'),
+              ('retention', 'How long you keep records (your state’s rule)', 'off'), ('camera_days', 'Days you keep camera footage (your state’s rule)', 'off')]
+    inputs = ''.join(f'<div><label for="f-{k}">{label}</label><input type="text" id="f-{k}" data-fill="{k}" autocomplete="{ac}"></div>' for k, label, ac in fields)
+    css = CSS + ('.builder fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 16px 14px;margin:14px 0;background:var(--card)}'
+                 '.builder legend{font-weight:800;font-size:1.1rem;padding:0 6px}.builder select,.builder input[type=text]{font:inherit;width:100%;padding:8px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}'
+                 '.builder label{font-weight:650}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 16px}'
+                 '.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}.tcard{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}'
+                 '.tcard:has(input:checked){border-color:var(--green2);background:var(--mint)}.builder input[type=radio],.builder input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:3px}'
+                 '#cb-policies label{display:flex;gap:8px;align-items:flex-start;min-height:40px}#cb-policies .tag{font-size:.8rem;font-weight:800;color:#fff;background:#2f6b28;border-radius:999px;padding:0 8px;margin-left:6px}'
+                 '#cb-policies .tag.exp{background:#5a5a5a}#cb-out{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px 28px;margin:16px 0}'
+                 '#cb-out h1{font-size:1.8rem}#cb-out h2{border-top:3px solid #1d4a37;padding-top:10px;margin-top:2em}#cb-out table{border-collapse:collapse;width:100%;margin:8px 0}#cb-out th,#cb-out td{border:1px solid #999;padding:6px;text-align:left;vertical-align:top}'
+                 '#cb-out .req{background:#fff4dc;color:#111}#cb-out .small{background:#e6f0e9;border-radius:8px;padding:8px 12px}#cb-out a{color:#1d5c7a}'
+                 '@media print{header.site,footer.site,.no-print,.crumbs,.skip-link{display:none!important}main{max-width:none;padding:0}#cb-out{border:0;padding:0}#cb-out h2{break-before:page}}')
+    body = [f'<p class="crumbs"><a href="index.html">Home</a> › <a href="{HUB}">Cannabis business compliance</a> › Policy builder</p>',
+            '<h1>Free cannabis policy and procedure builder</h1>',
+            '<div class="no-print">',
+            nat.for_you('Pick your state and your kind of business, fill in your details, and get a full set of written policies and procedures, ready to print '
+                        'or edit in Word. Each policy shows your state’s requirement above it, with the rule and a link.'),
+            '<p class="muted">Runs in your browser: nothing you type is sent or saved. These are starting points to tailor, not legal advice. '
+            f'Want them checked? <a href="{HUB}#review">Ask for a review</a>.</p>', updated(nat, states),
+            '<form class="builder" id="cb-form">',
+            f'<fieldset><legend>1. Your state</legend><label for="cb-state">State</label><select id="cb-state"><option value="">Choose a state</option>{opts}'
+            '<option value="NONE">Hemp only, or my state isn’t listed</option></select></fieldset>',
+            f'<fieldset><legend>2. Your kind of business</legend><div class="tgrid">{types}</div></fieldset>',
+            f'<fieldset><legend>3. How big is your team?</legend>{sizes}<p class="muted">Small teams get a short note in each policy on meeting it without paperwork you don’t need.</p></fieldset>',
+            f'<fieldset><legend>4. Your details (optional; blanks print as lines to fill in)</legend><div class="fgrid">{inputs}</div></fieldset>',
+            '<fieldset><legend>5. Policies to include</legend><p class="muted">We tick the ones your state requires for your license type. Add any others you want.</p>'
+            '<div id="cb-policies"></div></fieldset>',
+            '<div class="btns"><button type="button" class="primary" id="cb-make">Build my policies</button></div>',
+            '<p id="cb-status" role="status" aria-live="polite"></p></form>',
+            '<div class="btns" id="cb-tools" hidden><button type="button" id="cb-print">Print or save as PDF</button><button type="button" id="cb-word">Download for Word</button>'
+            '<button type="button" id="cb-html">Download web page</button></div></div>',
+            '<div id="cb-out" hidden tabindex="-1" aria-label="Your policies"></div>',
+            f'<script type="application/json" id="cb-data">{_json_script(data)}</script><script src="../assets/compliance-builder.js" defer></script>']
+    return nat.shell('Free cannabis policy and procedure builder for every state', f'Build {len(data["templates"])} cannabis compliance policies and procedures '
+                     'for your state and license type, free: security, inventory, track and trace, waste, recalls, sales and more, with your state’s rules above each one.',
+                     ''.join(body), TEMPLATES, 'cannabis policy builder', css=css,
+                     ld=[nat.breadcrumbs([('Home', ''), ('Cannabis business compliance', HUB)], TEMPLATES, 'Policy builder')])
+
+
+def pages(nat):
+    states, hub = load_states(), load_hub()
+    pols, _ = load_templates()
+    for p in pols:
+        text = json.dumps(p)
+        bad = set(re.findall(r'\{(\w+)\}', text)) - ALLOWED_FILLS
+        if bad:
+            raise SystemExit(f'compliance template {p["id"]} uses unknown fill-ins {sorted(bad)}')
+    problems = [e for code in states for e in check_state(DATA / 'states' / f'{code}.json')]
+    if problems:
+        raise SystemExit('compliance data problems:\n' + '\n'.join(problems))
+    out = {HUB: hub_page(nat, states, hub), COMPARE: compare_page(nat, states, hub), TEMPLATES: templates_page(nat, states, hub)}
+    for d in states.values():
+        out[state_page_name(nat, d['name'])] = state_page(nat, d, states, hub)
+    return out
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == '--check':
+        problems = [e for f in sys.argv[2:] for e in check_state(f)]
+        print('\n'.join(problems) or 'OK')
+        sys.exit(1 if problems else 0)
+    print(__doc__)
