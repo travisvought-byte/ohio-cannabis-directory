@@ -273,7 +273,8 @@ CSS = (
     '.pol{border-top:1px solid var(--line);padding:10px 0}.pol h3{display:flex;gap:8px;align-items:center;margin:.2em 0;font-size:1.08rem}'
     '.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.8rem;font-weight:800;color:#fff;background:#2f6b28;vertical-align:2px}.badge.exp{background:#5a5a5a}'
     'details.more summary{cursor:pointer;font-weight:700;color:var(--link);min-height:44px;display:flex;align-items:center}'
-    '.offer{background:var(--card);border:3px solid var(--gold);border-radius:16px;padding:12px 22px 16px;margin:24px 0}.offer h2{display:flex;align-items:center;gap:10px}'
+    '.offer{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 22px 14px;margin:24px 0}.offer h2{display:flex;align-items:center;gap:10px;font-size:1.25rem}'
+    '.give{background:var(--mint);border-radius:16px;padding:10px 22px 16px;margin:24px 0}.give h2{display:flex;align-items:center;gap:10px}.give h2 svg{color:#b4513a}'
     '.bars{list-style:none;padding:0;margin:10px 0;max-width:760px}.bars li{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:4px 0;font-size:.93rem}'
     '.bars .bar{background:var(--mint);border-radius:6px;min-height:26px;position:relative}.bars .bar span{display:block;height:100%;min-height:26px;background:var(--green2);border-radius:6px}'
     '.bars b{color:var(--ink)}'
@@ -450,6 +451,7 @@ def state_page(nat, d, states, hub):
                 '<button type="button" id="l-print">Print</button></div><p id="l-status" role="status" aria-live="polite" class="muted"></p></form>'
                 f'<script type="application/json" id="letter-data">{_json_script({"state": name, "issues": letter_data})}</script>'
                 '<script src="../assets/compliance-letter.js" defer></script></section>')
+    body.append(give_box(nat))
     body.append(review_box(nat, hub, short=True))
     body.append(f'<p class="also">More: <a href="{HUB}">Compliance in every state</a> · <a href="{nat.slug(name)}.html">{esc(name)} cannabis law for everyone</a>'
                 f' · <a href="cannabis-veterans.html">Veterans and cannabis</a> · <a href="https://ohioweed.org/">OhioWeed.org</a></p>')
@@ -465,20 +467,28 @@ def _json_script(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
+def give_box(nat):
+    """Owner direction, December 18, 2026: the hub is a free resource; people who get value from it may give to VHG."""
+    return (f'<aside class="give" aria-labelledby="give-h"><h2 id="give-h">{svg("heart", 28)} Free to use, and it stays that way</h2>'
+            '<p>Every page, answer and template here is free, with no sign-up. If it saved you time, money or a headache, you can give whatever it was worth '
+            'to you to Veteran Home Guardians, the Ohio veteran nonprofit that shares this guide.</p>'
+            f'<a class="cta" href="{nat.GIVING_TUESDAY}" data-track="compliance:give">{svg("heart")}Give to Veteran Home Guardians</a></aside>')
+
+
 def review_box(nat, hub, short=False):
     esc = nat.esc
     r = hub['review']
     price = (f'<p><strong>Fee:</strong> {esc(r["price"])}</p>' if r.get('price') else '<p><strong>Fee:</strong> email for a quote.</p>')
     mail = f'mailto:{r["email"]}?subject=' + r['subject'].replace(' ', '%20')
     if short:
-        return (f'<aside class="offer" aria-labelledby="rv-h"><h2 id="rv-h">{svg("check", 28)} Want someone to check your policies?</h2>'
+        return (f'<aside class="offer" aria-labelledby="rv-h"><h2 id="rv-h">{svg("check", 24)} Want someone to check your policies?</h2>'
                 f'<p>{esc(r["who"])} reviews and signs off on procedures people build here. {esc(r["limits"])}</p>'
                 f'<p><a href="{HUB}#review">How the review works</a> · <a href="{esc(mail)}">{esc(r["email"])}</a></p></aside>')
     steps = ''.join(f'<li>{esc(s)}</li>' for s in r['what'])
-    return (f'<section class="offer" id="review" aria-labelledby="rv-h"><h2 id="rv-h">{svg("check", 28)} Get your procedures reviewed and signed off</h2>'
+    return (f'<section class="offer" id="review" aria-labelledby="rv-h"><h2 id="rv-h">{svg("check", 24)} Want your procedures reviewed?</h2>'
             '<p>Building your own policies here is free and always will be. If you want a second set of eyes before an inspection, a bank meeting or a sale, '
             f'{esc(r["who"])} will review them.</p><p>{esc(r["background"])}</p><ol>{steps}</ol>{price}'
-            f'<p class="muted">{esc(r["limits"])}</p><a class="cta gold" href="{esc(mail)}">{svg("chat")}Ask for a review</a></section>')
+            f'<p class="muted">{esc(r["limits"])}</p><p><a href="{esc(mail)}">Ask Travis about a review</a></p></section>')
 
 
 def updated(nat, states):
@@ -534,6 +544,7 @@ def hub_page(nat, states, hub):
                 'businesses more than they protect anyone. When a rule doesn’t work in real life, the fix is to tell the lawmakers and regulators who wrote it, '
                 'with your own numbers. Each state page lists the costliest rules, how other states handle them, and a letter you can edit and send.</p>'
                 f'<p><a href="{COMPARE}">See how all {len(states)} programs compare</a> · <a href="cannabis-votes.html">How lawmakers voted on cannabis</a></p></section>')
+    body.append(give_box(nat))
     body.append(review_box(nat, hub))
     body.append('<section aria-labelledby="faq-h"><h2 id="faq-h">' + svg('question', 26) + ' Questions</h2>'
                 '<h3>Is this legal advice?</h3><p>No. It is a plain-language summary of the cited rules, with the date each was read. Rules change and every license is '
@@ -587,6 +598,7 @@ def compare_page(nat, states, hub):
                     + ''.join(f'<li><a href="{state_page_name(nat, d["name"])}#pain-{esc(p["id"])}">{esc(p["title"])}</a>: {esc(r["idea"])}'
                               + (f' <span class="muted">({esc(r["example"])})</span>' if r.get('example') else '') + '</li>' for p, r in ideas)
                     + '</ul></details>')
+    body.append(give_box(nat))
     body.append(review_box(nat, hub, short=True))
     return nat.shell('Cannabis business rules compared, state by state', 'Cannabis license fees, taxes, license types and local rules for businesses, compared across '
                      f'{len(states)} state programs, with reform ideas other states already use.', ''.join(body), COMPARE, 'cannabis compliance comparison', css=CSS,
@@ -649,7 +661,7 @@ def templates_page(nat, states, hub):
             '<p id="cb-status" role="status" aria-live="polite"></p></form>',
             '<div class="btns" id="cb-tools" hidden><button type="button" id="cb-print">Print or save as PDF</button><button type="button" id="cb-word">Download for Word</button>'
             '<button type="button" id="cb-html">Download web page</button></div></div>',
-            '<div id="cb-out" hidden tabindex="-1" aria-label="Your policies"></div>',
+            '<div id="cb-out" hidden tabindex="-1" aria-label="Your policies"></div>', '<div class="no-print">' + give_box(nat) + '</div>',
             f'<script type="application/json" id="cb-data">{_json_script(data)}</script><script src="../assets/compliance-builder.js" defer></script>']
     return nat.shell('Free cannabis policy and procedure builder for every state', f'Build {len(data["templates"])} cannabis compliance policies and procedures '
                      'for your state and license type, free: security, inventory, track and trace, waste, recalls, sales and more, with your state’s rules above each one.',
