@@ -214,13 +214,14 @@
    "store_list_age_days": null,
    "law_answers": "10/10",
    "registry": {
-    "active": 4,
+    "active": 5,
     "queued": 1
    },
    "last_fetch": {
     "us-wa-irs-eo-bmf": "ok",
     "us-wa-lcb-renewals-open-data": "failed",
     "us-wa-lcb-cannabis-applicants": "ok",
+    "us-wa-lcb-cannabis-applicants-se": "failed",
     "us-wa-lcb-testing-labs": "ok"
    },
    "gaps": [
@@ -4479,6 +4480,13 @@
    "status": "active",
    "why": "RuntimeError: https://data.wa.gov/resource/brpd-b6zd.json?$order=license&$limit=5000&$offset=0: HTTP Error 503: Service Temporarily Unavailable",
    "landing_url": "https://data.wa.gov/Public-Safety/Washington-State-Liquor-and-Cannabis-Board-LCB-Can/brpd-b6zd"
+  },
+  {
+   "id": "us-wa-lcb-cannabis-applicants-se",
+   "jurisdiction": "WA",
+   "status": "active",
+   "why": "normalize: RuntimeError: us-wa-lcb-cannabis-applicants-se: no rows kept from 25 (columns: ['License / Authorization Portfolio Name', 'License Number', 'Location', 'Privilege Name: Name', 'Status', 'Trade Name'])",
+   "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists"
   }
  ]
 }
