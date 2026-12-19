@@ -34,6 +34,7 @@ Owner direction, November 16, 2026: this repository's GitHub Pages site is the-r
 - the national pages go to the site root with the-reefer.com as their canonical address (the committed copies in `national/` carry no canonical and stay out of search indexes);
 - each Ohio page forwards to its own page at ohioweed.org, so the Ohio guide has one canonical copy;
 - the shared state page and the Pennsylvania pages are published as built;
+- the Ohio pages name the-reefer.com and travisvought.com in their footer and "More free guides" line (owner direction, November 28, 2026: every guide links to the others), so Ohio visitors reach the every-state guide;
 - the retired address `weed.vethomeguard.org` is replaced by the-reefer.com in the published copy only. Committed files still name the old address; moving them is a separate change.
 
 `tests/test_pages_site.py` checks the assembled site.
@@ -42,5 +43,4 @@ Owner direction, November 16, 2026: this repository's GitHub Pages site is the-r
 
 - Site name. The pages use "The Reefer" as a working name taken from the domain.
 - Where the pilot states' pathway links should point. Pennsylvania and New York link to the shared `state.html` in this repository.
-- Whether Ohio pages should link to the national home. The Ohio site is untouched.
 - Whether the Ohio pages should also be served in full at the-reefer.com instead of forwarding to ohioweed.org.
