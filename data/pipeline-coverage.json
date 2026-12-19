@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-19",
  "method": "Rank thin state and country pages, so the next mining batch goes where it matters most.\n\nReads the published data (nothing is fetched) and writes:\n  data/pipeline-coverage.json         machine-readable, one row per state and country\n  architecture/PIPELINE_COVERAGE.md   the same, readable, with the source queue\n\nA page is \"thin\" when it has a legal market but is missing what a visitor needs: a store\nlist from the regulator, a fresh copy of it, the official state link, answers to the\nshared law questions, or a patient guide where medical use is legal.\n\nPriority = market weight x gap points. Market weight: adult use 3, medical only 2,\nlimited or varies locally 1, not permitted 0 (a closed market has nothing to list).",
  "states": [
   {
@@ -219,7 +219,7 @@
    },
    "last_fetch": {
     "us-wa-irs-eo-bmf": "ok",
-    "us-wa-lcb-renewals-open-data": "ok",
+    "us-wa-lcb-renewals-open-data": "failed",
     "us-wa-lcb-cannabis-applicants": "ok",
     "us-wa-lcb-testing-labs": "ok"
    },
@@ -323,7 +323,7 @@
    "market": "allowed",
    "stores": 172,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -347,7 +347,7 @@
    "market": "allowed",
    "stores": 76,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -369,7 +369,7 @@
    "market": "allowed",
    "stores": 14,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -390,7 +390,7 @@
    "market": "allowed",
    "stores": 77,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -413,7 +413,7 @@
    "market": "allowed",
    "stores": 290,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -438,7 +438,7 @@
    "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
-    "active": 6,
+    "active": 7,
     "queued": 1,
     "blocked": 1
    },
@@ -448,9 +448,10 @@
     "us-md-mca-growers": "ok",
     "us-md-mca-processors": "ok",
     "us-md-mca-dispensary-licenses": "ok",
+    "us-md-mca-dispensary-map": "ok",
     "us-md-mca-ancillary": "ok",
-    "us-md-mca-conditional-licensees": "not run",
-    "us-md-mca-certifying-providers": "not run"
+    "us-md-mca-conditional-licensees": "failed",
+    "us-md-mca-certifying-providers": "failed"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -463,7 +464,7 @@
    "market": "allowed",
    "stores": 406,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 5,
@@ -487,7 +488,7 @@
    "market": "allowed",
    "stores": 226,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -510,7 +511,7 @@
    "market": "allowed",
    "stores": 109,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 5
@@ -533,7 +534,7 @@
    "market": "allowed",
    "stores": 331,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 5,
@@ -558,7 +559,7 @@
    "market": "allowed",
    "stores": 748,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 7,
+   "store_list_age_days": 11,
    "law_answers": "10/10",
    "registry": {
     "active": 3
@@ -579,7 +580,7 @@
    "market": "allowed",
    "stores": 9,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -601,7 +602,7 @@
    "market": "allowed",
    "stores": 25,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -622,7 +623,7 @@
    "market": "medical-only",
    "stores": 5,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -644,7 +645,7 @@
    "market": "medical-only",
    "stores": 801,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 5
@@ -667,7 +668,7 @@
    "market": "medical-only",
    "stores": 24,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 3,
+   "store_list_age_days": 7,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -691,7 +692,7 @@
    "market": "medical-only",
    "stores": 28,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -713,7 +714,7 @@
    "market": "medical-only",
    "stores": 29,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 28,
+   "store_list_age_days": 32,
    "law_answers": "10/10",
    "registry": {
     "active": 1,
@@ -734,7 +735,7 @@
    "market": "medical-only",
    "stores": 190,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -756,7 +757,7 @@
    "market": "medical-only",
    "stores": 7,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 28,
+   "store_list_age_days": 32,
    "law_answers": "10/10",
    "registry": {
     "active": 1
@@ -775,7 +776,7 @@
    "market": "medical-only",
    "stores": 8,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 28,
+   "store_list_age_days": 32,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -796,7 +797,7 @@
    "market": "medical-only",
    "stores": 16,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 29,
+   "store_list_age_days": 33,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -818,7 +819,7 @@
    "market": "medical-only",
    "stores": 63,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 28,
+   "store_list_age_days": 32,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -840,7 +841,7 @@
    "market": "not-permitted",
    "stores": 23,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -899,7 +900,7 @@
    "market": "not-permitted",
    "stores": 5,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 0,
+   "store_list_age_days": 4,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -4308,14 +4309,14 @@
    "id": "us-md-mca-conditional-licensees",
    "jurisdiction": "MD",
    "status": "queued",
-   "why": "Reachable (HTTP 200 on 2026-12-08; file 'Conditional Licensees Contact Information - 8-11-2026'). It lists 154 conditional licensees with entity name, class (standard or micro grower, processor, dispensary) and a region or county, plus a contact person and email. It gives no license number and no street address, and the pipeline files a record only with one of those, so it waits for a person to decide how conditional licensees should be shown. The contact person (APOC for CL) and email belong under private.",
+   "why": "normalize: RuntimeError: us-md-mca-conditional-licensees: no rows kept from 154 (columns: ['APOC for CL', 'Class/Type', 'Entity Name', 'Location', 'Primary Contact Email'])",
    "landing_url": "https://cannabis.maryland.gov/laws-reports/frequently-requested-reports"
   },
   {
    "id": "us-md-mca-certifying-providers",
    "jurisdiction": "MD",
    "status": "blocked",
-   "why": "MCA sends patients to OneStop's 'Public Registered Providers in Maryland' list (columns: MCA License ID, Provider Name, Office Address, Office Phone Number, Board Type, conditions certified). The rows load only inside OneStop's JavaScript application behind Cloudflare; the pipeline's plain request gets HTTP 204 with no content (checked 2026-12-08) and there is no downloadable file. Not worked around. A person could ask MCA for an export.",
+   "why": "normalize: XMLSyntaxError: no text parsed from document (line 0)",
    "landing_url": "https://cannabis.maryland.gov/medical-cannabis/certifying-providers"
   },
   {
@@ -4471,6 +4472,13 @@
    "status": "queued",
    "why": "Checked 2026-12-08. CCA's list is a Jotform Tables embed (table 262303622658052 on CCA's own Jotform account, titled 'Participating Practitioners (as of 8/12/2026)'). The rows load only inside Jotform's browser app; CCA has turned off download, print and export, and there is no file or open-data copy. Not fetched. Needs a person to decide whether reading the embed is acceptable or to ask CCA for the list. Columns: first name, last name, telehealth, phone, email, practice, city, state, ZIP (no street address, no license number). CCA says the list is opt-in and does not include every certifying practitioner.",
    "landing_url": "https://cca.virginia.gov/medicalcannabis/practitionerlist"
+  },
+  {
+   "id": "us-wa-lcb-renewals-open-data",
+   "jurisdiction": "WA",
+   "status": "active",
+   "why": "RuntimeError: https://data.wa.gov/resource/brpd-b6zd.json?$order=license&$limit=5000&$offset=0: HTTP Error 503: Service Temporarily Unavailable",
+   "landing_url": "https://data.wa.gov/Public-Safety/Washington-State-Liquor-and-Cannabis-Board-LCB-Can/brpd-b6zd"
   }
  ]
 }
