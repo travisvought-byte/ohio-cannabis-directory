@@ -10,12 +10,19 @@ OUT=ROOT/'locations.html'
 BASICS={
  'OH':('columbus.json','https://the-reefer.com/ohio.html',[('buy','Who can buy?','🪪'),('limits','How much?','⚖️'),('where','Where can I use it?','🏠'),('car','In the car?','🚗'),('bring','From another state?','🚫')]),
  'NY':('new-york-city.json','https://the-reefer.com/new-york.html',[('buy','Who can buy?','🪪'),('licensed','Is the store licensed?','✅'),('limits','How much?','⚖️'),('car','In the car?','🚗'),('flying','Taking it out of state?','🚫')]),
+ # Pennsylvania has no visitor guide yet: its reviewed state answers (data/state-permissions.json, the same ones its state page shows).
+ 'PA':('state-permissions.json','https://the-reefer.com/pennsylvania.html',[('buying','Who can buy?','🪪'),('possession','How much?','⚖️'),('adult-use','Without a medical card?','🚫'),('public-use','Where can I use it?','🏠'),('driving','In the car?','🚗')]),
 }
 # Every state the finder covers keeps its stores on Eastern time; "open now" is worked out on the store's clock.
 TIME_ZONES={'OH':'America/New_York','PA':'America/New_York','NY':'America/New_York'}
 def basics(code):
  if code not in BASICS:return None
  name,guide,picks=BASICS[code];d=json.loads((ROOT/'data'/name).read_text(encoding='utf-8'))
+ if name=='state-permissions.json':
+  answers={a['question']:a for a in d['answers'] if a['state']==code};sources={x['id']:x for x in d['sources']};rows=[]
+  for qid,label,icon in picks:
+   a=answers[qid];rows.append({'id':qid,'label':label,'icon':icon,'answer':a['detail'],'sources':[{'title':sources[i]['title'],'url':sources[i]['url'],'checked':sources[i].get('retrieved_on') or a['reviewed_on']} for i in a['source_ids'] if i in sources]})
+  return {'rows':rows,'as_of':max(answers[q]['reviewed_on'] for q,_,_ in picks),'guide':guide}
  sections={s['id']:s for s in d['sections']};sources={s['id']:s for s in d['sources']};city=d['page'].get('crumb','').replace('Visiting ','')
  rows=[]
  for sid,label,icon in picks:
