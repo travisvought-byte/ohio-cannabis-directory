@@ -163,6 +163,21 @@ class Ledger(unittest.TestCase):
         self.assertEqual(rec['extra'], {'Canopy': '5,000 sq ft', 'Delivery': 'Yes'})
         self.assertIs(rec['active'], True)
 
+    def test_a_list_without_coordinates_keeps_another_lists_regulator_pin(self):
+        led = self.fresh()
+        geo = dict(SOURCE, id='us-co-geo', map=dict(SOURCE['map'], lat='Lat', lon='Lon'))
+        r = dict(row('R-9'), Lat='39.7392', Lon='-104.9903')
+        ledger.fold(led, {'source_id': 'us-co-geo', 'retrieved_on': '2026-01-01'}, [normalize.normalize_licensee(r, geo)[0]])
+        names_only = dict(SOURCE, id='us-co-names', map={'name': 'DBA', 'license_number': 'License #', 'status': 'Status'})
+        ledger.fold(led, {'source_id': 'us-co-names', 'retrieved_on': '2026-01-02'},
+                    [normalize.normalize_licensee({'DBA': 'Green Leaf', 'License #': 'R-9', 'Status': 'Active'}, names_only)[0]])
+        rec = led['records'][0]
+        self.assertEqual((rec.get('lat'), rec.get('lon'), rec.get('geo')), (39.7392, -104.9903, 'regulator'))
+        moved = dict(r, Street='99 Elm St')
+        moved.pop('Lat'), moved.pop('Lon')
+        ledger.fold(led, {'source_id': 'us-co-geo', 'retrieved_on': '2026-01-03'}, [normalize.normalize_licensee(moved, geo)[0]])
+        self.assertNotIn('lat', led['records'][0], 'a moved address drops the old pin')
+
     def test_no_license_number_matches_by_address_and_name(self):
         led = self.fresh()
         snap, rows = pull([row('')], '2026-01-01')

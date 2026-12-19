@@ -269,7 +269,9 @@ def fold(ledger, snap, rows):
                 match.pop(k, None)
         if new.get('geo') == 'regulator':
             match['lat'], match['lon'], match['geo'] = new['lat'], new['lon'], 'regulator'
-        elif moved or match.get('geo') == 'regulator':
+        elif moved or (match.get('geo') == 'regulator' and not shared):
+            # A list that gives no coordinates and no new address leaves another list's regulator pin in place
+            # (Washington: the applicants list has no address, the renewal data has LCB's own points).
             match.pop('lat', None), match.pop('lon', None), match.pop('geo', None)
         if not (shared and new['active'] is None):
             match['active'] = new['active']
