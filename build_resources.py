@@ -28,7 +28,7 @@ REEFER_HOME_LOANS = 'https://the-reefer.com/cannabis-home-loans.html'
 
 def made_for_you_section():
     items = []
-    for key, who, name, url, what in made_for_you(ohio=True):
+    for key, who, name, url, what in made_for_you(leave_out=(), ohio=True):
         extra = (f' Ohio veterans who grow: <a href="{OHIO_VETERAN_GROW}">classes and connections for veteran growers on OhioWeed</a>.'
                  f' Work in Ohio cannabis and want a VA home loan: <a href="{REEFER_HOME_LOANS}">why lenders say no, what to do now and the bill that would change it</a>.'
                  if key == 'vets' else '')
