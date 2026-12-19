@@ -24,3 +24,25 @@ const zc=[...z.document.querySelectorAll('article')];assert.equal(zc.length,OH_S
 const d=zc.filter(a=>/miles from ZIP 43215/.test(a.textContent)).map(a=>parseFloat(a.querySelector("strong").textContent.match(/^([\d.]+) miles/)[1]));assert(d.length>200);assert(d.every((v,i)=>!i||v>=d[i-1]),'sorted by distance');assert(d[0]<5,'a downtown Columbus ZIP has a store within 5 miles');
 assert(z.document.getElementById('geo').textContent.includes('GeoNames'));assert(z.location.search.includes('q=43215'));
 q.value='99999';q.dispatchEvent(new z.Event('input'));assert.equal(z.document.querySelectorAll('article').length,0,'an unknown ZIP falls back to text search');z.close();})().then(()=>console.log('PASS locations: a typed ZIP sorts stores nearest first'),e=>{console.error(e);process.exit(1)});
+// Open now, store type, "Before you go", paging and the place links (December 19, 2026).
+{const at=date=>new JSDOM(page,{url:'https://example.org/locations.html'+date[1],runScripts:'dangerously',beforeParse(w){w.Date=class extends Date{constructor(...a){super(...(a.length?a:[date[0]]))}};w.HTMLElement.prototype.scrollIntoView=function(){}}}).window;
+const all=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'..','data/public-locations.json'),'utf8')).locations;
+// Wednesday December 16, 2026, 2 PM in Ohio (7 PM UTC).
+let w=at(['2026-12-16T19:00:00Z','?state=OH']);const d=w.document,arts=()=>[...d.querySelectorAll('#cards article')],seen=()=>arts().filter(a=>!a.hidden);
+assert(!d.getElementById('open-wrap').hidden,'Ohio has map hours, so the open-now box shows');assert(d.getElementById('kind-wrap').hidden,'every Ohio store is one license type, so no type filter');
+const bliss=d.getElementById('loc-73e74f5066fb');assert.equal(bliss.querySelector('.status').textContent.trim(),'● Open now · until 8 PM');assert(bliss.querySelector('details.hours tr.today').textContent.includes('Wednesday (today)'));assert(bliss.querySelector('details.hours').textContent.includes('10 AM to 8 PM'));
+assert.match(d.getElementById('count').textContent,/\d+ open now by the state map’s hours/);
+assert.equal(seen().length,25,'first page of cards');assert.equal(d.getElementById('show-more').textContent,'Show 25 more');d.getElementById('show-more').click();assert.equal(seen().length,50);assert.equal(d.activeElement.tagName,'H2','focus moves to the first new card');
+const open=d.getElementById('open');open.checked=true;open.dispatchEvent(new w.Event('change'));const openCards=arts();assert(openCards.length>100&&openCards.length<all.filter(l=>l.state==='OH').length);assert(openCards.every(a=>a.querySelector('.status.open')));assert(w.location.search.includes('open=1'));assert.match(d.getElementById('count').textContent,/open now$/);
+const basics=d.getElementById('basics');assert(!basics.hidden);assert(basics.textContent.includes('Before you go: Ohio basics'));assert(basics.textContent.includes('2.5 ounces'));assert(basics.querySelector('a[href="https://codes.ohio.gov/ohio-revised-code/section-3796.221"]'));assert(!basics.textContent.includes('Columbus'),'state-wide answers only');
+assert(d.querySelector('.browse a[href="?state=OH&city=Columbus"]'));assert(d.querySelector('.browse a[href="?state=OH&county=Franklin"]'));assert(!d.getElementById('source-note').textContent.includes('__'));
+d.getElementById('reset').click();assert(!open.checked);assert.equal(seen().length,25);w.close();
+// Sunday evening, 8 PM: a store closed Sundays says when it opens next.
+w=at(['2026-12-21T01:00:00Z','?state=OH&q=Backroad']);const closed=[...w.document.querySelectorAll('article')].find(a=>a.querySelector('details.hours')?.textContent.includes('Sun: 10AM-5PM'));assert(closed);assert.equal(closed.querySelector('.status').textContent.trim(),'○ Closed now · opens tomorrow 10 AM');w.close();
+// A map link to a card on a later page opens that page.
+const last=all.filter(l=>l.state==='OH').sort((a,b)=>(a.contact?.public_name||a.name).localeCompare(b.contact?.public_name||b.name)||a.city.localeCompare(b.city)).at(-1);
+w=at(['2026-12-16T19:00:00Z','?state=OH#'+last.id]);assert(!w.document.getElementById(last.id).hidden,'a linked card is shown');w.close();
+// New York has adult-use and medical stores: the type filter shows, Before you go uses New York's answers, no map hours.
+w=at(['2026-12-16T19:00:00Z','?state=NY']);assert(!w.document.getElementById('kind-wrap').hidden);assert(w.document.getElementById('open-wrap').hidden);assert.deepEqual([...w.document.getElementById('kind').options].map(o=>o.value),['','adult-use','medical']);const k=w.document.getElementById('kind');k.value='medical';k.dispatchEvent(new w.Event('change'));assert.equal(w.document.querySelectorAll('#cards article').length,24);assert(w.location.search.includes('type=medical'));assert(w.document.getElementById('basics').textContent.includes('3 ounces'));w.close();
+w=at(['2026-12-16T19:00:00Z','?state=PA']);assert(w.document.getElementById('basics').hidden,'no state-wide answers written for Pennsylvania yet');w.close();
+console.log('PASS locations: open now, store type, before-you-go basics, paging and place links');}
