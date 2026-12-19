@@ -2117,6 +2117,34 @@ def education_section(perm, answers):
             f'{long_date(perm["as_of"])}.</p><p class="edu-more">Keep learning: {more}</p></section>')
 
 
+QUICK_ROWS = [('adult-use', 'Adults 21+', '🧑'), ('medical', 'Medical program', '⚕️'), ('possession', 'How much', '⚖️'),
+              ('home-grow', 'Grow at home', '🌱'), ('public-use', 'Use in public', '🚫')]
+QUICK_MARK = {'allowed': '✓', 'medical-only': '◐', 'limited': '◐', 'not-permitted': '✕', 'varies-locally': '◐'}
+
+
+def quick_answers(perm, answers, sources):
+    """The home page's instant answer per state: the reviewed short answers its own page shows, each with its source."""
+    out = {}
+    for code, name in perm['jurisdictions'].items():
+        rows, dates = [], []
+        for qid, label, icon in QUICK_ROWS:
+            a = answers.get(code, {}).get(qid)
+            if not a or a.get('status') == 'not-reviewed':
+                continue
+            src = next((sources[i] for i in a.get('source_ids', []) if i in sources and sources[i].get('url')), None)
+            rows.append({'label': label, 'icon': QUICK_MARK.get(a['status'], icon), 'status': a['status'], 'short': a['short'],
+                         'cite': (a.get('citation') or (src or {}).get('title', 'Source')).split(';')[0].strip(), 'url': (src or {}).get('url', '')})
+            if a.get('reviewed_on'):
+                dates.append(a['reviewed_on'])
+        if not rows:
+            continue
+        entry = {'name': name, 'rows': rows, 'reviewed': max(dates) if dates else ''}
+        if code == 'OH':
+            entry.update(buy='https://ohioweed.org/locations.html', buyLabel='Find an Ohio dispensary')
+        out[slug(name) + '.html'] = entry
+    return out
+
+
 def home_page(perm, score, directory, answers, sources, sponsors=()):
     names = perm['jurisdictions']
     jokes = load_jokes()
@@ -2134,6 +2162,7 @@ def home_page(perm, score, directory, answers, sources, sponsors=()):
              '<p>The law in plain words, where to buy, medical cards and local help.</p>'
              '<form class="pick" id="pick"><label for="state-jump">Pick your state</label><div class="row">'
              f'<select id="state-jump" name="state"><option value="">Choose a state</option>{jump}</select><button type="submit">Go</button></div></form>'
+             '<div id="quick" class="quick" aria-live="polite" hidden></div>'
              '<a class="alt" href="#map">Or tap it on the map</a> <a class="alt" href="world.html">Outside the US?</a></li>'
              '<li class="path med"><span class="pi" aria-hidden="true">' + icon('card') + '</span><h2>Medical cards</h2>'
              '<p>Who qualifies for a medical cannabis card in each state, the steps, what it costs and the rules for visiting patients.</p>'
@@ -2201,8 +2230,16 @@ def home_page(perm, score, directory, answers, sources, sponsors=()):
     for url, label, host, text in FAMILY:
         body.append(f'<a class="site-card" href="{esc(url)}" data-track="family:{esc(host)}"><strong>{esc(label)}</strong><span class="u">{esc(host)}</span><p>{esc(text)}</p></a>')
     body.append('</div><p class="muted">How this site checks its information, and its ground rules: <a href="about.html">About</a>. No paid placement or ranking.</p></section>')
-    body.append('<script>(function(){var f=document.getElementById("pick"),j=document.getElementById("state-jump");'
-                'function go(){if(!j.value)return;if(window.directoryTrack)window.directoryTrack("state-picker");location.href=j.value}f.addEventListener("submit",function(e){e.preventDefault();go()});j.addEventListener("change",go)})();</script>')
+    # Picking a state answers the big question on the spot, from the same reviewed answers its page shows;
+    # Go (or the guide link) opens the page. Choosing alone never leaves the page (WCAG 3.2.2).
+    quick = json.dumps(quick_answers(perm, answers, sources), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    body.append('<script>(function(){var f=document.getElementById("pick"),j=document.getElementById("state-jump"),box=document.getElementById("quick"),Q=' + quick + ';'
+                'function esc(s){return String(s==null?"":s).replace(/[&<>"\']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}[c]})}'
+                'function go(){if(!j.value)return;if(window.directoryTrack)window.directoryTrack("state-picker");location.href=j.value}'
+                'function show(){var s=Q[j.value];if(!s){box.hidden=true;box.innerHTML="";return}'
+                'box.innerHTML="<h3>"+esc(s.name)+" at a glance</h3><dl>"+s.rows.map(function(r){return "<div class=\\"q "+esc(r.status)+"\\"><dt><span class=\\"qi\\" aria-hidden=\\"true\\">"+esc(r.icon)+"</span>"+esc(r.label)+"</dt><dd><strong>"+esc(r.short)+"</strong>"+(r.url?" <a class=\\"qs\\" href=\\""+esc(r.url)+"\\" target=\\"_blank\\" rel=\\"noopener\\">"+esc(r.cite)+"</a>":"")+"</dd></div>"}).join("")+"</dl>'
+                '<p class=\\"qn\\">Checked "+esc(s.reviewed)+". Not legal advice.</p><a class=\\"go\\" href=\\""+esc(j.value)+"\\">Open the "+esc(s.name)+" guide</a>"+(s.buy?" <a class=\\"alt\\" href=\\""+esc(s.buy)+"\\">"+esc(s.buyLabel)+"</a>":"");box.hidden=false}'
+                'f.addEventListener("submit",function(e){e.preventDefault();go()});j.addEventListener("change",function(){show();if(window.directoryTrack&&j.value)window.directoryTrack("state-quick-answer")});show()})();</script>')
     description = 'Free, plain-language cannabis answers for all 50 states and DC: what is legal, where to buy, record clearing, myths busted and the basics explained, each answer traced to a named source.'
     return shell(TAGLINE, description, ''.join(body), 'index.html', 'the home page', hero, ld=[website_node()], css=SPREAD_CSS + HOME_CSS + MFY_CSS)
 
@@ -2219,6 +2256,11 @@ HOME_CSS = """
 .path .go:hover,.path .go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .path .alt{font-weight:700;min-height:44px;display:inline-flex;align-items:center;margin-right:14px}
 .path .pick{margin:6px 0 0;padding:0;box-shadow:none;max-width:none}.path .pick select{min-height:52px;font-size:1.1rem}
+.quick{margin:8px 0 4px;padding:12px 14px;border-radius:14px;background:var(--mint);border:1px solid var(--line)}
+.quick h3{margin:0 0 6px;font-size:1.15rem}.quick dl{margin:0}.quick .q{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.quick dt{font-weight:700;display:flex;gap:6px;align-items:baseline}.quick dd{margin:0}.quick .qi{display:inline-block;width:1.3em;text-align:center;font-weight:800}
+.quick .allowed .qi{color:#2f6b28}.quick .not-permitted .qi{color:#9a3b27}.quick .qs{display:block;font-size:.9rem;color:var(--link)}.quick .qn{font-size:.9rem;color:var(--soft);margin:6px 0}
+.quick .go{margin-top:6px}@media(max-width:420px){.quick .q{grid-template-columns:1fr}}
 
 
 .edu .lede{font-size:1.15rem}
