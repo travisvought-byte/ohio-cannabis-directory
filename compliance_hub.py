@@ -544,6 +544,13 @@ def hub_page(nat, states, hub):
                 'businesses more than they protect anyone. When a rule doesn’t work in real life, the fix is to tell the lawmakers and regulators who wrote it, '
                 'with your own numbers. Each state page lists the costliest rules, how other states handle them, and a letter you can edit and send.</p>'
                 f'<p><a href="{COMPARE}">See how all {len(states)} programs compare</a> · <a href="cannabis-votes.html">How lawmakers voted on cannabis</a></p></section>')
+    body.append('<section aria-labelledby="other-h"><h2 id="other-h">' + svg('book', 26) + ' The other rules a cannabis business lives by</h2>'
+                '<p>A license brings more than cannabis rules. The free <a href="https://travisvought.com/compliance/">Compliance School</a> covers the rest in the '
+                'same plain words, with policies to build: <a href="https://travisvought.com/compliance/employers/">hiring and employing people</a>, '
+                '<a href="https://travisvought.com/compliance/data-security/">customer data and card payments</a>, '
+                '<a href="https://travisvought.com/compliance/aml/">cash reporting and anti-money laundering</a>, '
+                '<a href="https://travisvought.com/compliance/accessibility/">ADA accessibility</a> and '
+                '<a href="https://travisvought.com/compliance/tobacco-vape/">tobacco, vape and hemp retail</a>.</p></section>')
     body.append(give_box(nat))
     body.append(review_box(nat, hub))
     body.append('<section aria-labelledby="faq-h"><h2 id="faq-h">' + svg('question', 26) + ' Questions</h2>'
@@ -648,7 +655,8 @@ def templates_page(nat, states, hub):
             nat.for_you('Pick your state and your kind of business, fill in your details, and get a full set of written policies and procedures, ready to print '
                         'or edit in Word. Each policy shows your state’s requirement above it, with the rule and a link.'),
             '<p class="muted">Runs in your browser: nothing you type is sent or saved. These are starting points to tailor, not legal advice. '
-            f'Want them checked? <a href="{HUB}#review">Ask for a review</a>.</p>', updated(nat, states),
+            f'Want them checked? <a href="{HUB}#review">Ask for a review</a>. Need policies for hiring, customer data, cash reporting or ADA access too? '
+            'Build them in the free <a href="https://travisvought.com/compliance/builder/">Compliance School builder</a>.</p>', updated(nat, states),
             '<form class="builder" id="cb-form">',
             f'<fieldset><legend>1. Your state</legend><label for="cb-state">State</label><select id="cb-state"><option value="">Choose a state</option>{opts}'
             '<option value="NONE">Hemp only, or my state isn’t listed</option></select></fieldset>',
