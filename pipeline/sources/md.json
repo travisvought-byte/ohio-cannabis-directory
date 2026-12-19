@@ -180,6 +180,50 @@
    "limitations": "A dated copy of MCA's report (generated 2026-08-11, posted 2026-09-09), not a live license verification. MCA lists current licenses only, so an expired or revoked license shows up here only when it drops off a later report. The report gives the physical address without a county. The primary contact's name, email and phone are about a person and go only to the private CRM, so no public phone is listed. Hours and products are not on the list; MCA's dispensary locator (a separate map) is the store list."
   },
   {
+   "id": "us-md-mca-dispensary-map",
+   "jurisdiction": "MD",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "publisher": "Maryland Cannabis Administration (MCA)",
+   "title": "Licensed dispensary locations (MCA's ArcGIS map layer)",
+   "landing_url": "https://cannabis.maryland.gov/Pages/licensed-dispensary-locations.aspx",
+   "fetch": {
+    "method": "arcgis",
+    "url": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MCA_Licensed_Dispensaries_List_view_API/FeatureServer/0"
+   },
+   "map": {
+    "name": "dba",
+    "licensee": "name",
+    "dba": "dba",
+    "street": "Address",
+    "street2": "Address_2",
+    "city": "City",
+    "state": "State",
+    "zip": "Zip",
+    "county": "county",
+    "website": "url",
+    "license_number": "license_number",
+    "license_type": {
+     "const": "Dispensary"
+    },
+    "lat": "lat",
+    "lon": "long"
+   },
+   "category": "dispensary",
+   "list_is_active_only": true,
+   "count_columns": [
+    "Licensee_Type",
+    "au_med",
+    "county"
+   ],
+   "kept_rule": "Every dispensary on MCA's licensed dispensary locations map layer, which MCA publishes as its list of licensed dispensaries.",
+   "label": "dispensaries the Maryland Cannabis Administration shows on its licensed dispensary locations map",
+   "evidence_level": "regulator-open-data",
+   "cadence_days": 30,
+   "limitations": "A dated copy of MCA's live map layer, not a live license verification. MCA keeps the map separately from its Licensed Dispensary Report, and dispensaries licensed after the report was generated can appear on the map first; the map carries no license status, start or expiration dates, which come from the report where a license is on both. Coordinates are MCA's own. Every other column MCA publishes (medical or adult-use, region, ZIP+4, licensee type, logo address) is kept under extra as published."
+  },
+  {
    "id": "us-md-mca-ancillary",
    "jurisdiction": "MD",
    "scope": "state",

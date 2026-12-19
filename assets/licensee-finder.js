@@ -29,7 +29,9 @@
       if (mapRoot && window.PlaceMap && window.PlaceMap.ok()) {
         try { pm = window.PlaceMap.create(mapRoot, { unit: 'mi', noun: ['license', 'licenses'] }); } catch (e) { mapRoot.hidden = true; }
       }
-      var hits = [], shown = 0;
+      var hits = [], shown = 0, zip3 = '', wider = $('f-wider');
+      if (!count.hasAttribute('tabindex')) count.setAttribute('tabindex', '-1');
+      if (!wider) { wider = document.createElement('div'); wider.id = 'f-wider'; wider.hidden = true; count.parentNode.insertBefore(wider, count.nextSibling); }
       function addr(o) {
         var tail = [o.zip].filter(Boolean).join(' ');
         return [o.street, o.city, tail].filter(Boolean).join(', ') || (o.county ? o.county + ' County' : '');
@@ -56,17 +58,62 @@
         shown += next.length;
         table.hidden = hits.length === 0;
         more.hidden = shown >= hits.length;
-        more.textContent = 'Show ' + Math.min(PAGE, hits.length - shown) + ' more';
+        more.textContent = 'Show ' + Math.min(PAGE, hits.length - shown) + ' more (' + shown.toLocaleString() + ' of ' + hits.length.toLocaleString() + ' shown)';
       }
-      function run() {
-        var w = q.value.trim().toLowerCase(), k = cat.value, t = type.value, s = status.value, p = place.value;
-        hits = rows.filter(function (o) {
-          return (!w || o.text.indexOf(w) > -1) && (!k || o.kinds.indexOf(' ' + k + ' ') > -1) && (!t || o.license_type === t) &&
-            (!s || (s === 'on' ? o.active !== 0 : o.active === 0)) && (!p || o.page === p);
+      // Every word must appear somewhere in the record, in any order ("21220 baltimore", "main st columbus").
+      function words(text) { return text.trim().toLowerCase().split(/\s+/).filter(Boolean); }
+      function matches(o, f) {
+        return f.w.every(function (x) { return o.text.indexOf(x) > -1; }) && (!f.zip3 || (o.zip || '').slice(0, 3) === f.zip3) &&
+          (!f.k || o.kinds.indexOf(' ' + f.k + ' ') > -1) && (!f.t || o.license_type === f.t) &&
+          (!f.s || (f.s === 'on' ? o.active !== 0 : o.active === 0)) && (!f.p || o.page === f.p);
+      }
+      function current() {
+        return { w: words(q.value), zip3: zip3, k: cat.value, t: type.value, s: status.value, p: place.value };
+      }
+      function howMany(f) { var n = 0; rows.forEach(function (o) { if (matches(o, f)) n++; }); return n; }
+      function copy(f, change) { var c = {}; for (var x in f) c[x] = f[x]; for (var y in change) c[y] = change[y]; return c; }
+      // No match: offer the wider searches that would find something, each with its count, so a phone user is not left
+      // with an empty screen. A ZIP code with no license offers the ZIP codes around it (same first three digits).
+      function offerWider(f) {
+        var opts = [], zipWord = f.w.filter(function (x) { return /^\d{5}$/.test(x); })[0];
+        if (zipWord) {
+          var near = copy(f, { w: f.w.filter(function (x) { return x !== zipWord; }), zip3: zipWord.slice(0, 3) });
+          opts.push(['zip', 'ZIP codes near ' + zipWord + ' (starting ' + zipWord.slice(0, 3) + ')', near]);
+        }
+        if (f.p) opts.push(['place', 'Anywhere in the state', copy(f, { p: '' })]);
+        if (f.k || f.t) opts.push(['kind', 'Every kind of business and license type', copy(f, { k: '', t: '' })]);
+        if (f.s) opts.push(['status', 'Inactive licenses too', copy(f, { s: '' })]);
+        if (opts.length > 1) opts.push(['all', 'All of these', copy(f, { p: '', k: '', t: '', s: '', zip3: zipWord ? zipWord.slice(0, 3) : f.zip3,
+          w: zipWord ? f.w.filter(function (x) { return x !== zipWord; }) : f.w })]);
+        var html = [];
+        opts.forEach(function (o) {
+          var n = howMany(o[2]);
+          if (n) html.push('<li><button type="button" class="lic-more" data-wider="' + o[0] + '">' + esc(o[1]) + ' (' + n.toLocaleString() + ')</button></li>');
         });
+        wider.innerHTML = html.length ? '<p>No license matches all of that. Try a wider search:</p><ul>' + html.join('') + '</ul>'
+          : '<p>No license matches. Check the spelling, try fewer words, or pick a county or city from the list below.</p>';
+        wider.hidden = false;
+        wider._opts = opts;
+      }
+      function apply(f) {
+        q.value = f.w.join(' '); zip3 = f.zip3 || ''; cat.value = f.k; type.value = f.t; status.value = f.s; place.value = f.p;
+        run();
+        count.focus();
+      }
+      wider.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('button[data-wider]');
+        if (!b) return;
+        var o = (wider._opts || []).filter(function (x) { return x[0] === b.getAttribute('data-wider'); })[0];
+        if (o) apply(o[2]);
+      });
+      function run() {
+        var f = current();
+        hits = rows.filter(function (o) { return matches(o, f); });
         var pins = hits.filter(function (o) { return typeof o.lat === 'number'; });
-        count.textContent = hits.length.toLocaleString() + ' of ' + rows.length.toLocaleString() + ' licenses match; ' +
-          pins.length.toLocaleString() + ' on the map' + (hits.length > PAGE ? '. The table shows them ' + PAGE + ' at a time.' : '.');
+        count.textContent = (f.zip3 ? 'ZIP codes starting ' + f.zip3 + ': ' : '') + hits.length.toLocaleString() + ' of ' +
+          rows.length.toLocaleString() + ' licenses match; ' + pins.length.toLocaleString() + ' on the map' +
+          (hits.length > PAGE ? '. The list shows them ' + PAGE + ' at a time.' : '.');
+        if (hits.length) { wider.hidden = true; wider.innerHTML = ''; } else offerWider(f);
         render(true);
         if (pm) pm.set(pins.map(function (o) {
           return { id: o.id, lat: o.lat, lon: o.lon, name: o.name, sub: addr(o) + ' · ' + stat(o),
@@ -75,7 +122,7 @@
         }), { fit: true });
       }
       var wait;
-      q.addEventListener('input', function () { clearTimeout(wait); wait = setTimeout(run, 200); });
+      q.addEventListener('input', function () { zip3 = ''; clearTimeout(wait); wait = setTimeout(run, 200); });
       [cat, type, status, place].forEach(function (el) { el.addEventListener('change', run); });
       more.addEventListener('click', function () { render(false); });
       form.hidden = false;

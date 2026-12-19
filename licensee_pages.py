@@ -39,6 +39,7 @@ CSS = ('.lic-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(1
        'padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:inherit}'
        '.lic-table td,.lic-table th{vertical-align:top}.lic-table .sub{display:block;font-size:.9em;color:var(--soft)}'
        '.lic-off{opacity:.85}.lic-off .st{font-weight:700}.lic-places{columns:3 220px;padding-left:1.2em}.lic-places li{margin:2px 0}'
+       '#f-wider ul{list-style:none;padding:0;margin:6px 0 12px;display:flex;flex-wrap:wrap;gap:8px}'
        '.lic-more{min-height:44px;font:inherit;padding:8px 16px;border-radius:8px;border:2px solid var(--green2,#1d4a37);background:transparent;color:inherit;cursor:pointer}'
        # Phones (December 19, 2026): a six-column table scrolled sideways, so on a narrow screen each license reads as a card,
        # every value with its column name before it. Wide screens keep the table.
@@ -336,7 +337,7 @@ def state_body(code, name, led, places, unplaced):
         '<option value="">Active and inactive</option><option value="off">Inactive only</option></select></div>'
         '<div><label for="f-place">County or city</label><select id="f-place"><option value="">Anywhere in the state</option>'
         + ''.join(f'<option value="{nat.esc(page)}">{nat.esc(lbl)}</option>' for _, lbl, (page, _n) in places) + '</select></div></form>'
-        '<p id="f-count" class="muted" role="status" aria-live="polite"></p>'
+        '<p id="f-count" class="muted" role="status" aria-live="polite" tabindex="-1"></p><div id="f-wider" hidden></div>'
         + map_section('f-none', f'licensed cannabis businesses in {name}').replace(' data-table="f-none" data-input="lic-q"', ' id="f-map"')
         + '<div class="scroll" role="region" aria-label="Matching licenses" tabindex="0"><table id="f-table" class="lic-table" hidden>'
         f'<caption>Matching licenses in {nat.esc(name)}</caption><thead><tr>'

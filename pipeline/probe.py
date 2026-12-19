@@ -7,10 +7,25 @@ Run: python -m pipeline.probe [--only ID_OR_STATE ...]
 import argparse
 from collections import Counter
 
-from pipeline.common import FETCH_LOG, clean, load_json, registry
+from pipeline.common import FETCH_LOG, RAW, clean, load_json, registry
 from pipeline.normalize import column, read_raw
 
 CATEGORY_HINTS = ('type', 'status', 'class', 'category', 'activity', 'purpose', 'designation', 'kind', 'endorsement')
+
+
+def workbook_sheets(source):
+    """An Excel download's sheet names and row counts (a regulator may publish more lists in one
+    workbook than the sheet the source reads). Names and counts only, no cell contents."""
+    spec = source['fetch']
+    if (spec['then'] if spec['method'] == 'page-link' else spec['method']) != 'xlsx':
+        return
+    import pandas as pd
+    try:
+        book = pd.read_excel(RAW / f'{source["id"]}.xlsx', sheet_name=None, header=None, dtype=object)
+    except Exception as err:  # noqa: BLE001
+        print(f'   sheets: cannot list ({err})')
+        return
+    print(f'   sheets: {[(name, len(frame)) for name, frame in book.items()]}')
 
 
 def main(argv=None):
@@ -31,6 +46,7 @@ def main(argv=None):
             continue
         cols = list(rows[0]) if rows else []
         print(f'== {s["id"]}: {len(rows)} rows; columns: {cols}')
+        workbook_sheets(s)
         for c in cols:
             if any(h in str(c).lower() for h in CATEGORY_HINTS):
                 print(f'   {c}: {dict(Counter(clean(column(r, c)) or "(blank)" for r in rows).most_common(15))}')
