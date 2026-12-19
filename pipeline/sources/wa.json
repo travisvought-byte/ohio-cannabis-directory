@@ -153,9 +153,72 @@
     "Priv Desc",
     "Privilege Status"
    ],
-   "kept_rule": "Every row of the Retailers sheet of the LCB's Cannabis License Applicants list, published with business name, license number, privilege and the LCB's status only.",
+   "kept_rule": "Every row of the Retailers sheet (the workbook's first sheet; social equity retailers are read from the second by us-wa-lcb-cannabis-applicants-se) of the LCB's Cannabis License Applicants list, published with business name, license number, privilege and the LCB's status only.",
    "label": "cannabis licenses and applications Washington's Liquor and Cannabis Board lists",
    "limitations": "A dated copy of the LCB's monthly Excel list, not a live license verification. The LCB says 'Pending (Issued)' licenses are active and warns that its lists may contain data transfer errors. The Frequently Requested Lists page carries a Public Records Act note against commercial use (RCW 42.56.070(8)); on the owner's decision (Dec 11, 2026) only business names, license numbers, privileges and statuses are published from it, and every other column is left out. The file's address changes every month, so it is found by its link on the LCB's Frequently Requested Lists page.",
+   "business_fields_only": true
+  },
+  {
+   "id": "us-wa-lcb-cannabis-applicants-se",
+   "jurisdiction": "WA",
+   "scope": "state",
+   "topic": "licensees",
+   "status": "active",
+   "evidence_level": "regulator-list",
+   "cadence_days": 30,
+   "publisher": "Washington State Liquor and Cannabis Board (LCB)",
+   "title": "Frequently Requested Lists: Cannabis License Applicants, social equity retailers sheet (Excel, updated monthly)",
+   "landing_url": "https://lcb.wa.gov/records/frequently-requested-lists",
+   "fetch": {
+    "method": "page-link",
+    "url": "https://lcb.wa.gov/records/frequently-requested-lists",
+    "link_pattern": "CannabisApplicants[^/]*\\.xlsx",
+    "then": "xlsx"
+   },
+   "parse": {
+    "sheet": 1,
+    "header_contains": "Tradename"
+   },
+   "map": {
+    "name": "Tradename",
+    "license_number": "License",
+    "license_type": "Priv Desc",
+    "status": "Privilege Status"
+   },
+   "category_rules": [
+    [
+     "retail",
+     "dispensary"
+    ],
+    [
+     "producer",
+     "cultivator"
+    ],
+    [
+     "processor",
+     "processor"
+    ],
+    [
+     "transport",
+     "transport"
+    ],
+    [
+     "lab",
+     "testing-lab"
+    ],
+    [
+     "research",
+     "other"
+    ]
+   ],
+   "active_status": "^(active|pending \\(issued\\))",
+   "count_columns": [
+    "Priv Desc",
+    "Privilege Status"
+   ],
+   "kept_rule": "Every row of the SE Retailers (social equity retailers) sheet, the second sheet of the LCB's Cannabis License Applicants workbook, published with business name, license number, privilege and the LCB's status only.",
+   "label": "social equity retailer licenses and applications Washington's Liquor and Cannabis Board lists",
+   "limitations": "A dated copy of the LCB's monthly Excel list, not a live license verification. The LCB says 'Pending (Issued)' licenses are active and warns that its lists may contain data transfer errors. The Frequently Requested Lists page carries a Public Records Act note against commercial use (RCW 42.56.070(8)); on the owner's decision (Dec 11, 2026) only business names, license numbers, privileges and statuses are published from it, and every other column is left out. The file's address and sheet names change every month (the December 15, 2026 workbook names its sheets 'Retailers 12-15-2026' and 'SE Retailers 12-15-2026'), so the file is found by its link on the LCB's Frequently Requested Lists page and this list is read from the workbook's second sheet.",
    "business_fields_only": true
   },
   {
