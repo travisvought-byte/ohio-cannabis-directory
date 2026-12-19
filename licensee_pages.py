@@ -39,7 +39,20 @@ CSS = ('.lic-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(1
        'padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:inherit}'
        '.lic-table td,.lic-table th{vertical-align:top}.lic-table .sub{display:block;font-size:.9em;color:var(--soft)}'
        '.lic-off{opacity:.85}.lic-off .st{font-weight:700}.lic-places{columns:3 220px;padding-left:1.2em}.lic-places li{margin:2px 0}'
-       '.lic-more{min-height:44px;font:inherit;padding:8px 16px;border-radius:8px;border:2px solid var(--green2,#1d4a37);background:transparent;color:inherit;cursor:pointer}')
+       '.lic-more{min-height:44px;font:inherit;padding:8px 16px;border-radius:8px;border:2px solid var(--green2,#1d4a37);background:transparent;color:inherit;cursor:pointer}'
+       # Phones (December 19, 2026): a six-column table scrolled sideways, so on a narrow screen each license reads as a card,
+       # every value with its column name before it. Wide screens keep the table.
+       '@media(max-width:640px){.lic-table,.lic-table tbody,.lic-table tr,.lic-table th,.lic-table td{display:block;width:auto}'
+       '.lic-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}'
+       '.lic-table caption{display:block;text-align:left;font-weight:700}'
+       '.lic-table tr{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--card)}'
+       '.lic-table tr[hidden]{display:none}.lic-table th[scope=row]{border:0;padding:0 0 4px;font-size:1.05rem;text-align:left}'
+       '.lic-table td{border:0;padding:2px 0}.lic-table td:empty{display:none}'
+       '.lic-table td::before{font-weight:700;color:var(--soft);font-size:.88em;margin-right:6px}'
+       '.lic-table td:nth-of-type(1)::before{content:"Type:"}.lic-table td:nth-of-type(2)::before{content:"Status:"}'
+       '.lic-table td:nth-of-type(3)::before{content:"Address:"}.lic-table td:nth-of-type(4)::before{content:"License:"}'
+       '.lic-table td:nth-of-type(5)::before{content:"Contact:";display:block}.lic-table td a{display:inline-flex;min-height:36px;align-items:center}'
+       '.lic-filters{grid-template-columns:1fr}}')
 
 
 @functools.lru_cache(maxsize=1)

@@ -46,6 +46,10 @@ REPO = 'https://github.com/travisvought-byte/ohio-cannabis-directory'
 GIVING_TUESDAY = 'https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated'  # VHG's Zeffy donation form (first used for Giving Tuesday 2026); the date-specific wording came off December 19, 2026
 LEVELS = {'starter': 'Starter', 'partial': 'Partial', 'broad': 'Broad'}
 PACK_LABEL = {'live': 'Full state guide', 'pilot': 'Pilot state guide'}
+# The dispensary finder on OhioWeed.org (locations.html): map, open-now filter and store type for the states it covers
+# (build_locations.py). Until December 19, 2026 those states' pages here did not link it.
+FINDER = {code: f'{OHIO_HOME}/locations.html?state={code}' for code in ('OH', 'PA', 'NY')}
+FINDER_HOURS = {'OH'}  # only Ohio's state map gives store hours, so only Ohio's finder can say which stores are open now
 
 CSS = '''
 :root{color-scheme:light dark;--ink:#17231e;--soft:#4a554f;--line:#d9ddd6;--link:#1d5c7a;--bg:#f7f6f1;--card:#fff;--green:#1d4a37;--green2:#2f6d50;--gold:#e9b949;--mint:#e6f0e9;--note:#fff4dc}
@@ -594,7 +598,19 @@ def load_dispensaries():
     return data, by_state
 
 
-def dispensary_section(entry, cites, name):
+# Phones (51% of visits, December 2026): a list of 129 stores ran thousands of pixels before the law. The first 12 show,
+# with a button for the rest and the filter searching all of them; without JavaScript, and in print, every store shows.
+DISP_SHOW = 12
+DISP_CSS = ('.disp-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0}'
+            '.disp-more{font:inherit;font-weight:700;min-height:44px;padding:6px 18px;border:2px solid var(--green2);border-radius:10px;'
+            'background:var(--card);color:var(--ink);cursor:pointer;margin:10px 0 4px}.disp-more:hover,.disp-more:focus-visible{background:var(--mint)}'
+            '.finder{display:flex;align-items:center;gap:10px;background:var(--mint);border-radius:10px;padding:10px 14px;margin:10px 0;max-width:70ch}'
+            '.finder svg{flex:none;width:26px;height:26px;color:var(--green)}.finder a{font-weight:700}'
+            '@media print{#disp-list li[hidden]{display:block!important}.disp-more,#disp-count{display:none!important}}'
+            '@media (prefers-color-scheme:dark){.finder{background:rgba(168,223,189,.12)}.finder svg{color:#a8dfbd}}')
+
+
+def dispensary_section(entry, cites, name, finder=None):
     """The regulator's list as printed: name, address, phone, each row filterable by a typed city or name."""
     src = entry['source']
     srcs = entry.get('sources') or [src]
@@ -616,10 +632,17 @@ def dispensary_section(entry, cites, name):
         rows.append(f'<li><strong>{esc(loc["name"])}</strong>{licensee}<br>{esc(loc["address"])}<br><span class="muted">{esc(" · ".join(extra))}</span>{site}</li>')
     return (f'<section class="medcard" id="dispensaries" aria-labelledby="dispensaries-h"><h2 id="dispensaries-h">Where to buy in {esc(name)}: the {esc(entry["label"])}</h2>'
             f'<p class="muted">Copied from the regulator’s own {"lists" if len(srcs) > 1 else "list"}{dated}, retrieved {long_date(src["retrieved_on"])} {cites.mark([s["id"] for s in srcs])}. Call ahead: hours and openings change.</p>'
-            '<label for="disp-filter">Filter by city or name</label> <input id="disp-filter" type="search" autocomplete="off" style="font:inherit;min-height:44px;padding:6px 10px;border:1px solid #888;border-radius:8px;max-width:100%">'
+            + (f'<p class="finder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+               f'<span>See these stores on a map{", with which are open now" if finder.endswith(tuple(FINDER_HOURS)) else ""}: <a href="{esc(finder)}">the {esc(name)} dispensary finder</a> on OhioWeed.org, our sister guide.</span></p>' if finder else '')
+            + '<div class="disp-tools"><label for="disp-filter">Filter by city or name</label> <input id="disp-filter" type="search" autocomplete="off" style="font:inherit;min-height:44px;padding:6px 10px;border:1px solid #888;border-radius:8px;max-width:100%">'
+            '<p id="disp-count" class="muted" role="status" hidden></p></div>'
             f'<ul class="grid" id="disp-list">{"".join(rows)}</ul>'
-            '<script>(function(){var f=document.getElementById("disp-filter"),r=document.querySelectorAll("#disp-list li");f.addEventListener("input",function(){var q=f.value.trim().toLowerCase();'
-            'for(var i=0;i<r.length;i++)r[i].hidden=q&&r[i].textContent.toLowerCase().indexOf(q)<0})})();</script></section>')
+            f'<button type="button" class="disp-more" id="disp-more" hidden>Show all {len(rows)} stores</button>'
+            '<script>(function(){var f=document.getElementById("disp-filter"),r=document.querySelectorAll("#disp-list li"),b=document.getElementById("disp-more"),'
+            f'c=document.getElementById("disp-count"),L={DISP_SHOW},open=r.length<=L,t=[];for(var i=0;i<r.length;i++)t.push(r[i].textContent.toLowerCase());'
+            'function draw(){var q=f.value.trim().toLowerCase(),n=0,s=0;for(var i=0;i<r.length;i++){var m=!q||t[i].indexOf(q)>=0;if(m)n++;var v=m&&(q||open||i<L);r[i].hidden=!v;if(v)s++}'
+            'b.hidden=!!q||open;c.hidden=false;c.textContent=q?(n+" of "+r.length+" stores match"):(open?"All "+r.length+" stores shown":"Showing "+s+" of "+r.length+" stores")}'
+            'f.addEventListener("input",draw);b.addEventListener("click",function(){open=true;draw();var x=r[L];if(x){x.tabIndex=-1;x.focus()}});draw()})();</script></section>')
 
 
 def load_jokes():
@@ -1173,14 +1196,26 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     place = 'the District of Columbia' if code == 'DC' else name
     prog = (medical or {}).get(code)
     shops = (dispensaries or {}).get(code)
+    # What the visitor most likely came for comes first: where adults can buy the store list, elsewhere the medical card.
+    adult_status = state_answers.get('adult-use', {}).get('status')
+    stores_first = adult_status == 'allowed'
+    finder = FINDER.get(code)
+    card_link = '<a href="#medical-card">Get a medical card</a>' if prog else ''
+    shop_link = ('<a href="#dispensaries">Where to buy</a>' if shops else '') + (f'<a href="{esc(finder)}">{"Stores open now (map)" if code in FINDER_HOURS else "Store map"}</a>' if finder else '')
+    first, second = ((shop_link, card_link) if stores_first else (card_link, shop_link))
+    onpage = ('<nav class="onpage" aria-label="On this page">' + first + second
+              + ('<a href="#groups">Local groups</a>' if groups else '') + ('<a href="#other-guides">Other guides</a>' if (guides or {}).get('states', {}).get(code, {}).get('links') else '') + '<a href="#glance">At a glance</a><a href="#law">The law in detail</a>' + (f'<a href="#nearby">{esc(neighbors[code][0])}</a>' if (neighbors or {}).get(code) else '')
+              + '<a href="#directory">Local help</a><a href="#sources">Sources</a></nav>')
+    box = short_answer(place, state_answers, cites, perm)
     body = [f'<p class="crumbs"><a href="index.html#map">All states</a> › {esc(name)}</p>',
-            f'<h1>Is weed legal in {esc(place)}?</h1>', short_answer(place, state_answers, cites),
-            '<div class="statehead"><div>', for_you(state_intro(code, place, state_answers, prog, shops))]
-    lede = [f'{label}: {chip(perm, a["status"], q)} {esc(a["short"])}' for label, q, a in
-            (('Adult use', q, state_answers.get(q['id'])) if q['id'] == 'adult-use' else ('Medical use', q, state_answers.get(q['id']))
-             for q in perm['questions'] if q['id'] in ('adult-use', 'medical')) if a]
-    if lede:
-        body.append('<p class="lede">' + '<br>'.join(lede) + '</p>')
+            f'<h1>Is weed legal in {esc(place)}?</h1>', box, onpage,
+            '<div class="statehead"><div>', for_you(state_intro(code, place, state_answers, prog, shops, boxed=bool(box)))]
+    if not box:  # the answer box already shows adult and medical use with their labels
+        lede = [f'{label}: {chip(perm, a["status"], q)} {esc(a["short"])}' for label, q, a in
+                (('Adult use', q, state_answers.get(q['id'])) if q['id'] == 'adult-use' else ('Medical use', q, state_answers.get(q['id']))
+                 for q in perm['questions'] if q['id'] in ('adult-use', 'medical')) if a]
+        if lede:
+            body.append('<p class="lede">' + '<br>'.join(lede) + '</p>')
     link = perm['official_links'].get(code)
     if link:
         s = sources[link['source_id']]
@@ -1194,23 +1229,12 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     if code == 'OH':
         body.append(f'<p><strong>Ohio, the Heart of America, has its own full guide at <a href="{OHIO_HOME}/">OhioWeed.org</a></strong>: business directory, dispensary finder, record clearing, advocacy and more.</p>')
     body.append(guides_section(guides, code, name))
-    # What the visitor most likely came for comes first: where adults can buy the store list, elsewhere the medical card.
-    adult_status = state_answers.get('adult-use', {}).get('status')
     card_html = medical_section(prog, cites, name, adult_status != 'allowed') if prog else ''
-    card_link = '<a href="#medical-card">Get a medical card</a>' if prog else ''
-    shop_link = ''
-    stores_first = adult_status == 'allowed'
-    if shops:
-        shop_link = '<a href="#dispensaries">Where to buy</a>'
-    first, second = ((shop_link, card_link) if stores_first else (card_link, shop_link))
-    body.append('<nav class="onpage" aria-label="On this page">' + first + second
-                + ('<a href="#groups">Local groups</a>' if groups else '') + ('<a href="#other-guides">Other guides</a>' if (guides or {}).get('states', {}).get(code, {}).get('links') else '') + '<a href="#glance">At a glance</a><a href="#law">The law in detail</a>' + (f'<a href="#nearby">{esc(neighbors[code][0])}</a>' if (neighbors or {}).get(code) else '')
-                + '<a href="#directory">Local help</a><a href="#sources">Sources</a></nav>')
     if stores_first and shops:
-        body.append(dispensary_section(shops, cites, name))
+        body.append(dispensary_section(shops, cites, name, finder))
     body.append(card_html)
     if shops and not stores_first:
-        body.append(dispensary_section(shops, cites, name))
+        body.append(dispensary_section(shops, cites, name, finder))
     body.append(glance(perm, state_answers, name))
     body.append(law_section(perm, code, state_answers, cites, sources))
     body.append(nearby_section(perm, code, answers, neighbors))
@@ -1229,13 +1253,19 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     answered = len(state_answers)
     short = {k: state_answers[k]['short'].rstrip('.') for k in ('adult-use', 'medical') if k in state_answers}
     description = state_description(place, state_answers, answered, len(perm['questions']), bool(shops))
-    year = (state_answers.get('adult-use') or {}).get('reviewed_on', perm.get('as_of', ''))[:4]
-    page, title = slug(name) + '.html', state_title(name, place, adult_status, prog, shops, year)
+    checked = (state_answers.get('adult-use') or {}).get('reviewed_on', perm.get('as_of', ''))
+    page, title = slug(name) + '.html', state_title(name, place, adult_status, prog, shops, checked)
     ld = [breadcrumbs([('All states', '')], page, name)]
+    days = sorted(a['reviewed_on'] for a in state_answers.values() if a.get('reviewed_on'))
+    if days:  # the visible "Answers checked ... to ..." line, for search engines: the newest check is when the page was last reviewed
+        ld.append({'@type': 'WebPage', '@id': page_url(page), 'url': page_url(page), 'name': title, 'inLanguage': 'en-US',
+                   'isPartOf': {'@id': ORIGIN + '/#website'}, 'lastReviewed': days[-1],
+                   'about': {'@type': 'State', 'name': place} if code != 'DC' else {'@type': 'Place', 'name': place},
+                   'breadcrumb': {'@id': page_url(page) + '#breadcrumb'}})
     faq = faq_node(perm, state_answers, page)
     if faq:
         ld.append(faq)
-    return shell(title, description, ''.join(body), page, name, ld=ld, css=(CITY_CSS if code in CITY_GUIDES else '') + state_hemp.STATE_CSS)
+    return shell(title, description, ''.join(body), page, name, ld=ld, css=(CITY_CSS if code in CITY_GUIDES else '') + state_hemp.STATE_CSS + KEY_FACTS_CSS + DISP_CSS)
 
 
 def licensee_state_link(code, name):
@@ -1258,14 +1288,20 @@ def position_state_link(code, name):
     return positions_pages.state_link(code, name)
 
 
-def state_title(name, place, adult_status, prog, shops, year=''):
-    """The tab and search title: the question people ask, the year its answer was checked, then what this page leads with."""
-    ask = f'Is weed legal in {place}?' + (f' ({year})' if year else '')
+def state_title(name, place, adult_status, prog, shops, checked=''):
+    """The tab and search title: the question people ask, what this page leads with, then the month and year the
+    adult-use answer was last checked (a full date, or a bare year for older callers)."""
+    ask = f'Is weed legal in {place}?'
+    when = ''
+    if len(checked) >= 7:
+        when = f' ({date.fromisoformat(checked[:10]).strftime("%b %Y")})' if len(checked) >= 10 else f' ({checked})'
+    elif checked:
+        when = f' ({checked})'
     if adult_status == 'allowed' and shops:
-        return f'{ask} Where to buy and the rules'
+        return f'{ask} Laws and where to buy{when}'
     if adult_status == 'medical-only' and prog:
-        return f'{ask} How to get a medical card'
-    return f'{ask} {name} cannabis laws'
+        return f'{ask} Laws and medical cards{when}'
+    return f'{ask} {name} weed laws{when}'
 
 
 def answer_link(state_answers, qid):
@@ -1274,7 +1310,7 @@ def answer_link(state_answers, qid):
     return f'<a href="#q-{esc(qid)}">{esc(a["short"].rstrip("."))}</a>' if a else ''
 
 
-def state_intro(code, place, state_answers, prog, shops):
+def state_intro(code, place, state_answers, prog, shops, boxed=False):
     """The opening for a state page, written to someone in that state or headed there.
 
     Built only from what the page itself shows: the state's own cited short answers (linked to their
@@ -1286,9 +1322,13 @@ def state_intro(code, place, state_answers, prog, shops):
     record = link('record-relief')
     record_line = f'Old cannabis record holding you back? In {esc(place)}: {record}.' if record else ''
     if status == 'allowed':
-        facts = [f'{label}: {link(q)}' for label, q in (('Buy', 'buying'), ('Carry', 'possession'), ('Grow at home', 'home-grow')) if link(q)]
-        first = (f'If you are 21 or older in {esc(place)}, here is the short version. ' + ' · '.join(facts) + '.' if facts
-                 else f'Adults 21 and older can use cannabis in {esc(place)}: {link("adult-use")}.')
+        if boxed:  # the answer box above already shows how much, home grow and where to use it
+            first = (f'Where adults 21 and older buy in {esc(place)}: {link("buying")}.' if link('buying')
+                     else f'Adults 21 and older can use cannabis in {esc(place)}: {link("adult-use")}.')
+        else:
+            facts = [f'{label}: {link(q)}' for label, q in (('Buy', 'buying'), ('Carry', 'possession'), ('Grow at home', 'home-grow')) if link(q)]
+            first = (f'If you are 21 or older in {esc(place)}, here is the short version. ' + ' · '.join(facts) + '.' if facts
+                     else f'Adults 21 and older can use cannabis in {esc(place)}: {link("adult-use")}.')
         if shops:
             second = f'Start with the <a href="#dispensaries">list of {esc(shops["label"])}</a> just below to find one near you; every rule after it links to its source.'
         elif code == 'OH':
@@ -1348,12 +1388,59 @@ def state_lead(place, state_answers):
     return f'Adult use in {place}: {a_short}.' + (f' Medical: {m_short}.' if m_short else '')
 
 
-def short_answer(place, state_answers, cites):
-    """The answer box under the heading: the plain answer, then the law it rests on and the date it was checked."""
+# The answer box (benchmarked December 19, 2026 against the leading state-law references: NORML's state pages, MPP's
+# state summaries, DISA's legality map and the regulators' own consumer pages). Each leads with the answer and the key
+# limits before anything else; ours buried how much, home grow and where you can use it under a store list that runs
+# to 129 entries on a phone. The box now carries those answers too, each the state's own cited short answer, word for
+# word, linked to its full answer and source further down, with the dates the answers were checked.
+KEY_FACTS = (('adult-use', 'Adults 21+'), ('medical', 'Medical card'), ('possession', 'How much'),
+             ('home-grow', 'Grow at home'), ('public-use', 'Where to use it'), ('driving', 'Driving'))
+
+KEY_FACTS_CSS = ('.answer .kf{display:grid;grid-template-columns:minmax(0,10.5em) 1fr;gap:0 14px;margin:10px 0 6px;padding:0}'
+                 '.answer .kf dt,.answer .kf dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}'
+                 '.answer .kf dt{display:flex;align-items:center;gap:8px;font-weight:700}'
+                 '.answer .kf .qi{flex:none;width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;background:var(--mint);color:var(--green)}'
+                 '.answer .kf .qi svg{width:18px;height:18px}.answer .kf dd a.fa{font-weight:600}'
+                 '.answer .kf .chip{margin-right:4px}.answer .asof{margin-top:6px}'
+                 '@media(max-width:520px){.answer{padding:10px 12px}.answer .kf{grid-template-columns:1fr}.answer .kf dd{border-top:0;padding-top:0}}'
+                 '@media (prefers-color-scheme:dark){.answer .kf .qi{background:rgba(168,223,189,.16);color:#a8dfbd}}')
+
+
+def checked_range(state_answers):
+    """The first and last dates this state's answers were checked, as shown beside each answer."""
+    days = sorted(a['reviewed_on'] for a in state_answers.values() if a.get('reviewed_on'))
+    if not days:
+        return ''
+    first, last = long_date(days[0]), long_date(days[-1])
+    if first == last:
+        return first
+    if days[0][:4] == days[-1][:4]:  # "November 15 to December 2, 2026"
+        return f'{first.rsplit(",", 1)[0]} to {last}'
+    return f'{first} to {last}'
+
+
+def short_answer(place, state_answers, cites, perm=None):
+    """The answer box under the heading: the plain answer, the key limits (each the state's own cited short answer,
+    linked to its full answer), then the dates they were checked."""
     lead = state_lead(place, state_answers)
     if not lead:
         return ''
     a = state_answers['adult-use']
+    facts = []
+    if perm:
+        qs = {q['id']: q for q in perm['questions']}
+        for qid, label in KEY_FACTS:
+            ans = state_answers.get(qid)
+            if not ans or qid not in qs:
+                continue
+            ic = f'<span class="qi">{icon(QUESTION_ICON[qid])}</span>' if qid in QUESTION_ICON else ''
+            facts.append(f'<dt>{ic}{esc(label)}</dt><dd>{chip(perm, ans["status"], qs[qid])} '
+                         f'<a class="fa" href="#q-{esc(qid)}">{esc(ans["short"].rstrip("."))}</a> {cites.mark(ans["source_ids"])}</dd>')
+    if facts:
+        return (f'<div class="answer" role="note" aria-label="Short answer"><p><strong>Short answer:</strong> {esc(lead)}</p>'
+                f'<dl class="kf">{"".join(facts)}</dl>'
+                f'<p class="muted asof">Answers checked {checked_range(state_answers)}, each against its numbered source. '
+                'Each answer links to the full rule further down.</p></div>')
     return (f'<div class="answer" role="note" aria-label="Short answer"><p><strong>Short answer:</strong> {esc(lead)}</p>'
             f'<p class="muted">Checked {long_date(a["reviewed_on"])} against {esc(a["citation"])} {cites.mark(a["source_ids"])}</p></div>')
 
