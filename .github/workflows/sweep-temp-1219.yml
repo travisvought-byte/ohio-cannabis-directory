@@ -1,0 +1,31 @@
+name: Accessibility sweep (temporary scratch branch)
+on:
+  push:
+    branches: [claude/link-check-scratch-1219]
+    paths: ['.github/sweep/**', '.github/workflows/sweep-temp-1219.yml']
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm i --no-save axe-core@4
+      - run: npx playwright install --with-deps chromium
+      - run: python3 scripts/build_pages_site.py --out _site
+      - run: |
+          (cd _site && python3 -m http.server 8001 >/dev/null 2>&1 &)
+          (python3 -m http.server 8002 >/dev/null 2>&1 &)
+          sleep 2
+          node .github/sweep/sweep.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sweep-results
+          path: sweep-results.json
