@@ -64,7 +64,7 @@ nav a{min-height:44px;display:inline-flex;align-items:center}
 
 def main():
     count = sum(not row['Category'].startswith('Out of scope') for row in load_records(include_withdrawn=False))
-    OUT.write_text(site_origin(TEMPLATE).replace('__CANONICAL__', canonical_url('directory.html')).replace('__VERSION__', RELEASE['version']).replace('__MORE_GUIDES__', more_guides()).replace('516 publishable organizations', f'{count} publishable organizations'), encoding='utf-8')
+    OUT.write_text(site_origin(TEMPLATE).replace('__CANONICAL__', canonical_url('directory.html')).replace('__VERSION__', RELEASE['version']).replace('__MORE_GUIDES__', more_guides(leave_out=None)).replace('516 publishable organizations', f'{count} publishable organizations'), encoding='utf-8')
 
 if __name__ == '__main__':
     main()

@@ -91,7 +91,8 @@ GUIDES = [
 
 
 def more_guides(leave_out='reefer'):
-    """The footer line naming every other guide in the family. This repository is The Reefer, so it is left out."""
+    """The footer line naming every other guide in the family. On the-reefer.com The Reefer is left out; the Ohio
+    pages (ohioweed.org) pass leave_out=None so Ohio visitors can reach the every-state guide."""
     items = ' · '.join(f'<a href="{url}">{name}</a> ({who})' for key, name, url, who in GUIDES if key != leave_out)
     return f'<!--related--><p class="related">More free guides: {items}</p><!--/related-->'
 
@@ -149,9 +150,11 @@ def brand_footer():
             '<a href="ohio-cannabis-directory.csv" download>CSV download</a>'
             '<a href="https://guide.vethomeguard.org/">Veteran Resident Guide</a>'
             '<a href="https://www.findbingo.org/ohio/">Ohio Bingo Finder</a>'
+            '<a href="https://the-reefer.com/">Cannabis law in every state</a>'
+            '<a href="https://travisvought.com/">All of Travis Vought\'s free guides</a>'
             '</nav><p>Created and maintained by <a href="work-with-travis.html">Travis Vought</a> · Shared in support of Veteran Home Guardians · <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">Give to VHG on Giving Tuesday</a> · '
             '<a href="https://github.com/travisvought-byte/ohio-cannabis-directory/blob/main/PROJECT_STEWARDSHIP.md">Project roles</a></p>'
-            + more_guides() + '</footer>')
+            + more_guides(leave_out=None) + '</footer>')
 
 def update_url(kind='listing'):
     """Updates go to the shared form on the-reefer.com, which saves them to the Wix intake (December 9, 2026)."""
