@@ -10,7 +10,7 @@ import datetime
 import os
 from pathlib import Path
 import pandas as pd
-from directory_data import RELEASE, RELEASE_DATE, script_json, load_records, load_event_routes, load_event_spotlights, load_directory
+from directory_data import RELEASE, RELEASE_DATE, event_today, script_json, load_records, load_event_routes, load_event_spotlights, load_directory
 from directory_brand import brand_page, site_origin
 from site_visuals import icon, with_css
 from public_data import externalize
@@ -43,10 +43,6 @@ COLS = {
 UPCOMING_EVENTS = load_event_routes()
 EVENT_SPOTLIGHTS = load_event_spotlights()
 SPOTLIGHT_ROUTES = {e['route'] for s in EVENT_SPOTLIGHTS for e in s['events']}
-
-# Seasonal VHG fundraiser banner; it retires itself after Veterans Day.
-NOVEMBER_BANNER_ENDS = datetime.date(2026, 11, 11)
-NOVEMBER_BANNER = '<aside class="november-campaign" id="november-banner" data-ends="2026-11-11" aria-label="November retail fundraiser"><strong>Retailers:</strong> run a November roundup for veterans — <strong>Marine Corps birthday (Nov. 10)</strong> and Veterans Day (Nov. 11). <a href="november-campaign.html">Campaign details →</a></aside>'
 
 # Owner-requested national-event banner (issue #114). Dates come from the canonical
 # event record; the planner is the owner's own public Google Sheet.
@@ -167,7 +163,7 @@ def main():
     n_scope = len(records) - n_pub
     # "Built" labels stay on the release date; which events are still ahead is judged on the
     # real build day (DIRECTORY_EVENT_TODAY=YYYY-MM-DD pins it), so past events never print as upcoming.
-    today = datetime.date.fromisoformat(os.environ["DIRECTORY_EVENT_TODAY"]) if os.environ.get("DIRECTORY_EVENT_TODAY") else max(RELEASE_DATE, datetime.date.today())
+    today = event_today()
     built_day = RELEASE_DATE
     built = built_day.strftime("%B %-d, %Y")
     built_iso = built_day.isoformat()
@@ -244,11 +240,11 @@ def main():
     page = brand_page(with_css(TEMPLATE), OUT.name).replace("__PAYLOAD__", payload)
     # The H1 carries the site name here; the brand line names the organization instead.
     page = page.replace('<span><strong>Ohio Cannabis Directory</strong></span>', '<span class="brand-org">Veteran Home Guardians</span>', 1)
-    page = page.replace("__UPCOMING_EVENTS__", script_json(UPCOMING_EVENTS))
+    # Only dates still ahead go into the page; past events are taken down, not just hidden (December 19, 2026).
+    page = page.replace("__UPCOMING_EVENTS__", script_json([e for e in UPCOMING_EVENTS if datetime.date.fromisoformat(e["date"]) >= today]))
     page = page.replace("__EVENT_SPOTLIGHTS__", script_json(EVENT_SPOTLIGHTS))
     page = page.replace("__HOME_EVENT_MARKUP__", home_event_markup)
     page = page.replace("__NATIONAL_EVENT_BANNER__", national_banner)
-    page = page.replace("__NOVEMBER_BANNER__", "    " + NOVEMBER_BANNER if today <= NOVEMBER_BANNER_ENDS else "")
     page = page.replace("__CAT_OPTS__", cat_opts)
     help_routes = [('Banking & Financial Services', 'Banking'), ('Accounting & Tax', 'Accounting & tax'), ('Legal & Licensing', 'Legal & licensing'), ('Testing Labs', 'Testing labs'), ('Packaging & Labeling', 'Packaging & labels'), ('Staffing & HR', 'Staffing & HR'), ('Insurance', 'Insurance'), ('Security & Cash Logistics', 'Security & cash logistics')]
     from urllib.parse import urlencode, quote
@@ -535,7 +531,7 @@ __VHG_CSS__
 .spotlight{grid-column:1/-1;border-left-color:#bb8e36!important;background:#fffdf6;padding:.6rem .8rem .5rem!important}.spotlight h3{font-size:1.25rem!important}.spotlight-dates{list-style:none;margin:.3rem 0 .4rem;padding:0}.spotlight-dates li{font-size:.85rem;margin:.25rem 0;color:var(--ink-soft)}.spotlight-dates strong{color:var(--ink);margin-right:4px}.spotlight-dates time{font-weight:700}.spotlight-links{display:block}.spotlight-contact{font-size:.9rem!important;color:var(--ink)!important;margin:.4rem 0 .1rem!important}.spotlight .event-checked{display:block}.spotlight-contact a{display:inline!important;min-height:0!important}.spotlight-reach{display:flex;flex-wrap:wrap;gap:0 18px;margin:0!important}.spotlight-reach a{font-weight:700;font-size:.9rem}
 .task-routes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:.6rem 0 .9rem;font-size:14px}.task-routes span{width:100%;color:var(--ink-soft);font-size:13px}.task-routes a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid #cfd6d9;border-radius:999px;background:#fff;color:#20313a;text-decoration:none}.task-routes a:hover,.task-routes a:focus-visible{border-color:#215b76;color:#215b76}.search-active .task-routes{display:none}@media print{.task-routes{display:none}}
 .national-event{background:#0f2f3d;color:#f4f1e8;border-left:5px solid #d9a441;padding:12px 16px;margin:12px 0 16px;font-size:15px;line-height:1.5}.national-event p{margin:.2rem 0}.national-event-kicker{display:inline-block;margin-right:4px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d9a441}.national-event-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:.45rem!important}.national-event a{color:#fff;font-weight:700;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}.search-active .national-event{display:none}@media print{.national-event{display:none}}
-.november-campaign{background:#fff8e7;color:#20313a;border-left:4px solid #bb8e36;padding:10px 14px;margin:14px 0 18px;font-size:15px;line-height:1.5}.november-campaign a{color:#215b76;font-weight:700;text-underline-offset:3px}.search-active .november-campaign{display:none}@media print{.november-campaign{display:none}}
+
 </style>
 </head>
 <body>
@@ -556,7 +552,6 @@ __VHG_CSS__
 </header>
 <div class="wrap masthead">
     __NATIONAL_EVENT_BANNER__
-__NOVEMBER_BANNER__
 
 
 
@@ -622,6 +617,7 @@ const SPOTLIGHT_ROUTES = new Set(EVENT_SPOTLIGHTS.flatMap(s => s.events.map(e =>
 const spotlightCard = (spot, today, longDate) => {
   const byName = Object.fromEntries(UPCOMING_EVENTS.map(e => [e.name, e]));
   const dates = spot.events.map(ev => ({ev, route: byName[ev.route]})).filter(({route}) => {
+    if (!route) return false;
     const [y, m, d] = route.date.split("-").map(Number); return new Date(y, m - 1, d) >= today;
   });
   if (!dates.length) return '';
@@ -649,10 +645,6 @@ function renderHomeHighlights(){
     const date = new Date(year, month - 1, day);
     return date >= today && !SPOTLIGHT_ROUTES.has(event.name);
   }).sort((a,b) => Number(Boolean(b.featured))-Number(Boolean(a.featured)) || a.date.localeCompare(b.date));
-  for (const id of ['november-banner']) {
-    const el = $(id);
-    if (el && el.dataset.ends) { const [ny, nm, nd] = el.dataset.ends.split("-").map(Number); if (today > new Date(ny, nm - 1, nd)) el.remove(); }
-  }
   const banner = $('mjbizcon-banner');
   if (banner && banner.dataset.ends){
     const [by, bm, bd] = banner.dataset.ends.split("-").map(Number);

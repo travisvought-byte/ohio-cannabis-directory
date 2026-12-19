@@ -1,7 +1,8 @@
 """One shared renderer: state configuration and canonical service records are its inputs."""
 import json,html
 from pathlib import Path
-from directory_data import ROOT,load_directory,script_json
+from directory_data import ROOT,load_directory,script_json,event_today
+from datetime import date
 from directory_brand import brand_page
 from public_data import externalize
 OUT=ROOT/'state.html'
@@ -18,7 +19,9 @@ def build_page(data,persist=False):
   legacy=org.get('legacy_record',{}) if 'OH' in s.get('listed_in',[]) else {}
   cards.append(dict(id=s['id'],org_id=org['id'],name=s['name'],scope=org.get('scope','public'),pathways=s['pathway_ids'],listed_in=s.get('listed_in',[]),description=s.get('description',''),url=s['next_step']['url'],eligibility=s['eligibility'],availability=s['availability'],coverage=s['coverage'],fulfillment=s['fulfillment'],types=s['attributes'].get('seed_types',[]),legacy_area=legacy.get('Service Area (as published)',legacy.get('Service Area','')),category=legacy.get('Category',''),legacy=bool(legacy),provider=s['attributes'].get('provider_details'),person=legacy.get('Contact Person',''),contacts=org['contacts'],sources=[{k:evidence[eid].get(k,'') for k in ['source_url','status','reviewed_on','claim','limitations']} for eid in s['evidence_ids']]))
  rules=[dict(r,sources=[{k:evidence[eid].get(k,'') for k in ['source_url','status','reviewed_on','source_kind','limitations']} for eid in r['evidence_ids']]) for r in data['rules']]
- payload=dict(states=public_states,pathways=data['pathways'],cards=cards,aliases=data.get('aliases',[]),rules=rules,events=data['events'])
+ # Past events are taken down, not just hidden by the browser (owner direction, December 19, 2026); the records stay in directory.json.
+ today=event_today();events=[e for e in data['events'] if date.fromisoformat(e.get('ends_on') or e['starts_on'])>=today]
+ payload=dict(states=public_states,pathways=data['pathways'],cards=cards,aliases=data.get('aliases',[]),rules=rules,events=events)
  options=''.join(f'<option value="{s["code"]}">{html.escape(s["name"])}'+(' (pilot)' if s['publication_status']=='pilot' else '')+'</option>' for s in public_states)
  fallback=[]
  for state in public_states:
