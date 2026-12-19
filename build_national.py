@@ -43,7 +43,7 @@ SITE_NAME = 'The Reefer'
 TAGLINE = 'Cannabis information and resources for every state'
 ORIGIN = os.environ.get('NATIONAL_ORIGIN', '').rstrip('/')
 REPO = 'https://github.com/travisvought-byte/ohio-cannabis-directory'
-GIVING_TUESDAY = 'https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated'  # VHG's Giving Tuesday 2026 campaign on Zeffy; footer link until Travis says to take it down
+GIVING_TUESDAY = 'https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated'  # VHG's Zeffy donation form (first used for Giving Tuesday 2026); the date-specific wording came off December 19, 2026
 LEVELS = {'starter': 'Starter', 'partial': 'Partial', 'broad': 'Broad'}
 PACK_LABEL = {'live': 'Full state guide', 'pilot': 'Pilot state guide'}
 
