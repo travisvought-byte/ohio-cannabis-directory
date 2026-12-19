@@ -177,49 +177,24 @@
    },
    "parse": {
     "sheet": 1,
-    "header_contains": "Tradename"
+    "header_contains": "Trade Name"
    },
    "map": {
-    "name": "Tradename",
-    "license_number": "License",
-    "license_type": "Priv Desc",
-    "status": "Privilege Status"
+    "name": "Trade Name",
+    "license_number": "License Number",
+    "license_type": "Privilege Name: Name",
+    "status": "Status"
    },
-   "category_rules": [
-    [
-     "retail",
-     "dispensary"
-    ],
-    [
-     "producer",
-     "cultivator"
-    ],
-    [
-     "processor",
-     "processor"
-    ],
-    [
-     "transport",
-     "transport"
-    ],
-    [
-     "lab",
-     "testing-lab"
-    ],
-    [
-     "research",
-     "other"
-    ]
-   ],
    "active_status": "^(active|pending \\(issued\\))",
    "count_columns": [
-    "Priv Desc",
-    "Privilege Status"
+    "Privilege Name: Name",
+    "Status"
    ],
-   "kept_rule": "Every row of the SE Retailers (social equity retailers) sheet, the second sheet of the LCB's Cannabis License Applicants workbook, published with business name, license number, privilege and the LCB's status only.",
+   "kept_rule": "Every row of the SE Retailers (social equity retailers) sheet, the second sheet of the LCB's Cannabis License Applicants workbook, published with trade name, license number, privilege and the LCB's status only.",
    "label": "social equity retailer licenses and applications Washington's Liquor and Cannabis Board lists",
-   "limitations": "A dated copy of the LCB's monthly Excel list, not a live license verification. The LCB says 'Pending (Issued)' licenses are active and warns that its lists may contain data transfer errors. The Frequently Requested Lists page carries a Public Records Act note against commercial use (RCW 42.56.070(8)); on the owner's decision (Dec 11, 2026) only business names, license numbers, privileges and statuses are published from it, and every other column is left out. The file's address and sheet names change every month (the December 15, 2026 workbook names its sheets 'Retailers 12-15-2026' and 'SE Retailers 12-15-2026'), so the file is found by its link on the LCB's Frequently Requested Lists page and this list is read from the workbook's second sheet.",
-   "business_fields_only": true
+   "limitations": "A dated copy of the LCB's monthly Excel list, not a live license verification. The LCB says 'Pending (Issued)' licenses are active and warns that its lists may contain data transfer errors. The Frequently Requested Lists page carries a Public Records Act note against commercial use (RCW 42.56.070(8)); on the owner's decision (Dec 11, 2026) only business names, license numbers, privileges and statuses are published from it, and every other column (on this sheet, the portfolio holder's name and Location) is left out. The file's address and sheet names change every month (the December 15, 2026 workbook names its sheets 'Retailers 12-15-2026' and 'SE Retailers 12-15-2026'), so the file is found by its link on the LCB's Frequently Requested Lists page and this list is read from the workbook's second sheet.",
+   "business_fields_only": true,
+   "category": "dispensary"
   },
   {
    "id": "us-wa-lcb-testing-labs",
