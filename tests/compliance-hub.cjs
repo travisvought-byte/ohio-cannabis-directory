@@ -15,7 +15,7 @@ assert(d.getElementById('cb-policies').textContent.includes('Required in Califor
 d.getElementById('f-business').value='Golden <b>Leaf</b> Co';d.getElementById('cb-make').click();
 const out=d.getElementById('cb-out');assert(!out.hidden);
 assert(out.textContent.includes('Golden <b>Leaf</b> Co'));assert(!out.querySelector('b'),'typed text is escaped');
-assert(out.textContent.includes('What California requires'));assert(!/\{[a-z_]+\}/.test(out.innerHTML),'every fill-in replaced');
+assert(out.textContent.includes('What California requires'));assert(out.textContent.includes('Why this policy exists'));assert(out.textContent.includes('How it gets checked'));assert(!/\{[a-z_]+\}/.test(out.innerHTML),'every fill-in replaced');
 assert(out.textContent.includes('__________'),'blanks print as lines');
 const s=d.getElementById('cb-state');s.value='NONE';s.dispatchEvent(new w.Event('change'));
 d.querySelector('input[name=type][value=hemp]').checked=true;d.querySelector('input[name=type][value=hemp]').dispatchEvent(new w.Event('change'));

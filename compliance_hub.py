@@ -516,7 +516,8 @@ def hub_page(nat, states, hub):
             nat.for_you('Licensed growers, makers, shops, labs and hemp farms: the rules don’t have to be a mystery, and you shouldn’t need a consultant to write '
                         'your first set of policies. Everything here is free.'),
             f'<div class="ch-hero"><p class="big">{len(states)} state programs · {total_qa:,} yes and no answers · {len(pols)} policy templates you can tailor and print</p>'
-            '<p>Every answer links to the rule or the regulator’s own page it came from, with the date we read it.</p></div>', updated(nat, states),
+            '<p>Every answer links to the rule or the regulator’s own page it came from, with the date we read it.</p>'
+            '<p>Each policy says why the rule exists and how it gets checked, so you can run it, not just file it.</p></div>', updated(nat, states),
             '<ul class="paths3">'
             f'<li class="gold"><span class="mi">{svg("doc")}</span><h2>Build your written policies</h2><p>Pick your state and license type, fill in your business details, and get a full set of '
             'policies and procedures with your state’s requirements above each one. Print it or download it for Word.</p>'
@@ -658,13 +659,13 @@ def templates_page(nat, states, hub):
                  '#cb-policies label{display:flex;gap:8px;align-items:flex-start;min-height:40px}#cb-policies .tag{font-size:.8rem;font-weight:800;color:#fff;background:#2f6b28;border-radius:999px;padding:0 8px;margin-left:6px}'
                  '#cb-policies .tag.exp{background:#5a5a5a}#cb-out{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px 28px;margin:16px 0}'
                  '#cb-out h1{font-size:1.8rem}#cb-out h2{border-top:3px solid #1d4a37;padding-top:10px;margin-top:2em}#cb-out table{border-collapse:collapse;width:100%;margin:8px 0}#cb-out th,#cb-out td{border:1px solid #999;padding:6px;text-align:left;vertical-align:top}'
-                 '#cb-out .req{background:#fff4dc;color:#111}#cb-out .small{background:#e6f0e9;border-radius:8px;padding:8px 12px}#cb-out a{color:#1d5c7a}'
+                 '#cb-out .why{border-left:4px solid #1d4a37;background:#f2f6f3;color:#111;padding:6px 12px;margin:8px 0}#cb-out .req{background:#fff4dc;color:#111}#cb-out .small{background:#e6f0e9;border-radius:8px;padding:8px 12px}#cb-out a{color:#1d5c7a}'
                  '@media print{header.site,footer.site,.no-print,.crumbs,.skip-link{display:none!important}main{max-width:none;padding:0}#cb-out{border:0;padding:0}#cb-out h2{break-before:page}}')
     body = [f'<p class="crumbs"><a href="index.html">Home</a> › <a href="{HUB}">Cannabis business compliance</a> › Policy builder</p>',
             '<h1>Free cannabis policy and procedure builder</h1>',
             '<div class="no-print">',
             nat.for_you('Pick your state and your kind of business, fill in your details, and get a full set of written policies and procedures, ready to print '
-                        'or edit in Word. Each policy shows your state’s requirement above it, with the rule and a link.'),
+                        'or edit in Word. Each policy shows your state’s requirement above it, with the rule and a link, plus why the rule exists and how it gets checked.'),
             '<p class="muted">Runs in your browser: nothing you type is sent or saved. These are starting points to tailor, not legal advice. '
             f'Want them checked? <a href="{HUB}#review">Ask for a review</a>. Need policies for hiring, customer data, cash reporting or ADA access too? '
             'Build them in the free <a href="https://travisvought.com/compliance/builder/">Compliance School builder</a>.</p>', updated(nat, states),
@@ -697,7 +698,9 @@ def aov_page(nat):
     cite = Cites(nat, {s['id']: s for s in d['sources']})
     r = d['rule']
     reqs = ''.join(f'<li><span class="mi">{svg(q["icon"])}</span><span><strong>{esc(q["head"])}.</strong> {esc(q["plain"])} '
-                   f'<span class="muted">{esc(q["citation"])}</span>{cite(q["source_ids"])}</span></li>' for q in d['requirements'])
+                   f'<span class="muted">{esc(q["citation"])}</span>{cite(q["source_ids"])}'
+                   f'<span class="rq"><strong>Why it exists:</strong> {esc(q["why"])}</span>'
+                   f'<span class="rq"><strong>What you will be asked to show:</strong> {esc(q["checked"])}</span></span></li>' for q in d['requirements'])
     defs = ''.join(f'<li>{esc(x)}</li>' for x in d['definition'])
     checks = ''.join(f'<li><span class="mi">{svg("check")}</span><span>{esc(x)}</span></li>' for x in d['checklist'])
     fields = [('company', 'Business name', 'organization'), ('license', 'License number', 'off'),
@@ -713,7 +716,7 @@ def aov_page(nat):
         tiers.append(f'<div class="tier{" best" if o["id"] == "fitted" else ""}"><h3>{esc(o["name"])}</h3><p class="price">{esc(o["price"])}</p>'
                      f'<p class="muted">{esc(o["price_note"])}</p><ul>{items}</ul><a class="cta{" gold" if o["id"] == "fitted" else ""}" href="{esc(href)}" '
                      f'data-track="aov:{o["id"]}">{esc(o["cta"])}</a></div>')
-    css = CSS + ('.reqs,.checks{list-style:none;padding:0}.reqs li,.checks li{display:flex;gap:12px;align-items:flex-start;margin:10px 0}'
+    css = CSS + ('.rq{display:block;margin-top:4px}.reqs,.checks{list-style:none;padding:0}.reqs li,.checks li{display:flex;gap:12px;align-items:flex-start;margin:10px 0}'
                  '.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}'
                  '.tier{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card);display:flex;flex-direction:column}'
                  '.tier.best{border:2px solid var(--green2)}.tier .price{font-size:1.7rem;font-weight:800;margin:2px 0}.tier ul{padding-left:1.1em;flex:1}'
@@ -741,7 +744,7 @@ def aov_page(nat):
             f'<section aria-labelledby="chk-h"><h2 id="chk-h">{svg("calendar", 26)} Ready by {deadline}: a checklist</h2><ul class="checks">{checks}</ul></section>',
             f'<section id="policy" aria-labelledby="pol-h"><h2 id="pol-h">{svg("pen", 26)} The free policy: fill in and print</h2>'
             '<p>This is the full policy, written the way anti-bribery programs are built in banking and other regulated industries, and checked against the rule '
-            'and the Division’s guidance. Type your details and the policy below updates as you go. Blanks print as lines to fill in by hand.</p>'
+            f'and the Division’s guidance. {esc(d["approach"])} Type your details and the policy below updates as you go. Blanks print as lines to fill in by hand.</p>'
             '<p class="muted">Runs in your browser: nothing you type is sent or saved. A starting point, not legal advice.</p>'
             f'<form class="aov-form" id="aov-form"><div class="fgrid">{inputs}</div>'
             '<div class="btns"><button type="button" class="primary" id="aov-print">Print or save as PDF</button>'

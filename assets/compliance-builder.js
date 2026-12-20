@@ -110,7 +110,8 @@
       'They are not legal advice. Check ' + v.regulator + '’s current rules, and follow the stricter rule where this manual and the law differ.</em></p>' +
       '<h2 style="break-before:auto">Contents</h2><ol>' + pols.map(function (p) { return '<li>' + esc(p.name) + '</li>'; }).join('') + '</ol>';
     pols.forEach(function (p, i) {
-      html += '<h2>' + (i + 1) + '. ' + esc(p.name) + '</h2><p><strong>' + fill(p.summary, v) + '</strong></p>' + reqBox(p, st, t, v);
+      html += '<h2>' + (i + 1) + '. ' + esc(p.name) + '</h2><p><strong>' + fill(p.summary, v) + '</strong></p>' +
+        (p.risk ? '<div class="why"><p><strong>Why this policy exists:</strong> ' + fill(p.risk, v) + '</p>' + (p.tested ? '<p><strong>How it gets checked:</strong> ' + fill(p.tested, v) + '</p>' : '') + '</div>' : '') + reqBox(p, st, t, v);
       p.sections.forEach(function (s) { html += '<h3>' + fill(s.h, v) + '</h3>' + blocks(s.blocks, v); });
       if (size() === 'small' && p.small_operator) html += '<div class="small"><strong>For a small team:</strong> ' + fill(p.small_operator, v) + '</div>';
       if (p.records && p.records.length) html += '<h3>Records this policy creates</h3><ul>' + p.records.map(function (r) { return '<li>' + fill(r, v) + '</li>'; }).join('') + '</ul>';
@@ -133,7 +134,7 @@
   function docHtml() {
     return '<!doctype html><html><head><meta charset="utf-8"><title>Policies and procedures</title><style>body{font:12pt Calibri,Arial,sans-serif;color:#111}' +
       'table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4px;text-align:left;vertical-align:top}.req{background:#fff4dc;padding:6px}' +
-      '.small{background:#e6f0e9;padding:6px}h2{page-break-before:always}</style></head><body>' + out.innerHTML + '</body></html>';
+      '.small{background:#e6f0e9;padding:6px}.why{border-left:4px solid #1d4a37;background:#f2f6f3;padding:6px 12px}h2{page-break-before:always}</style></head><body>' + out.innerHTML + '</body></html>';
   }
   function fileBase() {
     var n = (document.getElementById('f-business').value || 'cannabis').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
