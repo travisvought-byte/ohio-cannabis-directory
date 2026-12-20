@@ -29,7 +29,7 @@ fieldset label.na{color:#666}fieldset input{margin-top:5px}button{cursor:pointer
 button.secondary{background:white;color:#a90000;border:2px solid #a90000}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 #builder-output{border:2px solid #a90000;padding:16px;background:white}#builder-output:focus{outline:3px solid #3367b1}
 .policy-doc{border-top:2px solid #ccc;margin-top:18px;padding-top:6px}.policy-doc:first-of-type{border-top:0}
-.doc-meta,.doc-note{color:#444;font-size:.92rem}.offers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.doc-meta,.doc-note{color:#444;font-size:.92rem}.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .offer{border:1px solid #ccc;padding:14px;border-radius:8px;background:#fffdf7}.offer .price{font-size:1.5rem;font-weight:700;color:#7a0000;margin:4px 0}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3367b1;outline-offset:2px}
 @media(max-width:700px){main{padding:16px}.grid,.offers{grid-template-columns:1fr}section{padding:12px}}
@@ -128,7 +128,9 @@ def main():
           'you adopt it.</p>' + form
         + '<p>Want full procedures instead of outlines, or another state? The Reefer&#39;s free builder writes complete policies for every license type in '
           '40 state programs, Ohio included: <a href="https://the-reefer.com/cannabis-compliance-templates.html?state=OH">the-reefer.com policy builder</a> · '
-          '<a href="https://the-reefer.com/ohio-cannabis-compliance.html">Ohio rules in plain words</a>.</p></section>'
+          '<a href="https://the-reefer.com/ohio-cannabis-compliance.html">Ohio rules in plain words</a>.</p>'
+          '<p><strong>Required from January 1, 2027:</strong> the anything-of-value rule, OAC 1301:18-9-07, in plain words with a checklist and the same full policy to fill in: '
+          '<a href="https://the-reefer.com/ohio-anything-of-value-policy.html">Ohio anything-of-value policy</a>.</p></section>'
         + '<section id="tailored" aria-labelledby="tailored-h"><h2 id="tailored-h">Policies fitted to your business</h2>'
           f'<p>If you would rather have policies written around your own licenses, people and systems, {E(tailored["by"])} does this. '
           f'{E(tailored["background"])}</p><div class="offers">' + offers + '</div>'

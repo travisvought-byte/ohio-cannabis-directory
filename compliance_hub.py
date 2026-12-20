@@ -134,6 +134,7 @@ HUB = 'cannabis-compliance.html'
 TEMPLATES = 'cannabis-compliance-templates.html'
 COMPARE = 'cannabis-compliance-compare.html'
 OHIO_PAGE = 'https://ohioweed.org/compliance.html'
+AOV_PAGE = 'ohio-anything-of-value-policy.html'
 ALLOWED_FILLS = {'business', 'owner', 'owner_title', 'license', 'address', 'state_name', 'regulator', 'track_system',
                  'effective', 'review_date', 'phone', 'email', 'retention', 'camera_days'}
 
@@ -342,6 +343,8 @@ def state_page(nat, d, states, hub):
             + f'</p><p class="muted">Researched {nat.long_date(d["as_of"])} from the sources listed at the bottom. Rules change: check the regulator’s current rules before you rely on any one answer.</p></div>',
             f'<a class="cta gold" href="{TEMPLATES}?state={code}">{svg("doc")}Build your written policies for {esc(name)}</a>'
             f'<a class="cta" href="#lawmakers">{svg("megaphone")}Tell lawmakers what to fix</a>']
+    if code == 'OH':
+        body.append(aov_callout(nat))
     jump = [('licenses', 'id', 'Licenses and fees'), ('rules', 'book', 'The rules, plain'), ('policies', 'doc', 'Written policies'),
             ('pain', 'alert', 'Where the rules pinch'), ('compare', 'compare', 'How it compares'), ('lawmakers', 'megaphone', 'Tell your lawmakers')]
     if small:
@@ -491,6 +494,14 @@ def review_box(nat, hub, short=False):
             f'<p class="muted">{esc(r["limits"])}</p><p><a href="{esc(mail)}">Ask Travis about a review</a></p></section>')
 
 
+def aov_callout(nat):
+    """The Ohio anything-of-value rule (OAC 1301:18-9-07, effective January 1, 2027) pointed to from the hub and the Ohio page."""
+    return (f'<aside class="offer" aria-labelledby="aov-h"><h2 id="aov-h">{svg("gift", 24)} Ohio: a written anything-of-value policy is required from January 1, 2027</h2>'
+            '<p>OAC 1301:18-9-07 bars gifts, rebates and perks that win or reward business with other licensees, and requires every Ohio licensee to keep '
+            'written policies and procedures to prove it. Get the rule in plain words, a checklist and a full policy to fill in free.</p>'
+            f'<p><a class="cta gold" href="{AOV_PAGE}">{svg("doc")}Get the free Ohio policy</a></p></aside>')
+
+
 def updated(nat, states):
     return f'<p class="muted">Updated {nat.long_date(max(d["as_of"] for d in states.values()))}.</p>'
 
@@ -514,7 +525,7 @@ def hub_page(nat, states, hub):
             'in everyday words with yes and no answers.</p><a class="cta" href="#states">Pick your state</a></li>'
             f'<li><span class="mi">{svg("megaphone")}</span><h2>Change a rule that doesn’t work</h2><p>See how your state stacks up, what other states do differently, '
             'and write your lawmakers with changes that already work somewhere else.</p>'
-            f'<a class="cta" href="{COMPARE}">Compare the states</a></li></ul>']
+            f'<a class="cta" href="{COMPARE}">Compare the states</a></li></ul>', aov_callout(nat)]
     body.append('<section id="states" aria-labelledby="st-h"><h2 id="st-h">' + svg('pin', 26) + ' Pick your state</h2>')
     for prog, label in groups:
         items = [d for d in states.values() if d['program'] == prog]
@@ -677,6 +688,88 @@ def templates_page(nat, states, hub):
                      ld=[nat.breadcrumbs([('Home', ''), ('Cannabis business compliance', HUB)], TEMPLATES, 'Policy builder')])
 
 
+def aov_page(nat):
+    """Ohio's anything-of-value policy, required by OAC 1301:18-9-07 from January 1, 2027 (owner direction, December 20, 2026)."""
+    from urllib.parse import quote
+    esc = nat.esc
+    d = json.loads((DATA / 'ohio-aov.json').read_text(encoding='utf-8'))
+    tpl = json.loads((ROOT / 'data/anything-of-value-template.json').read_text(encoding='utf-8'))
+    cite = Cites(nat, {s['id']: s for s in d['sources']})
+    r = d['rule']
+    reqs = ''.join(f'<li><span class="mi">{svg(q["icon"])}</span><span><strong>{esc(q["head"])}.</strong> {esc(q["plain"])} '
+                   f'<span class="muted">{esc(q["citation"])}</span>{cite(q["source_ids"])}</span></li>' for q in d['requirements'])
+    defs = ''.join(f'<li>{esc(x)}</li>' for x in d['definition'])
+    checks = ''.join(f'<li><span class="mi">{svg("check")}</span><span>{esc(x)}</span></li>' for x in d['checklist'])
+    fields = [('company', 'Business name', 'organization'), ('license', 'License number', 'off'),
+              ('officer', 'Compliance officer (name and title)', 'off'), ('approver', 'Who approves price and discount changes', 'off'),
+              ('report_to', 'Who gets the quarterly findings (owners, board)', 'off'), ('alternate', 'Second person to report concerns to', 'off'),
+              ('effective', 'Date you adopt it', 'off'), ('log_days', 'Business days to log a gift (default 5)', 'off'),
+              ('train_days', 'Days after hire to train (default 30)', 'off')]
+    inputs = ''.join(f'<div><label for="aov-{k}">{label}</label><input type="text" id="aov-{k}" data-fill="{k}" autocomplete="{ac}"></div>' for k, label, ac in fields)
+    tiers = []
+    for o in d['offers']:
+        items = ''.join(f'<li>{esc(i)}</li>' for i in o['items'])
+        href = o.get('href') or f'mailto:{d["contact"]}?subject=' + quote(o['subject'])
+        tiers.append(f'<div class="tier{" best" if o["id"] == "fitted" else ""}"><h3>{esc(o["name"])}</h3><p class="price">{esc(o["price"])}</p>'
+                     f'<p class="muted">{esc(o["price_note"])}</p><ul>{items}</ul><a class="cta{" gold" if o["id"] == "fitted" else ""}" href="{esc(href)}" '
+                     f'data-track="aov:{o["id"]}">{esc(o["cta"])}</a></div>')
+    css = CSS + ('.reqs,.checks{list-style:none;padding:0}.reqs li,.checks li{display:flex;gap:12px;align-items:flex-start;margin:10px 0}'
+                 '.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}'
+                 '.tier{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card);display:flex;flex-direction:column}'
+                 '.tier.best{border:2px solid var(--green2)}.tier .price{font-size:1.7rem;font-weight:800;margin:2px 0}.tier ul{padding-left:1.1em;flex:1}'
+                 '.aov-form{border:1px solid var(--line);border-radius:14px;padding:10px 16px 14px;background:var(--card)}'
+                 '.aov-form input{font:inherit;width:100%;padding:8px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}'
+                 '.aov-form label{font-weight:650}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 16px}'
+                 '#aov-out{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px 28px;margin:16px 0;max-height:70vh;overflow:auto}'
+                 '#aov-out h1{font-size:1.6rem}#aov-out h2{border-top:3px solid #1d4a37;padding-top:8px;margin-top:1.6em;font-size:1.25rem}'
+                 '#aov-out .tw{overflow-x:auto}#aov-out table{border-collapse:collapse;width:100%;margin:8px 0}#aov-out th,#aov-out td{border:1px solid #999;padding:6px;text-align:left;vertical-align:top}'
+                 '#aov-out a{color:#1d5c7a}#aov-out .meta,#aov-out .note{color:#333}'
+                 '@media print{body *{visibility:hidden}#aov-out,#aov-out *{visibility:visible}#aov-out{position:absolute;left:0;top:0;border:0;padding:0;max-height:none;overflow:visible}}')
+    deadline = nat.long_date(d['deadline'])
+    body = [f'<p class="crumbs"><a href="index.html">Home</a> › <a href="{HUB}">Cannabis business compliance</a> › '
+            f'<a href="{state_page_name(nat, "Ohio")}">Ohio</a> › Anything-of-value policy</p>',
+            '<h1>Ohio anything-of-value policy, required January 1, 2027</h1>',
+            nat.for_you('Hold an Ohio cannabis license? From January 1, 2027 you need a written policy on gifts, discounts and other things of value you '
+                        'give to, take from or trade with other licensees. Here is what the rule says, a checklist, and a full policy you can fill in and print free.'),
+            f'<div class="ch-hero"><p class="big">{esc(r["citation"])}, “{esc(r["title"])},” takes effect {deadline}, and the Division of Cannabis Control '
+            f'says it will enforce it from that date. It carries out {esc(r["statute"])}.{cite(r["source_ids"] + ["oh-dcc-aov-page", "oh-orc-3796-03"])}</p>'
+            f'<p class="muted">We read the final rule and the Division’s guidance on {nat.long_date(d["as_of"])}. Updated {nat.long_date(d["as_of"])}.</p></div>',
+            f'<a class="cta gold" href="#policy">{svg("doc")}Fill in the free policy</a><a class="cta" href="#options">{svg("check")}Have it fitted to your license</a>',
+            f'<section aria-labelledby="req-h"><h2 id="req-h">{svg("book", 26)} What the rule requires</h2><ul class="reqs">{reqs}</ul></section>',
+            f'<section aria-labelledby="def-h"><h2 id="def-h">{svg("gift", 26)} What counts as anything of value</h2><ul>{defs}</ul>'
+            f'<p>{esc(d["definition_note"])}{cite(d["definition_source_ids"])}</p></section>',
+            f'<section aria-labelledby="chk-h"><h2 id="chk-h">{svg("calendar", 26)} Ready by {deadline}: a checklist</h2><ul class="checks">{checks}</ul></section>',
+            f'<section id="policy" aria-labelledby="pol-h"><h2 id="pol-h">{svg("pen", 26)} The free policy: fill in and print</h2>'
+            '<p>This is the full policy, written the way anti-bribery programs are built in banking and other regulated industries, and checked against the rule '
+            'and the Division’s guidance. Type your details and the policy below updates as you go. Blanks print as lines to fill in by hand.</p>'
+            '<p class="muted">Runs in your browser: nothing you type is sent or saved. A starting point, not legal advice.</p>'
+            f'<form class="aov-form" id="aov-form"><div class="fgrid">{inputs}</div>'
+            '<div class="btns"><button type="button" class="primary" id="aov-print">Print or save as PDF</button>'
+            '<button type="button" id="aov-word">Download for Word</button></div><p id="aov-status" role="status" aria-live="polite"></p></form>'
+            '<div id="aov-out" tabindex="0" role="region" aria-label="Your anything-of-value policy"></div>'
+            f'<p>Need Ohio’s other written policies too, such as security, inventory and waste? Build them free with the '
+            f'<a href="{OHIO_PAGE}">OhioWeed policy builder</a> or the <a href="{TEMPLATES}?state=OH">policy builder here</a>.</p></section>',
+            f'<section id="options" aria-labelledby="opt-h"><h2 id="opt-h">{svg("dollar", 26)} Use it free, or have it fitted</h2>'
+            f'<p>The free version is complete and yours to use. If you would rather have it written around your business, {esc(d["by"])} will do it. '
+            f'{esc(d["background"])}</p><div class="tiers">{"".join(tiers)}</div>'
+            f'<p class="muted">{esc(d["billing"])} {esc(d["fine_print"])}</p></section>',
+            give_box(nat),
+            cite.render(),
+            '<section aria-labelledby="faq-h"><h2 id="faq-h">' + svg('question', 26) + ' Questions</h2>'
+            '<h3>Does this cover gifts inside my own company?</h3><p>The rule is about other licensees. The Division’s guidance allows incentives within one commonly owned '
+            'group of licensees, paid to your own staff for selling your own products, but never free cannabis. The policy covers this in section 4.</p>'
+            '<h3>Is the $100 a year per person or per company?</h3><p>The guidance gives $100 or more in a calendar year without saying which. The policy counts both and '
+            'uses the lower, until the Division says otherwise. Questions about the rule go to the Division’s Cannabis Service Center.</p>'
+            '<h3>Can I copy this for my association or my clients?</h3><p>Yes. It’s free under CC BY 4.0; credit The Reefer.</p></section>',
+            f'<script type="application/json" id="aov-data">{_json_script({"title": tpl["title"], "legal_basis": tpl["legal_basis"], "blocks": tpl["blocks"]})}</script>'
+            '<script src="../assets/aov-policy.js" defer></script>']
+    return nat.shell('Ohio anything-of-value policy, free (required January 1, 2027)',
+                     'Ohio cannabis licensees need a written anything-of-value policy under OAC 1301:18-9-07 from January 1, 2027. '
+                     'What the rule requires, a checklist, and a full policy to fill in and print free.',
+                     ''.join(body), AOV_PAGE, 'Ohio anything-of-value policy', css=css,
+                     ld=[nat.breadcrumbs([('Home', ''), ('Cannabis business compliance', HUB), ('Ohio', state_page_name(nat, 'Ohio'))], AOV_PAGE, 'Anything-of-value policy')])
+
+
 def pages(nat):
     states, hub = load_states(), load_hub()
     pols, _ = load_templates()
@@ -688,7 +781,7 @@ def pages(nat):
     problems = [e for code in states for e in check_state(DATA / 'states' / f'{code}.json')]
     if problems:
         raise SystemExit('compliance data problems:\n' + '\n'.join(problems))
-    out = {HUB: hub_page(nat, states, hub), COMPARE: compare_page(nat, states, hub), TEMPLATES: templates_page(nat, states, hub)}
+    out = {HUB: hub_page(nat, states, hub), COMPARE: compare_page(nat, states, hub), TEMPLATES: templates_page(nat, states, hub), AOV_PAGE: aov_page(nat)}
     for d in states.values():
         out[state_page_name(nat, d['name'])] = state_page(nat, d, states, hub)
     return out

@@ -20,5 +20,5 @@ box('operations').checked=true;d.getElementById('builder-form').dispatchEvent(ne
 assert.equal(out.querySelectorAll('.policy-doc').length,2);assert(out.textContent.includes('OAC 1301:18-5-03'));
 assert.match(d.getElementById('builder-status').textContent,/2 drafts are ready/);
 assert.equal(sent,0);assert.equal(w.localStorage.length,0);
-assert(d.querySelector('#tailored').textContent.includes('$450'));assert(d.querySelector('#tailored').textContent.includes('From $2,500'));
+assert(d.querySelector('#tailored').textContent.includes('$100'));assert(d.querySelector('#tailored').textContent.includes('$1,500'));
 console.log('PASS: policy builder follows license type, fills and escapes details, drafts stay in the browser; tailored prices shown.');
