@@ -35,7 +35,7 @@
       "application_fee": "$1,000",
       "source_ids": [
         "ny-ocm-au-regs",
-        "ny-120-4",
+        "ny-ocm-120-4",
         "ny-123-3"
       ]
     },
@@ -1361,7 +1361,7 @@
       "display": "$1,000 plus $150 per 500 sq ft (Tier 1 outdoor, up to 5,000 sq ft), per license term",
       "usd": 1000,
       "source_ids": [
-        "ny-120-4"
+        "ny-ocm-120-4"
       ]
     },
     "application_fee": {
@@ -1476,14 +1476,6 @@
       "title": "Adopted adult-use regulations, 9 NYCRR Parts 118-125 and 131 (Part 120 fees read)",
       "url": "https://cannabis.ny.gov/adopted-au-regulations",
       "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "ny-120-4",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute",
-      "title": "9 NYCRR § 120.4, Fees",
-      "url": "https://www.law.cornell.edu/regulations/new-york/9-NYCRR-120.4",
-      "retrieved_on": "2026-10-16"
     },
     {
       "id": "ny-121-1",
@@ -1828,6 +1820,14 @@
       "title": "9 NYCRR § 129.3, Adult-use marketing and advertising prohibitions (March 22, 2023 version)",
       "url": "https://www.law.cornell.edu/regulations/new-york/9-NYCRR-129.3",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ny-ocm-120-4",
+      "kind": "statute",
+      "publisher": "New York Office of Cannabis Management",
+      "title": "9 NYCRR § 120.4, Fees (OCM adopted adult-use regulations, Parts 118-125 and 131, posted December 2025)",
+      "url": "https://cannabis.ny.gov/system/files/documents/2025/12/exprs-trms-adopt-au-regs-25-8-4.pdf",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -1835,6 +1835,26 @@
       "url": "https://cannabis.ny.gov/adopted-au-regulations",
       "on": "2026-12-18",
       "result": "Read only through 9 NYCRR § 120.9; page text cut off by the reader. Parts 121-125 read on Cornell LII copies instead."
+    },
+    {
+      "url": "https://cannabis.ny.gov/regulations",
+      "on": "2026-12-21",
+      "result": "curl blocked by this session's network proxy (403 from proxy); not read"
+    },
+    {
+      "url": "https://govt.westlaw.com/nycrr/",
+      "on": "2026-12-21",
+      "result": "curl blocked by this session's network proxy (403 from proxy); official NYCRR not read"
+    },
+    {
+      "url": "https://cannabis.ny.gov/system/files/documents/2025/12/exprs-trms-adopt-au-regs-25-8-4.pdf",
+      "on": "2026-12-21",
+      "result": "347-page PDF; text extraction stops at 120,000 characters (about § 120.9), so Parts 121, 123, 124, 125 could not be read. Browser PDF viewer tried; the shared project browser window was taken over by another session, so abandoned."
+    },
+    {
+      "url": "https://cannabis.ny.gov/proposed-revised-rulemaking-and-regulatory-history-all",
+      "on": "2026-12-21",
+      "result": "read; lists no adopted entry or consolidated text for Parts 118-125"
     }
   ],
   "gaps": [
