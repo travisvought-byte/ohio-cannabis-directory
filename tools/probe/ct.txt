@@ -1,7 +1,10 @@
-# ct r10: data download: which years the CSVs cover, and vote-related rows in bill history
+# ct r11: floor actions in bill_history.csv (do they carry vote numbers?), and the data folder's other files
 #env CAFILE=tools/probe/ct-godaddy-dv-r1v1-chain.pem
-#env GREP=(?i)vote|"2021"|"2019"
-#env GREPB=150
-#env GREPN=400
-#env GREPMAX=15
+#env GREP=(?i)"[^"]*(passed|adopted|roll|vote:)[^"]*","2026-0[45]
+#env GREPB=120
+#env GREPN=250
+#env GREPMAX=8
 https://www.cga.ct.gov/ftp/pub/data/bill_history.csv
+https://www.cga.ct.gov/ftp/pub/data/
+https://www.cga.ct.gov/ftp/pub/
+https://www.cga.ct.gov/asp/CGABillInfo/CGABillInfoRequest.asp
