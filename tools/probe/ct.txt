@@ -1,10 +1,8 @@
-# ct r11: floor actions in bill_history.csv (do they carry vote numbers?), and the data folder's other files
+# ct r12: passage rows in bill_history.csv and cannabis bills in bill_info.csv (2026)
 #env CAFILE=tools/probe/ct-godaddy-dv-r1v1-chain.pem
-#env GREP=(?i)"[^"]*(passed|adopted|roll|vote:)[^"]*","2026-0[45]
-#env GREPB=120
-#env GREPN=250
-#env GREPMAX=8
+#env GREP=(?i)"[^"]*PASS[^"]*"|cannabis
+#env GREPB=60
+#env GREPN=200
+#env GREPMAX=10
 https://www.cga.ct.gov/ftp/pub/data/bill_history.csv
-https://www.cga.ct.gov/ftp/pub/data/
-https://www.cga.ct.gov/ftp/pub/
-https://www.cga.ct.gov/asp/CGABillInfo/CGABillInfoRequest.asp
+https://www.cga.ct.gov/ftp/pub/data/bill_info.csv
