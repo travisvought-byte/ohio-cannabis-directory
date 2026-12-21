@@ -2,17 +2,21 @@ name: Temporary page check (work branch)
 on:
   push:
     branches: [claude/project-thread-z5pp76]
-    paths: ['tools/debug_urls.txt', 'tools/debug_fetch.py', '.github/workflows/debug-fetch.yml']
+    paths: ['tools/debug_urls.txt', 'tools/debug_fetch.py', 'tools/probe/**', '.github/workflows/debug-fetch.yml']
 permissions:
   contents: read
 jobs:
   look:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
-      - run: python -m tools.debug_fetch
-        env: {HEAD: '1500'}
+      - name: Check the pages listed in the files this push changed
+        run: |
+          files=$(git diff --name-only HEAD~1 HEAD -- tools/probe | grep '\.txt$' || true)
+          [ -n "$files" ] || files=tools/debug_urls.txt
+          for f in $files; do [ -f "$f" ] && { echo "==== FILE $f"; python -m tools.debug_fetch "$f"; }; done

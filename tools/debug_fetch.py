@@ -1,10 +1,16 @@
 """Temporary: print what a few public legislature pages return, to plan pullers. Raw pages stay in the job log only."""
-import os, re, subprocess, tempfile
+import os, re, subprocess, sys, tempfile
 from pipeline.votes_common import Fetcher
+
+URLS = sys.argv[1] if len(sys.argv) > 1 else 'tools/debug_urls.txt'
+for line in open(URLS):  # lines "#env KEY=VALUE" set options for this file
+    if line.startswith('#env '):
+        k, _, v = line[5:].rstrip('\n').partition('=')
+        os.environ[k.strip()] = v
 
 f = Fetcher(delay=2)
 HEAD = int(os.environ.get('HEAD', '1500'))
-for line in open('tools/debug_urls.txt'):
+for line in open(URLS):
     url = line.strip()
     if not url or url.startswith('#'):
         continue
