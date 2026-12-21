@@ -1,9 +1,9 @@
-# ga r8
-#env GREP=(?i)cannabi|marijuana|\bTHC\b|\bhemp\b|cannabidiol|\bCBD\b
+# ga r9
+#env GREP=<a:Legislation>(HB 1322|SB 494|HB 1286|HB 196|SB 22|HB 1464|SB 350|HB 1390|HB 797|SB 495)<|GetLegislationDetailResult
 #env GREPMAX=60
-#env GREPB=350
-#env GREPN=500
-SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationForSession <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationForSession xmlns="http://www.legis.ga.gov/2009/01/01/services/"><SessionId>1031</SessionId></GetLegislationForSession></s:Body></s:Envelope>
+#env GREPB=600
+#env GREPN=7000
 SOAP http://webservices.legis.ga.gov/Votes/Service.svc http://www.legis.ga.gov/2009/01/01/services/VoteFinder/GetVotes <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetVotes xmlns="http://www.legis.ga.gov/2009/01/01/services/"><Branch>House</Branch><SessionId>1031</SessionId></GetVotes></s:Body></s:Envelope>
 SOAP http://webservices.legis.ga.gov/Votes/Service.svc http://www.legis.ga.gov/2009/01/01/services/VoteFinder/GetVotes <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetVotes xmlns="http://www.legis.ga.gov/2009/01/01/services/"><Branch>Senate</Branch><SessionId>1031</SessionId></GetVotes></s:Body></s:Envelope>
-SOAP http://webservices.legis.ga.gov/Votes/Service.svc http://www.legis.ga.gov/2009/01/01/services/VoteFinder/GetVotes <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetVotes xmlns="http://www.legis.ga.gov/2009/01/01/services/"><Branch>House</Branch><SessionId>25</SessionId></GetVotes></s:Body></s:Envelope>
+SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationDetail <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationDetail xmlns="http://www.legis.ga.gov/2009/01/01/services/"><LegislationId>63654</LegislationId></GetLegislationDetail></s:Body></s:Envelope>
+SOAP http://webservices.legis.ga.gov/Votes/Service.svc http://www.legis.ga.gov/2009/01/01/services/VoteFinder/GetVotesForLegislation <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetVotesForLegislation xmlns="http://www.legis.ga.gov/2009/01/01/services/"><LegislationId>63654</LegislationId></GetVotesForLegislation></s:Body></s:Envelope>
