@@ -1,8 +1,6 @@
-# wy r7
-#env GREP="billNum": "HB0099"|"specialSessionValue": [^n]
-#env GREPMAX=2
-#env GREPB=1500
-#env GREPN=2500
-https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202019&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
-https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202021&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
-https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202020&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
+# wy r8
+#env GREP=LsoService[^"'`]{0,80}|api/[A-Za-z]+/[A-Za-z/]{0,60}
+#env GREPMAX=80
+#env GREPB=40
+#env GREPN=120
+https://wyoleg.gov/main-EGTBFJ5K.js
