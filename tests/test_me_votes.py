@@ -261,5 +261,23 @@ class TestRun(unittest.TestCase):
             self.assertEqual(r.lost_bills(path), {'ME|130th Legislature (2021-2022)|LD 830'})
 
 
+class TestRecordExcusedUnlisted(unittest.TestCase):
+    """The House Record of June 7, 2017 (roll call 261) prints "Yes, 147; No, 0; Absent, 3; Excused, 1." with no
+    EXCUSED list. Column text shortened to three yeas here; the vote is kept, the excused member counted, not named."""
+
+    def test_kept_with_excused_counted(self):
+        text = ('ROLL CALL NO. 261\n    YEA - Ackley, Alley, Madam Speaker.\n    NAY - NONE.\n'
+                '    ABSENT - Bates, Grignon, McLean.\n    Yes, 3; No, 0; Absent, 3; Excused, 1.\n')
+        roll, problem = me.record_rolls(text)[261]
+        self.assertIsNone(problem)
+        self.assertEqual(roll['tally'], {'yes': 3, 'no': 0, 'absent': 3, 'excused': 1})
+        self.assertEqual(len(roll['votes']), 6)
+
+    def test_listed_excused_must_still_match(self):
+        text = ('ROLL CALL NO. 262\n    YEA - Ackley, Alley.\n    NAY - NONE.\n    ABSENT - Bates.\n'
+                '    EXCUSED - NONE.\n    Yes, 2; No, 0; Absent, 1; Excused, 1.\n')
+        self.assertIsNotNone(me.record_rolls(text)[262][1])
+
+
 if __name__ == '__main__':
     unittest.main()

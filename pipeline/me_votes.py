@@ -295,6 +295,8 @@ def record_rolls(text):
                     problem = problem or f'unreadable name {x!r} in {label}'
         tally = {'yes': int(t[1]), 'no': int(t[2]), 'absent': int(t[3]), 'excused': int(t[4])}
         for label, key in (('YEA', 'yes'), ('NAY', 'no'), ('ABSENT', 'absent'), ('EXCUSED', 'excused')):
+            if label == 'EXCUSED' and label not in lists and tally[key] and not problem:
+                continue  # the Record counts excused members without listing them: kept, counted but not named
             if len(lists.get(label, [])) != tally[key]:
                 problem = problem or f'{label}: printed {tally[key]}, read {len(lists.get(label, []))}'
         if problem:
@@ -753,7 +755,8 @@ SOURCE = {'name': 'Maine House roll call index, roll call sheets and Journal and
                   '(one PDF per vote); for the 128th to 130th Legislatures, from the House’s daily Journal and '
                   'Legislative Record and the Senate’s daily Senate Record. These print surnames (House sheets add '
                   'initials, the House record an initial where two members share a surname), so party and district are '
-                  'blank here.'}
+                  'blank here. Where the House record counts excused members without listing them, the vote is kept '
+                  'with the excused members counted but not named.'}
 RULES = {'vote_codes': 'House sheets: Y → Yea, N → Nay, X → Not voting, E → Excused. House record: YEA → Yea, NAY → Nay, '
                        'ABSENT → Absent, EXCUSED → Excused. Senate sheets: a mark under Yea, Nay, Abs or Exc → Yea, Nay, '
                        'Absent, Excused. Senate Record: YEAS, NAYS, ABSENT, EXCUSED → Yea, Nay, Absent, Excused.',
