@@ -1,10 +1,9 @@
-# il r35: raw fixtures: floor vote PDFs (pdftotext -layout) and the SB 42 vote history page
+# il r36: raw fixtures: bill-range links on /Legislation, rows of the SB 1-100 list, General Assembly options
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env RAW=ilga
-#env RAWAT=id="content"
-#env RAWN=9000
-https://www.ilga.gov/Documents/legislation/votehistory/104/senate/10400SB0042_04102025_040000T.pdf
-https://www.ilga.gov/Documents/legislation/votehistory/104/house/10400HB0022_04092025_023000T.pdf
-https://www.ilga.gov/Documents/legislation/votehistory/104/house/10400HB0022sam001_05312025_010000C.pdf
-https://www.ilga.gov/Documents/legislation/votehistory/104/senate/10400HB0022_05292025_001000T.pdf
-https://www.ilga.gov/Legislation/BillStatus/VoteHistory?GAID=18&DocNum=42&DocTypeID=SB&LegId=157147&SessionID=114
+#env GREP=RegularSession/(HB|SB)\?num1=0001&|DocNum=41&amp;GAID|House Bills - 1|Senate Bills - 1|id="selectPreviousGA"|<h2>\s*Bills and Resolutions
+#env GREPB=0
+#env GREPN=1900
+#env GREPMAX=3
+https://www.ilga.gov/Legislation
+https://www.ilga.gov/Legislation/RegularSession/SB?num1=0001&num2=0100&DocTypeID=SB&GaId=18&SessionId=114
+https://www.ilga.gov/ga
