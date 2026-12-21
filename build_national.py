@@ -2466,6 +2466,7 @@ def main(out_dir=None):
         (out_dir / name).write_text(text, encoding='utf-8')
     import licensee_pages
     licensee_pages.write_finder_data()
+    licensee_pages.write_store_css()  # the shared stylesheet the dispensary pages link (December 21, 2026)
     print(f'Built national/: {len(built)} pages (home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, hemp science and research, guides for veterans, gun owners, parents and cannabis workers buying a home, hash myths, Weed Santa, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub, law comparisons, 51 states, world section)')
 
 

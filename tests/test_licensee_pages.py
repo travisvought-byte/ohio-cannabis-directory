@@ -64,5 +64,66 @@ class Pages(unittest.TestCase):
         self.assertNotIn('Heart of It All', text)
 
 
+class StorePages(unittest.TestCase):
+    """One page per dispensary the state lists at a street address (December 21, 2026)."""
+
+    def test_every_listed_dispensary_has_one_page(self):
+        names = lp.store_names()
+        for code, led in LEDGERS.items():
+            want = {r['id'] for r in led['records'] if lp.is_store(code, r)}
+            self.assertEqual(want, {i for i in names if i in {r['id'] for r in led['records']}}, code)
+        self.assertEqual(len(set(names.values())), len(names))
+        for page in names.values():
+            self.assertIn(page, PAGES)
+
+    def test_a_store_page_shows_its_record_and_source(self):
+        names = lp.store_names()
+        for code, led in LEDGERS.items():
+            for r in led['records']:
+                page = names.get(r['id'])
+                if not page:
+                    continue
+                text = PAGES[page]
+                self.assertIn(lp.nat.esc(r['street']), text, page)
+                if r.get('license_number'):
+                    self.assertIn(lp.nat.esc(r['license_number']), text, page)
+                if r.get('phone'):
+                    self.assertIn('href="tel:', text, page)
+                self.assertIn('https://www.google.com/maps/search/?api=1&amp;query=', text, page)
+                self.assertIn('id="sources"', text, page)
+                self.assertRegex(text, r'retrieved [A-Z][a-z]+ \d{1,2}, \d{4}', page)
+                self.assertIn(f'href="{lp.STORE_CSS_HREF}"', text, page)
+                self.assertNotIn('<style>' + lp.nat.CSS, text, page)
+                self.assertIn('ninas-map.com', text, page)
+                self.assertIn('the-reefer', text.lower(), page)
+
+    def test_county_tables_link_each_store_page(self):
+        names = lp.store_names()
+        linked = set()
+        for name, text in PAGES.items():
+            if name.endswith('-cannabis-licenses.html'):
+                linked.update(re.findall(r'<th scope="row"><a href="([^"]+-dispensary-[^"]+\.html)">', text))
+        self.assertEqual(linked, set(names.values()))
+
+    def test_structured_data_only_says_what_the_record_says(self):
+        prev = lp.nat.ORIGIN
+        lp.nat.ORIGIN = 'https://the-reefer.com'
+        try:
+            names = lp.store_names()
+            for code, led in LEDGERS.items():
+                stores = [r for r in led['records'] if r['id'] in names]
+                for r in stores[:40]:
+                    ld = lp.store_ld(code, r, names[r['id']], r.get('website'))
+                    self.assertEqual(ld['@type'], 'Store')
+                    self.assertTrue(ld['address']['streetAddress'].startswith(r['street']), r['id'])
+                    self.assertEqual('geo' in ld, lp.real_point(r), r['id'])
+                    self.assertEqual(ld.get('sameAs'), [r['website']] if r.get('website') else None)
+        finally:
+            lp.nat.ORIGIN = prev
+
+    def test_shared_stylesheet_is_current(self):
+        self.assertEqual(lp.STORE_CSS_FILE.read_text(encoding='utf-8'), lp.nat.CSS, 'run python build_national.py')
+
+
 if __name__ == '__main__':
     unittest.main()
