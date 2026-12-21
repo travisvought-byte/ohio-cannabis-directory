@@ -1,12 +1,6 @@
-# vt r6
-#env RAW=load|docs/api
-#env RAWAT=H.0511"|<body
-#env RAWN=9000
-#env HEAD=2500
-#env START=Search House Calendars
-#env HREF_RE=(?i)search|api|journal/
-https://legislature.vermont.gov/docs/api/v1/index.html
-https://legislature.vermont.gov/bill/loadBillsPassed/2018/house
-https://legislature.vermont.gov/bill/loadBillsPassed/2018/senate
-https://legislature.vermont.gov/bill/loadBillsPassed/2018/both
+# vt r7
+#env GREP=ajax|"url"|action="[^"]*"|<select name|<input[^>]*name="(?!SecurityID)|\$\.(post|get)\(
+#env GREPMAX=40
+#env GREPB=120
+#env GREPN=600
 https://legislature.vermont.gov/house/search/2018
