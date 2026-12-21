@@ -522,8 +522,8 @@ def officers_for(name, state, cache):
                 entry.update(got, source=filing.get('_zip') or IRS.zip_url(filing), object_id=filing['OBJECT_ID'], tax_period=filing.get('TAX_PERIOD', ''),
                              read_on=TODAY, result=f"{len(got['people'])} people listed")
                 entry.pop('tried_on', None)
-    except (RuntimeError, ValueError, ET.ParseError) as e:
-        entry['result'] = f'failed: {e}'
+    except Exception as e:  # noqa: BLE001  one organization's lookup (a bad zip, a timeout) never stops the run
+        entry['result'] = f'failed: {type(e).__name__}: {e}'[:300]
     cache[key] = entry
     return entry
 
@@ -550,6 +550,7 @@ def run(codes, officer_limit=600):
                 old['last_attempts'] = attempts
                 path.write_text(json.dumps(old, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
             log['states'][code] = {'result': 'kept previous data' if old else 'no data', 'attempts': attempts}
+            print(code, log['states'][code]['result'], json.dumps(attempts[-3:])[:600], flush=True)
             continue
         cache = {o['state'] + '|' + norm_name(o['searched']): o for o in old.get('organizations', {}).values()
                  if o.get('read_on') and o['read_on'] > (dt.date.today() - dt.timedelta(days=90)).isoformat()}
@@ -572,6 +573,7 @@ def run(codes, officer_limit=600):
             tally[r] = tally.get(r, 0) + 1
         log['states'][code] = {'positions': len(positions), 'organizations_looked_up': len(orgs),
                                'with_officers': sum(1 for o in orgs.values() if o.get('people')), 'lookup_results': tally}
+        print(code, json.dumps(log['states'][code]), flush=True)
     (OUT / '_run-log.json').write_text(json.dumps(log, indent=1), encoding='utf-8')
     print(json.dumps(log, indent=1)[:4000])
     return 0
