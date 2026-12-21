@@ -1,6 +1,5 @@
-# il r1: identify the TLS issuer of the legislature hosts from Certificate Transparency
-#env HEAD=5000
-https://crt.sh/?q=www.ilga.gov&output=json&exclude=expired
-https://crt.sh/?q=www.cga.ct.gov&output=json&exclude=expired
-https://www.ilga.gov/robots.txt
-https://www.cga.ct.gov/robots.txt
+# il r2: identify the TLS issuer of the legislature hosts from Certificate Transparency (diagnosis only)
+#env HEAD=6000
+https://api.certspotter.com/v1/issuances?domain=www.ilga.gov&expand=dns_names&expand=issuer&expand=cert
+https://api.certspotter.com/v1/issuances?domain=www.cga.ct.gov&expand=dns_names&expand=issuer&expand=cert
+https://transparencyreport.google.com/transparencyreport/api/v3/httpsreport/ct/certsearch?include_subdomains=false&domain=www.ilga.gov
