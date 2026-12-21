@@ -1,7 +1,9 @@
-# il r11: ftp.ilga.gov folders (BillStatus, HB, votes)
+# il r12: bill status XML/HTML for HB 1438 (101st GA, Cannabis Regulation and Tax Act)
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env HEAD=3000
-#env HREF_RE=.
-https://ftp.ilga.gov/legislation/104/BillStatus/
-https://ftp.ilga.gov/legislation/104/HB/
-https://ftp.ilga.gov/legislation/103/
+#env RAW=BillStatus/XML
+#env RAWAT=<
+#env RAWN=12000
+#env HEAD=6000
+#env HREF_RE=(?i)vote|pdf
+https://ftp.ilga.gov/legislation/101/BillStatus/XML/10100HB1438.xml
+https://ftp.ilga.gov/legislation/101/BillStatus/HTML/10100HB1438.html

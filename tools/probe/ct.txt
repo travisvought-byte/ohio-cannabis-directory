@@ -1,6 +1,6 @@
-# ct r5: which certificates (incl. wildcards) cover www.cga.ct.gov (diagnosis only)
-#env GREP="dns_names"
-#env GREPB=200
-#env GREPN=900
-#env GREPMAX=40
-https://api.certspotter.com/v1/issuances?domain=cga.ct.gov&include_subdomains=true&match_wildcards=true&expand=dns_names&expand=issuer
+# ct r6: Go Daddy Secure Certificate Authority - G2 from GoDaddy's official repository (PEM)
+#env GREP=-----BEGIN CERTIFICATE-----
+#env GREPB=0
+#env GREPN=2600
+#env GREPMAX=3
+https://certs.godaddy.com/repository/gdig2.crt.pem
