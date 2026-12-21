@@ -1,6 +1,7 @@
-# il r18: a bill status page's links (104th GA SB 1)
+# il r19: GA selector values on the home page; vote history of HB 1438-style older bill; 104th cannabis-titled SB list
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env HEAD=300
-#env HREF_RE=(?i)vote|pdf|BillStatus/|Documents
-https://www.ilga.gov/Legislation/BillStatus?DocNum=1&GAID=18&DocTypeID=SB&LegId=157091&SessionID=114
-https://www.ilga.gov/Legislation/BillStatus/VoteHistory?DocNum=1&GAID=18&DocTypeID=SB&LegId=157091&SessionID=114
+#env GREP=(?i)<option[^>]*value="?\d|GaId=1[0-7]|SessionId=1[01]\d
+#env GREPB=40
+#env GREPN=200
+#env GREPMAX=40
+https://www.ilga.gov/
