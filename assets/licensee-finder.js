@@ -45,7 +45,8 @@
         if (o.phone) links.push('<a href="tel:' + esc(o.phone.replace(/[^0-9+]/g, '')) + '">' + esc(o.phone) + '</a>');
         if (o.website) links.push('<a href="' + esc(o.website) + '" target="_blank" rel="noopener nofollow">' + esc(o.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 40)) + '</a>');
         var name = esc(o.name);
-        if (o.page) name = '<a href="' + esc(o.page) + '#' + esc(o.id) + '">' + name + '</a>';
+        if (o.store) name = '<a href="' + esc(o.store) + '">' + name + '</a>';
+        else if (o.page) name = '<a href="' + esc(o.page) + '#' + esc(o.id) + '">' + name + '</a>';
         var legal = o.licensee && o.licensee !== o.name ? '<span class="sub">' + esc(o.licensee) + '</span>' : '';
         return '<tr' + (o.active === 0 ? ' class="lic-off"' : '') + '><th scope="row">' + name + legal + '</th><td>' + esc(o.license_type || cats[o.category] || '') +
           '</td><td><span class="st">' + esc(stat(o)) + '</span></td><td>' + esc(addr(o)) + '</td><td>' + esc(o.license_number || '') +
@@ -118,7 +119,7 @@
         if (pm) pm.set(pins.map(function (o) {
           return { id: o.id, lat: o.lat, lon: o.lon, name: o.name, sub: addr(o) + ' · ' + stat(o),
             dir: 'https://www.google.com/maps/dir/?api=1&destination=' + o.lat + ',' + o.lon,
-            more: o.page ? o.page + '#' + o.id : '', moreLabel: 'See it on its county page' };
+            more: o.store || (o.page ? o.page + '#' + o.id : ''), moreLabel: o.store ? 'See its store page' : 'See it on its county page' };
         }), { fit: true });
       }
       var wait;
