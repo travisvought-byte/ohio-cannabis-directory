@@ -1,12 +1,9 @@
-# ga r6
+# ga r7
 #env RAW=.
 #env RAWAT=
-#env RAWN=20000
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc?xsd=xsd0
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc?xsd=xsd2
-http://webservices.legis.ga.gov/GGAServices/Legislation/Service.svc?xsd=xsd0
-http://webservices.legis.ga.gov/GGAServices/Legislation/Service.svc?xsd=xsd2
-http://webservices.legis.ga.gov/GGAServices/Legislation/Service.svc?xsd=xsd3
-http://webservices.legis.ga.gov/GGAServices/Members/Service.svc?xsd=xsd0
-http://webservices.legis.ga.gov/GGAServices/Members/Service.svc?xsd=xsd2
-SOAP http://webservices.legis.ga.gov/Session/Service.svc GetSessions <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetSessions xmlns="http://www.legis.ga.gov/2009/01/01/services/"/></s:Body></s:Envelope>
+#env RAWN=9000
+http://webservices.legis.ga.gov/GGAServices/Legislation/Service.svc?xsd=xsd1
+http://webservices.legis.ga.gov/GGAServices/Votes/Service.svc?xsd=xsd2
+SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationForSession <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationForSession xmlns="http://www.legis.ga.gov/2009/01/01/services/"><SessionId>1031</SessionId></GetLegislationForSession></s:Body></s:Envelope>
+SOAP http://webservices.legis.ga.gov/Votes/Service.svc http://www.legis.ga.gov/2009/01/01/services/VoteFinder/GetVotes <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetVotes xmlns="http://www.legis.ga.gov/2009/01/01/services/"><Branch>House</Branch><SessionId>1031</SessionId></GetVotes></s:Body></s:Envelope>
+SOAP http://webservices.legis.ga.gov/Members/Service.svc http://www.legis.ga.gov/2009/01/01/services/MemberFinder/GetMembersBySession <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetMembersBySession xmlns="http://www.legis.ga.gov/2009/01/01/services/"><SessionId>1031</SessionId></GetMembersBySession></s:Body></s:Envelope>
