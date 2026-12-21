@@ -81,8 +81,8 @@ def page(nat, landing, perm, knowledge_sources=None):
 
     main_date = nat.long_date(d['effective']['main'])
     body = ['<p class="crumbs"><a href="index.html">Home</a> › <a href="learn.html">Cannabis 101</a> › Federal hemp rules</p>',
-            '<h1>Federal hemp rules are changing: what it means for you</h1>', nat.for_you(esc(landing['intro'])),
-            f'<p class="answer"><strong>Short answer:</strong> starting {esc(main_date)}, a hemp product sold anywhere in the US can hold no more than '
+            '<h1>Federal hemp rules have changed: what it means for you</h1>', nat.for_you(esc(landing['intro'])),
+            f'<p class="answer"><strong>Short answer:</strong> since {esc(main_date)}, a hemp product sold anywhere in the US can hold no more than '
             '0.4 mg of total THC per container, THCA counts as THC, and lab-made cannabinoids are out. THC-A flower over 0.3% total THC, delta-8, and hemp THC '
             f'gummies and drinks over the cap no longer count as hemp. Low-THC CBD and farm hemp still do.{mark(["uscode-1639o", "hr6500-2019"])}</p>',
             '<nav class="onpage" aria-label="On this page"><a href="#when">When</a><a href="#what-changes">What changes</a>'
@@ -106,7 +106,7 @@ def page(nat, landing, perm, knowledge_sources=None):
     body.append('</div>')
 
     body.append(nat.icon_heading(2, 'products', 'What it means for common products', 'bag')
-                + f'<p>Each card says whether the product still counts as federal hemp from {esc(main_date)}.</p><div class="hgrid">')
+                + f'<p>Each card says whether the product still counts as federal hemp under the rules in effect since {esc(main_date)}.</p><div class="hgrid">')
     for p in d['products']:
         sym = STATUS[p['status']]
         body.append(f'<article class="hcard prod {esc(p["status"])}">{ic(p["icon"])}<h3>{esc(p["name"])}</h3>'
@@ -142,14 +142,14 @@ def page(nat, landing, perm, knowledge_sources=None):
     body.append('<p>More: <a href="hemp-science.html">non-intoxicating hemp and cannabinoids, and who researches them</a> · <a href="learn.html">Cannabis 101</a> · <a href="law-adult-use.html">where adult use is legal</a> · '
                 '<a href="medical.html">medical cards</a> · <a href="help.html">national help</a></p>')
     body.append(f'<p class="muted">Checked {esc(nat.long_date(d["as_of"]))} against the statute, the enrolled bill and federal agency pages. '
-                'Congress can change these dates again. Not legal advice.</p>')
+                'Congress can change the definition again. Not legal advice.</p>')
     body.append('<h2 id="sources">Sources</h2><ol class="sources">' + ''.join(
         f'<li id="hsrc-{n}"><a href="{esc(srcs[sid]["url"])}" target="_blank" rel="noopener">{esc(srcs[sid]["title"])}</a> · '
         f'{esc(srcs[sid]["publisher"])} · primary source'
         + (f' · checked {esc(nat.long_date(srcs[sid]["checked"]))}' if srcs[sid].get('checked') else ' · from this site’s Ohio hemp records')
         + '</li>' for n, sid in enumerate(order, 1)) + '</ol>')
-    return nat.shell('Federal hemp rules: what changes December 11, 2026 for THC-A, delta-8, gummies and CBD',
-                     'The federal hemp definition changes December 11, 2026: total THC including THCA, a 0.4 mg per container cap and no lab-made cannabinoids. '
+    return nat.shell('Federal hemp rules: what changed December 11, 2026 for THC-A, delta-8, gummies and CBD',
+                     'The federal hemp definition changed December 11, 2026: total THC including THCA, a 0.4 mg per container cap and no lab-made cannabinoids. '
                      'What it means for THC-A flower, delta-8, hemp gummies and CBD, with sources.',
                      ''.join(body), NAME, 'the federal hemp rules page',
                      ld=[nat.breadcrumbs([('Home', ''), ('Cannabis 101', 'learn.html')], NAME, TITLE)], css=CSS + state_hemp.TABLE_CSS)

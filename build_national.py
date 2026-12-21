@@ -2188,9 +2188,9 @@ def education_section(perm, answers):
             f'{rec.get("by-application", 0)} more do it when you apply, often with free legal help.', 'law-record-relief.html', 'Clear a record')]
     tiles = ''.join(f'<li><span class="bi" aria-hidden="true">{icon(ic)}</span><p><strong class="num">{n}</strong> {esc(a)}</p><p>{esc(b)}</p><a href="{href}">{esc(go)}</a></li>'
                     for ic, n, a, b, href, go in big)
-    hemp_note = ('<li class="wide"><span class="bi" aria-hidden="true">' + icon('warning') + '</span><p><strong>Gas station THC is changing.</strong> '
+    hemp_note = ('<li class="wide"><span class="bi" aria-hidden="true">' + icon('warning') + '</span><p><strong>Gas station THC has changed.</strong> '
                  'Since November 12, 2026, products with cannabinoids the plant can’t make on its own, like THC-O, are no longer federal hemp. '
-                 'From December 11, 2026, federal hemp counts total THC and caps it at 0.4 mg per container, unless Congress changes it again.'
+                 'Since December 11, 2026, federal hemp has counted total THC and capped it at 0.4 mg per container.'
                  + hemp_federal.home_link() + '</p>'
                  + src_links({'knowledge': ['hemp-federal-dates']}) + '</li>')
     more = ' · '.join(f'<a href="{esc(h)}">{esc(l)}</a>' for l, h in edu['more'])
