@@ -1,7 +1,9 @@
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env GREP=(?i)id="tab-1"|<tr|"tr|<td
-#env GREPMAX=6
-#env GREPB=2500
-#env GREPN=1500
-https://www.ilga.gov/Legislation/BillStatus/WitnessSlips?GAID=18&DocNum=3470&DocTypeID=HB&LegId=162113&SessionID=114
-https://www.ilga.gov/Legislation/BillStatus/WitnessSlipsStream?tabname=prop&legislationname=HB3470&legdocid=201901
+#env GREP=(?i)id="tab-\d"[^>]*>[^<]*|WitnessSlipsStream\?[^']*|Witness Slips for \w+|<title>[^<]*
+#env GREPMAX=8
+#env GREPB=0
+#env GREPN=160
+https://ftp.ilga.gov/robots.txt
+https://www.ilga.gov/Legislation/BillStatus/WitnessSlips?GAID=15&DocNum=1438&DocTypeID=HB&LegId=115810&SessionID=108
+https://www.ilga.gov/Legislation/BillStatus/WitnessSlips?GAID=14&DocNum=2298&DocTypeID=SB&LegId=108613&SessionID=91
+https://ftp.ilga.gov/
