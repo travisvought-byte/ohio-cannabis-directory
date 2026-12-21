@@ -1,10 +1,12 @@
-# vt r5
-#env RAW=load|passed
-#env RAWAT="ajax"
-#env RAWN=5000
-#env HEAD=300
-#env HREF_RE=(?i)search|bound|index|^(?!.*/[hs]j\d{6}).*JOURNAL
-https://legislature.vermont.gov/bill/loadAllBillsByChamber/2018/H
-https://legislature.vermont.gov/bill/passed/2018
-POST https://legislature.vermont.gov/bill/loadTextVersionsByBill/2018/H.0511 {}
-https://legislature.vermont.gov/house/service/2018/journal
+# vt r6
+#env RAW=load|docs/api
+#env RAWAT=H.0511"|<body
+#env RAWN=9000
+#env HEAD=2500
+#env START=Search House Calendars
+#env HREF_RE=(?i)search|api|journal/
+https://legislature.vermont.gov/docs/api/v1/index.html
+https://legislature.vermont.gov/bill/loadBillsPassed/2018/house
+https://legislature.vermont.gov/bill/loadBillsPassed/2018/senate
+https://legislature.vermont.gov/bill/loadBillsPassed/2018/both
+https://legislature.vermont.gov/house/search/2018
