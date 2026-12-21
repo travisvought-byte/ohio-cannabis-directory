@@ -1,8 +1,8 @@
-# il r29: how the site selects an older General Assembly (cookie script)
+# il r30: does the bill status XML name vote files or LegId? (101st HB 1438; 104th HB 22)
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env GREP=(?i)gaid|GAId|location\.href
-#env GREPB=600
-#env GREPN=900
-#env GREPMAX=4
-https://www.ilga.gov/ga
-https://cdn.ilga.gov/assets/js/gacookie.js
+#env GREP=(?i)legid|votehistory|\.pdf|Passed \d|<[a-z]+>(?=[^<]{0,3}<)
+#env GREPB=150
+#env GREPN=300
+#env GREPMAX=12
+https://ftp.ilga.gov/legislation/101/BillStatus/XML/10100HB1438.xml
+https://ftp.ilga.gov/legislation/104/BillStatus/XML/10400HB0022.xml
