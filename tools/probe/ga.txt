@@ -1,8 +1,9 @@
-# ga r10
-#env RAW=.
-#env RAWAT=
-#env RAWN=400000
-SOAP http://webservices.legis.ga.gov/Votes/Service.svc http://www.legis.ga.gov/2009/01/01/services/VoteFinder/GetVote <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetVote xmlns="http://www.legis.ga.gov/2009/01/01/services/"><VoteId>21025</VoteId></GetVote></s:Body></s:Envelope>
-SOAP http://webservices.legis.ga.gov/Votes/Service.svc http://www.legis.ga.gov/2009/01/01/services/VoteFinder/GetVote <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetVote xmlns="http://www.legis.ga.gov/2009/01/01/services/"><VoteId>23119</VoteId></GetVote></s:Body></s:Envelope>
-SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationDetail <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationDetail xmlns="http://www.legis.ga.gov/2009/01/01/services/"><LegislationId>67195</LegislationId></GetLegislationDetail></s:Body></s:Envelope>
-SOAP http://webservices.legis.ga.gov/Members/Service.svc http://www.legis.ga.gov/2009/01/01/services/MemberFinder/GetMembersBySession <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetMembersBySession xmlns="http://www.legis.ga.gov/2009/01/01/services/"><SessionId>1031</SessionId></GetMembersBySession></s:Body></s:Envelope>
+# ga r11
+#env GREP=path:"[^"]*(?i:legislation|vote)[^"]*"|main\.[0-9a-f]+\.js|<a:Caption>[^<]*(?i:cannabi|marijuana|\bTHC\b|\bhemp\b|cannabidiol|\bCBD\b)[^<]*</a:Caption><a:Description>[^<]*</a:Description><a:Id>\d+
+#env GREPMAX=80
+#env GREPB=10
+#env GREPN=260
+https://www.legis.ga.gov/
+https://www.legis.ga.gov/main.bebfe797e8674cd33ca4.js
+SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationForSession <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationForSession xmlns="http://www.legis.ga.gov/2009/01/01/services/"><SessionId>25</SessionId></GetLegislationForSession></s:Body></s:Envelope>
+SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationForSession <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationForSession xmlns="http://www.legis.ga.gov/2009/01/01/services/"><SessionId>1033</SessionId></GetLegislationForSession></s:Body></s:Envelope>
