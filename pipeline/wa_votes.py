@@ -1,4 +1,7 @@
-"""Washington cannabis roll calls from the Legislature's own Legislative Web Services (wslwebservices.leg.wa.gov),
+"""RETIRED Dec 21, 2026: wslwebservices.leg.wa.gov robots.txt reads "User-agent: * / Disallow: /", so this reader is no
+longer run (Washington now comes from LegiScan, pipeline/legiscan_votes.py). Kept for its tests and history.
+
+Washington cannabis roll calls from the Legislature's own Legislative Web Services (wslwebservices.leg.wa.gov),
 which are free and need no key. Writes data/state-votes/WA.json in the same shape as pipeline/legiscan_votes.py, so
 vote_pages.py builds the page. Owner direction, December 12, 2026. Run in GitHub Actions (.github/workflows/state-votes.yml).
 

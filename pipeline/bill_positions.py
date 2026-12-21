@@ -49,6 +49,8 @@ TODAY = dt.date.today().isoformat()
 
 sys.path.insert(0, str(ROOT))
 from pipeline.legiscan_votes import CANNABIS, topic_of  # noqa: E402  same bill test and topics as the vote pages
+from pipeline import (positions_ca, positions_il, positions_ks, positions_md, positions_mo,  # noqa: E402
+                      positions_nd, positions_ne, positions_wi)
 
 CO_FILES = ('https://www.coloradosos.gov/pubs/lobby/downloadFiles/prof_bills_5_years.txt',
             'https://www.coloradosos.gov/pubs/lobby/downloadFiles/prof_bills_current_fiscal_year.txt')
@@ -528,7 +530,9 @@ def officers_for(name, state, cache):
 
 # ---------------------------------------------------------------- run
 
-ADAPTERS = {'CO': colorado, 'IA': iowa, 'TX': texas}
+ADAPTERS = {'CO': colorado, 'IA': iowa, 'TX': texas, 'CA': positions_ca.positions, 'IL': positions_il.positions,
+            'KS': positions_ks.positions, 'MD': positions_md.positions, 'MO': positions_mo.positions,
+            'ND': positions_nd.positions, 'NE': positions_ne.positions, 'WI': positions_wi.positions}
 
 
 def run(codes, officer_limit=600):

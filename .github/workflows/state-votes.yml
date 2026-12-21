@@ -5,7 +5,8 @@ name: Cannabis votes in every state
 # December 12, 2026: "Add votes for all states".
 #
 # California (pipeline/ca_votes.py, pubinfo tables), New Jersey (pipeline/nj_votes.py, pub.njleg.gov vote files), Ohio (pipeline/oh_votes.py, LIS API and ohiohouse.gov vote pages)
-# and Washington (pipeline/wa_votes.py, Legislative Web Services) come from the legislatures' own files and need no key.
+# come from the legislatures' own files and need no key. Washington comes from LegiScan: the Legislature's web services
+# (wslwebservices.leg.wa.gov) disallow all crawlers in robots.txt (read Dec 21, 2026), so pipeline/wa_votes.py is not run.
 # Every other state needs the free LegiScan API key as the Actions secret LEGISCAN_API_KEY; without it the run
 # says so and pulls California only. Runs every Wednesday, by hand (Actions > Cannabis votes in every state), and
 # whenever the puller or this file changes on main.
@@ -18,7 +19,6 @@ on:
     paths:
       - 'pipeline/legiscan_votes.py'
       - 'pipeline/ca_votes.py'
-      - 'pipeline/wa_votes.py'
       - 'pipeline/oh_votes.py'
       - 'pipeline/nj_votes.py'
       - '.github/workflows/state-votes.yml'
@@ -83,10 +83,6 @@ jobs:
         if: inputs.only == '' || contains(inputs.only, 'NJ')
         continue-on-error: true
         run: python -m pipeline.nj_votes
-      - name: Pull Washington's cannabis bills and roll calls from the Legislature's own web services
-        if: inputs.only == '' || contains(inputs.only, 'WA')
-        continue-on-error: true
-        run: python -m pipeline.wa_votes
       - name: Pull California's cannabis bills and roll calls from the Legislature's own tables
         if: inputs.only == '' || contains(inputs.only, 'CA')
         continue-on-error: true

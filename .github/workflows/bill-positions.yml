@@ -13,6 +13,7 @@ on:
     paths:
       - 'pipeline/bill_positions.py'
       - 'pipeline/otr_boards.py'
+      - 'pipeline/positions_*.py'
       - '.github/workflows/bill-positions.yml'
       - 'data/bill-positions/REQUEST'
   workflow_dispatch:
@@ -33,7 +34,7 @@ concurrency:
 jobs:
   positions:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,7 +43,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install
-        run: pip install -r requirements.txt inflate64
+        run: |
+          pip install -r requirements.txt inflate64
+          { sudo apt-get update -qq || echo 'apt-get update had errors'; } && sudo apt-get install -y -qq poppler-utils
       - name: Read every state's position filings and the filers' Form 990s
         env:
           ONLY: ${{ inputs.only }}
