@@ -397,7 +397,8 @@ def state_page(nat, d, states, hub):
         who = ', '.join(CAT_LABEL.get(c, c) for c in pol.get('applies_to', []))
         badge = '<span class="badge">Required</span>' if pol['required'] == 'required' else '<span class="badge exp">Expected</span>'
         items = ''.join(f'<li>{esc(i)}</li>' for i in pol.get('must_include') or [])
-        body.append(f'<div class="pol"><h3>{svg("doc", 20)} {esc(names.get(pol["policy"], pol["policy"]))} {badge}</h3>'
+        doclink = (f' <a href="{nat.slug(name)}-cannabis-{pol["policy"]}-policy.html">Free {esc(name)} policy</a>' if pol['policy'] in names else '')
+        body.append(f'<div class="pol"><h3>{svg("doc", 20)} {esc(names.get(pol["policy"], pol["policy"]))} {badge}{doclink}</h3>'
                     f'<p class="who">For: {esc(who)}' + (f' · Rule: {esc(pol["citation"])}' if pol.get('citation') else '') + f'{cite(pol["source_ids"])}</p>'
                     + (f'<details class="more"><summary>What it must cover ({len(pol["must_include"])})</summary><ul>{items}</ul></details>' if items else '') + '</div>')
     body.append(f'<p><a class="cta gold" href="{TEMPLATES}?state={code}">{svg("doc")}Build these policies free</a></p></section>')
@@ -532,7 +533,9 @@ def hub_page(nat, states, hub):
             'and write your lawmakers with changes that already work somewhere else.</p>'
             f'<a class="cta" href="{COMPARE}">Compare the states</a></li></ul>',
             f'<p class="req">{svg("lock", 20)} <strong>The five procedures inspectors ask for most</strong>, security, inventory, track and trace, advertising, and gifts, '
-            f'<a href="{PROCEDURES}">side by side for every state, with the exact rule</a>.</p>', aov_callout(nat)]
+            f'<a href="{PROCEDURES}">side by side for every state, with the exact rule</a>.</p>',
+            f'<p class="req">{svg("doc", 20)} <strong>Free policy documents for your state:</strong> one ready-to-print policy for each state rule, with the citation built in. '
+            '<a href="cannabis-compliance-documents.html">Find yours</a>.</p>', aov_callout(nat)]
     body.append('<section id="states" aria-labelledby="st-h"><h2 id="st-h">' + svg('pin', 26) + ' Pick your state</h2>')
     for prog, label in groups:
         items = [d for d in states.values() if d['program'] == prog]
@@ -636,13 +639,15 @@ def procedures_page(nat, states, hub):
     css = CSS + ('.ptbl td{vertical-align:top;font-size:.92rem}.ptbl .rq{font-weight:800;color:#2f6b28}.ptbl .ex{font-weight:800;color:#5a5a5a}'
                  '.ptbl .no{color:#5a5a5a}.pst{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:10px 0;background:var(--card)}'
                  '.pst h3{margin:.4em 0}.pst h4{margin:.8em 0 .2em}')
-    def cell(pols):
+    def cell(pols, code=None, pid=None, name=None):
         if not pols:
             return '<td class="no">No written rule found</td>'
         req = any(p['required'] == 'required' for p in pols)
         cites = '; '.join(dict.fromkeys(p['citation'] for p in pols if p.get('citation')))
+        doc = (f'<br><a href="{nat.slug(name)}-cannabis-{pid}-policy.html">Free policy</a>' if name and pid in tnames else '')
         return (f'<td><span class="{"rq" if req else "ex"}">{"Required" if req else "Expected"}</span>'
-                + (f'<br>{esc(cites)}' if cites else '') + '</td>')
+                + (f'<br>{esc(cites)}' if cites else '') + doc + '</td>')
+    tnames = template_names()
     counts = {pid: sum(1 for d in states.values() if any(p['policy'] == pid for p in d['policies'])) for pid, _, _ in CORE}
     body = [f'<p class="crumbs"><a href="index.html">Home</a> › <a href="{HUB}">Cannabis business compliance</a> › The five core procedures</p>',
             '<h1>The five procedures inspectors ask for most, in every state</h1>',
@@ -657,7 +662,7 @@ def procedures_page(nat, states, hub):
             + ''.join(f'<th scope="col">{label}</th>' for _, _, label in CORE) + '</tr></thead><tbody>']
     for code, d in sorted(states.items(), key=lambda x: x[1]['name']):
         body.append(f'<tr><th scope="row"><a href="#st-{code}">{esc(d["name"])}</a></th>'
-                    + ''.join(cell([p for p in d['policies'] if p['policy'] == pid]) for pid, _, _ in CORE) + '</tr>')
+                    + ''.join(cell([p for p in d['policies'] if p['policy'] == pid], code, pid, d['name']) for pid, _, _ in CORE) + '</tr>')
     body.append('</tbody></table></div>')
     body.append('<h2>' + svg('doc', 24) + ' What each state’s procedures must cover</h2>')
     for code, d in sorted(states.items(), key=lambda x: x[1]['name']):
@@ -850,6 +855,12 @@ def pages(nat):
     if problems:
         raise SystemExit('compliance data problems:\n' + '\n'.join(problems))
     out = {HUB: hub_page(nat, states, hub), COMPARE: compare_page(nat, states, hub), PROCEDURES: procedures_page(nat, states, hub), TEMPLATES: templates_page(nat, states, hub), AOV_PAGE: aov_page(nat)}
+    import compliance_docs  # one free policy document per state rule (owner direction, December 21, 2026)
+    docs, _ = compliance_docs.pages(nat, states, hub, pols, sys.modules[__name__])
+    clash = sorted(set(docs) & set(out))
+    if clash:
+        raise SystemExit(f'compliance documents would overwrite: {clash}')
+    out.update(docs)
     for d in states.values():
         out[state_page_name(nat, d['name'])] = state_page(nat, d, states, hub)
     return out

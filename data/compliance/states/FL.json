@@ -537,16 +537,18 @@
     },
     {
       "policy": "recall",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail"
       ],
-      "citation": "Fla. Stat. § 381.986(8)(e)11.",
+      "citation": "Fla. Stat. § 381.986(8)(e)11.d.",
       "must_include": [
-        "Recall of failed, unsafe or mislabeled product and the rest of its batch",
-        "Test records and samples kept at least 9 months"
+        "Recall marijuana that fails potency limits, is unsafe, or has inaccurate THC or CBD labeling, plus all product from the same batch",
+        "Recall unsafe marijuana delivery devices",
+        "Handle failing product as Department rule directs",
+        "Keep test records and samples at least 9 months, including two reserved samples per batch"
       ],
       "source_ids": [
         "fl-stat-381-986"
@@ -638,6 +640,72 @@
         "Don't pay physicians anything tied to issuing certifications (the physician faces discipline)",
         "Qualified physicians may not be employed by or hold any direct or indirect economic interest in the MMTC",
         "Post any discount policy and its eligibility rules on the MMTC website"
+      ],
+      "source_ids": [
+        "fl-stat-381-986"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Fla. Admin. Code R. 64-4.207; Fla. Stat. § 381.986(8)(e)11.c.",
+      "must_include": [
+        "Written waste management plan: staff with access, weighing and tracking out of seed-to-sale, rendering, storage, transport, disposal, records, training",
+        "Render unusable or irretrievable at an approved facility before it leaves: grind with at least an equal amount of other material, or alter it irreversibly",
+        "Two employees present, one a manager, for rendering and for weighing out of the system",
+        "Render under video surveillance; give 72 hours' notice in the seed-to-sale system first",
+        "Store waste before rendering in a locked container fastened to a permanent structure in a secured area",
+        "Dispose at a solid waste facility, a DEP-registered compost facility, or by onsite composting",
+        "Records of date, time, method, names and signatures, hauler; keep video 45 days and other records 2 years"
+      ],
+      "source_ids": [
+        "fl-r-64-4-207",
+        "fl-stat-381-986"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(4)(f), (8)(f)4., (8)(f)16., (14)(a)",
+      "must_include": [
+        "Confirm the patient and any caregiver have an active registry entry and a valid ID card",
+        "Confirm amount and type match the physician certification and that it has not already been filled",
+        "Limits: 70-day supply per 70 days; one 35-day smoking supply per 35 days, no more than 2.5 ounces unless the Department approves",
+        "Do not dispense to anyone under 18 except through their caregiver",
+        "Record date, time, quantity, form, any device, the patient or caregiver ID number, and the dispensing employee in the registry",
+        "No dispensing between 9 p.m. and 7 a.m.; no other cannabis, alcohol or illicit drugs dispensed",
+        "Keep patient records private"
+      ],
+      "source_ids": [
+        "fl-stat-381-986"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)8., 11.e.-f., 12.-15.",
+      "must_include": [
+        "Child-resistant packaging under the federal Poison Prevention Packaging Act",
+        "Label: meets testing statement, MMTC name, batch and harvest numbers, dispense date, physician and patient names, product, dosage form, THC and CBD, recommended dose",
+        "Warning that transferring medical marijuana to another person is illegal; Department's universal symbol",
+        "Patient package insert: pharmacology, indications, dosage, contraindications, warnings, adverse reactions",
+        "Smokable: sealed plain opaque white container with keep-from-children and carcinogen warnings",
+        "Edibles: 10 mg THC per serving, 200 mg per edible, 15% potency variance; no human, animal, cartoon or candy-like shapes or color additives",
+        "Edibles individually sealed in plain opaque wrap with the symbol; ingredients, storage, expiration, keep-from-children-and-pets and not-federally-inspected warnings"
       ],
       "source_ids": [
         "fl-stat-381-986"
@@ -851,6 +919,14 @@
       "title": "Rule 64-4.222, MMTC STS Tracking System Procedures (rule page; History: New 8-24-26)",
       "url": "https://flrules.org/gateway/ruleNo.asp?id=64-4.222",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "fl-r-64-4-207",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Florida Administrative Code)",
+      "title": "Fla. Admin. Code R. 64-4.207, MMTC Marijuana Waste Management and Disposal",
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-207",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -881,6 +957,9 @@
     "No ban on free samples, giveaways, coupons or rebates found in Fla. Stat. § 381.986 as read (first 100,000 of 120,000 characters); vendor-gifts entry covers physician-compensation and discount-posting rules only.",
     "Text of permanent rules 64-4.221 and 64-4.222 (seed-to-sale, effective 8/24/2026) not read. The 2024 emergency rule 64ER24-2 required outage notice within 3 hours of a 2+ hour disconnection, written justification of unexplained weight or count changes within 12 hours, and 3-year data retention; whether 64-4.222 keeps these is unconfirmed, so they were left out of must_include.",
     "Advertising emergency rule 64ER25-6 (reported by law-firm alerts as tightening MMTC advertising) not read; not listed on OMMU's rules page.",
-    "No Florida rule on physical inventory count frequency found."
+    "No Florida rule on physical inventory count frequency found.",
+    "Department packaging and labeling rules under Chapter 64-4 were not read; entry relies on the statute only",
+    "Last 20,000 characters of the statute page were not read this round",
+    "Existing employee-training and transport entries re-checked against the statute for transport only ((8)(g)1.(III), 3., 5. match)"
   ]
 }

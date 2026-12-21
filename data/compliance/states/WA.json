@@ -1033,17 +1033,20 @@
     },
     {
       "policy": "packaging-labeling",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing"
       ],
       "citation": "WAC 314-55-105",
       "must_include": [
-        "Label checklist by product type",
-        "Child-resistant packaging for edibles and concentrates",
-        "Link or QR code to pesticides applied and concentrate additives",
-        "Youth-appeal review of designs"
+        "Child-resistant packaging meeting 16 CFR 1700, or heat-sealed plastic at least 2 mil thick with no easy-open feature",
+        "Every label: trade name and 9-digit UBI, lot number matching the manifest, net weight or volume, total THC and total CBD",
+        "Edibles: serving size, servings, ingredients and major allergens; multi-serving liquids need a resealable cap and measuring device",
+        "Warnings by product type: habit forming, unlawful outside Washington, motor vehicle warning; edibles add the 2+ hour delayed-effect caution",
+        "Universal symbol on the label (design set in WAC 314-55-106)",
+        "Link, web address or QR code to pesticides applied and concentrate additives",
+        "No false, overconsumption, therapeutic or youth-appealing statements or images"
       ],
       "source_ids": [
         "wa-wac-314-55-105"
@@ -1107,6 +1110,26 @@
         "wa-wac-314-55-018",
         "wa-wac-314-55-096",
         "wa-rcw-69-50-585"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "WAC 314-55-225",
+      "must_include": [
+        "Named recall coordinator",
+        "Steps to identify and isolate affected product",
+        "Steps to retrieve and destroy product, coordinated with the local LCB enforcement officer",
+        "Communications plan: notify receiving licensees and issue a press release or public notice if product reached consumers",
+        "Immediately notify the local LCB enforcement officer when you start a recall; do not destroy product before that",
+        "Track amount affected and amount returned; report progress to the LCB at least weekly",
+        "Non-risk market withdrawals (looks, packaging defects): notify the LCB officer within 48 hours"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-225"
       ]
     }
   ],
@@ -1407,7 +1430,7 @@
       "publisher": "Washington State Legislature",
       "title": "WAC 314-55-105, Packaging and labeling",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-105",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "wa-wac-314-55-108",
@@ -1648,9 +1671,23 @@
       "title": "RCW 69.50.585, Branded promotional items; nominal value; personal services",
       "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.585",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "wa-wac-314-55-225",
+      "kind": "statute",
+      "publisher": "Washington State Legislature (code reviser)",
+      "title": "WAC 314-55-225, Cannabis recalls",
+      "url": "https://lawfilesext.leg.wa.gov/law/WACPDF/WAC%20314%20%20TITLE/WAC%20314%20-%2055%20%20CHAPTER/WAC%20314%20-%2055%20-225.pdf",
+      "retrieved_on": "2026-12-21"
     }
   ],
-  "attempts": [],
+  "attempts": [
+    {
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-225",
+      "on": "2026-12-21",
+      "result": "blocked by this session's network proxy (curl); PDF copy on lawfilesext.leg.wa.gov read instead"
+    }
+  ],
   "gaps": [
     "Several WAC and RCW pages were served from a stored copy; retrieved_on shows the date of that copy, not today.",
     "The current state sales tax rate added on top of the 37% excise was not read from a Department of Revenue page.",
@@ -1661,6 +1698,8 @@
     "CCRS has no published state fee; the cost of third-party integrators is not on an official page.",
     "WAC 314-55-083 sets no count or reconciliation frequency for inventory.",
     "WAC 314-55-018 does not itself list credit or equipment; exceptions sit in WAC 314-55-096 and RCW 69.50.585.",
-    "WAC 314-55-087 (records) and the CCRS FAQ were not re-read today."
+    "WAC 314-55-087 (records) and the CCRS FAQ were not re-read today.",
+    "Waste, transport, sales-id and employee-training entries were not re-read today; left untouched.",
+    "WAC 314-55-106 (universal symbol design) not read."
   ]
 }
