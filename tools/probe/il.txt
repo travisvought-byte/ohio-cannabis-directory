@@ -1,7 +1,6 @@
-# il r3: issuer of ilga.gov (wildcards/subdomains) and GoDaddy's official repository (diagnosis only)
-#env HEAD=4000
-#env HREF_RE=(?i)\.(crt|pem|cer|p7b|p7c)
+# il r4: current *.ilga.gov certificates in CT (diagnosis only)
+#env GREP="\*\.ilga\.gov"
+#env GREPB=250
+#env GREPN=700
+#env GREPMAX=20
 https://api.certspotter.com/v1/issuances?domain=ilga.gov&include_subdomains=true&match_wildcards=true&expand=dns_names&expand=issuer
-http://certificates.godaddy.com/repository/gd_tls_issuing_dv-r1v1.crt
-https://certificates.godaddy.com/repository/
-https://certs.godaddy.com/repository/
