@@ -1,8 +1,7 @@
-# il r30: does the bill status XML name vote files or LegId? (101st HB 1438; 104th HB 22)
+# il r31: links inside the ftp copy of an older bill status page (LegId? vote links?)
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env GREP=(?i)legid|votehistory|\.pdf|Passed \d|<[a-z]+>(?=[^<]{0,3}<)
-#env GREPB=150
-#env GREPN=300
+#env GREP=(?i)legid|votehistory|href
+#env GREPB=100
+#env GREPN=250
 #env GREPMAX=12
-https://ftp.ilga.gov/legislation/101/BillStatus/XML/10100HB1438.xml
-https://ftp.ilga.gov/legislation/104/BillStatus/XML/10400HB0022.xml
+https://ftp.ilga.gov/legislation/101/BillStatus/HTML/10100HB1438.html
