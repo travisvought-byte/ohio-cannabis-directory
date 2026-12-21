@@ -72,11 +72,19 @@ def topic_of(text):
     return 'other'
 
 
+# Budget and procedure bills that LegiScan files under a cannabis subject only because one line funds a program
+# (Alaska's operating budgets, Dec 21, 2026). The page says a budget is left out, so these never count by subject.
+OMNIBUS = re.compile(r'\bapprop|operating budget|capital budget|general appropriation|\bbudget\b|'
+                     r'suspend (the )?uniform rules', re.I)
+
+
 def matched_on(bill):
     """Where the bill names cannabis: its title, LegiScan's subjects, or the opening of its description. An omnibus bill
     that mentions cannabis deep in a long description (a budget, a criminal code rewrite) is left out."""
     if CANNABIS.search(bill.get('title') or ''):
         return 'title'
+    if OMNIBUS.search(bill.get('title') or ''):
+        return None
     if any(CANNABIS.search(s.get('subject_name') or '') for s in bill.get('subjects') or []):
         return 'subject'
     if CANNABIS.search((bill.get('description') or '')[:300]):
