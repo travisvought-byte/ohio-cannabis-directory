@@ -14,7 +14,8 @@ DEFAULT_CAMERA = '90'
 
 
 def _short(v):
-    return re.split(r' \(|;|, kept|, unless', v)[0].strip().rstrip('.')
+    v = re.split(r' \(|;|, kept|, unless', v)[0].strip().rstrip('.')
+    return v[0].lower() + v[1:] if v[:7] in ('Current', 'Curren') else v
 
 
 def state_fills(d):
