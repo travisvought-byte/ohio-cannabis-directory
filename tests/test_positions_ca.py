@@ -194,6 +194,43 @@ class ReadArchive(unittest.TestCase):
         self.assertTrue(any(a.get('tried_on') and 'robots' in a['result'] for a in att))
 
 
+def make_docx(lines, table_rows=()):
+    """A minimal Word (.docx) file: one paragraph per line, then a table, as the pubinfo .lob documents are."""
+    from xml.sax.saxutils import escape
+    w = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+
+    def p(text):
+        parts = text.split('\t')
+        runs = '<w:tab/>'.join(f'<w:t xml:space="preserve">{escape(t)}</w:t>' for t in parts)
+        return f'<w:p><w:r>{runs}</w:r></w:p>'
+    body = ''.join(p(l) for l in lines)
+    if table_rows:
+        body += '<w:tbl>' + ''.join('<w:tr>' + ''.join(f'<w:tc>{p(c)}</w:tc>' for c in row) + '</w:tr>'
+                                    for row in table_rows) + '</w:tbl>'
+    xml = f'<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="{w}"><w:body>{body}</w:body></w:document>'
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, 'w') as z:
+        z.writestr('[Content_Types].xml', '<Types/>')
+        z.writestr('word/document.xml', xml)
+    return buf.getvalue()
+
+
+class ReadDocx(unittest.TestCase):
+    def test_word_document(self):
+        data = make_docx(fixture('asm-bp-ab351-2023-04-18.txt').splitlines())
+        self.assertTrue(data.startswith(b'PK'))
+        o = orgs(ca.parse_analysis(ca.doc_text(data)))
+        self.assertEqual(o['Kiva Confections']['position_as_filed'], 'REGISTERED SUPPORT (co-sponsor)')
+
+    def test_local_government_sorted_form_is_one_name(self):
+        self.assertEqual([c.strip() for c in ca.split_list('League of California Cities; San Mateo; County of; Los Angeles; City of')],
+                         ['League of California Cities', 'San Mateo, County of', 'Los Angeles, City of'])
+
+    def test_tabs_and_table_rows(self):
+        text = ca.doc_text(make_docx(['SB 1\tPage 2', 'SUPPORT:'], [('Alpha League', ''), ('Beta Council',)]))
+        self.assertEqual(text.splitlines(), ['SB 1\tPage 2', 'SUPPORT:', 'Alpha League', 'Beta Council'])
+
+
 @unittest.skipUnless(shutil.which('pdftotext'), 'poppler-utils not installed')
 class ReadPdf(unittest.TestCase):
     def test_pdf_document(self):

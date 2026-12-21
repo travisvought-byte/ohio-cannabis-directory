@@ -36,6 +36,7 @@ import sys
 import time
 import urllib.error
 import urllib.parse
+import http.client
 import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -71,7 +72,7 @@ def fetch(url, tries=3, pause=1.0):
                 body = r.read()
             time.sleep(pause)
             return body
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:  # noqa: PERF203
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as e:  # noqa: PERF203
             last = e
             if isinstance(e, urllib.error.HTTPError) and e.code in (403, 404, 410):
                 break
@@ -369,7 +370,7 @@ class RangeFile:
                 req = urllib.request.Request(self.url, headers={'User-Agent': UA, 'Range': f'bytes={start}-{end}'})
                 with urllib.request.urlopen(req, timeout=120) as r:
                     return r.read()
-            except (urllib.error.URLError, TimeoutError, ConnectionError):
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):  # cut-off read: ask again
                 if i == 3:
                     raise
                 time.sleep(5 * (i + 1))

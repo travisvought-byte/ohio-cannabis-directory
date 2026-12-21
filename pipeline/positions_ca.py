@@ -174,8 +174,11 @@ def table_rows(zf, member, columns, keep):
 # ---------------------------------------------------------------- analysis documents
 
 def doc_text(data):
-    """Plain text of one analysis document: PDF through pdftotext -layout, HTML stripped, text as is."""
+    """Plain text of one analysis document: Word (.docx) read directly, PDF through pdftotext -layout, HTML stripped,
+    text as is."""
     head = data[:1024].lstrip()
+    if head.startswith(b'PK\x03\x04'):  # Word (.docx): the form the analyses take in the pubinfo archives
+        return docx_text(data)
     if head.startswith(b'%PDF'):
         exe = shutil.which('pdftotext')
         if not exe:
@@ -190,6 +193,43 @@ def doc_text(data):
         text = re.sub(r'(?i)<br\s*/?>|</(p|div|tr|li|h\d|pre|table|td)>', '\n', text)
         text = html.unescape(re.sub(r'<[^>]+>', ' ', text))
     return text
+
+
+_W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+
+
+def docx_text(data):
+    """Plain text of a Word (.docx) document: one line per paragraph and table row (cells joined by two spaces),
+    tabs and line breaks kept. Reads word/document.xml with the standard library only."""
+    from xml.etree import ElementTree as ET
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        root = ET.fromstring(z.read('word/document.xml'))
+
+    def para(p):
+        out = []
+        for el in p.iter():
+            if el.tag == _W + 't':
+                out.append(el.text or '')
+            elif el.tag == _W + 'tab':
+                out.append('\t')
+            elif el.tag in (_W + 'br', _W + 'cr'):
+                out.append('\n')
+        return ''.join(out)
+
+    lines = []
+    body = root.find(_W + 'body')
+    for block in (body if body is not None else root):
+        if block.tag == _W + 'p':
+            lines.append(para(block))
+        elif block.tag == _W + 'tbl':
+            for row in block.iter(_W + 'tr'):
+                cells = []
+                for cell in row.iter(_W + 'tc'):
+                    cells.append(' '.join(para(p) for p in cell.iter(_W + 'p')).strip())
+                lines.append('  '.join(c for c in cells if c))
+        else:  # content controls and the like: their paragraphs in order
+            lines.extend(para(p) for p in block.iter(_W + 'p'))
+    return '\n'.join(lines)
 
 
 def _utf8(data):
@@ -255,6 +295,22 @@ def is_prose(item):
     return len(item) > 200 or (len(item.split()) > 14 and item.endswith('.'))
 
 
+# Analyses print local governments in sorted form with a semicolon: "San Mateo; County of", "Los Angeles; City of".
+TRAILING_KIND = re.compile(r'^\s*((?:city and county|county|city|town|port|board of supervisors) of)\s*[.,]?\s*$', re.IGNORECASE)
+
+
+def split_list(text):
+    """Split a list on semicolons, keeping "San Mateo; County of" as one name ("San Mateo, County of")."""
+    out = []
+    for chunk in text.split(';'):
+        m = TRAILING_KIND.match(chunk)
+        if m and out and out[-1].strip():
+            out[-1] = out[-1].rstrip(' ,') + ', ' + m.group(1)
+        else:
+            out.append(chunk)
+    return out
+
+
 def parse_analysis(text):
     """Every organization an analysis lists under its support and opposition headings, with its meta lines."""
     lines = [' '.join(ln.replace('\u00a0', ' ').split()) for ln in text.replace('\r', '').replace('\f', '\n').split('\n')]
@@ -264,7 +320,7 @@ def parse_analysis(text):
     def flush():
         nonlocal pending
         if current and pending:
-            for chunk in ' '.join(pending).split(';') if inline else [p for ln in pending for p in ln.split(';')]:
+            for chunk in split_list(' '.join(pending)) if inline else [p for ln in pending for p in split_list(ln)]:
                 entries.append((current, chunk))
         pending = []
 
