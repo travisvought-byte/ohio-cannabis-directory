@@ -1,9 +1,9 @@
-# il r21: General Assemblies link; vote history page text for a few 104th GA bills
+# il r22: General Assemblies page links; raw vote history body of 104th SB 10
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env GREP=View General Assemblies|Vote History of|\.pdf
-#env GREPB=500
-#env GREPN=1500
-#env GREPMAX=6
-https://www.ilga.gov/
+#env HEAD=200
+#env HREF_RE=(?i)ga|session
+#env RAW=VoteHistory
+#env RAWAT=copyable-content
+#env RAWN=9000
+https://www.ilga.gov/ga
 https://www.ilga.gov/Legislation/BillStatus/VoteHistory?GAID=18&DocNum=10&DocTypeID=SB&LegId=157100&SessionID=114
-https://www.ilga.gov/Legislation/BillStatus/VoteHistory?GAID=18&DocNum=2&DocTypeID=SB&LegId=157092&SessionID=114
