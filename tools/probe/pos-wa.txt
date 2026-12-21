@@ -1,0 +1,9 @@
+# pos-wa r1
+#env HEAD=2500
+#env HREF_RE=(?i)csi|meeting|sign|testif|agenda|committee
+https://app.leg.wa.gov/robots.txt
+https://wslwebservices.leg.wa.gov/robots.txt
+https://app.leg.wa.gov/csi
+https://app.leg.wa.gov/csi/Senate
+https://app.leg.wa.gov/csi/House
+SOAP https://wslwebservices.leg.wa.gov/CommitteeMeetingService.asmx "http://WSLWebServices.leg.wa.gov/GetCommitteeMeetings" <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetCommitteeMeetings xmlns="http://WSLWebServices.leg.wa.gov/"><beginDate>2026-01-20</beginDate><endDate>2026-01-21</endDate></GetCommitteeMeetings></soap:Body></soap:Envelope>
