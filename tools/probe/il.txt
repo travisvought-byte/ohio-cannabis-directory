@@ -1,4 +1,7 @@
-# il r8: CT log entries for the *.ilga.gov precertificates (extra_data holds the submitted issuing chain)
-#env HEAD=40000
-https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-entries?start=1434656944&end=1434656944
-https://wyvern.ct.digicert.com/2027h1/ct/v1/get-entries?start=859972656&end=859972656
+# il r9: robots.txt and front pages with the missing Sectigo OV R40 intermediate (from CT, verified to Root R46)
+#env CAFILE=tools/probe/il-sectigo-ov-r40.pem
+#env HEAD=2500
+#env HREF_RE=(?i)legislation|ftp|vote|bill
+https://www.ilga.gov/robots.txt
+https://www.ilga.gov/
+https://www.ilga.gov/ftp/
