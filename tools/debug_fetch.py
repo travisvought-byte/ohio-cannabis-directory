@@ -8,8 +8,13 @@ for line in open(URLS):  # lines "#env KEY=VALUE" set options for this file
         k, _, v = line[5:].rstrip('\n').partition('=')
         os.environ[k.strip()] = v
 
-f = Fetcher(delay=2)
 HEAD = int(os.environ.get('HEAD', '1500'))
+if os.environ.get('CAFILE'):  # extra CA/intermediate certificates (PEM) added to normal, full TLS verification
+    import ssl, urllib.request
+    _ctx = ssl.create_default_context()
+    _ctx.load_verify_locations(cafile=os.environ['CAFILE'])
+    urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPSHandler(context=_ctx)))
+f = Fetcher(delay=2)
 for line in open(URLS):
     url = line.strip()
     if not url or url.startswith('#'):
