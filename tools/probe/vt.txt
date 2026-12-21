@@ -1,6 +1,6 @@
-# vt r7
-#env GREP=ajax|"url"|action="[^"]*"|<select name|<input[^>]*name="(?!SecurityID)|\$\.(post|get)\(
-#env GREPMAX=40
-#env GREPB=120
-#env GREPN=600
-https://legislature.vermont.gov/house/search/2018
+# vt r8
+#env HEAD=4000
+#env START=House Calendar &amp; Journal Search|Search Results|results
+#env HREF_RE=(?i)journal|\.pdf
+https://legislature.vermont.gov/house/CalendarJournalSearchForm?SearchBy=journal&FullTextKeyword=marijuana&Biennium=2018&Chamber=house&action_doCalendarJournalSearch=Search
+https://legislature.vermont.gov/house/CalendarJournalSearchForm?SearchBy=journal&FullTextKeyword=%22H.+511%22+yeas&Biennium=2018&Chamber=house&action_doCalendarJournalSearch=Search
