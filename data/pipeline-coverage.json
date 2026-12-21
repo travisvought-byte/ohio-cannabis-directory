@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-19",
+ "as_of": "2026-12-21",
  "method": "Rank thin state and country pages, so the next mining batch goes where it matters most.\n\nReads the published data (nothing is fetched) and writes:\n  data/pipeline-coverage.json         machine-readable, one row per state and country\n  architecture/PIPELINE_COVERAGE.md   the same, readable, with the source queue\n\nA page is \"thin\" when it has a legal market but is missing what a visitor needs: a store\nlist from the regulator, a fresh copy of it, the official state link, answers to the\nshared law questions, or a patient guide where medical use is legal.\n\nPriority = market weight x gap points. Market weight: adult use 3, medical only 2,\nlimited or varies locally 1, not permitted 0 (a closed market has nothing to list).",
  "states": [
   {
@@ -219,7 +219,7 @@
    },
    "last_fetch": {
     "us-wa-irs-eo-bmf": "ok",
-    "us-wa-lcb-renewals-open-data": "failed",
+    "us-wa-lcb-renewals-open-data": "ok",
     "us-wa-lcb-cannabis-applicants": "ok",
     "us-wa-lcb-cannabis-applicants-se": "ok",
     "us-wa-lcb-testing-labs": "ok"
@@ -324,7 +324,7 @@
    "market": "allowed",
    "stores": 172,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -346,9 +346,9 @@
    "code": "CT",
    "name": "Connecticut",
    "market": "allowed",
-   "stores": 76,
+   "stores": 75,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -370,7 +370,7 @@
    "market": "allowed",
    "stores": 14,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -391,7 +391,7 @@
    "market": "allowed",
    "stores": 77,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -414,7 +414,7 @@
    "market": "allowed",
    "stores": 290,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -463,9 +463,9 @@
    "code": "MA",
    "name": "Massachusetts",
    "market": "allowed",
-   "stores": 406,
+   "stores": 407,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 5,
@@ -489,7 +489,7 @@
    "market": "allowed",
    "stores": 226,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -510,9 +510,9 @@
    "code": "NV",
    "name": "Nevada",
    "market": "allowed",
-   "stores": 109,
+   "stores": 105,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 5
@@ -535,7 +535,7 @@
    "market": "allowed",
    "stores": 331,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 5,
@@ -558,17 +558,17 @@
    "code": "OR",
    "name": "Oregon",
    "market": "allowed",
-   "stores": 748,
+   "stores": 747,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 11,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 3
    },
    "last_fetch": {
-    "us-or-olcc-retailers": "failed",
+    "us-or-olcc-retailers": "ok",
     "us-or-irs-eo-bmf": "ok",
-    "us-or-olcc-licenses": "failed"
+    "us-or-olcc-licenses": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -581,7 +581,7 @@
    "market": "allowed",
    "stores": 9,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -603,7 +603,7 @@
    "market": "allowed",
    "stores": 25,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -624,7 +624,7 @@
    "market": "medical-only",
    "stores": 5,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -644,9 +644,9 @@
    "code": "FL",
    "name": "Florida",
    "market": "medical-only",
-   "stores": 801,
+   "stores": 803,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 5
@@ -669,7 +669,7 @@
    "market": "medical-only",
    "stores": 24,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 7,
+   "store_list_age_days": 9,
    "law_answers": "10/10",
    "registry": {
     "active": 4,
@@ -691,9 +691,9 @@
    "code": "KY",
    "name": "Kentucky",
    "market": "medical-only",
-   "stores": 28,
+   "stores": 29,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -715,7 +715,7 @@
    "market": "medical-only",
    "stores": 29,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 32,
+   "store_list_age_days": 34,
    "law_answers": "10/10",
    "registry": {
     "active": 1,
@@ -736,7 +736,7 @@
    "market": "medical-only",
    "stores": 190,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -758,7 +758,7 @@
    "market": "medical-only",
    "stores": 7,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 32,
+   "store_list_age_days": 34,
    "law_answers": "10/10",
    "registry": {
     "active": 1
@@ -777,7 +777,7 @@
    "market": "medical-only",
    "stores": 8,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 32,
+   "store_list_age_days": 34,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -785,7 +785,7 @@
    },
    "last_fetch": {
     "us-nd-irs-eo-bmf": "ok",
-    "us-nd-hhs-dispensaries": "ok"
+    "us-nd-hhs-dispensaries": "blocked"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -798,7 +798,7 @@
    "market": "medical-only",
    "stores": 16,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 33,
+   "store_list_age_days": 35,
    "law_answers": "10/10",
    "registry": {
     "active": 3,
@@ -820,7 +820,7 @@
    "market": "medical-only",
    "stores": 63,
    "store_list_from": "hand-copied regulator list",
-   "store_list_age_days": 32,
+   "store_list_age_days": 34,
    "law_answers": "10/10",
    "registry": {
     "active": 4
@@ -842,7 +842,7 @@
    "market": "not-permitted",
    "stores": 23,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -901,7 +901,7 @@
    "market": "not-permitted",
    "stores": 5,
    "store_list_from": "source pipeline",
-   "store_list_age_days": 4,
+   "store_list_age_days": 0,
    "law_answers": "10/10",
    "registry": {
     "active": 2,
@@ -1063,7 +1063,7 @@
    },
    "last_fetch": {
     "us-tx-irs-eo-bmf": "ok",
-    "us-tx-dps-tcup-licenses": "failed"
+    "us-tx-dps-tcup-licenses": "ok"
    },
    "gaps": [
     "no full state guide (business, records, community)"
@@ -4132,13 +4132,6 @@
    "landing_url": "https://health.hawaii.gov/medicalcannabisdispensary/dispensary-websites-and-locations/"
   },
   {
-   "id": "us-or-olcc-retailers",
-   "jurisdiction": "OR",
-   "status": "active",
-   "why": "normalize: RuntimeError: us-or-olcc-retailers: no rows kept from 0 (columns: none)",
-   "landing_url": "https://data.oregon.gov/stories/s/h9xu-m9mv"
-  },
-  {
    "id": "us-wa-lcb-licensees",
    "jurisdiction": "WA",
    "status": "queued",
@@ -4370,6 +4363,13 @@
    "landing_url": "https://www.dor.ms.gov/mississippi-medical-cannabis-act"
   },
   {
+   "id": "us-nd-hhs-dispensaries",
+   "jurisdiction": "ND",
+   "status": "blocked",
+   "why": "HTTP 403 at https://www.hhs.nd.gov/mm/dispensary-locations",
+   "landing_url": "https://www.hhs.nd.gov/mm/dispensary-locations"
+  },
+  {
    "id": "us-nd-hhs-manufacturing-facilities",
    "jurisdiction": "ND",
    "status": "queued",
@@ -4412,25 +4412,11 @@
    "landing_url": "https://oklahoma.gov/omma/administrative-actions/administrative-actions.html"
   },
   {
-   "id": "us-or-olcc-licenses",
-   "jurisdiction": "OR",
-   "status": "active",
-   "why": "normalize: RuntimeError: us-or-olcc-licenses: no rows kept from 0 (columns: none)",
-   "landing_url": "https://data.oregon.gov/business/OLCC-Cannabis-Business-Licenses-Endorsements/q32u-cmam"
-  },
-  {
    "id": "us-sd-doh-licensing-portal",
    "jurisdiction": "SD",
    "status": "queued",
    "why": "Checked 2026-12-08 (HTTP 200). The department's Medical Cannabis Establishments page links its establishment licensing portal, an Accela Citizen Access site (aca-prod.accela.com/SDDOH) with a Cannabis module, for applicants to log in and apply. Its only public listing would be a record search form, not a downloadable list; the search was not submitted and no record was read. Needs a downloadable list with registration numbers and addresses from the department; the map below is a placeholder (the portal's result columns were not seen).",
    "landing_url": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/"
-  },
-  {
-   "id": "us-tx-dps-tcup-licenses",
-   "jurisdiction": "TX",
-   "status": "active",
-   "why": "RuntimeError: https://www.dps.texas.gov/section/compassionate-use-program/licensed-dispensaries: <urlopen error [Errno 111] Connection refused>",
-   "landing_url": "https://www.dps.texas.gov/section/compassionate-use-program/licensed-dispensaries"
   },
   {
    "id": "us-tx-dps-tcup-conditional-licensees",
@@ -4473,13 +4459,6 @@
    "status": "queued",
    "why": "Checked 2026-12-08. CCA's list is a Jotform Tables embed (table 262303622658052 on CCA's own Jotform account, titled 'Participating Practitioners (as of 8/12/2026)'). The rows load only inside Jotform's browser app; CCA has turned off download, print and export, and there is no file or open-data copy. Not fetched. Needs a person to decide whether reading the embed is acceptable or to ask CCA for the list. Columns: first name, last name, telehealth, phone, email, practice, city, state, ZIP (no street address, no license number). CCA says the list is opt-in and does not include every certifying practitioner.",
    "landing_url": "https://cca.virginia.gov/medicalcannabis/practitionerlist"
-  },
-  {
-   "id": "us-wa-lcb-renewals-open-data",
-   "jurisdiction": "WA",
-   "status": "active",
-   "why": "RuntimeError: https://data.wa.gov/resource/brpd-b6zd.json?$order=license&$limit=5000&$offset=0: HTTP Error 503: Service Temporarily Unavailable",
-   "landing_url": "https://data.wa.gov/Public-Safety/Washington-State-Liquor-and-Cannabis-Board-LCB-Can/brpd-b6zd"
   }
  ]
 }
