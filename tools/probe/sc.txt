@@ -1,9 +1,15 @@
-# sc r12
-#env GREP=function check_session[\s\S]{0,1500}|<a name="\d+"></a><span[^>]*>[HS][ *]\d+|<option[^>]*value="\d+" >[^<]*(?i:roll|third|second)[^<]*|could not be completed
+# sc r13
+#env GREP=<option[^>]*value="\d+" >Roll call<|<a name="\d+"></a><span[^>]*>[HS][ *]\d+[^<]*(?:(?!<a name=")[\s\S]){0,5000}?(?i:cannabi|marijuana|marihuana|\bhemp\b|tetrahydro|\bTHC\b|\bCBD\b|cannabidiol)|could not be completed
 #env GREPMAX=80
 #env GREPB=0
-#env GREPN=90
-https://www.scstatehouse.gov/actionsearch.php
+#env GREPN=120
+https://www.scstatehouse.gov/actionsearch.php?session=122
+https://www.scstatehouse.gov/actionsearch.php?session=123
+https://www.scstatehouse.gov/actionsearch.php?session=124
 https://www.scstatehouse.gov/actionsearch.php?session=125
-https://www.scstatehouse.gov/actionsearch.php?op=actionsearch&session=125&actioncode=205&summary=T&headerfooter=1
-https://www.scstatehouse.gov/billsearch.php?billnumbers=21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60&session=126&summary=T
+https://www.scstatehouse.gov/actionsearch.php?session=126
+https://www.scstatehouse.gov/actionsearch.php?op=actionsearch&session=126&actioncode=345&summary=T&headerfooter=1
+https://www.scstatehouse.gov/actionsearch.php?op=actionsearch&session=125&actioncode=345&summary=T&headerfooter=1
+https://www.scstatehouse.gov/actionsearch.php?op=actionsearch&session=124&actioncode=345&summary=T&headerfooter=1
+https://www.scstatehouse.gov/actionsearch.php?op=actionsearch&session=123&actioncode=345&summary=T&headerfooter=1
+https://www.scstatehouse.gov/actionsearch.php?op=actionsearch&session=122&actioncode=345&summary=T&headerfooter=1
