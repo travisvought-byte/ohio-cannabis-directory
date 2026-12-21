@@ -1,5 +1,6 @@
-# California bill analyses: format check on committee sites (pos-ca r5)
-#env HEAD=400
-#env HREF_RE=(?i)analys|agenda|\.pdf|hearing|AB|SB
-https://sbp.senate.ca.gov/hearings/bill-hearings/2023-bill-hearings
-https://abp.assembly.ca.gov/hearings/bill-hearings
+# California bill analyses: format check, Assembly B&P combined analyses (pos-ca r6)
+#env GREP=(?i)REGISTERED SUPPORT|unless amended|if amended|SUBJECT:.{0,80}cannabis
+#env GREPMAX=12
+#env GREPB=100
+#env GREPN=1800
+https://abp.assembly.ca.gov/sites/abp.assembly.ca.gov/files/04-25-23%20Agenda%20%2B%20Analyses.pdf
