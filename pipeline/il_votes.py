@@ -228,6 +228,20 @@ def old_bill_ids(sessions):
     return {b['bill_id'] for b in old.get('bills', []) if b.get('session_name') in sessions}
 
 
+def finished_sessions():
+    """Sessions an earlier run read in full: the file's own sessions_complete list, or for a file written before that
+    list existed, its sessions that are not named in sessions_not_read."""
+    path = vc.OUT / f'{STATE}.json'
+    if not path.exists():
+        return set()
+    old = json.loads(path.read_text(encoding='utf-8'))
+    rules = old.get('rules', {})
+    if 'sessions_complete' in rules:
+        return set(rules['sessions_complete'])
+    not_read = ' '.join(rules.get('sessions_not_read', []))
+    return {x['session_name'] for x in old.get('sessions', []) if x['session_name'] not in not_read}
+
+
 def ga_cookie(gaid, gnum, y1, y2):
     """The cookies the site's own General Assembly selector sets (ILGA.Web.GAId, GANum and GALabel, as in its /ga page
     script); without GALabel the site keeps showing the current General Assembly (probe, December 21, 2026)."""
@@ -249,9 +263,17 @@ def run():
     except Exception as e:  # noqa: BLE001
         print(f'IL: General Assembly list failed ({e})')
         return 1
+    done_before, complete = finished_sessions(), set()
     for ga in gas:
         gaid, gnum, y1, y2 = ga
         sname = session_name(gnum, y1, y2)
+        if sname in done_before and not (cur and cur[0] == gnum):
+            # a past General Assembly read in full by an earlier run: its votes are final, so they are kept as read
+            # then (marked with that date) and the time goes to General Assemblies not yet read
+            print(f'IL {sname}: read in full on an earlier run; kept')
+            failed_bills |= old_bill_ids({sname})
+            complete.add(sname)
+            continue
         if time.monotonic() - t0 > BUDGET:
             NOT_READ.append(sname)
             partial.add(sname)
@@ -315,11 +337,15 @@ def run():
                     rolls.append(r)
                     got += 1
         print(f'IL {sname}: {len(listed)} bills listed, {len(picked)} cannabis bills, {got} floor roll calls', flush=True)
+        if sname not in partial:
+            complete.add(sname)
     seen = {f'{STATE}|{r["session_name"]}|{r["bill"]}' for r in rolls}
     failed_bills |= old_bill_ids(partial) - seen
     for s in SKIPPED:
         print('IL skipped:', s)
-    return vc.write(STATE, vc.carry_forward(STATE, record(rolls, people, f.log), failed_bills, failed_links))
+    rec = vc.carry_forward(STATE, record(rolls, people, f.log), failed_bills, failed_links)
+    rec['rules']['sessions_complete'] = sorted(complete)
+    return vc.write(STATE, rec)
 
 
 def record(rolls, people, log=None):

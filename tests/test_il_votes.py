@@ -150,5 +150,21 @@ class TestCookie(unittest.TestCase):
         self.assertIn('112th%20', il.ga_cookie(1, 112, 2041, 2042))
 
 
+class TestFinishedSessions(unittest.TestCase):
+    def test_from_not_read_and_from_list(self):
+        import json
+        import tempfile
+        from unittest import mock
+        old = {'sessions': [{'session_name': '103rd General Assembly (2023-2024)'},
+                            {'session_name': '101st General Assembly (2019-2020)'}],
+               'rules': {'sessions_not_read': ['101st General Assembly (2019-2020) (bill lists from /x)']}}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(vc, 'OUT', Path(d)):
+            (Path(d) / 'IL.json').write_text(json.dumps(old), encoding='utf-8')
+            self.assertEqual(il.finished_sessions(), {'103rd General Assembly (2023-2024)'})
+            old['rules']['sessions_complete'] = ['102nd General Assembly (2021-2022)']
+            (Path(d) / 'IL.json').write_text(json.dumps(old), encoding='utf-8')
+            self.assertEqual(il.finished_sessions(), {'102nd General Assembly (2021-2022)'})
+
+
 if __name__ == '__main__':
     unittest.main()
