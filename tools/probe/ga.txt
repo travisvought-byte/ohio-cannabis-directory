@@ -1,15 +1,7 @@
-# ga r4
-#env HEAD=1200
+# ga r5
 #env RAW=xsd
-#env RAWAT=GetVotes
-#env RAWN=5000
-http://webservices.legis.ga.gov/GGAServices/Votes/Service.svc?xsd=xsd0
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/GetSessionsJson
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/rest/GetSessionsJson
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/json/GetSessionsJson
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/rest/help
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/json/help
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/api/help
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/help
-http://webservices.legis.ga.gov/GGAServices/help
-http://webservices.legis.ga.gov/
+#env RAWAT=name="Vote"
+#env RAWN=9000
+http://webservices.legis.ga.gov/GGAServices/Votes/Service.svc?xsd=xsd2
+http://webservices.legis.ga.gov/GGAServices/Votes/Service.svc?xsd=xsd1
+POST http://webservices.legis.ga.gov/Session/Service.svc <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetSessions xmlns="http://www.legis.ga.gov/2009/01/01/services/"/></s:Body></s:Envelope>
