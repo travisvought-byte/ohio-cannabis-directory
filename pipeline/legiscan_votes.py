@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/state-votes'
 CACHE = Path(os.environ.get('LEGISCAN_CACHE', '/tmp/legiscan-cache'))
 API = 'https://api.legiscan.com/'
-OWN_SOURCE = {'AR', 'AZ', 'CA', 'CO', 'DE', 'FL', 'IA', 'ID', 'IN', 'KS', 'KY', 'LA', 'MA', 'MD', 'MI', 'MN', 'MO', 'MS', 'MT', 'NC', 'ND', 'NE', 'NH', 'NJ', 'NM', 'NV', 'NY', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'UT', 'VA', 'VT', 'WA', 'WI', 'WV', 'WY'}  # pipeline/<xx>_votes.py read these legislatures' own files and pages
+OWN_SOURCE = {'AR', 'AZ', 'CA', 'CO', 'DE', 'FL', 'GA', 'IA', 'ID', 'IL', 'IN', 'KS', 'KY', 'LA', 'MA', 'MD', 'ME', 'MI', 'MN', 'MO', 'MS', 'MT', 'NC', 'ND', 'NE', 'NH', 'NJ', 'NM', 'NV', 'NY', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'UT', 'VA', 'VT', 'WA', 'WI', 'WV', 'WY'}  # pipeline/<xx>_votes.py read these legislatures' own files and pages
 FROM_YEAR = 2017  # sessions ending this year or later: the years most states voted on medical, adult-use and hemp-THC laws
 STATES = ('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND '
           'OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY').split()

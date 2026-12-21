@@ -52,6 +52,9 @@ on:
       - 'pipeline/ut_votes.py'
       - 'pipeline/vt_votes.py'
       - 'pipeline/wy_votes.py'
+      - 'pipeline/ga_votes.py'
+      - 'pipeline/me_votes.py'
+      - 'pipeline/il_votes.py'
       - '.github/workflows/open-state-votes.yml'
   workflow_dispatch:
     inputs:
@@ -78,7 +81,7 @@ jobs:
         env:
           WANT: ${{ github.event.inputs.states }}
         run: |
-          all="ar az co de fl ia id in ks ky la ma md mi mn mo ms mt nc nd ne nh nm nv ny ok or pa ri sc sd ut va vt wi wv wy"
+          all="ar az co de fl ga ia id il in ks ky la ma md me mi mn mo ms mt nc nd ne nh nm nv ny ok or pa ri sc sd ut va vt wi wv wy"
           want="${WANT:-all}"
           [ "$want" = all ] && want="$all"
           out=""
@@ -91,7 +94,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 26
+      max-parallel: 44
       matrix:
         state: ${{ fromJSON(needs.plan.outputs.states) }}
     steps:
@@ -102,7 +105,7 @@ jobs:
       - name: Install
         run: |
           pip install -r requirements.txt
-          case " ky wv ms fl la ia mo id nm md de mn az in ut vt wy " in
+          case " ky wv ms fl la ia mo id nm md de mn az in ut vt wy me il " in
             *" ${{ matrix.state }} "*) { sudo apt-get update -qq || echo "apt-get update had errors; installing from the cached lists"; } && sudo apt-get install -y -qq poppler-utils;;
           esac
       - name: Pull ${{ matrix.state }} cannabis bills and roll calls
