@@ -1,11 +1,13 @@
-# tx r3
-#env HEAD=2500
-#env HREF_RE=(?i)journal|vote|jrnl|htm|History|Text|Bill
-https://capitol.texas.gov/robots.txt
-https://journals.senate.texas.gov/robots.txt
-https://journals.house.texas.gov/robots.txt
-https://capitol.texas.gov/BillLookup/History.aspx?LegSess=86R&Bill=HB1325
-https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB3
-https://capitol.texas.gov/BillLookup/VoteInfo.aspx
-https://capitol.texas.gov/Reports/GeneralVotesByDateSenate.aspx
-https://journals.senate.texas.gov/sjrnl/home.htm
+# tx r4
+#env HEAD=1500
+#env HREF_RE=(?i)journal|vote|jrnl|htm|pdf
+#env RAW=home\.htm$|/$
+#env RAWAT=<script|<app-root
+#env RAWN=4000
+https://cdn.tlc.texas.gov/robots.txt
+https://tlc.texas.gov/robots.txt
+https://journals.senate.texas.gov/
+https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY45FINAL.HTM
+https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSDAY45FINAL.HTM
+https://journals.house.texas.gov/hjrnl/86r/pdf/86RDAY45FINAL.PDF
+https://journals.senate.texas.gov/sjrnl/86r/pdf/86RSDAY45FINAL.PDF
