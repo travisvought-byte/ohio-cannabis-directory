@@ -15,9 +15,14 @@ for line in open(URLS):
     if not url or url.startswith('#'):
         continue
     data = None
+    hdr = None
     if url.startswith('POST '):
         _, url, body = url.split(' ', 2)
         data = body.encode()
+    elif url.startswith('SOAP '):  # SOAP <url> <SOAPAction> <xml body>: SOAP 1.1 request
+        _, url, action, body = url.split(' ', 3)
+        data = body.encode()
+        hdr = {'Content-Type': 'text/xml; charset=utf-8', 'SOAPAction': action}
     print(f'\n######## {url}')
     if url.endswith('/robots.txt'):  # robots.txt itself is always fetchable; print it raw with repr to see blank lines
         import urllib.request
@@ -28,7 +33,7 @@ for line in open(URLS):
             print('FAILED', e)
         continue
     try:
-        raw = f.get(url, data=data, headers={'Content-Type': 'application/json; charset=utf-8'} if data else None)
+        raw = f.get(url, data=data, headers=hdr or ({'Content-Type': 'application/json; charset=utf-8'} if data else None))
     except Exception as e:  # noqa: BLE001
         print('FAILED', e); continue
     if raw[:4] == b'%PDF':
