@@ -2,287 +2,924 @@
   "state": "HI",
   "name": "Hawaii",
   "program": "medical-only",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-21",
   "summary": "Hawaii is a medical-only state. The Department of Health's Office of Medical Cannabis Control and Regulation (OMCCR) licenses 8 vertically integrated dispensaries, a number unchanged since April 2016, that run 10 production centers and 24 retail locations. Getting in costs a $5,000 application, a $75,000 license fee and proof of at least $1,000,000 in financial resources, and advertising in almost every medium is banned. Interim rules in HAR chapter 11-850 were amended effective November 17, 2025.",
   "regulator": {
     "name": "Hawaii Department of Health, Office of Medical Cannabis Control and Regulation",
     "url": "https://health.hawaii.gov/medicalcannabisdispensary/",
     "rules_url": "https://health.hawaii.gov/medicalcannabis/11-850/",
     "contact_url": "https://health.hawaii.gov/medicalcannabisdispensary/contact-us/",
-    "source_ids": ["hi-omccr-dispensary", "hi-omccr-home"]
+    "source_ids": [
+      "hi-omccr-dispensary",
+      "hi-omccr-home"
+    ]
   },
   "license_types": [
-    {"id": "dispensary-license", "name": "Medical cannabis dispensary license (vertically integrated)", "category": "all",
-     "plain": "One license covers growing, making products and selling at retail. There are 8 statewide: 3 in Honolulu, 2 in Hawaii County, 2 in Maui County and 1 on Kauai. More may be issued based on patient need, no more than one per 500 qualifying patients per county. Applicants must show at least $1,000,000 in financial resources per license plus $100,000 per retail location.",
-     "annual_fee": "$75,000 license fee on selection; renewal is figured from production center and retail location fees",
-     "application_fee": "$5,000 (non-refundable)",
-     "source_ids": ["hi-har-ramseyer", "hi-ar-2026"]},
-    {"id": "production-center", "name": "Production center (under a dispensary license)", "category": "cultivation",
-     "plain": "Where a licensee grows and manufactures. Each center is limited to 5,000 plants, with possible additions at the department's discretion up to 7,500 per center and 15,000 per licensee. Perimeter fencing and locked storage are required.",
-     "annual_fee": "Renewal base fee $25,000 to $90,000 depending on plant count and manufacturing type, less county and market-share discounts",
-     "application_fee": null,
-     "source_ids": ["hi-har-ramseyer"]},
-    {"id": "retail-location", "name": "Retail dispensing location (under a dispensary license)", "category": "retail",
-     "plain": "Where patients buy. Open only 8 a.m. to 8 p.m. Must be at least 750 feet from a playground or school.",
-     "annual_fee": "Renewal base fee $20,000 per retail location, less county and market-share discounts",
-     "application_fee": null,
-     "source_ids": ["hi-har-ramseyer"]}
+    {
+      "id": "dispensary-license",
+      "name": "Medical cannabis dispensary license (vertically integrated)",
+      "category": "all",
+      "plain": "One license covers growing, making products and selling at retail. There are 8 statewide: 3 in Honolulu, 2 in Hawaii County, 2 in Maui County and 1 on Kauai. More may be issued based on patient need, no more than one per 500 qualifying patients per county. Applicants must show at least $1,000,000 in financial resources per license plus $100,000 per retail location.",
+      "annual_fee": "$75,000 license fee on selection; renewal is figured from production center and retail location fees",
+      "application_fee": "$5,000 (non-refundable)",
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-ar-2026"
+      ]
+    },
+    {
+      "id": "production-center",
+      "name": "Production center (under a dispensary license)",
+      "category": "cultivation",
+      "plain": "Where a licensee grows and manufactures. Each center is limited to 5,000 plants, with possible additions at the department's discretion up to 7,500 per center and 15,000 per licensee. Perimeter fencing and locked storage are required.",
+      "annual_fee": "Renewal base fee $25,000 to $90,000 depending on plant count and manufacturing type, less county and market-share discounts",
+      "application_fee": null,
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "id": "retail-location",
+      "name": "Retail dispensing location (under a dispensary license)",
+      "category": "retail",
+      "plain": "Where patients buy. Open only 8 a.m. to 8 p.m. Must be at least 750 feet from a playground or school.",
+      "annual_fee": "Renewal base fee $20,000 per retail location, less county and market-share discounts",
+      "application_fee": null,
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    }
   ],
   "topics": [
-    {"id": "licensing", "title": "Licenses and renewal",
-     "applies_to": ["all"],
-     "plain": "Hawaii has had the same 8 licensees since April 29, 2016. A license lasts one year and renewal applications are due at least 60 days before it expires. One person may hold only one license, and licenses cannot be transferred without department approval.",
-     "qa": [
-       {"q": "Can I apply for a new dispensary license now?", "a": "depends",
-        "detail": "The rules allow more licenses only based on patient need, at no more than one per 500 qualifying patients per county. The department reports 8 licensees, unchanged since 2016.",
-        "citation": "HAR § 11-850-5; OMCCR 2026 annual report", "source_ids": ["hi-har-ramseyer", "hi-ar-2026"]},
-       {"q": "Do renewal fees depend on where I operate?", "a": "yes",
-        "detail": "Base fees are discounted 0% on Oahu, 5% in Hawaii and Maui counties and 10% on Kauai, and again by 0%, 5% or 10% based on prior-year market share.",
-        "citation": "HAR § 11-850-28", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "How much money do I need to show to apply?", "a": "yes",
-        "detail": "At least $1,000,000 per license plus $100,000 per retail location.",
-        "citation": "HAR §§ 11-850-13 to -17", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "Do I need an annual financial audit?", "a": "yes",
-        "detail": "Licensees file quarterly reports and an annual independent financial audit.",
-        "citation": "HAR §§ 11-850-38, -39", "source_ids": ["hi-har-ramseyer"]}
-     ],
-     "source_ids": ["hi-har-ramseyer", "hi-ar-2026"]},
-    {"id": "local-approval", "title": "Location limits",
-     "applies_to": ["retail", "cultivation"],
-     "plain": "No dispensary facility may be within 750 feet of a playground or school, and no more than one retail location may share an address.",
-     "qa": [
-       {"q": "Is there a buffer around schools?", "a": "yes",
-        "detail": "750 feet from a playground or school.",
-        "citation": "HAR § 11-850-8", "source_ids": ["hi-har-ramseyer"]}
-     ],
-     "source_ids": ["hi-har-ramseyer"]},
-    {"id": "track-trace", "title": "Electronic tracking",
-     "applies_to": ["all"],
-     "plain": "Inventory is tracked electronically from propagation to sale, disposal or destruction, including quarantined, recalled and returned product. The department has real-time, 24-hour access. The DOH's 2026 report names the BioTrack THC seed-to-sale system as its tax data source. Tracking problems were the most common violation in 2025.",
-     "qa": [
-       {"q": "What happens if the tracking system goes down?", "a": "yes",
-        "detail": "Operations that depend on it must stop until it is restored.",
-        "citation": "HAR § 11-850-61(c)-(e)", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "Must my point-of-sale block over-limit sales?", "a": "yes",
-        "detail": "The sales system must automatically block sales over legal limits, with no manual override.",
-        "citation": "HAR § 11-850-61(b)", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "Are tracking mistakes a common violation?", "a": "yes",
-        "detail": "DOH found 18 licensing violations from January 1 to December 1, 2025; the most common involved tracking requirements under HAR § 11-850-61.",
-        "citation": "OMCCR 2026 annual report", "source_ids": ["hi-ar-2026"]}
-     ],
-     "source_ids": ["hi-har-ramseyer", "hi-ar-2026"]},
-    {"id": "security", "title": "Security",
-     "applies_to": ["all"],
-     "plain": "Facilities need 24-hour video, alarms and locked entry points. Production centers need perimeter fencing. Retail locations need an ID-check protocol, a separate secured sales room with locked cases, and exterior lighting on every entry.",
-     "qa": [
-       {"q": "How long must I keep security video?", "a": "yes",
-        "detail": "At least 50 days.",
-        "citation": "HAR ch. 11-850, subchapter 4", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "What do I do after a security breach?", "a": "yes",
-        "detail": "Immediately suspend operations, secure the facility and notify the department.",
-        "citation": "HAR § 11-850-51(b)", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "How many customers can be in the sales room?", "a": "yes",
-        "detail": "No more than two customers per employee.",
-        "citation": "HAR § 11-850-53", "source_ids": ["hi-har-ramseyer"]}
-     ],
-     "source_ids": ["hi-har-ramseyer"]},
-    {"id": "inventory-records", "title": "Records",
-     "applies_to": ["all"],
-     "plain": "Keep records for six years. Written standard operating procedures cover production, sales, storage and disposal.",
-     "qa": [
-       {"q": "How long do I keep records?", "a": "yes",
-        "detail": "Six years.",
-        "citation": "HAR § 11-850-41", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "Do I need written SOPs?", "a": "yes",
-        "detail": "Written SOPs are required for production, sales, storage and disposal.",
-        "citation": "HAR § 11-850-71", "source_ids": ["hi-har-ramseyer"]}
-     ],
-     "source_ids": ["hi-har-ramseyer"]},
-    {"id": "packaging-labeling", "title": "Products, edibles and packaging",
-     "applies_to": ["cultivation", "manufacturing", "retail"],
-     "plain": "Flower is sold as dried female flowers with nothing added. Edibles such as capsules, gummies, chocolates and beverages are allowed, up to 10 mg THC per serving and 1,000 mg per package. Packaging is child-resistant and opaque.",
-     "qa": [
-       {"q": "Is there a per-serving THC limit on edibles?", "a": "yes",
-        "detail": "No more than 10 mg THC per dose, serving or wrapped item and 1,000 mg per pack, with a portioning aid such as scoring or single-serving packs.",
-        "citation": "HAR § 11-850-76", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "Can edibles look like candy?", "a": "no",
-        "detail": "They may not resemble commercial candy or depict people, animals or fruit, and the word candy may not be used on packaging or marketing.",
-        "citation": "HAR § 11-850-76", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "Must packaging be opaque?", "a": "yes",
-        "detail": "Opaque, child-resistant under 16 C.F.R. part 1700, and packaged in final form where the product is made.",
-        "citation": "HAR § 11-850-142", "source_ids": ["hi-142"]},
-       {"q": "Can I sell vape oils?", "a": "depends",
-        "detail": "Inhalable oil extracts or concentrates are allowed if they contain no nicotine, hemp or hemp-derived cannabinoids, tobacco or other non-cannabis substances.",
-        "citation": "HAR ch. 11-850 as amended (DOH news release, Nov. 17, 2025)", "source_ids": ["hi-news-2025"]}
-     ],
-     "source_ids": ["hi-har-ramseyer", "hi-142", "hi-news-2025"]},
-    {"id": "advertising", "title": "Advertising and displays",
-     "applies_to": ["retail", "all"],
-     "plain": "Dispensaries may not advertise on radio, TV, the internet, social media, newspapers, magazines, billboards or transit. They may share contact info, location and a product list on a website or by private message when someone asks.",
-     "qa": [
-       {"q": "Can I post on social media?", "a": "no",
-        "detail": "Social media and the internet are listed as prohibited advertising media.",
-        "citation": "HAR § 11-850-145", "source_ids": ["hi-145"]},
-       {"q": "Can I have a website with my menu?", "a": "yes",
-        "detail": "General information on request: contact details, location and a product list with descriptions limited to label information.",
-        "citation": "HAR § 11-850-145", "source_ids": ["hi-145"]},
-       {"q": "Can menus or signs show celebrities or influencers?", "a": "no",
-        "detail": "Ads, signs, menus and waiting room displays may not depict cannabis use, children, celebrities, influencers, child-appealing cartoons, or products that look like food or candy.",
-        "citation": "HAR ch. 11-850 as amended (DOH news release, Nov. 17, 2025)", "source_ids": ["hi-news-2025"]}
-     ],
-     "source_ids": ["hi-145", "hi-news-2025"]},
-    {"id": "employees", "title": "Employees",
-     "applies_to": ["all"],
-     "plain": "Employees must be at least 21. Licensees train employees at hire and every year.",
-     "qa": [
-       {"q": "Can I hire someone who is 19?", "a": "no",
-        "detail": "Employees must be at least 21.",
-        "citation": "HAR § 11-850-34", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "Is annual training required?", "a": "yes",
-        "detail": "Training at hire and every year.",
-        "citation": "HAR § 11-850-34", "source_ids": ["hi-har-ramseyer"]}
-     ],
-     "source_ids": ["hi-har-ramseyer"]},
-    {"id": "sales-limits", "title": "Purchase limits and store hours",
-     "applies_to": ["retail"],
-     "plain": "Patients and caregivers may buy up to 4 ounces in 15 days or 8 ounces in 30 days, at any dispensary in the state. Stores open 8 a.m. to 8 p.m. Registered out-of-state patients can buy too.",
-     "qa": [
-       {"q": "What is the purchase limit?", "a": "yes",
-        "detail": "No more than four ounces in 15 consecutive days or eight ounces in 30 consecutive days.",
-        "citation": "HRS § 329D-13; HAR § 11-850-42", "source_ids": ["hi-hrs-329d-13", "hi-har-ramseyer"]},
-       {"q": "Can a store stay open until 10 p.m.?", "a": "no",
-        "detail": "Retail hours are limited to 8:00 a.m. to 8:00 p.m.",
-        "citation": "HAR § 11-850-33", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "Can a medical provider certify patients inside a dispensary?", "a": "no",
-        "detail": "In-person or telehealth certification visits at dispensary facilities are prohibited.",
-        "citation": "HAR ch. 11-850 as amended (DOH news release, Nov. 17, 2025)", "source_ids": ["hi-news-2025"]},
-       {"q": "Can a caregiver come into the waiting room?", "a": "yes",
-        "detail": "A patient's designated caregiver may accompany the patient. Product may not be stored, displayed or sold in the waiting room.",
-        "citation": "HAR ch. 11-850 as amended (DOH news release, Nov. 17, 2025)", "source_ids": ["hi-news-2025"]}
-     ],
-     "source_ids": ["hi-hrs-329d-13", "hi-har-ramseyer", "hi-news-2025"]},
-    {"id": "delivery-transport", "title": "Transport and sales between dispensaries",
-     "applies_to": ["all"],
-     "plain": "Transport needs a manifest, secured containers and an employee along. One licensee may sell another up to 800 ounces in 30 days unless the department approves more.",
-     "qa": [
-       {"q": "Can I buy product from another licensee?", "a": "yes",
-        "detail": "Up to 800 ounces from a single licensee within 30 days, unless the department approves an exception. Manifests are filed before the sale and completed within one week.",
-        "citation": "HAR § 11-850-45; DOH news release, Nov. 17, 2025", "source_ids": ["hi-har-ramseyer", "hi-news-2025"]},
-       {"q": "Do transports need a manifest?", "a": "yes",
-        "detail": "A manifest, secured containers and an accompanying employee.",
-        "citation": "HAR § 11-850-36", "source_ids": ["hi-har-ramseyer"]}
-     ],
-     "source_ids": ["hi-har-ramseyer", "hi-news-2025"]},
-    {"id": "inspections-recalls", "title": "Inspections",
-     "applies_to": ["all"],
-     "plain": "Each licensee gets one announced inspection a year and any number of unannounced ones. In 2025 DOH made 37 production center and 66 retail inspections.",
-     "qa": [
-       {"q": "Can inspectors show up unannounced?", "a": "yes",
-        "detail": "One announced annual inspection plus unlimited unannounced inspections.",
-        "citation": "HAR § 11-850-37", "source_ids": ["hi-har-ramseyer"]},
-       {"q": "Can I file a product complaint with the state?", "a": "yes",
-        "detail": "OMCCR has a product complaint form.",
-        "citation": "OMCCR dispensary program page", "source_ids": ["hi-omccr-dispensary"]}
-     ],
-     "source_ids": ["hi-har-ramseyer", "hi-ar-2026"]},
-    {"id": "taxes", "title": "Taxes",
-     "applies_to": ["all"],
-     "plain": "No cannabis-specific tax rate was found in the sources read. DOH reports that licensees paid $2,828,019 in excise taxes in 2025 ($17,247,813 since the program began).",
-     "qa": [
-       {"q": "Do licensees pay state excise tax?", "a": "yes",
-        "detail": "DOH reports $2,828,019 in excise taxes paid in 2025.",
-        "citation": "OMCCR 2026 annual report", "source_ids": ["hi-ar-2026"]}
-     ],
-     "source_ids": ["hi-ar-2026"]}
+    {
+      "id": "licensing",
+      "title": "Licenses and renewal",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Hawaii has had the same 8 licensees since April 29, 2016. A license lasts one year and renewal applications are due at least 60 days before it expires. One person may hold only one license, and licenses cannot be transferred without department approval.",
+      "qa": [
+        {
+          "q": "Can I apply for a new dispensary license now?",
+          "a": "depends",
+          "detail": "The rules allow more licenses only based on patient need, at no more than one per 500 qualifying patients per county. The department reports 8 licensees, unchanged since 2016.",
+          "citation": "HAR § 11-850-5; OMCCR 2026 annual report",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-ar-2026"
+          ]
+        },
+        {
+          "q": "Do renewal fees depend on where I operate?",
+          "a": "yes",
+          "detail": "Base fees are discounted 0% on Oahu, 5% in Hawaii and Maui counties and 10% on Kauai, and again by 0%, 5% or 10% based on prior-year market share.",
+          "citation": "HAR § 11-850-28",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "How much money do I need to show to apply?",
+          "a": "yes",
+          "detail": "At least $1,000,000 per license plus $100,000 per retail location.",
+          "citation": "HAR §§ 11-850-13 to -17",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Do I need an annual financial audit?",
+          "a": "yes",
+          "detail": "Licensees file quarterly reports and an annual independent financial audit.",
+          "citation": "HAR §§ 11-850-38, -39",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-ar-2026"
+      ]
+    },
+    {
+      "id": "local-approval",
+      "title": "Location limits",
+      "applies_to": [
+        "retail",
+        "cultivation"
+      ],
+      "plain": "No dispensary facility may be within 750 feet of a playground or school, and no more than one retail location may share an address.",
+      "qa": [
+        {
+          "q": "Is there a buffer around schools?",
+          "a": "yes",
+          "detail": "750 feet from a playground or school.",
+          "citation": "HAR § 11-850-8",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "id": "track-trace",
+      "title": "Electronic tracking",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Inventory is tracked electronically from propagation to sale, disposal or destruction, including quarantined, recalled and returned product. The department has real-time, 24-hour access. The DOH's 2026 report names the BioTrack THC seed-to-sale system as its tax data source. Tracking problems were the most common violation in 2025.",
+      "qa": [
+        {
+          "q": "What happens if the tracking system goes down?",
+          "a": "yes",
+          "detail": "Operations that depend on it must stop until it is restored.",
+          "citation": "HAR § 11-850-61(c)-(e)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Must my point-of-sale block over-limit sales?",
+          "a": "yes",
+          "detail": "The sales system must automatically block sales over legal limits, with no manual override.",
+          "citation": "HAR § 11-850-61(b)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Are tracking mistakes a common violation?",
+          "a": "yes",
+          "detail": "DOH found 18 licensing violations from January 1 to December 1, 2025; the most common involved tracking requirements under HAR § 11-850-61.",
+          "citation": "OMCCR 2026 annual report",
+          "source_ids": [
+            "hi-ar-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-ar-2026"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Facilities need 24-hour video, alarms and locked entry points. Production centers need perimeter fencing. Retail locations need an ID-check protocol, a separate secured sales room with locked cases, and exterior lighting on every entry.",
+      "qa": [
+        {
+          "q": "How long must I keep security video?",
+          "a": "yes",
+          "detail": "At least 50 days.",
+          "citation": "HAR ch. 11-850, subchapter 4",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "What do I do after a security breach?",
+          "a": "yes",
+          "detail": "Immediately suspend operations, secure the facility and notify the department.",
+          "citation": "HAR § 11-850-51(b)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "How many customers can be in the sales room?",
+          "a": "yes",
+          "detail": "No more than two customers per employee.",
+          "citation": "HAR § 11-850-53",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "id": "inventory-records",
+      "title": "Records",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Keep records for six years. Written standard operating procedures cover production, sales, storage and disposal.",
+      "qa": [
+        {
+          "q": "How long do I keep records?",
+          "a": "yes",
+          "detail": "Six years.",
+          "citation": "HAR § 11-850-41",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Do I need written SOPs?",
+          "a": "yes",
+          "detail": "Written SOPs are required for production, sales, storage and disposal.",
+          "citation": "HAR § 11-850-71",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "id": "packaging-labeling",
+      "title": "Products, edibles and packaging",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Flower is sold as dried female flowers with nothing added. Edibles such as capsules, gummies, chocolates and beverages are allowed, up to 10 mg THC per serving and 1,000 mg per package. Packaging is child-resistant and opaque.",
+      "qa": [
+        {
+          "q": "Is there a per-serving THC limit on edibles?",
+          "a": "yes",
+          "detail": "No more than 10 mg THC per dose, serving or wrapped item and 1,000 mg per pack, with a portioning aid such as scoring or single-serving packs.",
+          "citation": "HAR § 11-850-76",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can edibles look like candy?",
+          "a": "no",
+          "detail": "They may not resemble commercial candy or depict people, animals or fruit, and the word candy may not be used on packaging or marketing.",
+          "citation": "HAR § 11-850-76",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Must packaging be opaque?",
+          "a": "yes",
+          "detail": "Opaque, child-resistant under 16 C.F.R. part 1700, and packaged in final form where the product is made.",
+          "citation": "HAR § 11-850-142",
+          "source_ids": [
+            "hi-142"
+          ]
+        },
+        {
+          "q": "Can I sell vape oils?",
+          "a": "depends",
+          "detail": "Inhalable oil extracts or concentrates are allowed if they contain no nicotine, hemp or hemp-derived cannabinoids, tobacco or other non-cannabis substances.",
+          "citation": "HAR ch. 11-850 as amended (DOH news release, Nov. 17, 2025)",
+          "source_ids": [
+            "hi-news-2025"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-142",
+        "hi-news-2025"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising and displays",
+      "applies_to": [
+        "retail",
+        "all"
+      ],
+      "plain": "Dispensaries may not advertise on radio, TV, the internet, social media, newspapers, magazines, billboards or transit. They may share contact info, location and a product list on a website or by private message when someone asks.",
+      "qa": [
+        {
+          "q": "Can I post on social media?",
+          "a": "no",
+          "detail": "Social media and the internet are listed as prohibited advertising media.",
+          "citation": "HAR § 11-850-145",
+          "source_ids": [
+            "hi-145"
+          ]
+        },
+        {
+          "q": "Can I have a website with my menu?",
+          "a": "yes",
+          "detail": "General information on request: contact details, location and a product list with descriptions limited to label information.",
+          "citation": "HAR § 11-850-145",
+          "source_ids": [
+            "hi-145"
+          ]
+        },
+        {
+          "q": "Can menus or signs show celebrities or influencers?",
+          "a": "no",
+          "detail": "Ads, signs, menus and waiting room displays may not depict cannabis use, children, celebrities, influencers, child-appealing cartoons, or products that look like food or candy.",
+          "citation": "HAR ch. 11-850 as amended (DOH news release, Nov. 17, 2025)",
+          "source_ids": [
+            "hi-news-2025"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-145",
+        "hi-news-2025"
+      ]
+    },
+    {
+      "id": "employees",
+      "title": "Employees",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Employees must be at least 21. Licensees train employees at hire and every year.",
+      "qa": [
+        {
+          "q": "Can I hire someone who is 19?",
+          "a": "no",
+          "detail": "Employees must be at least 21.",
+          "citation": "HAR § 11-850-34",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Is annual training required?",
+          "a": "yes",
+          "detail": "Training at hire and every year.",
+          "citation": "HAR § 11-850-34",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "id": "sales-limits",
+      "title": "Purchase limits and store hours",
+      "applies_to": [
+        "retail"
+      ],
+      "plain": "Patients and caregivers may buy up to 4 ounces in 15 days or 8 ounces in 30 days, at any dispensary in the state. Stores open 8 a.m. to 8 p.m. Registered out-of-state patients can buy too.",
+      "qa": [
+        {
+          "q": "What is the purchase limit?",
+          "a": "yes",
+          "detail": "No more than four ounces in 15 consecutive days or eight ounces in 30 consecutive days.",
+          "citation": "HRS § 329D-13; HAR § 11-850-42",
+          "source_ids": [
+            "hi-hrs-329d-13",
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can a store stay open until 10 p.m.?",
+          "a": "no",
+          "detail": "Retail hours are limited to 8:00 a.m. to 8:00 p.m.",
+          "citation": "HAR § 11-850-33",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can a medical provider certify patients inside a dispensary?",
+          "a": "no",
+          "detail": "In-person or telehealth certification visits at dispensary facilities are prohibited.",
+          "citation": "HAR ch. 11-850 as amended (DOH news release, Nov. 17, 2025)",
+          "source_ids": [
+            "hi-news-2025"
+          ]
+        },
+        {
+          "q": "Can a caregiver come into the waiting room?",
+          "a": "yes",
+          "detail": "A patient's designated caregiver may accompany the patient. Product may not be stored, displayed or sold in the waiting room.",
+          "citation": "HAR ch. 11-850 as amended (DOH news release, Nov. 17, 2025)",
+          "source_ids": [
+            "hi-news-2025"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-hrs-329d-13",
+        "hi-har-ramseyer",
+        "hi-news-2025"
+      ]
+    },
+    {
+      "id": "delivery-transport",
+      "title": "Transport and sales between dispensaries",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Transport needs a manifest, secured containers and an employee along. One licensee may sell another up to 800 ounces in 30 days unless the department approves more.",
+      "qa": [
+        {
+          "q": "Can I buy product from another licensee?",
+          "a": "yes",
+          "detail": "Up to 800 ounces from a single licensee within 30 days, unless the department approves an exception. Manifests are filed before the sale and completed within one week.",
+          "citation": "HAR § 11-850-45; DOH news release, Nov. 17, 2025",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-news-2025"
+          ]
+        },
+        {
+          "q": "Do transports need a manifest?",
+          "a": "yes",
+          "detail": "A manifest, secured containers and an accompanying employee.",
+          "citation": "HAR § 11-850-36",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-news-2025"
+      ]
+    },
+    {
+      "id": "inspections-recalls",
+      "title": "Inspections",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Each licensee gets one announced inspection a year and any number of unannounced ones. In 2025 DOH made 37 production center and 66 retail inspections.",
+      "qa": [
+        {
+          "q": "Can inspectors show up unannounced?",
+          "a": "yes",
+          "detail": "One announced annual inspection plus unlimited unannounced inspections.",
+          "citation": "HAR § 11-850-37",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I file a product complaint with the state?",
+          "a": "yes",
+          "detail": "OMCCR has a product complaint form.",
+          "citation": "OMCCR dispensary program page",
+          "source_ids": [
+            "hi-omccr-dispensary"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-ar-2026"
+      ]
+    },
+    {
+      "id": "taxes",
+      "title": "Taxes",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "No cannabis-specific tax rate was found in the sources read. DOH reports that licensees paid $2,828,019 in excise taxes in 2025 ($17,247,813 since the program began).",
+      "qa": [
+        {
+          "q": "Do licensees pay state excise tax?",
+          "a": "yes",
+          "detail": "DOH reports $2,828,019 in excise taxes paid in 2025.",
+          "citation": "OMCCR 2026 annual report",
+          "source_ids": [
+            "hi-ar-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-ar-2026"
+      ]
+    }
   ],
   "policies": [
-    {"policy": "security", "required": "required", "applies_to": ["all"], "citation": "HAR §§ 11-850-51 to -53",
-     "must_include": ["24-hour video, kept at least 50 days", "Alarm system and locked entry points", "Immediate suspension, securing the site and notice to DOH after a breach", "Perimeter fencing and locked storage at production centers", "Retail ID-verification protocol, secured sales room, two customers per employee, exterior lighting"],
-     "source_ids": ["hi-har-ramseyer"]},
-    {"policy": "track-trace", "required": "required", "applies_to": ["all"], "citation": "HAR § 11-850-61",
-     "must_include": ["Electronic tracking from propagation to sale, disposal or destruction", "Quarantined, recalled and returned inventory tracked", "Automatic block on over-limit sales with no manual override", "Stop dependent operations if the system fails"],
-     "source_ids": ["hi-har-ramseyer"]},
-    {"policy": "inventory", "required": "required", "applies_to": ["all"], "citation": "HAR § 11-850-71",
-     "must_include": ["Written SOPs for production", "Written SOPs for sales", "Written SOPs for storage", "Written SOPs for disposal"],
-     "source_ids": ["hi-har-ramseyer"]},
-    {"policy": "employee-training", "required": "required", "applies_to": ["all"], "citation": "HAR § 11-850-34",
-     "must_include": ["Training at hire", "Annual training", "Employees at least 21"], "source_ids": ["hi-har-ramseyer"]},
-    {"policy": "sales-id", "required": "required", "applies_to": ["retail"], "citation": "HAR §§ 11-850-33, -42, -53",
-     "must_include": ["ID-verification protocol", "No dispensing to anyone under 18", "Purchase limits of 4 ounces per 15 days and 8 ounces per 30 days", "Retail hours 8 a.m. to 8 p.m."], "source_ids": ["hi-har-ramseyer"]},
-    {"policy": "transport", "required": "required", "applies_to": ["all"], "citation": "HAR § 11-850-36",
-     "must_include": ["Manifest for each transport", "Secured containers", "Accompanying employee"], "source_ids": ["hi-har-ramseyer"]},
-    {"policy": "record-retention", "required": "required", "applies_to": ["all"], "citation": "HAR §§ 11-850-38, -39, -41",
-     "must_include": ["Keep records six years", "Quarterly reports to DOH", "Annual independent financial audit"], "source_ids": ["hi-har-ramseyer"]}
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "HAR §§ 11-850-51 to -53",
+      "must_include": [
+        "24-hour video, kept at least 50 days",
+        "Alarm system and locked entry points",
+        "Immediate suspension, securing the site and notice to DOH after a breach",
+        "Perimeter fencing and locked storage at production centers",
+        "Retail ID-verification protocol, secured sales room, two customers per employee, exterior lighting"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "HAR §§ 11-850-61, 11-850-36(c), (h)(1)",
+      "must_include": [
+        "Electronic tracking from propagation to sale, disposal or destruction, with an unbroken chain of custody",
+        "Track quarantined, recalled, returned, reprocessed and inter-dispensary inventory",
+        "Sales system that blocks over-limit sales with no manual override",
+        "Tracking software that interfaces with the DOH system, with real-time 24-hour DOH access",
+        "If the system fails or is breached, stop dependent operations and notify DOH immediately and on restart",
+        "Transport manifests list what the DOH tracking system requires; verify received product within 24 hours"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "HAR §§ 11-850-71(b), -72(b), -41(a)(1), -43(a), -38(b)(2)",
+      "must_include": [
+        "Written procedures for inventory tracking, storage and disposal",
+        "Inventory tracking records",
+        "Document disposed product as subtracted from inventory",
+        "Quarterly reports to DOH of amounts by category",
+        "Report strains, product types and processes to DOH before making manufactured products"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "HAR § 11-850-34",
+      "must_include": [
+        "Training at hire",
+        "Annual training",
+        "Employees at least 21"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "HAR §§ 11-850-33, -42, -53",
+      "must_include": [
+        "ID-verification protocol",
+        "No dispensing to anyone under 18",
+        "Purchase limits of 4 ounces per 15 days and 8 ounces per 30 days",
+        "Retail hours 8 a.m. to 8 p.m."
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "HAR § 11-850-36",
+      "must_include": [
+        "Manifest for each transport",
+        "Secured containers",
+        "Accompanying employee"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "HAR §§ 11-850-38, -39, -41",
+      "must_include": [
+        "Keep records six years",
+        "Quarterly reports to DOH",
+        "Annual independent financial audit"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "HAR § 11-850-145 (comp. 12/6/2024); HAR § 11-850-33(e)",
+      "must_include": [
+        "Advertising is not allowed in any media: radio, TV, internet, social media, print, billboards, transit",
+        "Website or private messaging may give contact details, location and a product list when a person asks",
+        "No cannabis products in windows or public view",
+        "Never use the words \"candy\" or \"candies\" in ads, product lists or menus",
+        "No unsubstantiated, false or misleading health or benefit claims",
+        "Waiting-room materials limited to education, dispensary events, menus and lab results",
+        "Waiting-room materials may not show use, smoking, children, celebrities, influencers or child-appealing cartoons"
+      ],
+      "source_ids": [
+        "hi-145",
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "HAR §§ 11-850-33(d)(1)-(2), 11-850-31(c)",
+      "must_include": [
+        "No free samples of cannabis or manufactured cannabis products",
+        "No paraphernalia given as gifts or premiums, except listed items (approved vaporizers, grinders, mats, jars, plain papers)",
+        "No payment, discount, advertising, or office or event space to certifying physicians or APRNs",
+        "No benefit to patients for getting certified by a particular provider",
+        "No certification visits at a dispensary facility"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    }
   ],
   "pain_points": [
-    {"id": "closed-market",
-     "title": "Eight licenses since 2016 and a $1 million entry bar",
-     "who": "Local farmers and small businesses who want to enter the medical market",
-     "problem": "The same 8 licensees have held every license since April 29, 2016. A new license would need a $5,000 application, a $75,000 license fee and at least $1,000,000 in financial resources, and there is no small-grower license.",
-     "elsewhere": "Mississippi licenses micro-cultivators up to 1,000 sq ft for a $1,500 application and $2,000 a year.",
-     "reform_ideas": [
-       {"idea": "Create a small cultivation license that sells to existing dispensaries", "example": "Mississippi micro-cultivator tiers (Miss. Admin. Code tit. 15, pt. 22, R. 3.2.2(A))", "source_ids": ["ms-mmcp-regs"]}
-     ],
-     "source_ids": ["hi-ar-2026", "hi-har-ramseyer", "ms-mmcp-regs"]},
-    {"id": "ad-ban",
-     "title": "No internet or social media advertising",
-     "who": "Dispensaries trying to reach patients",
-     "problem": "Advertising is banned on radio, TV, the internet, social media, newspapers, magazines, billboards and transit; only on-request website or private message information is allowed.",
-     "elsewhere": "Utah lets medical cannabis pharmacies market to patients if ads name the pharmacy, say products are for patients only and avoid child appeal and recreational images.",
-     "reform_ideas": [
-       {"idea": "Allow patient-directed online advertising under content rules", "example": "Utah Admin. Code R66-5-11", "source_ids": ["ut-r66-5"]}
-     ],
-     "source_ids": ["hi-145", "ut-r66-5"]},
-    {"id": "unregulated-hemp",
-     "title": "Licensed dispensaries compete with unregulated hemp cannabinoid sellers",
-     "who": "Licensed dispensaries and their patients",
-     "problem": "DOH's 2026 report to the Legislature says the spread of unregulated cannabis and cannabinoid hemp retailers poses public health risks, that hemp regulation under Act 269 (2025) has strained OMCCR, and that staffing is inadequate.",
-     "elsewhere": null,
-     "reform_ideas": [
-       {"idea": "Fund more OMCCR staff and add cannabinoid hemp retailers to the regular inspection schedule", "example": "Recommendations in DOH's January 2026 annual report to the Hawaii Legislature", "source_ids": ["hi-ar-2026"]}
-     ],
-     "source_ids": ["hi-ar-2026"]}
+    {
+      "id": "closed-market",
+      "title": "Eight licenses since 2016 and a $1 million entry bar",
+      "who": "Local farmers and small businesses who want to enter the medical market",
+      "problem": "The same 8 licensees have held every license since April 29, 2016. A new license would need a $5,000 application, a $75,000 license fee and at least $1,000,000 in financial resources, and there is no small-grower license.",
+      "elsewhere": "Mississippi licenses micro-cultivators up to 1,000 sq ft for a $1,500 application and $2,000 a year.",
+      "reform_ideas": [
+        {
+          "idea": "Create a small cultivation license that sells to existing dispensaries",
+          "example": "Mississippi micro-cultivator tiers (Miss. Admin. Code tit. 15, pt. 22, R. 3.2.2(A))",
+          "source_ids": [
+            "ms-mmcp-regs"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-ar-2026",
+        "hi-har-ramseyer",
+        "ms-mmcp-regs"
+      ]
+    },
+    {
+      "id": "ad-ban",
+      "title": "No internet or social media advertising",
+      "who": "Dispensaries trying to reach patients",
+      "problem": "Advertising is banned on radio, TV, the internet, social media, newspapers, magazines, billboards and transit; only on-request website or private message information is allowed.",
+      "elsewhere": "Utah lets medical cannabis pharmacies market to patients if ads name the pharmacy, say products are for patients only and avoid child appeal and recreational images.",
+      "reform_ideas": [
+        {
+          "idea": "Allow patient-directed online advertising under content rules",
+          "example": "Utah Admin. Code R66-5-11",
+          "source_ids": [
+            "ut-r66-5"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-145",
+        "ut-r66-5"
+      ]
+    },
+    {
+      "id": "unregulated-hemp",
+      "title": "Licensed dispensaries compete with unregulated hemp cannabinoid sellers",
+      "who": "Licensed dispensaries and their patients",
+      "problem": "DOH's 2026 report to the Legislature says the spread of unregulated cannabis and cannabinoid hemp retailers poses public health risks, that hemp regulation under Act 269 (2025) has strained OMCCR, and that staffing is inadequate.",
+      "elsewhere": null,
+      "reform_ideas": [
+        {
+          "idea": "Fund more OMCCR staff and add cannabinoid hemp retailers to the regular inspection schedule",
+          "example": "Recommendations in DOH's January 2026 annual report to the Hawaii Legislature",
+          "source_ids": [
+            "hi-ar-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-ar-2026"
+      ]
+    }
   ],
   "comparison": {
-    "smallest_cultivation_annual_fee": {"display": "$25,000 base renewal fee for the smallest production center tier (before discounts); $75,000 license fee in the first year", "usd": 25000, "source_ids": ["hi-har-ramseyer"]},
-    "application_fee": {"display": "$5,000 (non-refundable)", "usd": 5000, "source_ids": ["hi-har-ramseyer"]},
-    "retail_excise_tax": {"display": "No adult-use excise (medical-only state). No cannabis-specific retail tax rate found in the sources read", "source_ids": ["hi-ar-2026"]},
-    "other_cannabis_taxes": {"display": "Licensees paid $2,828,019 in state excise taxes in 2025, per DOH", "source_ids": ["hi-ar-2026"]},
-    "track_trace_system": {"display": "BioTrack THC (named in DOH's 2026 annual report)", "source_ids": ["hi-ar-2026"]},
-    "small_or_craft_cultivation_license": {"display": "No. Only the integrated dispensary license", "yes": false, "source_ids": ["hi-har-ramseyer"]},
-    "microbusiness_license": {"display": "No", "yes": false, "source_ids": ["hi-har-ramseyer"]},
-    "license_cap": {"display": "Yes: 8 licenses (3 Honolulu, 2 Hawaii, 2 Maui, 1 Kauai); more only at up to one per 500 patients per county", "yes": true, "source_ids": ["hi-har-ramseyer", "hi-ar-2026"]},
+    "smallest_cultivation_annual_fee": {
+      "display": "$25,000 base renewal fee for the smallest production center tier (before discounts); $75,000 license fee in the first year",
+      "usd": 25000,
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    "application_fee": {
+      "display": "$5,000 (non-refundable)",
+      "usd": 5000,
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    "retail_excise_tax": {
+      "display": "No adult-use excise (medical-only state). No cannabis-specific retail tax rate found in the sources read",
+      "source_ids": [
+        "hi-ar-2026"
+      ]
+    },
+    "other_cannabis_taxes": {
+      "display": "Licensees paid $2,828,019 in state excise taxes in 2025, per DOH",
+      "source_ids": [
+        "hi-ar-2026"
+      ]
+    },
+    "track_trace_system": {
+      "display": "BioTrack THC (named in DOH's 2026 annual report)",
+      "source_ids": [
+        "hi-ar-2026"
+      ]
+    },
+    "small_or_craft_cultivation_license": {
+      "display": "No. Only the integrated dispensary license",
+      "yes": false,
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    "microbusiness_license": {
+      "display": "No",
+      "yes": false,
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    "license_cap": {
+      "display": "Yes: 8 licenses (3 Honolulu, 2 Hawaii, 2 Maui, 1 Kauai); more only at up to one per 500 patients per county",
+      "yes": true,
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-ar-2026"
+      ]
+    },
     "local_opt_out": null,
     "delivery_allowed": null,
     "social_equity_program": null,
-    "direct_to_consumer_from_farm": {"display": "Only through the 8 integrated licensees, which grow and sell their own product", "yes": true, "source_ids": ["hi-har-ramseyer"]}
+    "direct_to_consumer_from_farm": {
+      "display": "Only through the 8 integrated licensees, which grow and sell their own product",
+      "yes": true,
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    }
   },
   "legislature": {
     "find_legislator_url": "https://capitol.hawaii.gov/",
     "legislature_url": "https://capitol.hawaii.gov/",
     "committees": [
-      {"name": "House Committee on Health and Homelessness (name as of 2024)", "url": "https://data.capitol.hawaii.gov/sessions/Session2024/Testimony/HB1596_TESTIMONY_JHA-HLT_02-06-24_.PDF"},
-      {"name": "House Committee on Judiciary and Hawaiian Affairs (name as of 2024)", "url": "https://data.capitol.hawaii.gov/sessions/Session2024/Testimony/HB1596_TESTIMONY_JHA-HLT_02-06-24_.PDF"}
+      {
+        "name": "House Committee on Health and Homelessness (name as of 2024)",
+        "url": "https://data.capitol.hawaii.gov/sessions/Session2024/Testimony/HB1596_TESTIMONY_JHA-HLT_02-06-24_.PDF"
+      },
+      {
+        "name": "House Committee on Judiciary and Hawaiian Affairs (name as of 2024)",
+        "url": "https://data.capitol.hawaii.gov/sessions/Session2024/Testimony/HB1596_TESTIMONY_JHA-HLT_02-06-24_.PDF"
+      }
     ],
-    "source_ids": ["hi-leg-testimony"]
+    "source_ids": [
+      "hi-leg-testimony"
+    ]
   },
   "sources": [
-    {"id": "hi-omccr-home", "kind": "regulator", "publisher": "Hawaii Department of Health", "title": "Medical Cannabis (Office of Medical Cannabis Control and Regulation)", "url": "https://health.hawaii.gov/medicalcannabis/", "retrieved_on": "2026-12-18"},
-    {"id": "hi-omccr-dispensary", "kind": "regulator", "publisher": "Hawaii Department of Health", "title": "Medical Cannabis Dispensary Program (interim rules effective Nov. 17, 2025)", "url": "https://health.hawaii.gov/medicalcannabisdispensary/", "retrieved_on": "2026-12-18"},
-    {"id": "hi-har-ramseyer", "kind": "statute", "publisher": "Hawaii Department of Health", "title": "HAR chapter 11-850, Medical Cannabis Dispensaries, Ramseyer format (posted Dec. 2025; read through § 11-850-77)", "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf", "retrieved_on": "2026-12-18"},
-    {"id": "hi-142", "kind": "statute", "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)", "title": "Haw. Code R. § 11-850-142, Packaging for retail sale (comp. 12/6/2024)", "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-142", "retrieved_on": "2026-12-18"},
-    {"id": "hi-145", "kind": "statute", "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)", "title": "Haw. Code R. § 11-850-145, Advertising and displays (comp. 12/6/2024)", "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-145", "retrieved_on": "2026-12-18"},
-    {"id": "hi-news-2025", "kind": "regulator", "publisher": "Hawaii Department of Health", "title": "News release 25-139: DOH updates HAR chapter 11-850 (Nov. 17, 2025)", "url": "https://health.hawaii.gov/news/files/2025/11/News-Release-DOH-updates-HAR-chapter-11850.pdf", "retrieved_on": "2026-12-18"},
-    {"id": "hi-ar-2026", "kind": "government", "publisher": "Hawaii Department of Health", "title": "Annual Report on the Establishment and Regulation of Medical Cannabis Production Centers and Dispensaries, to the 2026 Legislature (Jan. 20, 2026)", "url": "https://health.hawaii.gov/opppd/files/2026/01/OMCCR_MCDLS-AR-to-2026Leg_sub-20260120.pdf", "retrieved_on": "2026-12-18"},
-    {"id": "hi-hrs-329d-13", "kind": "statute", "publisher": "Hawaii State Legislature", "title": "HRS § 329D-13, Dispensing limits", "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0013.htm", "retrieved_on": "2026-12-18"},
-    {"id": "hi-leg-testimony", "kind": "government", "publisher": "Hawaii State Legislature", "title": "HB1596 testimony, House JHA and HLT committees (Feb. 6, 2024)", "url": "https://data.capitol.hawaii.gov/sessions/Session2024/Testimony/HB1596_TESTIMONY_JHA-HLT_02-06-24_.PDF", "retrieved_on": "2026-12-18"},
-    {"id": "ms-mmcp-regs", "kind": "statute", "publisher": "Mississippi State Department of Health", "title": "Miss. Admin. Code tit. 15, pt. 22, Medical Cannabis Program rules (June 2026 posting), Rule 3.2.2 fee schedule", "url": "https://www.mmcp.ms.gov/sites/default/files/2026/June%202026/MMCP%20Regs%20%28June%202026%29.pdf", "retrieved_on": "2026-12-18"},
-    {"id": "ut-r66-5", "kind": "statute", "publisher": "Utah Office of Administrative Rules", "title": "Utah Admin. Code R66-5, Medical Cannabis Pharmacy Requirements", "url": "https://adminrules.utah.gov/Rule/2804", "retrieved_on": "2026-12-18"}
+    {
+      "id": "hi-omccr-home",
+      "kind": "regulator",
+      "publisher": "Hawaii Department of Health",
+      "title": "Medical Cannabis (Office of Medical Cannabis Control and Regulation)",
+      "url": "https://health.hawaii.gov/medicalcannabis/",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "hi-omccr-dispensary",
+      "kind": "regulator",
+      "publisher": "Hawaii Department of Health",
+      "title": "Medical Cannabis Dispensary Program (interim rules effective Nov. 17, 2025)",
+      "url": "https://health.hawaii.gov/medicalcannabisdispensary/",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "hi-har-ramseyer",
+      "kind": "statute",
+      "publisher": "Hawaii Department of Health",
+      "title": "HAR chapter 11-850, Medical Cannabis Dispensaries, Ramseyer format (posted Dec. 2025; read through § 11-850-77)",
+      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "hi-142",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-142, Packaging for retail sale (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-142",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "hi-145",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-145, Advertising and displays (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-145",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "hi-news-2025",
+      "kind": "regulator",
+      "publisher": "Hawaii Department of Health",
+      "title": "News release 25-139: DOH updates HAR chapter 11-850 (Nov. 17, 2025)",
+      "url": "https://health.hawaii.gov/news/files/2025/11/News-Release-DOH-updates-HAR-chapter-11850.pdf",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "hi-ar-2026",
+      "kind": "government",
+      "publisher": "Hawaii Department of Health",
+      "title": "Annual Report on the Establishment and Regulation of Medical Cannabis Production Centers and Dispensaries, to the 2026 Legislature (Jan. 20, 2026)",
+      "url": "https://health.hawaii.gov/opppd/files/2026/01/OMCCR_MCDLS-AR-to-2026Leg_sub-20260120.pdf",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "hi-hrs-329d-13",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-13, Dispensing limits",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0013.htm",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "hi-leg-testimony",
+      "kind": "government",
+      "publisher": "Hawaii State Legislature",
+      "title": "HB1596 testimony, House JHA and HLT committees (Feb. 6, 2024)",
+      "url": "https://data.capitol.hawaii.gov/sessions/Session2024/Testimony/HB1596_TESTIMONY_JHA-HLT_02-06-24_.PDF",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "ms-mmcp-regs",
+      "kind": "statute",
+      "publisher": "Mississippi State Department of Health",
+      "title": "Miss. Admin. Code tit. 15, pt. 22, Medical Cannabis Program rules (June 2026 posting), Rule 3.2.2 fee schedule",
+      "url": "https://www.mmcp.ms.gov/sites/default/files/2026/June%202026/MMCP%20Regs%20%28June%202026%29.pdf",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "ut-r66-5",
+      "kind": "statute",
+      "publisher": "Utah Office of Administrative Rules",
+      "title": "Utah Admin. Code R66-5, Medical Cannabis Pharmacy Requirements",
+      "url": "https://adminrules.utah.gov/Rule/2804",
+      "retrieved_on": "2026-12-18"
+    }
   ],
   "attempts": [
-    {"url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/Chapter11-850-HAR-Nov17-2025.pdf", "on": "2026-12-18", "result": "client error; the Ramseyer copy was read instead"},
-    {"url": "https://capitol.hawaii.gov/", "on": "2026-12-18", "result": "client error (also www.capitol.hawaii.gov); legislator lookup page not read"},
-    {"url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-143", "on": "2026-12-18", "result": "fetch budget exhausted; labeling section not read"}
+    {
+      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/Chapter11-850-HAR-Nov17-2025.pdf",
+      "on": "2026-12-18",
+      "result": "client error; the Ramseyer copy was read instead"
+    },
+    {
+      "url": "https://capitol.hawaii.gov/",
+      "on": "2026-12-18",
+      "result": "client error (also www.capitol.hawaii.gov); legislator lookup page not read"
+    },
+    {
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-143",
+      "on": "2026-12-18",
+      "result": "fetch budget exhausted; labeling section not read"
+    },
+    {
+      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/Chapter11-850-HAR-Nov17-2025.pdf",
+      "on": "2026-12-21",
+      "result": "client error; clean copy of Nov. 17, 2025 rules not retrieved"
+    }
   ],
   "gaps": [
     "The Ramseyer copy shows amendments with deleted text in brackets and only the first part (through § 11-850-77) could be read; testing (subchapters 8-9), labeling (§ 11-850-143) and waste rules were not read.",
@@ -291,6 +928,11 @@
     "Whether home delivery is allowed was not established; delivery_allowed left null.",
     "Local opt-out powers and social equity programs were not found in the sources read.",
     "The legislature site refused the fetch, so find_legislator_url points to the legislature home page and committee names come from a 2024 hearing document; current committee names may differ.",
-    "Banking: DOH's banking page lists only 2015 resources (DCCA page, HSBA presentation, FDIC guidance); no banking topic written."
+    "Banking: DOH's banking page lists only 2015 resources (DCCA page, HSBA presentation, FDIC guidance); no banking topic written.",
+    "The amended text of § 11-850-145 (advertising) under the Nov. 17, 2025 interim rules was not read: the Ramseyer copy could be read only through § 11-850-77 and the clean copy failed. The advertising entry uses Cornell's compilation dated 12/6/2024; check whether the 2025 amendments changed it.",
+    "No physical inventory count frequency or reconciliation schedule was found in §§ 11-850-61 to -77 as read.",
+    "The tracking system's vendor name is not stated in the rule text read.",
+    "Video retention (50 days in the existing security entry) was not re-checked today; § 11-850-51(a) was cut off in the part read.",
+    "No rule on anything of value between dispensary licensees was found as read (Hawaii licensees are vertically integrated); the vendor-gifts entry covers free samples, gifts and benefits to certifiers and patients."
   ]
 }

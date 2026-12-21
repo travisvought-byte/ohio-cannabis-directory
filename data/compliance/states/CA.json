@@ -2,7 +2,7 @@
   "state": "CA",
   "name": "California",
   "program": "adult-use",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-21",
   "summary": "The Department of Cannabis Control (DCC) licenses every kind of cannabis business, from a 25-plant Specialty Cottage farm ($1,205 a year) to labs, distributors, retailers, microbusinesses and event organizers. A farm also answers to the State Water Board, pesticide rules, the Metrc track-and-trace system, and its city or county, and 53% of cities and counties allow no cannabis business at all. Farms cannot sell to the public unless they hold a microbusiness license with retail.",
   "regulator": {
     "name": "California Department of Cannabis Control (DCC)",
@@ -1201,41 +1201,49 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "manufacturing"
+        "manufacturing",
+        "distribution",
+        "retail",
+        "testing",
+        "microbusiness"
       ],
-      "citation": "Cal. Code Regs. tit. 4, § 15042.1",
+      "citation": "Cal. Code Regs. tit. 4, §§ 15042.1, 15044, 15045, 15046, 15047",
       "must_include": [
-        "Physical barriers at every entry point: locks, fencing, secured windows, roofs and vents",
-        "An alarm that records breaches",
-        "Sign-in and sign-out for staff, suppliers and visitors",
-        "Keeping the premises visible for monitoring, and steps to investigate suspicious activity",
-        "An inventory system that tracks product and who handled it",
-        "Limits on who can enter which areas and when, including vendors and contractors",
-        "Supervision of high-risk jobs such as loading and unloading vehicles",
-        "A separate place for staff to keep personal items",
-        "Securing and backing up electronic records"
+        "Manufacturers: written security plan covering barriers, alarm, sign-in and sign-out, access limits, supervised loading, and record backups",
+        "Cameras at least 1280 x 720, recording 24 hours at 15 frames per second, covering product areas, limited-access areas and every entrance",
+        "Keep footage at least 90 days; system alerts you to outages",
+        "Retail: cameras on points of sale and displays that identify faces",
+        "Alarm installed and monitored by a licensed alarm company operator",
+        "Commercial-grade locks on limited-access areas and all entrances",
+        "Retail storefronts: licensed security guard, 21 or older, on site during hours",
+        "Cultivation-only premises are exempt from the camera, alarm and lock rules"
       ],
       "source_ids": [
-        "ca-ccr-15042.1"
+        "ca-ccr-15042.1",
+        "ca-ccr-15044",
+        "ca-ccr-15045",
+        "ca-ccr-15046",
+        "ca-ccr-15047"
       ]
     },
     {
       "policy": "inventory",
       "required": "required",
       "applies_to": [
-        "manufacturing"
+        "all"
       ],
-      "citation": "Cal. Code Regs. tit. 4, §§ 17218, 15051, 15034",
+      "citation": "Cal. Code Regs. tit. 4, §§ 15051, 15034, 17218",
       "must_include": [
-        "A written inventory control plan (manufacturers)",
-        "A count compared with track and trace at least every 30 days, with results documented",
-        "An audit when counts do not match, and a report to DCC when the gap reaches 5%",
-        "Removing system access for anyone no longer authorized"
+        "Physical count compared with track and trace at least every 30 days",
+        "Review the list of system users each time and remove anyone no longer authorized",
+        "Audit any mismatch between the count and the system",
+        "Notify DCC in writing when the gap reaches 5% (significant discrepancy)",
+        "Manufacturers: a written inventory control plan (§ 17218, per DCC checklist)"
       ],
       "source_ids": [
-        "ca-dcc-mfg-checklist",
         "ca-ccr-15051",
-        "ca-ccr-15034"
+        "ca-ccr-15034",
+        "ca-dcc-mfg-checklist"
       ]
     },
     {
@@ -1502,15 +1510,18 @@
       "applies_to": [
         "all"
       ],
-      "citation": "Cal. Code Regs. tit. 4, § 15040",
+      "citation": "Cal. Code Regs. tit. 4, §§ 15040, 15041",
       "must_include": [
-        "Proof that at least 71.6% of each ad audience is 21 or older, ready to give DCC on request",
-        "Review that ads show no one under 21 and nothing attractive to children",
-        "No free-product, BOGO, contest or raffle promotions",
-        "Holding agencies and contractors to the same rules"
+        "Current audience data showing at least 71.6% of the audience is 21+, given to DCC immediately on request; pull the ad if data is lacking",
+        "No one under 21 shown and nothing that appeals to children (cartoons, candy look-alikes, the word candy or kandy)",
+        "Ads may not advertise free product, BOGO, free product with donation, contests, sweepstakes or raffles",
+        "Billboards attached to a building or permanent structure and meeting the Outdoor Advertising Act",
+        "Age affirmation before any one-on-one message or adding someone to a mailing list",
+        "Agencies and contractors held to the same rules"
       ],
       "source_ids": [
-        "ca-ccr-15040"
+        "ca-ccr-15040",
+        "ca-ccr-15041"
       ]
     },
     {
@@ -1544,6 +1555,28 @@
       ],
       "source_ids": [
         "ca-ccr-15023"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Cal. Bus. & Prof. Code §§ 26153, 26153.1, 26052; Cal. Code Regs. tit. 4, § 15040(a)(4)",
+      "must_include": [
+        "No giving away cannabis, cannabis products or accessories as part of a promotion or other commercial activity",
+        "Allowed exceptions: donations to medicinal patients or caregivers (§ 26071) and trade samples (§ 26153.1)",
+        "Trade samples go only to licensees, never for payment, are tested, entered in track and trace, and labeled TRADE SAMPLE. NOT FOR RESALE OR DONATION.",
+        "No discounts or rebates conditioned on the buyer not dealing with a competitor",
+        "No below-cost sales or giveaways meant to injure competitors",
+        "Ads may not promote free product, BOGO or contests"
+      ],
+      "source_ids": [
+        "ca-bpc-26153",
+        "ca-bpc-26153.1",
+        "ca-bpc-26052",
+        "ca-ccr-15040"
       ]
     }
   ],
@@ -1921,7 +1954,7 @@
       "publisher": "Cornell Legal Information Institute (California Code of Regulations)",
       "title": "Cal. Code Regs. tit. 4, § 15034, Significant Discrepancy in Inventory",
       "url": "https://www.law.cornell.edu/regulations/california/4-CCR-15034",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "ca-ccr-15036",
@@ -1945,7 +1978,7 @@
       "publisher": "Cornell Legal Information Institute (California Code of Regulations)",
       "title": "Cal. Code Regs. tit. 4, § 15040, Advertising Placement and Prohibitions",
       "url": "https://www.law.cornell.edu/regulations/california/4-CCR-15040",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "ca-ccr-15042.1",
@@ -1953,7 +1986,7 @@
       "publisher": "Cornell Legal Information Institute (California Code of Regulations)",
       "title": "Cal. Code Regs. tit. 4, § 15042.1, Security Plan for Licensed Manufacturers",
       "url": "https://www.law.cornell.edu/regulations/california/4-CCR-15042.1",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "ca-ccr-15043",
@@ -1969,7 +2002,7 @@
       "publisher": "Cornell Legal Information Institute (California Code of Regulations)",
       "title": "Cal. Code Regs. tit. 4, § 15044, Video Surveillance System",
       "url": "https://www.law.cornell.edu/regulations/california/4-CCR-15044",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "ca-ccr-15048.3",
@@ -2001,7 +2034,7 @@
       "publisher": "Cornell Legal Information Institute (California Code of Regulations)",
       "title": "Cal. Code Regs. tit. 4, § 15051, Track and Trace System Reconciliation",
       "url": "https://www.law.cornell.edu/regulations/california/4-CCR-15051",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "ca-ccr-15404",
@@ -2698,6 +2731,62 @@
       "title": "More than 70% of New Jersey municipalities ban adult-use cannabis businesses (August 23, 2021)",
       "url": "https://www.cannabisbusinesstimes.com/us-states/new-jersey/news/15693223/more-than-70-of-new-jersey-municipalities-ban-adult-use-cannabis-businesses",
       "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "ca-ccr-15045",
+      "kind": "statute",
+      "publisher": "California Department of Cannabis Control (via Cornell LII)",
+      "title": "Cal. Code Regs. tit. 4, § 15045, Security Personnel",
+      "url": "https://www.law.cornell.edu/regulations/california/4-CCR-15045",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ca-ccr-15046",
+      "kind": "statute",
+      "publisher": "California Department of Cannabis Control (via Cornell LII)",
+      "title": "Cal. Code Regs. tit. 4, § 15046, Locks",
+      "url": "https://www.law.cornell.edu/regulations/california/4-CCR-15046",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ca-ccr-15047",
+      "kind": "statute",
+      "publisher": "California Department of Cannabis Control (via Cornell LII)",
+      "title": "Cal. Code Regs. tit. 4, § 15047, Alarm System",
+      "url": "https://www.law.cornell.edu/regulations/california/4-CCR-15047",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ca-ccr-15041",
+      "kind": "statute",
+      "publisher": "California Department of Cannabis Control (via Cornell LII)",
+      "title": "Cal. Code Regs. tit. 4, § 15041, Age Confirmation in Advertising",
+      "url": "https://www.law.cornell.edu/regulations/california/4-CCR-15041",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ca-bpc-26153",
+      "kind": "statute",
+      "publisher": "California Legislature (via california.public.law)",
+      "title": "Cal. Bus. & Prof. Code § 26153, Give-aways",
+      "url": "https://california.public.law/codes/business_and_professions_code_section_26153",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ca-bpc-26153.1",
+      "kind": "statute",
+      "publisher": "California Legislature (via california.public.law)",
+      "title": "Cal. Bus. & Prof. Code § 26153.1, Trade samples",
+      "url": "https://california.public.law/codes/business_and_professions_code_section_26153.1",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ca-bpc-26052",
+      "kind": "statute",
+      "publisher": "California Legislature (via FindLaw, current as of Jan. 1, 2026)",
+      "title": "Cal. Bus. & Prof. Code § 26052, Anticompetitive acts",
+      "url": "https://codes.findlaw.com/ca/business-and-professions-code/bpc-sect-26052/",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -2730,6 +2819,16 @@
       "url": "https://www.cdfa.ca.gov/calcannabis/documents/CCTT_FAQ.pdf",
       "on": "2026-12-18",
       "result": "Not read: the session's shared web-fetch budget was exhausted."
+    },
+    {
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=26153",
+      "on": "2026-12-21",
+      "result": "site error (client_error), nothing retrieved"
+    },
+    {
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=26152",
+      "on": "2026-12-21",
+      "result": "site error (client_error), nothing retrieved"
     }
   ],
   "gaps": [
@@ -2743,6 +2842,11 @@
     "Exact transport, distributor quality-assurance and testing-lab rule sections (§§ 15300-15315, chapter 6) were not read; testing answers rely on DCC's testing page.",
     "The minimum age to work at a licensed business, and cultivation-specific security rules, were not confirmed from rule text.",
     "Water Board general order enrollment details (risk-level definitions, technical reports) were not read beyond the fee rule and program page.",
-    "Comparison figures for other states were taken from the sources recorded in those states' files in this repository (read by other research agents), not re-read for this file."
+    "Comparison figures for other states were taken from the sources recorded in those states' files in this repository (read by other research agents), not re-read for this file.",
+    "Bus. & Prof. Code §§ 26152 (advertising prohibitions, including highway billboard limits) and 26150-26156 were not read: leginfo failed. Advertising entry relies on DCC regs §§ 15040-15041.",
+    "Statute text came from secondary compilations (public.law, FindLaw) because leginfo failed; the official text was not confirmed.",
+    "DCC's trade-sample regulations under § 26153.1 (quantity limits, definitions) were not located or read.",
+    "Cultivation-specific security rules were not found; §§ 15044, 15046, 15047 exempt cultivation-only premises.",
+    "ca-dcc-mfg-checklist (source of the § 17218 written inventory plan item) was not re-read today."
   ]
 }

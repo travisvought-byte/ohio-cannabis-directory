@@ -1,1384 +1,1463 @@
 {
- "state": "SD",
- "name": "South Dakota",
- "program": "medical-only",
- "as_of": "2026-12-18",
- "summary": "The South Dakota Department of Health registers medical cannabis establishments (cultivation, manufacturing, testing and dispensaries) under SDCL chapter 34-20G and ARSD article 44:90. Every establishment pays the same $9,000 yearly fee and needs a local compliance certification, and cities and counties may cap numbers and set setbacks but may not ban dispensaries. The hardest daily work is inventory: every establishment reconciles its inventory in the state tracking system by midnight each day and keeps records 18 months.",
- "regulator": {
-  "name": "South Dakota Department of Health, Office of Medical Cannabis",
-  "url": "https://doh.sd.gov/programs/medical-cannabis",
-  "rules_url": "https://sdlegislature.gov/api/Rules/Rule/44:90.html?all=true",
-  "contact_url": "https://doh.sd.gov/programs/medical-cannabis/med-cannabis-establishments/",
-  "source_ids": [
-   "sd-doh-mc",
-   "sd-doh-establishments",
-   "sd-arsd-44-90"
+  "state": "SD",
+  "name": "South Dakota",
+  "program": "medical-only",
+  "as_of": "2026-12-21",
+  "summary": "The South Dakota Department of Health registers medical cannabis establishments (cultivation, manufacturing, testing and dispensaries) under SDCL chapter 34-20G and ARSD article 44:90. Every establishment pays the same $9,000 yearly fee and needs a local compliance certification, and cities and counties may cap numbers and set setbacks but may not ban dispensaries. The hardest daily work is inventory: every establishment reconciles its inventory in the state tracking system by midnight each day and keeps records 18 months.",
+  "regulator": {
+    "name": "South Dakota Department of Health, Office of Medical Cannabis",
+    "url": "https://doh.sd.gov/programs/medical-cannabis",
+    "rules_url": "https://sdlegislature.gov/api/Rules/Rule/44:90.html?all=true",
+    "contact_url": "https://doh.sd.gov/programs/medical-cannabis/med-cannabis-establishments/",
+    "source_ids": [
+      "sd-doh-mc",
+      "sd-doh-establishments",
+      "sd-arsd-44-90"
+    ]
+  },
+  "license_types": [
+    {
+      "id": "cultivation",
+      "name": "Cannabis cultivation facility",
+      "category": "cultivation",
+      "plain": "Grows cannabis and sells it to other establishments. The state sets no plant or canopy size tiers; the operating procedures must state the plant count or canopy planned.",
+      "annual_fee": "$9,000 (initial or renewal registration certificate)",
+      "application_fee": "Included in the $9,000 nonrefundable fee",
+      "source_ids": [
+        "sd-arsd-44-90-03-17",
+        "sd-arsd-44-90-03-06"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": "Cannabis product manufacturing facility",
+      "category": "manufacturing",
+      "plain": "Makes concentrates, edibles and other products. Edible makers must first get a food service license.",
+      "annual_fee": "$9,000 (initial or renewal registration certificate)",
+      "application_fee": "Included in the $9,000 nonrefundable fee",
+      "source_ids": [
+        "sd-arsd-44-90-03-17",
+        "sd-doh-establishments"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Cannabis testing facility",
+      "category": "testing",
+      "plain": "Tests every batch before it can go to a dispensary. Testing facilities may not share a building with other establishment types.",
+      "annual_fee": "$9,000 (initial or renewal registration certificate)",
+      "application_fee": "Included in the $9,000 nonrefundable fee",
+      "source_ids": [
+        "sd-arsd-44-90-03-17",
+        "sd-arsd-44-90-04"
+      ]
+    },
+    {
+      "id": "dispensary",
+      "name": "Cannabis dispensary",
+      "category": "retail",
+      "plain": "Sells to registered cardholders and nonresident cardholders. Cities and counties cannot ban dispensaries but may cap their number.",
+      "annual_fee": "$9,000 (initial or renewal registration certificate)",
+      "application_fee": "Included in the $9,000 nonrefundable fee",
+      "source_ids": [
+        "sd-arsd-44-90-03-17",
+        "sd-sdcl-34-20g-59"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "licensing",
+      "title": "Getting a registration certificate",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Each establishment applies to the Department of Health with full written operating procedures and pays $9,000. Certificates are renewed every 12 months with the same fee. A renewal can describe only what changed in the procedures.",
+      "qa": [
+        {
+          "q": "How much does a registration certificate cost?",
+          "a": "yes",
+          "detail": "$9,000, nonrefundable, for an initial or renewal application, for any establishment type.",
+          "citation": "ARSD 44:90:03:17",
+          "source_ids": [
+            "sd-arsd-44-90-03-17"
+          ]
+        },
+        {
+          "q": "How often do I renew?",
+          "a": "yes",
+          "detail": "Every 12 months from the date the certificate was issued.",
+          "citation": "ARSD 44:90:03:02",
+          "source_ids": [
+            "sd-arsd-44-90-03"
+          ]
+        },
+        {
+          "q": "Can a grower and a dispensary share a building?",
+          "a": "depends",
+          "detail": "Yes with common ownership, lockable and alarmed doors between them, and other conditions. Testing facilities may not share a building.",
+          "citation": "ARSD 44:90:04:04",
+          "source_ids": [
+            "sd-arsd-44-90-04"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-17",
+        "sd-arsd-44-90-03",
+        "sd-arsd-44-90-04"
+      ]
+    },
+    {
+      "id": "local-approval",
+      "title": "City and county approval",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Every application needs a certification from the city or county that the site meets local zoning and ordinances (Form E). Cities and counties may cap the number of establishments, set setbacks, and require their own license and fee. They may not ban dispensaries.",
+      "qa": [
+        {
+          "q": "Do I need sign-off from my city or county?",
+          "a": "yes",
+          "detail": "A certification of compliance from the local municipality or county (Form E) is part of every application; the application is not complete without it.",
+          "citation": "ARSD 44:90:03:01",
+          "source_ids": [
+            "sd-arsd-44-90-03",
+            "sd-doh-establishments"
+          ]
+        },
+        {
+          "q": "Can my city ban dispensaries?",
+          "a": "no",
+          "detail": "No county or municipality may prohibit a dispensary, directly or by making it impractical.",
+          "citation": "SDCL 34-20G-59",
+          "source_ids": [
+            "sd-sdcl-34-20g-59"
+          ]
+        },
+        {
+          "q": "Can my city limit how many establishments there are?",
+          "a": "yes",
+          "detail": "Cities and counties may cap numbers, set setbacks from schools, parks, child care and other places, and charge local license fees.",
+          "citation": "SDCL 34-20G-58",
+          "source_ids": [
+            "sd-sdcl-34-20g-58"
+          ]
+        },
+        {
+          "q": "What if more people apply than the local cap allows?",
+          "a": "depends",
+          "detail": "The department asks the city or county which applicants it prefers and considers that input.",
+          "citation": "SDCL 34-20G-56",
+          "source_ids": [
+            "sd-sdcl-34-20g-56"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03",
+        "sd-sdcl-34-20g-58",
+        "sd-sdcl-34-20g-59"
+      ]
+    },
+    {
+      "id": "track-trace",
+      "title": "Inventory tracking system (Metrc)",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Every establishment records inventory, transfers, test samples and sales in the system the department prescribes. The Department of Health sends tracking-system questions to Metrc support. Package tags stay on product until it is sold.",
+      "qa": [
+        {
+          "q": "Do I have to reconcile inventory every day?",
+          "a": "yes",
+          "detail": "All inventory on the premises and in transit is reconciled each day by midnight.",
+          "citation": "ARSD 44:90:11:01",
+          "source_ids": [
+            "sd-arsd-44-90-11"
+          ]
+        },
+        {
+          "q": "Does someone on staff need tracking-system training?",
+          "a": "yes",
+          "detail": "At least one current employee must have completed 4 hours of training on the inventory tracking system, with proof on request.",
+          "citation": "ARSD 44:90:04:16",
+          "source_ids": [
+            "sd-arsd-44-90-04-16"
+          ]
+        },
+        {
+          "q": "Is leaving something out of the system a violation?",
+          "a": "yes",
+          "detail": "Omissions or wrong information in the tracking system are treated as violations.",
+          "citation": "ARSD 44:90:11:01",
+          "source_ids": [
+            "sd-arsd-44-90-11"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-11",
+        "sd-arsd-44-90-04-16",
+        "sd-doh-establishments"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Cameras, alarms and access",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Cameras must cover every door and gate and every area where cannabis is grown, made, stored, destroyed or prepared for sale. They record 24 hours a day at 720p or better and the department must be able to watch live. A monitored alarm covers doors, windows, fences and gates.",
+      "qa": [
+        {
+          "q": "How long do I keep video?",
+          "a": "yes",
+          "detail": "At least 60 days, longer if an investigation or legal case is pending.",
+          "citation": "ARSD 44:90:04:09",
+          "source_ids": [
+            "sd-arsd-44-90-04"
+          ]
+        },
+        {
+          "q": "Can the state watch my cameras live?",
+          "a": "yes",
+          "detail": "The system must allow live department viewing over a secure connection.",
+          "citation": "ARSD 44:90:04:08",
+          "source_ids": [
+            "sd-arsd-44-90-04"
+          ]
+        },
+        {
+          "q": "Do cameras need backup power?",
+          "a": "yes",
+          "detail": "At least 2 hours of recording and transmission during a power failure; the alarm needs at least 4 hours.",
+          "citation": "ARSD 44:90:04:08, 44:90:04:10",
+          "source_ids": [
+            "sd-arsd-44-90-04"
+          ]
+        },
+        {
+          "q": "Must I report a break-in?",
+          "a": "yes",
+          "detail": "Tell the department and local police within one business day of finding a theft, unauthorized entry or falsified records.",
+          "citation": "ARSD 44:90:04:03",
+          "source_ids": [
+            "sd-arsd-44-90-04"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-04"
+      ]
+    },
+    {
+      "id": "inventory-records",
+      "title": "Daily records and how long to keep them",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Four daily records are kept in the tracking system: inventory, transfers, testing samples and sales transactions. Each is updated by midnight. Records cannot be changed after they are made; you add an amended record instead.",
+      "qa": [
+        {
+          "q": "How long do I keep records?",
+          "a": "yes",
+          "detail": "At least 18 months for point-of-sale records, manifests and the daily inventory, transfer, sample and transaction records.",
+          "citation": "ARSD 44:90:11:02",
+          "source_ids": [
+            "sd-arsd-44-90-11"
+          ]
+        },
+        {
+          "q": "Can I edit an old record?",
+          "a": "no",
+          "detail": "Records cannot be altered. You may make an amended record, but the original must be kept.",
+          "citation": "ARSD 44:90:11:02",
+          "source_ids": [
+            "sd-arsd-44-90-11"
+          ]
+        },
+        {
+          "q": "How fast must inventory from an outside source be entered?",
+          "a": "yes",
+          "detail": "Within 45 days.",
+          "citation": "ARSD 44:90:11:01",
+          "source_ids": [
+            "sd-arsd-44-90-11"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-11"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Lab testing and failed batches",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "testing"
+      ],
+      "plain": "Every batch for retail sale is tested in its final form for potency, microbes, mycotoxins, metals, pesticides and solvents before it goes to a dispensary. A failed batch is labeled PRODUCT FAILED TESTING and held until it is fixed or destroyed. Metal, pesticide and prohibited-solvent failures cannot be fixed.",
+      "qa": [
+        {
+          "q": "Can I sell a batch without a certificate of analysis?",
+          "a": "no",
+          "detail": "Product transferred without a certificate of analysis is nonusable and cannot be remediated.",
+          "citation": "ARSD 44:90:09:03",
+          "source_ids": [
+            "sd-arsd-44-90-09"
+          ]
+        },
+        {
+          "q": "How big can a flower batch be?",
+          "a": "yes",
+          "detail": "Up to 50 pounds, one strain from one harvest date. Extract or infused product batches: up to 70,000 servings.",
+          "citation": "ARSD 44:90:09:06",
+          "source_ids": [
+            "sd-arsd-44-90-09"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that failed testing?",
+          "a": "depends",
+          "detail": "Only with department permission and a process in your operating procedures. Metal, pesticide and prohibited-solvent failures cannot be remediated. Fixed product must pass all tests again.",
+          "citation": "ARSD 44:90:09:11",
+          "source_ids": [
+            "sd-arsd-44-90-09-11"
+          ]
+        },
+        {
+          "q": "How must a failed batch be labeled?",
+          "a": "yes",
+          "detail": "A new container label with batch and sample details, the reason it failed, and the words PRODUCT FAILED TESTING in bold capitals of at least 12-point type.",
+          "citation": "ARSD 44:90:09:10",
+          "source_ids": [
+            "sd-arsd-44-90-09-10"
+          ]
+        },
+        {
+          "q": "Who pays for testing?",
+          "a": "yes",
+          "detail": "The establishment that submits the product pays all testing fees.",
+          "citation": "ARSD 44:90:09:05",
+          "source_ids": [
+            "sd-arsd-44-90-09"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-09",
+        "sd-arsd-44-90-09-10",
+        "sd-arsd-44-90-09-11"
+      ]
+    },
+    {
+      "id": "packaging-labeling",
+      "title": "Packaging and labels",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Retail packaging must be child-resistant, tamper-evident, opaque and resealable (single servings excepted). Labels in English, at least 6-point type, show test results with THC in milligrams and percent, plus required warnings and the state symbol.",
+      "qa": [
+        {
+          "q": "Does packaging have to be opaque?",
+          "a": "yes",
+          "detail": "The product may not be visible without opening the package.",
+          "citation": "ARSD 44:90:10:01",
+          "source_ids": [
+            "sd-arsd-44-90-10"
+          ]
+        },
+        {
+          "q": "Is there a THC cap per edible package?",
+          "a": "yes",
+          "detail": "Multi-serving edibles: 500 mg THC or less per container. Bundled single servings: 100 mg total. Tinctures and oils: 5,000 mg per container.",
+          "citation": "ARSD 44:90:10:03-04",
+          "source_ids": [
+            "sd-arsd-44-90-10"
+          ]
+        },
+        {
+          "q": "What warning words are required?",
+          "a": "yes",
+          "detail": "Labels say the product contains cannabis and is for medical use by qualifying patients only, plus warnings on pregnancy, driving, abuse potential and lack of FDA approval.",
+          "citation": "ARSD 44:90:10:12.01",
+          "source_ids": [
+            "sd-arsd-44-90-10-12-01"
+          ]
+        },
+        {
+          "q": "Must edibles carry the state symbol?",
+          "a": "yes",
+          "detail": "On the front of the marketing layer, at least 1/2 inch by 1/2 inch.",
+          "citation": "ARSD 44:90:10:12.01",
+          "source_ids": [
+            "sd-arsd-44-90-10-12-01"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-10",
+        "sd-arsd-44-90-10-12-01"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "While cannabis stays a federal Schedule I drug, establishments may not use billboards, radio, TV, handbills in public places, or ads in outside publications. Dispensaries may have signs on their own premises. Your own website and social media are allowed, within content limits.",
+      "qa": [
+        {
+          "q": "Can I put up a billboard?",
+          "a": "no",
+          "detail": "Signs and billboards are banned, except a dispensary's signs on its own premises.",
+          "citation": "ARSD 44:90:10:14.01",
+          "source_ids": [
+            "sd-arsd-44-90-10-14-01"
+          ]
+        },
+        {
+          "q": "Can I advertise on radio or TV?",
+          "a": "no",
+          "detail": "Radio, television and other media are banned; your own website and social media accounts are not covered by this ban.",
+          "citation": "ARSD 44:90:10:14.01",
+          "source_ids": [
+            "sd-arsd-44-90-10-14-01"
+          ]
+        },
+        {
+          "q": "Can I email or text customers?",
+          "a": "depends",
+          "detail": "Only after verifying the person is a cardholder or establishment, with a permanent opt-out.",
+          "citation": "ARSD 44:90:10:14.01",
+          "source_ids": [
+            "sd-arsd-44-90-10-14-01"
+          ]
+        },
+        {
+          "q": "Can ads claim health benefits?",
+          "a": "no",
+          "detail": "No health, curative or therapeutic claims, no people consuming, no candy images, and no claims that cannabis is safe because the state regulates it.",
+          "citation": "ARSD 44:90:10:17",
+          "source_ids": [
+            "sd-arsd-44-90-10-17"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-10-14-01",
+        "sd-arsd-44-90-10-17"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Cannabis waste",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Make waste unrecognizable within 7 days (or before it leaves, if sooner) by grinding and mixing it with at least 50% soil, sawdust, grease, food waste or yard waste. Compost it or haul it off within 30 days. Record every destruction.",
+      "qa": [
+        {
+          "q": "How fast must I render waste unusable?",
+          "a": "yes",
+          "detail": "Within 7 days of it becoming waste, or before it leaves the establishment if sooner.",
+          "citation": "ARSD 44:90:03:05(9)",
+          "source_ids": [
+            "sd-arsd-44-90-03-05"
+          ]
+        },
+        {
+          "q": "Do I need to write down why I destroyed product?",
+          "a": "yes",
+          "detail": "Destruction goes in the daily inventory record with a written explanation.",
+          "citation": "ARSD 44:90:11:01, 44:90:11:03",
+          "source_ids": [
+            "sd-arsd-44-90-11"
+          ]
+        },
+        {
+          "q": "Must destruction of a failed batch be on camera?",
+          "a": "yes",
+          "detail": "It must be recorded by working security cameras and stored under the video rules.",
+          "citation": "ARSD 44:90:09:12",
+          "source_ids": [
+            "sd-arsd-44-90-09-12"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-05",
+        "sd-arsd-44-90-11",
+        "sd-arsd-44-90-09-12"
+      ]
+    },
+    {
+      "id": "employees",
+      "title": "Agents, badges and training",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Run a criminal background check on every officer, board member, agent, volunteer and employee before they start. Give every agent a photo badge with their name in at least 16-point type, worn on site and during transport. Dispensary staff are trained to spot fake cards before they serve anyone.",
+      "qa": [
+        {
+          "q": "Do workers need a background check?",
+          "a": "yes",
+          "detail": "The establishment checks criminal history before the person starts work.",
+          "citation": "SDCL 34-20G-61",
+          "source_ids": [
+            "sd-sdcl-34-20g-61"
+          ]
+        },
+        {
+          "q": "Must agents wear a badge?",
+          "a": "yes",
+          "detail": "A photo badge with first and last name and the establishment name, worn on the premises and while transporting cannabis.",
+          "citation": "ARSD 44:90:04:11-12",
+          "source_ids": [
+            "sd-arsd-44-90-04"
+          ]
+        },
+        {
+          "q": "Do dispensary staff need ID training?",
+          "a": "yes",
+          "detail": "Before serving cardholders, staff are trained to check card authenticity, match photo ID and use the state verification system.",
+          "citation": "ARSD 44:90:08:03",
+          "source_ids": [
+            "sd-arsd-44-90-08"
+          ]
+        },
+        {
+          "q": "Do people who pull test samples need training?",
+          "a": "yes",
+          "detail": "At least 5 hours of initial training and 3 hours each year after.",
+          "citation": "ARSD 44:90:09:07",
+          "source_ids": [
+            "sd-arsd-44-90-09"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-sdcl-34-20g-61",
+        "sd-arsd-44-90-04",
+        "sd-arsd-44-90-08",
+        "sd-arsd-44-90-09"
+      ]
+    },
+    {
+      "id": "sales-limits",
+      "title": "Who can buy and how much",
+      "applies_to": [
+        "retail"
+      ],
+      "plain": "Dispensaries serve registered cardholders and nonresident cardholders. The allowable amount is 3 ounces of cannabis plus product amounts set by rule. Staff verify every card in the state system and add up what a patient and their caregiver have bought.",
+      "qa": [
+        {
+          "q": "How much cannabis may a patient have?",
+          "a": "yes",
+          "detail": "3 ounces of cannabis, plus cannabis product amounts set by department rule.",
+          "citation": "SDCL 34-20G-1(1)",
+          "source_ids": [
+            "sd-sdcl-34-20g"
+          ]
+        },
+        {
+          "q": "Can a patient under 21 come inside?",
+          "a": "no",
+          "detail": "Dispensaries may not let age-restricted cardholders enter.",
+          "citation": "ARSD 44:90:08:01",
+          "source_ids": [
+            "sd-arsd-44-90-08"
+          ]
+        },
+        {
+          "q": "Can I take online orders?",
+          "a": "depends",
+          "detail": "Only from cardholders who have bought at your dispensary before, with their registry number.",
+          "citation": "ARSD 44:90:08:02",
+          "source_ids": [
+            "sd-arsd-44-90-08"
+          ]
+        },
+        {
+          "q": "Can sales happen off camera?",
+          "a": "no",
+          "detail": "All sales take place at the dispensary in clear view of security cameras.",
+          "citation": "ARSD 44:90:08:04",
+          "source_ids": [
+            "sd-arsd-44-90-08"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-sdcl-34-20g",
+        "sd-arsd-44-90-08"
+      ]
+    },
+    {
+      "id": "delivery-transport",
+      "title": "Transport manifests",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "testing",
+        "retail"
+      ],
+      "plain": "Every transfer between establishments, of any amount, needs a transport manifest. It lists both businesses, what is carried, the vehicle, times and the driver, and the receiver signs it.",
+      "qa": [
+        {
+          "q": "Do I need a manifest for a small transfer?",
+          "a": "yes",
+          "detail": "A manifest is required for every authorized transfer of any amount, except retail sales at a dispensary.",
+          "citation": "ARSD 44:90:04:19",
+          "source_ids": [
+            "sd-arsd-44-90-04-19"
+          ]
+        },
+        {
+          "q": "What goes on the manifest?",
+          "a": "yes",
+          "detail": "Sender and receiver names, addresses, phones and certificate numbers; product and quantities; date and times; vehicle make, model and plate; driver and receiver signatures.",
+          "citation": "ARSD 44:90:04:19",
+          "source_ids": [
+            "sd-arsd-44-90-04-19"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-04-19"
+      ]
+    },
+    {
+      "id": "inspections-recalls",
+      "title": "Inspections and recalls",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Department staff and police may inspect video and records. The department posts establishment inspection reports online. If a failed batch reaches stores, the department notifies dispensaries and gives recall procedures.",
+      "qa": [
+        {
+          "q": "Are inspection reports public?",
+          "a": "yes",
+          "detail": "The Department of Health links establishment inspection reports from its establishments page.",
+          "citation": "Department of Health, Medical cannabis establishments page",
+          "source_ids": [
+            "sd-doh-establishments"
+          ]
+        },
+        {
+          "q": "Can the state recall a product?",
+          "a": "yes",
+          "detail": "If a failed batch was made available for sale, the department notifies dispensaries and provides recall procedures.",
+          "citation": "ARSD 44:90:09:12",
+          "source_ids": [
+            "sd-arsd-44-90-09-12"
+          ]
+        },
+        {
+          "q": "Do I need corrective action procedures?",
+          "a": "yes",
+          "detail": "Written procedures for root-cause analysis, corrective and preventive action, and quick destruction or fixing of unsafe product.",
+          "citation": "ARSD 44:90:04:02",
+          "source_ids": [
+            "sd-arsd-44-90-04"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-doh-establishments",
+        "sd-arsd-44-90-09-12",
+        "sd-arsd-44-90-04"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Ownership, management and moves",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "A sale of 50% or more to someone the department has not approved needs a brand-new application. Smaller transfers may be allowed with advance written notice. Management changes need an updated plan within 7 days.",
+      "qa": [
+        {
+          "q": "Does selling half my company need a new application?",
+          "a": "yes",
+          "detail": "A transfer of 50% or more to an unapproved party needs a new initial application.",
+          "citation": "ARSD 44:90:03:04",
+          "source_ids": [
+            "sd-arsd-44-90-03"
+          ]
+        },
+        {
+          "q": "Must I report a new manager?",
+          "a": "yes",
+          "detail": "Send an updated management plan within 7 days of any change in management personnel.",
+          "citation": "ARSD 44:90:04:01",
+          "source_ids": [
+            "sd-arsd-44-90-04"
+          ]
+        },
+        {
+          "q": "Does a move need local sign-off?",
+          "a": "yes",
+          "detail": "A location transfer needs a new local zoning compliance certification.",
+          "citation": "ARSD 44:90:03:03",
+          "source_ids": [
+            "sd-arsd-44-90-03"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03",
+        "sd-arsd-44-90-04"
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:03:05(6)-(7), 44:90:04:09",
+      "must_include": [
+        "Every door, window, gate, exterior light, alarm sensor and camera",
+        "How alarms and cameras are monitored",
+        "Extra steps for the safety of patrons and the community",
+        "Written access-control procedures for video recordings and a list of who has access"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-05",
+        "sd-arsd-44-90-04"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:03:05(8)",
+      "must_include": [
+        "Plans to keep cannabis from reaching anyone who is not a cardholder"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-05"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:03:05(9)",
+      "must_include": [
+        "How waste is made unrecognizable within 7 days by grinding and mixing with at least 50% soil, sawdust, grease, food waste or yard waste",
+        "Composting within 30 days, if used",
+        "Hauling waste off the premises within 30 days"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-05"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:03:05(10)",
+      "must_include": [
+        "Public sewer: a pretreatment industrial user permit or a state determination that none is needed",
+        "Onsite system: certification of compliance with ARSD chapter 74:53:01"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-05"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:03:05(4), (11); 44:90:04:16; 44:90:08:03",
+      "must_include": [
+        "Workplace safety plan following OSHA standards (protective equipment, hazard assessment, ladders, chemicals, hazard communication)",
+        "Pre-employment screening with criminal background checks",
+        "At least one employee with 4 hours of tracking-system training",
+        "Dispensaries: card authenticity and verification-system training before serving cardholders"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-05",
+        "sd-arsd-44-90-04-16",
+        "sd-arsd-44-90-08"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:03:05(12)",
+      "must_include": [
+        "Identity checks for vendors and contractors",
+        "Visitor badges",
+        "Close monitoring of all visitors"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-05"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "ARSD 44:90:03:06(6), 44:90:04:02, 44:90:09:11",
+      "must_include": [
+        "Step-by-step remediation plan for each type of failed test",
+        "Root-cause analysis",
+        "Corrective and preventive actions, with verification and documentation"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-06",
+        "sd-arsd-44-90-04",
+        "sd-arsd-44-90-09-11"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:04:02",
+      "must_include": [
+        "How unsafe product is quickly identified",
+        "How it is destroyed or remediated"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-04"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "ARSD 44:90:03:06(5), (7)",
+      "must_include": [
+        "List of every pesticide, fungicide, insecticide and fertilizer on site",
+        "Ventilation and filtration plans to reduce mold"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-06"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:11:01; SDCL 34-20G-63",
+      "must_include": [
+        "Daily reconciliation of all inventory on site and in transit by midnight",
+        "Monitoring and resolving tracking-system notifications",
+        "Keeping package tags on product until sale",
+        "Procedures for oversight of the establishment and accurate records"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-11",
+        "sd-sdcl-34-20g-63"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:11:02",
+      "must_include": [
+        "Keep point-of-sale records, manifests and daily records at least 18 months",
+        "Never alter a record; keep originals with any amended record"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-11"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:03:05(1), 44:90:04:01",
+      "must_include": [
+        "Management plan naming who runs daily operations and their roles",
+        "Updated plan sent within 7 days of a management change"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-05",
+        "sd-arsd-44-90-04"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "ARSD 44:90:08:01-03",
+      "must_include": [
+        "Card check before entry to any area with cannabis, using a locked door or window setup",
+        "No entry for age-restricted cardholders",
+        "Verification-system check of every card",
+        "Combined tracking of what a patient and caregiver have bought"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-08"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:11:01, 44:90:11:03-44:90:11:08",
+      "must_include": [
+        "Use the department-prescribed tracking system (DOH names Metrc) for inventory, transfer, testing and sales records",
+        "Reconcile all inventory on site and in transit by midnight every day",
+        "Update daily inventory, transfer and testing-sample records by midnight each operating day",
+        "Unique plant tag on every immature and mature plant",
+        "Update records at flowering, harvest, testing batch creation and retail packaging",
+        "Written explanation for every destruction and weight adjustment; transport manifest for each transfer",
+        "Enter inventory from an unrecorded outside source within 45 days",
+        "Keep package tags on product until sale, then shred them"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-11",
+        "sd-doh-establishments"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARSD 44:90:10:14.01, 44:90:10:15-44:90:10:18",
+      "must_include": [
+        "No billboards or off-site signs, public handbills, radio, TV or outside publications; dispensary signs on own premises only",
+        "Direct mail, phone, text or email only to verified cardholders, with a permanent opt-out",
+        "Websites, social media and apps: verify the viewer is not an age-restricted cardholder; permanent opt-out",
+        "Target only establishments, cardholders 21+ and medical publications; no public events with non-cardholders",
+        "Ads are not allowed at practitioners' offices or aimed at their patients",
+        "No under-21 images, cartoons, toys or candy; no consumption, pregnancy or driving images",
+        "No health, curative or safe-because-regulated claims; potency only as tested cannabinoid content",
+        "Every ad says For medical use by qualifying patients only and shows the establishment ID number"
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-10-14-01",
+        "sd-arsd-44-90-10-15",
+        "sd-arsd-44-90-10-16",
+        "sd-arsd-44-90-10-17",
+        "sd-arsd-44-90-10-18"
+      ]
+    }
+  ],
+  "pain_points": [
+    {
+      "id": "daily-reconciliation",
+      "title": "Reconcile all inventory every day by midnight",
+      "who": "All establishments, especially small cultivators with few staff",
+      "problem": "Every establishment must reconcile all inventory on site and in transit in the state tracking system each day by midnight, update four daily records, and keep them 18 months. Errors or omissions in the system count as violations.",
+      "elsewhere": "North Dakota requires a physical count weekly for the first six months and then monthly once approved.",
+      "reform_ideas": [
+        {
+          "idea": "Allow weekly or monthly full reconciliations once a business shows a clean record",
+          "example": "North Dakota (N.D. Admin. Code § 33-44-01-20)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-11",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "id": "advertising-ban",
+      "title": "Near-total ad ban while cannabis is federally Schedule I",
+      "who": "Dispensaries and brands",
+      "problem": "No billboards (except on-site signs), no radio or TV, ads may not run in outside publications, and no direct mail, text or email unless the person is a verified cardholder. The ban is written to last as long as cannabis is a federal Schedule I drug.",
+      "elsewhere": "North Dakota's rules let marketing go forward with department approval, which the department gives or denies within 30 days.",
+      "reform_ideas": [
+        {
+          "idea": "Replace the media ban with a pre-approval process for ads",
+          "example": "North Dakota (N.D. Admin. Code § 33-44-01-23(5))",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-10-14-01",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "id": "flat-fee",
+      "title": "Same $9,000 fee for a small grow and a large one",
+      "who": "Small cultivators and single-location businesses",
+      "problem": "Every establishment pays $9,000 a year regardless of size or type, and a business that grows, makes products and sells needs a separate certificate for each.",
+      "elsewhere": "North Dakota charges different yearly fees by activity: $70,000 production-only, $50,000 processor-only, $110,000 full manufacturing.",
+      "reform_ideas": [
+        {
+          "idea": "Set lower fees for smaller or single-activity businesses",
+          "example": "North Dakota prices production-only and processor-only facilities below full facilities (N.D. Admin. Code § 33-44-01-07.3)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-03-17",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "id": "remediation-limits",
+      "title": "Many failed batches cannot be saved",
+      "who": "Cultivators and manufacturers",
+      "problem": "Batches that fail for metals, pesticides or prohibited solvents cannot be remediated, and every other fix needs department permission first. Product sent without a certificate of analysis can never be remediated.",
+      "elsewhere": "North Dakota lets solvent, moisture and potency failures be remediated, and allows a reanalysis request within 7 days.",
+      "reform_ideas": [
+        {
+          "idea": "Allow solvent failures to be remediated and retested",
+          "example": "North Dakota (N.D. Admin. Code § 33-44-01-52)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sd-arsd-44-90-09-11",
+        "sd-arsd-44-90-09",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "id": "local-patchwork",
+      "title": "City-by-city caps, setbacks and fees",
+      "who": "Applicants looking for a location",
+      "problem": "No application is complete without a local compliance form, and each city or county can cap numbers, set setbacks and charge its own license fee. Where applicants exceed a local cap, the state asks the local government which applicant it prefers.",
+      "elsewhere": "North Dakota sets one statewide rule instead: a 1,000-foot school buffer and a cap of 8 dispensaries.",
+      "reform_ideas": [],
+      "source_ids": [
+        "sd-sdcl-34-20g-56",
+        "sd-sdcl-34-20g-58",
+        "sd-doh-establishments",
+        "nd-ndcc-19-24-1"
+      ]
+    }
+  ],
+  "comparison": {
+    "smallest_cultivation_annual_fee": {
+      "display": "$9,000 a year (same fee for every establishment type)",
+      "usd": 9000,
+      "source_ids": [
+        "sd-arsd-44-90-03-17"
+      ]
+    },
+    "application_fee": {
+      "display": "$9,000 nonrefundable (the same fee covers initial and renewal applications)",
+      "usd": 9000,
+      "source_ids": [
+        "sd-arsd-44-90-03-17"
+      ]
+    },
+    "retail_excise_tax": null,
+    "other_cannabis_taxes": {
+      "display": "State sales tax is 4.2% and city sales tax 1-2% on taxable sales; the Department of Revenue guide does not address medical cannabis",
+      "source_ids": [
+        "sd-dor-guide-2026"
+      ]
+    },
+    "track_trace_system": {
+      "display": "Metrc (the Department of Health sends tracking-system questions to Metrc); daily reconciliation required",
+      "source_ids": [
+        "sd-doh-establishments",
+        "sd-arsd-44-90-11"
+      ]
+    },
+    "small_or_craft_cultivation_license": {
+      "display": "No: one cultivation certificate type at $9,000",
+      "yes": false,
+      "source_ids": [
+        "sd-arsd-44-90-03-17",
+        "sd-arsd-44-90"
+      ]
+    },
+    "microbusiness_license": {
+      "display": "No; separate certificates may share a building under common ownership",
+      "yes": false,
+      "source_ids": [
+        "sd-arsd-44-90",
+        "sd-arsd-44-90-04"
+      ]
+    },
+    "license_cap": {
+      "display": "No statewide cap; cities and counties may cap numbers (state list of May 12, 2026: 29 cultivation, 14 manufacturing, 60 dispensary listings)",
+      "yes": false,
+      "source_ids": [
+        "sd-sdcl-34-20g-56",
+        "sd-sdcl-34-20g-58",
+        "sd-doh-establishments-list"
+      ]
+    },
+    "local_opt_out": {
+      "display": "Partial: local caps, setbacks and licenses allowed, but no city or county may ban dispensaries",
+      "yes": false,
+      "source_ids": [
+        "sd-sdcl-34-20g-58",
+        "sd-sdcl-34-20g-59"
+      ]
+    },
+    "delivery_allowed": null,
+    "social_equity_program": null,
+    "direct_to_consumer_from_farm": {
+      "display": "No: all retail sales happen at a certified dispensary",
+      "yes": false,
+      "source_ids": [
+        "sd-arsd-44-90-08"
+      ]
+    }
+  },
+  "legislature": {
+    "find_legislator_url": "https://sdlegislature.gov/",
+    "legislature_url": "https://sdlegislature.gov/",
+    "committees": [],
+    "source_ids": [
+      "sd-asbsd-guide"
+    ]
+  },
+  "sources": [
+    {
+      "id": "sd-doh-mc",
+      "kind": "regulator",
+      "publisher": "South Dakota Department of Health",
+      "title": "Medical cannabis",
+      "url": "https://doh.sd.gov/programs/medical-cannabis",
+      "retrieved_on": "2026-11-15"
+    },
+    {
+      "id": "sd-doh-establishments",
+      "kind": "regulator",
+      "publisher": "South Dakota Department of Health",
+      "title": "Medical cannabis establishments (applications, forms, $9,000 fee, inspection reports, Metrc support)",
+      "url": "https://doh.sd.gov/programs/medical-cannabis/med-cannabis-establishments/",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-doh-establishments-list",
+      "kind": "regulator",
+      "publisher": "South Dakota Department of Health",
+      "title": "Medical cannabis establishments list (content last updated May 12, 2026)",
+      "url": "https://doh.sd.gov/programs/medical-cannabis/med-cannabis-establishments/establishments-list/",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD article 44:90, Medical cannabis (chapter list)",
+      "url": "https://sdlegislature.gov/api/Rules/Rule/44:90.html?all=true",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-03",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD chapter 44:90:03, Registration certificates",
+      "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:03.html?all=true",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-03-17",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:03:17, Fees for registration certificates",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:03:17.html",
+      "retrieved_on": "2026-10-20"
+    },
+    {
+      "id": "sd-arsd-44-90-03-05",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:03:05, Operating procedures, all establishments",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:03:05.html",
+      "retrieved_on": "2026-11-01"
+    },
+    {
+      "id": "sd-arsd-44-90-03-06",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:03:06, Operating procedures, cultivation facilities",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:03:06.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-04",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD chapter 44:90:04, Establishments (security, cameras, badges, co-location)",
+      "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:04.html?all=true",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-04-16",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:04:16, Record-keeping, inventory tracking system training",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:04:16.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-04-19",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:04:19, Transport manifests",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:04:19.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-08",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD chapter 44:90:08, Cannabis dispensaries",
+      "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:08.html?all=true",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-09",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD chapter 44:90:09, Sampling and testing",
+      "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:09.html?all=true",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-09-10",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:09:10, Receipt of results, remediation",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:09:10.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-09-11",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:09:11, Remediation of nonusable batches (as amended effective Nov. 5, 2026)",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:09:11.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-09-12",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:09:12, Destruction of nonusable batches, notice and recall",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:09:12.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-10",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD chapter 44:90:10, Packaging, labeling and advertising",
+      "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:10.html?all=true",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-10-12-01",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:10:12.01, Required warnings and symbol",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:10:12.01.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-10-14-01",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:10:14.01, Prohibited forms of advertising",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:10:14.01.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-10-17",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD 44:90:10:17, Prohibited advertising content",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:10:17.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-11",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "ARSD chapter 44:90:11, Recordkeeping",
+      "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:11.html?all=true",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-sdcl-34-20g",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "SDCL chapter 34-20G, Medical cannabis (§ 34-20G-1 definitions and allowable amount)",
+      "url": "https://sdlegislature.gov/api/Statutes/34-20G.html?all=true",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-sdcl-34-20g-56",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "SDCL 34-20G-56, County and municipality limitation on number of establishments",
+      "url": "https://sdlegislature.gov/api/Statutes/34-20G-56.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-sdcl-34-20g-58",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "SDCL 34-20G-58, Local ordinances on medical cannabis establishments",
+      "url": "https://sdlegislature.gov/api/Statutes/34-20G-58.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-sdcl-34-20g-59",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "SDCL 34-20G-59, Local government prohibition of dispensaries not permitted",
+      "url": "https://sdlegislature.gov/api/Statutes/34-20G-59.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-sdcl-34-20g-61",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "SDCL 34-20G-61, Criminal background checks of establishment officers, employees and volunteers",
+      "url": "https://sdlegislature.gov/api/Statutes/34-20G-61.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-sdcl-34-20g-63",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "SDCL 34-20G-63, Establishment procedures for oversight and record keeping",
+      "url": "https://sdlegislature.gov/api/Statutes/34-20G-63.html",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-dor-guide-2026",
+      "kind": "government",
+      "publisher": "South Dakota Department of Revenue",
+      "title": "Sales and Use Tax Guide (2026-7)",
+      "url": "https://dor.sd.gov/media/avyep2sr/2026-7_sales-use-tax-guide.pdf",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-asbsd-guide",
+      "kind": "organization",
+      "publisher": "Associated School Boards of South Dakota",
+      "title": "Navigating the South Dakota Legislature website (2023)",
+      "url": "https://asbsd.org/wp-content/uploads/2023/01/Navigating-the-South-Dakota-Legislature-website.pdf",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "nd-ndac-33-44-01",
+      "kind": "statute",
+      "publisher": "North Dakota Legislative Branch",
+      "title": "N.D. Admin. Code ch. 33-44-01, Medical marijuana",
+      "url": "https://ndlegis.gov/api/acdata/pdf/33-44-01.pdf",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "nd-ndcc-19-24-1",
+      "kind": "statute",
+      "publisher": "North Dakota Legislative Branch",
+      "title": "N.D. Cent. Code ch. 19-24.1, Medical marijuana",
+      "url": "https://ndlegis.gov/cencode/t19c24-1.pdf",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "sd-arsd-44-90-10-15",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature (Administrative Rules of South Dakota)",
+      "title": "ARSD 44:90:10:15, Target audience; prohibition on advertising to practitioners",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:10:15.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-10-16",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature (Administrative Rules of South Dakota)",
+      "title": "ARSD 44:90:10:16, Advertising on websites, social media, and mobile applications",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:10:16.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-10-18",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature (Administrative Rules of South Dakota)",
+      "title": "ARSD 44:90:10:18, Required information in advertisements",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:10:18.html",
+      "retrieved_on": "2026-12-21"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://sdlegislature.gov/",
+      "on": "2026-12-18",
+      "result": "Site needs JavaScript; legislator lookup and committee pages could not be read"
+    },
+    {
+      "url": "https://sdlegislature.gov/api/SessionMembers/69.pdf",
+      "on": "2026-12-18",
+      "result": "Not read: shared web-fetch budget exhausted"
+    },
+    {
+      "url": "https://sdlegislature.gov/api/Rules/Rule/44:90.html?all=true",
+      "on": "2026-12-21",
+      "result": "direct download refused by this session's network proxy (403); read through the web fetch tool, but only the first 100,000 of 120,000 characters"
+    }
+  ],
+  "gaps": [
+    "Cannabis-specific excise tax: none found in the sections of SDCL 34-20G read, and the Department of Revenue guide does not say whether medical cannabis sales carry sales tax. Left null.",
+    "Delivery to patients: the rules read do not set out a delivery program; left null.",
+    "Social equity: not established from the sections read; left null.",
+    "Minimum age for establishment agents is not stated in SDCL 34-20G-61 or the badge rules read.",
+    "Product allowable amounts for edibles and concentrates are set by department rule (SDCL 34-20G-72) and were not read.",
+    "ARSD 44:90:04:14 (visitor log), 44:90:04:17-23 (security training, vehicles, transport conduct) and 44:90:12 (enforcement, recall procedures) were read as titles only.",
+    "Legislator lookup: the Legislature's site runs on JavaScript; per a school boards association guide, 'Find My Legislators' is in the Legislators menu on sdlegislature.gov. No direct URL was confirmed.",
+    "Committees that hear medical cannabis bills were not confirmed from an official page, so none are listed. 2026 HB 1065 (read) changes the medical-purpose affirmative defense, not business rules.",
+    "No anything-of-value or inducement rule found in SD as read (ARSD 44:90, chapters 08 and 10, and SDCL 34-20G as far as the page loaded). SDCL 34-20G-2(6) only protects giving cannabis to a cardholder when nothing of value is returned",
+    "SDCL 34-20G-7 onward not fully read (page cut off); 34-20G-78.2 (practitioner financial relationships) seen by title only",
+    "ARSD 44:90:11:09-13 (dispensary records, daily transactions) not read in full"
   ]
- },
- "license_types": [
-  {
-   "id": "cultivation",
-   "name": "Cannabis cultivation facility",
-   "category": "cultivation",
-   "plain": "Grows cannabis and sells it to other establishments. The state sets no plant or canopy size tiers; the operating procedures must state the plant count or canopy planned.",
-   "annual_fee": "$9,000 (initial or renewal registration certificate)",
-   "application_fee": "Included in the $9,000 nonrefundable fee",
-   "source_ids": [
-    "sd-arsd-44-90-03-17",
-    "sd-arsd-44-90-03-06"
-   ]
-  },
-  {
-   "id": "manufacturing",
-   "name": "Cannabis product manufacturing facility",
-   "category": "manufacturing",
-   "plain": "Makes concentrates, edibles and other products. Edible makers must first get a food service license.",
-   "annual_fee": "$9,000 (initial or renewal registration certificate)",
-   "application_fee": "Included in the $9,000 nonrefundable fee",
-   "source_ids": [
-    "sd-arsd-44-90-03-17",
-    "sd-doh-establishments"
-   ]
-  },
-  {
-   "id": "testing",
-   "name": "Cannabis testing facility",
-   "category": "testing",
-   "plain": "Tests every batch before it can go to a dispensary. Testing facilities may not share a building with other establishment types.",
-   "annual_fee": "$9,000 (initial or renewal registration certificate)",
-   "application_fee": "Included in the $9,000 nonrefundable fee",
-   "source_ids": [
-    "sd-arsd-44-90-03-17",
-    "sd-arsd-44-90-04"
-   ]
-  },
-  {
-   "id": "dispensary",
-   "name": "Cannabis dispensary",
-   "category": "retail",
-   "plain": "Sells to registered cardholders and nonresident cardholders. Cities and counties cannot ban dispensaries but may cap their number.",
-   "annual_fee": "$9,000 (initial or renewal registration certificate)",
-   "application_fee": "Included in the $9,000 nonrefundable fee",
-   "source_ids": [
-    "sd-arsd-44-90-03-17",
-    "sd-sdcl-34-20g-59"
-   ]
-  }
- ],
- "topics": [
-  {
-   "id": "licensing",
-   "title": "Getting a registration certificate",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "Each establishment applies to the Department of Health with full written operating procedures and pays $9,000. Certificates are renewed every 12 months with the same fee. A renewal can describe only what changed in the procedures.",
-   "qa": [
-    {
-     "q": "How much does a registration certificate cost?",
-     "a": "yes",
-     "detail": "$9,000, nonrefundable, for an initial or renewal application, for any establishment type.",
-     "citation": "ARSD 44:90:03:17",
-     "source_ids": [
-      "sd-arsd-44-90-03-17"
-     ]
-    },
-    {
-     "q": "How often do I renew?",
-     "a": "yes",
-     "detail": "Every 12 months from the date the certificate was issued.",
-     "citation": "ARSD 44:90:03:02",
-     "source_ids": [
-      "sd-arsd-44-90-03"
-     ]
-    },
-    {
-     "q": "Can a grower and a dispensary share a building?",
-     "a": "depends",
-     "detail": "Yes with common ownership, lockable and alarmed doors between them, and other conditions. Testing facilities may not share a building.",
-     "citation": "ARSD 44:90:04:04",
-     "source_ids": [
-      "sd-arsd-44-90-04"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-17",
-    "sd-arsd-44-90-03",
-    "sd-arsd-44-90-04"
-   ]
-  },
-  {
-   "id": "local-approval",
-   "title": "City and county approval",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "Every application needs a certification from the city or county that the site meets local zoning and ordinances (Form E). Cities and counties may cap the number of establishments, set setbacks, and require their own license and fee. They may not ban dispensaries.",
-   "qa": [
-    {
-     "q": "Do I need sign-off from my city or county?",
-     "a": "yes",
-     "detail": "A certification of compliance from the local municipality or county (Form E) is part of every application; the application is not complete without it.",
-     "citation": "ARSD 44:90:03:01",
-     "source_ids": [
-      "sd-arsd-44-90-03",
-      "sd-doh-establishments"
-     ]
-    },
-    {
-     "q": "Can my city ban dispensaries?",
-     "a": "no",
-     "detail": "No county or municipality may prohibit a dispensary, directly or by making it impractical.",
-     "citation": "SDCL 34-20G-59",
-     "source_ids": [
-      "sd-sdcl-34-20g-59"
-     ]
-    },
-    {
-     "q": "Can my city limit how many establishments there are?",
-     "a": "yes",
-     "detail": "Cities and counties may cap numbers, set setbacks from schools, parks, child care and other places, and charge local license fees.",
-     "citation": "SDCL 34-20G-58",
-     "source_ids": [
-      "sd-sdcl-34-20g-58"
-     ]
-    },
-    {
-     "q": "What if more people apply than the local cap allows?",
-     "a": "depends",
-     "detail": "The department asks the city or county which applicants it prefers and considers that input.",
-     "citation": "SDCL 34-20G-56",
-     "source_ids": [
-      "sd-sdcl-34-20g-56"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03",
-    "sd-sdcl-34-20g-58",
-    "sd-sdcl-34-20g-59"
-   ]
-  },
-  {
-   "id": "track-trace",
-   "title": "Inventory tracking system (Metrc)",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "Every establishment records inventory, transfers, test samples and sales in the system the department prescribes. The Department of Health sends tracking-system questions to Metrc support. Package tags stay on product until it is sold.",
-   "qa": [
-    {
-     "q": "Do I have to reconcile inventory every day?",
-     "a": "yes",
-     "detail": "All inventory on the premises and in transit is reconciled each day by midnight.",
-     "citation": "ARSD 44:90:11:01",
-     "source_ids": [
-      "sd-arsd-44-90-11"
-     ]
-    },
-    {
-     "q": "Does someone on staff need tracking-system training?",
-     "a": "yes",
-     "detail": "At least one current employee must have completed 4 hours of training on the inventory tracking system, with proof on request.",
-     "citation": "ARSD 44:90:04:16",
-     "source_ids": [
-      "sd-arsd-44-90-04-16"
-     ]
-    },
-    {
-     "q": "Is leaving something out of the system a violation?",
-     "a": "yes",
-     "detail": "Omissions or wrong information in the tracking system are treated as violations.",
-     "citation": "ARSD 44:90:11:01",
-     "source_ids": [
-      "sd-arsd-44-90-11"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-11",
-    "sd-arsd-44-90-04-16",
-    "sd-doh-establishments"
-   ]
-  },
-  {
-   "id": "security",
-   "title": "Cameras, alarms and access",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "Cameras must cover every door and gate and every area where cannabis is grown, made, stored, destroyed or prepared for sale. They record 24 hours a day at 720p or better and the department must be able to watch live. A monitored alarm covers doors, windows, fences and gates.",
-   "qa": [
-    {
-     "q": "How long do I keep video?",
-     "a": "yes",
-     "detail": "At least 60 days, longer if an investigation or legal case is pending.",
-     "citation": "ARSD 44:90:04:09",
-     "source_ids": [
-      "sd-arsd-44-90-04"
-     ]
-    },
-    {
-     "q": "Can the state watch my cameras live?",
-     "a": "yes",
-     "detail": "The system must allow live department viewing over a secure connection.",
-     "citation": "ARSD 44:90:04:08",
-     "source_ids": [
-      "sd-arsd-44-90-04"
-     ]
-    },
-    {
-     "q": "Do cameras need backup power?",
-     "a": "yes",
-     "detail": "At least 2 hours of recording and transmission during a power failure; the alarm needs at least 4 hours.",
-     "citation": "ARSD 44:90:04:08, 44:90:04:10",
-     "source_ids": [
-      "sd-arsd-44-90-04"
-     ]
-    },
-    {
-     "q": "Must I report a break-in?",
-     "a": "yes",
-     "detail": "Tell the department and local police within one business day of finding a theft, unauthorized entry or falsified records.",
-     "citation": "ARSD 44:90:04:03",
-     "source_ids": [
-      "sd-arsd-44-90-04"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-04"
-   ]
-  },
-  {
-   "id": "inventory-records",
-   "title": "Daily records and how long to keep them",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "Four daily records are kept in the tracking system: inventory, transfers, testing samples and sales transactions. Each is updated by midnight. Records cannot be changed after they are made; you add an amended record instead.",
-   "qa": [
-    {
-     "q": "How long do I keep records?",
-     "a": "yes",
-     "detail": "At least 18 months for point-of-sale records, manifests and the daily inventory, transfer, sample and transaction records.",
-     "citation": "ARSD 44:90:11:02",
-     "source_ids": [
-      "sd-arsd-44-90-11"
-     ]
-    },
-    {
-     "q": "Can I edit an old record?",
-     "a": "no",
-     "detail": "Records cannot be altered. You may make an amended record, but the original must be kept.",
-     "citation": "ARSD 44:90:11:02",
-     "source_ids": [
-      "sd-arsd-44-90-11"
-     ]
-    },
-    {
-     "q": "How fast must inventory from an outside source be entered?",
-     "a": "yes",
-     "detail": "Within 45 days.",
-     "citation": "ARSD 44:90:11:01",
-     "source_ids": [
-      "sd-arsd-44-90-11"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-11"
-   ]
-  },
-  {
-   "id": "testing",
-   "title": "Lab testing and failed batches",
-   "applies_to": [
-    "cultivation",
-    "manufacturing",
-    "testing"
-   ],
-   "plain": "Every batch for retail sale is tested in its final form for potency, microbes, mycotoxins, metals, pesticides and solvents before it goes to a dispensary. A failed batch is labeled PRODUCT FAILED TESTING and held until it is fixed or destroyed. Metal, pesticide and prohibited-solvent failures cannot be fixed.",
-   "qa": [
-    {
-     "q": "Can I sell a batch without a certificate of analysis?",
-     "a": "no",
-     "detail": "Product transferred without a certificate of analysis is nonusable and cannot be remediated.",
-     "citation": "ARSD 44:90:09:03",
-     "source_ids": [
-      "sd-arsd-44-90-09"
-     ]
-    },
-    {
-     "q": "How big can a flower batch be?",
-     "a": "yes",
-     "detail": "Up to 50 pounds, one strain from one harvest date. Extract or infused product batches: up to 70,000 servings.",
-     "citation": "ARSD 44:90:09:06",
-     "source_ids": [
-      "sd-arsd-44-90-09"
-     ]
-    },
-    {
-     "q": "Can I fix a batch that failed testing?",
-     "a": "depends",
-     "detail": "Only with department permission and a process in your operating procedures. Metal, pesticide and prohibited-solvent failures cannot be remediated. Fixed product must pass all tests again.",
-     "citation": "ARSD 44:90:09:11",
-     "source_ids": [
-      "sd-arsd-44-90-09-11"
-     ]
-    },
-    {
-     "q": "How must a failed batch be labeled?",
-     "a": "yes",
-     "detail": "A new container label with batch and sample details, the reason it failed, and the words PRODUCT FAILED TESTING in bold capitals of at least 12-point type.",
-     "citation": "ARSD 44:90:09:10",
-     "source_ids": [
-      "sd-arsd-44-90-09-10"
-     ]
-    },
-    {
-     "q": "Who pays for testing?",
-     "a": "yes",
-     "detail": "The establishment that submits the product pays all testing fees.",
-     "citation": "ARSD 44:90:09:05",
-     "source_ids": [
-      "sd-arsd-44-90-09"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-09",
-    "sd-arsd-44-90-09-10",
-    "sd-arsd-44-90-09-11"
-   ]
-  },
-  {
-   "id": "packaging-labeling",
-   "title": "Packaging and labels",
-   "applies_to": [
-    "cultivation",
-    "manufacturing",
-    "retail"
-   ],
-   "plain": "Retail packaging must be child-resistant, tamper-evident, opaque and resealable (single servings excepted). Labels in English, at least 6-point type, show test results with THC in milligrams and percent, plus required warnings and the state symbol.",
-   "qa": [
-    {
-     "q": "Does packaging have to be opaque?",
-     "a": "yes",
-     "detail": "The product may not be visible without opening the package.",
-     "citation": "ARSD 44:90:10:01",
-     "source_ids": [
-      "sd-arsd-44-90-10"
-     ]
-    },
-    {
-     "q": "Is there a THC cap per edible package?",
-     "a": "yes",
-     "detail": "Multi-serving edibles: 500 mg THC or less per container. Bundled single servings: 100 mg total. Tinctures and oils: 5,000 mg per container.",
-     "citation": "ARSD 44:90:10:03-04",
-     "source_ids": [
-      "sd-arsd-44-90-10"
-     ]
-    },
-    {
-     "q": "What warning words are required?",
-     "a": "yes",
-     "detail": "Labels say the product contains cannabis and is for medical use by qualifying patients only, plus warnings on pregnancy, driving, abuse potential and lack of FDA approval.",
-     "citation": "ARSD 44:90:10:12.01",
-     "source_ids": [
-      "sd-arsd-44-90-10-12-01"
-     ]
-    },
-    {
-     "q": "Must edibles carry the state symbol?",
-     "a": "yes",
-     "detail": "On the front of the marketing layer, at least 1/2 inch by 1/2 inch.",
-     "citation": "ARSD 44:90:10:12.01",
-     "source_ids": [
-      "sd-arsd-44-90-10-12-01"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-10",
-    "sd-arsd-44-90-10-12-01"
-   ]
-  },
-  {
-   "id": "advertising",
-   "title": "Advertising",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "While cannabis stays a federal Schedule I drug, establishments may not use billboards, radio, TV, handbills in public places, or ads in outside publications. Dispensaries may have signs on their own premises. Your own website and social media are allowed, within content limits.",
-   "qa": [
-    {
-     "q": "Can I put up a billboard?",
-     "a": "no",
-     "detail": "Signs and billboards are banned, except a dispensary's signs on its own premises.",
-     "citation": "ARSD 44:90:10:14.01",
-     "source_ids": [
-      "sd-arsd-44-90-10-14-01"
-     ]
-    },
-    {
-     "q": "Can I advertise on radio or TV?",
-     "a": "no",
-     "detail": "Radio, television and other media are banned; your own website and social media accounts are not covered by this ban.",
-     "citation": "ARSD 44:90:10:14.01",
-     "source_ids": [
-      "sd-arsd-44-90-10-14-01"
-     ]
-    },
-    {
-     "q": "Can I email or text customers?",
-     "a": "depends",
-     "detail": "Only after verifying the person is a cardholder or establishment, with a permanent opt-out.",
-     "citation": "ARSD 44:90:10:14.01",
-     "source_ids": [
-      "sd-arsd-44-90-10-14-01"
-     ]
-    },
-    {
-     "q": "Can ads claim health benefits?",
-     "a": "no",
-     "detail": "No health, curative or therapeutic claims, no people consuming, no candy images, and no claims that cannabis is safe because the state regulates it.",
-     "citation": "ARSD 44:90:10:17",
-     "source_ids": [
-      "sd-arsd-44-90-10-17"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-10-14-01",
-    "sd-arsd-44-90-10-17"
-   ]
-  },
-  {
-   "id": "waste",
-   "title": "Cannabis waste",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "Make waste unrecognizable within 7 days (or before it leaves, if sooner) by grinding and mixing it with at least 50% soil, sawdust, grease, food waste or yard waste. Compost it or haul it off within 30 days. Record every destruction.",
-   "qa": [
-    {
-     "q": "How fast must I render waste unusable?",
-     "a": "yes",
-     "detail": "Within 7 days of it becoming waste, or before it leaves the establishment if sooner.",
-     "citation": "ARSD 44:90:03:05(9)",
-     "source_ids": [
-      "sd-arsd-44-90-03-05"
-     ]
-    },
-    {
-     "q": "Do I need to write down why I destroyed product?",
-     "a": "yes",
-     "detail": "Destruction goes in the daily inventory record with a written explanation.",
-     "citation": "ARSD 44:90:11:01, 44:90:11:03",
-     "source_ids": [
-      "sd-arsd-44-90-11"
-     ]
-    },
-    {
-     "q": "Must destruction of a failed batch be on camera?",
-     "a": "yes",
-     "detail": "It must be recorded by working security cameras and stored under the video rules.",
-     "citation": "ARSD 44:90:09:12",
-     "source_ids": [
-      "sd-arsd-44-90-09-12"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-05",
-    "sd-arsd-44-90-11",
-    "sd-arsd-44-90-09-12"
-   ]
-  },
-  {
-   "id": "employees",
-   "title": "Agents, badges and training",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "Run a criminal background check on every officer, board member, agent, volunteer and employee before they start. Give every agent a photo badge with their name in at least 16-point type, worn on site and during transport. Dispensary staff are trained to spot fake cards before they serve anyone.",
-   "qa": [
-    {
-     "q": "Do workers need a background check?",
-     "a": "yes",
-     "detail": "The establishment checks criminal history before the person starts work.",
-     "citation": "SDCL 34-20G-61",
-     "source_ids": [
-      "sd-sdcl-34-20g-61"
-     ]
-    },
-    {
-     "q": "Must agents wear a badge?",
-     "a": "yes",
-     "detail": "A photo badge with first and last name and the establishment name, worn on the premises and while transporting cannabis.",
-     "citation": "ARSD 44:90:04:11-12",
-     "source_ids": [
-      "sd-arsd-44-90-04"
-     ]
-    },
-    {
-     "q": "Do dispensary staff need ID training?",
-     "a": "yes",
-     "detail": "Before serving cardholders, staff are trained to check card authenticity, match photo ID and use the state verification system.",
-     "citation": "ARSD 44:90:08:03",
-     "source_ids": [
-      "sd-arsd-44-90-08"
-     ]
-    },
-    {
-     "q": "Do people who pull test samples need training?",
-     "a": "yes",
-     "detail": "At least 5 hours of initial training and 3 hours each year after.",
-     "citation": "ARSD 44:90:09:07",
-     "source_ids": [
-      "sd-arsd-44-90-09"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-sdcl-34-20g-61",
-    "sd-arsd-44-90-04",
-    "sd-arsd-44-90-08",
-    "sd-arsd-44-90-09"
-   ]
-  },
-  {
-   "id": "sales-limits",
-   "title": "Who can buy and how much",
-   "applies_to": [
-    "retail"
-   ],
-   "plain": "Dispensaries serve registered cardholders and nonresident cardholders. The allowable amount is 3 ounces of cannabis plus product amounts set by rule. Staff verify every card in the state system and add up what a patient and their caregiver have bought.",
-   "qa": [
-    {
-     "q": "How much cannabis may a patient have?",
-     "a": "yes",
-     "detail": "3 ounces of cannabis, plus cannabis product amounts set by department rule.",
-     "citation": "SDCL 34-20G-1(1)",
-     "source_ids": [
-      "sd-sdcl-34-20g"
-     ]
-    },
-    {
-     "q": "Can a patient under 21 come inside?",
-     "a": "no",
-     "detail": "Dispensaries may not let age-restricted cardholders enter.",
-     "citation": "ARSD 44:90:08:01",
-     "source_ids": [
-      "sd-arsd-44-90-08"
-     ]
-    },
-    {
-     "q": "Can I take online orders?",
-     "a": "depends",
-     "detail": "Only from cardholders who have bought at your dispensary before, with their registry number.",
-     "citation": "ARSD 44:90:08:02",
-     "source_ids": [
-      "sd-arsd-44-90-08"
-     ]
-    },
-    {
-     "q": "Can sales happen off camera?",
-     "a": "no",
-     "detail": "All sales take place at the dispensary in clear view of security cameras.",
-     "citation": "ARSD 44:90:08:04",
-     "source_ids": [
-      "sd-arsd-44-90-08"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-sdcl-34-20g",
-    "sd-arsd-44-90-08"
-   ]
-  },
-  {
-   "id": "delivery-transport",
-   "title": "Transport manifests",
-   "applies_to": [
-    "cultivation",
-    "manufacturing",
-    "testing",
-    "retail"
-   ],
-   "plain": "Every transfer between establishments, of any amount, needs a transport manifest. It lists both businesses, what is carried, the vehicle, times and the driver, and the receiver signs it.",
-   "qa": [
-    {
-     "q": "Do I need a manifest for a small transfer?",
-     "a": "yes",
-     "detail": "A manifest is required for every authorized transfer of any amount, except retail sales at a dispensary.",
-     "citation": "ARSD 44:90:04:19",
-     "source_ids": [
-      "sd-arsd-44-90-04-19"
-     ]
-    },
-    {
-     "q": "What goes on the manifest?",
-     "a": "yes",
-     "detail": "Sender and receiver names, addresses, phones and certificate numbers; product and quantities; date and times; vehicle make, model and plate; driver and receiver signatures.",
-     "citation": "ARSD 44:90:04:19",
-     "source_ids": [
-      "sd-arsd-44-90-04-19"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-04-19"
-   ]
-  },
-  {
-   "id": "inspections-recalls",
-   "title": "Inspections and recalls",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "Department staff and police may inspect video and records. The department posts establishment inspection reports online. If a failed batch reaches stores, the department notifies dispensaries and gives recall procedures.",
-   "qa": [
-    {
-     "q": "Are inspection reports public?",
-     "a": "yes",
-     "detail": "The Department of Health links establishment inspection reports from its establishments page.",
-     "citation": "Department of Health, Medical cannabis establishments page",
-     "source_ids": [
-      "sd-doh-establishments"
-     ]
-    },
-    {
-     "q": "Can the state recall a product?",
-     "a": "yes",
-     "detail": "If a failed batch was made available for sale, the department notifies dispensaries and provides recall procedures.",
-     "citation": "ARSD 44:90:09:12",
-     "source_ids": [
-      "sd-arsd-44-90-09-12"
-     ]
-    },
-    {
-     "q": "Do I need corrective action procedures?",
-     "a": "yes",
-     "detail": "Written procedures for root-cause analysis, corrective and preventive action, and quick destruction or fixing of unsafe product.",
-     "citation": "ARSD 44:90:04:02",
-     "source_ids": [
-      "sd-arsd-44-90-04"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-doh-establishments",
-    "sd-arsd-44-90-09-12",
-    "sd-arsd-44-90-04"
-   ]
-  },
-  {
-   "id": "ownership-changes",
-   "title": "Ownership, management and moves",
-   "applies_to": [
-    "all"
-   ],
-   "plain": "A sale of 50% or more to someone the department has not approved needs a brand-new application. Smaller transfers may be allowed with advance written notice. Management changes need an updated plan within 7 days.",
-   "qa": [
-    {
-     "q": "Does selling half my company need a new application?",
-     "a": "yes",
-     "detail": "A transfer of 50% or more to an unapproved party needs a new initial application.",
-     "citation": "ARSD 44:90:03:04",
-     "source_ids": [
-      "sd-arsd-44-90-03"
-     ]
-    },
-    {
-     "q": "Must I report a new manager?",
-     "a": "yes",
-     "detail": "Send an updated management plan within 7 days of any change in management personnel.",
-     "citation": "ARSD 44:90:04:01",
-     "source_ids": [
-      "sd-arsd-44-90-04"
-     ]
-    },
-    {
-     "q": "Does a move need local sign-off?",
-     "a": "yes",
-     "detail": "A location transfer needs a new local zoning compliance certification.",
-     "citation": "ARSD 44:90:03:03",
-     "source_ids": [
-      "sd-arsd-44-90-03"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03",
-    "sd-arsd-44-90-04"
-   ]
-  }
- ],
- "policies": [
-  {
-   "policy": "security",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:03:05(6)-(7), 44:90:04:09",
-   "must_include": [
-    "Every door, window, gate, exterior light, alarm sensor and camera",
-    "How alarms and cameras are monitored",
-    "Extra steps for the safety of patrons and the community",
-    "Written access-control procedures for video recordings and a list of who has access"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-05",
-    "sd-arsd-44-90-04"
-   ]
-  },
-  {
-   "policy": "diversion-prevention",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:03:05(8)",
-   "must_include": [
-    "Plans to keep cannabis from reaching anyone who is not a cardholder"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-05"
-   ]
-  },
-  {
-   "policy": "waste",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:03:05(9)",
-   "must_include": [
-    "How waste is made unrecognizable within 7 days by grinding and mixing with at least 50% soil, sawdust, grease, food waste or yard waste",
-    "Composting within 30 days, if used",
-    "Hauling waste off the premises within 30 days"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-05"
-   ]
-  },
-  {
-   "policy": "water-environment",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:03:05(10)",
-   "must_include": [
-    "Public sewer: a pretreatment industrial user permit or a state determination that none is needed",
-    "Onsite system: certification of compliance with ARSD chapter 74:53:01"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-05"
-   ]
-  },
-  {
-   "policy": "employee-training",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:03:05(4), (11); 44:90:04:16; 44:90:08:03",
-   "must_include": [
-    "Workplace safety plan following OSHA standards (protective equipment, hazard assessment, ladders, chemicals, hazard communication)",
-    "Pre-employment screening with criminal background checks",
-    "At least one employee with 4 hours of tracking-system training",
-    "Dispensaries: card authenticity and verification-system training before serving cardholders"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-05",
-    "sd-arsd-44-90-04-16",
-    "sd-arsd-44-90-08"
-   ]
-  },
-  {
-   "policy": "visitor-access",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:03:05(12)",
-   "must_include": [
-    "Identity checks for vendors and contractors",
-    "Visitor badges",
-    "Close monitoring of all visitors"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-05"
-   ]
-  },
-  {
-   "policy": "quality-testing",
-   "required": "required",
-   "applies_to": [
-    "cultivation",
-    "manufacturing"
-   ],
-   "citation": "ARSD 44:90:03:06(6), 44:90:04:02, 44:90:09:11",
-   "must_include": [
-    "Step-by-step remediation plan for each type of failed test",
-    "Root-cause analysis",
-    "Corrective and preventive actions, with verification and documentation"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-06",
-    "sd-arsd-44-90-04",
-    "sd-arsd-44-90-09-11"
-   ]
-  },
-  {
-   "policy": "recall",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:04:02",
-   "must_include": [
-    "How unsafe product is quickly identified",
-    "How it is destroyed or remediated"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-04"
-   ]
-  },
-  {
-   "policy": "pesticide-ipm",
-   "required": "required",
-   "applies_to": [
-    "cultivation"
-   ],
-   "citation": "ARSD 44:90:03:06(5), (7)",
-   "must_include": [
-    "List of every pesticide, fungicide, insecticide and fertilizer on site",
-    "Ventilation and filtration plans to reduce mold"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-06"
-   ]
-  },
-  {
-   "policy": "inventory",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:11:01; SDCL 34-20G-63",
-   "must_include": [
-    "Daily reconciliation of all inventory on site and in transit by midnight",
-    "Monitoring and resolving tracking-system notifications",
-    "Keeping package tags on product until sale",
-    "Procedures for oversight of the establishment and accurate records"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-11",
-    "sd-sdcl-34-20g-63"
-   ]
-  },
-  {
-   "policy": "record-retention",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:11:02",
-   "must_include": [
-    "Keep point-of-sale records, manifests and daily records at least 18 months",
-    "Never alter a record; keep originals with any amended record"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-11"
-   ]
-  },
-  {
-   "policy": "ownership-reporting",
-   "required": "required",
-   "applies_to": [
-    "all"
-   ],
-   "citation": "ARSD 44:90:03:05(1), 44:90:04:01",
-   "must_include": [
-    "Management plan naming who runs daily operations and their roles",
-    "Updated plan sent within 7 days of a management change"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-05",
-    "sd-arsd-44-90-04"
-   ]
-  },
-  {
-   "policy": "sales-id",
-   "required": "required",
-   "applies_to": [
-    "retail"
-   ],
-   "citation": "ARSD 44:90:08:01-03",
-   "must_include": [
-    "Card check before entry to any area with cannabis, using a locked door or window setup",
-    "No entry for age-restricted cardholders",
-    "Verification-system check of every card",
-    "Combined tracking of what a patient and caregiver have bought"
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-08"
-   ]
-  }
- ],
- "pain_points": [
-  {
-   "id": "daily-reconciliation",
-   "title": "Reconcile all inventory every day by midnight",
-   "who": "All establishments, especially small cultivators with few staff",
-   "problem": "Every establishment must reconcile all inventory on site and in transit in the state tracking system each day by midnight, update four daily records, and keep them 18 months. Errors or omissions in the system count as violations.",
-   "elsewhere": "North Dakota requires a physical count weekly for the first six months and then monthly once approved.",
-   "reform_ideas": [
-    {
-     "idea": "Allow weekly or monthly full reconciliations once a business shows a clean record",
-     "example": "North Dakota (N.D. Admin. Code § 33-44-01-20)",
-     "source_ids": [
-      "nd-ndac-33-44-01"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-11",
-    "nd-ndac-33-44-01"
-   ]
-  },
-  {
-   "id": "advertising-ban",
-   "title": "Near-total ad ban while cannabis is federally Schedule I",
-   "who": "Dispensaries and brands",
-   "problem": "No billboards (except on-site signs), no radio or TV, ads may not run in outside publications, and no direct mail, text or email unless the person is a verified cardholder. The ban is written to last as long as cannabis is a federal Schedule I drug.",
-   "elsewhere": "North Dakota's rules let marketing go forward with department approval, which the department gives or denies within 30 days.",
-   "reform_ideas": [
-    {
-     "idea": "Replace the media ban with a pre-approval process for ads",
-     "example": "North Dakota (N.D. Admin. Code § 33-44-01-23(5))",
-     "source_ids": [
-      "nd-ndac-33-44-01"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-10-14-01",
-    "nd-ndac-33-44-01"
-   ]
-  },
-  {
-   "id": "flat-fee",
-   "title": "Same $9,000 fee for a small grow and a large one",
-   "who": "Small cultivators and single-location businesses",
-   "problem": "Every establishment pays $9,000 a year regardless of size or type, and a business that grows, makes products and sells needs a separate certificate for each.",
-   "elsewhere": "North Dakota charges different yearly fees by activity: $70,000 production-only, $50,000 processor-only, $110,000 full manufacturing.",
-   "reform_ideas": [
-    {
-     "idea": "Set lower fees for smaller or single-activity businesses",
-     "example": "North Dakota prices production-only and processor-only facilities below full facilities (N.D. Admin. Code § 33-44-01-07.3)",
-     "source_ids": [
-      "nd-ndac-33-44-01"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-03-17",
-    "nd-ndac-33-44-01"
-   ]
-  },
-  {
-   "id": "remediation-limits",
-   "title": "Many failed batches cannot be saved",
-   "who": "Cultivators and manufacturers",
-   "problem": "Batches that fail for metals, pesticides or prohibited solvents cannot be remediated, and every other fix needs department permission first. Product sent without a certificate of analysis can never be remediated.",
-   "elsewhere": "North Dakota lets solvent, moisture and potency failures be remediated, and allows a reanalysis request within 7 days.",
-   "reform_ideas": [
-    {
-     "idea": "Allow solvent failures to be remediated and retested",
-     "example": "North Dakota (N.D. Admin. Code § 33-44-01-52)",
-     "source_ids": [
-      "nd-ndac-33-44-01"
-     ]
-    }
-   ],
-   "source_ids": [
-    "sd-arsd-44-90-09-11",
-    "sd-arsd-44-90-09",
-    "nd-ndac-33-44-01"
-   ]
-  },
-  {
-   "id": "local-patchwork",
-   "title": "City-by-city caps, setbacks and fees",
-   "who": "Applicants looking for a location",
-   "problem": "No application is complete without a local compliance form, and each city or county can cap numbers, set setbacks and charge its own license fee. Where applicants exceed a local cap, the state asks the local government which applicant it prefers.",
-   "elsewhere": "North Dakota sets one statewide rule instead: a 1,000-foot school buffer and a cap of 8 dispensaries.",
-   "reform_ideas": [],
-   "source_ids": [
-    "sd-sdcl-34-20g-56",
-    "sd-sdcl-34-20g-58",
-    "sd-doh-establishments",
-    "nd-ndcc-19-24-1"
-   ]
-  }
- ],
- "comparison": {
-  "smallest_cultivation_annual_fee": {
-   "display": "$9,000 a year (same fee for every establishment type)",
-   "usd": 9000,
-   "source_ids": [
-    "sd-arsd-44-90-03-17"
-   ]
-  },
-  "application_fee": {
-   "display": "$9,000 nonrefundable (the same fee covers initial and renewal applications)",
-   "usd": 9000,
-   "source_ids": [
-    "sd-arsd-44-90-03-17"
-   ]
-  },
-  "retail_excise_tax": null,
-  "other_cannabis_taxes": {
-   "display": "State sales tax is 4.2% and city sales tax 1-2% on taxable sales; the Department of Revenue guide does not address medical cannabis",
-   "source_ids": [
-    "sd-dor-guide-2026"
-   ]
-  },
-  "track_trace_system": {
-   "display": "Metrc (the Department of Health sends tracking-system questions to Metrc); daily reconciliation required",
-   "source_ids": [
-    "sd-doh-establishments",
-    "sd-arsd-44-90-11"
-   ]
-  },
-  "small_or_craft_cultivation_license": {
-   "display": "No: one cultivation certificate type at $9,000",
-   "yes": false,
-   "source_ids": [
-    "sd-arsd-44-90-03-17",
-    "sd-arsd-44-90"
-   ]
-  },
-  "microbusiness_license": {
-   "display": "No; separate certificates may share a building under common ownership",
-   "yes": false,
-   "source_ids": [
-    "sd-arsd-44-90",
-    "sd-arsd-44-90-04"
-   ]
-  },
-  "license_cap": {
-   "display": "No statewide cap; cities and counties may cap numbers (state list of May 12, 2026: 29 cultivation, 14 manufacturing, 60 dispensary listings)",
-   "yes": false,
-   "source_ids": [
-    "sd-sdcl-34-20g-56",
-    "sd-sdcl-34-20g-58",
-    "sd-doh-establishments-list"
-   ]
-  },
-  "local_opt_out": {
-   "display": "Partial: local caps, setbacks and licenses allowed, but no city or county may ban dispensaries",
-   "yes": false,
-   "source_ids": [
-    "sd-sdcl-34-20g-58",
-    "sd-sdcl-34-20g-59"
-   ]
-  },
-  "delivery_allowed": null,
-  "social_equity_program": null,
-  "direct_to_consumer_from_farm": {
-   "display": "No: all retail sales happen at a certified dispensary",
-   "yes": false,
-   "source_ids": [
-    "sd-arsd-44-90-08"
-   ]
-  }
- },
- "legislature": {
-  "find_legislator_url": "https://sdlegislature.gov/",
-  "legislature_url": "https://sdlegislature.gov/",
-  "committees": [],
-  "source_ids": [
-   "sd-asbsd-guide"
-  ]
- },
- "sources": [
-  {
-   "id": "sd-doh-mc",
-   "kind": "regulator",
-   "publisher": "South Dakota Department of Health",
-   "title": "Medical cannabis",
-   "url": "https://doh.sd.gov/programs/medical-cannabis",
-   "retrieved_on": "2026-11-15"
-  },
-  {
-   "id": "sd-doh-establishments",
-   "kind": "regulator",
-   "publisher": "South Dakota Department of Health",
-   "title": "Medical cannabis establishments (applications, forms, $9,000 fee, inspection reports, Metrc support)",
-   "url": "https://doh.sd.gov/programs/medical-cannabis/med-cannabis-establishments/",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-doh-establishments-list",
-   "kind": "regulator",
-   "publisher": "South Dakota Department of Health",
-   "title": "Medical cannabis establishments list (content last updated May 12, 2026)",
-   "url": "https://doh.sd.gov/programs/medical-cannabis/med-cannabis-establishments/establishments-list/",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD article 44:90, Medical cannabis (chapter list)",
-   "url": "https://sdlegislature.gov/api/Rules/Rule/44:90.html?all=true",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-03",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD chapter 44:90:03, Registration certificates",
-   "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:03.html?all=true",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-03-17",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:03:17, Fees for registration certificates",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:03:17.html",
-   "retrieved_on": "2026-10-20"
-  },
-  {
-   "id": "sd-arsd-44-90-03-05",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:03:05, Operating procedures, all establishments",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:03:05.html",
-   "retrieved_on": "2026-11-01"
-  },
-  {
-   "id": "sd-arsd-44-90-03-06",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:03:06, Operating procedures, cultivation facilities",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:03:06.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-04",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD chapter 44:90:04, Establishments (security, cameras, badges, co-location)",
-   "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:04.html?all=true",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-04-16",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:04:16, Record-keeping, inventory tracking system training",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:04:16.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-04-19",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:04:19, Transport manifests",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:04:19.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-08",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD chapter 44:90:08, Cannabis dispensaries",
-   "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:08.html?all=true",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-09",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD chapter 44:90:09, Sampling and testing",
-   "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:09.html?all=true",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-09-10",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:09:10, Receipt of results, remediation",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:09:10.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-09-11",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:09:11, Remediation of nonusable batches (as amended effective Nov. 5, 2026)",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:09:11.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-09-12",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:09:12, Destruction of nonusable batches, notice and recall",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:09:12.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-10",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD chapter 44:90:10, Packaging, labeling and advertising",
-   "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:10.html?all=true",
-   "retrieved_on": "2026-12-16"
-  },
-  {
-   "id": "sd-arsd-44-90-10-12-01",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:10:12.01, Required warnings and symbol",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:10:12.01.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-10-14-01",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:10:14.01, Prohibited forms of advertising",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:10:14.01.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-10-17",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD 44:90:10:17, Prohibited advertising content",
-   "url": "https://sdlegislature.gov/api/Rules/44:90:10:17.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-arsd-44-90-11",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "ARSD chapter 44:90:11, Recordkeeping",
-   "url": "https://sdlegislature.gov/api/Rules/Rule/44:90:11.html?all=true",
-   "retrieved_on": "2026-12-02"
-  },
-  {
-   "id": "sd-sdcl-34-20g",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "SDCL chapter 34-20G, Medical cannabis (§ 34-20G-1 definitions and allowable amount)",
-   "url": "https://sdlegislature.gov/api/Statutes/34-20G.html?all=true",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-sdcl-34-20g-56",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "SDCL 34-20G-56, County and municipality limitation on number of establishments",
-   "url": "https://sdlegislature.gov/api/Statutes/34-20G-56.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-sdcl-34-20g-58",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "SDCL 34-20G-58, Local ordinances on medical cannabis establishments",
-   "url": "https://sdlegislature.gov/api/Statutes/34-20G-58.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-sdcl-34-20g-59",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "SDCL 34-20G-59, Local government prohibition of dispensaries not permitted",
-   "url": "https://sdlegislature.gov/api/Statutes/34-20G-59.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-sdcl-34-20g-61",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "SDCL 34-20G-61, Criminal background checks of establishment officers, employees and volunteers",
-   "url": "https://sdlegislature.gov/api/Statutes/34-20G-61.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-sdcl-34-20g-63",
-   "kind": "statute",
-   "publisher": "South Dakota Legislature",
-   "title": "SDCL 34-20G-63, Establishment procedures for oversight and record keeping",
-   "url": "https://sdlegislature.gov/api/Statutes/34-20G-63.html",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-dor-guide-2026",
-   "kind": "government",
-   "publisher": "South Dakota Department of Revenue",
-   "title": "Sales and Use Tax Guide (2026-7)",
-   "url": "https://dor.sd.gov/media/avyep2sr/2026-7_sales-use-tax-guide.pdf",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "sd-asbsd-guide",
-   "kind": "organization",
-   "publisher": "Associated School Boards of South Dakota",
-   "title": "Navigating the South Dakota Legislature website (2023)",
-   "url": "https://asbsd.org/wp-content/uploads/2023/01/Navigating-the-South-Dakota-Legislature-website.pdf",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "nd-ndac-33-44-01",
-   "kind": "statute",
-   "publisher": "North Dakota Legislative Branch",
-   "title": "N.D. Admin. Code ch. 33-44-01, Medical marijuana",
-   "url": "https://ndlegis.gov/api/acdata/pdf/33-44-01.pdf",
-   "retrieved_on": "2026-12-18"
-  },
-  {
-   "id": "nd-ndcc-19-24-1",
-   "kind": "statute",
-   "publisher": "North Dakota Legislative Branch",
-   "title": "N.D. Cent. Code ch. 19-24.1, Medical marijuana",
-   "url": "https://ndlegis.gov/cencode/t19c24-1.pdf",
-   "retrieved_on": "2026-12-18"
-  }
- ],
- "attempts": [
-  {
-   "url": "https://sdlegislature.gov/",
-   "on": "2026-12-18",
-   "result": "Site needs JavaScript; legislator lookup and committee pages could not be read"
-  },
-  {
-   "url": "https://sdlegislature.gov/api/SessionMembers/69.pdf",
-   "on": "2026-12-18",
-   "result": "Not read: shared web-fetch budget exhausted"
-  }
- ],
- "gaps": [
-  "Cannabis-specific excise tax: none found in the sections of SDCL 34-20G read, and the Department of Revenue guide does not say whether medical cannabis sales carry sales tax. Left null.",
-  "Delivery to patients: the rules read do not set out a delivery program; left null.",
-  "Social equity: not established from the sections read; left null.",
-  "Minimum age for establishment agents is not stated in SDCL 34-20G-61 or the badge rules read.",
-  "Product allowable amounts for edibles and concentrates are set by department rule (SDCL 34-20G-72) and were not read.",
-  "ARSD 44:90:04:14 (visitor log), 44:90:04:17-23 (security training, vehicles, transport conduct) and 44:90:12 (enforcement, recall procedures) were read as titles only.",
-  "Legislator lookup: the Legislature's site runs on JavaScript; per a school boards association guide, 'Find My Legislators' is in the Legislators menu on sdlegislature.gov. No direct URL was confirmed.",
-  "Committees that hear medical cannabis bills were not confirmed from an official page, so none are listed. 2026 HB 1065 (read) changes the medical-purpose affirmative defense, not business rules."
- ]
 }

@@ -2,7 +2,7 @@
   "state": "MT",
   "name": "Montana",
   "program": "adult-use",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-21",
   "summary": "The Cannabis Control Division of the Montana Department of Revenue licenses cannabis businesses under Title 16, Chapter 12, MCA and ARM Chapter 42.39. Growers are licensed by canopy tier, from a 250-square-foot micro tier at $1,000 a year up to Tier 12 at 50,000 square feet, but licensed cultivation must be indoors unless it was already outdoors before November 3, 2020. Adult-use sales carry a 20% state tax, and businesses in counties that voted against I-190 need a local vote before they can open.",
   "regulator": {
     "name": "Montana Department of Revenue, Cannabis Control Division",
@@ -558,22 +558,26 @@
     },
     {
       "policy": "track-trace",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail",
-        "distribution"
+        "distribution",
+        "testing"
       ],
-      "citation": "MCA 16-12-105; ARM 42.39.202, 42.39.203",
+      "citation": "ARM 42.39.203; MCA 16-12-105",
       "must_include": [
-        "Who enters data in Metrc and when",
-        "Wet weight of each plant recorded the same business day",
-        "Plant tags kept with harvested plants until packaged",
-        "Sales finalized in Metrc at the end of each business day",
-        "Inventory audit daily or at least weekly"
+        "Metrc is the primary inventory and recordkeeping system",
+        "Unique ID and physical tag on each plant at 12 inches and on every item, harvest lot, process lot and test batch",
+        "Tags bought from the Metrc vendor, kept legible, never reused",
+        "Record wet weight right after harvest (department says by end of business day)",
+        "Record each sale at the time of sale: quantity, pre-tax price, date; check medical daily and monthly limits first",
+        "Record unit counts, weight per unit, waste weight and disposal, theft or loss, and quality assurance samples",
+        "Reconcile all on-site and in-transit inventory in Metrc at close of every business day"
       ],
       "source_ids": [
+        "mt-arm-42-39-203",
         "mt-dor-metrc"
       ]
     },
@@ -590,6 +594,71 @@
       ],
       "source_ids": [
         "mt-arm-42-39-121"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "distribution"
+      ],
+      "citation": "ARM 42.39.203(8), (10)",
+      "must_include": [
+        "Daily close-of-business reconciliation of on-site and in-transit inventory",
+        "Unit counts and weight per unit recorded for every item",
+        "Theft or loss recorded in Metrc",
+        "Department guidance: audit on-site stock against Metrc daily, or at least weekly",
+        "Department guidance: run package adjustment reports by facility or employee; remake wrong packages instead of adjusting them"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-203",
+        "mt-dor-metrc"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "MCA 16-12-211; ARM 42.39.123",
+      "must_include": [
+        "Advertise marijuana only electronically; brand and business marketing allowed",
+        "No TV, radio, print, flyers, mailers or billboards; no pop-ups; push alerts only to people who opted in",
+        "Age-verify website visitors as 21+; social media private with a 21+ notice; QR codes lead to age-gated pages",
+        "No false or misleading claims, overconsumption, showing use, anyone under 21, health claims or safety claims",
+        "No cartoons, toys, inflatables or other youth appeal; no outdoor mascots",
+        "Outdoor signs: no slang like pot or weed, no product or smoke images, follow local sign rules",
+        "May say products were tested by a licensed lab"
+      ],
+      "source_ids": [
+        "mt-mca-16-12-211",
+        "mt-arm-42-39-123",
+        "mt-dor-ad-guide"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "expected",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "ARM 42.39.123, as applied in Department of Revenue guidance",
+      "must_include": [
+        "No free marijuana or marijuana products, including samples",
+        "No marijuana as a prize in any contest, lottery, game or competition",
+        "Department guidance: no discount offers or coupons in advertising; in-store pricing displays are not advertising",
+        "Free non-marijuana merchandise, such as hats or lighters, is allowed",
+        "Discounts for food or clothing drive donors only on premises and on age-verified web and social pages"
+      ],
+      "source_ids": [
+        "mt-dor-holiday-guide",
+        "mt-dor-events",
+        "mt-dor-ad-guide",
+        "mt-arm-42-39-123"
       ]
     }
   ],
@@ -797,7 +866,7 @@
       "publisher": "Montana Department of Revenue",
       "title": "METRC Seed-to-Sale Tracking",
       "url": "https://revenue.mt.gov/cannabis/seed-to-sale-tracking",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "mt-leg-districts",
@@ -846,6 +915,54 @@
       "title": "NMSA 1978, Chapter 26, Article 2C, Cannabis Regulation Act (copy posted by the department, August 2023)",
       "url": "https://www.rld.nm.gov/wp-content/uploads/2023/08/ARTICLE-2C-Cannabis-Regulation-_-Chapter-26-Drugs-and-Cosmetics.pdf",
       "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "mt-arm-42-39-203",
+      "kind": "statute",
+      "publisher": "Legal Information Institute (copy of Administrative Rules of Montana)",
+      "title": "ARM 42.39.203, Seed-to-Sale Tracking and Reconciliation (amended eff. 8/27/2022)",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.203",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mt-arm-42-39-123",
+      "kind": "statute",
+      "publisher": "Legal Information Institute (copy of Administrative Rules of Montana)",
+      "title": "ARM 42.39.123, Advertising (amended eff. 3/23/2024)",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.123",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mt-mca-16-12-211",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-211 (2025), Limitations on advertising - rulemaking",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0110/0160-0120-0020-0110.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mt-dor-ad-guide",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue, Cannabis Control Division",
+      "title": "Cannabis Business Marketing & Advertising Guide",
+      "url": "https://revenue.mt.gov/card/cannabis/marketing-advertising-guide",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mt-dor-holiday-guide",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue, Cannabis Control Division",
+      "title": "Holiday Guide for Montana Marijuana Retailers (footer 02/24)",
+      "url": "https://revenue.mt.gov/files/Cannabis/Holiday-Guide-for-Montana-Marijuana-Retailers.pdf",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mt-dor-events",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue, Cannabis Control Division",
+      "title": "Marijuana Engagements and Events",
+      "url": "https://revenue.mt.gov/files/Cannabis/Marijuana-Engagements-and-Events.pdf",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -862,6 +979,12 @@
     "Waste (ARM 42.39.310), testing (ARM 42.39.3 and .6), packaging and labeling, advertising, purchase limits and employee age rules not reviewed for lack of research tool capacity today.",
     "Required written policies beyond the security plan not established.",
     "Proposed 2026 rule changes (MAR Notices 2026-445 and 2026-155) not reviewed.",
-    "Committees that hear cannabis bills not confirmed."
+    "Committees that hear cannabis bills not confirmed.",
+    "No anything-of-value, inducement or tied-house rule between licensees found in MT as read (MCA 16-12-211, ARM 42.39.123, 42.39.203, department guides).",
+    "The ban on free product, samples, prizes and coupons comes from Department of Revenue guidance that cites ARM 42.39.123 and MCA 16-12-211; neither rule text states it outright, so vendor-gifts is marked expected.",
+    "ARM 42.39.123(2) counts discount promotion as advertising (allowed only electronically), while the Holiday Guide says discount offers and coupons are prohibited; the department has not reconciled this in what was read.",
+    "No rule found setting a physical inventory count frequency; the daily-or-weekly audit is department guidance.",
+    "ARM 42.39.202 was not read today.",
+    "Proposed 2026 rule changes (MAR Notices 2026-445 and 2026-155) not reviewed; they may change these rules."
   ]
 }

@@ -2,354 +2,1223 @@
   "state": "CO",
   "name": "Colorado",
   "program": "adult-use",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-21",
   "summary": "The Colorado Marijuana Enforcement Division (MED), part of the Department of Revenue, licenses medical and retail marijuana businesses under the Colorado Marijuana Rules, 1 CCR 212-3. Cultivation licenses come in tiers by plant count starting at up to 1,800 plants, with no smaller craft tier, and fees are among the highest in the West. Growers pay a 15% excise tax on their first transfer, and buyers pay a 15% retail marijuana sales tax.",
   "regulator": {
     "name": "Marijuana Enforcement Division (MED), Colorado Department of Revenue",
     "url": "https://med.colorado.gov/",
     "rules_url": "https://www.law.cornell.edu/regulations/colorado/department-200/division-212/1-CCR-212-3/part-3",
     "contact_url": "https://med.colorado.gov/licenses-and-fees",
-    "source_ids": ["co-med-licenses"]
+    "source_ids": [
+      "co-med-licenses"
+    ]
   },
   "license_types": [
-    {"id": "retail-cultivation-tier-1", "name": "Retail Marijuana Cultivation Facility, Tier 1", "category": "cultivation",
-     "plain": "Grow 1 to 1,800 plants. Renewal is due every two years. Larger tiers go up to 13,800 plants (Tier 5).",
-     "annual_fee": "Renewal $4,840 per two-year term (new license fee $4,880 to $14,740 by level)", "application_fee": "$5,000 (plus $2,500 when the local check applies)",
-     "source_ids": ["co-ccr-fee-schedule-2024"]},
-    {"id": "retail-cultivation-tier-2-5", "name": "Retail Marijuana Cultivation Facility, Tiers 2-5", "category": "cultivation",
-     "plain": "Tier 2: 1,801-3,600 plants; Tier 3: 3,601-6,000; Tier 4: 6,001-10,200; Tier 5: 10,201-13,800.",
-     "annual_fee": "Renewal per two-year term: $7,040 (Tier 2), $9,040 (Tier 3), $13,130 (Tier 4), $18,700 (Tier 5)", "application_fee": "Included in renewal totals",
-     "source_ids": ["co-ccr-fee-schedule-2024"]},
-    {"id": "retail-store", "name": "Retail Marijuana Store", "category": "retail",
-     "plain": "Sell retail marijuana to adults 21 and older. May add a delivery permit where the local government allows delivery.",
-     "annual_fee": "Renewal $4,840 per two-year term (new license fee $6,240 to $17,480 by level)", "application_fee": "$5,000 (plus $2,500 when the local check applies)",
-     "source_ids": ["co-ccr-fee-schedule-2024"]},
-    {"id": "products-manufacturer", "name": "Retail Marijuana Products Manufacturer", "category": "manufacturing",
-     "plain": "Make concentrates, edibles and other products.",
-     "annual_fee": "Renewal $4,840 per two-year term (new license fee $4,880 to $14,740 by level)", "application_fee": "$5,000 (plus $2,500 when the local check applies)",
-     "source_ids": ["co-ccr-fee-schedule-2024"]},
-    {"id": "testing-facility", "name": "Retail Marijuana Testing Facility", "category": "testing",
-     "plain": "Test regulated marijuana for compliance.",
-     "annual_fee": "New license fee $4,200 to $9,450 by level", "application_fee": "$2,100 (plus $1,050 local check)",
-     "source_ids": ["co-ccr-fee-schedule-2024"]},
-    {"id": "transporter", "name": "Retail Marijuana Transporter", "category": "distribution",
-     "plain": "Move product between licensed businesses; may deliver for a store under contract if the store holds a delivery permit.",
-     "annual_fee": "Renewal $6,420 per term (new license fee $6,150)", "application_fee": "$1,050 (plus $525 local check)",
-     "source_ids": ["co-ccr-fee-schedule-2024", "co-ccr-3-615"]},
-    {"id": "delivery-permit", "name": "Delivery permit", "category": "delivery",
-     "plain": "Lets a store, accelerator store or transporter deliver to private residences where the local government has allowed delivery.",
-     "annual_fee": "Renewal $5,570", "application_fee": "Initial $11,030 ($2,730 for social equity licensees)",
-     "source_ids": ["co-ccr-fee-schedule-2024", "co-ccr-3-615"]},
-    {"id": "social-equity-accelerator", "name": "Social equity licenses and Accelerator program", "category": "all",
-     "plain": "Social equity licensees pay reduced fees (for example $2,520 for a new Tier 1 cultivation license and $1,270 to renew). The rules also set up an Accelerator program with shared or separate premises.",
-     "annual_fee": "Renewal $1,270 total (store or Tier 1 cultivation)", "application_fee": "Reduced initial fees: store $2,840, cultivation Tier 1 $2,520",
-     "source_ids": ["co-ccr-fee-schedule-2024", "co-ccr-part-3"]}
+    {
+      "id": "retail-cultivation-tier-1",
+      "name": "Retail Marijuana Cultivation Facility, Tier 1",
+      "category": "cultivation",
+      "plain": "Grow 1 to 1,800 plants. Renewal is due every two years. Larger tiers go up to 13,800 plants (Tier 5).",
+      "annual_fee": "Renewal $4,840 per two-year term (new license fee $4,880 to $14,740 by level)",
+      "application_fee": "$5,000 (plus $2,500 when the local check applies)",
+      "source_ids": [
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    {
+      "id": "retail-cultivation-tier-2-5",
+      "name": "Retail Marijuana Cultivation Facility, Tiers 2-5",
+      "category": "cultivation",
+      "plain": "Tier 2: 1,801-3,600 plants; Tier 3: 3,601-6,000; Tier 4: 6,001-10,200; Tier 5: 10,201-13,800.",
+      "annual_fee": "Renewal per two-year term: $7,040 (Tier 2), $9,040 (Tier 3), $13,130 (Tier 4), $18,700 (Tier 5)",
+      "application_fee": "Included in renewal totals",
+      "source_ids": [
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    {
+      "id": "retail-store",
+      "name": "Retail Marijuana Store",
+      "category": "retail",
+      "plain": "Sell retail marijuana to adults 21 and older. May add a delivery permit where the local government allows delivery.",
+      "annual_fee": "Renewal $4,840 per two-year term (new license fee $6,240 to $17,480 by level)",
+      "application_fee": "$5,000 (plus $2,500 when the local check applies)",
+      "source_ids": [
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    {
+      "id": "products-manufacturer",
+      "name": "Retail Marijuana Products Manufacturer",
+      "category": "manufacturing",
+      "plain": "Make concentrates, edibles and other products.",
+      "annual_fee": "Renewal $4,840 per two-year term (new license fee $4,880 to $14,740 by level)",
+      "application_fee": "$5,000 (plus $2,500 when the local check applies)",
+      "source_ids": [
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    {
+      "id": "testing-facility",
+      "name": "Retail Marijuana Testing Facility",
+      "category": "testing",
+      "plain": "Test regulated marijuana for compliance.",
+      "annual_fee": "New license fee $4,200 to $9,450 by level",
+      "application_fee": "$2,100 (plus $1,050 local check)",
+      "source_ids": [
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    {
+      "id": "transporter",
+      "name": "Retail Marijuana Transporter",
+      "category": "distribution",
+      "plain": "Move product between licensed businesses; may deliver for a store under contract if the store holds a delivery permit.",
+      "annual_fee": "Renewal $6,420 per term (new license fee $6,150)",
+      "application_fee": "$1,050 (plus $525 local check)",
+      "source_ids": [
+        "co-ccr-fee-schedule-2024",
+        "co-ccr-3-615"
+      ]
+    },
+    {
+      "id": "delivery-permit",
+      "name": "Delivery permit",
+      "category": "delivery",
+      "plain": "Lets a store, accelerator store or transporter deliver to private residences where the local government has allowed delivery.",
+      "annual_fee": "Renewal $5,570",
+      "application_fee": "Initial $11,030 ($2,730 for social equity licensees)",
+      "source_ids": [
+        "co-ccr-fee-schedule-2024",
+        "co-ccr-3-615"
+      ]
+    },
+    {
+      "id": "social-equity-accelerator",
+      "name": "Social equity licenses and Accelerator program",
+      "category": "all",
+      "plain": "Social equity licensees pay reduced fees (for example $2,520 for a new Tier 1 cultivation license and $1,270 to renew). The rules also set up an Accelerator program with shared or separate premises.",
+      "annual_fee": "Renewal $1,270 total (store or Tier 1 cultivation)",
+      "application_fee": "Reduced initial fees: store $2,840, cultivation Tier 1 $2,520",
+      "source_ids": [
+        "co-ccr-fee-schedule-2024",
+        "co-ccr-part-3"
+      ]
+    }
   ],
   "topics": [
-    {"id": "licensing",
-     "title": "Licenses, tiers and fees",
-     "applies_to": ["all"],
-     "plain": "Cultivation licenses are tiered by plant count, from Tier 1 (up to 1,800 plants) to Tier 5 (up to 13,800). Licenses now run two years. New licenses pay a $5,000 application fee plus a license fee that depends on the application level.",
-     "qa": [
-       {"q": "Is there a craft or micro grow license?", "a": "no",
-        "detail": "The fee rule's smallest cultivation license is Tier 1, 1 to 1,800 plants.",
-        "citation": "1 CCR 212-3, Rule 2-205", "source_ids": ["co-ccr-fee-schedule-2024"]},
-       {"q": "How long does a license last?", "a": "yes",
-        "detail": "The MED's 2024 fee rule notes the license term is now two years, and fees were raised to match.",
-        "citation": "1 CCR 212-3, Rule 2-205", "source_ids": ["co-ccr-fee-schedule-2024"]},
-       {"q": "Are there lower fees for social equity applicants?", "a": "yes",
-        "detail": "Social equity fees are lower, for example $2,520 for a new Tier 1 cultivation license versus $7,380 at Level 1 for others.",
-        "citation": "1 CCR 212-3, Rules 2-205 and 2-206", "source_ids": ["co-ccr-fee-schedule-2024"]}
-     ],
-     "source_ids": ["co-ccr-fee-schedule-2024"]},
-    {"id": "local-approval",
-     "title": "City and county rules",
-     "applies_to": ["all"],
-     "plain": "Local governments set their own rules and run their own license check, which carries its own fee. Delivery is only allowed where the city or county has passed an ordinance or resolution allowing it.",
-     "qa": [
-       {"q": "Does my town have a say?", "a": "yes",
-        "detail": "Cities and counties may set their own rules, including stricter store hours. The state fee rule lists a separate local check fee ($2,500 for stores, growers and manufacturers).",
-        "citation": "Colorado cannabis laws page; 1 CCR 212-3, Rule 2-205", "source_ids": ["co-laws-about-use", "co-ccr-fee-schedule-2024"]},
-       {"q": "Can I deliver anywhere in the state?", "a": "no",
-        "detail": "The state issues a delivery permit only where the local jurisdiction has allowed delivery by ordinance or resolution.",
-        "citation": "1 CCR 212-3, Rule 3-615(A)(3)", "source_ids": ["co-ccr-3-615"]}
-     ],
-     "source_ids": ["co-laws-about-use", "co-ccr-3-615"]},
-    {"id": "track-trace",
-     "title": "Inventory tracking",
-     "applies_to": ["all"],
-     "plain": "Licensees track every plant and product in the state Inventory Tracking System from propagation to sale or disposal. Each plant over 15 inches tall or wide carries a tag, and inventory is reconciled in the system at close of business every day.",
-     "qa": [
-       {"q": "When does a plant need a tag?", "a": "depends",
-        "detail": "Every plant greater than 15 inches tall or wide must have a tag attached. Tags cannot be reused.",
-        "citation": "1 CCR 212-3, Rule 3-805(D)", "source_ids": ["co-ccr-3-805"]},
-       {"q": "Do I reconcile inventory daily?", "a": "yes",
-        "detail": "All on-premises and in-transit inventory must be reconciled in the system at close of business each day.",
-        "citation": "1 CCR 212-3, Rule 3-805(E)(1)", "source_ids": ["co-ccr-3-805"]},
-       {"q": "Who pays for tags?", "a": "yes",
-        "detail": "Each licensee pays for all tracking tags and any vendor fees.",
-        "citation": "1 CCR 212-3, Rule 3-805(D)(1)", "source_ids": ["co-ccr-3-805"]},
-       {"q": "Do I need a trained system administrator?", "a": "yes",
-        "detail": "Each business needs at least one Trained Administrator who completed the state's tracking system training; other users are trained by that person.",
-        "citation": "1 CCR 212-3, Rule 3-805(B)", "source_ids": ["co-ccr-3-805"]},
-       {"q": "Must incoming genetics be entered right away?", "a": "yes",
-        "detail": "Genetic material you receive must be entered immediately.",
-        "citation": "1 CCR 212-3, Rule 3-810(A)(2)", "source_ids": ["co-ccr-3-810"]}
-     ],
-     "source_ids": ["co-ccr-3-805", "co-ccr-3-810"]},
-    {"id": "security",
-     "title": "Cameras",
-     "applies_to": ["all"],
-     "plain": "Cameras cover limited access areas, sales areas, displays and every entry and exit, and record 24 hours a day (motion detection is allowed if activity is captured). Footage is kept 30 days.",
-     "qa": [
-       {"q": "How long do I keep footage?", "a": "yes",
-        "detail": "At least 30 days, and longer if you know of a pending investigation.",
-        "citation": "1 CCR 212-3, Rule 3-225(E)", "source_ids": ["co-ccr-3-225"]},
-       {"q": "Can cameras record on motion only?", "a": "yes",
-        "detail": "Motion detection is allowed if the monitored activity is adequately recorded.",
-        "citation": "1 CCR 212-3, Rule 3-225(E)(1)", "source_ids": ["co-ccr-3-225"]},
-       {"q": "Do I need backup power?", "a": "yes",
-        "detail": "At least two hours of recording during a power outage. Tell the MED about any loss of video lasting more than four hours.",
-        "citation": "1 CCR 212-3, Rule 3-225(B)(4)", "source_ids": ["co-ccr-3-225"]},
-       {"q": "Can footage be stored off site?", "a": "yes",
-        "detail": "Off-site monitoring and storage are allowed if the remote site meets on-site standards.",
-        "citation": "1 CCR 212-3, Rule 3-225(D)(4)", "source_ids": ["co-ccr-3-225"]}
-     ],
-     "source_ids": ["co-ccr-3-225"]},
-    {"id": "inventory-records",
-     "title": "Business records",
-     "applies_to": ["all"],
-     "plain": "Keep the last six months of records on the premises. Tax, accounting, standard operating procedures, training and cleaning records are kept for the current year and three prior years.",
-     "qa": [
-       {"q": "How long do I keep SOPs and training records?", "a": "yes",
-        "detail": "The current year and three previous calendar years, with revision dates and training sign-offs.",
-        "citation": "1 CCR 212-3, Rule 3-905(B)(5)", "source_ids": ["co-ccr-3-905"]},
-       {"q": "Must older records stay on site?", "a": "no",
-        "detail": "The last six months stay on site; older records may be archived off site but must reach the MED within three business days when asked.",
-        "citation": "1 CCR 212-3, Rule 3-905(A), (F)", "source_ids": ["co-ccr-3-905"]},
-       {"q": "Do I need a visitor log?", "a": "yes",
-        "detail": "Keep a list of all visitors to limited or restricted access areas.",
-        "citation": "1 CCR 212-3, Rule 3-905(B)(6)", "source_ids": ["co-ccr-3-905"]}
-     ],
-     "source_ids": ["co-ccr-3-905"]},
-    {"id": "advertising",
-     "title": "Advertising",
-     "applies_to": ["all"],
-     "plain": "TV, radio, print and internet ads are allowed only where at least 71.6% of the audience is reasonably expected to be 21 or older. Ads may not be false or misleading, and concentrate ads carry a state overconsumption notice.",
-     "qa": [
-       {"q": "Can I run an online ad anywhere?", "a": "no",
-        "detail": "Only where at least 71.6% of the audience is reasonably expected to be 21 or older.",
-        "citation": "1 CCR 212-3, Rule 3-720", "source_ids": ["co-ccr-3-720"]},
-       {"q": "Do concentrate ads need a warning?", "a": "yes",
-        "detail": "Concentrate advertising must carry a notice about overconsumption risks, worded as the MED sets.",
-        "citation": "1 CCR 212-3, Rule 3-705(B)", "source_ids": ["co-ccr-3-705"]}
-     ],
-     "source_ids": ["co-ccr-3-705", "co-ccr-3-720"]},
-    {"id": "waste",
-     "title": "Cannabis waste",
-     "applies_to": ["all"],
-     "plain": "Waste must be made unusable and unrecognizable before it leaves the site, usually by grinding it with at least 50% non-marijuana waste. On-site composting, digestion, biochar and gasification are allowed without the 50/50 mix if you keep a waste plan.",
-     "qa": [
-       {"q": "Do I need the 50/50 mix if I compost on site?", "a": "no",
-        "detail": "On-site composting, anaerobic digestion, pyrolysis and gasification are exempt, but you keep a written plan describing methods and areas.",
-        "citation": "1 CCR 212-3, Rule 3-230(E)(2)", "source_ids": ["co-ccr-3-230"]},
-       {"q": "Can I reuse rendered waste on my farm?", "a": "yes",
-        "detail": "A cultivator may reuse rendered waste as soil amendment, potting media or fertilizer under its SOPs.",
-        "citation": "1 CCR 212-3, Rule 3-230(G)(4)", "source_ids": ["co-ccr-3-230"]},
-       {"q": "Must waste be weighed?", "a": "yes",
-        "detail": "All regulated waste is weighed before it leaves, and post-harvest waste is tracked in the inventory system.",
-        "citation": "1 CCR 212-3, Rule 3-230(I)", "source_ids": ["co-ccr-3-230"]},
-       {"q": "Is there a waiting period before disposal?", "a": "no",
-        "detail": "The waste rule sets no notice or hold period.",
-        "citation": "1 CCR 212-3, Rule 3-230", "source_ids": ["co-ccr-3-230"]}
-     ],
-     "source_ids": ["co-ccr-3-230"]},
-    {"id": "sales-limits",
-     "title": "Purchase limits",
-     "applies_to": ["retail"],
-     "plain": "Adults 21 and older may buy up to 1 ounce at a time from licensed stores and possess up to 2 ounces.",
-     "qa": [
-       {"q": "What is the purchase limit?", "a": "yes",
-        "detail": "Up to 1 ounce of cannabis at a time.",
-        "citation": "Colorado cannabis laws page", "source_ids": ["co-laws-about-use"]},
-       {"q": "Can towns set shorter store hours?", "a": "yes",
-        "detail": "Municipalities can require stricter operating hours.",
-        "citation": "Colorado cannabis laws page", "source_ids": ["co-laws-about-use"]}
-     ],
-     "source_ids": ["co-laws-about-use"]},
-    {"id": "delivery-transport",
-     "title": "Delivery",
-     "applies_to": ["retail", "delivery", "distribution"],
-     "plain": "Stores, accelerator stores and transporters with a delivery permit may deliver to private residences in towns that allow it. Vehicles need a locked compartment, alarm, GPS and cameras.",
-     "qa": [
-       {"q": "How much can a customer get delivered per day?", "a": "yes",
-        "detail": "Up to 1 ounce of flower, 8 grams of concentrate, or ten 80 mg THC servings of product per business day; one delivery per residence per day.",
-        "citation": "1 CCR 212-3, Rule 3-615(G)(8)", "source_ids": ["co-ccr-3-615"]},
-       {"q": "Is there a vehicle value limit?", "a": "yes",
-        "detail": "$10,000 retail value in an enclosed vehicle, $2,000 if not enclosed.",
-        "citation": "1 CCR 212-3, Rule 3-615(E)(7)", "source_ids": ["co-ccr-3-615"]},
-       {"q": "Do delivery vehicles need cameras?", "a": "yes",
-        "detail": "Video covers the storage compartment and the front of the vehicle and is kept 30 days.",
-        "citation": "1 CCR 212-3, Rule 3-615(E)(6)", "source_ids": ["co-ccr-3-615"]},
-       {"q": "Can I deliver to an office or dorm?", "a": "no",
-        "detail": "Only private residences; schools, campuses, public property and commercial units do not qualify.",
-        "citation": "1 CCR 212-3, Rule 3-615(B)", "source_ids": ["co-ccr-3-615"]},
-       {"q": "Is training required before delivering?", "a": "yes",
-        "detail": "The business needs a responsible vendor designation that includes the delivery curriculum before its first delivery.",
-        "citation": "1 CCR 212-3, Rule 3-615(C)", "source_ids": ["co-ccr-3-615"]}
-     ],
-     "source_ids": ["co-ccr-3-615"]},
-    {"id": "taxes",
-     "title": "Cannabis taxes",
-     "applies_to": ["cultivation", "retail"],
-     "plain": "Buyers pay a 15% retail marijuana sales tax. Growers pay a 15% excise tax on the first sale or transfer, based on the contract price or the state's Average Market Rate. The regular 2.9% state sales tax does not apply to retail marijuana.",
-     "qa": [
-       {"q": "Does the 2.9% state sales tax apply to retail marijuana?", "a": "no",
-        "detail": "Retail marijuana is exempt from the 2.9% state sales tax and some local taxes; the 15% retail marijuana sales tax applies instead. Medical marijuana pays the 2.9% tax.",
-        "citation": "Colorado Department of Revenue, Marijuana Sales Tax", "source_ids": ["co-dor-marijuana-sales-tax"]},
-       {"q": "Do growers pay a tax too?", "a": "yes",
-        "detail": "15% excise on the first sale or transfer from a retail cultivation facility, filed monthly by each facility.",
-        "citation": "Colorado Department of Revenue, Marijuana Excise Tax", "source_ids": ["co-dor-marijuana-excise-tax"]},
-       {"q": "When is the sales tax return due?", "a": "yes",
-        "detail": "The 20th of the month after the reporting period.",
-        "citation": "Colorado Department of Revenue, Marijuana Sales Tax", "source_ids": ["co-dor-marijuana-sales-tax"]},
-       {"q": "Is the excise based on my actual price?", "a": "depends",
-        "detail": "Contract price for transfers to unaffiliated buyers with a set price; otherwise the Average Market Rate. For January to March 2027 the bud rate is $454 per pound.",
-        "citation": "Colorado Department of Revenue, Excise Tax and Average Market Rate", "source_ids": ["co-dor-marijuana-excise-tax", "co-dor-amr"]}
-     ],
-     "source_ids": ["co-dor-marijuana-sales-tax", "co-dor-marijuana-excise-tax", "co-dor-amr"]},
-    {"id": "inspections-recalls",
-     "title": "Inspections and record requests",
-     "applies_to": ["all"],
-     "plain": "Records on site must be shown on demand during business hours; off-site records within three business days. Footage must be kept past 30 days if you know of an investigation.",
-     "qa": [
-       {"q": "How fast must I produce off-site records?", "a": "yes",
-        "detail": "Within three business days of the MED's request.",
-        "citation": "1 CCR 212-3, Rule 3-905(F)", "source_ids": ["co-ccr-3-905"]},
-       {"q": "Can I delete footage during an investigation?", "a": "no",
-        "detail": "Recordings cannot be destroyed if you know of a pending investigation or proceeding.",
-        "citation": "1 CCR 212-3, Rule 3-225(E)(6)", "source_ids": ["co-ccr-3-225"]}
-     ],
-     "source_ids": ["co-ccr-3-905", "co-ccr-3-225"]}
+    {
+      "id": "licensing",
+      "title": "Licenses, tiers and fees",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Cultivation licenses are tiered by plant count, from Tier 1 (up to 1,800 plants) to Tier 5 (up to 13,800). Licenses now run two years. New licenses pay a $5,000 application fee plus a license fee that depends on the application level.",
+      "qa": [
+        {
+          "q": "Is there a craft or micro grow license?",
+          "a": "no",
+          "detail": "The fee rule's smallest cultivation license is Tier 1, 1 to 1,800 plants.",
+          "citation": "1 CCR 212-3, Rule 2-205",
+          "source_ids": [
+            "co-ccr-fee-schedule-2024"
+          ]
+        },
+        {
+          "q": "How long does a license last?",
+          "a": "yes",
+          "detail": "The MED's 2024 fee rule notes the license term is now two years, and fees were raised to match.",
+          "citation": "1 CCR 212-3, Rule 2-205",
+          "source_ids": [
+            "co-ccr-fee-schedule-2024"
+          ]
+        },
+        {
+          "q": "Are there lower fees for social equity applicants?",
+          "a": "yes",
+          "detail": "Social equity fees are lower, for example $2,520 for a new Tier 1 cultivation license versus $7,380 at Level 1 for others.",
+          "citation": "1 CCR 212-3, Rules 2-205 and 2-206",
+          "source_ids": [
+            "co-ccr-fee-schedule-2024"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    {
+      "id": "local-approval",
+      "title": "City and county rules",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Local governments set their own rules and run their own license check, which carries its own fee. Delivery is only allowed where the city or county has passed an ordinance or resolution allowing it.",
+      "qa": [
+        {
+          "q": "Does my town have a say?",
+          "a": "yes",
+          "detail": "Cities and counties may set their own rules, including stricter store hours. The state fee rule lists a separate local check fee ($2,500 for stores, growers and manufacturers).",
+          "citation": "Colorado cannabis laws page; 1 CCR 212-3, Rule 2-205",
+          "source_ids": [
+            "co-laws-about-use",
+            "co-ccr-fee-schedule-2024"
+          ]
+        },
+        {
+          "q": "Can I deliver anywhere in the state?",
+          "a": "no",
+          "detail": "The state issues a delivery permit only where the local jurisdiction has allowed delivery by ordinance or resolution.",
+          "citation": "1 CCR 212-3, Rule 3-615(A)(3)",
+          "source_ids": [
+            "co-ccr-3-615"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-laws-about-use",
+        "co-ccr-3-615"
+      ]
+    },
+    {
+      "id": "track-trace",
+      "title": "Inventory tracking",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Licensees track every plant and product in the state Inventory Tracking System from propagation to sale or disposal. Each plant over 15 inches tall or wide carries a tag, and inventory is reconciled in the system at close of business every day.",
+      "qa": [
+        {
+          "q": "When does a plant need a tag?",
+          "a": "depends",
+          "detail": "Every plant greater than 15 inches tall or wide must have a tag attached. Tags cannot be reused.",
+          "citation": "1 CCR 212-3, Rule 3-805(D)",
+          "source_ids": [
+            "co-ccr-3-805"
+          ]
+        },
+        {
+          "q": "Do I reconcile inventory daily?",
+          "a": "yes",
+          "detail": "All on-premises and in-transit inventory must be reconciled in the system at close of business each day.",
+          "citation": "1 CCR 212-3, Rule 3-805(E)(1)",
+          "source_ids": [
+            "co-ccr-3-805"
+          ]
+        },
+        {
+          "q": "Who pays for tags?",
+          "a": "yes",
+          "detail": "Each licensee pays for all tracking tags and any vendor fees.",
+          "citation": "1 CCR 212-3, Rule 3-805(D)(1)",
+          "source_ids": [
+            "co-ccr-3-805"
+          ]
+        },
+        {
+          "q": "Do I need a trained system administrator?",
+          "a": "yes",
+          "detail": "Each business needs at least one Trained Administrator who completed the state's tracking system training; other users are trained by that person.",
+          "citation": "1 CCR 212-3, Rule 3-805(B)",
+          "source_ids": [
+            "co-ccr-3-805"
+          ]
+        },
+        {
+          "q": "Must incoming genetics be entered right away?",
+          "a": "yes",
+          "detail": "Genetic material you receive must be entered immediately.",
+          "citation": "1 CCR 212-3, Rule 3-810(A)(2)",
+          "source_ids": [
+            "co-ccr-3-810"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-3-805",
+        "co-ccr-3-810"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Cameras",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Cameras cover limited access areas, sales areas, displays and every entry and exit, and record 24 hours a day (motion detection is allowed if activity is captured). Footage is kept 30 days.",
+      "qa": [
+        {
+          "q": "How long do I keep footage?",
+          "a": "yes",
+          "detail": "At least 30 days, and longer if you know of a pending investigation.",
+          "citation": "1 CCR 212-3, Rule 3-225(E)",
+          "source_ids": [
+            "co-ccr-3-225"
+          ]
+        },
+        {
+          "q": "Can cameras record on motion only?",
+          "a": "yes",
+          "detail": "Motion detection is allowed if the monitored activity is adequately recorded.",
+          "citation": "1 CCR 212-3, Rule 3-225(E)(1)",
+          "source_ids": [
+            "co-ccr-3-225"
+          ]
+        },
+        {
+          "q": "Do I need backup power?",
+          "a": "yes",
+          "detail": "At least two hours of recording during a power outage. Tell the MED about any loss of video lasting more than four hours.",
+          "citation": "1 CCR 212-3, Rule 3-225(B)(4)",
+          "source_ids": [
+            "co-ccr-3-225"
+          ]
+        },
+        {
+          "q": "Can footage be stored off site?",
+          "a": "yes",
+          "detail": "Off-site monitoring and storage are allowed if the remote site meets on-site standards.",
+          "citation": "1 CCR 212-3, Rule 3-225(D)(4)",
+          "source_ids": [
+            "co-ccr-3-225"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-3-225"
+      ]
+    },
+    {
+      "id": "inventory-records",
+      "title": "Business records",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Keep the last six months of records on the premises. Tax, accounting, standard operating procedures, training and cleaning records are kept for the current year and three prior years.",
+      "qa": [
+        {
+          "q": "How long do I keep SOPs and training records?",
+          "a": "yes",
+          "detail": "The current year and three previous calendar years, with revision dates and training sign-offs.",
+          "citation": "1 CCR 212-3, Rule 3-905(B)(5)",
+          "source_ids": [
+            "co-ccr-3-905"
+          ]
+        },
+        {
+          "q": "Must older records stay on site?",
+          "a": "no",
+          "detail": "The last six months stay on site; older records may be archived off site but must reach the MED within three business days when asked.",
+          "citation": "1 CCR 212-3, Rule 3-905(A), (F)",
+          "source_ids": [
+            "co-ccr-3-905"
+          ]
+        },
+        {
+          "q": "Do I need a visitor log?",
+          "a": "yes",
+          "detail": "Keep a list of all visitors to limited or restricted access areas.",
+          "citation": "1 CCR 212-3, Rule 3-905(B)(6)",
+          "source_ids": [
+            "co-ccr-3-905"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-3-905"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "TV, radio, print and internet ads are allowed only where at least 71.6% of the audience is reasonably expected to be 21 or older. Ads may not be false or misleading, and concentrate ads carry a state overconsumption notice.",
+      "qa": [
+        {
+          "q": "Can I run an online ad anywhere?",
+          "a": "no",
+          "detail": "Only where at least 71.6% of the audience is reasonably expected to be 21 or older.",
+          "citation": "1 CCR 212-3, Rule 3-720",
+          "source_ids": [
+            "co-ccr-3-720"
+          ]
+        },
+        {
+          "q": "Do concentrate ads need a warning?",
+          "a": "yes",
+          "detail": "Concentrate advertising must carry a notice about overconsumption risks, worded as the MED sets.",
+          "citation": "1 CCR 212-3, Rule 3-705(B)",
+          "source_ids": [
+            "co-ccr-3-705"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-3-705",
+        "co-ccr-3-720"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Cannabis waste",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Waste must be made unusable and unrecognizable before it leaves the site, usually by grinding it with at least 50% non-marijuana waste. On-site composting, digestion, biochar and gasification are allowed without the 50/50 mix if you keep a waste plan.",
+      "qa": [
+        {
+          "q": "Do I need the 50/50 mix if I compost on site?",
+          "a": "no",
+          "detail": "On-site composting, anaerobic digestion, pyrolysis and gasification are exempt, but you keep a written plan describing methods and areas.",
+          "citation": "1 CCR 212-3, Rule 3-230(E)(2)",
+          "source_ids": [
+            "co-ccr-3-230"
+          ]
+        },
+        {
+          "q": "Can I reuse rendered waste on my farm?",
+          "a": "yes",
+          "detail": "A cultivator may reuse rendered waste as soil amendment, potting media or fertilizer under its SOPs.",
+          "citation": "1 CCR 212-3, Rule 3-230(G)(4)",
+          "source_ids": [
+            "co-ccr-3-230"
+          ]
+        },
+        {
+          "q": "Must waste be weighed?",
+          "a": "yes",
+          "detail": "All regulated waste is weighed before it leaves, and post-harvest waste is tracked in the inventory system.",
+          "citation": "1 CCR 212-3, Rule 3-230(I)",
+          "source_ids": [
+            "co-ccr-3-230"
+          ]
+        },
+        {
+          "q": "Is there a waiting period before disposal?",
+          "a": "no",
+          "detail": "The waste rule sets no notice or hold period.",
+          "citation": "1 CCR 212-3, Rule 3-230",
+          "source_ids": [
+            "co-ccr-3-230"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-3-230"
+      ]
+    },
+    {
+      "id": "sales-limits",
+      "title": "Purchase limits",
+      "applies_to": [
+        "retail"
+      ],
+      "plain": "Adults 21 and older may buy up to 1 ounce at a time from licensed stores and possess up to 2 ounces.",
+      "qa": [
+        {
+          "q": "What is the purchase limit?",
+          "a": "yes",
+          "detail": "Up to 1 ounce of cannabis at a time.",
+          "citation": "Colorado cannabis laws page",
+          "source_ids": [
+            "co-laws-about-use"
+          ]
+        },
+        {
+          "q": "Can towns set shorter store hours?",
+          "a": "yes",
+          "detail": "Municipalities can require stricter operating hours.",
+          "citation": "Colorado cannabis laws page",
+          "source_ids": [
+            "co-laws-about-use"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-laws-about-use"
+      ]
+    },
+    {
+      "id": "delivery-transport",
+      "title": "Delivery",
+      "applies_to": [
+        "retail",
+        "delivery",
+        "distribution"
+      ],
+      "plain": "Stores, accelerator stores and transporters with a delivery permit may deliver to private residences in towns that allow it. Vehicles need a locked compartment, alarm, GPS and cameras.",
+      "qa": [
+        {
+          "q": "How much can a customer get delivered per day?",
+          "a": "yes",
+          "detail": "Up to 1 ounce of flower, 8 grams of concentrate, or ten 80 mg THC servings of product per business day; one delivery per residence per day.",
+          "citation": "1 CCR 212-3, Rule 3-615(G)(8)",
+          "source_ids": [
+            "co-ccr-3-615"
+          ]
+        },
+        {
+          "q": "Is there a vehicle value limit?",
+          "a": "yes",
+          "detail": "$10,000 retail value in an enclosed vehicle, $2,000 if not enclosed.",
+          "citation": "1 CCR 212-3, Rule 3-615(E)(7)",
+          "source_ids": [
+            "co-ccr-3-615"
+          ]
+        },
+        {
+          "q": "Do delivery vehicles need cameras?",
+          "a": "yes",
+          "detail": "Video covers the storage compartment and the front of the vehicle and is kept 30 days.",
+          "citation": "1 CCR 212-3, Rule 3-615(E)(6)",
+          "source_ids": [
+            "co-ccr-3-615"
+          ]
+        },
+        {
+          "q": "Can I deliver to an office or dorm?",
+          "a": "no",
+          "detail": "Only private residences; schools, campuses, public property and commercial units do not qualify.",
+          "citation": "1 CCR 212-3, Rule 3-615(B)",
+          "source_ids": [
+            "co-ccr-3-615"
+          ]
+        },
+        {
+          "q": "Is training required before delivering?",
+          "a": "yes",
+          "detail": "The business needs a responsible vendor designation that includes the delivery curriculum before its first delivery.",
+          "citation": "1 CCR 212-3, Rule 3-615(C)",
+          "source_ids": [
+            "co-ccr-3-615"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-3-615"
+      ]
+    },
+    {
+      "id": "taxes",
+      "title": "Cannabis taxes",
+      "applies_to": [
+        "cultivation",
+        "retail"
+      ],
+      "plain": "Buyers pay a 15% retail marijuana sales tax. Growers pay a 15% excise tax on the first sale or transfer, based on the contract price or the state's Average Market Rate. The regular 2.9% state sales tax does not apply to retail marijuana.",
+      "qa": [
+        {
+          "q": "Does the 2.9% state sales tax apply to retail marijuana?",
+          "a": "no",
+          "detail": "Retail marijuana is exempt from the 2.9% state sales tax and some local taxes; the 15% retail marijuana sales tax applies instead. Medical marijuana pays the 2.9% tax.",
+          "citation": "Colorado Department of Revenue, Marijuana Sales Tax",
+          "source_ids": [
+            "co-dor-marijuana-sales-tax"
+          ]
+        },
+        {
+          "q": "Do growers pay a tax too?",
+          "a": "yes",
+          "detail": "15% excise on the first sale or transfer from a retail cultivation facility, filed monthly by each facility.",
+          "citation": "Colorado Department of Revenue, Marijuana Excise Tax",
+          "source_ids": [
+            "co-dor-marijuana-excise-tax"
+          ]
+        },
+        {
+          "q": "When is the sales tax return due?",
+          "a": "yes",
+          "detail": "The 20th of the month after the reporting period.",
+          "citation": "Colorado Department of Revenue, Marijuana Sales Tax",
+          "source_ids": [
+            "co-dor-marijuana-sales-tax"
+          ]
+        },
+        {
+          "q": "Is the excise based on my actual price?",
+          "a": "depends",
+          "detail": "Contract price for transfers to unaffiliated buyers with a set price; otherwise the Average Market Rate. For January to March 2027 the bud rate is $454 per pound.",
+          "citation": "Colorado Department of Revenue, Excise Tax and Average Market Rate",
+          "source_ids": [
+            "co-dor-marijuana-excise-tax",
+            "co-dor-amr"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-dor-marijuana-sales-tax",
+        "co-dor-marijuana-excise-tax",
+        "co-dor-amr"
+      ]
+    },
+    {
+      "id": "inspections-recalls",
+      "title": "Inspections and record requests",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Records on site must be shown on demand during business hours; off-site records within three business days. Footage must be kept past 30 days if you know of an investigation.",
+      "qa": [
+        {
+          "q": "How fast must I produce off-site records?",
+          "a": "yes",
+          "detail": "Within three business days of the MED's request.",
+          "citation": "1 CCR 212-3, Rule 3-905(F)",
+          "source_ids": [
+            "co-ccr-3-905"
+          ]
+        },
+        {
+          "q": "Can I delete footage during an investigation?",
+          "a": "no",
+          "detail": "Recordings cannot be destroyed if you know of a pending investigation or proceeding.",
+          "citation": "1 CCR 212-3, Rule 3-225(E)(6)",
+          "source_ids": [
+            "co-ccr-3-225"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-3-905",
+        "co-ccr-3-225"
+      ]
+    }
   ],
   "policies": [
-    {"policy": "security", "required": "required", "applies_to": ["all"],
-     "citation": "1 CCR 212-3, Rules 3-905(B)(24) and 3-225",
-     "must_include": ["Security plan for each licensed premises", "Camera coverage of limited access, sales and display areas and every entry and exit", "30-day footage retention, archived so it cannot be altered", "Two hours of backup power; notice to the MED of video loss over four hours", "Locked room for surveillance equipment"],
-     "source_ids": ["co-ccr-3-905", "co-ccr-3-225"]},
-    {"policy": "track-trace", "required": "required", "applies_to": ["all"],
-     "citation": "1 CCR 212-3, Rules 3-805 and 3-810",
-     "must_include": ["Trained Administrator and user training before access", "Tags on every plant over 15 inches; no reuse", "Daily close-of-business reconciliation", "Outage log and no transfers until records are caught up"],
-     "source_ids": ["co-ccr-3-805", "co-ccr-3-810"]},
-    {"policy": "employee-training", "required": "required", "applies_to": ["all"],
-     "citation": "1 CCR 212-3, Rule 3-905(B)(5)",
-     "must_include": ["All SOPs the rules require, with revision dates", "Training records: topic, method, dates and signatures", "Keep for the current year and three prior years"],
-     "source_ids": ["co-ccr-3-905"]},
-    {"policy": "visitor-access", "required": "required", "applies_to": ["all"],
-     "citation": "1 CCR 212-3, Rule 3-905(B)(6)",
-     "must_include": ["Log of all visitors to limited or restricted access areas"],
-     "source_ids": ["co-ccr-3-905"]},
-    {"policy": "record-retention", "required": "required", "applies_to": ["all"],
-     "citation": "1 CCR 212-3, Rule 3-905",
-     "must_include": ["Six months of records on the premises", "Tax, accounting, SOP, training, corrective action and cleaning records for current year plus three", "Waste log, advertising records, premises diagram, surveillance logs, owner and employee list", "Off-site records produced within three business days"],
-     "source_ids": ["co-ccr-3-905"]},
-    {"policy": "waste", "required": "required", "applies_to": ["all"],
-     "citation": "1 CCR 212-3, Rule 3-230",
-     "must_include": ["Method to make waste unusable and unrecognizable (50/50 mix or approved alternative)", "Written plan for on-site composting, digestion, pyrolysis or gasification", "Contracts with unlicensed compost or processing partners", "Weighing and tracking of waste; waste log"],
-     "source_ids": ["co-ccr-3-230", "co-ccr-3-905"]},
-    {"policy": "delivery", "required": "required", "applies_to": ["retail", "delivery"],
-     "citation": "1 CCR 212-3, Rule 3-615",
-     "must_include": ["Local approval check before applying", "Responsible vendor delivery training before the first delivery", "ID and order-match checks; refuse if they fail", "Daily per-customer limits and one delivery per residence per day", "Vehicle: locked opaque compartment, alarm, GPS, cameras kept 30 days, value limits"],
-     "source_ids": ["co-ccr-3-615"]},
-    {"policy": "advertising", "required": "expected", "applies_to": ["all"],
-     "citation": "1 CCR 212-3, Rules 3-705 and 3-720",
-     "must_include": ["Audience check: at least 71.6% expected to be 21+", "No false or misleading statements", "Overconsumption notice on concentrate ads", "Keep advertising records"],
-     "source_ids": ["co-ccr-3-705", "co-ccr-3-720", "co-ccr-3-905"]}
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "1 CCR 212-3, Rules 3-220, 3-225 and 3-905(B)(24)",
+      "must_include": [
+        "Written security plan for each premises: end-of-day handling, theft reporting, inventory reconciliation after a theft, exterior lighting and cameras, entry and exit routes",
+        "Alarm on all perimeter doors and windows, installed by an alarm installation company and monitored continuously",
+        "Commercial-grade, non-residential locks at every entry and exit",
+        "Cameras on limited and restricted access areas, point of sale, display areas, security room, every entry and exit, and weighing, packaging or tagging spots",
+        "Keep footage at least 30 days, and longer when an investigation or proceeding is pending",
+        "At least two hours of backup power; tell the MED of any video loss lasting more than four hours",
+        "Recording equipment in a locked room; maintenance log, camera map and list of authorized users kept on site",
+        "Keep the security plan, alarm records and surveillance logs for the current and prior calendar year"
+      ],
+      "source_ids": [
+        "co-ccr-3-220",
+        "co-ccr-3-225",
+        "co-ccr-3-905"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "1 CCR 212-3, Rules 3-805 and 3-810",
+      "must_include": [
+        "Metrc is the Inventory Tracking System of record; no operating without an active, working account",
+        "At least one trained administrator; every user holds an employee license and is trained before access",
+        "Keep the list of administrators and users current; close accounts when people leave",
+        "Tag every plant taller or wider than 15 inches with a Division-approved tag; never reuse tags",
+        "Track from propagation through transfer, transport, sampling, sale or disposal; enter received genetic material immediately",
+        "Enter expiration and use-by dates and any decontamination method",
+        "Reconcile inventory daily at close of business; resolve compliance notifications before dismissing them",
+        "During an outage: log activity, record lost and restored times, enter it all after, and make no transfers until caught up"
+      ],
+      "source_ids": [
+        "co-ccr-3-805",
+        "co-ccr-3-810",
+        "co-med-metrc",
+        "co-med-tip-packages-2023"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "1 CCR 212-3, Rule 3-905(B)(5)",
+      "must_include": [
+        "All SOPs the rules require, with revision dates",
+        "Training records: topic, method, dates and signatures",
+        "Keep for the current year and three prior years"
+      ],
+      "source_ids": [
+        "co-ccr-3-905"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "1 CCR 212-3, Rule 3-905(B)(6)",
+      "must_include": [
+        "Log of all visitors to limited or restricted access areas"
+      ],
+      "source_ids": [
+        "co-ccr-3-905"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "1 CCR 212-3, Rule 3-905",
+      "must_include": [
+        "Six months of records on the premises",
+        "Tax, accounting, SOP, training, corrective action and cleaning records for current year plus three",
+        "Waste log, advertising records, premises diagram, surveillance logs, owner and employee list",
+        "Off-site records produced within three business days"
+      ],
+      "source_ids": [
+        "co-ccr-3-905"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "1 CCR 212-3, Rule 3-230",
+      "must_include": [
+        "Method to make waste unusable and unrecognizable (50/50 mix or approved alternative)",
+        "Written plan for on-site composting, digestion, pyrolysis or gasification",
+        "Contracts with unlicensed compost or processing partners",
+        "Weighing and tracking of waste; waste log"
+      ],
+      "source_ids": [
+        "co-ccr-3-230",
+        "co-ccr-3-905"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "1 CCR 212-3, Rule 3-615",
+      "must_include": [
+        "Local approval check before applying",
+        "Responsible vendor delivery training before the first delivery",
+        "ID and order-match checks; refuse if they fail",
+        "Daily per-customer limits and one delivery per residence per day",
+        "Vehicle: locked opaque compartment, alarm, GPS, cameras kept 30 days, value limits"
+      ],
+      "source_ids": [
+        "co-ccr-3-615"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "1 CCR 212-3, Rules 3-705, 3-720, 3-735, 3-740 and 3-905(B)(3)",
+      "must_include": [
+        "TV, radio, print and internet ads only where at least 71.6% of the audience is reasonably expected to be 21 or older",
+        "Ads and signs may not specifically target people under 21, including cartoon characters",
+        "No deceptive, false or misleading statements in ads or on products, signs or documents given to customers",
+        "Ads for concentrate carry the overconsumption notice set by the MED",
+        "No outdoor sign ads within 500 feet of schools, places of worship or public playgrounds",
+        "Follow local sign ordinances and the state Outdoor Advertising Act",
+        "Keep all advertising records, including audience data, for the current and prior calendar year"
+      ],
+      "source_ids": [
+        "co-ccr-3-705",
+        "co-ccr-3-720",
+        "co-ccr-3-735",
+        "co-ccr-3-740",
+        "co-ccr-3-905"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "1 CCR 212-3, Rules 3-805(E)(1), 3-810(B), 3-905(C)(1) and 6-110(L.5)",
+      "must_include": [
+        "Retail stores: written procedures for inventory management, storage and consumer sales, with a copy kept on the premises",
+        "Train owner and employee licensees on those procedures and give them a copy",
+        "Reconcile all on-hand and in-transit inventory in the tracking system every day at close of business",
+        "Be able to reconcile on-hand and transported inventory against tracking records, transaction history and transport receipts",
+        "Keep accurate, complete inventory records in the Inventory Tracking System",
+        "Write a note explaining every destruction or weight adjustment",
+        "Keep business transaction records for the current year plus three prior tax years"
+      ],
+      "source_ids": [
+        "co-ccr-3-805",
+        "co-ccr-3-810",
+        "co-ccr-3-905",
+        "co-ccr-6-110",
+        "co-med-tip-packages-2023"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "1 CCR 212-3, Rule 6-110(G), (H) and (L)(1)",
+      "must_include": [
+        "Retail stores may not give away retail marijuana to a consumer for any reason",
+        "No selling or giving away cigarettes, tobacco or alcohol beverages",
+        "Retail stores may not possess or transfer sampling units"
+      ],
+      "source_ids": [
+        "co-ccr-6-110"
+      ]
+    }
   ],
   "pain_points": [
-    {"id": "high-entry-fees",
-     "title": "High cost to start a small grow",
-     "who": "New small cultivators",
-     "problem": "A new Tier 1 cultivation license (up to 1,800 plants) costs $7,380 at Level 1 with the state check, plus $2,500 when the local check applies, and renews at $4,840 every two years. There is no smaller craft tier.",
-     "elsewhere": "Oregon's Micro Tier I grower pays a $250 application fee and $1,000 a year. Washington charges $250 and $1,781 a year.",
-     "reform_ideas": [
-       {"idea": "Add a micro cultivation tier with a lower fee", "example": "Oregon Micro Tier I and II (OAR 845-025-1060 and 845-025-2040)", "source_ids": ["or-oar-845-025-1060", "or-oar-845-025-2040"]},
-       {"idea": "Extend the reduced social equity fee schedule to all very small operators", "example": "Colorado Rule 2-206 social equity fees ($2,520 new Tier 1)", "source_ids": ["co-ccr-fee-schedule-2024"]}
-     ],
-     "source_ids": ["co-ccr-fee-schedule-2024", "or-oar-845-025-1060", "wa-rcw-69-50-325"]},
-    {"id": "grower-excise-tax",
-     "title": "Growers taxed on a state-set price",
-     "who": "Retail cultivators, especially outdoor growers",
-     "problem": "Growers pay 15% excise on their first transfer. For sales to affiliated businesses, or with no set contract price, the tax uses the state's Average Market Rate: $454 per pound of bud for January to March 2027. Fresh frozen is set at $110 per pound indoor and $25 per pound outdoor.",
-     "elsewhere": "Washington and Oregon tax cannabis at the retail sale, not at the grower's first transfer.",
-     "reform_ideas": [
-       {"idea": "Set separate rates by how the crop was grown so outdoor farms are not taxed on indoor prices", "example": "Colorado HB26-1077 (signed June 3, 2026) requires separate indoor and outdoor fresh frozen rates by July 1, 2027", "source_ids": ["co-hb26-1077"]},
-       {"idea": "Move the tax to the retail sale only", "example": "Washington RCW 69.50.535; Oregon Department of Revenue", "source_ids": ["wa-rcw-69-50-535", "or-dor-marijuana-tax"]}
-     ],
-     "source_ids": ["co-dor-marijuana-excise-tax", "co-dor-amr", "wa-rcw-69-50-535", "or-dor-marijuana-tax"]},
-    {"id": "tag-every-plant",
-     "title": "Paid tags on small plants and daily reconciliation",
-     "who": "Cultivators",
-     "problem": "Every plant over 15 inches needs a tag, the licensee pays for all tags and vendor fees, and inventory must be reconciled in the system at close of business every day.",
-     "elsewhere": "Oregon tags plant batches at 36 inches or flowering. Washington lets licensees create their own IDs instead of buying vendor tags.",
-     "reform_ideas": [
-       {"idea": "Raise the tagging height or tag by batch", "example": "Oregon OAR 845-025-7520 (36 inches or flowering)", "source_ids": ["or-oar-845-025-7520"]},
-       {"idea": "Allow licensee-generated tracking IDs", "example": "Washington LCB Policy Statement PS21-10", "source_ids": ["wa-lcb-ps21-10"]}
-     ],
-     "source_ids": ["co-ccr-3-805", "or-oar-845-025-7520", "wa-lcb-ps21-10"]}
+    {
+      "id": "high-entry-fees",
+      "title": "High cost to start a small grow",
+      "who": "New small cultivators",
+      "problem": "A new Tier 1 cultivation license (up to 1,800 plants) costs $7,380 at Level 1 with the state check, plus $2,500 when the local check applies, and renews at $4,840 every two years. There is no smaller craft tier.",
+      "elsewhere": "Oregon's Micro Tier I grower pays a $250 application fee and $1,000 a year. Washington charges $250 and $1,781 a year.",
+      "reform_ideas": [
+        {
+          "idea": "Add a micro cultivation tier with a lower fee",
+          "example": "Oregon Micro Tier I and II (OAR 845-025-1060 and 845-025-2040)",
+          "source_ids": [
+            "or-oar-845-025-1060",
+            "or-oar-845-025-2040"
+          ]
+        },
+        {
+          "idea": "Extend the reduced social equity fee schedule to all very small operators",
+          "example": "Colorado Rule 2-206 social equity fees ($2,520 new Tier 1)",
+          "source_ids": [
+            "co-ccr-fee-schedule-2024"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-fee-schedule-2024",
+        "or-oar-845-025-1060",
+        "wa-rcw-69-50-325"
+      ]
+    },
+    {
+      "id": "grower-excise-tax",
+      "title": "Growers taxed on a state-set price",
+      "who": "Retail cultivators, especially outdoor growers",
+      "problem": "Growers pay 15% excise on their first transfer. For sales to affiliated businesses, or with no set contract price, the tax uses the state's Average Market Rate: $454 per pound of bud for January to March 2027. Fresh frozen is set at $110 per pound indoor and $25 per pound outdoor.",
+      "elsewhere": "Washington and Oregon tax cannabis at the retail sale, not at the grower's first transfer.",
+      "reform_ideas": [
+        {
+          "idea": "Set separate rates by how the crop was grown so outdoor farms are not taxed on indoor prices",
+          "example": "Colorado HB26-1077 (signed June 3, 2026) requires separate indoor and outdoor fresh frozen rates by July 1, 2027",
+          "source_ids": [
+            "co-hb26-1077"
+          ]
+        },
+        {
+          "idea": "Move the tax to the retail sale only",
+          "example": "Washington RCW 69.50.535; Oregon Department of Revenue",
+          "source_ids": [
+            "wa-rcw-69-50-535",
+            "or-dor-marijuana-tax"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-dor-marijuana-excise-tax",
+        "co-dor-amr",
+        "wa-rcw-69-50-535",
+        "or-dor-marijuana-tax"
+      ]
+    },
+    {
+      "id": "tag-every-plant",
+      "title": "Paid tags on small plants and daily reconciliation",
+      "who": "Cultivators",
+      "problem": "Every plant over 15 inches needs a tag, the licensee pays for all tags and vendor fees, and inventory must be reconciled in the system at close of business every day.",
+      "elsewhere": "Oregon tags plant batches at 36 inches or flowering. Washington lets licensees create their own IDs instead of buying vendor tags.",
+      "reform_ideas": [
+        {
+          "idea": "Raise the tagging height or tag by batch",
+          "example": "Oregon OAR 845-025-7520 (36 inches or flowering)",
+          "source_ids": [
+            "or-oar-845-025-7520"
+          ]
+        },
+        {
+          "idea": "Allow licensee-generated tracking IDs",
+          "example": "Washington LCB Policy Statement PS21-10",
+          "source_ids": [
+            "wa-lcb-ps21-10"
+          ]
+        }
+      ],
+      "source_ids": [
+        "co-ccr-3-805",
+        "or-oar-845-025-7520",
+        "wa-lcb-ps21-10"
+      ]
+    }
   ],
   "comparison": {
-    "smallest_cultivation_annual_fee": {"display": "About $2,420 a year: $4,840 per two-year renewal for Tier 1 (1-1,800 plants); new license $7,380 at Level 1 plus local check", "usd": 2420, "source_ids": ["co-ccr-fee-schedule-2024"]},
-    "application_fee": {"display": "$5,000 for a new cultivation, store or manufacturer license (plus $2,500 local check)", "usd": 5000, "source_ids": ["co-ccr-fee-schedule-2024"]},
-    "retail_excise_tax": {"display": "15% retail marijuana sales tax", "pct": 15, "source_ids": ["co-dor-marijuana-sales-tax"]},
-    "other_cannabis_taxes": {"display": "15% excise on the grower's first transfer (contract price or Average Market Rate); local taxes vary; 2.9% state sales tax does not apply to retail marijuana", "source_ids": ["co-dor-marijuana-excise-tax", "co-dor-marijuana-sales-tax"]},
-    "track_trace_system": {"display": "State Inventory Tracking System; licensees pay for tags and vendor fees", "source_ids": ["co-ccr-3-805"]},
-    "small_or_craft_cultivation_license": {"display": "No: smallest tier is up to 1,800 plants", "yes": false, "source_ids": ["co-ccr-fee-schedule-2024"]},
-    "microbusiness_license": {"display": "No microbusiness license in the fee rule; social equity Accelerator program instead", "yes": false, "source_ids": ["co-ccr-fee-schedule-2024", "co-ccr-part-3"]},
+    "smallest_cultivation_annual_fee": {
+      "display": "About $2,420 a year: $4,840 per two-year renewal for Tier 1 (1-1,800 plants); new license $7,380 at Level 1 plus local check",
+      "usd": 2420,
+      "source_ids": [
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    "application_fee": {
+      "display": "$5,000 for a new cultivation, store or manufacturer license (plus $2,500 local check)",
+      "usd": 5000,
+      "source_ids": [
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    "retail_excise_tax": {
+      "display": "15% retail marijuana sales tax",
+      "pct": 15,
+      "source_ids": [
+        "co-dor-marijuana-sales-tax"
+      ]
+    },
+    "other_cannabis_taxes": {
+      "display": "15% excise on the grower's first transfer (contract price or Average Market Rate); local taxes vary; 2.9% state sales tax does not apply to retail marijuana",
+      "source_ids": [
+        "co-dor-marijuana-excise-tax",
+        "co-dor-marijuana-sales-tax"
+      ]
+    },
+    "track_trace_system": {
+      "display": "State Inventory Tracking System; licensees pay for tags and vendor fees",
+      "source_ids": [
+        "co-ccr-3-805"
+      ]
+    },
+    "small_or_craft_cultivation_license": {
+      "display": "No: smallest tier is up to 1,800 plants",
+      "yes": false,
+      "source_ids": [
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    "microbusiness_license": {
+      "display": "No microbusiness license in the fee rule; social equity Accelerator program instead",
+      "yes": false,
+      "source_ids": [
+        "co-ccr-fee-schedule-2024",
+        "co-ccr-part-3"
+      ]
+    },
     "license_cap": null,
-    "local_opt_out": {"display": "Local governments set their own rules and run a local check; delivery only where a local ordinance allows it", "yes": true, "source_ids": ["co-laws-about-use", "co-ccr-3-615", "co-ccr-fee-schedule-2024"]},
-    "delivery_allowed": {"display": "Yes, with a state delivery permit where the local government allows it", "yes": true, "source_ids": ["co-ccr-3-615"]},
-    "social_equity_program": {"display": "Yes: reduced social equity fees and an Accelerator program", "yes": true, "source_ids": ["co-ccr-fee-schedule-2024", "co-ccr-part-3"]},
+    "local_opt_out": {
+      "display": "Local governments set their own rules and run a local check; delivery only where a local ordinance allows it",
+      "yes": true,
+      "source_ids": [
+        "co-laws-about-use",
+        "co-ccr-3-615",
+        "co-ccr-fee-schedule-2024"
+      ]
+    },
+    "delivery_allowed": {
+      "display": "Yes, with a state delivery permit where the local government allows it",
+      "yes": true,
+      "source_ids": [
+        "co-ccr-3-615"
+      ]
+    },
+    "social_equity_program": {
+      "display": "Yes: reduced social equity fees and an Accelerator program",
+      "yes": true,
+      "source_ids": [
+        "co-ccr-fee-schedule-2024",
+        "co-ccr-part-3"
+      ]
+    },
     "direct_to_consumer_from_farm": null
   },
   "legislature": {
     "find_legislator_url": "https://leg.colorado.gov/find-my-legislator",
     "legislature_url": "https://leg.colorado.gov/",
     "committees": [
-      {"name": "House Finance (heard HB26-1077, marijuana excise tax rates)", "url": null},
-      {"name": "Senate Finance (heard HB26-1077)", "url": null},
-      {"name": "House Appropriations (heard HB26-1077)", "url": null}
+      {
+        "name": "House Finance (heard HB26-1077, marijuana excise tax rates)",
+        "url": null
+      },
+      {
+        "name": "Senate Finance (heard HB26-1077)",
+        "url": null
+      },
+      {
+        "name": "House Appropriations (heard HB26-1077)",
+        "url": null
+      }
     ],
-    "source_ids": ["co-leg-find", "co-hb26-1077"]
+    "source_ids": [
+      "co-leg-find",
+      "co-hb26-1077"
+    ]
   },
   "sources": [
-    {"id": "co-med-licenses", "kind": "regulator", "publisher": "Colorado Marijuana Enforcement Division", "title": "Licenses and fees (Getting Started)", "url": "https://med.colorado.gov/licenses-and-fees", "retrieved_on": "2026-12-18"},
-    {"id": "co-ccr-fee-schedule-2024", "kind": "statute", "publisher": "Colorado Marijuana Enforcement Division", "title": "1 CCR 212-3, Rules 2-205 (Fees) and 2-206 (Social Equity Fees), emergency rules fee schedule (August 8, 2024)", "url": "https://med.colorado.gov/sites/med/files/documents/EmergencyRulesFeeSchedule_08082024.pdf", "retrieved_on": "2026-12-18"},
-    {"id": "co-ccr-part-3", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)", "title": "1 CCR 212-3, Part 3, Regulated Marijuana Business Operations (section list)", "url": "https://www.law.cornell.edu/regulations/colorado/department-200/division-212/1-CCR-212-3/part-3", "retrieved_on": "2026-12-05"},
-    {"id": "co-ccr-3-225", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)", "title": "1 CCR 212-3, Rule 3-225, Video surveillance", "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-225", "retrieved_on": "2026-10-01"},
-    {"id": "co-ccr-3-230", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)", "title": "1 CCR 212-3, Rule 3-230, Waste disposal", "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-230", "retrieved_on": "2026-11-06"},
-    {"id": "co-ccr-3-615", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)", "title": "1 CCR 212-3, Rule 3-615, Delivery permits", "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-615", "retrieved_on": "2026-10-19"},
-    {"id": "co-ccr-3-705", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)", "title": "1 CCR 212-3, Rule 3-705, Advertising general requirements", "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-705", "retrieved_on": "2026-12-02"},
-    {"id": "co-ccr-3-720", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)", "title": "1 CCR 212-3, Rule 3-720, Advertising in all media", "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-720", "retrieved_on": "2026-11-27"},
-    {"id": "co-ccr-3-805", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)", "title": "1 CCR 212-3, Rule 3-805, Inventory Tracking System", "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-805", "retrieved_on": "2026-11-30"},
-    {"id": "co-ccr-3-810", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)", "title": "1 CCR 212-3, Rule 3-810, Minimum tracking requirements", "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-810", "retrieved_on": "2026-12-02"},
-    {"id": "co-ccr-3-905", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)", "title": "1 CCR 212-3, Rule 3-905, Business records required", "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-905", "retrieved_on": "2026-11-28"},
-    {"id": "co-laws-about-use", "kind": "government", "publisher": "State of Colorado", "title": "Laws about cannabis use", "url": "https://cannabis.colorado.gov/laws-about-cannabis-use", "retrieved_on": "2026-12-18"},
-    {"id": "co-dor-marijuana-sales-tax", "kind": "government", "publisher": "Colorado Department of Revenue, Taxation Division", "title": "Marijuana Sales Tax", "url": "https://tax.colorado.gov/marijuana-sales-tax", "retrieved_on": "2026-12-18"},
-    {"id": "co-dor-marijuana-excise-tax", "kind": "government", "publisher": "Colorado Department of Revenue, Taxation Division", "title": "Marijuana Excise Tax", "url": "https://tax.colorado.gov/marijuana-excise-tax", "retrieved_on": "2026-10-22"},
-    {"id": "co-dor-amr", "kind": "government", "publisher": "Colorado Department of Revenue, Taxation Division", "title": "Average Market Rate for Unprocessed Retail Marijuana (January 1 to March 31, 2027)", "url": "https://tax.colorado.gov/average-market-rate", "retrieved_on": "2026-12-18"},
-    {"id": "co-hb26-1077", "kind": "government", "publisher": "Colorado General Assembly", "title": "HB26-1077, Average Market Rate of Unprocessed Retail Marijuana", "url": "https://leg.colorado.gov/bills/HB26-1077", "retrieved_on": "2026-12-02"},
-    {"id": "co-leg-find", "kind": "government", "publisher": "Colorado General Assembly", "title": "Find My Legislator", "url": "https://leg.colorado.gov/find-my-legislator", "retrieved_on": "2026-12-18"},
-    {"id": "or-oar-845-025-1060", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Oregon Administrative Rules text)", "title": "OAR 845-025-1060, Fees (effective 3/31/2025)", "url": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-845-025-1060_v2", "retrieved_on": "2026-10-31"},
-    {"id": "or-oar-845-025-2040", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Oregon Administrative Rules text)", "title": "OAR 845-025-2040, Production size limitations", "url": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-845-025-2040", "retrieved_on": "2026-10-31"},
-    {"id": "or-oar-845-025-7520", "kind": "statute", "publisher": "Cornell Law School Legal Information Institute (Oregon Administrative Rules text)", "title": "OAR 845-025-7520, Unique identification (UID) tags", "url": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-845-025-7520", "retrieved_on": "2026-12-18"},
-    {"id": "or-dor-marijuana-tax", "kind": "government", "publisher": "Oregon Department of Revenue", "title": "Marijuana tax for businesses", "url": "https://www.oregon.gov/dor/programs/businesses/pages/marijuana.aspx", "retrieved_on": "2026-12-18"},
-    {"id": "wa-rcw-69-50-325", "kind": "statute", "publisher": "Washington State Legislature", "title": "RCW 69.50.325, Licenses and fees", "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325", "retrieved_on": "2026-10-29"},
-    {"id": "wa-rcw-69-50-535", "kind": "statute", "publisher": "Washington State Legislature", "title": "RCW 69.50.535, Cannabis excise tax", "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.535", "retrieved_on": "2026-10-07"},
-    {"id": "wa-lcb-ps21-10", "kind": "regulator", "publisher": "Washington State Liquor and Cannabis Board", "title": "Policy Statement PS21-10, Security and traceability requirements", "url": "https://lcb.wa.gov/sites/default/files/publications/rules/Statements/PS21-10_Security_Traceability_Reqs_Cannabis_Licensees.pdf", "retrieved_on": "2026-10-25"}
+    {
+      "id": "co-med-licenses",
+      "kind": "regulator",
+      "publisher": "Colorado Marijuana Enforcement Division",
+      "title": "Licenses and fees (Getting Started)",
+      "url": "https://med.colorado.gov/licenses-and-fees",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "co-ccr-fee-schedule-2024",
+      "kind": "statute",
+      "publisher": "Colorado Marijuana Enforcement Division",
+      "title": "1 CCR 212-3, Rules 2-205 (Fees) and 2-206 (Social Equity Fees), emergency rules fee schedule (August 8, 2024)",
+      "url": "https://med.colorado.gov/sites/med/files/documents/EmergencyRulesFeeSchedule_08082024.pdf",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "co-ccr-part-3",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
+      "title": "1 CCR 212-3, Part 3, Regulated Marijuana Business Operations (section list)",
+      "url": "https://www.law.cornell.edu/regulations/colorado/department-200/division-212/1-CCR-212-3/part-3",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "id": "co-ccr-3-225",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
+      "title": "1 CCR 212-3, Rule 3-225, Video surveillance",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-225",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-ccr-3-230",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
+      "title": "1 CCR 212-3, Rule 3-230, Waste disposal",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-230",
+      "retrieved_on": "2026-11-06"
+    },
+    {
+      "id": "co-ccr-3-615",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
+      "title": "1 CCR 212-3, Rule 3-615, Delivery permits",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-615",
+      "retrieved_on": "2026-10-19"
+    },
+    {
+      "id": "co-ccr-3-705",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
+      "title": "1 CCR 212-3, Rule 3-705, Advertising general requirements",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-705",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-ccr-3-720",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
+      "title": "1 CCR 212-3, Rule 3-720, Advertising in all media",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-720",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-ccr-3-805",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
+      "title": "1 CCR 212-3, Rule 3-805, Inventory Tracking System",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-805",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-ccr-3-810",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
+      "title": "1 CCR 212-3, Rule 3-810, Minimum tracking requirements",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-810",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-ccr-3-905",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
+      "title": "1 CCR 212-3, Rule 3-905, Business records required",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-905",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-laws-about-use",
+      "kind": "government",
+      "publisher": "State of Colorado",
+      "title": "Laws about cannabis use",
+      "url": "https://cannabis.colorado.gov/laws-about-cannabis-use",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "co-dor-marijuana-sales-tax",
+      "kind": "government",
+      "publisher": "Colorado Department of Revenue, Taxation Division",
+      "title": "Marijuana Sales Tax",
+      "url": "https://tax.colorado.gov/marijuana-sales-tax",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "co-dor-marijuana-excise-tax",
+      "kind": "government",
+      "publisher": "Colorado Department of Revenue, Taxation Division",
+      "title": "Marijuana Excise Tax",
+      "url": "https://tax.colorado.gov/marijuana-excise-tax",
+      "retrieved_on": "2026-10-22"
+    },
+    {
+      "id": "co-dor-amr",
+      "kind": "government",
+      "publisher": "Colorado Department of Revenue, Taxation Division",
+      "title": "Average Market Rate for Unprocessed Retail Marijuana (January 1 to March 31, 2027)",
+      "url": "https://tax.colorado.gov/average-market-rate",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "co-hb26-1077",
+      "kind": "government",
+      "publisher": "Colorado General Assembly",
+      "title": "HB26-1077, Average Market Rate of Unprocessed Retail Marijuana",
+      "url": "https://leg.colorado.gov/bills/HB26-1077",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "id": "co-leg-find",
+      "kind": "government",
+      "publisher": "Colorado General Assembly",
+      "title": "Find My Legislator",
+      "url": "https://leg.colorado.gov/find-my-legislator",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "or-oar-845-025-1060",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Oregon Administrative Rules text)",
+      "title": "OAR 845-025-1060, Fees (effective 3/31/2025)",
+      "url": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-845-025-1060_v2",
+      "retrieved_on": "2026-10-31"
+    },
+    {
+      "id": "or-oar-845-025-2040",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Oregon Administrative Rules text)",
+      "title": "OAR 845-025-2040, Production size limitations",
+      "url": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-845-025-2040",
+      "retrieved_on": "2026-10-31"
+    },
+    {
+      "id": "or-oar-845-025-7520",
+      "kind": "statute",
+      "publisher": "Cornell Law School Legal Information Institute (Oregon Administrative Rules text)",
+      "title": "OAR 845-025-7520, Unique identification (UID) tags",
+      "url": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-845-025-7520",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "or-dor-marijuana-tax",
+      "kind": "government",
+      "publisher": "Oregon Department of Revenue",
+      "title": "Marijuana tax for businesses",
+      "url": "https://www.oregon.gov/dor/programs/businesses/pages/marijuana.aspx",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "wa-rcw-69-50-325",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "RCW 69.50.325, Licenses and fees",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325",
+      "retrieved_on": "2026-10-29"
+    },
+    {
+      "id": "wa-rcw-69-50-535",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "RCW 69.50.535, Cannabis excise tax",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.535",
+      "retrieved_on": "2026-10-07"
+    },
+    {
+      "id": "wa-lcb-ps21-10",
+      "kind": "regulator",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "Policy Statement PS21-10, Security and traceability requirements",
+      "url": "https://lcb.wa.gov/sites/default/files/publications/rules/Statements/PS21-10_Security_Traceability_Reqs_Cannabis_Licensees.pdf",
+      "retrieved_on": "2026-10-25"
+    },
+    {
+      "id": "co-ccr-3-220",
+      "kind": "statute",
+      "publisher": "Colorado Marijuana Enforcement Division (via Cornell LII)",
+      "title": "1 CCR 212-3, Rule 3-220, Security alarm systems and lock standards",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-220",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-ccr-3-735",
+      "kind": "statute",
+      "publisher": "Colorado Marijuana Enforcement Division (via Cornell LII)",
+      "title": "1 CCR 212-3, Rule 3-735, Signage and advertising: outdoor advertising",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-735",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-ccr-3-740",
+      "kind": "statute",
+      "publisher": "Colorado Marijuana Enforcement Division (via Cornell LII)",
+      "title": "1 CCR 212-3, Rule 3-740, Signage and advertising: no content that targets minors",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-740",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-ccr-6-110",
+      "kind": "statute",
+      "publisher": "Colorado Marijuana Enforcement Division (via Cornell LII)",
+      "title": "1 CCR 212-3, Rule 6-110, Retail marijuana sales: general limitations or prohibited acts",
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-6-110",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-med-metrc",
+      "kind": "regulator",
+      "publisher": "Colorado Marijuana Enforcement Division",
+      "title": "METRC (inventory tracking system page and bulletins)",
+      "url": "https://med.colorado.gov/metrc",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "co-med-tip-packages-2023",
+      "kind": "regulator",
+      "publisher": "Colorado Marijuana Enforcement Division",
+      "title": "Compliance Tip: Zero and negative quantity unfinished packages (August 2, 2023)",
+      "url": "https://med.colorado.gov/sites/med/files/documents/230802_Compliance_Tip_Unfinished_Negative_Quantity_Packages.pdf",
+      "retrieved_on": "2026-12-21"
+    }
   ],
   "attempts": [
-    {"url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-505", "on": "2026-12-18", "result": "Not read: fetch service rate limit on this site"}
+    {
+      "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-505",
+      "on": "2026-12-18",
+      "result": "Not read: fetch service rate limit on this site"
+    }
   ],
   "gaps": [
     "Fees come from the MED's August 8, 2024 emergency fee rule (served as a stored copy of unknown date). The current fee schedule linked from the MED site was not opened, so fees may have changed. The meaning of application Levels 1-3 was not established.",
@@ -359,6 +1228,11 @@
     "License cap and the statute on local bans (C.R.S. Title 44, Article 10) were not read; local_opt_out rests on local rule-setting, the local check fee and the delivery opt-in.",
     "Whether growers may sell directly to consumers was not checked against the rules.",
     "Historical Average Market Rate data (to show the price trend) was in spreadsheets not opened.",
-    "Committee web addresses not confirmed; cannabis policy (non-tax) committees not identified from a source."
+    "Committee web addresses not confirmed; cannabis policy (non-tax) committees not identified from a source.",
+    "No anything-of-value or inducement rule between licensees found in CO as read (Rules 3-110 and 6-110 read; Part 2 ownership/financial-interest rules not read).",
+    "No rule on consumer discounts or coupons found in CO as read.",
+    "Medical marijuana store equivalent of Rule 6-110(H): Rule 5-110 now shows as repealed; the replacement medical store rule was not located.",
+    "Advertising Rules 3-715, 3-725, 3-730, 3-745, 3-750 and 3-755 (branding, safety claims, location-based marketing, pop-ups, event sponsorship) not read.",
+    "Rule 3-805 sets no hour deadline for most tracking entries and no physical count frequency."
   ]
 }

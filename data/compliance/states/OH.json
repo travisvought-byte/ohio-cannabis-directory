@@ -2,7 +2,7 @@
   "state": "OH",
   "name": "Ohio",
   "program": "adult-use",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-21",
   "summary": "The Division of Cannabis Control in the Ohio Department of Commerce licenses cultivators, processors, dispensaries and testing labs under Ohio Revised Code chapter 3796 (rewritten effective March 20, 2026) and Ohio Administrative Code chapter 1301:18. Adult-use sales carry a 10% excise tax, towns may ban or cap cannabis businesses, no more than 400 dispensaries may operate at once, and every advertisement needs Division approval before it runs. Ohio has no microbusiness license; the smallest cultivator tier in the fee rule (Level II) costs $2,000 to apply, $18,000 at issuance and $20,000 to renew.",
   "regulator": {
     "name": "Division of Cannabis Control, Ohio Department of Commerce",
@@ -908,6 +908,34 @@
       "source_ids": [
         "oh-fincen-2026"
       ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "OAC 1301:18-5-06(A); 1301:18-6-05; 1301:18-8-06; 1301:18-3-12; 1301:18-3-16",
+      "must_include": [
+        "Written inventory control policies covering the state inventory tracking system (Metrc)",
+        "Record all cannabis accurately and contemporaneously from receipt to distribution or disposal; dispensaries record each sale",
+        "Tag each plant at 12 inches tall or when moved out of cloning medium: business, license number, strain, unique ID",
+        "Transfer manifest in the system before any transfer; certificate of analysis uploaded before receipt",
+        "Reject nonconforming deliveries in the system immediately; dispensaries notify the Division in writing within 48 hours",
+        "Weekly reconciliation of physical stock to the system; annual system report and full manual count",
+        "Written notice and corrective action plan to the Division before any system adjustment",
+        "Weigh and record waste in the system with manner, reason, date, time and weight"
+      ],
+      "source_ids": [
+        "oh-oac-5-06",
+        "oh-oac-6-05",
+        "oh-oac-8-06",
+        "oh-oac-ch3",
+        "oh-dcc-metrc-adjust-guidance"
+      ]
     }
   ],
   "pain_points": [
@@ -1118,7 +1146,7 @@
       "publisher": "Ohio Legislative Service Commission",
       "title": "OAC chapter 1301:18-3, rules for every licensee",
       "url": "https://codes.ohio.gov/ohio-administrative-code/chapter-1301:18-3",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "oh-oac-ch4",
@@ -1239,6 +1267,38 @@
       "title": "Missouri Constitution, Article XIV, Section 2",
       "url": "https://revisor.mo.gov/main/OneSection.aspx?section=XIV+++2&constit=y",
       "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "oh-oac-5-06",
+      "kind": "statute",
+      "publisher": "Ohio Legislative Service Commission (Ohio Administrative Code)",
+      "title": "OAC 1301:18-5-06, Cultivator inventory control and storage (eff. Aug 28, 2025)",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-1301:18-5-06",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "oh-oac-6-05",
+      "kind": "statute",
+      "publisher": "Ohio Legislative Service Commission (Ohio Administrative Code)",
+      "title": "OAC 1301:18-6-05, Processor inventory control and storage (eff. Aug 28, 2025)",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-1301:18-6-05",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "oh-oac-8-06",
+      "kind": "statute",
+      "publisher": "Ohio Legislative Service Commission (Ohio Administrative Code)",
+      "title": "OAC 1301:18-8-06, Dispensary inventory control and storage (eff. Oct 9, 2025)",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-1301:18-8-06",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "oh-dcc-metrc-adjust-guidance",
+      "kind": "regulator",
+      "publisher": "Ohio Division of Cannabis Control",
+      "title": "Metrc Package Adjustment Guidance (October 2025)",
+      "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DCC/Guidance/DCC_Metrc_Package_Adjustment_Guidance.docx.pdf",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -1268,6 +1328,11 @@
     "Tracking system vendor (Metrc is widely reported) not named in the rules read.",
     "Text of ORC 3796.31 (local taxes and fees) and 3796.30 distances not read beyond section titles.",
     "Legislator lookup: legislature.ohio.gov lookup failed to load; the Ohio House member directory is cited from an earlier session's read (2026-10-12). Senate lookup and committees that handle cannabis not retrieved.",
-    "Dispensary renewal and testing lab renewal periods (yearly or lump sum) are as the fee rule states; the certificate term itself was not read."
+    "Dispensary renewal and testing lab renewal periods (yearly or lump sum) are as the fee rule states; the certificate term itself was not read.",
+    "The OAC rules say 'state inventory tracking system' without naming a vendor; Metrc is named as the seed-to-sale system in DCC's October 2025 package adjustment guidance.",
+    "No hour-based entry deadline in the rules; 'contemporaneously' and 'immediately' only.",
+    "No system outage procedure found in 5-06, 6-05 or 8-06.",
+    "Testing lab tracking duties (chapter 1301:18-7) not read today; 'testing' in applies_to rests on 1301:18-3-16 transfer manifests.",
+    "Vendor-gifts for OH not added: OAC 1301:18-9-07 not re-read today; see data/compliance/ohio-aov.json."
   ]
 }

@@ -18,7 +18,7 @@ TOPICS = ['licensing', 'local-approval', 'track-trace', 'security', 'inventory-r
 POLICIES = ['security', 'inventory', 'track-trace', 'waste', 'recall', 'quality-testing', 'packaging-labeling', 'advertising',
             'employee-training', 'visitor-access', 'transport', 'sales-id', 'delivery', 'pesticide-ipm', 'emergency',
             'record-retention', 'diversion-prevention', 'odor-control', 'patient-privacy', 'complaints', 'bank-aml',
-            'sanitation', 'water-environment', 'ownership-reporting']
+            'sanitation', 'water-environment', 'ownership-reporting', 'vendor-gifts']
 METRICS = ['smallest_cultivation_annual_fee', 'application_fee', 'retail_excise_tax', 'other_cannabis_taxes', 'track_trace_system',
            'small_or_craft_cultivation_license', 'microbusiness_license', 'license_cap', 'local_opt_out', 'delivery_allowed',
            'social_equity_program', 'direct_to_consumer_from_farm']
@@ -135,6 +135,9 @@ TEMPLATES = 'cannabis-compliance-templates.html'
 COMPARE = 'cannabis-compliance-compare.html'
 OHIO_PAGE = 'https://ohioweed.org/compliance.html'
 AOV_PAGE = 'ohio-anything-of-value-policy.html'
+PROCEDURES = 'cannabis-compliance-procedures.html'
+CORE = [('security', 'lock', 'Security'), ('inventory', 'box', 'Inventory'), ('track-trace', 'tag', 'Track and trace'),
+        ('advertising', 'chat', 'Advertising'), ('vendor-gifts', 'gift', 'Gifts and inducements')]
 ALLOWED_FILLS = {'business', 'owner', 'owner_title', 'license', 'address', 'state_name', 'regulator', 'track_system',
                  'effective', 'review_date', 'phone', 'email', 'retention', 'camera_days'}
 
@@ -388,7 +391,8 @@ def state_page(nat, d, states, hub):
     # policies
     body.append('<section id="policies" aria-labelledby="pol-h"><h2 id="pol-h">' + svg('doc', 26) + ' Written policies you need</h2>'
                 f'<p>These are the written plans and procedures {esc(name)}’s rules require (or that inspectors expect to see). '
-                f'<a href="{TEMPLATES}?state={code}">The free builder</a> turns each one into a ready-to-edit document for your business, with these requirements printed above it.</p>')
+                f'<a href="{TEMPLATES}?state={code}">The free builder</a> turns each one into a ready-to-edit document for your business, with these requirements printed above it. '
+                f'<a href="{PROCEDURES}#st-{code}">Compare the five core procedures with other states</a>.</p>')
     for pol in d['policies']:
         who = ', '.join(CAT_LABEL.get(c, c) for c in pol.get('applies_to', []))
         badge = '<span class="badge">Required</span>' if pol['required'] == 'required' else '<span class="badge exp">Expected</span>'
@@ -526,7 +530,9 @@ def hub_page(nat, states, hub):
             'in everyday words with yes and no answers.</p><a class="cta" href="#states">Pick your state</a></li>'
             f'<li><span class="mi">{svg("megaphone")}</span><h2>Change a rule that doesn’t work</h2><p>See how your state stacks up, what other states do differently, '
             'and write your lawmakers with changes that already work somewhere else.</p>'
-            f'<a class="cta" href="{COMPARE}">Compare the states</a></li></ul>', aov_callout(nat)]
+            f'<a class="cta" href="{COMPARE}">Compare the states</a></li></ul>',
+            f'<p class="req">{svg("lock", 20)} <strong>The five procedures inspectors ask for most</strong>, security, inventory, track and trace, advertising, and gifts, '
+            f'<a href="{PROCEDURES}">side by side for every state, with the exact rule</a>.</p>', aov_callout(nat)]
     body.append('<section id="states" aria-labelledby="st-h"><h2 id="st-h">' + svg('pin', 26) + ' Pick your state</h2>')
     for prog, label in groups:
         items = [d for d in states.values() if d['program'] == prog]
@@ -622,6 +628,65 @@ def compare_page(nat, states, hub):
     return nat.shell('Cannabis business rules compared, state by state', 'Cannabis license fees, taxes, license types and local rules for businesses, compared across '
                      f'{len(states)} state programs, with reform ideas other states already use.', ''.join(body), COMPARE, 'cannabis compliance comparison', css=CSS,
                      ld=[nat.breadcrumbs([('Home', ''), ('Cannabis business compliance', HUB)], COMPARE, 'Compare the states')])
+
+
+def procedures_page(nat, states, hub):
+    """The five procedures operators ask about most, every state side by side (owner direction, December 20, 2026)."""
+    esc = nat.esc
+    css = CSS + ('.ptbl td{vertical-align:top;font-size:.92rem}.ptbl .rq{font-weight:800;color:#2f6b28}.ptbl .ex{font-weight:800;color:#5a5a5a}'
+                 '.ptbl .no{color:#5a5a5a}.pst{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:10px 0;background:var(--card)}'
+                 '.pst h3{margin:.4em 0}.pst h4{margin:.8em 0 .2em}')
+    def cell(pols):
+        if not pols:
+            return '<td class="no">No written rule found</td>'
+        req = any(p['required'] == 'required' for p in pols)
+        cites = '; '.join(dict.fromkeys(p['citation'] for p in pols if p.get('citation')))
+        return (f'<td><span class="{"rq" if req else "ex"}">{"Required" if req else "Expected"}</span>'
+                + (f'<br>{esc(cites)}' if cites else '') + '</td>')
+    counts = {pid: sum(1 for d in states.values() if any(p['policy'] == pid for p in d['policies'])) for pid, _, _ in CORE}
+    body = [f'<p class="crumbs"><a href="index.html">Home</a> › <a href="{HUB}">Cannabis business compliance</a> › The five core procedures</p>',
+            '<h1>The five procedures inspectors ask for most, in every state</h1>',
+            nat.for_you('Security, inventory, track and trace, advertising, and gifts to other businesses or customers. For each state: whether its rules '
+                        'require a written procedure, the exact rule, what the procedure has to cover, and a free policy you can build for it.'),
+            '<p class="muted">Every line comes from the state’s own regulator, statute or administrative code, read on the date shown in each state’s sources. '
+            '“No written rule found” means we read the state’s rules and found none for that topic, not that anything goes.</p>', updated(nat, states),
+            '<ul class="paths3">' + ''.join(f'<li><span class="mi">{svg(icon)}</span><h2>{label}</h2><p>{counts[pid]} of {len(states)} programs have a rule on it.</p></li>'
+                                           for pid, icon, label in CORE) + '</ul>',
+            '<h2>' + svg('compare', 24) + ' Every state at a glance</h2>'
+            '<div class="tbl" tabindex="0" role="region" aria-label="Core procedures by state"><table class="ptbl" style="min-width:1100px"><thead><tr><th scope="col">State</th>'
+            + ''.join(f'<th scope="col">{label}</th>' for _, _, label in CORE) + '</tr></thead><tbody>']
+    for code, d in sorted(states.items(), key=lambda x: x[1]['name']):
+        body.append(f'<tr><th scope="row"><a href="#st-{code}">{esc(d["name"])}</a></th>'
+                    + ''.join(cell([p for p in d['policies'] if p['policy'] == pid]) for pid, _, _ in CORE) + '</tr>')
+    body.append('</tbody></table></div>')
+    body.append('<h2>' + svg('doc', 24) + ' What each state’s procedures must cover</h2>')
+    for code, d in sorted(states.items(), key=lambda x: x[1]['name']):
+        smap = {s['id']: s for s in d['sources']}
+        parts = []
+        for pid, icon, label in CORE:
+            pols = [p for p in d['policies'] if p['policy'] == pid]
+            if not pols:
+                continue
+            for p in pols:
+                who = ', '.join(CAT_LABEL.get(c, c) for c in p.get('applies_to', []))
+                items = ''.join(f'<li>{esc(i)}</li>' for i in p.get('must_include') or [])
+                links = ' · '.join(f'<a href="{esc(smap[s]["url"])}">{esc(smap[s]["title"])}</a>' for s in p['source_ids'] if s in smap)
+                parts.append(f'<h4>{svg(icon, 18)} {label}: {"required" if p["required"] == "required" else "expected"}</h4>'
+                             f'<p class="who">For: {esc(who)}' + (f' · Rule: {esc(p["citation"])}' if p.get('citation') else '') + '</p>'
+                             + (f'<ul>{items}</ul>' if items else '') + (f'<p class="muted">Source: {links}</p>' if links else ''))
+        missing = [label for pid, _, label in CORE if not any(p['policy'] == pid for p in d['policies'])]
+        body.append(f'<details class="pst" id="st-{code}"><summary><strong>{esc(d["name"])}</strong> · {esc(d["regulator"]["name"])}</summary>'
+                    + ''.join(parts)
+                    + (f'<p class="muted">No written rule found for: {esc(", ".join(missing))}.</p>' if missing else '')
+                    + f'<p><a class="cta gold" href="{TEMPLATES}?state={code}">{svg("doc")}Build {esc(d["name"])} policies free</a> '
+                    f'<a href="{state_page_name(nat, d["name"])}">All of {esc(d["name"])}’s rules</a></p></details>')
+    body.append(f'<p>Ohio operators: the anything-of-value policy is required from January 1, 2027. <a href="{AOV_PAGE}">Get the free Ohio policy and checklist</a>.</p>')
+    body.append(give_box(nat))
+    body.append(review_box(nat, hub, short=True))
+    return nat.shell('Cannabis security, inventory, track and trace, advertising and gift rules by state',
+                     f'The five cannabis compliance procedures inspectors ask for most, compared across {len(states)} state programs, with the exact rule, '
+                     'what each procedure must cover, and a free policy builder.', ''.join(body), PROCEDURES, 'cannabis compliance procedures by state', css=css,
+                     ld=[nat.breadcrumbs([('Home', ''), ('Cannabis business compliance', HUB)], PROCEDURES, 'The five core procedures')])
 
 
 def builder_data(states, hub):
@@ -784,7 +849,7 @@ def pages(nat):
     problems = [e for code in states for e in check_state(DATA / 'states' / f'{code}.json')]
     if problems:
         raise SystemExit('compliance data problems:\n' + '\n'.join(problems))
-    out = {HUB: hub_page(nat, states, hub), COMPARE: compare_page(nat, states, hub), TEMPLATES: templates_page(nat, states, hub), AOV_PAGE: aov_page(nat)}
+    out = {HUB: hub_page(nat, states, hub), COMPARE: compare_page(nat, states, hub), PROCEDURES: procedures_page(nat, states, hub), TEMPLATES: templates_page(nat, states, hub), AOV_PAGE: aov_page(nat)}
     for d in states.values():
         out[state_page_name(nat, d['name'])] = state_page(nat, d, states, hub)
     return out

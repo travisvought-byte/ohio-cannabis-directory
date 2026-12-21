@@ -2,7 +2,7 @@
   "state": "IL",
   "name": "Illinois",
   "program": "adult-use",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-21",
   "summary": "Illinois splits regulation: the Department of Agriculture licenses cultivation centers, craft growers, infusers and transporters, and the Department of Financial and Professional Regulation licenses dispensaries, under the Cannabis Regulation and Tax Act (410 ILCS 705). Licenses are capped and expensive to start ($5,000 to apply for a craft grower, $40,000 when awarded, half for social equity applicants), and buyers pay a 10% to 25% purchaser excise tax on top of a 7% cultivation tax and local taxes.",
   "regulator": {
     "name": "Illinois Department of Agriculture (cultivation, craft grow, infusing, transport) and Illinois Department of Financial and Professional Regulation (dispensaries)",
@@ -572,38 +572,47 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "distribution"
+        "distribution",
+        "retail"
       ],
-      "citation": "8 Ill. Adm. Code 1300.385",
+      "citation": "8 Ill. Adm. Code 1300.385 (craft growers); 68 Ill. Adm. Code 1291.300 (dispensaries); 410 ILCS 705/15-70(k), (m), (p)(11)",
       "must_include": [
-        "Facility security plan (updated by Application for Alteration before using motion cameras)",
-        "24/7 CCTV coverage list, including restricted and destruction areas",
-        "Continuous recording at entrances, exits, finished product storage and IT areas",
-        "90-day footage retention, on site or cloud",
-        "24/7 web portal access for the Department and police",
-        "Malfunction reporting to the agent-in-charge",
-        "Visitor ID, sign-in log, badge and escort; logs kept 5 years"
+        "Written facility security plan (craft growers update it by Application for Alteration before motion cameras)",
+        "24/7 recorded video kept at least 90 days; Department and State Police real-time web access",
+        "Dispensaries: cameras at each exterior door, limited access areas, parking lot plates and each POS; 8 fps minimum",
+        "Dispensaries: licensed alarm with perimeter, glass-break, panic and hold-up alarms; failure alerts within 5 minutes",
+        "Dispensaries: report outages to the Department immediately and file a report within 5 calendar days",
+        "Dispensaries: locked reinforced vault for cannabis and cash after hours, with daily electronic access log",
+        "Dispensaries: licensed private security contractor on site during all hours open; no operating if video is down",
+        "Visitor ID, sign-in log, badge and escort; logs kept 5 years (craft growers)"
       ],
       "source_ids": [
         "il-iac-1300-385",
-        "il-idoa-bulletin-2026"
+        "il-iac-1291-300",
+        "il-ilcs-15-70"
       ]
     },
     {
       "policy": "inventory",
       "required": "required",
       "applies_to": [
-        "cultivation"
+        "cultivation",
+        "retail"
       ],
-      "citation": "410 ILCS 705/30-30(a)",
+      "citation": "410 ILCS 705/30-30(a) (craft growers); 410 ILCS 705/15-70(e), 15-75 (dispensaries)",
       "must_include": [
-        "Cannabis plant monitoring system",
-        "Weekly physical inventory",
-        "Accurate recordkeeping",
-        "Data system entry before harvested cannabis is transported"
+        "Craft growers: plant monitoring system, weekly physical inventory, data entry before harvested cannabis is transported",
+        "Dispensaries: count and inspect every delivery before dispensing; match manifest, label and State system",
+        "Dispensaries: agent-in-charge reconciles State system, POS and physical stock every day",
+        "Adjustments need prior Department approval; keep documentation 2 years",
+        "Unexplained imbalance: notify the Department in writing if cause not found within 2 calendar days",
+        "Theft or suspected crime: notify the Department and State Police in writing within 24 hours",
+        "Keep records in a locked location for 5 years; annual CPA-reviewed compilation report within 60 days of year-end"
       ],
       "source_ids": [
-        "il-ilcs-30-30"
+        "il-ilcs-30-30",
+        "il-ilcs-15-70",
+        "il-ilcs-15-75"
       ]
     },
     {
@@ -645,18 +654,68 @@
     },
     {
       "policy": "advertising",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
         "all"
       ],
       "citation": "410 ILCS 705/55-20",
       "must_include": [
-        "Ad review against banned content (consumption, leaf images, health claims, cartoons)",
-        "1,000-foot placement check",
-        "No transit or public property ads",
-        "No giveaways or consumption contests"
+        "No false or misleading ads, no promoting overconsumption, no showing consumption",
+        "No health, medical or therapeutic claims and no cannabis leaf or bud images",
+        "No cartoons, toys, animals, children or candy-like imagery that appeals to people under 21",
+        "Ads are not allowed within 1,000 feet of schools, playgrounds, recreation centers, child care, public parks, libraries or non-21+ arcades",
+        "Ads are not allowed on or in public transit vehicles, shelters or publicly owned property",
+        "No giveaways of cannabis, consumption games or contests, or child-appealing promotions",
+        "Educational messages are exempt from the content and placement limits"
       ],
       "source_ids": [
+        "il-ilcs-55-20"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "410 ILCS 705/15-75(a)-(c), 15-70(p)(13); 410 ILCS 705/30-30(a)",
+      "must_include": [
+        "Metrc is the State's official seed-to-sale system since July 1, 2025 (replaced BioTrack)",
+        "Metrc RFID plant tags from immature plants to harvest; package tags on harvested, intermediate and infused products",
+        "All transfers in Metrc; labs report results in Metrc",
+        "Dispensaries record each sale in the State system when it happens",
+        "Daily records of beginning inventory, acquisitions, sales, disposals and ending inventory",
+        "Acquisition and disposal records with batch, supplier, transporter, agent IDs, reason and method",
+        "Real-time web-based POS the Department can access; no sales while the State system is down"
+      ],
+      "source_ids": [
+        "il-croo-seed-to-sale",
+        "il-ilcs-15-75",
+        "il-ilcs-15-70",
+        "il-ilcs-30-30"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
+      ],
+      "citation": "410 ILCS 705/15-70(p)(5)-(6), (q), (r); 410 ILCS 705/55-20(d)",
+      "must_include": [
+        "Dispensaries take no money, thing of value or credit from growers, infusers or transporters for shelf, display or website placement",
+        "Ordinary merchandising credit allowed for up to 30 days",
+        "Ban covers items passed through stockholders, officers, agents or related persons",
+        "No contract to stop selling other suppliers' products; such terms void the contract",
+        "No exclusive deals; no more than 40% of sale inventory from one supplier entity",
+        "Deal with every qualified supplier on the same terms",
+        "No giving away cannabis or cannabis products to promote sales"
+      ],
+      "source_ids": [
+        "il-ilcs-15-70",
         "il-ilcs-55-20"
       ]
     }
@@ -869,7 +928,7 @@
       "publisher": "Illinois General Assembly",
       "title": "410 ILCS 705/55-20, advertising and promotions",
       "url": "https://ilga.gov/legislation/ilcs/documents/041007050K55-20.htm",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "il-ilcs-55-25",
@@ -958,6 +1017,38 @@
       "title": "Ohio Revised Code chapter 3796 (section 3796.40, excise tax on adult-use marijuana, 10%)",
       "url": "https://codes.ohio.gov/ohio-revised-code/chapter-3796",
       "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "il-ilcs-15-70",
+      "kind": "statute",
+      "publisher": "Illinois General Assembly",
+      "title": "410 ILCS 705/15-70, operational requirements; prohibitions (dispensing organizations)",
+      "url": "https://ilga.gov/legislation/ilcs/documents/041007050K15-70.htm",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "il-ilcs-15-75",
+      "kind": "statute",
+      "publisher": "Illinois General Assembly",
+      "title": "410 ILCS 705/15-75, inventory control system (dispensing organizations)",
+      "url": "https://www.ilga.gov/legislation/ilcs/documents/041007050K15-75.htm",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "il-iac-1291-300",
+      "kind": "statute",
+      "publisher": "Illinois Joint Committee on Administrative Rules",
+      "title": "68 Ill. Adm. Code 1291.300, security requirements (dispensing organizations), added eff. Aug. 20, 2024",
+      "url": "https://ilga.gov/ftp/JCAR/AdminCode/068/068012910D03000R.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "il-croo-seed-to-sale",
+      "kind": "regulator",
+      "publisher": "Illinois Cannabis Regulation Oversight Officer",
+      "title": "Seed to Sale Tracking (Metrc transition)",
+      "url": "https://cannabis.illinois.gov/research-and-data/seed-to-sale-tracking.html",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -980,6 +1071,11 @@
       "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/041007050K30-5.htm",
       "on": "2026-12-18",
       "result": "Site client error (another copy was read)"
+    },
+    {
+      "url": "https://ilga.gov/legislation/ilcs/documents/041007050K15-75.htm",
+      "on": "2026-12-21",
+      "result": "client error; the www.ilga.gov copy was read instead"
     }
   ],
   "gaps": [
@@ -990,6 +1086,11 @@
     "Track and trace: the IDOA bulletin names Metrc for hemp input entries; the vendor for all plant tracking was not confirmed from a separate source.",
     "Legislator lookup page (ilga.gov/members/FindMyLegislator) failed to load; the URL comes from a search result. Committees that handle cannabis were not retrieved.",
     "Waste, testing failure and recall rules (8 Ill. Adm. Code 1300 subparts on testing and destruction) not read.",
-    "Craft grower renewal period (annual vs. biennial) not stated in the fee table; the IDOA bulletin calls it an annual renewal."
+    "Craft grower renewal period (annual vs. biennial) not stated in the fee table; the IDOA bulletin calls it an annual renewal.",
+    "Cultivation center (non-craft) security and inventory rules in 8 Ill. Adm. Code 1000 were not read; the cultivation items cite the craft grower statute and rule only.",
+    "8 Ill. Adm. Code 1300.385 and 410 ILCS 705/30-30 were not re-read today; their items are carried over from the Dec. 18 entries.",
+    "No specific deadline for entering cultivation events in Metrc was found beyond 'before transport' (craft growers) and 'at the time of sale' (dispensaries).",
+    "Dispensary-specific advertising rules in 68 Ill. Adm. Code 1291 were not read.",
+    "Whether a similar anything-of-value rule binds cultivation centers or craft growers directly (not just dispensaries receiving) was not established."
   ]
 }
