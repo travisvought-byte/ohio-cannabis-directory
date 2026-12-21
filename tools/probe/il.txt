@@ -1,5 +1,7 @@
-# il r2: identify the TLS issuer of the legislature hosts from Certificate Transparency (diagnosis only)
-#env HEAD=6000
-https://api.certspotter.com/v1/issuances?domain=www.ilga.gov&expand=dns_names&expand=issuer&expand=cert
-https://api.certspotter.com/v1/issuances?domain=www.cga.ct.gov&expand=dns_names&expand=issuer&expand=cert
-https://transparencyreport.google.com/transparencyreport/api/v3/httpsreport/ct/certsearch?include_subdomains=false&domain=www.ilga.gov
+# il r3: issuer of ilga.gov (wildcards/subdomains) and GoDaddy's official repository (diagnosis only)
+#env HEAD=4000
+#env HREF_RE=(?i)\.(crt|pem|cer|p7b|p7c)
+https://api.certspotter.com/v1/issuances?domain=ilga.gov&include_subdomains=true&match_wildcards=true&expand=dns_names&expand=issuer
+http://certificates.godaddy.com/repository/gd_tls_issuing_dv-r1v1.crt
+https://certificates.godaddy.com/repository/
+https://certs.godaddy.com/repository/
