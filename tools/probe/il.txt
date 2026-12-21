@@ -1,9 +1,8 @@
-# il r28: vote PDF format; vote-history folder listings; older-GA bill list
+# il r29: how the site selects an older General Assembly (cookie script)
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env HEAD=6000
-#env HREF_RE=(?i)pdf|BillStatus
-https://www.ilga.gov/Documents/legislation/votehistory/104/house/10400HB0022_04092025_023000T.pdf
-https://www.ilga.gov/Documents/legislation/votehistory/104/senate/10400HB0022_05292025_001000T.pdf
-https://www.ilga.gov/Documents/legislation/votehistory/104/house/
-https://www.ilga.gov/Documents/legislation/votehistory/101/house/
-https://www.ilga.gov/Legislation/RegularSession/HB?num1=1401&num2=1500&DocTypeID=HB&GaId=15&SessionId=108
+#env GREP=(?i)gaid|GAId|location\.href
+#env GREPB=600
+#env GREPN=900
+#env GREPMAX=4
+https://www.ilga.gov/ga
+https://cdn.ilga.gov/assets/js/gacookie.js
