@@ -1,9 +1,8 @@
-# il r23: bill list pages (do they print short descriptions?) - look for cannabis bills
+# il r24: GA ids from /ga; vote history of 104th SB 42 (cannabis in vehicle)
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env GREP=(?i)cannabis|marijuana
-#env GREPB=700
-#env GREPN=300
-#env GREPMAX=4
-https://www.ilga.gov/Legislation/RegularSession/SB?num1=0001&num2=0100&DocTypeID=SB&GaId=18&SessionId=114
-https://www.ilga.gov/Legislation/RegularSession/HB?num1=0001&num2=0100&DocTypeID=HB&GaId=18&SessionId=114
-https://www.ilga.gov/Legislation/RegularSession/HB?num1=1401&num2=1500&DocTypeID=HB&GaId=18&SessionId=114
+#env GREP=(?i)(100|101|102|103|104)(th|st|nd|rd) General Assembly|GaId=|\.pdf|VoteHistory/|Votes?</
+#env GREPB=200
+#env GREPN=500
+#env GREPMAX=14
+https://www.ilga.gov/ga
+https://www.ilga.gov/Legislation/BillStatus/VoteHistory?GAID=18&DocNum=42&DocTypeID=SB&LegId=157147&SessionID=114
