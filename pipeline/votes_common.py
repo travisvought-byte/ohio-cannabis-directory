@@ -47,6 +47,13 @@ def is_passage(motion):
     return bool(PASSAGE.search(m)) and not NOT_PASSAGE.search(m)
 
 
+def robots_lines(text):
+    """robots.txt lines for urllib.robotparser without blank lines: the parser ends a group at a blank line, so a file
+    that writes "User-agent: *", a blank line, then "Disallow: /" would otherwise read as allowing everything (seen on
+    the Oklahoma Legislature's hosts, Dec 21, 2026). A new User-agent line after rules still starts a new group."""
+    return [ln for ln in text.splitlines() if ln.strip()]
+
+
 class Fetcher:
     """Polite GET/POST with robots.txt checks, a delay per host and a retrieval log. A refused or failed request is
     logged as an attempt, never as a review."""
@@ -62,7 +69,7 @@ class Fetcher:
             rp = urllib.robotparser.RobotFileParser()
             try:
                 with urllib.request.urlopen(urllib.request.Request(base + '/robots.txt', headers={'User-Agent': UA}), timeout=30) as r:
-                    rp.parse(r.read().decode('utf-8', 'replace').splitlines())
+                    rp.parse(robots_lines(r.read().decode('utf-8', 'replace')))
                 crawl = rp.crawl_delay(UA)
             except urllib.error.HTTPError as e:
                 rp.parse([] if e.code in (404, 410) else ['User-agent: *', 'Disallow: /'])
@@ -70,7 +77,7 @@ class Fetcher:
             except Exception:  # noqa: BLE001  (robots.txt unreachable: try once more, then stay off the host)
                 try:
                     with urllib.request.urlopen(urllib.request.Request(base + '/robots.txt', headers={'User-Agent': UA}), timeout=60) as r:
-                        rp.parse(r.read().decode('utf-8', 'replace').splitlines())
+                        rp.parse(robots_lines(r.read().decode('utf-8', 'replace')))
                     crawl = rp.crawl_delay(UA)
                 except urllib.error.HTTPError as e:
                     rp.parse([] if e.code in (404, 410) else ['User-agent: *', 'Disallow: /'])

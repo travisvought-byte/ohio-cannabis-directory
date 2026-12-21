@@ -1,0 +1,106 @@
+# robots.txt for www.oklegislature.gov
+# Tailored based on observed real-world crawler traffic.
+# NOTE: robots.txt is voluntary and does NOT block malicious bots.
+
+#############################################
+# GLOBAL RULES FOR ALL BOTS
+#############################################
+
+User-agent: *
+
+Disallow: /cgi-bin/
+Disallow: /WebApplication2/
+Disallow: /WebApplication21/
+Disallow: /
+
+# Prevent indexing of PDF directories to reduce load
+Disallow: /cf_pdf/
+Disallow: /cf_pdf/*
+Disallow: /*.pdf$
+
+# Prevent indexing of support and legacy CF directories
+Disallow: /CF/
+Disallow: /CF/*
+
+# Restrict load-heavy areas
+Disallow: /search/
+Disallow: /user/
+Disallow: /admin/
+Disallow: /login/
+
+# Allow static assets for proper site rendering
+Allow: /sites/default/files/*.css
+Allow: /sites/default/files/*.js
+Allow: /sites/default/files/*.png
+Allow: /sites/default/files/*.jpg
+Allow: /sites/default/files/*.gif
+
+
+#############################################
+# SPECIFIC LEGITIMATE BOTS
+#############################################
+
+# Google
+User-agent: Googlebot
+Allow: /
+Disallow: /cf_pdf/
+Disallow: /*.pdf$
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Disallow: /cf_pdf/
+Disallow: /*.pdf$
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /cf_pdf/
+Disallow: /*.pdf$
+
+
+#############################################
+# FACEBOOK LINK PREVIEW BOT
+#############################################
+
+# facebookexternalhit hammers PDFs aggressively.
+User-agent: facebookexternalhit/1.1
+Allow: /
+Disallow: /cf_pdf/
+Disallow: /*.pdf$
+
+# Facebook crawler (general)
+User-agent: Facebot
+Allow: /
+Disallow: /cf_pdf/
+Disallow: /*.pdf$
+
+
+#############################################
+# DISALLOW AGGRESSIVE SCRAPERS & AI CRAWLERS
+#############################################
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+
+#############################################
+# SITEMAP
+#############################################
+
+Sitemap: https://www.oklegislature.gov/sitemap.xml
