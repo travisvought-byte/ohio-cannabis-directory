@@ -1,8 +1,10 @@
 #env CAFILE=tools/probe/il-sectigo-ov-r40.pem
-#env GREP=PreviousGA
-#env GREPMAX=10
-#env GREPB=600
-#env GREPN=900
-# il2 r3
-https://www.ilga.gov/ga
+#env COOKIE=ILGA.Web.GAId=17; ILGA.Web.GANum=103; ILGA.Web.GALabel=103rd%20General%20Assembly%20(2023-2024)
+#env GREP=General Assembly \(\d{4}-\d{4}\)</h|BillStatus\?DocNum=\d+&amp;GAID=\d+
+#env GREPMAX=3
+#env GREPB=40
+#env GREPN=200
+# il2 r4
+https://www.ilga.gov/
 https://www.ilga.gov/Legislation
+https://www.ilga.gov/Legislation/RegularSession/SB?num1=1&num2=100&DocTypeID=SB&GaId=17&SessionId=112

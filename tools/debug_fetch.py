@@ -38,7 +38,7 @@ for line in open(URLS):
             print('FAILED', e)
         continue
     try:
-        raw = f.get(url, data=data, headers=hdr or ({'Content-Type': 'application/json; charset=utf-8'} if data else None))
+        raw = f.get(url, data=data, headers={**(hdr or ({'Content-Type': 'application/json; charset=utf-8'} if data else {})), **({'Cookie': os.environ['COOKIE']} if os.environ.get('COOKIE') else {})} or None)
     except Exception as e:  # noqa: BLE001
         print('FAILED', e); continue
     if raw[:4] == b'%PDF':
