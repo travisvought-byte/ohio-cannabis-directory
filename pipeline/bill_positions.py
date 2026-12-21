@@ -237,9 +237,14 @@ TX_POS = {'FOR:': 'Support', 'AGAINST:': 'Oppose', 'ON:': 'On (neither for nor a
 def tx_session(name):
     """'89th Legislature Regular Session' -> '89R'; '89th Legislature 2nd Special Session' -> '892'."""
     m = re.search(r'(\d+)(?:st|nd|rd|th)? Legislature(?: (\d)\w* (?:Called|Special))?', name or '')
-    if not m:
+    if m:
+        return m.group(1) + (m.group(2) or 'R')
+    # the Legislature's own journal sessions (pipeline/tx_votes.py): '2025 Regular Session', '2025 2nd Called Session';
+    # the 89th Legislature met in 2025, and a Legislature sits every odd year
+    m = re.match(r'(\d{4}) (?:Regular|(\d)\w* Called) Session', name or '')
+    if not m or int(m.group(1)) % 2 == 0:
         return None
-    return m.group(1) + (m.group(2) or 'R')
+    return str(89 + (int(m.group(1)) - 2025) // 2) + (m.group(2) or 'R')
 
 
 def html_text(page):

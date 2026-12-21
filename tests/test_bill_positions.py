@@ -132,5 +132,13 @@ class Pages(unittest.TestCase):
         self.assertIn('colorado-cannabis-positions.html', link)
 
 
+class TestTexasSessionNames(unittest.TestCase):
+    def test_journal_session_names(self):
+        self.assertEqual(bp.tx_session('2025 Regular Session'), '89R')
+        self.assertEqual(bp.tx_session('2025 2nd Called Session'), '892')
+        self.assertEqual(bp.tx_session('2019 Regular Session'), '86R')
+        self.assertIsNone(bp.tx_session('2024 Regular Session'))
+
+
 if __name__ == '__main__':
     unittest.main()
