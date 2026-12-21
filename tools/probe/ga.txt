@@ -1,8 +1,15 @@
-# ga r3
-#env RAW=wsdl|xsd
-#env RAWAT=<wsdl:service
-#env RAWN=4000
-http://webservices.legis.ga.gov/GGAServices/Votes/Service.svc?wsdl
-http://webservices.legis.ga.gov/GGAServices/Legislation/Service.svc?wsdl
-http://webservices.legis.ga.gov/GGAServices/Session/Service.svc?wsdl
-http://webservices.legis.ga.gov/GGAServices/Members/Service.svc?wsdl
+# ga r4
+#env HEAD=1200
+#env RAW=xsd
+#env RAWAT=GetVotes
+#env RAWN=5000
+http://webservices.legis.ga.gov/GGAServices/Votes/Service.svc?xsd=xsd0
+http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/GetSessionsJson
+http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/rest/GetSessionsJson
+http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/json/GetSessionsJson
+http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/rest/help
+http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/json/help
+http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/api/help
+http://webservices.legis.ga.gov/GGAServices/Session/Service.svc/help
+http://webservices.legis.ga.gov/GGAServices/help
+http://webservices.legis.ga.gov/

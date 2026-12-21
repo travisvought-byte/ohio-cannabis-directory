@@ -1,7 +1,13 @@
-# wy r3
-#env GREP=(?i)marijuana|cannabis|hemp|\bTHC|cannabinoid
-#env GREPMAX=30
-#env GREPB=600
-#env GREPN=300
-https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202025&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
-https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202019&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
+# wy r4
+#env GREP="billNum": "[A-Z]+\d+",\s+"shortTitle": "[^"]*(?i:marijuana|cannabis|hemp|\bTHC|cannabi|tetrahydro)[^"]*"
+#env GREPMAX=40
+#env GREPB=0
+#env GREPN=900
+https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202017&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
+https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202018&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
+https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202020&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
+https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202021&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
+https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202022&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
+https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202023&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
+https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202024&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
+https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202026&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
