@@ -1385,6 +1385,11 @@
       "url": "https://www.srca.nm.gov/parts/title16/16.008.0002.html",
       "on": "2026-12-21",
       "result": "direct HTTPS from this sandbox refused by network policy (proxy 403); page read through the web-fetch tool instead, which reported a stored copy with no retrieval timestamp"
+    },
+    {
+      "url": "https://www.srca.nm.gov/parts/title16/16.008.0002.html",
+      "on": "2026-12-21",
+      "result": "Read in two passes (0-100,000 and 100,000-120,000 characters); page text reported as 120,000 characters, so any text past that point was not read."
     }
   ],
   "gaps": [
@@ -1402,6 +1407,123 @@
     "16.8.3 NMAC has no rule on giveaways, coupons, discounts, events or ad record retention as read.",
     "Medical purchase limits are set by Department of Health medical cannabis rules (16.8.2.40(H)(2)); not read",
     "No rule requires logging ID checks or written refusal criteria",
-    "Tamper-evident packaging is not addressed in 16.8.3"
-  ]
+    "Tamper-evident packaging is not addressed in 16.8.3",
+    "No general business-record retention period was found in 16.8.2 NMAC as read; retention key left out. Sales records must be kept (16.8.2.20(F)) but no period is stated.",
+    "No deadline was found for reporting diversion, adverse events, failed tests or manager changes.",
+    "Manufacturer training-record retention reads two years in the later part of the page (16.8.2.33(D)) versus five years for producers (16.8.2.26(B)); both as read, not reconciled."
+  ],
+  "operating_rules": {
+    "camera_days": {
+      "value": "30 days (12 months for recordings of theft or security incidents)",
+      "citation": "16.8.2.10(F)(3) NMAC",
+      "source_ids": [
+        "nm-nmac-16-8-2"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "security",
+          "inventory"
+        ],
+        "text": "Give the Division written notice of any theft, attempted theft, break-in or security incident no later than 24 hours after you first become aware of it.",
+        "citation": "16.8.2.8(M) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Report a video surveillance system failure to the Division immediately. If the alarm system fails for more than eight hours, notify the Division within 48 hours of discovering the failure.",
+        "citation": "16.8.2.10(B), (G) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Keep alarm maintenance, inspection and upgrade records for at least 12 months, and limited-access area logs for at least 90 days (12 months if a theft or security incident occurs).",
+        "citation": "16.8.2.10(C), (J)(3) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Notify the Division of any recall within 24 hours of starting the recall.",
+        "citation": "16.8.2.11(D) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "record-retention"
+        ],
+        "text": "Keep the electronic waste record for at least two years after disposal, and video of waste destruction for at least 120 days. Report wastage to the Division within five business days.",
+        "citation": "16.8.2.15(D), (E) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Keep a copy of all current and prior operating policies and procedures at each licensed premises. Changes to standard operating procedures do not need Division notice, but changes to controlling persons and other amended-license items need Division approval before you make them.",
+        "citation": "16.8.2.23(A)(5), (B) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Producers must keep standard policies and procedures on the licensed premises and a training record for each employee (topics, presenters, date, time, place, employee signatures). Keep training records five years for current employees and at least six months after an employee leaves.",
+        "citation": "16.8.2.26(A), (B) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Manufacturers must train personnel within 30 days of the start of employment, give all personnel annual refresher training, and keep employee-signed statements that they received and understood the policies and procedures.",
+        "citation": "16.8.2.33(A), (B)(1), (C)(1) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Tell the Division in writing within 10 days of any change to your mailing or email address, within seven days of any change in disqualifying facts, and at least 30 days before closing.",
+        "citation": "16.8.2.8(S), (V); 16.8.2.9(E) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "transport"
+        ],
+        "text": "The licensee is held responsible for any violation of the security system rules, and the transporting licensee is responsible for any discrepancy between the manifest and the product.",
+        "citation": "16.8.2.10(H)(5); 16.8.2.13(F) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      }
+    ]
+  }
 }

@@ -1589,6 +1589,31 @@
       "url": "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R66-2-16",
       "on": "2026-12-21",
       "result": "rate limited (fetch service cap), two tries"
+    },
+    {
+      "url": "https://le.utah.gov/xcode/Title59/Chapter12/59-12-S104.10.html",
+      "on": "2026-12-21",
+      "result": "WebFetch got only the page shell (section text loads by script); cloud browser got 'The requested URL was rejected' from the site. Not read."
+    },
+    {
+      "url": "https://adrules.utah.gov/public/rule/R66-1/Current%20Rules",
+      "on": "2026-12-21",
+      "result": "robots.txt could not be read; not fetched"
+    },
+    {
+      "url": "https://adminrules.utah.gov/public/rule/R66-1/Current%20Rules?searchText=bee",
+      "on": "2026-12-21",
+      "result": "failed at site (client error); nothing retrieved (link taken from UDAF's Legislative Rules page)"
+    },
+    {
+      "url": "https://adminrules.utah.gov/Rule/2803",
+      "on": "2026-12-21",
+      "result": "Read R66-1 (cultivation facilities)."
+    },
+    {
+      "url": "https://adminrules.utah.gov/Rule/2804",
+      "on": "2026-12-21",
+      "result": "Read R66-5 (medical cannabis pharmacies)."
     }
   ],
   "gaps": [
@@ -1608,6 +1633,98 @@
     "Processing-facility transport rule R66-2-16 not read (rate limited); processor vehicle and incident rules not confirmed",
     "The exact legal dosage limit amounts in § 26B-4-201 (current version) were not re-read today; the 2023 Part 2 text showed a 30-day supply capped at 113 g flower or 20 g THC, so those figures are left out",
     "Purchase limit in § 4-41a-1102(2) not read",
-    "Existing recall, waste and employee-training entries were not re-checked this round"
-  ]
+    "Existing recall, waste and employee-training entries were not re-checked this round",
+    "General record retention is not stated as a direct rule: R66-1-14(2)(b) (cultivation, two years) and R66-5-16(2)(b) (pharmacies, five years) list failing to keep records for those periods as violations. The underlying requirement is likely in Utah Code Title 4, Chapter 41a or 26B-4, not read today; retention key left out.",
+    "No video retention period appears in R66-1 or R66-5; it may be in the statute, not read today; camera_days left out.",
+    "Processor (R66-2) and other rules not read today."
+  ],
+  "operating_rules": {
+    "points": [
+      {
+        "policies": [
+          "security",
+          "inventory"
+        ],
+        "text": "Pharmacies must immediately report any actual or suspected criminal activity to the Department and local law enforcement.",
+        "citation": "Utah Admin. Code R66-5-4(10)",
+        "source_ids": [
+          "ut-r66-5"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "transport"
+        ],
+        "text": "Cultivation facilities must notify the Department within one week of receipt of any disparity in the quantity of cannabis received; pharmacies must notify the Department within one working day if the quantity received is more than 10% off.",
+        "citation": "Utah Admin. Code R66-1-7(5)(b); R66-5-6(4)(b)",
+        "source_ids": [
+          "ut-r66-1"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Keep a written recall plan with a named recall coordinator, procedures to isolate, retrieve and destroy recalled product, and a communication plan. Notify the Department before starting a voluntary recall; a pharmacy that starts a recall notifies the Department immediately.",
+        "citation": "Utah Admin. Code R66-1-10(2), (6); R66-5-8(2), (5)",
+        "source_ids": [
+          "ut-r66-1"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Pharmacies must notify the Department within 24 hours of becoming aware of a product complaint.",
+        "citation": "Utah Admin. Code R66-5-8(2)(c)",
+        "source_ids": [
+          "ut-r66-5"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Cultivation facilities must file a notice on the Department's form before changing ownership, name, location, facility modifications or square footage or acreage, and may not make the change without Department approval.",
+        "citation": "Utah Admin. Code R66-1-12(1), (2)",
+        "source_ids": [
+          "ut-r66-1"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "recall"
+        ],
+        "text": "Keep a written plan for the possible destruction of cannabis due to contamination, and a waste disposal plan in the operating plan that follows Utah Code 4-41a-1101.",
+        "citation": "Utah Admin. Code R66-1-4(3), (4); R66-5-4(6), (7)",
+        "source_ids": [
+          "ut-r66-1"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "all"
+        ],
+        "text": "The licensee is responsible for making sure each agent has received the task-specific training described in the operating plan filed with the Department, and each agent must carry a Department-issued badge on the premises and during transport.",
+        "citation": "Utah Admin. Code R66-1-8(1), (2); R66-5-15(2), (3)",
+        "source_ids": [
+          "ut-r66-1"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "record-retention"
+        ],
+        "text": "Visitors must be escorted by an agent, and the visitor log must be kept for at least one year.",
+        "citation": "Utah Admin. Code R66-1-6(3), (5); R66-5-5(6)",
+        "source_ids": [
+          "ut-r66-1"
+        ]
+      }
+    ]
+  }
 }

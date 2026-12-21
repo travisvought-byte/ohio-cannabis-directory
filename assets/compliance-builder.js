@@ -106,8 +106,8 @@
     var html = '<h1>' + v.business + '</h1><p><strong>Policies and procedures manual</strong><br>' + esc(t.name) + ' · ' + v.state_name +
       ' · License ' + v.license + '<br>' + v.address + '<br>Effective ' + v.effective + ' · Next review ' + v.review_date +
       '<br>Compliance contact: ' + v.owner + ', ' + v.owner_title + ' · ' + v.phone + ' · ' + v.email + '</p>' +
-      '<p><em>Built ' + today + ' with the free builder at the-reefer.com/cannabis-compliance-templates.html. These are starting points to tailor to your business. ' +
-      'They are not legal advice. Check ' + v.regulator + '’s current rules, and follow the stricter rule where this manual and the law differ.</em></p>' +
+      '<p><em>Built ' + today + ' with the free builder at the-reefer.com/cannabis-compliance-templates.html. Each policy is ready to adopt: fill the blanks, sign the adoption record and train your staff. ' +
+      'Not legal advice. Where this manual and ' + v.regulator + '’s current rules differ, follow the rule and update the manual at the next review.</em></p>' +
       '<h2 style="break-before:auto">Contents</h2><ol>' + pols.map(function (p) { return '<li>' + esc(p.name) + '</li>'; }).join('') + '</ol>';
     pols.forEach(function (p, i) {
       html += '<h2>' + (i + 1) + '. ' + esc(p.name) + '</h2><p><strong>' + fill(p.summary, v) + '</strong></p>' +

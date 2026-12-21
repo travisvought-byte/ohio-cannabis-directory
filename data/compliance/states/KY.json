@@ -1351,7 +1351,23 @@
       "retrieved_on": "2026-12-21"
     }
   ],
-  "attempts": [],
+  "attempts": [
+    {
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/020/",
+      "on": "2026-12-21",
+      "result": "Read in full (two passes). WebFetch served a stored copy of this page (stored copy date shown in the tool note); read on 2026-12-21"
+    },
+    {
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/030/",
+      "on": "2026-12-21",
+      "result": "Read characters 0-100,000 of 106,482; Section 7 read. WebFetch served a stored copy of this page (stored copy date shown in the tool note); read on 2026-12-21"
+    },
+    {
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/070/",
+      "on": "2026-12-21",
+      "result": "Read characters 0-100,000 of 104,641. WebFetch served a stored copy of this page (stored copy date shown in the tool note); read on 2026-12-21"
+    }
+  ],
   "gaps": [
     "A separate application fee (apart from the nonrefundable initial license fee) was not found in the text read; application_fee left null.",
     "Sales tax treatment of medical cannabis was not confirmed from a Department of Revenue source; other_cannabis_taxes left null.",
@@ -1365,6 +1381,112 @@
     "No anything-of-value or inducement rule between licensees (for example, cultivators paying dispensaries) found in 915 KAR 1:070 or 1:090 as read.",
     "A newer version of 915 KAR 1:030 appears on the LRC site (document 15266); whether it changed the cultivator inventory or security rules was not checked. The inventory entry keeps the existing 1:030 Sec. 9 citation without re-reading it.",
     "No ad pre-approval requirement found; 915 KAR 1:090 has none as read.",
-    "Existing waste, recall, transport, employee-training and sales-id entries were not re-read this round (time); their citations stand as in the state file"
-  ]
+    "Existing waste, recall, transport, employee-training and sales-id entries were not re-read this round (time); their citations stand as in the state file",
+    "No single general business-records retention period found in 915 KAR 1:020; the 5-year value is from the specific record types listed (training, background checks, employment, visitor logs, security records). Transaction receipts are 2 years.",
+    "915 KAR 1:020 Sec. 8(1) sets no deadline for submitting an ownership-change request.",
+    "The state file's 8-hour theft/diversion lead was not found in 1:020, 1:030 or 1:070 as read; the 24-hour rule in 1:020 Sec. 5(2) is used."
+  ],
+  "operating_rules": {
+    "retention": {
+      "value": "5 years",
+      "citation": "915 KAR 1:020, Sec. 5(4)(d) (training records); 915 KAR 1:070, Sec. 1(3)(a), 9(2), 10(3)(a), 11(2)(c) (background checks, employment records after last day worked, visitor logs, security system records); 915 KAR 1:030, Sec. 7(2)(c)",
+      "source_ids": [
+        "ky-1-070"
+      ]
+    },
+    "camera_days": {
+      "value": "60 days",
+      "citation": "915 KAR 1:030, Sec. 7(1)(b)(6) (cultivators); 915 KAR 1:070, Sec. 11(1)(b)(6) (dispensaries)",
+      "source_ids": [
+        "ky-1-070"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Keep written standard operating procedures covering security, recordkeeping, staff qualifications, supervision and training, quality assurance, adverse event reporting and recall, waste and sanitation, transport, inventory, cash management and anti-fraud, odor control, diversion prevention, and incident reporting to the cabinet.",
+        "citation": "915 KAR 1:020, Sec. 4(1)(f)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "all"
+        ],
+        "text": "Train principals, agents, employees and volunteers on the SOPs within 30 days of starting and once every calendar year after that; keep training participation records for 5 years.",
+        "citation": "915 KAR 1:020, Sec. 5(4)(c)-(d)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "Notify the cabinet within 24 hours of discovering or learning of diversion, theft or loss of any medicinal cannabis or product.",
+        "citation": "915 KAR 1:020, Sec. 5(2)(b)(2), (2)(c)(2)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "If an alarm or camera malfunction is expected to last more than 8 hours, notify the cabinet immediately by email to kymedcanreporting@ky.gov; the system must alert the designated security person within 5 minutes of a failure.",
+        "citation": "915 KAR 1:030, Sec. 7(1)(a)(4), 7(2)(d); 915 KAR 1:070, Sec. 11(1)(a)(4), 11(2)(d)",
+        "source_ids": [
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "When told of a pending investigation, keep an unaltered copy of the relevant video for 2 years or until the investigation closes, whichever is later; keep security system inspection, service and upgrade records at the facility for 5 years.",
+        "citation": "915 KAR 1:030, Sec. 7(2)(c), 7(3)(c); 915 KAR 1:070, Sec. 11(3)(c)",
+        "source_ids": [
+          "ky-1-030"
+        ]
+      },
+      {
+        "policies": [
+          "recall",
+          "quality-testing"
+        ],
+        "text": "Dispensaries notify the cabinet immediately of a quality defect or adverse-event complaint, with a written report within 24 hours if no further action is needed; notify the cabinet when a voluntary recall begins, and immediately by phone and email for a mandatory recall.",
+        "citation": "915 KAR 1:070, Sec. 16(1)-(3)",
+        "source_ids": [
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Notify the cabinet in writing of any change in facts in the license application; get written approval before a change in ownership; email the cabinet at least 15 calendar days before operating at a new location and at least 30 calendar days before a planned closure.",
+        "citation": "915 KAR 1:020, Sec. 5(2)(a), 7(1), 8(1), 9(4)(c)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "record-retention"
+        ],
+        "text": "Dispensaries keep transaction receipts at least 2 years and visitor logs 5 years.",
+        "citation": "915 KAR 1:070, Sec. 2(5), 10(3)(a)",
+        "source_ids": [
+          "ky-1-070"
+        ]
+      }
+    ]
+  }
 }

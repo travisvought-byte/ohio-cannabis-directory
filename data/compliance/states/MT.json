@@ -1175,6 +1175,14 @@
       "title": "Mont. Code Ann. § 16-12-215, Warning labels and point-of-sale poster",
       "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0150/0160-0120-0020-0150.html",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mt-dor-civil-penalties",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue, Cannabis Control Division",
+      "title": "Civil Penalties (cannabis violation and penalty schedule)",
+      "url": "https://revenuefiles.mt.gov/cannabis/civil-penalties",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -1197,6 +1205,36 @@
       "url": "https://revenue.mt.gov/news/rules-hearing/MAR-Notice-2026-155-1",
       "on": "2026-12-21",
       "result": "Opened; 2026 proposal amends ARM 42.39.102 and 42.39.105 only (day-to-day operational control). None of the cited MT sources are affected."
+    },
+    {
+      "url": "https://rules.mt.gov/",
+      "on": "2026-12-21",
+      "result": "curl refused by proxy (403, host not allowed)"
+    },
+    {
+      "url": "https://revenuefiles.mt.gov/cannabis/civil-penalties",
+      "on": "2026-12-21",
+      "result": "Read. No page date shown."
+    },
+    {
+      "url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/general-license-information",
+      "on": "2026-12-21",
+      "result": "Fetch failed (server error)."
+    },
+    {
+      "url": "https://mtrevenue.gov/?p=68902",
+      "on": "2026-12-21",
+      "result": "'Video Surveillance' page redirected to the department home page; not read."
+    },
+    {
+      "url": "https://rules.mt.gov/policy-library-documents/application/pdf/c6afdc947a27d004a801877c1d81986e8b8faa49cef847802dcd023688b595ed",
+      "on": "2026-12-21",
+      "result": "Read: MAR notice of August 23, 2024 amending testing rules 42.39.601-614 only; nothing on security or records."
+    },
+    {
+      "url": "https://revenuefiles.mt.gov/files/Posts/rules-hearings/MAR-No-2026-445-1.pdf",
+      "on": "2026-12-21",
+      "result": "Read: April 24, 2026 notice proposing to amend ARM 42.39.203 only; no retention or reporting deadlines."
     }
   ],
   "gaps": [
@@ -1216,6 +1254,87 @@
     "Per-purchase limits for adult-use consumers and base monthly cardholder limits (Mont. Code Ann. § 16-12-515 and related) not read; only equivalencies and the 8 oz petition cap in ARM 42.39.118.",
     "ARM 42.39.310 sets no witness requirement.",
     "Training hours for the two required worker courses are not stated by the statute or the department page.",
-    "Product-specific label rules (ARM 42.39.315-.318, .322) and package approval (42.39.320) not read today."
-  ]
+    "Product-specific label rules (ARM 42.39.315-.318, .322) and package approval (42.39.320) not read today.",
+    "Video retention (state file lead: 60 days, ARM 42.39.121) and general record retention could not be confirmed in an official copy of ARM chapter 42.39 today; the official ARM site (rules.mt.gov) did not yield the rule text and Cornell LII is a lead only. Both keys left out.",
+    "Theft must be reported 'immediately' per the penalty schedule; no hour count was confirmed. Accident reporting time (state file lead: 24 hours) not confirmed.",
+    "Employee training and worker-permit rules (MCA 16-12-226, ARM 42.39.115) not re-read today."
+  ],
+  "operating_rules": {
+    "points": [
+      {
+        "policies": [
+          "security",
+          "inventory"
+        ],
+        "text": "Report theft to the Department of Revenue immediately and record any theft or loss of marijuana in Metrc.",
+        "citation": "ARM 42.39.311(6); ARM 42.39.203(10)(e) (as listed in the department's civil penalty schedule)",
+        "source_ids": [
+          "mt-dor-civil-penalties"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Give the department 72 hours' notice before disposing of waste, and keep complete and accurate waste records.",
+        "citation": "ARM 42.39.310(8)-(9) (as listed in the department's civil penalty schedule)",
+        "source_ids": [
+          "mt-dor-civil-penalties"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Report transport accidents and any manifest or delivery discrepancy to the department.",
+        "citation": "ARM 42.39.413(9), (13) (as listed in the department's civil penalty schedule)",
+        "source_ids": [
+          "mt-dor-civil-penalties"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Provide video monitoring footage to the department on request; video equipment must meet ARM 42.39.121(4)-(5).",
+        "citation": "ARM 42.39.121(4)-(6) (as listed in the department's civil penalty schedule)",
+        "source_ids": [
+          "mt-dor-civil-penalties"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace",
+          "sales-id"
+        ],
+        "text": "Record all seed-to-sale activity in Metrc, reconcile inventory at the close of business each day, record harvest wet weight immediately and record sales in real time.",
+        "citation": "ARM 42.39.202(6); 42.39.203(8), (10)(a), (10)(d); 42.39.409(10) (as listed in the department's civil penalty schedule)",
+        "source_ids": [
+          "mt-dor-civil-penalties"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Keep agricultural chemical information on site and log every agricultural chemical in Metrc.",
+        "citation": "ARM 42.39.405(10)-(11) (as listed in the department's civil penalty schedule)",
+        "source_ids": [
+          "mt-dor-civil-penalties"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "record-retention"
+        ],
+        "text": "Keep records of transactions with customers.",
+        "citation": "MCA 16-12-210(3) (as listed in the department's civil penalty schedule)",
+        "source_ids": [
+          "mt-dor-civil-penalties"
+        ]
+      }
+    ]
+  }
 }

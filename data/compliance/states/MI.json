@@ -1607,6 +1607,14 @@
       "title": "Mich. Admin. Code R 420.1, definitions (official compilation, Marihuana Rules R 420.1 to R 420.1004)",
       "url": "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20420.1%20to%20R%20420.1004.pdf&ReturnHTML=True",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mi-jcar-ops-22-09",
+      "kind": "statute",
+      "publisher": "Michigan Legislature, Joint Committee on Administrative Rules",
+      "title": "Marihuana Operations, R 420.201 to R 420.214c, final rule (strike-bold version), rule set 22-09",
+      "url": "https://www.legislature.mi.gov/Publications/JCAR/JCAR%20Files/Rules%20before%20JCAR/Past%20Rules%20Before%20JCAR/22-09%20Marihuana%20Operations/FinalRule_StrikeBold_Version.htm",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -1624,6 +1632,26 @@
       "url": "https://ars.apps.lara.state.mi.us/AdminCode/DeptBureauAdminCode?Department=Licensing%20and%20Regulatory%20Affairs&Bureau=Cannabis%20Regulatory%20Agency",
       "on": "2026-12-21",
       "result": "curl refused by this session's network (403); opened fine in the cloud browser"
+    },
+    {
+      "url": "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20420.1%20to%20R%20420.1004.pdf&ReturnHTML=True",
+      "on": "2026-12-21",
+      "result": "WebFetch stops at 120,000 characters (ends in R 420.103(3)); the offset parameter cannot read past that cap, so R 420.106, .212, .213, .403, .502-.509 were not reached"
+    },
+    {
+      "url": "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20420.1%20to%20R%20420.1004.pdf&ReturnHTML=True",
+      "on": "2026-12-21",
+      "result": "cloud browser loaded the full rule set (about 510,000 characters) and its find showed the headings 'R 420.212 Storage of marihuana product.' and 'R 420.213 Marihuana microbusiness and class A marihuana microbusiness operation.', but the shared project browser window was taken over by another session's pages (Colorado SOS, Google Drive) before the rule text could be read, three times; headings alone are not a substance check, so nothing swapped"
+    },
+    {
+      "url": "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20420.1%20to%20R%20420.1004.pdf&ReturnHTML=True",
+      "on": "2026-12-21",
+      "result": "Read the first 120,000 characters (two passes): reached R 420.103; R 420.203 to R 420.214c and R 420.602 were past the cut-off."
+    },
+    {
+      "url": "https://www.legislature.mi.gov/Publications/JCAR/JCAR%20Files/Rules%20before%20JCAR/Past%20Rules%20Before%20JCAR/22-09%20Marihuana%20Operations/FinalRule_StrikeBold_Version.htm",
+      "on": "2026-12-21",
+      "result": "Read. The filing date line on the page is blank."
     }
   ],
   "gaps": [
@@ -1644,6 +1672,100 @@
     "No Michigan rule found that requires a written recall procedure or sets licensee recall notice deadlines; R 420.206, R 420.802 and the Part list on Cornell show none. Recall entry is 'expected' and rests on the Metrc hold/recall check",
     "R 420.106 does not address stops, incident reporting deadlines or armed guards",
     "R 420.504 itself has no child-resistant rule for flower; the child-resistant, opaque and resealable rule found is for edibles (R 420.403(10))",
-    "LARA announced a rules promulgation update in May 2026 (mi-lara-rules-2026); Cornell copies carry the 3/7/2022 history notes, so any newer amendments were not checked"
-  ]
+    "LARA announced a rules promulgation update in May 2026 (mi-lara-rules-2026); Cornell copies carry the 3/7/2022 history notes, so any newer amendments were not checked",
+    "Retention, camera and SOP points come from the 22-09 final rule text on the Legislature's JCAR site, not from the current official compilation (which was cut off before R 420.203). The CRA's May 14, 2026 rules update means later amendments may exist; confirm R 420.203 and R 420.209 against the current Administrative Code before relying on them.",
+    "Employee training rule R 420.602 was not reached in any official copy read today.",
+    "No agency notice deadline found for camera or alarm outages or for recalls in R 420.201 to R 420.214c."
+  ],
+  "operating_rules": {
+    "retention": {
+      "value": "4 years",
+      "citation": "Mich. Admin. Code R 420.203(2)(f)(iii) (Marihuana Operations rules, final rule text as sent to JCAR)",
+      "source_ids": [
+        "mi-jcar-ops-22-09"
+      ]
+    },
+    "camera_days": {
+      "value": "30 days",
+      "citation": "Mich. Admin. Code R 420.209(11)",
+      "source_ids": [
+        "mi-jcar-ops-22-09"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "security",
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "Notify the Cannabis Regulatory Agency and local law enforcement within 24 hours of becoming aware (or when you should have become aware) of theft, loss or criminal activity.",
+        "citation": "Mich. Admin. Code R 420.15(1); R 420.28(3)",
+        "source_ids": [
+          "mi-ars-r420-1"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Report proposed material changes, including a change in owners, officers, members or managers, to the agency before making them; a change of location needs agency notice and approval first.",
+        "citation": "Mich. Admin. Code R 420.14(3); R 420.18(2)",
+        "source_ids": [
+          "mi-ars-r420-1"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Report to the agency within 3 business days any criminal conviction or charge, civil judgment or disciplinary action; within 10 calendar days any new judgment, lawsuit, investigation or alleged zoning violation; and within 1 business day any unwanted fire.",
+        "citation": "Mich. Admin. Code R 420.14(4)-(7)",
+        "source_ids": [
+          "mi-ars-r420-1"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Keep up-to-date written standard operating procedures on site at all times.",
+        "citation": "Mich. Admin. Code R 420.206a(1)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "recall"
+        ],
+        "text": "Notify the agency within 1 business day of becoming aware of an adverse reaction to a product.",
+        "citation": "Mich. Admin. Code R 420.214b(1)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Escort every person at the business who is not an employee at all times, and keep cameras permanently mounted in fixed locations.",
+        "citation": "Mich. Admin. Code R 420.209(2), (7)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Delivery staff must be employees of the sales location, and the sales location keeps its delivery log at least 1 year from the date of delivery.",
+        "citation": "Mich. Admin. Code R 420.207(4)(c), (9)(j)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      }
+    ]
+  }
 }

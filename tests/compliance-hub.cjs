@@ -15,6 +15,7 @@ assert(d.getElementById('cb-policies').textContent.includes('Required in Califor
 assert(boxes().some(b=>b.value==='vendor-gifts'),'California retail gets the gifts and inducements policy');
 const ohdoc=fs.readFileSync('national/ohio-cannabis-security-policy.html','utf8');
 assert(ohdoc.includes('id="doc"')&&ohdoc.includes('What Ohio requires')&&ohdoc.includes('1301:18')&&!/\{[a-z_]+\}/.test(ohdoc),'Ohio security document carries the rule and has no unfilled fields');
+assert(['Approvals, limits and exceptions','People acting for us','Discipline','Who owns each control','Adoption and sign-off','Review schedule','Ohio rules that set the deadlines'].every(h=>ohdoc.includes(h))&&ohdoc.includes('45 days')&&!ohdoc.includes('starting point'),'Ohio security document is adoption-ready: governance sections, Ohio periods filled');
 assert(fs.readFileSync('national/cannabis-compliance-documents.html','utf8').includes('ohio-cannabis-security-policy.html'),'document index lists Ohio');
 assert(fs.readFileSync('national/ohio-cannabis-compliance.html','utf8').includes('ohio-cannabis-security-policy.html'),'state page links its documents');
 const proc=fs.readFileSync('national/cannabis-compliance-procedures.html','utf8');

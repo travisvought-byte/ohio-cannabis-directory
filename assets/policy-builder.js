@@ -97,7 +97,7 @@
       if (!p.rules[type]) return null;
       return outline(p, v);
     });
-    var note = '<p class="doc-note">Draft made with the free policy builder at ohioweed.org/compliance.html. A starting point, not legal advice: check each rule as it stands today and have counsel review before you adopt.</p>';
+    var note = '<p class="doc-note">Made with the free policy builder at ohioweed.org/compliance.html. Ready to adopt once your details are filled in and it is signed. Not legal advice.</p>';
     out.innerHTML = note + docs.map(function (d) { return '<article class="policy-doc">' + d + '</article>'; }).join('');
     out.hidden = false;
     document.getElementById('builder-actions').hidden = false;

@@ -998,6 +998,26 @@
       "url": "https://www.akleg.gov/basis/aac.asp",
       "on": "2026-12-21",
       "result": "host not reachable from this session (network policy 403)"
+    },
+    {
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.400",
+      "on": "2026-12-21",
+      "result": "WebFetch: page says it is no longer used; shows only 3 AAC 38.010, not 306.400"
+    },
+    {
+      "url": "https://www.commerce.alaska.gov/web/amco/MarijuanaRegulations.aspx",
+      "on": "2026-12-21",
+      "result": "curl refused by proxy (403, host not allowed)"
+    },
+    {
+      "url": "https://commerce.alaska.gov/web/Portals/9/pub/MCB/StatutesAndRegulations/3 AAC 306 - Marijuana Regulations Effective 4.25.2025.pdf",
+      "on": "2026-12-21",
+      "result": "AMCO office copy read through 3 AAC 306.380 (about 120,000 characters); Article 7 (306.700-306.760: handler permits, security, video, business records) is past the cut and was not read."
+    },
+    {
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.755",
+      "on": "2026-12-21",
+      "result": "Legacy page; did not show 3 AAC 306 text."
     }
   ],
   "gaps": [
@@ -1015,6 +1035,34 @@
     "3 AAC 306.750 does not address accidents, theft or loss during transport; the existing security entry covers 24-hour reporting of theft or diversion (3 AAC 306.715/720)",
     "No universal symbol requirement found in 3 AAC 306.345, .565 or .570; flower labeling rules 3 AAC 306.470 and .475 were not read",
     "Handler permit course hours are not set in 3 AAC 306.700",
-    "Cornell's copy of 3 AAC 306.570 shows only the 2016 history line; any later amendment was not checked against the AMCO office copy (ak-3aac-306)"
-  ]
+    "Cornell's copy of 3 AAC 306.570 shows only the 2016 history line; any later amendment was not checked against the AMCO office copy (ak-3aac-306)",
+    "Business record retention (3 AAC 306.755) and video retention (3 AAC 306.720) were not read in an official text today: the AMCO PDF is cut before Article 7 and the only per-section copies found are Cornell and Justia (leads only). retention and camera_days left out.",
+    "Theft and diversion reporting deadline (3 AAC 306.715/.720), handler permit training and renewal (3 AAC 306.700) and waste, transport and recall notice duties not confirmed in official text today.",
+    "Handler permit duties (3 AAC 306.320 for retail, 306.700 generally): only the section title of 306.320 was seen; its text and 306.700 were not read today."
+  ],
+  "operating_rules": {
+    "points": [
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Retail stores: enter identifying information for marijuana received into the inventory tracking system immediately, and reconcile transactions at the close of business each day.",
+        "citation": "3 AAC 306.330(b), (c)",
+        "source_ids": [
+          "ak-3aac-306"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "A change of ownership is reported to the Board on its form, with fingerprints for each new owner; the ownership-change application fee is $250 for one license and $500 for two or more.",
+        "citation": "3 AAC 306.040; 3 AAC 306.100(i)",
+        "source_ids": [
+          "ak-3aac-306"
+        ]
+      }
+    ]
+  }
 }

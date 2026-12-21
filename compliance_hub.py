@@ -122,6 +122,17 @@ def check_state(path):
     if not str(leg.get('find_legislator_url', '')).startswith('http'):
         err(f'{p}: legislature.find_legislator_url missing')
     refs('legislature', leg.get('source_ids'))
+    op = d.get('operating_rules') or {}
+    for k in ('retention', 'camera_days'):
+        if op.get(k):
+            refs(f'operating_rules {k}', op[k].get('source_ids'))
+    for i, pt in enumerate(op.get('points', [])):
+        if not pt.get('text'):
+            err(f'{p}: operating_rules point {i} needs text')
+        for pid in pt.get('policies', []):
+            if pid != 'all' and pid not in POLICIES:
+                err(f'{p}: operating_rules point {i} policy {pid!r}')
+        refs(f'operating_rules point {i}', pt.get('source_ids'))
     unused = set(srcs) - used
     if unused:
         err(f'{p}: sources never cited (cite them or remove): {sorted(unused)}')
@@ -215,7 +226,7 @@ def state_link(nat, code, name):
     if not (DATA / 'states' / f'{code}.json').exists():
         return ''
     return (f'<li><a href="{state_page_name(nat, name)}">Run a cannabis business in {nat.esc(name)}?</a> The rules in plain words, '
-            'yes and no answers, free written policies to tailor, and how to ask lawmakers to fix rules that don’t work</li>')
+            'yes and no answers, free written policies ready to adopt, and how to ask lawmakers to fix rules that don’t work</li>')
 
 
 class Cites:
@@ -520,7 +531,7 @@ def hub_page(nat, states, hub):
             '<h1>Cannabis compliance, made plain: free policies, straight answers, and a say in the rules</h1>',
             nat.for_you('Licensed growers, makers, shops, labs and hemp farms: the rules don’t have to be a mystery, and you shouldn’t need a consultant to write '
                         'your first set of policies. Everything here is free.'),
-            f'<div class="ch-hero"><p class="big">{len(states)} state programs · {total_qa:,} yes and no answers · {len(pols)} policy templates you can tailor and print</p>'
+            f'<div class="ch-hero"><p class="big">{len(states)} state programs · {total_qa:,} yes and no answers · {len(pols)} ready-to-adopt policies you can fill in and print</p>'
             '<p>Every answer links to the rule or the regulator’s own page it came from, with the date we read it.</p>'
             '<p>Each policy says why the rule exists and how it gets checked, so you can run it, not just file it.</p></div>', updated(nat, states),
             '<ul class="paths3">'
@@ -586,7 +597,7 @@ def hub_page(nat, states, hub):
         {'@type': 'Question', 'name': 'Is this legal advice?', 'acceptedAnswer': {'@type': 'Answer', 'text': 'No. It is a plain-language summary of cited rules.'}},
         {'@type': 'Question', 'name': 'Does the builder keep what I type?', 'acceptedAnswer': {'@type': 'Answer', 'text': 'No. It runs in your browser and nothing is sent or saved.'}}]}]
     return nat.shell('Cannabis business compliance in every state: free policies and plain answers',
-                     f'Free cannabis compliance help: {len(pols)} policy and procedure templates to tailor, {total_qa:,} yes and no answers across {len(states)} state programs, '
+                     f'Free cannabis compliance help: {len(pols)} ready-to-adopt policies and procedures, {total_qa:,} yes and no answers across {len(states)} state programs, '
                      'state comparisons and letters to lawmakers.', ''.join(body), HUB, 'cannabis business compliance', ld=ld, css=CSS)
 
 
@@ -736,7 +747,7 @@ def templates_page(nat, states, hub):
             '<div class="no-print">',
             nat.for_you('Pick your state and your kind of business, fill in your details, and get a full set of written policies and procedures, ready to print '
                         'or edit in Word. Each policy shows your state’s requirement above it, with the rule and a link, plus why the rule exists and how it gets checked.'),
-            '<p class="muted">Runs in your browser: nothing you type is sent or saved. These are starting points to tailor, not legal advice. '
+            '<p class="muted">Runs in your browser: nothing you type is sent or saved. Each policy is ready to adopt once you fill in your details and sign it. Not legal advice. '
             f'Want them checked? <a href="{HUB}#review">Ask for a review</a>. Need policies for hiring, customer data, cash reporting or ADA access too? '
             'Build them in the free <a href="https://travisvought.com/compliance/builder/">Compliance School builder</a>.</p>', updated(nat, states),
             '<form class="builder" id="cb-form">',
@@ -815,7 +826,7 @@ def aov_page(nat):
             f'<section id="policy" aria-labelledby="pol-h"><h2 id="pol-h">{svg("pen", 26)} The free policy: fill in and print</h2>'
             '<p>This is the full policy, written the way anti-bribery programs are built in banking and other regulated industries, and checked against the rule '
             f'and the Division’s guidance. {esc(d["approach"])} Type your details and the policy below updates as you go. Blanks print as lines to fill in by hand.</p>'
-            '<p class="muted">Runs in your browser: nothing you type is sent or saved. A starting point, not legal advice.</p>'
+            '<p class="muted">Runs in your browser: nothing you type is sent or saved. Ready to adopt once you fill in your details and sign it. Not legal advice.</p>'
             f'<form class="aov-form" id="aov-form"><div class="fgrid">{inputs}</div>'
             '<div class="btns"><button type="button" class="primary" id="aov-print">Print or save as PDF</button>'
             '<button type="button" id="aov-word">Download for Word</button></div><p id="aov-status" role="status" aria-live="polite"></p></form>'

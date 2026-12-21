@@ -1519,6 +1519,54 @@
       "title": "ARSD 44:90:10:13, Identifying information on labels",
       "url": "https://sdlegislature.gov/api/Rules/44:90:10:13.html",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-11-02",
+      "kind": "regulator",
+      "publisher": "South Dakota Legislature (Administrative Rules of South Dakota)",
+      "title": "ARSD 44:90:11:02, Retention of records -- Electronic and paper -- Amended records",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:11:02.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-04-09",
+      "kind": "regulator",
+      "publisher": "South Dakota Legislature (Administrative Rules of South Dakota)",
+      "title": "ARSD 44:90:04:09, Storage of video surveillance recordings -- Access by department and law enforcement",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:04:09.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-04-03",
+      "kind": "regulator",
+      "publisher": "South Dakota Legislature (Administrative Rules of South Dakota)",
+      "title": "ARSD 44:90:04:03, Duty to report criminal activity to department and law enforcement",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:04:03.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-04-01",
+      "kind": "regulator",
+      "publisher": "South Dakota Legislature (Administrative Rules of South Dakota)",
+      "title": "ARSD 44:90:04:01, Change in management -- Duty to report",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:04:01.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-04-02",
+      "kind": "regulator",
+      "publisher": "South Dakota Legislature (Administrative Rules of South Dakota)",
+      "title": "ARSD 44:90:04:02, Corrective and preventive action -- Written procedures",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:04:02.html",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "sd-arsd-44-90-04-17",
+      "kind": "regulator",
+      "publisher": "South Dakota Legislature (Administrative Rules of South Dakota)",
+      "title": "ARSD 44:90:04:17, Security protocols -- Training requirements",
+      "url": "https://sdlegislature.gov/api/Rules/44:90:04:17.html",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -1536,6 +1584,11 @@
       "url": "https://sdlegislature.gov/api/Rules/Rule/44:90.html?all=true",
       "on": "2026-12-21",
       "result": "direct download refused by this session's network proxy (403); read through the web fetch tool, but only the first 100,000 of 120,000 characters"
+    },
+    {
+      "url": "https://sdlegislature.gov/api/Rules/Rule/44:90.html?all=true",
+      "on": "2026-12-21",
+      "result": "Only definitions and headings came through before the fetch tool's cut; operative text read from the per-section pages instead."
     }
   ],
   "gaps": [
@@ -1552,6 +1605,116 @@
     "ARSD 44:90:11:09-13 (dispensary records, daily transactions) not read in full",
     "Did not read the body of 44:90:04:20 (separate manifest) or 44:90:10:14 (labeling prohibitions); only their titles in the chapter index",
     "No South Dakota rule found requiring a written product recall procedure beyond 44:90:04:02(7); no recall notice deadline found",
-    "Existing waste, recall, employee-training and sales-id entries were not re-checked this round"
-  ]
+    "Existing waste, recall, employee-training and sales-id entries were not re-checked this round",
+    "No rule was found setting a deadline to report alarm or camera outages, recalls, adverse events, failed tests, or changes of ownership or location; those sections were not read today.",
+    "Training frequency for security and tracking training is not stated in ARSD 44:90:04:16-17."
+  ],
+  "operating_rules": {
+    "retention": {
+      "value": "18 months (point-of-sale records, transport manifests, and daily inventory, transfer, testing-sample and transaction records)",
+      "citation": "ARSD 44:90:11:02",
+      "source_ids": [
+        "sd-arsd-44-90-11-02"
+      ]
+    },
+    "camera_days": {
+      "value": "60 days (longer if the Department requires it for a pending investigation or proceeding)",
+      "citation": "ARSD 44:90:04:09 (as amended 53 SDR 56, eff. Nov. 5, 2026)",
+      "source_ids": [
+        "sd-arsd-44-90-04-09"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "record-retention",
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Records cannot be changed once created. If a correction is needed, make an amended record and keep the original for the full retention period.",
+        "citation": "ARSD 44:90:11:02",
+        "source_ids": [
+          "sd-arsd-44-90-11-02"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "visitor-access"
+        ],
+        "text": "Store video recordings on a locked, alarmed on-site device or a secure third-party server, keep a list of everyone who can access them, keep written procedures controlling that access, and give copies to the Department or law enforcement on request.",
+        "citation": "ARSD 44:90:04:09",
+        "source_ids": [
+          "sd-arsd-44-90-04-09"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "Notify the Department and local law enforcement within one business day of discovering theft of cannabis property or money, sales to or purchases from unauthorized persons, falsified inventory records or manifests, unauthorized entry, or any other crime related to operating the establishment, including a plan or attempt to do these things.",
+        "citation": "ARSD 44:90:04:03",
+        "source_ids": [
+          "sd-arsd-44-90-04-03"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "all"
+        ],
+        "text": "Stay under the direction of the people named in the management plan, and give the Department an updated management plan within seven days after any change in management personnel.",
+        "citation": "ARSD 44:90:04:01",
+        "source_ids": [
+          "sd-arsd-44-90-04-01"
+        ]
+      },
+      {
+        "policies": [
+          "recall",
+          "quality-testing",
+          "all"
+        ],
+        "text": "Keep and follow written corrective and preventive action procedures that analyze complaints, returned product and records for root causes, verify fixes, record changes to procedures, route quality problems to management review, and make sure failed or unusable product is quickly destroyed or remediated.",
+        "citation": "ARSD 44:90:04:02",
+        "source_ids": [
+          "sd-arsd-44-90-04-02"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "security"
+        ],
+        "text": "Train every establishment agent in all parts of the security protocol, focused on the agent's role in deterring theft and preventing unauthorized access.",
+        "citation": "ARSD 44:90:04:17",
+        "source_ids": [
+          "sd-arsd-44-90-04-17"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "track-trace"
+        ],
+        "text": "Be able to show on request that at least one current employee has completed at least four hours of inventory tracking system training.",
+        "citation": "ARSD 44:90:04:16",
+        "source_ids": [
+          "sd-arsd-44-90-04-16"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Report to the Department within one business day any traffic stop, breakdown, collision or unscheduled stop over two hours involving a cannabis transport vehicle; report a vehicle theft or break-in to local law enforcement and the Department within one business day.",
+        "citation": "ARSD 44:90:04:23",
+        "source_ids": [
+          "sd-arsd-44-90-04-23"
+        ]
+      }
+    ]
+  }
 }

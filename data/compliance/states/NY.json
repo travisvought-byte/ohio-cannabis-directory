@@ -1828,6 +1828,22 @@
       "title": "9 NYCRR § 120.4, Fees (OCM adopted adult-use regulations, Parts 118-125 and 131, posted December 2025)",
       "url": "https://cannabis.ny.gov/system/files/documents/2025/12/exprs-trms-adopt-au-regs-25-8-4.pdf",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ny-can-78",
+      "kind": "statute",
+      "publisher": "New York State Senate",
+      "title": "N.Y. Cannabis Law § 78, Records and reports",
+      "url": "https://www.nysenate.gov/legislation/laws/CAN/78",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ny-ocm-compliance-reminders",
+      "kind": "regulator",
+      "publisher": "New York Office of Cannabis Management",
+      "title": "Compliance Reminders",
+      "url": "https://cannabis.ny.gov/compliance-reminders",
+      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -1855,6 +1871,16 @@
       "url": "https://cannabis.ny.gov/proposed-revised-rulemaking-and-regulatory-history-all",
       "on": "2026-12-21",
       "result": "read; lists no adopted entry or consolidated text for Parts 118-125"
+    },
+    {
+      "url": "https://cannabis.ny.gov/system/files/documents/2025/12/exprs-trms-adopt-au-regs-25-8-4.pdf",
+      "on": "2026-12-21",
+      "result": "OCM's adopted adult-use regulations (Parts 118-125, 131); fetch tool cut the text at 120,000 characters, before Part 125 and most of Parts 123-124. Only Part 119-120 provisions were read. (The ny-ocm-120-4 source id points at this file.)"
+    },
+    {
+      "url": "https://www.nysenate.gov/legislation/laws/CAN/78",
+      "on": "2026-12-21",
+      "result": "Read; § 78 sets no retention period and leaves record systems to regulations."
     }
   ],
   "gaps": [
@@ -1873,6 +1899,53 @@
     "No numeric purchase limit appears in 9 NYCRR § 123.10; it points to Penal Law article 222 possession limits, which were not read today.",
     "§ 125.10 sets no discrepancy or accident reporting deadline and no vehicle value limit (delivery value caps are in § 123.20, already in the delivery entry).",
     "Part 128 sets no per-serving THC cap for edibles.",
-    "Waste (§ 125.11), recall (§ 125.9) and employee-training (§§ 125.2, 125.13) entries were not re-read today; left untouched."
-  ]
+    "Waste (§ 125.11), recall (§ 125.9) and employee-training (§§ 125.2, 125.13) entries were not re-read today; left untouched.",
+    "Record retention (9 NYCRR § 125.13), video retention (§ 125.3), training (§ 125.4), recall (§ 125.9) and incident-notice deadlines could not be read in official text today; OCM's adopted-regulations PDF is cut before Part 125. Cornell copies of those sections are leads only. Next step: read Part 125 from OCM's PDF past 120,000 characters or from the official NYCRR (govt.westlaw.com/nycrr)."
+  ],
+  "operating_rules": {
+    "points": [
+      {
+        "policies": [
+          "record-retention",
+          "all"
+        ],
+        "text": "Keep adequate books and records of all transactions on the licensed premises, readily available during an inspection or desk audit.",
+        "citation": "N.Y. Cannabis Law § 78(2); OCM Compliance Reminders",
+        "source_ids": [
+          "ny-can-78"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Submit an up-to-date site plan to the Office with every location-change amendment and at license renewal.",
+        "citation": "N.Y. Cannabis Law §§ 61(1), 66(1); 9 NYCRR §§ 120.2, 120.18 (as cited by OCM)",
+        "source_ids": [
+          "ny-ocm-compliance-reminders"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "delivery"
+        ],
+        "text": "The licensee is responsible for making sure all retail sales happen only at the licensed premises.",
+        "citation": "OCM Compliance Reminders",
+        "source_ids": [
+          "ny-ocm-compliance-reminders"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "It is the licensee's duty to comply with the regulations, and the licensee must make sure the information and documents it gives the Office are not false or misleading; violations are grounds for penalties.",
+        "citation": "9 NYCRR § 120.1(g), (k)",
+        "source_ids": [
+          "ny-ocm-120-4"
+        ]
+      }
+    ]
+  }
 }

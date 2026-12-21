@@ -41,7 +41,7 @@
       }
       return '';
     }).join('');
-    html += '<p class="note">Made with the free Ohio anything-of-value policy at the-reefer.com. A starting point, not legal advice: check the rule as it stands and have counsel review before you adopt.</p>';
+    html += '<p class="note">Made with the free Ohio anything-of-value policy at the-reefer.com. Ready to adopt once your details are filled in and it is signed. Not legal advice.</p>';
     out.innerHTML = html;
     return v;
   }

@@ -5,9 +5,27 @@ Each page pairs a state's rule (citation, what it must cover, sources with the d
 data/compliance/states/<CODE>.json with the matching policy template from data/compliance/templates-*.json,
 rendered as a full document with the state's details filled in and blanks for the business's own.
 """
+import json
 import re
 
 BLANK = '__________'
+DEFAULT_RETENTION = '7 years'
+DEFAULT_CAMERA = '90'
+
+
+def _short(v):
+    return re.split(r' \(|;|, kept|, unless', v)[0].strip().rstrip('.')
+
+
+def state_fills(d):
+    """(retention, camera_days, notes): the state's figures where its current rule was read, else our stated defaults."""
+    op = d.get('operating_rules') or {}
+    ret = _short(op['retention']['value']) if op.get('retention') else None
+    cam = None
+    if op.get('camera_days'):
+        m = re.match(r'\s*(\d+)\s*(calendar\s+)?days', op['camera_days']['value'])
+        cam = m.group(1) if m else None
+    return ret, cam
 INDEX = 'cannabis-compliance-documents.html'
 
 
@@ -58,7 +76,33 @@ def pages(nat, states, hub, templates, ch):
         track = (d['comparison'].get('track_trace_system') or {}).get('display') or ''
         track = re.split(r' \(|;|:', track)[0].strip() or 'the state track-and-trace system'
         v = {k: BLANK for k in ch.ALLOWED_FILLS}
-        v.update(state_name=esc(name), regulator=esc(d['regulator']['name']), track_system=esc(track))
+        ret, cam = state_fills(d)
+        v.update(state_name=esc(name), regulator=esc(d['regulator']['name']), track_system=esc(track),
+                 retention=esc(ret or DEFAULT_RETENTION), camera_days=esc(cam or DEFAULT_CAMERA))
+        op = d.get('operating_rules') or {}
+        uses_cam = '{camera_days}' in json.dumps(t)
+        oprow = []
+        for k, label, used, default in (('retention', 'Records are kept for', True, DEFAULT_RETENTION + ', our default'),
+                                        ('camera_days', 'Camera video is kept for', uses_cam, DEFAULT_CAMERA + ' days, our default')):
+            if not used:
+                continue
+            r = op.get(k)
+            if r:
+                src = '; '.join(f'<a href="{esc(smap[x]["url"])}">{esc(smap[x]["title"])}</a> (read {nat.long_date(smap[x]["retrieved_on"])})'
+                                for x in r['source_ids'] if x in smap)
+                oprow.append(f'<li><strong>{label}:</strong> {esc(r["value"])}' + (f' ({esc(r["citation"])})' if r.get('citation') else '')
+                             + (f'. Source: {src}' if src else '') + '</li>')
+            else:
+                oprow.append(f'<li><strong>{label}:</strong> {esc(default)}. We could not confirm a general period in the current official '
+                             f'{esc(name)} text, so this policy uses a period at least as long as the longest general period we confirmed in other states. '
+                             'Keep longer if the state rule or a regulator asks.</li>')
+        for pt in op.get('points', []):
+            if pid in pt.get('policies', []) or 'all' in pt.get('policies', []):
+                src = '; '.join(f'<a href="{esc(smap[x]["url"])}">{esc(smap[x]["title"])}</a>' for x in pt['source_ids'] if x in smap)
+                oprow.append(f'<li>{esc(pt["text"])}' + (f' ({esc(pt["citation"])})' if pt.get('citation') else '')
+                             + (f'. Source: {src}' if src else '') + '</li>')
+        opbox = (f'<h2>{esc(name)} rules that set the deadlines and periods in this policy</h2><ul>' + ''.join(oprow) + '</ul>'
+                 f'<p>Where a step in this policy and one of these rules differ, follow the rule and record the change at the next review.</p>') if oprow else ''
         rules = [p for p in d['policies'] if p['policy'] == pid]
         req = any(r['required'] == 'required' for r in rules)
         read = max((smap[sid]['retrieved_on'] for r in rules for sid in r['source_ids'] if sid in smap), default=d['as_of'])
@@ -80,15 +124,16 @@ def pages(nat, states, hub, templates, ch):
         if t.get('risk'):
             doc.append(f'<div class="why"><p><strong>Why this policy exists:</strong> {_fill(nat, t["risk"], v)}</p>'
                        + (f'<p><strong>How it gets checked:</strong> {_fill(nat, t["tested"], v)}</p>' if t.get('tested') else '') + '</div>')
-        doc.append(reqbox)
+        doc.append(reqbox + opbox)
         for s in t['sections']:
             doc.append(f'<h2>{_fill(nat, s["h"], v)}</h2>' + _blocks(nat, s['blocks'], v))
         if t.get('small_operator'):
             doc.append(f'<div class="small"><strong>For a small team:</strong> {_fill(nat, t["small_operator"], v)}</div>')
         if t.get('records'):
             doc.append('<h2>Records this policy creates</h2><ul>' + ''.join(f'<li>{_fill(nat, r, v)}</li>' for r in t['records']) + '</ul>')
-        doc.append(f'<p><small>Free from the-reefer.com, built from {esc(name)}’s rules as read on the dates above. A starting point to tailor to your business, '
-                   f'not legal advice. Follow the stricter of this policy and the current rule.</small></p>')
+        doc.append(f'<p><small>Free from the-reefer.com. Built from {esc(name)}’s rules as read on the dates above and ready to adopt: fill in the blanks, '
+                   f'sign the adoption record and train your staff. The review schedule above keeps it current when the rule changes. '
+                   f'This is not legal advice.</small></p>')
         others = sorted(((tmap[p]['name'], doc_name(nat, name, p)) for c, p in have if c == code and p != pid))
         page = doc_name(nat, name, pid)
         body = [f'<p class="crumbs no-print"><a href="index.html">Home</a> › <a href="{ch.HUB}">Cannabis business compliance</a> › '

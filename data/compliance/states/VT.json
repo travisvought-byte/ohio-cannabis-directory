@@ -1413,7 +1413,23 @@
       "retrieved_on": "2026-12-21"
     }
   ],
-  "attempts": [],
+  "attempts": [
+    {
+      "url": "https://ccb.vermont.gov/laws-rules-and-regulations",
+      "on": "2026-12-21",
+      "result": "client error; CCB rules page not read"
+    },
+    {
+      "url": "https://legislature.vermont.gov/Documents/2026/Workgroups/LCAR/25-P03%20-%20Rule%202%20-%20Regulation%20of%20Cannabis%20Establishments/W~none~25-P03%20-%20Rule%202%20-%20Regulation%20of%20Cannabis%20Establishments~5-20-2025.pdf",
+      "on": "2026-12-21",
+      "result": "opened; read in full in two passes (offset 0 and 100000)"
+    },
+    {
+      "url": "https://secure.vermont.gov/SOS/rules/display.php?r=995",
+      "on": "2026-12-21",
+      "result": "opened; Rule 2 (25P003) listed as adopted, no effective date shown"
+    }
+  ],
   "gaps": [
     "The 32 V.S.A. § 7902 statute page returned no section text when read; the tax rate comes from the Department of Taxes page.",
     "Which committees heard S.278 (Act 176) was not confirmed; committees are listed from the legislature's committee pages as the ones covering government operations, taxes, agriculture and business.",
@@ -1430,6 +1446,149 @@
     "The exact warning text is published only as a Board image; not reproduced",
     "CCB August 2024 guidance gives 5 mg THC per serving and 100 mg per package; not confirmed against the current statute (7 V.S.A. § 868 potency subsections not read in full) or Act 176 of 2026, so left out of must_include",
     "Rule 2 text after § 2.8.14 (about the last 20,000 characters) not read this round",
-    "Existing recall, employee-training, sales-id, transport and waste entries were not re-checked this round"
-  ]
+    "Existing recall, employee-training, sales-id, transport and waste entries were not re-checked this round",
+    "Rule 2 sets no general business-record retention period; only specific ones (visitor logs 365 days, test results 1 year, electric bills 24 months, video 30 days). Leave general retention to the licensee or 7 V.S.A. if a statute sets one (not checked).",
+    "No Board notice deadline found in Rule 2 for alarm or camera outages, adverse events or failed tests; these may sit in Rule 1 or guidance (not read).",
+    "The text read is the LCAR final proposed filing of May 20, 2025; the SOS page shows 25P003 adopted but gives no effective date, and the CCB's adopted clean copy was not retrieved."
+  ],
+  "operating_rules": {
+    "camera_days": {
+      "value": "30 days",
+      "citation": "CCB Rule 2, §§ 2.4.2(c)(i), 2.8.2(e)",
+      "source_ids": [
+        "vt-ccb-rule2-2025"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "security",
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "Report theft or diversion of cannabis or cannabis product to the Board immediately after discovery; thefts over $1,000 are also reported to law enforcement.",
+        "citation": "CCB Rule 2, § 2.2.17(a)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Report accidents, diversions and losses during transport to the Board within 24 hours.",
+        "citation": "CCB Rule 2, § 2.2.7(q)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "sanitation"
+        ],
+        "text": "Report health and sanitation breaches that pose a risk to consumer safety to the Board immediately.",
+        "citation": "CCB Rule 2, § 2.2.4(j)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "recall",
+          "quality-testing"
+        ],
+        "text": "Report adulterated cannabis to the Board promptly on discovery; an establishment linked to a brand it does not own is accountable for violations and recalls caused by the brand owner.",
+        "citation": "CCB Rule 2, §§ 2.2.19(a), 2.2.9(c)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm",
+          "quality-testing"
+        ],
+        "text": "Report discovery of the listed cannabis pathogens to the Board immediately.",
+        "citation": "CCB Rule 2, § 2.11.7(c)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Apply for and receive a license amendment before any change in control or location, and keep application information up to date.",
+        "citation": "CCB Rule 2, § 2.12.1",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "all",
+          "record-retention"
+        ],
+        "text": "Keep business records, including current SOP manuals, readily available for Board inspection at the physical site of operations; retailers keep SOPs on security, emergencies, recordkeeping and other listed subjects accessible from the site.",
+        "citation": "CCB Rule 2, §§ 2.2.1(l), 2.8.6",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "all",
+          "record-retention"
+        ],
+        "text": "Keep on file the contracts and agreements under which any third party provides outsourced services (such as staffing, HR, bookkeeping, purchasing or inventory management).",
+        "citation": "CCB Rule 2, § 2.2.1(m)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Employees complete training within 60 days of hire and annually after that (operating and safety procedures, inventory control, cash handling, human trafficking and domestic violence awareness); retail customer-facing staff may not sell until trained on health effects, preventing sales to minors and overconsumption; principals and controllers complete an enforcement seminar every three years.",
+        "citation": "CCB Rule 2, § 2.2.5(a)-(c)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "patient-privacy"
+        ],
+        "text": "Medical retail staff get added training on patient confidentiality, inventory tracking and recordkeeping.",
+        "citation": "CCB Rule 2, § 2.8.12(b)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "security"
+        ],
+        "text": "Everyone working at a cannabis establishment must hold a Board-issued identification card.",
+        "citation": "CCB Rule 2, § 2.2.20(a)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "sales-id"
+        ],
+        "text": "The establishment is responsible for compliance with age limits, for the accuracy of Inventory Tracking System entries, and for violations caused by negligent sharing of its system credentials.",
+        "citation": "CCB Rule 2, §§ 2.2.13(c), 2.2.6(e), (g)",
+        "source_ids": [
+          "vt-ccb-rule2-2025"
+        ]
+      }
+    ]
+  }
 }

@@ -319,51 +319,324 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "Default limits. Where the state rule is stricter, the state rule wins."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Limit"
+        ],
+        [
+         "Give a key, fob, badge or code for a limited-access area",
+         "Security lead",
+         "Jobs on the key and code list only. Master keys and vault codes need {owner}."
+        ],
+        [
+         "Add, move or remove a camera, or change recording settings",
+         "{owner}",
+         "In writing, before the change"
+        ],
+        [
+         "Export or copy footage",
+         "Security lead",
+         "For an incident, insurer, police or {regulator}; logged"
+        ],
+        [
+         "Delete footage before {camera_days} days",
+         "Nobody",
+         "Not allowed. Incident footage is kept until the case closes."
+        ],
+        [
+         "Run with a camera or alarm zone out of service",
+         "Security lead up to 24 hours; {owner} after that",
+         "A person watches the area or it stays locked and empty"
+        ],
+        [
+         "Enter after hours",
+         "Security lead",
+         "Two people on site; logged"
+        ],
+        [
+         "Let a visitor into a limited-access area",
+         "Security lead or shift manager",
+         "Signed in, badged and escorted"
+        ]
+       ]
+      },
+      {
+       "p": "Exceptions:"
+      },
+      {
+       "ol": [
+        "Ask in writing first: what, why, for how long, and the stand-in control.",
+        "Only {owner} may grant it, in writing, for no longer than 30 days. Longer needs a new request.",
+        "Every exception goes on the exceptions log with dates and approver.",
+        "No exception goes below the state rule. Where {regulator} must approve, we get that first."
+       ]
+      },
+      {
+       "p": "Some things are never allowed as an exception: turning off recording for a limited-access area with no person watching, sharing a personal code or log-in, and leaving product unlocked after closing."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This covers alarm and camera companies, guard services, locksmiths, IT and cloud video providers, cash couriers, cleaners, contractors, consultants and temp staff. They must sign in, wear a badge, stay with their escort, keep codes and keys private and never copy footage."
+      },
+      {
+       "p": "Each signs this before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Work they will do for {business}",
+         "____"
+        ],
+        [
+         "I have read the Security and surveillance policy and will follow it.",
+         "Initials ____"
+        ],
+        [
+         "I will keep all codes, keys and camera footage private and will not copy them.",
+         "Initials ____"
+        ],
+        [
+         "I will report any problem to {business} within 24 hours at {phone} or {email}.",
+         "Initials ____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (name, title) and date",
+         "____"
+        ]
+       ]
+      },
+      {
+       "p": "Contract terms:"
+      },
+      {
+       "ul": [
+        "Follow this policy and the state rule.",
+        "Their staff who come on site or reach our systems are named to us in advance.",
+        "Report any problem to us within 24 hours.",
+        "We may audit their records and work for us.",
+        "We may end the contract at once for a breach."
+       ]
+      },
+      {
+       "p": "We confirm any license or background check the state rule requires before they start. Each year the security lead reviews their service records and response times. Remote camera access uses named accounts we can turn off."
+      },
+      {
+       "p": "{business} stays responsible for security at {address}. Hiring a vendor does not move that duty to them."
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "An honest mistake reported right away gets coaching, not punishment."
+      },
+      {
+       "ol": [
+        "Coaching and retraining for a first minor slip.",
+        "Written warning for a repeat slip or a breach that risks loss.",
+        "Final warning or suspension for a further or serious breach.",
+        "Termination, with access removed the same day."
+       ]
+      },
+      {
+       "p": "These go straight to termination, even the first time:"
+      },
+      {
+       "ul": [
+        "Disabling, covering, moving or unplugging a camera or alarm sensor without approval.",
+        "Deleting, editing or hiding camera footage.",
+        "Sharing or lending a personal code, key or badge, or letting someone in who is not allowed.",
+        "Taking product or cash, or helping anyone else do it (diversion or theft).",
+        "Faking a camera check, alarm test or incident report."
+       ]
+      },
+      {
+       "p": "Where the state rule requires it, we report theft, loss, diversion or a security breach to {regulator} and to police. We document every step and apply it the same way to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Daily camera check",
+         "Security lead",
+         "Camera check log",
+         "Daily; {owner} reviews monthly",
+         "{retention}"
+        ],
+        [
+         "Footage kept the full period",
+         "Security lead",
+         "Recorder settings screenshot and footage export log",
+         "Monthly",
+         "Footage {camera_days} days; logs {retention}"
+        ],
+        [
+         "Alarm test with monitoring company",
+         "Security lead",
+         "Alarm test log",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Key, code and badge control",
+         "Security lead",
+         "Key, code and badge list with issue and return dates",
+         "Monthly and the day staff change",
+         "{retention}"
+        ],
+        [
+         "Opening and closing checks",
+         "Shift manager",
+         "Opening and closing checklist",
+         "Every shift",
+         "{retention}"
+        ],
+        [
+         "Incident response and reporting",
+         "Security lead",
+         "Incident reports and notices to {regulator}",
+         "Each incident; {owner} reviews quarterly",
+         "{retention}"
+        ],
+        [
+         "Vendor and contractor oversight",
+         "{owner_title}",
+         "Contracts, signed acknowledgments, service records",
+         "Yearly",
+         "{retention}"
+        ],
+        [
+         "Exceptions",
+         "{owner_title}",
+         "Exceptions log",
+         "Monthly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner}, {owner_title}, is the person in charge of license {license} and adopts this Security and surveillance policy for {business} at {address}. It takes effect on {effective}. The security lead keeps the signed copy with the premises map."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      },
+      {
+       "p": "Each worker signs after training to show they read and will follow this policy."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, by {review_date}, and within 30 days after any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule or a {regulator} bulletin.",
+        "An inspection finding.",
+        "An incident or near miss under this policy.",
+        "A new camera, alarm or lock system, or a change in the premises layout.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The security lead leads the review. {owner} approves changes in writing and adds a row to the adoption record. Staff are retrained on any change before it takes effect, and sign the acknowledgment again. We keep each old version, marked replaced, for {retention}."
       }
      ]
     }
@@ -604,51 +877,327 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "Default limits for changing a count. Where the state rule is stricter, the state rule wins. If we have no compliance lead, {owner} fills that role."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Change to inventory",
+         "Who may approve",
+         "Default limit"
+        ],
+        [
+         "Moisture loss inside the normal range written on the batch record",
+         "Inventory lead",
+         "Recorded with before and after weights"
+        ],
+        [
+         "Any other single adjustment up to 1 percent of the lot and under 28 grams",
+         "Inventory lead",
+         "Reason and recount by a second person"
+        ],
+        [
+         "A single adjustment over 1 percent of the lot or 28 grams or more",
+         "Compliance lead",
+         "Written reason, recount, camera review"
+        ],
+        [
+         "A single adjustment over 5 percent of the lot, or any change to a plant count",
+         "{owner}",
+         "Written reason, investigation and decision on reporting"
+        ],
+        [
+         "Any change to a sealed retail package or unit count",
+         "Compliance lead",
+         "Sealed units should not change; treat as a possible loss"
+        ],
+        [
+         "Release from quarantine",
+         "Compliance lead",
+         "Only with the passing result or written clearance"
+        ],
+        [
+         "Write-off for destruction",
+         "As set in the Waste policy",
+         "Under that policy only"
+        ]
+       ]
+      },
+      {
+       "p": "Nobody approves an adjustment to their own count."
+      },
+      {
+       "p": "Exceptions:"
+      },
+      {
+       "ol": [
+        "Ask in writing first: what, why, for how long, and the stand-in control.",
+        "Only {owner} may grant it, in writing, for no longer than 60 days. Longer needs a new request.",
+        "Every exception goes on the exceptions log with dates and approver.",
+        "No exception goes below the state rule. Where {regulator} must approve, we get that first."
+       ]
+      },
+      {
+       "p": "Some things are never allowed as an exception: changing a count with no reason, adjusting before the recount, and skipping a count the state rule requires."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This covers transporters, distributors, contract counters, inventory and point-of-sale software vendors, consultants who enter data, co-packers and temp staff. They must record every move when it happens, never mix lots, and tell us of any shortage, damage or broken seal the same day."
+      },
+      {
+       "p": "Each signs this before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Work they will do for {business}",
+         "____"
+        ],
+        [
+         "I have read the Inventory control and reconciliation policy and will follow it.",
+         "Initials ____"
+        ],
+        [
+         "I will never change a count or record just to make the numbers match.",
+         "Initials ____"
+        ],
+        [
+         "I will report any problem to {business} within 24 hours at {phone} or {email}.",
+         "Initials ____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (name, title) and date",
+         "____"
+        ]
+       ]
+      },
+      {
+       "p": "Contract terms:"
+      },
+      {
+       "ul": [
+        "Follow this policy and the state rule.",
+        "They keep their own records of our product for at least {retention} and give us copies on request.",
+        "Report any problem to us within 24 hours.",
+        "We may audit their records and work for us.",
+        "We may end the contract at once for a breach."
+       ]
+      },
+      {
+       "p": "We confirm each transporter or co-packer holds a current state license before the first shipment, check every manifest against what arrives, and review their error rate each quarter."
+      },
+      {
+       "p": "{business} stays responsible for every gram, plant and unit under license {license}, even while someone else is handling it for us."
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "An honest mistake reported right away gets coaching, not punishment."
+      },
+      {
+       "ol": [
+        "Coaching and retraining for a first minor slip.",
+        "Written warning for a repeat slip or a breach that risks loss.",
+        "Final warning or suspension for a further or serious breach.",
+        "Termination, with access removed the same day."
+       ]
+      },
+      {
+       "p": "These go straight to termination, even the first time:"
+      },
+      {
+       "ul": [
+        "Taking product or helping anyone else take it (diversion or theft).",
+        "Changing a count, weight or record to hide a loss or make the numbers match.",
+        "Swapping tags, labels or packages between lots.",
+        "Faking a count sheet or approving an adjustment that was not checked.",
+        "Selling or moving product that is on quarantine or hold."
+       ]
+      },
+      {
+       "p": "Where the state rule requires it, we report a loss, theft or diversion to {regulator} and to police. We document every step and apply it the same way to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Receiving check against the manifest",
+         "Receiving staff",
+         "Receiving log and signed manifests",
+         "Every delivery",
+         "{retention}"
+        ],
+        [
+         "Daily reconciliation",
+         "Inventory lead",
+         "Daily reconciliation checklist",
+         "Daily",
+         "{retention}"
+        ],
+        [
+         "Cycle counts",
+         "Inventory lead",
+         "Cycle count sheets",
+         "Weekly; every item monthly",
+         "{retention}"
+        ],
+        [
+         "Full physical count",
+         "Inventory lead with a second person",
+         "Full count sheets, signed by both",
+         "As the state rule requires, and at least yearly",
+         "{retention}"
+        ],
+        [
+         "Adjustment approvals",
+         "Compliance lead",
+         "Variance and adjustment log",
+         "Weekly",
+         "{retention}"
+        ],
+        [
+         "Monthly variance review",
+         "{owner_title}",
+         "Signed monthly variance report",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Records match {track_system}",
+         "Inventory lead",
+         "Reconciliation report",
+         "Weekly",
+         "{retention}"
+        ],
+        [
+         "Exceptions",
+         "{owner_title}",
+         "Exceptions log",
+         "Monthly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner}, {owner_title}, is the person in charge of license {license} and adopts this Inventory control and reconciliation policy for {business} at {address}. It takes effect on {effective}. The inventory lead keeps the signed copy with the count records."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      },
+      {
+       "p": "Each worker signs after training to show they read and will follow this policy."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, by {review_date}, and within 30 days after any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule or a {regulator} bulletin.",
+        "An inspection finding.",
+        "An incident or near miss under this policy.",
+        "A loss over the reporting limit, or a month with total adjustments over 2 percent.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The inventory lead leads the review. {owner} approves changes in writing and adds a row to the adoption record. Staff who count or record inventory are retrained on any change before it takes effect. We keep each old version, marked replaced, for {retention}."
       }
      ]
     }
@@ -896,51 +1445,327 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "Default limits for {track_system}. Where the state rule is stricter, the state rule wins. If we have no compliance lead, {owner} fills that role."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Action in {track_system}",
+         "Who may approve",
+         "Default limit"
+        ],
+        [
+         "Create a user account",
+         "{owner}",
+         "Written request naming the job and permission level"
+        ],
+        [
+         "Give administrator rights",
+         "{owner}",
+         "No more than two administrators at once."
+        ],
+        [
+         "Connect software, a point-of-sale link or an API key",
+         "{owner}",
+         "In writing; keys kept in the password manager {owner} controls"
+        ],
+        [
+         "Quantity adjustment",
+         "As set in the Inventory policy",
+         "Over 1 percent of a package or 28 grams needs the compliance lead; over 5 percent needs {owner}"
+        ],
+        [
+         "Void or change a manifest after the driver leaves",
+         "Compliance lead",
+         "Call the receiving business first and note who you spoke to."
+        ],
+        [
+         "Void or replace a tag",
+         "Account manager",
+         "Logged on the tag inventory log with the reason"
+        ],
+        [
+         "Correct product that already left",
+         "Compliance lead",
+         "Tell the receiving business first"
+        ]
+       ]
+      },
+      {
+       "p": "Nobody approves a correction to their own entry."
+      },
+      {
+       "p": "Exceptions:"
+      },
+      {
+       "ol": [
+        "Ask in writing first: what, why, for how long, and the stand-in control.",
+        "Only {owner} may grant it, in writing, for no longer than 14 days. Longer needs a new request.",
+        "Every exception goes on the exceptions log with dates and approver.",
+        "No exception goes below the state rule. Where {regulator} must approve, we get that first."
+       ]
+      },
+      {
+       "p": "Some things are never allowed as an exception: sharing a log-in, using another person's account, entering an event that did not happen, and backdating an entry without noting the real entry date."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This covers software vendors and integrators, compliance consultants, transporters who carry manifests, testing labs and temp staff who enter data in {track_system} or connect to it. They use only their own credentials, enter only true events on time and never move or reuse tags."
+      },
+      {
+       "p": "Each signs this before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Work they will do for {business}",
+         "____"
+        ],
+        [
+         "I have read the Track-and-trace system use policy and will follow it.",
+         "Initials ____"
+        ],
+        [
+         "I will use only my own log-in and will never share it.",
+         "Initials ____"
+        ],
+        [
+         "I will report any problem to {business} within 24 hours at {phone} or {email}.",
+         "Initials ____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (name, title) and date",
+         "____"
+        ]
+       ]
+      },
+      {
+       "p": "Contract terms:"
+      },
+      {
+       "ul": [
+        "Follow this policy and the state rule.",
+        "Software vendors keep a full history of every entry their system sends and give it to us on request.",
+        "Report any problem to us within 24 hours.",
+        "We may audit their records and work for us.",
+        "We may end the contract at once for a breach."
+       ]
+      },
+      {
+       "p": "The account manager reviews each outside account monthly against our paperwork. We confirm a transporter's or lab's state license before they first handle our product."
+      },
+      {
+       "p": "{business} stays responsible for every entry made under license {license}, whoever typed it."
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "An honest mistake reported right away gets coaching, not punishment."
+      },
+      {
+       "ol": [
+        "Coaching and retraining for a first minor slip.",
+        "Written warning for a repeat slip or a breach that risks loss.",
+        "Final warning or suspension for a further or serious breach.",
+        "Termination, with access removed the same day."
+       ]
+      },
+      {
+       "p": "These go straight to termination, even the first time:"
+      },
+      {
+       "ul": [
+        "Sharing a log-in or password, or using someone else's account.",
+        "Entering false data, or creating a package or plant record with no real product behind it.",
+        "Moving, swapping or reusing a tag.",
+        "Deleting or changing records to hide an error, a loss or diversion.",
+        "Backdating an entry to hide that it was late."
+       ]
+      },
+      {
+       "p": "Where the state rule requires it, we report errors, discrepancies, loss or diversion to {regulator}, and to police for suspected theft. We document every step and apply it the same way to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Each user has their own log-in",
+         "Account manager",
+         "User access list with permission levels",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Entries made on time",
+         "Account manager",
+         "Late entry and error log",
+         "Weekly",
+         "{retention}"
+        ],
+        [
+         "Daily sales and transfer reconciliation",
+         "Account manager",
+         "Daily reconciliation report",
+         "Daily",
+         "{retention}"
+        ],
+        [
+         "Tag control",
+         "Account manager",
+         "Tag inventory log",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Corrections approved and explained",
+         "Compliance lead",
+         "Error correction log",
+         "Weekly",
+         "{retention}"
+        ],
+        [
+         "Outage backup records",
+         "Account manager",
+         "Outage log and paper records",
+         "Each outage",
+         "{retention}"
+        ],
+        [
+         "Outside users checked",
+         "Account manager",
+         "Monthly outside-account activity review",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "User training",
+         "Account manager",
+         "Training log and any required state certificates",
+         "Before access and yearly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner}, {owner_title}, is the person in charge of license {license} and adopts this Track-and-trace system use policy for {business} at {address}. It takes effect on {effective}. The account manager keeps the signed copy with the user access list."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      },
+      {
+       "p": "Each worker signs after training to show they read and will follow this policy."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, by {review_date}, and within 30 days after any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule or a {regulator} bulletin.",
+        "An inspection finding.",
+        "An incident or near miss under this policy.",
+        "A {track_system} update or change of software vendor or integration.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The account manager leads the review. {owner} approves changes in writing and adds a row to the adoption record. Every user is retrained on any change before using the new step, and user permissions are checked again. We keep each old version, marked replaced, for {retention}."
       }
      ]
     }
@@ -1132,51 +1957,322 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "Default limits for waste. Where the state rule is stricter, the state rule wins. If we have no compliance lead, {owner} fills that role."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Waste event",
+         "Who may approve",
+         "Default limit"
+        ],
+        [
+         "Routine plant waste (stems, leaves, roots, unsold trim)",
+         "Waste lead",
+         "Weighed, recorded and destroyed with a witness"
+        ],
+        [
+         "Packaged product, or 28 grams or more of usable flower or any extract in one event",
+         "Compliance lead",
+         "Approved before destruction; source package IDs listed"
+        ],
+        [
+         "A whole lot, recalled or failed-test product, or over 1 kilogram in one event",
+         "{owner}",
+         "In writing, before destruction"
+        ],
+        [
+         "Choose or change the destruction method or mix material",
+         "{owner}",
+         "Approved in writing before first use"
+        ],
+        [
+         "Hire or change a waste or hazardous waste hauler",
+         "{owner}",
+         "Licenses checked first"
+        ],
+        [
+         "Hemp lot over the THC limit: dispose or remediate",
+         "{owner}",
+         "Decision recorded; USDA or state hemp program notified as the plan requires"
+        ]
+       ]
+      },
+      {
+       "p": "The witness may not be the person who generated or approved the waste."
+      },
+      {
+       "p": "Exceptions:"
+      },
+      {
+       "ol": [
+        "Ask in writing first: what, why, for how long, and the stand-in control.",
+        "Only {owner} may grant it, in writing, for no longer than 30 days. Longer needs a new request.",
+        "Every exception goes on the exceptions log with dates and approver.",
+        "No exception goes below the state rule. Where {regulator} must approve, we get that first."
+       ]
+      },
+      {
+       "p": "Some things are never allowed as an exception: destroying waste off camera, destroying waste that is not yet recorded in {track_system}, and skipping any waiting period the state rule sets."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This covers waste, compost and hazardous waste haulers, reverse distributors, transporters, cleaning crews and temp staff. They keep our waste locked and apart, take it only to the approved site, return every manifest, and never sell or give away any of it."
+      },
+      {
+       "p": "Each signs this before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Work they will do for {business}",
+         "____"
+        ],
+        [
+         "I have read the Cannabis and hemp waste disposal policy and will follow it.",
+         "Initials ____"
+        ],
+        [
+         "I will take waste only to the approved site and will not sell, give away or keep any of it.",
+         "Initials ____"
+        ],
+        [
+         "I will report any problem to {business} within 24 hours at {phone} or {email}.",
+         "Initials ____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (name, title) and date",
+         "____"
+        ]
+       ]
+      },
+      {
+       "p": "Contract terms:"
+      },
+      {
+       "ul": [
+        "Follow this policy and the state rule.",
+        "They hold every permit or license needed for the waste they take, and tell us within 24 hours if one lapses.",
+        "Report any problem to us within 24 hours.",
+        "We may audit their records and work for us.",
+        "We may end the contract at once for a breach."
+       ]
+      },
+      {
+       "p": "The waste lead confirms the hauler's permits and disposal site before the first pickup and matches every receipt to the waste log monthly."
+      },
+      {
+       "p": "{business} stays responsible for its waste until the record shows it was destroyed or reached the approved site."
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "An honest mistake reported right away gets coaching, not punishment."
+      },
+      {
+       "ol": [
+        "Coaching and retraining for a first minor slip.",
+        "Written warning for a repeat slip or a breach that risks loss.",
+        "Final warning or suspension for a further or serious breach.",
+        "Termination, with access removed the same day."
+       ]
+      },
+      {
+       "p": "These go straight to termination, even the first time:"
+      },
+      {
+       "ul": [
+        "Taking, selling or giving away any cannabis or hemp waste (diversion).",
+        "Recording a weight, witness or destruction that did not happen.",
+        "Destroying product off camera or without recording it first.",
+        "Pouring solvents or chemicals down a drain or into the trash.",
+        "Mixing usable product into waste to hide a loss."
+       ]
+      },
+      {
+       "p": "Where the state rule requires it, we report loss, theft or diversion to {regulator} and to police, and report spills to the environmental agency. We document every step and apply it the same way to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Waste weighed and recorded",
+         "Waste lead",
+         "Waste log",
+         "Each event; compliance lead weekly",
+         "{retention}"
+        ],
+        [
+         "Waste entered in {track_system}",
+         "Waste lead",
+         "Waste entries matched to the waste log",
+         "Weekly",
+         "{retention}"
+        ],
+        [
+         "Destruction on camera with a witness",
+         "Waste lead",
+         "Waste log signatures and saved footage",
+         "Each event",
+         "Log {retention}; footage {camera_days} days"
+        ],
+        [
+         "Destruction approvals",
+         "Compliance lead",
+         "Signed approvals on the waste log",
+         "Each event over the limit",
+         "{retention}"
+        ],
+        [
+         "Monthly waste review",
+         "{owner_title}",
+         "Signed monthly waste report",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Hauler receipts match loads",
+         "Waste lead",
+         "Hauler receipts and manifests",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Hemp failed-test lots",
+         "{owner_title}",
+         "USDA or state notices and disposal or remediation records",
+         "Each lot",
+         "{retention}"
+        ],
+        [
+         "Exceptions",
+         "{owner_title}",
+         "Exceptions log",
+         "Monthly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner}, {owner_title}, is the person in charge of license {license} and adopts this Cannabis and hemp waste disposal policy for {business} at {address}. It takes effect on {effective}. The waste lead keeps the signed copy with the waste log."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      },
+      {
+       "p": "Each worker signs after training to show they read and will follow this policy."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, by {review_date}, and within 30 days after any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule or a {regulator} bulletin.",
+        "An inspection finding.",
+        "An incident or near miss under this policy.",
+        "A new waste method, mix material, hauler or disposal site.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The waste lead leads the review. {owner} approves changes in writing and adds a row to the adoption record. The waste lead, witnesses and anyone who handles chemicals are retrained on any change before it takes effect. We keep each old version, marked replaced, for {retention}."
       }
      ]
     }
@@ -1400,51 +2496,321 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "Default limits. Where the state rule is stricter, the state rule wins. Speed comes first: any worker may stop a sale at once and call a manager to place the hold."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Default limit"
+        ],
+        [
+         "Put product on hold",
+         "Any manager or the quality lead",
+         "Right away, and tell the recall coordinator within 1 hour"
+        ],
+        [
+         "Start a recall and set its level",
+         "Recall coordinator or named backup",
+         "Decision within 4 hours of the report for an urgent issue"
+        ],
+        [
+         "Notice to {regulator}",
+         "Recall coordinator",
+         "Sent within the state deadline; the deadline is never waived"
+        ],
+        [
+         "Notices to businesses, customers and the public",
+         "Recall coordinator",
+         "Approved wording only"
+        ],
+        [
+         "Release held product back to sale",
+         "{owner}",
+         "Written proof such as a passing retest, plus any OK the state rule requires"
+        ],
+        [
+         "Close a recall",
+         "{owner}",
+         "Close-out report accounts for every unit"
+        ]
+       ]
+      },
+      {
+       "p": "If neither the coordinator nor the backup answers within 1 hour, the senior manager on duty acts."
+      },
+      {
+       "p": "Exceptions:"
+      },
+      {
+       "ol": [
+        "Ask in writing first: what, why, for how long, and the stand-in control.",
+        "Only {owner} may grant it, in writing, for no longer than the end of the recall it applies to. Longer needs a new request.",
+        "Every exception goes on the exceptions log with dates and approver.",
+        "No exception goes below the state rule. Where {regulator} must approve, we get that first."
+       ]
+      },
+      {
+       "p": "Some things are never allowed as an exception: selling or shipping product on hold, delaying the notice to {regulator}, and changing lot records during a recall."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This covers co-packers, distributors, transporters, retailers of our brand, labs, PR firms and temp staff. They keep records that trace every unit, hold product within hours of our notice, report illness complaints, and say nothing public about a recall without our approval."
+      },
+      {
+       "p": "Each signs this before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Work they will do for {business}",
+         "____"
+        ],
+        [
+         "I have read the Product recall policy and will follow it.",
+         "Initials ____"
+        ],
+        [
+         "I will stop sale and hold product within hours of a recall or hold notice from {business}.",
+         "Initials ____"
+        ],
+        [
+         "I will report any problem to {business} within 24 hours at {phone} or {email}.",
+         "Initials ____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (name, title) and date",
+         "____"
+        ]
+       ]
+      },
+      {
+       "p": "Contract terms:"
+      },
+      {
+       "ul": [
+        "Follow this policy and the state rule.",
+        "They keep lot and shipping records of our product for at least {retention} and give them to us within 24 hours of a recall.",
+        "Report any problem to us within 24 hours.",
+        "We may audit their records and work for us.",
+        "We may end the contract at once for a breach."
+       ]
+      },
+      {
+       "p": "We confirm each partner's state license before the first order and time how fast they trace and hold product in the yearly mock recall."
+      },
+      {
+       "p": "{business} stays responsible for recalling its product, even when a partner made, moved or sold it."
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "An honest mistake reported right away gets coaching, not punishment."
+      },
+      {
+       "ol": [
+        "Coaching and retraining for a first minor slip.",
+        "Written warning for a repeat slip or a breach that risks loss.",
+        "Final warning or suspension for a further or serious breach.",
+        "Termination, with access removed the same day."
+       ]
+      },
+      {
+       "p": "These go straight to termination, even the first time:"
+      },
+      {
+       "ul": [
+        "Selling, shipping or giving away product known to be on hold or recalled.",
+        "Hiding, deleting or failing to report a complaint of illness or injury.",
+        "Changing lot, test or shipping records during a recall.",
+        "Speaking to the media or public about a recall without approval in a way that misleads."
+       ]
+      },
+      {
+       "p": "Where the state rule requires it, we report the recall, adverse events and any diversion of recalled product to {regulator}, and to police for theft. We document every step and apply it the same way to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Hold product right away",
+         "Shift manager",
+         "Hold list and {track_system} hold status",
+         "Each hold",
+         "{retention}"
+        ],
+        [
+         "Recall decision and level",
+         "Recall coordinator",
+         "Recall log",
+         "Each recall",
+         "{retention}"
+        ],
+        [
+         "Notice to {regulator} on time",
+         "Recall coordinator",
+         "Copy of the notice with date and time sent",
+         "Each recall",
+         "{retention}"
+        ],
+        [
+         "Trace every affected lot",
+         "Inventory lead",
+         "Trace list from {track_system} and sales records",
+         "Each recall and each mock recall",
+         "{retention}"
+        ],
+        [
+         "Notices to businesses and customers",
+         "Customer contact",
+         "Copies of notices and a list of who got them",
+         "Each recall",
+         "{retention}"
+        ],
+        [
+         "Close-out and cause fixed",
+         "{owner_title}",
+         "Recall close-out report",
+         "Each recall",
+         "{retention}"
+        ],
+        [
+         "Mock recall",
+         "Recall coordinator",
+         "Mock recall results with time taken",
+         "Yearly",
+         "{retention}"
+        ],
+        [
+         "Partner contracts",
+         "{owner_title}",
+         "Signed contracts and acknowledgments",
+         "Yearly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner}, {owner_title}, is the person in charge of license {license} and adopts this Product recall policy for {business} at {address}. It takes effect on {effective}. The recall coordinator keeps the signed copy with the recall log, and the backup knows where it is."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      },
+      {
+       "p": "Each worker signs after training to show they read and will follow this policy."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, by {review_date}, and within 30 days after any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule or a {regulator} bulletin.",
+        "An inspection finding.",
+        "An incident or near miss under this policy.",
+        "A recall, a mock recall that misses the target time, or a supplier recall that affects us.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The recall coordinator leads the review. {owner} approves changes in writing and adds a row to the adoption record. The coordinator, backup, inventory lead and sales staff are retrained on any change before it takes effect. We keep each old version, marked replaced, for {retention}."
       }
      ]
     }
@@ -1678,51 +3044,295 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "No batch leaves hold without a passing certificate of analysis (COA) and two signatures. These are our default limits. Where the state rule is stricter, the state rule wins."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Limit"
+        ],
+        [
+         "Release a batch with a full passing COA",
+         "Quality lead and {owner}",
+         "Both sign the release log before any sale or transfer"
+        ],
+        [
+         "Choose or change the testing lab",
+         "{owner}",
+         "Only a lab licensed or accredited as the state rule requires; reason written down"
+        ],
+        [
+         "Order a retest of a failed batch",
+         "Quality lead with {owner}",
+         "Only where the state rule allows it; one retest unless {regulator} allows more"
+        ],
+        [
+         "Remediate a failed batch",
+         "{owner}",
+         "Only a method the state rule allows for that failure, with a written plan before work starts"
+        ],
+        [
+         "Destroy a failed batch",
+         "Quality lead",
+         "Under the Waste policy, witnessed and recorded in {track_system}"
+        ],
+        [
+         "Label potency that differs from the COA",
+         "Not allowed",
+         "The label always uses the COA numbers"
+        ]
+       ]
+      },
+      {
+       "p": "Exceptions: a staff member asks in writing, says why, and names the batch. Only {owner} can grant one. It lasts no longer than 30 days or one batch, whichever is shorter. Every exception goes in the exception log with the reason, the end date and who approved it. No exception can allow untested product to be sold, change a sample, or go below what the state rule requires."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This policy also covers anyone who acts for us in sampling or testing: contract samplers, couriers who carry samples, consultants who advise on testing, contract manufacturers, transporters and temp staff in the hold area. They may not pick, alter or swap samples, move held product, or contact a lab to change a result."
+      },
+      {
+       "p": "Their contract must say that they follow this policy, that we may audit their records and visit their site, that they report any sampling error, chain-of-custody gap or suspected tampering to us within 24 hours, and that we can end the contract for a breach. Before we use them, the quality lead checks their license or accreditation and asks for references. We recheck once a year. {business} stays responsible for every batch it sells, whoever handled it."
+      },
+      {
+       "p": "Each person signs this acknowledgment before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Work they do for us",
+         "____"
+        ],
+        [
+         "I have read the Quality control and lab testing policy and will follow it",
+         "____"
+        ],
+        [
+         "I will never pick, alter, swap or delay a sample",
+         "____"
+        ],
+        [
+         "I will report problems to {business} within 24 hours at {phone} or {email}",
+         "____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (quality lead) and date",
+         "____"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "Breaking this policy leads to these steps. We choose the step based on how serious the breach was and whether it happened before."
+      },
+      {
+       "ol": [
+        "Coaching and retraining, written down. Example: a COA checklist left incomplete.",
+        "Written warning. Example: a batch not labeled or kept apart while on hold.",
+        "Final warning or suspension. Example: moving held product without a signed release.",
+        "Termination."
+       ]
+      },
+      {
+       "p": "These go straight to termination: selling or shipping product that failed or was never tested, picking or altering a sample, swapping samples, shopping labs for a better number, changing a COA or a label to hide a result, or falsifying the hold and release log. Where the state rule requires it, we report these to {regulator} or the police."
+      },
+      {
+       "p": "Every step is written down and signed. The same rules apply to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Batches defined, labeled and kept apart",
+         "Production lead",
+         "Batch list and hold area check",
+         "Weekly",
+         "{retention}"
+        ],
+        [
+         "Samples taken by the lab or state sampler",
+         "Quality lead",
+         "Sampling record and chain of custody",
+         "Every batch",
+         "{retention}"
+        ],
+        [
+         "Approved lab only",
+         "{owner_title}",
+         "Lab license or accreditation copy",
+         "Yearly and on change",
+         "{retention}"
+        ],
+        [
+         "COA reviewed against the checklist",
+         "Quality lead",
+         "Signed COA checklist",
+         "Every batch",
+         "{retention}"
+        ],
+        [
+         "Release signed by two people",
+         "Quality lead and {owner_title}",
+         "Hold and release log",
+         "Every batch",
+         "{retention}"
+        ],
+        [
+         "Label matches COA",
+         "Packaging lead",
+         "Label proof with COA attached",
+         "Every batch",
+         "{retention}"
+        ],
+        [
+         "Failed batches held, retested or destroyed",
+         "Quality lead",
+         "Failed-test record, {track_system} entry, destruction record",
+         "Every failure",
+         "{retention}"
+        ],
+        [
+         "Exceptions logged",
+         "{owner_title}",
+         "Exception log",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Contractor acknowledgments current",
+         "Quality lead",
+         "Signed acknowledgments",
+         "Yearly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner} ({owner_title}), the person in charge of license {license}, adopts this Quality control and lab testing policy for {business} at {address}. It takes effect on {effective} and replaces any earlier version. It applies to every batch sampled after that date."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Every employee covered by this policy signs below after training, and again after each new version."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      },
+      {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, with the next review done by {review_date}."
+      },
+      {
+       "p": "We also review it within 30 days of any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule, or a bulletin or guidance from {regulator}.",
+        "An inspection or audit finding.",
+        "An incident or near miss under this policy.",
+        "A failed test, a recall, or a COA or sampling problem found after sale.",
+        "A change of testing lab.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The quality lead leads the review and writes down what was checked and what changed. {owner} ({owner_title}) approves every change in writing and adds a row to the adoption record. Staff who sample, hold, release or label product are retrained on each change before they work under it, and sign the acknowledgment again. The old version is marked superseded and kept for {retention}."
       }
      ]
     }
@@ -1949,51 +3559,295 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "Nothing is sprayed, dusted, drenched or released on plants unless it is on our approved product list. These are our default limits. Where the state rule or the product label is stricter, that wins."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Limit"
+        ],
+        [
+         "Add a product to the approved list",
+         "{owner}",
+         "Only a product the state rule allows on cannabis or hemp, with its label and Safety Data Sheet on file"
+        ],
+        [
+         "Use a listed product on a routine schedule",
+         "IPM lead",
+         "Label rate or lower, never above it"
+        ],
+        [
+         "Treat outside the routine schedule",
+         "IPM lead",
+         "Scouting log must show the action level was reached"
+        ],
+        [
+         "Treat a whole room or field, or within 14 days of planned harvest",
+         "IPM lead and {owner}",
+         "Only if the label's pre-harvest interval ends before harvest"
+        ],
+        [
+         "Use a new beneficial insect or biological product",
+         "IPM lead",
+         "Source and label recorded before release"
+        ],
+        [
+         "Use any product not on the list",
+         "Not allowed",
+         "No one can approve this"
+        ]
+       ]
+      },
+      {
+       "p": "Exceptions: the IPM lead asks in writing, names the room or field, the pest and the product, and says why the normal step will not work. Only {owner} can grant it. It lasts no longer than 14 days. It is logged in the exception log and noted on the application log for the affected batches. No exception can allow a product or use the state rule or label forbids, a shorter re-entry time, or a shorter pre-harvest interval."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This policy covers outside pest control companies, crop consultants, custom applicators, beneficial insect suppliers, landscapers who work near grow areas, farm labor contractors and temp staff. They use only products on our approved list, follow the label, keep people out during re-entry times, and give us an application record the same day."
+      },
+      {
+       "p": "Their contract must say that they follow this policy, that we may audit their records and products, that they report any spill, exposure, wrong product or label mistake to us within 24 hours, and that we can end the contract for a breach. Before they start, the IPM lead checks any applicator license the state requires and their insurance. We recheck once a year. {business} stays responsible for what is applied on its site, whoever applied it."
+      },
+      {
+       "p": "Each person signs this acknowledgment before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Applicator license number, if required",
+         "____"
+        ],
+        [
+         "Work they do for us",
+         "____"
+        ],
+        [
+         "I have read the Pest management policy and will use only approved products as labeled",
+         "____"
+        ],
+        [
+         "I will record every application the same day and report problems within 24 hours to {phone} or {email}",
+         "____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (IPM lead) and date",
+         "____"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "Breaking this policy leads to these steps, based on how serious it was and whether it happened before."
+      },
+      {
+       "ol": [
+        "Coaching and retraining, written down. Example: an application logged late.",
+        "Written warning. Example: entering a treated area before the re-entry time ends.",
+        "Final warning or suspension. Example: mixing above the label rate.",
+        "Termination."
+       ]
+      },
+      {
+       "p": "These go straight to termination: using a product that is not on the approved list or that the state rule bans, hiding or falsifying an application record, spraying inside the pre-harvest interval and not reporting it, or sending a worker into a treated area during a restricted-entry interval. Where the state rule requires it, we report these to {regulator}, the state agriculture agency or the police."
+      },
+      {
+       "p": "Every step is written down and signed. The same rules apply to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Approved product list kept current",
+         "{owner_title}",
+         "Signed list with labels and Safety Data Sheets",
+         "Yearly and on change",
+         "{retention}"
+        ],
+        [
+         "Shelf matches approved list",
+         "IPM lead",
+         "Chemical storage check",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "New plants quarantined and inspected",
+         "IPM lead",
+         "Quarantine log",
+         "Each arrival",
+         "{retention}"
+        ],
+        [
+         "Scouting on schedule",
+         "IPM lead",
+         "Scouting log",
+         "Weekly review",
+         "{retention}"
+        ],
+        [
+         "Applications recorded at label rate",
+         "Applicator",
+         "Pesticide application log",
+         "Each application",
+         "{retention}"
+        ],
+        [
+         "Re-entry and pre-harvest times kept",
+         "IPM lead",
+         "Application log and posted signs",
+         "Each application and before harvest",
+         "{retention}"
+        ],
+        [
+         "Storage locked, original containers",
+         "IPM lead",
+         "Storage check",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Worker protection training done",
+         "{owner_title}",
+         "Training log",
+         "Yearly",
+         "{retention}"
+        ],
+        [
+         "Contractor acknowledgments current",
+         "IPM lead",
+         "Signed acknowledgments",
+         "Yearly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner} ({owner_title}), the person in charge of license {license}, adopts this Pest management and pesticide use policy for {business} at {address}. It takes effect on {effective} and replaces any earlier version. It applies to every application made after that date."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Every employee covered by this policy signs below after training, and again after each new version."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      },
+      {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, with the next review done by {review_date}."
+      },
+      {
+       "p": "We also review it within 30 days of any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule, or a bulletin or guidance from {regulator}.",
+        "An inspection or audit finding.",
+        "An incident or near miss under this policy.",
+        "A failed residue test or a pesticide exposure.",
+        "A new pest problem the current list does not handle.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The IPM lead leads the review and writes down what was checked and what changed. {owner} ({owner_title}) approves every change in writing and adds a row to the adoption record. Applicators and staff who scout or enter treated areas are retrained on each change before they work under it, and sign the acknowledgment again. The old version is marked superseded and kept for {retention}."
       }
      ]
     }
@@ -2237,51 +4091,295 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "Cleaning follows the schedule in this policy. These are our default limits. Where the state rule or a product label is stricter, that wins."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Limit"
+        ],
+        [
+         "Add a cleaner or sanitizer",
+         "Sanitation lead",
+         "Label allows use on surfaces that touch product; Safety Data Sheet on file first"
+        ],
+        [
+         "Change how often an area is cleaned",
+         "Sanitation lead and {owner}",
+         "Never less often than the schedule above or the state rule"
+        ],
+        [
+         "Let a worker back on open product after illness",
+         "Manager",
+         "Symptom free, and a note from a health provider where the state rule asks for one"
+        ],
+        [
+         "Use product from an area with a missed cleaning or a pest or mold sign",
+         "Sanitation lead and quality lead",
+         "Product stays on hold until both agree in writing"
+        ],
+        [
+         "Hire or change the pest control company",
+         "{owner}",
+         "Licensed where the state requires it"
+        ],
+        [
+         "Eat, drink or smoke in a product area",
+         "Not allowed",
+         "No one can approve this"
+        ]
+       ]
+      },
+      {
+       "p": "Exceptions: a staff member asks in writing and says what part of the schedule cannot be met and why (for example, a broken sink). Only {owner} can grant it. It lasts no longer than 7 days, and a fix is planned the same day. It is logged in the exception log. No exception can allow open product to be handled without hand washing, or go below what the state rule requires."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This policy covers cleaning companies, pest control companies, equipment service techs, contract trimmers, contract manufacturers, drivers and temp staff who enter product areas or vehicles. They follow our hygiene rules, use only cleaners we have approved near product, and sign the cleaning or service log for what they do."
+      },
+      {
+       "p": "Their contract must say that they follow this policy, that we may audit their work and records, that they report any contamination, pest sign, chemical spill or illness to us within 24 hours, and that we can end the contract for a breach. The sanitation lead checks any license the state requires, their insurance and the Safety Data Sheets for products they bring. We recheck once a year. {business} stays responsible for the condition of its site and product, whoever cleaned it."
+      },
+      {
+       "p": "Each person signs this acknowledgment before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Work they do for us",
+         "____"
+        ],
+        [
+         "I have read the Sanitation and hygiene policy and will follow it",
+         "____"
+        ],
+        [
+         "I will use only approved cleaners near product and bring Safety Data Sheets for my products",
+         "____"
+        ],
+        [
+         "I will report contamination, pests, spills or illness within 24 hours to {phone} or {email}",
+         "____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (sanitation lead) and date",
+         "____"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "Breaking this policy leads to these steps, based on how serious it was and whether it happened before."
+      },
+      {
+       "ol": [
+        "Coaching and retraining, written down. Example: a cleaning task done but not initialed.",
+        "Written warning. Example: skipping hand washing or gloves at an open-product table.",
+        "Final warning or suspension. Example: handling open product while sick, or eating in a product area after a warning.",
+        "Termination."
+       ]
+      },
+      {
+       "p": "These go straight to termination: signing the cleaning log for work not done, hiding mold, pests or contamination from the sanitation lead, or moving product that was put on hold for contamination. Where the state rule requires it, we report these to {regulator} or the health department."
+      },
+      {
+       "p": "Every step is written down and signed. The same rules apply to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Cleaning schedule followed",
+         "Sanitation lead",
+         "Cleaning log",
+         "Weekly review",
+         "{retention}"
+        ],
+        [
+         "Hand-washing stations stocked and working",
+         "Sanitation lead",
+         "Daily checklist",
+         "Daily",
+         "{retention}"
+        ],
+        [
+         "Only approved cleaners in use",
+         "Sanitation lead",
+         "Approved cleaner list and Safety Data Sheets",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Sick workers kept off open product",
+         "Manager",
+         "Illness notes",
+         "Each report",
+         "{retention}"
+        ],
+        [
+         "Pest control done",
+         "Sanitation lead",
+         "Service reports",
+         "Each visit and monthly",
+         "{retention}"
+        ],
+        [
+         "Leaks, standing water and mold fixed",
+         "Facility lead",
+         "Maintenance log",
+         "Weekly",
+         "{retention}"
+        ],
+        [
+         "Equipment cleaned after each run",
+         "Production lead",
+         "Equipment cleaning record",
+         "Each run",
+         "{retention}"
+        ],
+        [
+         "Vehicles cleaned",
+         "Delivery lead",
+         "Vehicle cleaning log",
+         "Weekly",
+         "{retention}"
+        ],
+        [
+         "Staff trained in hygiene and chemical hazards",
+         "{owner_title}",
+         "Training log",
+         "At hire and yearly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner} ({owner_title}), the person in charge of license {license}, adopts this Sanitation and hygiene policy for {business} at {address}. It takes effect on {effective} and replaces any earlier version. It applies to every area and vehicle listed in the scope."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Every employee covered by this policy signs below after training, and again after each new version."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      },
+      {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, with the next review done by {review_date}."
+      },
+      {
+       "p": "We also review it within 30 days of any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule, or a bulletin or guidance from {regulator}.",
+        "An inspection or audit finding.",
+        "An incident or near miss under this policy.",
+        "A contamination finding, a failed microbial test, or a pest or mold problem.",
+        "New equipment or a new cleaning product.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The sanitation lead leads the review and writes down what was checked and what changed. {owner} ({owner_title}) approves every change in writing and adds a row to the adoption record. Staff are retrained on each change before they work under it, and sign the acknowledgment again. The old version is marked superseded and kept for {retention}."
       }
      ]
     }
@@ -2451,51 +4549,295 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "Every water source, discharge and fuel or chemical store needs approval before use. These are our default limits. Where the state rule, a county rule or a permit is stricter, that wins."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Limit"
+        ],
+        [
+         "Use a new water source",
+         "{owner}",
+         "Permit, water right, well registration or utility account on file first"
+        ],
+        [
+         "Water use above the plan",
+         "Site lead tells {owner}",
+         "Any month more than 10 percent above the same month last year, or above a permit limit"
+        ],
+        [
+         "Discharge wash or irrigation water",
+         "{owner}",
+         "Only to a place a permit or the utility allows; never to a stream, ditch or neighbor's land"
+        ],
+        [
+         "Store fuel or chemicals",
+         "Site lead",
+         "Covered, on secondary containment, and away from wells and water; setbacks per the state or county rule"
+        ],
+        [
+         "Ground work on slopes or near water",
+         "{owner}",
+         "Erosion controls in place before work starts"
+        ],
+        [
+         "Report a spill to an agency",
+         "{owner}, or the site lead if the owner cannot be reached",
+         "Same day the reporting need is known"
+        ]
+       ]
+      },
+      {
+       "p": "Exceptions: the site lead asks in writing and says what cannot be met and why (for example, a broken meter or a flooded containment). Only {owner} can grant it. It lasts no longer than 30 days, with a fix date set. It is logged in the exception log. No exception can allow a discharge, a water use or a setback that the state rule, a county rule or a permit forbids."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This policy covers well drillers, water haulers, irrigation and HVAC contractors, fuel suppliers, excavators, environmental consultants, waste haulers and temp staff on the site. They keep fuel and chemicals contained, keep runoff on the property, and use only water sources we have approved."
+      },
+      {
+       "p": "Their contract must say that they follow this policy, that we may audit their work and records, that they report any spill, leak, discharge or agency contact to us within 24 hours (at once for a spill that reaches water), and that we can end the contract for a breach. The site lead checks any license or permit their work needs and their insurance. We recheck once a year. {business} stays responsible for its water use and anything that leaves the site, whoever caused it."
+      },
+      {
+       "p": "Each person signs this acknowledgment before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Work they do for us",
+         "____"
+        ],
+        [
+         "License or permit number, if required",
+         "____"
+        ],
+        [
+         "I have read the Water, energy and environmental protection policy and will follow it",
+         "____"
+        ],
+        [
+         "I will report any spill, leak or discharge within 24 hours to {phone} or {email}, and at once if it reaches water",
+         "____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (site lead) and date",
+         "____"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "Breaking this policy leads to these steps, based on how serious it was and whether it happened before."
+      },
+      {
+       "ol": [
+        "Coaching and retraining, written down. Example: a meter reading missed.",
+        "Written warning. Example: chemicals left uncovered or off containment.",
+        "Final warning or suspension. Example: letting wash water run off the property.",
+        "Termination."
+       ]
+      },
+      {
+       "p": "These go straight to termination: drawing from a source we have no right to use, dumping chemicals, fuel or waste water, hiding or failing to report a spill, or falsifying a meter reading or report. Where the state rule requires it, we report these to {regulator}, the state environmental agency or local authorities."
+      },
+      {
+       "p": "Every step is written down and signed. The same rules apply to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Water sources and permits current",
+         "{owner_title}",
+         "Water source list with permit copies",
+         "Yearly and before renewal dates",
+         "While in use plus {retention}"
+        ],
+        [
+         "Meters read",
+         "Site lead",
+         "Water use log",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Energy use tracked",
+         "Site lead",
+         "Energy log from bills",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Storage covered and contained",
+         "Site lead",
+         "Storage inspection",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Setbacks kept",
+         "{owner_title}",
+         "Site map",
+         "Yearly and on any change",
+         "{retention}"
+        ],
+        [
+         "Erosion and runoff controlled",
+         "Site lead",
+         "Site inspection with photos",
+         "Monthly and after heavy rain",
+         "{retention}"
+        ],
+        [
+         "Spill kits stocked",
+         "Site lead",
+         "Spill kit checklist",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Spills reported",
+         "{owner_title}",
+         "Spill report and agency notices",
+         "Each spill",
+         "{retention}"
+        ],
+        [
+         "Contractor acknowledgments current",
+         "Site lead",
+         "Signed acknowledgments",
+         "Yearly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner} ({owner_title}), the person in charge of license {license}, adopts this Water, energy and environmental protection policy for {business} at {address}. It takes effect on {effective} and replaces any earlier version. It applies to every water source, store and work area at the site."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Every employee covered by this policy signs below after training, and again after each new version."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      },
+      {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, with the next review done by {review_date}."
+      },
+      {
+       "p": "We also review it within 30 days of any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule, or a bulletin or guidance from {regulator}.",
+        "An inspection or audit finding.",
+        "An incident or near miss under this policy.",
+        "A spill, a runoff problem or an agency notice.",
+        "A new water source, permit, well or generator.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The site lead leads the review and writes down what was checked and what changed. {owner} ({owner_title}) approves every change in writing and adds a row to the adoption record. Site staff are retrained on each change before they work under it, and sign the acknowledgment again. The old version is marked superseded and kept for {retention}."
       }
      ]
     }
@@ -2664,51 +5006,295 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "Odor controls run all the time product is on site. These are our default limits. Where the state rule, a local rule or our odor plan on file is stricter, that wins."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Limit"
+        ],
+        [
+         "Change filters, fans or the odor setup",
+         "{owner}",
+         "Change must match or improve the odor plan on file; tell the permit office if the plan requires it"
+        ],
+        [
+         "Run odor-heavy work with a filter or fan down",
+         "Facility lead and {owner}",
+         "Up to 24 hours, doors closed, and only if the work cannot wait"
+        ],
+        [
+         "Strong odor at the property line",
+         "Facility lead",
+         "Check equipment within 1 hour; stop odor-heavy work if it is not fixed in 4 hours"
+        ],
+        [
+         "Close a complaint",
+         "Facility lead",
+         "Site checked within one business day and the finding written down"
+        ],
+        [
+         "Answer a city, county or {regulator} notice",
+         "{owner}",
+         "By the notice deadline, with copies kept"
+        ],
+        [
+         "Harvest or dry outdoors near a property line",
+         "{owner}",
+         "Only where the odor plan allows it"
+        ]
+       ]
+      },
+      {
+       "p": "Exceptions: the facility lead asks in writing and says what cannot be met and why (for example, a filter on back order). Only {owner} can grant it. It lasts no longer than 14 days, with a fix date set. It is logged in the exception log. No exception can go below what the state rule, a local rule or the odor plan on file requires."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This policy covers HVAC and filter contractors, harvest and trim crews, drying contractors, property managers, security staff who take neighbor calls, and temp staff. They keep doors closed, keep odor equipment running, and pass every neighbor concern to us the same day."
+      },
+      {
+       "p": "Their contract must say that they follow this policy, that we may audit their work and service records, that they report any equipment failure, odor problem or neighbor complaint to us within 24 hours, and that we can end the contract for a breach. The facility lead checks HVAC contractors' licenses and insurance. We recheck once a year. {business} stays responsible for odor from its site, whoever was working."
+      },
+      {
+       "p": "Each person signs this acknowledgment before starting:"
+      },
+      {
+       "table": [
+        [
+         "Item",
+         "Fill in"
+        ],
+        [
+         "Name and company",
+         "____"
+        ],
+        [
+         "Work they do for us",
+         "____"
+        ],
+        [
+         "I have read the Odor control policy and will follow it",
+         "____"
+        ],
+        [
+         "I will keep doors closed and odor equipment running",
+         "____"
+        ],
+        [
+         "I will pass any neighbor complaint or equipment failure to {business} within 24 hours at {phone} or {email}",
+         "____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Checked by (facility lead) and date",
+         "____"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "Breaking this policy leads to these steps, based on how serious it was and whether it happened before."
+      },
+      {
+       "ol": [
+        "Coaching and retraining, written down. Example: a property line check not logged.",
+        "Written warning. Example: propping open a door to a grow or drying room.",
+        "Final warning or suspension. Example: a neighbor complaint not passed on the same day.",
+        "Termination."
+       ]
+      },
+      {
+       "p": "These go straight to termination: turning off or bypassing odor equipment to save time or money without approval, falsifying the odor or complaint log, or threatening or arguing with a neighbor who complains. Where the state rule or our permit requires it, we report odor violations to {regulator} or local authorities."
+      },
+      {
+       "p": "Every step is written down and signed. The same rules apply to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Rooms under negative pressure",
+         "Facility lead",
+         "Pressure check log",
+         "Daily",
+         "{retention}"
+        ],
+        [
+         "Filters changed on schedule",
+         "Facility lead",
+         "Filter change log",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Doors and airlocks kept closed",
+         "Shift lead",
+         "Door check on the shift checklist",
+         "Each shift",
+         "{retention}"
+        ],
+        [
+         "Property line checks done",
+         "Facility lead",
+         "Odor check log",
+         "Weekly, daily at harvest",
+         "{retention}"
+        ],
+        [
+         "Odor-heavy work timed for weather",
+         "Production lead",
+         "Work schedule with weather note",
+         "Each harvest",
+         "{retention}"
+        ],
+        [
+         "Complaints logged and answered",
+         "Facility lead",
+         "Complaint log",
+         "Weekly review",
+         "{retention}"
+        ],
+        [
+         "Odor plan matches the site",
+         "{owner_title}",
+         "Odor plan on file with permit",
+         "Yearly and on any change",
+         "{retention}"
+        ],
+        [
+         "Agency notices answered",
+         "{owner_title}",
+         "Notices and responses",
+         "Each notice",
+         "{retention}"
+        ],
+        [
+         "Contractor acknowledgments current",
+         "Facility lead",
+         "Signed acknowledgments",
+         "Yearly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "{owner} ({owner_title}), the person in charge of license {license}, adopts this Odor control policy for {business} at {address}. It takes effect on {effective} and replaces any earlier version. It applies to every building, greenhouse and field at the site."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ],
         [
-         "",
-         "",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
       },
       {
+       "p": "Every employee covered by this policy signs below after training, and again after each new version."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      },
+      {
+       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, with the next review done by {review_date}."
+      },
+      {
+       "p": "We also review it within 30 days of any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule, or a bulletin or guidance from {regulator}.",
+        "An inspection or audit finding.",
+        "An incident or near miss under this policy.",
+        "A neighbor complaint that we confirm, or a notice from a city or county.",
+        "New odor equipment, a new building or a change to the odor plan on file.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The facility lead leads the review and writes down what was checked and what changed. {owner} ({owner_title}) approves every change in writing and adds a row to the adoption record. Facility staff and shift leads are retrained on each change before they work under it, and sign the acknowledgment again. The old version is marked superseded and kept for {retention}."
       }
      ]
     }
@@ -2956,51 +5542,291 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "p": "In a real emergency, anyone may call 911, pull an alarm or leave without asking. People come before product and property."
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Default limit"
+        ],
+        [
+         "Going back into the building after an evacuation",
+         "Emergency coordinator",
+         "Only after fire or police give the all-clear"
+        ],
+        [
+         "Staying behind to shut down extraction, gas or CO2",
+         "Emergency coordinator, in advance",
+         "Named, trained staff only; leave within 2 minutes"
+        ],
+        [
+         "Moving product off site after an emergency",
+         "Compliance lead, with the owner's OK",
+         "Recorded in {track_system}; {regulator} told as the state rule requires"
+        ],
+        [
+         "Releasing product held after smoke, water or chemical exposure",
+         "Compliance lead, after a written check",
+         "Damaged or failed lots go to waste, not sale"
+        ],
+        [
+         "Delaying the yearly drill",
+         "Owner only",
+         "Up to 60 days"
+        ],
+        [
+         "Changing exit routes or the meeting spot",
+         "Owner, after a walk-through",
+         "New maps posted the same day"
+        ]
+       ]
+      },
+      {
+       "p": "Any other exception needs a written request to the owner saying what, why and for how long. Only the owner grants it, for no more than 90 days, and it goes in the exceptions log with the reason, end date and approver. No exception can go below what the state rule, the fire code or OSHA requires, and no exception may block an exit or turn off an alarm."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This plan covers everyone who works on our premises for us: temp staff, guards, the alarm company, cleaners, electricians, equipment technicians, pest control, transporters and consultants. Each one must:"
+      },
+      {
+       "ul": [
+        "Know the two nearest exits and the meeting spot.",
+        "Sign the visitor log so they are counted.",
+        "Tell us first about hazards they bring in, such as hot work, solvents or gas cylinders.",
+        "Report any emergency, injury or near miss within 24 hours, and at once if anyone is hurt.",
+        "Alarm company: keep our call list current."
+       ]
+      },
+      {
+       "table": [
+        [
+         "Emergency plan acknowledgment",
+         ""
+        ],
+        [
+         "Name",
+         "____"
+        ],
+        [
+         "Company",
+         "____"
+        ],
+        [
+         "I was shown the exits, the meeting spot, the alarm and the extinguishers",
+         "Initials ____"
+        ],
+        [
+         "I will follow this plan and the coordinator's directions",
+         "Initials ____"
+        ],
+        [
+         "I will report any emergency, injury or near miss within 24 hours",
+         "Initials ____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ]
+       ]
+      },
+      {
+       "p": "Every contract for on-site work requires the contractor to follow this plan, gives us the right to audit their safety and training records, requires problem reports within 24 hours, and lets us end the contract for a breach. Before the first visit, and each year, we check their insurance and any license the job needs. {business} stays responsible to {regulator} and OSHA for safety and product on our premises."
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "p": "We use these steps for breaches of this plan:"
+      },
+      {
+       "ol": [
+        "Coaching and retraining, for example for not knowing the meeting spot.",
+        "Written warning, for a repeat or for skipping a drill without a reason.",
+        "Final warning or suspension, for ignoring the coordinator during an alarm or drill.",
+        "Termination."
+       ]
+      },
+      {
+       "p": "Some breaches go straight to the top step:"
+      },
+      {
+       "ul": [
+        "Taking product during an evacuation or emergency. We treat this as theft or diversion.",
+        "Turning off, covering or disabling an alarm, camera or fire system.",
+        "Blocking or locking an emergency exit.",
+        "Falsifying a drill log, incident report or injury report.",
+        "Going back in against the coordinator's order, or sending someone else back in.",
+        "Hiding a serious injury."
+       ]
+      },
+      {
+       "p": "We report to {regulator}, OSHA or police when the rule requires it. Every step is written down and kept in the personnel file. We apply these steps the same way to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Written plan and posted exit maps",
+         "Owner",
+         "Current plan and dated photos of posted maps",
+         "Yearly and after any layout change",
+         "{retention}"
+        ],
+        [
+         "Evacuation drill",
+         "Emergency coordinator",
+         "Drill log",
+         "At least yearly",
+         "{retention}"
+        ],
+        [
+         "Head count at the meeting spot",
+         "Emergency coordinator",
+         "Marked staff and visitor log",
+         "Every drill and event",
+         "{retention}"
+        ],
+        [
+         "Extinguishers and exit lights",
+         "Facilities lead",
+         "Inspection tags and check sheet",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Shutdown of extraction, gas and CO2",
+         "Extraction or production lead",
+         "Shutdown checklist and list of trained staff",
+         "Every drill",
+         "{retention}"
+        ],
+        [
+         "Product hold and loss report after an event",
+         "Compliance lead",
+         "{track_system} entries and notice to {regulator}",
+         "After every event",
+         "{retention}"
+        ],
+        [
+         "Injury reporting",
+         "Owner",
+         "Incident reports and OSHA report copies",
+         "After every event",
+         "{retention}"
+        ],
+        [
+         "Staff training on this plan",
+         "Trainer",
+         "Signed training records",
+         "At hire, on any change, yearly",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "The owner or the person in charge of license {license} adopts this emergency action plan by signing the first row. It takes effect on {effective}. Each new version gets its own signed row."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
-        ],
-        [
-         "",
-         "",
-         "",
-         ""
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ]
        ]
       },
       {
+       "p": "Each worker signs after training to show they know two ways out, the meeting spot and their role."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, by {review_date}, and within 30 days of any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule or a bulletin from {regulator}.",
+        "An inspection finding.",
+        "A fire, injury, robbery, leak, flood or power loss, a near miss, or a drill that showed a problem.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The owner leads the review with the emergency coordinator, walking the building to check exits and equipment against the plan."
+      },
+      {
+       "p": "The owner approves each change in the adoption record. Staff are retrained within 14 days, and new exit maps go up the same day."
+      },
+      {
+       "p": "We keep each old version for {retention} after it is replaced."
       }
      ]
     }
@@ -3232,51 +6058,308 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Default limit"
+        ],
+        [
+         "Letting a worker do a task alone",
+         "Trainer, after watching them do it correctly",
+         "Never before the sign-off is on file"
+        ],
+        [
+         "Working in a licensed area before a required badge or agent card is issued",
+         "No one",
+         "Not allowed"
+        ],
+        [
+         "Counting a past job or outside course instead of our training",
+         "Compliance lead, after a skills check",
+         "Our own exits, cameras and {track_system} are always trained here"
+        ],
+        [
+         "Refresher training up to 30 days late",
+         "Compliance lead",
+         "Worker keeps the task, with a set make-up date"
+        ],
+        [
+         "Refresher training 31 to 60 days late",
+         "Owner",
+         "Written plan; past 60 days the worker comes off that task"
+        ],
+        [
+         "Naming a new trainer",
+         "Owner",
+         "Has passed the topic and done the work for 90 days"
+        ],
+        [
+         "Changing training content",
+         "Compliance lead drafts, owner approves",
+         "Affected staff retrained within 30 days"
+        ]
+       ]
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "p": "Any other exception needs a written request to the compliance lead saying what, why and for how long. The compliance lead may grant up to 30 days; only the owner may grant more, up to 60 days. Each exception goes in the exceptions log with the reason, end date and approver. No exception can go below the state rule or federal chemical and pesticide safety training, and none lets an untrained worker handle product, chemicals, cash or {track_system} alone."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "This policy also covers agency temps, contractors in product areas, guards, transporters, event staff and outside trainers. Each one must:"
+      },
+      {
+       "ul": [
+        "Finish the training on this policy that fits their work before they start.",
+        "Hold any badge or agent card the state rule requires, and tell us before it expires.",
+        "For agencies and contractors: keep their own training records and give us copies when asked.",
+        "For outside trainers: teach from our current policies, not their own forms.",
+        "Report any training gap, badge problem or incident to us within 24 hours."
+       ]
+      },
+      {
+       "table": [
+        [
+         "Training acknowledgment",
+         ""
+        ],
+        [
+         "Name",
+         "____"
+        ],
+        [
+         "Company",
+         "____"
+        ],
+        [
+         "Role",
+         "____"
+        ],
+        [
+         "Badge or agent card number and expiry",
+         "____"
+        ],
+        [
+         "Topics I was trained on here",
+         "____"
+        ],
+        [
+         "I will work only on tasks I was signed off for",
+         "Initials ____"
+        ],
+        [
+         "I will report problems within 24 hours",
+         "Initials ____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Trainer",
+         "____"
+        ]
+       ]
+      },
+      {
+       "p": "Contracts for these workers require them to follow this policy, give us the right to audit their training records, require problem reports within 24 hours, and let us end the contract for a breach. We check badges at each assignment and review one contractor's records every 3 months. {business} stays responsible to {regulator} for the work they do for us."
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "ol": [
+        "Coaching and retraining, for example for missing a scheduled class.",
+        "Written warning, for a repeat or a refresher left past its make-up date.",
+        "Final warning or suspension, for doing a task you were not signed off for.",
+        "Termination."
+       ]
+      },
+      {
+       "p": "Some breaches go straight to the top step:"
+      },
+      {
+       "ul": [
+        "Forging a training signature or backdating a training record.",
+        "Signing someone off without watching them do the work.",
+        "Using another person's badge or login, or letting someone use yours.",
+        "Working in a licensed area with a badge you know has expired.",
+        "Lying about a background check, credential or past training."
+       ]
+      },
+      {
+       "p": "Trainers and managers who sign off untrained staff face the same steps. We report to {regulator} or police when the rule requires it, such as for badge misuse. Every step is written down and kept in the personnel file, and applied the same way to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Pre-hire age and background checks where required",
+         "Owner",
+         "Hiring checklist",
+         "Each hire",
+         "{retention} after the worker leaves"
+        ],
+        [
+         "Badges and agent cards current",
+         "Compliance lead",
+         "Badge copies and expiry tracker",
+         "Monthly",
+         "While employed plus {retention}"
+        ],
+        [
+         "Core training before the first shift",
+         "Trainer",
+         "Signed record dated before the first shift",
+         "Each hire",
+         "{retention} after the worker leaves"
+        ],
+        [
+         "Sign-off before working alone",
+         "Trainer",
+         "Task sign-off sheet",
+         "Each new task",
+         "{retention} after the worker leaves"
+        ],
+        [
+         "Chemical hazard training and chemical list",
+         "Safety lead",
+         "Hazard program, chemical list, training record",
+         "Each new chemical; yearly",
+         "{retention}"
+        ],
+        [
+         "Pesticide safety training where it applies",
+         "Cultivation lead",
+         "Pesticide training record",
+         "Yearly",
+         "{retention}"
+        ],
+        [
+         "Refreshers on time",
+         "Compliance lead",
+         "Training matrix with due dates",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Retraining after a rule change or mistake",
+         "Compliance lead",
+         "Retraining record tied to the change",
+         "Each event",
+         "{retention}"
+        ],
+        [
+         "Contractor and temp training",
+         "Hiring manager",
+         "Signed acknowledgment and agency records",
+         "Each assignment",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "The owner or the person in charge of license {license} adopts this training policy by signing the first row. It takes effect on {effective}. Each new version gets its own signed row."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
-        ],
-        [
-         "",
-         "",
-         "",
-         ""
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ]
        ]
       },
       {
+       "p": "Each worker signs to show they work only on tasks they were signed off for."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, by {review_date}, and within 30 days of any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule or a bulletin from {regulator}.",
+        "An inspection finding.",
+        "An incident, near miss or pattern of mistakes traced to training.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The compliance lead leads the review, checking a sample of records against who does which tasks."
+      },
+      {
+       "p": "The owner approves each change in the adoption record. Affected staff are retrained within 30 days."
+      },
+      {
+       "p": "We keep each old version for {retention} after it is replaced."
       }
      ]
     }
@@ -3465,51 +6548,297 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Default limit"
+        ],
+        [
+         "Any visit to a limited-access area",
+         "Host, with the manager on duty",
+         "Logged and escorted every time; planned a day ahead when possible"
+        ],
+        [
+         "Group visits (tours, investors, media)",
+         "Owner",
+         "No more than 3 visitors per escort; owner approves groups over 6"
+        ],
+        [
+         "Visitor under the minimum age for the area",
+         "No one",
+         "Not allowed"
+        ],
+        [
+         "Photos or video by a visitor",
+         "Owner, in writing",
+         "Never of cameras, safes, vaults, alarm panels or {track_system} screens"
+        ],
+        [
+         "Contractor working without a constant escort",
+         "Owner, in writing",
+         "Only in a cleared area with no product, cameras on, host check-in every 30 minutes"
+        ],
+        [
+         "Product or samples leaving with a visitor",
+         "Compliance lead",
+         "Only as a transfer or sample recorded in {track_system}"
+        ],
+        [
+         "Inspectors from {regulator}",
+         "No approval needed",
+         "We never delay a lawful inspection; call the owner at once"
+        ]
+       ]
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "p": "Any other exception needs a written request to the owner saying what, why and for how long. Only the owner can grant it, for no more than 30 days, and it goes in the exceptions log with the reason, end date and approver. No exception can go below the state rule. No exception allows an unlogged visitor or an unescorted visitor near product."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "Some people run visitor access for us or bring others in: guard companies and reception staff, contractors with their own crews, transporters, consultants who lead tours and vendors with standing visits. Each one must:"
+      },
+      {
+       "ul": [
+        "Follow the sign-in, ID, badge and escort steps for everyone they bring.",
+        "Bring only the workers we approved, never an unannounced crew member.",
+        "Wear their badge in plain sight and return it at sign-out.",
+        "Report a lost badge, a person following someone through a door, or anyone unescorted, within 24 hours, and at once if theft is suspected."
+       ]
+      },
+      {
+       "table": [
+        [
+         "Visitor access acknowledgment",
+         ""
+        ],
+        [
+         "Name",
+         "____"
+        ],
+        [
+         "Company",
+         "____"
+        ],
+        [
+         "Reason for access",
+         "____"
+        ],
+        [
+         "I will sign in and out and wear my badge",
+         "Initials ____"
+        ],
+        [
+         "I will stay with my escort and bring only approved workers",
+         "Initials ____"
+        ],
+        [
+         "I will report problems within 24 hours",
+         "Initials ____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ],
+        [
+         "Host",
+         "____"
+        ]
+       ]
+      },
+      {
+       "p": "Contracts with these companies require them to follow this policy, give us the right to audit their logs and worker lists, require problem reports within 24 hours, and let us end the contract for a breach. We check each worker's ID at every visit, compare the visitor log with camera footage each month, and review standing vendors yearly. {business} stays responsible to {regulator} for everyone on our premises."
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "ol": [
+        "Coaching and retraining, for example for a missing sign-out time.",
+        "Written warning, for a repeat or a badge not collected.",
+        "Final warning or suspension, for leaving a visitor alone in a limited-access area.",
+        "Termination."
+       ]
+      },
+      {
+       "p": "Some breaches go straight to the top step:"
+      },
+      {
+       "ul": [
+        "Letting someone into a limited-access area on purpose without logging or escorting them.",
+        "Propping open or disabling a door, lock or camera.",
+        "Lending your badge, key or access code.",
+        "Falsifying the visitor log.",
+        "Handing product to a visitor off the record.",
+        "Refusing or getting in the way of a lawful inspection."
+       ]
+      },
+      {
+       "p": "We report to {regulator} or police when the rule requires it, such as for suspected theft or diversion. Every step is written down and kept in the personnel file, and applied the same way to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "ID check and visitor log",
+         "Host",
+         "Visitor log entry",
+         "Daily, by the shift lead",
+         "{retention}"
+        ],
+        [
+         "Escort at all times",
+         "Host",
+         "Camera footage matched to the log",
+         "Monthly sample of 5 visits",
+         "Footage {camera_days} days; review notes {retention}"
+        ],
+        [
+         "Visitor badge count",
+         "Shift lead",
+         "Badge count sheet",
+         "Each close",
+         "{retention}"
+        ],
+        [
+         "Approval of limited-access visits",
+         "Owner",
+         "Approval note or email",
+         "Each visit",
+         "{retention}"
+        ],
+        [
+         "Contractor acknowledgment and insurance",
+         "Facilities lead",
+         "Signed form and insurance certificate",
+         "Before the first visit, then yearly",
+         "{retention}"
+        ],
+        [
+         "Inspector visits",
+         "Manager on duty",
+         "Inspector log and copies of notices",
+         "Each visit",
+         "{retention}"
+        ],
+        [
+         "Law enforcement requests",
+         "Owner",
+         "Written request and our response",
+         "Each request",
+         "{retention}"
+        ],
+        [
+         "Access codes and keys",
+         "Security lead",
+         "Code change and key log",
+         "When staff leave, and every 3 months",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "The owner or the person in charge of license {license} adopts this visitor and contractor access policy by signing the first row. It takes effect on {effective}. Each new version gets its own signed row."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
-        ],
-        [
-         "",
-         "",
-         "",
-         ""
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ]
        ]
       },
       {
+       "p": "Each worker signs to show they will log, badge and escort every visitor and will stop anyone without a badge."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, by {review_date}, and within 30 days of any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule or a bulletin from {regulator}.",
+        "An inspection finding.",
+        "A visitor incident, an unescorted visitor or a near miss.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The owner leads the review with the security lead, comparing a month of visitor logs with camera footage."
+      },
+      {
+       "p": "The owner approves each change in the adoption record. Staff are retrained within 30 days."
+      },
+      {
+       "p": "We keep each old version for {retention} after it is replaced."
       }
      ]
     }
@@ -3745,51 +7074,308 @@
      ]
     },
     {
-     "h": "Review and approval",
+     "h": "Approvals, limits and exceptions",
      "blocks": [
       {
-       "p": "{owner} ({owner_title}) approves this policy for {business}, license {license}, at {address}. It takes effect on {effective}. It will be reviewed by {review_date}, and sooner if {regulator} changes its rules, an inspection or audit finds a problem, something goes wrong, or the business changes how it works."
+       "table": [
+        [
+         "Decision",
+         "Who may approve",
+         "Default limit"
+        ],
+        [
+         "Destroying records past their keep-for date",
+         "Owner signs the list",
+         "Never while a legal hold is open"
+        ],
+        [
+         "Placing a legal hold",
+         "Compliance lead or owner",
+         "Starts the day we learn of an inspection, audit, lawsuit, recall or tax question"
+        ],
+        [
+         "Lifting a legal hold",
+         "Owner",
+         "Only after the matter is closed in writing"
+        ],
+        [
+         "Correcting a record",
+         "Person who made it: one line, initials, date",
+         "Any change more than 24 hours old, or in {track_system}, needs the compliance lead"
+        ],
+        [
+         "Moving records off the licensed premises",
+         "Owner",
+         "Only where the state rule allows; logged"
+        ],
+        [
+         "Giving records to anyone outside the business other than {regulator}",
+         "Owner",
+         "Written request; a lawyer reviews subpoenas"
+        ],
+        [
+         "Setting a keep-for period",
+         "Owner",
+         "Never shorter than the state rule, the IRS period or the USDA hemp period"
+        ]
+       ]
       },
       {
-       "p": "Questions about this policy go to {owner} at {phone} or {email}."
+       "p": "Any other exception, such as a late backup or a temporary paper log while a system is down, needs a written request to the compliance lead. Only the owner can grant it, for no more than 90 days, and it goes in the exceptions log with the reason, end date and approver. No exception can go below the state rule or shorten any keep-for period."
+      }
+     ]
+    },
+    {
+     "h": "People acting for us",
+     "blocks": [
+      {
+       "p": "Many of our records are held by others: the {track_system} provider, point-of-sale and camera storage vendors, payroll, our bookkeeper and accountant, IT support, offsite storage and the shredding company. Each one must:"
+      },
+      {
+       "ul": [
+        "Keep our records for at least the period on our records list.",
+        "Let us and {regulator} get them within the time the state rule requires.",
+        "Keep them secure, with access limited to people who need it.",
+        "Never destroy our records without our written OK, and honor every legal hold.",
+        "Hand back all our records when the contract ends.",
+        "Report any loss, breach or outage to us within 24 hours."
+       ]
+      },
+      {
+       "table": [
+        [
+         "Records acknowledgment",
+         ""
+        ],
+        [
+         "Name",
+         "____"
+        ],
+        [
+         "Company",
+         "____"
+        ],
+        [
+         "Records held for us",
+         "____"
+        ],
+        [
+         "I will keep and protect these records as this policy requires",
+         "Initials ____"
+        ],
+        [
+         "I will not destroy any record without written approval",
+         "Initials ____"
+        ],
+        [
+         "I will report problems within 24 hours",
+         "Initials ____"
+        ],
+        [
+         "Signature and date",
+         "____"
+        ]
+       ]
+      },
+      {
+       "p": "Contracts with these vendors require them to follow this policy, give us the right to audit how they store our records, require problem reports within 24 hours, and let us end the contract for a breach. Each year we pull one sample record from every vendor and time how long it takes, and we get a certificate for every shredding job. {business} stays responsible to {regulator} for every record, wherever it is kept."
+      }
+     ]
+    },
+    {
+     "h": "Discipline",
+     "blocks": [
+      {
+       "ol": [
+        "Coaching and retraining, for example for late entries or a missing initial.",
+        "Written warning, for a repeat or for using white-out or erasing.",
+        "Final warning or suspension, for a record left out of locked storage.",
+        "Termination."
+       ]
+      },
+      {
+       "p": "Some breaches go straight to the top step:"
+      },
+      {
+       "ul": [
+        "Falsifying or backdating a record.",
+        "Destroying, hiding or changing a record to mislead an inspector or auditor.",
+        "Destroying any record under a legal hold.",
+        "Deleting camera footage tied to an incident.",
+        "Sharing records or logins outside the business without approval."
+       ]
+      },
+      {
+       "p": "We report to {regulator} or police when the rule requires it, such as for lost or falsified records. Every step is written down and kept in the personnel file, and applied the same way to everyone, owners and managers included."
+      }
+     ]
+    },
+    {
+     "h": "Who owns each control",
+     "blocks": [
+      {
+       "table": [
+        [
+         "Control",
+         "Owner (job title)",
+         "Record that proves it",
+         "How often checked",
+         "Kept for"
+        ],
+        [
+         "Records list kept current",
+         "Records lead",
+         "Dated records list",
+         "Every 3 months",
+         "{retention}"
+        ],
+        [
+         "Locked storage and access limits",
+         "Records lead",
+         "Key and user access list",
+         "Every 3 months",
+         "{retention}"
+        ],
+        [
+         "Backups",
+         "Records lead",
+         "Backup log",
+         "Weekly",
+         "{retention}"
+        ],
+        [
+         "Restore test",
+         "Records lead",
+         "Restore test record",
+         "Yearly",
+         "{retention}"
+        ],
+        [
+         "Producing records for {regulator}",
+         "Compliance lead",
+         "Request log with time to produce",
+         "Each request; practice pull twice a year",
+         "{retention}"
+        ],
+        [
+         "Correct entries and corrections",
+         "Shift leads",
+         "Sample check of 10 entries",
+         "Monthly",
+         "{retention}"
+        ],
+        [
+         "Legal holds",
+         "Compliance lead",
+         "Hold notice and list of held records",
+         "Each hold; every 3 months",
+         "Until lifted, plus {retention}"
+        ],
+        [
+         "Approved destruction",
+         "Owner",
+         "Signed destruction list and shredding certificate",
+         "Yearly",
+         "{retention}"
+        ],
+        [
+         "Camera footage kept long enough",
+         "Security lead",
+         "Recorder setting check",
+         "Monthly",
+         "Footage {camera_days} days; check log {retention}"
+        ],
+        [
+         "Access removed when staff leave",
+         "Records lead",
+         "Offboarding checklist",
+         "Each departure",
+         "{retention}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adoption and sign-off",
+     "blocks": [
+      {
+       "p": "The owner or the person in charge of license {license} adopts this record-keeping policy by signing the first row. It takes effect on {effective}. Each new version gets its own signed row."
       },
       {
        "table": [
         [
          "Version",
-         "Date",
+         "Effective date",
          "What changed",
-         "Approved by"
+         "Approved by (name, title)",
+         "Signature"
         ],
         [
          "1.0",
          "{effective}",
-         "First version adopted",
-         "{owner}"
-        ],
-        [
-         "",
-         "",
-         "",
-         ""
+         "First adoption",
+         "{owner}, {owner_title}",
+         "____"
         ]
        ]
       },
       {
+       "p": "Each worker signs to show they know how to fill out, correct and store records, and that they will never destroy one without approval."
+      },
+      {
        "table": [
         [
-         "Approved by",
-         "Title",
-         "Signature",
-         "Date"
+         "Name",
+         "Job",
+         "Date trained",
+         "Signature"
         ],
         [
-         "{owner}",
-         "{owner_title}",
-         "",
-         ""
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
+        ],
+        [
+         "____",
+         "____",
+         "____",
+         "____"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "h": "Review schedule",
+     "blocks": [
+      {
+       "p": "We review this policy at least once a year, by {review_date}, and within 30 days of any of these:"
+      },
+      {
+       "ul": [
+        "A change in the state rule or a bulletin from {regulator}.",
+        "An inspection finding.",
+        "A lost, damaged or missing record, a data breach, or a slow records request.",
+        "A new license type, location or product line.",
+        "A change of owner or manager."
+       ]
+      },
+      {
+       "p": "The compliance lead leads the review with the records lead and the owner, checking the records list against what we actually keep."
+      },
+      {
+       "p": "The owner approves each change in the adoption record. Staff are retrained within 30 days."
+      },
+      {
+       "p": "We keep each old version for {retention} after it is replaced."
       }
      ]
     }
