@@ -539,6 +539,10 @@ ADAPTERS = {'CO': colorado, 'IA': iowa, 'TX': texas, 'CA': positions_ca.position
 def run(codes, officer_limit=600):
     OUT.mkdir(parents=True, exist_ok=True)
     log = {'run_on': TODAY, 'states': {}}
+    try:  # a run for some states keeps the others' last entries
+        log['states'] = json.loads((OUT / '_run-log.json').read_text(encoding='utf-8')).get('states', {})
+    except (OSError, ValueError):
+        pass
     for code in codes:
         path = OUT / f'{code}.json'
         old = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
@@ -550,7 +554,7 @@ def run(codes, officer_limit=600):
             if old:
                 old['last_attempts'] = attempts
                 path.write_text(json.dumps(old, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-            log['states'][code] = {'result': 'kept previous data' if old else 'no data', 'attempts': attempts}
+            log['states'][code] = {'run_on': TODAY, 'result': 'kept previous data' if old else 'no data', 'attempts': attempts}
             print(code, log['states'][code]['result'], json.dumps(attempts[-3:])[:600], flush=True)
             continue
         cache = {o['state'] + '|' + norm_name(o['searched']): o for o in old.get('organizations', {}).values()
@@ -572,7 +576,7 @@ def run(codes, officer_limit=600):
         for o in orgs.values():
             r = re.sub(r'\d+ people listed', 'people listed', o.get('result', ''))[:160]
             tally[r] = tally.get(r, 0) + 1
-        log['states'][code] = {'positions': len(positions), 'organizations_looked_up': len(orgs),
+        log['states'][code] = {'run_on': TODAY, 'positions': len(positions), 'organizations_looked_up': len(orgs),
                                'with_officers': sum(1 for o in orgs.values() if o.get('people')), 'lookup_results': tally}
         print(code, json.dumps(log['states'][code]), flush=True)
     (OUT / '_run-log.json').write_text(json.dumps(log, indent=1), encoding='utf-8')
