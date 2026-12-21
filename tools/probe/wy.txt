@@ -1,11 +1,8 @@
-# wy r6
-#env RAW=Year%20eq%202019
-#env RAWAT="billNum": "HB0099"
-#env RAWN=3500
-#env GREP="specialSessionValue": [^n]
-#env GREPMAX=3
-#env GREPB=400
-#env GREPN=80
+# wy r7
+#env GREP="billNum": "HB0099"|"specialSessionValue": [^n]
+#env GREPMAX=2
+#env GREPB=1500
+#env GREPN=2500
 https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202019&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
 https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202021&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
 https://web.wyoleg.gov/LsoService/api/BillInformation?$filter=Year%20eq%202020&$orderby=BillNum&state=All&billType=All&committee=All&legislator=All&topic=All
