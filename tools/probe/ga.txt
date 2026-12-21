@@ -1,9 +1,8 @@
-# ga r11
-#env GREP=path:"[^"]*(?i:legislation|vote)[^"]*"|main\.[0-9a-f]+\.js|<a:Caption>[^<]*(?i:cannabi|marijuana|\bTHC\b|\bhemp\b|cannabidiol|\bCBD\b)[^<]*</a:Caption><a:Description>[^<]*</a:Description><a:Id>\d+
+# ga r12
+#env GREP=<a:Total>\d+</a:Total>|<a:Caption>[^<]*</a:Caption><a:DocumentType>|<a:Description>HB 324</a:Description>
 #env GREPMAX=80
-#env GREPB=10
-#env GREPN=260
-https://www.legis.ga.gov/
-https://www.legis.ga.gov/main.bebfe797e8674cd33ca4.js
-SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationForSession <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationForSession xmlns="http://www.legis.ga.gov/2009/01/01/services/"><SessionId>25</SessionId></GetLegislationForSession></s:Body></s:Envelope>
-SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationForSession <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationForSession xmlns="http://www.legis.ga.gov/2009/01/01/services/"><SessionId>1033</SessionId></GetLegislationForSession></s:Body></s:Envelope>
+#env GREPB=120
+#env GREPN=420
+SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationSearchResultsPaged <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationSearchResultsPaged xmlns="http://www.legis.ga.gov/2009/01/01/services/" xmlns:d="http://www.legis.ga.gov/2009/01/01/data/"><Constraints><d:Keywords>THC</d:Keywords><d:Session><d:Id>27</d:Id></d:Session></Constraints><PageSize>100</PageSize><StartIndex>0</StartIndex></GetLegislationSearchResultsPaged></s:Body></s:Envelope>
+SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationSearchResultsPaged <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationSearchResultsPaged xmlns="http://www.legis.ga.gov/2009/01/01/services/" xmlns:d="http://www.legis.ga.gov/2009/01/01/data/"><Constraints><d:Keywords>marijuana</d:Keywords><d:Session><d:Id>27</d:Id></d:Session></Constraints><PageSize>100</PageSize><StartIndex>0</StartIndex></GetLegislationSearchResultsPaged></s:Body></s:Envelope>
+SOAP http://webservices.legis.ga.gov/Legislation/Service.svc http://www.legis.ga.gov/2009/01/01/services/LegislationSearch/GetLegislationForSession <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetLegislationForSession xmlns="http://www.legis.ga.gov/2009/01/01/services/"><SessionId>27</SessionId></GetLegislationForSession></s:Body></s:Envelope>
