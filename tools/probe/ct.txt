@@ -1,7 +1,6 @@
-# ct r4: retry (r3 timed out)
-#env CAFILE=tools/probe/ct-godaddy-dv-r1v1-chain.pem
-#env HEAD=2500
-#env HREF_RE=(?i)vote|bill|asp
-https://www.cga.ct.gov/robots.txt
-https://cga.ct.gov/robots.txt
-https://www.cga.ct.gov/
+# ct r5: which certificates (incl. wildcards) cover www.cga.ct.gov (diagnosis only)
+#env GREP="dns_names"
+#env GREPB=200
+#env GREPN=900
+#env GREPMAX=40
+https://api.certspotter.com/v1/issuances?domain=cga.ct.gov&include_subdomains=true&match_wildcards=true&expand=dns_names&expand=issuer
