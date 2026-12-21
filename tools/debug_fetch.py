@@ -19,6 +19,14 @@ for line in open(URLS):
         _, url, body = url.split(' ', 2)
         data = body.encode()
     print(f'\n######## {url}')
+    if url.endswith('/robots.txt'):  # robots.txt itself is always fetchable; print it raw with repr to see blank lines
+        import urllib.request
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'the-reefer.com public-record directory (state cannabis votes)'}), timeout=60) as r:
+                print(repr(r.read()[:3000]))
+        except Exception as e:  # noqa: BLE001
+            print('FAILED', e)
+        continue
     try:
         raw = f.get(url, data=data, headers={'Content-Type': 'application/json; charset=utf-8'} if data else None)
     except Exception as e:  # noqa: BLE001
