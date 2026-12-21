@@ -17,7 +17,7 @@ the website links.
 
 Pages read, newest General Assembly first (100th GA, 2017-2018, onward):
 - /ga: the General Assembly selector (value "15|101" = site id 15, 101st GA). The current GA is the default; an older
-  GA is chosen the way the site's own selector does it, with the cookie ILGA.Web.GAId / ILGA.Web.GANum.
+  GA is chosen the way the site's own selector does it, with the cookies ILGA.Web.GAId, ILGA.Web.GANum and ILGA.Web.GALabel.
 - /Legislation: the House Bill and Senate Bill number ranges of that GA, then each range page
   /Legislation/RegularSession/HB?num1=..&num2=..: every bill with its official short description and LegId.
   Bills whose short description names cannabis, marijuana, hemp or THC (vc.CANNABIS) are opened.
@@ -32,6 +32,7 @@ The LegiScan copy of Illinois is not used here, and nothing comes from third-par
 import html
 import json
 import re
+import urllib.parse
 import shutil
 import ssl
 import subprocess
@@ -227,6 +228,15 @@ def old_bill_ids(sessions):
     return {b['bill_id'] for b in old.get('bills', []) if b.get('session_name') in sessions}
 
 
+def ga_cookie(gaid, gnum, y1, y2):
+    """The cookies the site's own General Assembly selector sets (ILGA.Web.GAId, GANum and GALabel, as in its /ga page
+    script); without GALabel the site keeps showing the current General Assembly (probe, December 21, 2026)."""
+    n = int(gnum)
+    suffix = 'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')
+    label = urllib.parse.quote(f'{n}{suffix} General Assembly ({y1}-{y2})', safe="-_.!~*'()")  # as encodeURIComponent
+    return f'ILGA.Web.GAId={gaid}; ILGA.Web.GANum={gnum}; ILGA.Web.GALabel={label}'
+
+
 def run():
     install_tls()
     f = vc.Fetcher(delay=CRAWL_DELAY, timeout=120)
@@ -247,7 +257,7 @@ def run():
             partial.add(sname)
             print(f'IL {sname}: not read this run (time budget)')
             continue
-        hdr = {'Cookie': f'ILGA.Web.GAId={gaid}; ILGA.Web.GANum={gnum}'}
+        hdr = {'Cookie': ga_cookie(gaid, gnum, y1, y2)}
         try:
             page = leg if cur and cur[0] == gnum else f.text(LEGISLATION, headers=hdr)
         except Exception as e:  # noqa: BLE001

@@ -142,5 +142,13 @@ class TestIllinois(unittest.TestCase):
         self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
 
 
+class TestCookie(unittest.TestCase):
+    def test_ga_cookie_matches_site_selector(self):
+        self.assertEqual(il.ga_cookie(17, 103, 2023, 2024),
+                         'ILGA.Web.GAId=17; ILGA.Web.GANum=103; ILGA.Web.GALabel=103rd%20General%20Assembly%20(2023-2024)')
+        self.assertIn('101st%20', il.ga_cookie(15, 101, 2019, 2020))
+        self.assertIn('112th%20', il.ga_cookie(1, 112, 2041, 2042))
+
+
 if __name__ == '__main__':
     unittest.main()
