@@ -1,6 +1,6 @@
-# ct r6: Go Daddy Secure Certificate Authority - G2 from GoDaddy's official repository (PEM)
-#env GREP=-----BEGIN CERTIFICATE-----
-#env GREPB=0
-#env GREPN=2600
-#env GREPMAX=3
-https://certs.godaddy.com/repository/gdig2.crt.pem
+# ct r7: robots.txt and front page; CA file now also holds Go Daddy Secure CA - G2 (issuer of *.cga.ct.gov)
+#env CAFILE=tools/probe/ct-godaddy-dv-r1v1-chain.pem
+#env HEAD=2500
+#env HREF_RE=(?i)vote|bill|asp
+https://www.cga.ct.gov/robots.txt
+https://www.cga.ct.gov/
