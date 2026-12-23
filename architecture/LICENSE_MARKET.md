@@ -21,6 +21,8 @@ Owner direction, December 22, 2026. Built by `license_market.py` into `national/
 
 ## Handling a submission
 
+**Look in the form's spam folder too.** Wix files an entry as spam, with no email alert, when the sender's network or address is on its blocklist (a VPN can do it), and deletes it after 30 days. The sender still sees "Thank you". Restoring one sends the usual alert.
+
 The form saves to the shared Wix form ("Website submissions (all sites)", type `License marketplace: ...`), which emails the owner.
 
 1. **State list.** `python3 scripts/license_market.py check MN LICENSE-NUMBER`. No match: look on the regulator's own site, then ask for the certificate. Refuse a license the law says can't move (Minnesota hemp edible, Ohio provisional).

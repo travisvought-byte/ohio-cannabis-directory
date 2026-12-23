@@ -524,7 +524,7 @@ def post_page(nat, names, data):
             + '</fieldset>',
             '<fieldset><legend>Confirm</legend>'
             '<label class="opt" data-for="sale partner court"><input type="checkbox" id="p-auth" name="p-auth" data-label="Authority to list" required>I hold this license, or I have the holder’s written permission to list it.</label>'
-            f'<label class="opt"><input type="checkbox" id="p-rules" name="p-rules" data-label="Read the ground rules" required>I’ve read the <a href="{HOW}#rules">ground rules</a>, and what I wrote is true.</label></fieldset>',
+            f'<label class="opt"><input type="checkbox" id="p-rules" name="p-rules" data-label="Read the ground rules" required><span>I’ve read the <a href="{HOW}#rules">ground rules</a>, and what I wrote is true.</span></label></fieldset>',
             '<button type="submit" data-mail="' + EMAIL + '">Send my listing</button><p data-form-status role="status" aria-live="polite" id="lm-status">'
             'Sending saves your answers to the private form inbox Travis Vought keeps for his sites. Only the parts marked for the page are ever published.</p></form>',
             '<section aria-labelledby="nx-h"><h2 id="nx-h">What happens next</h2><ol class="lm-steps">'
