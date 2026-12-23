@@ -286,6 +286,7 @@ CSS = (
     '.lm-checks{list-style:none;padding:0;margin:10px 0}.lm-checks li{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.lm-checks svg{width:26px;height:26px;flex:none;color:var(--green2)}.lm-checks .no svg{color:#b4513a}'
     '.lm-result{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green2);border-radius:14px;padding:10px 18px;margin:12px 0}.lm-result.warn{border-left-color:#b4513a}.lm-result h3{margin:.3em 0}'
     '.lm-result dl,.lm-facts{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:4px 14px;margin:8px 0}.lm-result dt,.lm-facts dt{font-weight:700}.lm-result dd,.lm-facts dd{margin:0}.lm-flag{background:var(--note);color:#17231e;border-radius:10px;padding:8px 12px;margin:8px 0}'
+    'main h2>svg{vertical-align:-4px;margin-right:9px;color:var(--green2)}'
     '.lm-tbl td:nth-child(2){white-space:nowrap}.lm-src .q{display:block;color:var(--soft)}'
     '@media(max-width:560px){.lm-result dl,.lm-facts{grid-template-columns:1fr}.lm-result dd,.lm-facts dd{margin-bottom:8px}}'
     '@media(max-width:700px){.lm-tbl,.lm-tbl tbody,.lm-tbl tr,.lm-tbl th,.lm-tbl td{display:block;width:auto}.lm-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}'
@@ -324,7 +325,8 @@ def section_nav(nat, here):
 
 
 def svg_or(nat, name):
-    return nat.icon(name) if name in nat.ICON_PATHS else svg(name)
+    """Icons carry their own size, so one outside a styled box never fills the page."""
+    return nat.icon(name).replace('<svg ', '<svg width="24" height="24" ', 1) if name in nat.ICON_PATHS else svg(name, 24)
 
 
 def state_options(nat, names, codes=None, first_blank='Choose a state'):

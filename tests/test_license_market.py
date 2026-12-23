@@ -148,6 +148,12 @@ class LicenseMarket(unittest.TestCase):
         for name, text in PAGES.items():
             self.assertIsNone(re.search(r'\b(only|first) (verified|cannabis license) (site|marketplace)', text, re.I), name)
 
+    def test_every_icon_has_a_size(self):
+        """An icon with no width fills the page on a phone."""
+        for name, page in PAGES.items():
+            main = re.sub(r'<style.*?</style>', '', page, flags=re.S).split('<main', 1)[1].split('</main', 1)[0]
+            self.assertEqual([x for x in re.findall(r'<svg[^>]*>', main) if ' width=' not in x], [], name)
+
 
 if __name__ == '__main__':
     unittest.main()
