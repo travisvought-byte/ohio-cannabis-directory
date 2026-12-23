@@ -359,7 +359,7 @@ def state_body(code, name, led, places, unplaced):
                     '<div class="scroll" role="region" aria-label="Records in other places" tabindex="0"><table class="lic-table">'
                     f'<caption>Records in other places in {nat.esc(name)}</caption><thead><tr>{head}</tr></thead><tbody>'
                     + ''.join(table_row(r, code) for r in sorted(unplaced, key=lambda r: (addr(r).split(', ')[-2:-1], order(r)))) + '</tbody></table></div>')
-    body.append(f'<p><a href="{nat.slug(name)}.html">{nat.esc(name)} cannabis laws, medical cards and where to buy</a></p>')
+    body.append(f'<p><a href="{nat.slug(name)}.html">{nat.esc(name)} cannabis laws, medical cards and where to buy</a> · {market_links(code, name)}</p>')
     body.append('<h2 id="about-list">About this list</h2><ul>'
                 '<li>Each record is one license (or one registered nonprofit, from the IRS list) and keeps the state’s own wording for its type and status.</li>'
                 '<li>Records are never deleted. A license that leaves the state’s list is marked inactive with the date it was last listed.</li>'
@@ -369,6 +369,14 @@ def state_body(code, name, led, places, unplaced):
     body.append(related(code, name))
     body.append(sources_section(led))
     return ''.join(body) + MAP_ASSETS + '<script src="../assets/licensee-finder.js" defer></script>'
+
+
+def market_links(code, name):
+    """To the license marketplace: this state's listings, and its transfer rules when they've been read."""
+    out = f'<a href="cannabis-licenses-for-sale.html?state={code}">{nat.esc(name)} licenses for sale and wanted</a>'
+    if (ROOT / f'data/license-transfer-rules/{code}.json').exists():
+        out += f' · <a href="{nat.slug(name)}-cannabis-license-transfer.html">Can a license in {nat.esc(name)} be sold?</a>'
+    return out
 
 
 def hub_body(ledgers, names):
@@ -395,7 +403,8 @@ def hub_body(ledgers, names):
             f'<th scope="col">Updated</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
             + (f'<h2 id="not-yet">Not listed yet</h2><p>{nat.esc(", ".join(missing))}. Some states publish no list anyone can download, '
                'and some turned our requests away; those are noted on the coverage page and never filled from other websites.</p>' if missing else '')
-            + '<p><a href="index.html#map">Cannabis laws in every state</a></p>')
+            + '<p><a href="index.html#map">Cannabis laws in every state</a> · <a href="cannabis-licenses-for-sale.html">Licenses for sale and wanted</a> · '
+              '<a href="cannabis-license-check.html">Check a license and whether it can be sold</a></p>')
 
 
 

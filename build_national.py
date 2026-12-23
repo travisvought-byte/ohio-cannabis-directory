@@ -1049,7 +1049,7 @@ def shell(title, description, body, name, place, hero='', ld=None, css=''):
     family = ''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label, _, _ in FAMILY)
     foot = ('<footer class="site"><div class="wrap"><div class="cols">'
             '<nav aria-label="This site"><h2>This site</h2><ul><li><a href="index.html#map">Pick your state</a></li>'
-            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="cannabis-licenses.html">Licensed businesses</a></li><li><a href="cannabis-compliance.html">Business compliance and free policies</a></li>' + ('<li><a href="cannabis-votes.html">How lawmakers voted</a></li>' if _has_votes() else '') + ('<li><a href="cannabis-positions.html">Who took a position on cannabis bills</a></li>' if _has_positions() else '') + '<li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="hemp-science.html">Hemp science and research</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="https://travisvought.com/truth/">Truth in a Field of Lies (video)</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
+            '<li><a href="index.html#compare">Compare the law</a></li><li><a href="cannabis-licenses.html">Licensed businesses</a></li><li><a href="cannabis-licenses-for-sale.html">Licenses for sale and wanted</a></li><li><a href="cannabis-compliance.html">Business compliance and free policies</a></li>' + ('<li><a href="cannabis-votes.html">How lawmakers voted</a></li>' if _has_votes() else '') + ('<li><a href="cannabis-positions.html">Who took a position on cannabis bills</a></li>' if _has_positions() else '') + '<li><a href="medical.html">Medical cards</a></li><li><a href="coverage.html">Medicaid and insurance</a></li><li><a href="help.html">Get help</a></li><li><a href="weed-santa.html">Weed Santa</a></li><li><a href="world.html">Around the world</a></li><li><a href="learn.html">Cannabis 101</a></li><li><a href="hemp.html">Federal hemp rules</a></li><li><a href="hemp-science.html">Hemp science and research</a></li><li><a href="cannabis-veterans.html">Veterans and cannabis</a></li><li><a href="cannabis-guns.html">Gun owners and cannabis</a></li><li><a href="cannabis-parents.html">Parents, CPS and custody</a></li><li><a href="cannabis-home-loans.html">Cannabis jobs and home loans</a></li><li><a href="hash-myths.html">Hash myths, busted</a></li><li><a href="budtender-guide.html">Budtender training guide</a></li><li><a href="heritage.html">Where weed comes from</a></li><li><a href="https://travisvought.com/truth/">Truth in a Field of Lies (video)</a></li><li><a href="travel-warnings.html">Travel warnings</a></li><li><a href="jokes.html">Joke of the day</a></li><li><a href="partners.html">Partners</a></li><li><a href="about.html">About and methods</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>'
             f'<nav aria-label="Our other sites"><h2>Our other sites</h2><ul>{family}</ul></nav>'
             '<nav aria-label="Corrections and data"><h2>Fix or reuse</h2><ul>'
             f'<li><a href="{esc(correction_url(place))}">Suggest a correction</a></li>'
@@ -1243,7 +1243,7 @@ def state_page(perm, score, directory, code, answers, sources, medical=None, dis
     body.append(sponsor_slot(active_sponsor(sponsors, 'state', code)))
     guide = (f'<li><a href="{guide_link(code, name)}">The full {esc(name)} guide</a>: directory and local help</li>' if card else '')
     body.append(f'<aside class="next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{guide}'
-                + topic_links(adult_status) + licensee_state_link(code, name) + compliance_state_link(code, name) + vote_state_link(code, name) + position_state_link(code, name) +
+                + topic_links(adult_status) + licensee_state_link(code, name) + compliance_state_link(code, name) + market_state_link(code, name) + vote_state_link(code, name) + position_state_link(code, name) +
                 '<li><a href="help.html">National help</a>: travel, veterans, legal aid, health and safety</li>'
                 '<li><a href="index.html#compare">Compare a rule across every state</a></li>'
                 '<li><a href="index.html#map">Pick another state</a></li></ul></aside>')
@@ -1276,6 +1276,11 @@ def licensee_state_link(code, name):
 def compliance_state_link(code, name):
     import compliance_hub  # plain-language business rules and free policies (December 18, 2026)
     return compliance_hub.state_link(sys.modules[__name__], code, name)
+
+
+def market_state_link(code, name):
+    import license_market  # buying and selling licenses (December 22, 2026)
+    return license_market.state_link(sys.modules[__name__], code, name)
 
 
 def vote_state_link(code, name):
@@ -1819,7 +1824,7 @@ def about_page(perm, score, directory, answers):
                  ''.join(body), 'about.html', 'the site', ld=[breadcrumbs([('Home', '')], 'about.html', 'About')], css=ICON_HEAD_CSS)
 
 
-PRIVACY_UPDATED = '2026-12-05'
+PRIVACY_UPDATED = '2026-12-22'
 PRIVACY_STATEMENT = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
 
 
@@ -1855,7 +1860,7 @@ def privacy_page():
             '<p>The state picker, the filters, the maps and the letter builder work inside your browser. What you type there is not sent to this site '
             'and is not saved: it is gone when you close the page. The pages do not use cookies or your browser’s storage.</p>'
             '<p>If you send a correction, a listing request or a question with a form on this site, what you type is saved in a private Wix form that only Veteran Home Guardians can read. '
-            'We use it only to answer you and fix the page. If the form can’t send, your email app opens instead, and the same applies to that email.</p>',
+            'We use it only to answer you and fix the page. If you post a license listing or a broker profile, we also use it to check what you sent, and publish only the parts marked for the page. If the form can’t send, your email app opens instead, and the same applies to that email.</p>',
             icon_heading(2, 'sponsors', 'Sponsors', 'tag') + ''
             '<p>Sponsored spots are labeled “Sponsored” and link to the sponsor’s own site. Their pictures are served from this site, so seeing a spot '
             'does not contact the sponsor. Once you follow a sponsor’s link, that site’s privacy rules apply. This site does not share visitor '
@@ -2256,7 +2261,7 @@ def home_page(perm, score, directory, answers, sources, sponsors=()):
              '<a class="go" href="medical.html" data-track="home:medical">How to get a card</a></li>'
              '<li class="path biz"><span class="pi" aria-hidden="true">' + icon('scale') + '</span><h2>Run a cannabis business?</h2>'
              '<p>Your state’s rules in plain words with yes and no answers, free written policies you can tailor and print, and how to get a bad rule changed.</p>'
-             '<a class="go" href="cannabis-compliance.html" data-track="home:compliance">Compliance made plain</a></li>'
+             '<a class="go" href="cannabis-compliance.html" data-track="home:compliance">Compliance made plain</a> <a class="alt" href="cannabis-licenses-for-sale.html" data-track="home:licenses">Buy or sell a license</a></li>'
              + mjbizcon_card(directory) + '</ul></section>')
 
     joke = (jokes_data(jokes) + JOKE_SCRIPT) if jokes else ''
@@ -2445,6 +2450,12 @@ def pages():
     if clash:
         raise SystemExit(f'compliance pages would overwrite: {clash}')
     out.update(compliance)
+    import license_market  # licenses for sale and wanted, the license check and each state's transfer rules (owner direction, December 22, 2026)
+    market = license_market.pages(sys.modules[__name__])
+    clash = sorted(set(market) & set(out))
+    if clash:
+        raise SystemExit(f'license marketplace pages would overwrite: {clash}')
+    out.update(market)
     import positions_pages  # who filed positions on each state's cannabis bills, from data/bill-positions/ (December 12, 2026)
     positions = positions_pages.pages()
     clash = sorted(set(positions) & set(out))
@@ -2466,6 +2477,8 @@ def main(out_dir=None):
         (out_dir / name).write_text(text, encoding='utf-8')
     import licensee_pages
     licensee_pages.write_finder_data()
+    import license_market
+    license_market.write_check_data()  # the license check's compact copies of the state lists (December 22, 2026)
     licensee_pages.write_store_css()  # the shared stylesheet the dispensary pages link (December 21, 2026)
     print(f'Built national/: {len(built)} pages (home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, hemp science and research, guides for veterans, gun owners, parents and cannabis workers buying a home, hash myths, Weed Santa, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub, law comparisons, 51 states, world section)')
 

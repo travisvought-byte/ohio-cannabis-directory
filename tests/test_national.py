@@ -33,7 +33,8 @@ class NationalPagesTest(unittest.TestCase):
         import licensee_pages  # licensed-business hub, one page per state with a ledger, and its county and city pages
         import positions_pages, vote_pages  # per-state vote and position pages, only where data exists (December 12, 2026)
         import compliance_hub  # business compliance hub, compare, builder and one page per state with data (December 18, 2026)
-        self.assertEqual(len(PAGES) - len(licensee_pages.pages()) - len(vote_pages.pages()) - len(positions_pages.pages()) - len(compliance_hub.pages(build_national)), len(PERM["jurisdictions"]) + 39 + len(PERM["questions"]) + 4 + len(world['countries']) + store_pages)
+        import license_market  # license marketplace, license check and one transfer page per researched state (December 22, 2026)
+        self.assertEqual(len(PAGES) - len(licensee_pages.pages()) - len(vote_pages.pages()) - len(positions_pages.pages()) - len(compliance_hub.pages(build_national)) - len(license_market.pages(build_national)), len(PERM["jurisdictions"]) + 39 + len(PERM["questions"]) + 4 + len(world['countries']) + store_pages)
         for name in PERM['jurisdictions'].values():
             page = build_national.slug(name) + '.html'
             self.assertIn(page, PAGES)

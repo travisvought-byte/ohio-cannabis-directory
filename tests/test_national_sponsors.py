@@ -210,7 +210,7 @@ class PrivacyPageTest(unittest.TestCase):
 
     def test_privacy_page_says_what_is_counted_and_kept(self):
         text = self.PAGES['privacy.html']
-        for words in ('Last updated December 5, 2026.', 'GoatCounter', 'sets no cookies', 'stores no personal information',
+        for words in ('Last updated December 22, 2026.', 'GoatCounter', 'sets no cookies', 'stores no personal information',
                       'your browser and screen size', 'approximate country', 'It does not store the IP address',
                       'GitHub Pages', build_national.PRIVACY_STATEMENT, 'server logs, including IP addresses, for security',
                       'not sent to this site', 'do not use cookies or your browser’s storage',

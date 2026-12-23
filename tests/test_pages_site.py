@@ -165,7 +165,7 @@ class PagesSiteTest(unittest.TestCase):
                 dated += 1
                 self.assertLessEqual(date.fromisoformat(lastmod), date.today(), path)
         for name in self.result['national']:
-            if re.fullmatch(r'law-.*|[a-z-]+\.html', name) and 'checked ' in self.read(name):
+            if re.fullmatch(r'law-.*|[a-z-]+\.html', name) and re.search(r'checked (?:January|February|March|April|May|June|July|August|September|October|November|December) \d', self.read(name)):
                 self.assertIn(f'/{name}</loc><lastmod>', sitemap, f'{name} shows a checked date, so the sitemap gives one')
         self.assertGreater(dated, 250)
 

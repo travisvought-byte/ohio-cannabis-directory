@@ -471,6 +471,8 @@ def state_page(nat, d, states, hub):
                 f'<script type="application/json" id="letter-data">{_json_script({"state": name, "issues": letter_data})}</script>'
                 '<script src="../assets/compliance-letter.js" defer></script></section>')
     body.append(give_box(nat))
+    body.append(f'<p class="req">{svg("doc", 20)} <strong>Buying or selling?</strong> <a href="cannabis-licenses-for-sale.html?state={d["state"]}">{nat.esc(d["name"])} licenses for sale and wanted</a>'
+                + (f' · <a href="{nat.slug(d["name"])}-cannabis-license-transfer.html">who has to approve a sale</a>' if (ROOT / f'data/license-transfer-rules/{d["state"]}.json').exists() else '') + '</p>')
     body.append(review_box(nat, hub, short=True))
     body.append(f'<p class="also">More: <a href="{HUB}">Compliance in every state</a> · <a href="{nat.slug(name)}.html">{esc(name)} cannabis law for everyone</a>'
                 f' · <a href="cannabis-veterans.html">Veterans and cannabis</a> · <a href="https://ohioweed.org/">OhioWeed.org</a></p>')
