@@ -299,7 +299,7 @@ def _css():
     return compliance_hub.CSS + CSS
 
 
-def svg(name, size=None):
+def svg(name, size=24):
     import compliance_hub
     return compliance_hub.svg(name, size)
 
@@ -670,20 +670,20 @@ def rules_page(nat, names, d, checks, compliance):
             f'<div class="answer"><p><strong>Can it be sold? {label}.</strong></p><p>{esc(d["headline"])}</p></div>',
             f'<p class="muted">Rules read {nat.long_date(d["checked_on"])}. Regulator: <a href="{esc(d["regulator"]["url"])}" target="_blank" rel="noopener">{esc(d["regulator"]["name"])}</a>.</p>',
             f'<a class="cta gold" href="{MARKET}?state={code}">{svg_or(nat, "tag")}{esc(name)} listings</a><a class="cta" href="{LOOKUP}?state={code}">{svg_or(nat, "check")}Check a license</a>',
-            f'<h2 id="steps">{nat.icon("form")} The steps, in order</h2><ol class="steps">' + ''.join(f'<li>{esc(t)}</li>' for t in d['how']) + '</ol>']
+            f'<h2 id="steps">{svg_or(nat, "form")} The steps, in order</h2><ol class="steps">' + ''.join(f'<li>{esc(t)}</li>' for t in d['how']) + '</ol>']
     if d['limits']:
-        body.append(f'<h2 id="limits">{nat.icon("lock")} What can’t be sold, or not yet</h2>' + ul(d['limits']))
-    body.append(f'<h2 id="facts">{nat.icon("scale")} The rules that decide it</h2>' + ''.join(f'<h3>{esc(f["label"])}</h3><p>{esc(f["text"])}{cite(f["src"])}</p>' for f in d['facts']))
+        body.append(f'<h2 id="limits">{svg_or(nat, "lock")} What can’t be sold, or not yet</h2>' + ul(d['limits']))
+    body.append(f'<h2 id="facts">{svg_or(nat, "scale")} The rules that decide it</h2>' + ''.join(f'<h3>{esc(f["label"])}</h3><p>{esc(f["text"])}{cite(f["src"])}</p>' for f in d['facts']))
     if d['by_type']:
-        body.append(f'<h2 id="types">{nat.icon("tag")} By license type</h2><div class="tbl" tabindex="0" role="region" aria-label="Rules by license type"><table class="lm-tbl"><thead><tr><th scope="col">License</th><th scope="col">What to know</th></tr></thead><tbody>'
+        body.append(f'<h2 id="types">{svg_or(nat, "tag")} By license type</h2><div class="tbl" tabindex="0" role="region" aria-label="Rules by license type"><table class="lm-tbl"><thead><tr><th scope="col">License</th><th scope="col">What to know</th></tr></thead><tbody>'
                     + ''.join(f'<tr><th scope="row">{esc(t["type"])}</th><td style="white-space:normal">{esc(t["text"])}{cite(t["src"])}</td></tr>' for t in d['by_type']) + '</tbody></table></div>')
     for key, title, ic in (('fees', 'What it costs', 'receipt'), ('timeline', 'How long it takes', 'calendar'), ('ownership_caps', 'How many one owner can hold', 'chart')):
         if d[key]:
-            body.append(f'<h2 id="{key.replace("_", "-")}">{nat.icon(ic)} {title}</h2>' + ul(d[key]))
+            body.append(f'<h2 id="{key.replace("_", "-")}">{svg_or(nat, ic)} {title}</h2>' + ul(d[key]))
     if d['forms']:
-        body.append(f'<h2 id="forms">{nat.icon("form")} State forms</h2><ul>' + ''.join(f'<li><a href="{esc(f["url"])}" target="_blank" rel="noopener">{esc(f["title"])}</a>{cite(f["src"])}</li>' for f in d['forms']) + '</ul>')
+        body.append(f'<h2 id="forms">{svg_or(nat, "form")} State forms</h2><ul>' + ''.join(f'<li><a href="{esc(f["url"])}" target="_blank" rel="noopener">{esc(f["title"])}</a>{cite(f["src"])}</li>' for f in d['forms']) + '</ul>')
     if d['gaps']:
-        body.append(f'<h2 id="gaps">{nat.icon("warning")} What we couldn’t confirm</h2><p>Ask the regulator about these before you rely on them.</p><ul>' + ''.join(f'<li>{esc(g)}</li>' for g in d['gaps']) + '</ul>')
+        body.append(f'<h2 id="gaps">{svg_or(nat, "warning")} What we couldn’t confirm</h2><p>Ask the regulator about these before you rely on them.</p><ul>' + ''.join(f'<li>{esc(g)}</li>' for g in d['gaps']) + '</ul>')
     more = [f'<li><a href="{MARKET}">Licenses for sale and wanted</a></li>', f'<li><a href="{TRANSFER}">Compare other states’ transfer rules</a></li>', f'<li><a href="{nat.slug(name)}.html">{esc(name)} cannabis laws</a></li>']
     if code in checks and code != 'OH':
         more.append(f'<li><a href="{nat.slug(name)}-cannabis-licenses.html">Every licensed cannabis business in {esc(name)}</a></li>')
