@@ -33,7 +33,7 @@ MARKET, POST, LOOKUP = 'cannabis-licenses-for-sale.html', 'post-cannabis-license
 HOW, BROKERS, TRANSFER = 'cannabis-license-marketplace-rules.html', 'cannabis-license-brokers.html', 'cannabis-license-transfer-rules.html'
 FIRST = ('MN', 'OH')  # the two launch states lead every list of states
 RULES_UPDATED = '2026-12-22'  # change it whenever the marketplace rules page changes
-JS_VERSION = '20261222'
+JS_VERSION = '20261223'
 EMAIL = 'travis@vethomeguard.org'  # the owner's contact for his own work, the same one the compliance review uses
 
 KINDS = {'sale': ('For sale', 'tag'), 'wanted': ('Wanted', 'megaphone'), 'partner': ('Operating partner', 'people'), 'court': ('Court or receiver sale', 'gavel')}

@@ -108,7 +108,7 @@
   function post() {
     var form = $('lm-post');
     if (!form) return;
-    var say = function (t) { $('lm-status').textContent = t; }, types = form.querySelectorAll('input[name=types]'), last = '';
+    var say = function (t) { $('lm-status').textContent = t; }, types = form.querySelectorAll('input[name=types]'), last = '', test = query('test') === '1';
     function kind() { var k = form.querySelector('input[name=kind]:checked'); return k ? k.value : 'sale'; }
     function show() {
       var k = kind();
@@ -118,6 +118,8 @@
         if (el.tagName === 'FIELDSET' || el.tagName === 'OPTION') el.disabled = !on;
         each(el.querySelectorAll('input[type=checkbox]'), function (c) { c.disabled = !on; });
       });
+      /* ?test=1 checks that the form reaches the inbox. Nobody confirms anything: both boxes are off and the entry says TEST. */
+      if (test) { $('p-auth').disabled = $('p-rules').disabled = true; say('Test mode. This entry is marked TEST and is never a listing.'); }
       var role = $('p-role');
       if (role.selectedOptions && role.selectedOptions[0] && role.selectedOptions[0].disabled) role.value = '';
       broker();
@@ -171,7 +173,8 @@
       var btn = form.querySelector('[type=submit]'); btn.disabled = true; say('Checking the license, then sending…');
       match().then(function () {
         var f = answers(), k = kind(), st = $('p-state');
-        var o = { type: 'License marketplace: ' + k, fields: f, name: $('p-name').value, email: $('p-email').value, phone: $('p-phone').value,
+        if (test) f.unshift(['TEST ENTRY', 'Not a listing. Delete it.']);
+        var o = { type: (test ? 'TEST ' : '') + 'License marketplace: ' + k, fields: f, name: $('p-name').value, email: $('p-email').value, phone: $('p-phone').value,
           organization: k === 'wanted' ? '' : $('p-business').value, place: k === 'wanted' ? $('w-states').value : st.value ? st.options[st.selectedIndex].text : '', details: $('p-headline').value + '\n\n' + $('p-body').value };
         return window.SiteForms.send(o).then(function () {
           form.reset(); $('p-match').innerHTML = ''; last = ''; show(); track('license-post:' + k);

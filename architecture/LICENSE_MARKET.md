@@ -30,6 +30,8 @@ The form saves to the shared Wix form ("Website submissions (all sites)", type `
 5. **Publish.** Add the listing to `data/license-market.json`, run `python3 build_national.py`, the tests, push. `until` is at most 60 days after `confirmed_on`.
 6. **Private listings.** Leave `license_number` and `business_name` out, set `confidential: true`, and keep the number outside this repository. Re-check it by hand when the state's list refreshes.
 
+**Testing the form.** Open `post-cannabis-license.html?test=1`. The confirm boxes are off, the entry arrives typed `TEST License marketplace: ...`, and it is never a listing. Delete it afterwards.
+
 Taking one down: set `status` to `ended`. Keep the record. A live listing whose license goes inactive or leaves our copy of the list is dropped by the next build on its own.
 
 ## What keeps it a publisher

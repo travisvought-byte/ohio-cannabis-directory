@@ -60,6 +60,14 @@ const submit = (w, f) => f.dispatchEvent(new w.Event('submit', { cancelable: tru
   assert(/Nothing is public yet/.test(p.$('lm-status').textContent) && p.$('p-headline').value === '', 'says what happens next and clears');
   p.set('p-role', 'Broker'); assert(!p.$('p-broker').hidden, 'a broker is asked for a license');
 
+  p = await open('post-cannabis-license.html', { search: '?test=1' });
+  p.d.querySelector('input[name=kind][value=wanted]').checked = true; p.d.querySelector('input[name=kind][value=wanted]').dispatchEvent(new p.w.Event('change'));
+  assert(p.$('p-auth').disabled && p.$('p-rules').disabled, 'a test entry confirms nothing');
+  p.$('w-states').value = 'Ohio'; p.d.querySelector('input[name=types]').checked = true; p.$('p-headline').value = 'TEST'; p.$('p-body').value = 'TEST';
+  p.set('p-role', p.$('p-role').querySelector('option:not([disabled]):not([value=""])').value); p.$('p-name').value = 'TEST'; p.$('p-email').value = 'n@example.com'; p.$('p-public').value = 'n@example.com';
+  submit(p.w, p.$('lm-post')); await wait(80);
+  assert(p.w.sent.length === 1 && /^TEST /.test(p.w.sent[0].type) && p.w.sent[0].fields[0][0] === 'TEST ENTRY' && !p.w.sent[0].fields.some(x => /ground rules|Authority/.test(x[0])), 'and says TEST');
+
   p = await open('cannabis-licenses-for-sale.html', { search: '?state=OH' });
   const live = JSON.parse(read('data/license-market.json')).listings.filter(x => x.status === 'live').length;
   if (!live) assert(!p.$('lm-empty').hidden && p.$('lm-filters').hidden && /No listings in Ohio yet/.test(p.$('lm-count').textContent), 'honest empty state');
