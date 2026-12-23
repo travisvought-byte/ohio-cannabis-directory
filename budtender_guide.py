@@ -246,7 +246,7 @@ def page(nat, landing):
         body.append(f'<div class="tile">{icon(r["icon"], True)}<div><h3>{esc(r["title"])}</h3><p>{esc(r["text"])}{mark(r["source_ids"])}{more}</p></div></div>')
     body.append('</div>')
 
-    body.append('<p>More: <a href="learn.html">Cannabis 101</a> · <a href="hash-myths.html">Hash myths, busted</a> · '
+    body.append('<p>More: <a href="learn.html">Cannabis 101</a> · <a href="weed-processing.html">Processing weed: kief, hash and rosin</a> · <a href="hash-myths.html">Hash myths, busted</a> · '
                 '<a href="law-buying.html">buying rules in every state</a> · <a href="law-public-use.html">where it’s legal to use</a></p>')
     body.append(f'<p class="muted">Checked {nat.long_date(d["as_of"])}. Ohio rules are quoted where named; check your own state’s rules and your store’s policies. '
                 'This is training material, not medical or legal advice.</p>')

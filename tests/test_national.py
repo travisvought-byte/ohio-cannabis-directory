@@ -26,7 +26,7 @@ class NationalPagesTest(unittest.TestCase):
 
     def test_one_page_per_jurisdiction_linked_from_home(self):
         world = json.loads((ROOT / 'data/world-permissions.json').read_text(encoding='utf-8'))
-        # home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, hemp science and research, guides for veterans, gun owners, parents and cannabis workers buying a home, hash myths, Weed Santa, the send-a-note form, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub; plus the world hub, travel warnings, heritage, Cannabis 101 and one page per country
+        # home, help, about, privacy, medical cards, coverage, partners, jokes, federal hemp rules, hemp science and research, guides for veterans, gun owners, parents and cannabis workers buying a home, hash myths, mechanical processing, Weed Santa, the send-a-note form, budtender guide, Las Vegas, Denver, Chicago, New York City, Los Angeles, Detroit, Boston, Seattle, Phoenix, Miami, San Francisco, Portland, New Orleans, Washington, DC, Columbus, Cleveland, Cincinnati, Dayton, Toledo, Akron, the visitor guides hub; plus the world hub, travel warnings, heritage, Cannabis 101 and one page per country
         where = json.loads((ROOT / 'data/world-where-to-buy.json').read_text(encoding='utf-8'))
         store_pages = sum(1 for c in where['countries'].values() if c.get('page'))
         store_pages += len(json.loads((ROOT / 'data/world-starter.json').read_text(encoding='utf-8'))['countries'])  # starter pages
@@ -34,7 +34,7 @@ class NationalPagesTest(unittest.TestCase):
         import positions_pages, vote_pages  # per-state vote and position pages, only where data exists (December 12, 2026)
         import compliance_hub  # business compliance hub, compare, builder and one page per state with data (December 18, 2026)
         import license_market  # license marketplace, license check and one transfer page per researched state (December 22, 2026)
-        self.assertEqual(len(PAGES) - len(licensee_pages.pages()) - len(vote_pages.pages()) - len(positions_pages.pages()) - len(compliance_hub.pages(build_national)) - len(license_market.pages(build_national)), len(PERM["jurisdictions"]) + 39 + len(PERM["questions"]) + 4 + len(world['countries']) + store_pages)
+        self.assertEqual(len(PAGES) - len(licensee_pages.pages()) - len(vote_pages.pages()) - len(positions_pages.pages()) - len(compliance_hub.pages(build_national)) - len(license_market.pages(build_national)), len(PERM["jurisdictions"]) + 40 + len(PERM["questions"]) + 4 + len(world['countries']) + store_pages)
         for name in PERM['jurisdictions'].values():
             page = build_national.slug(name) + '.html'
             self.assertIn(page, PAGES)

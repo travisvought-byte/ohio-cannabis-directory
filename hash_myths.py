@@ -100,7 +100,7 @@ def page(nat, landing):
         body.append(f'<div><span class="mi">{svg(pt["icon"])}</span><h3 style="margin-top:0">{esc(pt["title"])}</h3><p>{esc(pt["text"])}</p></div>')
     body.append(f'</div><p class="muted">{esc(me["label"])}</p></section>')
     body.append(f'<p class="bottom">{esc(d["bottom_line"])}</p>')
-    body.append('<p>More: <a href="learn.html#processing">how cannabis is processed</a> · <a href="heritage.html#hash">hash traditions around the world</a> · '
+    body.append('<p>More: <a href="weed-processing.html">what each screen size does, and every mechanical method</a> · <a href="learn.html#processing">how cannabis is processed</a> · <a href="heritage.html#hash">hash traditions around the world</a> · '
                 '<a href="law-home-grow.html">home grow law in every state</a></p>')
     body.append(f'<p class="muted">Checked {nat.long_date(d["as_of"])}. Home processing rules differ by state; check yours before you start. Not legal advice.</p>')
     body.append('<h2 id="sources">Sources</h2><ol class="sources">' + ''.join(
