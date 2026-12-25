@@ -82,7 +82,7 @@ jobs:
         env:
           WANT: ${{ github.event.inputs.states }}
         run: |
-          all="ar az co de fl ga ia id il in ks ky la ma md me mi mn mo ms mt nc nd ne nh nm nv ny ok or pa ri sc sd tx ut va vt wi wv wy"
+          all="ar az co de fl ga ia id il in ks ky la md me mn mo ms mt nc nd ne nh nm nv ny ok or pa ri sc sd tx ut va vt wi wy"
           want="${WANT:-all}"
           [ "$want" = all ] && want="$all"
           out=""

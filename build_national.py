@@ -2464,7 +2464,8 @@ def pages():
     if clash:
         raise SystemExit(f'position pages would overwrite: {clash}')
     out.update(positions)
-    return out
+    # Line endings as one newline: some source titles carry CR LF, which reads back as LF and would not match.
+    return {name: text.replace('\r\n', '\n').replace('\r', '\n') for name, text in out.items()}
 
 
 def main(out_dir=None):

@@ -1,4 +1,7 @@
-"""Massachusetts cannabis roll calls from the General Court's own open API (malegislature.gov/api), with no key. Writes
+"""RETIRED Dec 25, 2026: malegislature.gov robots.txt disallows /api/ (seen Dec 16, 2026), so this reader is no
+longer run (the state now comes from LegiScan, pipeline/legiscan_votes.py). Kept for its tests and history.
+
+Massachusetts cannabis roll calls from the General Court's own open API (malegislature.gov/api), with no key. Writes
 data/state-votes/MA.json through pipeline.votes_common. Owner direction, December 12, 2026. Run in GitHub Actions.
 
 Source: https://malegislature.gov/api (swagger at /api/swagger/v1/swagger.json; robots.txt allows all).

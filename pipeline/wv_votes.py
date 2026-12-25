@@ -1,4 +1,7 @@
-"""West Virginia cannabis roll calls from the Legislature's own Bill Status pages and roll-call PDFs, with no key.
+"""RETIRED Dec 25, 2026: wvlegislature.gov robots.txt disallows /Bill_Status/ (seen in the Dec 23, 2026 run), so this reader is no
+longer run (the state now comes from LegiScan, pipeline/legiscan_votes.py). Kept for its tests and history.
+
+West Virginia cannabis roll calls from the Legislature's own Bill Status pages and roll-call PDFs, with no key.
 Writes data/state-votes/WV.json through pipeline.votes_common.build_record, so vote_pages.py builds the page.
 Owner direction, December 12, 2026. Run in GitHub Actions (.github/workflows/state-votes.yml).
 

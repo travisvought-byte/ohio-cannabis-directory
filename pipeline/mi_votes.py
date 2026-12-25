@@ -1,4 +1,7 @@
-"""Michigan cannabis roll calls from the Michigan Legislature's own website, with no key. Writes data/state-votes/MI.json
+"""RETIRED Dec 25, 2026: legislature.mi.gov robots.txt disallows /Search/ExecuteSearch (seen in the Dec 23, 2026 run), so this reader is no
+longer run (the state now comes from LegiScan, pipeline/legiscan_votes.py). Kept for its tests and history.
+
+Michigan cannabis roll calls from the Michigan Legislature's own website, with no key. Writes data/state-votes/MI.json
 through pipeline.votes_common.build_record, so vote_pages.py builds the page. Owner direction, December 12, 2026.
 Run in GitHub Actions (.github/workflows/open-state-votes.yml): python -m pipeline.mi_votes
 

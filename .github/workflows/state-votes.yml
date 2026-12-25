@@ -7,6 +7,9 @@ name: Cannabis votes in every state
 # California (pipeline/ca_votes.py, pubinfo tables), New Jersey (pipeline/nj_votes.py, pub.njleg.gov vote files), Ohio (pipeline/oh_votes.py, LIS API and ohiohouse.gov vote pages)
 # come from the legislatures' own files and need no key. Washington comes from LegiScan: the Legislature's web services
 # (wslwebservices.leg.wa.gov) disallow all crawlers in robots.txt (read Dec 21, 2026), so pipeline/wa_votes.py is not run.
+# Massachusetts, Michigan and West Virginia come from LegiScan too: their legislatures' robots.txt now disallow the pages
+# their own pullers read (malegislature.gov /api/, read Dec 16; legislature.mi.gov /Search/ and wvlegislature.gov
+# /Bill_Status/, read by the Dec 23 run).
 # Every other state needs the free LegiScan API key as the Actions secret LEGISCAN_API_KEY; without it the run
 # says so and pulls California only. Runs every Wednesday, by hand (Actions > Cannabis votes in every state), and
 # whenever the puller or this file changes on main.
@@ -62,9 +65,9 @@ jobs:
           python-version: '3.12'
       - name: Install
         run: pip install -r requirements.txt
-      - name: Keep downloaded datasets between runs (only changed sessions are fetched again)
+      - name: Restore downloaded datasets (only changed sessions are fetched again)
         if: steps.key.outputs.ok == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: /tmp/legiscan-cache
           key: legiscan-${{ github.run_id }}
@@ -75,6 +78,14 @@ jobs:
           LEGISCAN_API_KEY: ${{ secrets.LEGISCAN_API_KEY }}
           ONLY: ${{ inputs.only }}
         run: python -m pipeline.legiscan_votes ${ONLY:+--only $ONLY}
+      # Saved even when a later step fails: LegiScan suspends dataset access when an unchanged dataset (same session
+      # and hash) is downloaded again, which happened on Dec 25, 2026 after a failed run left nothing cached.
+      - name: Keep downloaded datasets for the next run
+        if: always() && steps.key.outputs.ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/legiscan-cache
+          key: legiscan-${{ github.run_id }}
       - name: Pull Ohio's cannabis bills and roll calls from the General Assembly's own API and vote pages
         if: inputs.only == '' || contains(inputs.only, 'OH')
         continue-on-error: true
