@@ -2406,6 +2406,8 @@ def pages():
     out[hash_myths.NAME] = hash_myths.page(sys.modules[__name__], load_landing()['national_pages'][hash_myths.NAME])
     import weed_processing  # Mechanical processing and screen sizes (owner direction, December 23, 2026)
     out[weed_processing.NAME] = weed_processing.page(sys.modules[__name__], load_landing()['national_pages'][weed_processing.NAME])
+    import resin_crop  # Cannabis is a resin crop (owner direction, December 25, 2026)
+    out[resin_crop.NAME] = resin_crop.page(sys.modules[__name__], load_landing()['national_pages'][resin_crop.NAME])
     import send_page  # one form for corrections, listings, sponsors and events (owner direction, December 9, 2026)
     out[send_page.NAME] = send_page.page(sys.modules[__name__])
     import weed_santa  # Weed Santa, free cannabis help in Ohio (owner direction, November 25, 2026)

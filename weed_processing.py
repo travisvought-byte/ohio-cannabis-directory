@@ -112,7 +112,7 @@ def page(nat, landing):
     for q in d['buying']:
         b.append(f'<div class="wp-card"><h3>{esc(q["q"])}</h3><p>{esc(q["a"])}{mark(q["source_ids"])}</p></div>')
     b.append(f'</div><h2 id="law">Is it legal at home?</h2><p>{esc(d["law"]["text"])}{mark(d["law"]["source_ids"])} <a href="law-home-grow.html">Home grow law in every state</a>.</p>'
-             '<p>More: <a href="hash-myths.html">hash myths, busted</a> · <a href="learn.html#forms">product forms explained</a> · <a href="heritage.html#hash">hash traditions around the world</a> · <a href="budtender-guide.html">budtender training guide</a></p>'
+             '<p>More: <a href="cannabis-resin-crop.html">how hops and incense makers separate resin</a> · <a href="hash-myths.html">hash myths, busted</a> · <a href="learn.html#forms">product forms explained</a> · <a href="heritage.html#hash">hash traditions around the world</a> · <a href="budtender-guide.html">budtender training guide</a></p>'
              f'<p class="muted">Checked {nat.long_date(d["as_of"])}. Not legal advice.</p><h2 id="sources">Sources</h2><ol class="sources">')
     for n, sid in enumerate(order, 1):
         s = srcs[sid]
