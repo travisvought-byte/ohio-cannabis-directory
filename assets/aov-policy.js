@@ -54,14 +54,9 @@
   document.getElementById('aov-word').addEventListener('click', function () {
     render();
     var name = (form.querySelector('[data-fill="company"]').value || 'anything-of-value').trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'anything-of-value';
-    // Tags are written as \x3c so the page builder never mistakes this string for the page's own head or body.
-    var doc = '\x3chtml>\x3chead>\x3cmeta charset="utf-8">\x3ctitle>' + esc(AOV.title) + '\x3c/title>\x3cstyle>body{font:11pt Calibri,Arial,sans-serif}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px;vertical-align:top}\x3c/style>\x3c/head>\x3cbody>' + out.innerHTML + '\x3c/body>\x3c/html>';
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff', doc], {type: 'application/msword'}));
-    a.download = name + '-anything-of-value-policy.doc';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    status.textContent = 'Downloaded ' + a.download + '. It opens in Word or Google Docs.';
+    try {
+      window.ReeferDocx.save(window.ReeferDocx.build({title: AOV.title, parts: [{el: out}]}), name + '-anything-of-value-policy');
+      status.textContent = 'Your Word file is downloading. It opens in Word, Google Docs and Pages.' + window.ReeferDocx.tip();
+    } catch (err) { status.textContent = 'The Word file could not be made in this browser. Use Print or save as PDF instead.'; }
   });
 })();

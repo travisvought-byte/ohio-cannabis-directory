@@ -846,7 +846,10 @@ def hub_page(nat, states, hub):
                 '<h3>Is this legal advice?</h3><p>No. It is a plain-language summary of the cited rules, with the date each was read. Rules change and every license is '
                 'different. For legal questions, talk to a lawyer licensed in your state.</p>'
                 '<h3>Does the builder keep what I type?</h3><p>No. It runs in your browser. Nothing you type is sent to us or saved.</p>'
-                '<h3>Can I copy this for my association or my clients?</h3><p>Yes. It’s free under CC BY 4.0; credit The Reefer.</p>'
+                '<h3>Does a gift under $100 count?</h3><p>Treat it as if it does. The rule itself, OAC 1301:18-1-01(A)(5)(c), describes other gifts costing “no more than” $100 a year, '
+            'while the Division’s guidance counts them at $100 or more. This policy works under either reading: no gift of any size is tied to an order, renewal, referral or shelf space, '
+            'and every gift is logged from the first dollar. <a href="https://codes.ohio.gov/ohio-administrative-code/rule-1301:18-1-01">Read the rule</a>.</p>'
+            '<h3>Can I copy this for my association or my clients?</h3><p>Yes. It’s free under CC BY 4.0; credit The Reefer.</p>'
                 f'<h3>Something’s wrong or out of date?</h3><p><a href="send.html#correction">Send a correction</a> and we’ll check it against the source.</p></section>')
     body.append('<p class="also">More help: <a href="cannabis-veterans.html">Veterans and cannabis</a> · <a href="cannabis-home-loans.html">Cannabis jobs and home loans</a>'
                 ' · <a href="budtender-guide.html">Budtender training guide</a> · <a href="https://ohioweed.org/">OhioWeed.org</a> · <a href="https://mobilitytalk.org/">Mobility Talk</a> (disability)</p>')
@@ -1131,9 +1134,12 @@ def aov_page(nat):
             'group of licensees, paid to your own staff for selling your own products, but never free cannabis. The policy covers this in section 4.</p>'
             '<h3>Is the $100 a year per person or per company?</h3><p>The guidance gives $100 or more in a calendar year without saying which. The policy counts both and '
             'uses the lower, until the Division says otherwise. Questions about the rule go to the Division’s Cannabis Service Center.</p>'
+            '<h3>Does a gift under $100 count?</h3><p>Treat it as if it does. The rule itself, OAC 1301:18-1-01(A)(5)(c), describes other gifts costing “no more than” $100 a year, '
+            'while the Division’s guidance counts them at $100 or more. This policy works under either reading: no gift of any size is tied to an order, renewal, referral or shelf space, '
+            'and every gift is logged from the first dollar. <a href="https://codes.ohio.gov/ohio-administrative-code/rule-1301:18-1-01">Read the rule</a>.</p>'
             '<h3>Can I copy this for my association or my clients?</h3><p>Yes. It’s free under CC BY 4.0; credit The Reefer.</p></section>',
             f'<script type="application/json" id="aov-data">{_json_script({"title": tpl["title"], "legal_basis": tpl["legal_basis"], "blocks": tpl["blocks"]})}</script>'
-            '<script src="../assets/aov-policy.js" defer></script>']
+            '<script src="../assets/compliance-docx.js" defer></script><script src="../assets/aov-policy.js" defer></script>']
     return nat.shell('Ohio anything-of-value policy, free (required January 1, 2027)',
                      'Ohio cannabis licensees need a written anything-of-value policy under OAC 1301:18-9-07 from January 1, 2027. '
                      'What the rule requires, a checklist, and a full policy to fill in and print free.',

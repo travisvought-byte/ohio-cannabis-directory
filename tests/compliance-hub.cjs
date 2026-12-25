@@ -69,6 +69,9 @@ const co=d.getElementById('aov-company');co.value='Buckeye <i>Grow</i>';co.dispa
 assert(ao.textContent.includes('Buckeye <i>Grow</i>'));assert(!ao.querySelector('i'),'typed text is escaped');
 assert(!/\{[a-z_]+\}/.test(ao.innerHTML),'every fill-in replaced');assert(ao.textContent.includes('within 5 business days'),'defaults fill in');
 assert.equal(sent(),0);assert.equal(w.localStorage.length,0);
+w.eval(docx);let aovFile=null;w.ReeferDocx.save=(b,n)=>{aovFile={b,n}};d.getElementById('aov-word').click();
+assert(aovFile&&aovFile.n==='Buckeye-i-Grow-i-anything-of-value-policy','the Word button makes a .docx');assert.equal(Buffer.from(aovFile.b).subarray(0,2).toString(),'PK');
+if(process.env.KEEP_DOCX)fs.writeFileSync(path.join(process.env.KEEP_DOCX,'aov.docx'),Buffer.from(aovFile.b));
 // The full set: one press gathers the state's policy pages from this site into one Word file, and print shows only the set
 async function fullSet(){
   const {w,d}=open('kansas-hemp-compliance.html','compliance-docx.js');const asked=[];let saved=null,printed=0;

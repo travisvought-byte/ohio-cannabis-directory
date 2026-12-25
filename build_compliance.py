@@ -6,6 +6,7 @@ data/anything-of-value-template.json (the full anything-of-value template Travis
 The builder runs in the visitor's browser (assets/policy-builder.js); nothing typed is sent or stored."""
 import html
 import json
+import re
 from pathlib import Path
 
 from directory_brand import brand_page
@@ -142,9 +143,9 @@ def main():
           '<p>Getting ready for a bank? See <a href="https://travisvought.com/banking/">cannabis banking under FinCEN&#39;s 2026 '
           'guidance</a> and the free <a href="assessment.html">business self-check</a>.</p></section>'
     )
-    js = ('const POL=' + json.dumps(pol).replace('<', '\\u003c') + ';const AOV=' + json.dumps(aov).replace('<', '\\u003c') + ';'
+    js = ((ROOT / 'assets/compliance-docx.js').read_text() + ';const POL=' + json.dumps(pol).replace('<', '\\u003c') + ';const AOV=' + json.dumps(aov).replace('<', '\\u003c') + ';'
           + (ROOT / 'assets/policy-builder.js').read_text())
-    js = js.replace('</', '<\\/')  # no closing tag inside the inline script, so the page builder and the browser read it whole
+    js = re.sub(r'</(?=(?:html|head|body|title|style|script|main)\b)', r'<\\/', js, flags=re.I)  # no closing tag inside the inline script, so the page builder and the browser read it whole
     for tag in ('<html', '<head', '<body', '<title', '<style', '<meta', '<script'):
         assert tag not in js.lower(), f'{tag} inside the builder script would be read as part of the page'
     page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,'

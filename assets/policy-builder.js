@@ -110,16 +110,11 @@
 
   document.getElementById('b-download').addEventListener('click', function () {
     var name = (document.getElementById('b-company').value || 'policies').trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'policies';
-    // Tags are written as \x3c so the page builder never mistakes this string for the page's own head or body.
-    var docHtml = '\x3chtml>\x3chead>\x3cmeta charset="utf-8">\x3ctitle>Policies\x3c/title>\x3cstyle>body{font:11pt Calibri,Arial,sans-serif}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px;vertical-align:top}h2{page-break-before:always}article:first-of-type h2{page-break-before:auto}\x3c/style>\x3c/head>\x3cbody>' + out.innerHTML + '\x3c/body>\x3c/html>';
-    var blob = new Blob(['\ufeff', docHtml], {type: 'application/msword'});
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = name + '-policies.doc';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    status.textContent = 'Downloaded ' + a.download + '. It opens in Word or Google Docs.';
+    try {
+      var parts = Array.prototype.map.call(out.querySelectorAll('.policy-doc'), function (el) { return {el: el}; });
+      window.ReeferDocx.save(window.ReeferDocx.build({title: 'Policies and procedures', parts: parts}), name + '-policies');
+      status.textContent = 'Your Word file is downloading. It opens in Word, Google Docs and Pages.' + window.ReeferDocx.tip();
+    } catch (err) { status.textContent = 'The Word file could not be made in this browser. Use Print or save as PDF instead.'; }
   });
   document.getElementById('b-print').addEventListener('click', function () { document.body.classList.add('printing-policies'); window.print(); });
   window.addEventListener('afterprint', function () { document.body.classList.remove('printing-policies'); });

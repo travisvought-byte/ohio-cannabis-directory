@@ -21,4 +21,11 @@ assert.equal(out.querySelectorAll('.policy-doc').length,2);assert(out.textConten
 assert.match(d.getElementById('builder-status').textContent,/2 drafts are ready/);
 assert.equal(sent,0);assert.equal(w.localStorage.length,0);
 assert(d.querySelector('#tailored').textContent.includes('$100'));assert(d.querySelector('#tailored').textContent.includes('$1,500'));
+// Download for Word gives a real .docx with both policies in it
+const {execFileSync}=require('node:child_process'),os=require('node:os'),path=require('node:path');
+let saved=null;w.ReeferDocx.save=(bytes,name)=>{saved={bytes,name}};d.getElementById('b-download').click();
+assert(saved,'the Word button makes a file: '+d.getElementById('builder-status').textContent);assert.equal(saved.name,'Buckeye-b-Grow-b-LLC-policies');
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ohdocx-')),f=path.join(tmp,'p.docx');fs.writeFileSync(f,Buffer.from(saved.bytes));
+const text=execFileSync('python3',['-c','import sys,zipfile,re;x=zipfile.ZipFile(sys.argv[1]).read("word/document.xml").decode();print(x.count("Heading1"),re.sub("<[^>]+>"," ",x))',f],{maxBuffer:1<<26}).toString();
+assert(parseInt(text)>=2);assert(text.includes('1301:18-5-03'));assert(text.includes('Buckeye &lt;b&gt;Grow'));fs.rmSync(tmp,{recursive:true});assert.equal(sent,0);
 console.log('PASS: policy builder follows license type, fills and escapes details, drafts stay in the browser; tailored prices shown.');
