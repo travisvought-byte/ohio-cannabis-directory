@@ -65,9 +65,9 @@ jobs:
           python-version: '3.12'
       - name: Install
         run: pip install -r requirements.txt
-      - name: Keep downloaded datasets between runs (only changed sessions are fetched again)
+      - name: Restore downloaded datasets (only changed sessions are fetched again)
         if: steps.key.outputs.ok == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: /tmp/legiscan-cache
           key: legiscan-${{ github.run_id }}
@@ -78,6 +78,14 @@ jobs:
           LEGISCAN_API_KEY: ${{ secrets.LEGISCAN_API_KEY }}
           ONLY: ${{ inputs.only }}
         run: python -m pipeline.legiscan_votes ${ONLY:+--only $ONLY}
+      # Saved even when a later step fails: LegiScan suspends dataset access when an unchanged dataset (same session
+      # and hash) is downloaded again, which happened on Dec 25, 2026 after a failed run left nothing cached.
+      - name: Keep downloaded datasets for the next run
+        if: always() && steps.key.outputs.ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/legiscan-cache
+          key: legiscan-${{ github.run_id }}
       - name: Pull Ohio's cannabis bills and roll calls from the General Assembly's own API and vote pages
         if: inputs.only == '' || contains(inputs.only, 'OH')
         continue-on-error: true

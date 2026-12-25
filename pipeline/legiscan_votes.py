@@ -109,7 +109,7 @@ def call(op, **params):
             with urllib.request.urlopen(req, timeout=180) as r:
                 data = json.loads(r.read().decode('utf-8'))
             if data.get('status') != 'OK':
-                raise RuntimeError(f'LegiScan {op}: {json.dumps(data.get("alert") or data)[:300]}')
+                raise RuntimeError(f'LegiScan {op}: {json.dumps(data.get("alert") or data)[:800]}')
             return data
         except RuntimeError:
             raise
@@ -219,9 +219,23 @@ def run(codes):
                         'roll_calls': len(rec['roll_calls']), 'people': len(rec['people'])})
             print(f'{code}: {len(sessions)} sessions, {len(rec["bills"])} cannabis bills, {len(rec["roll_calls"])} roll calls')
         except Exception as e:  # one state's trouble never stops the others; it is logged and its old file kept
-            log.append({'state': code, 'ok': False, 'error': str(e)[:300]})
+            log.append({'state': code, 'ok': False, 'error': str(e)[:800]})
             print(f'{code}: FAILED {e}', file=sys.stderr)
-    (OUT / '_run-log.json').write_text(json.dumps({'run_on': date.today().isoformat(), 'states': log}, indent=1) + '\n')
+            if 'suspended' in str(e).lower():  # LegiScan has paused dataset access: ask no more until it lifts
+                rest = [c for c in codes[codes.index(code) + 1:] if c not in OWN_SOURCE]
+                log.extend({'state': c, 'ok': False, 'error': 'not tried: LegiScan dataset access suspended this run'} for c in rest)
+                print(f'Not tried this run (LegiScan dataset access suspended): {" ".join(rest)}', file=sys.stderr)
+                break
+    today = date.today().isoformat()
+    for entry in log:
+        entry['run_on'] = today
+    try:  # a run for some states keeps the others' last entries
+        earlier = json.loads((OUT / '_run-log.json').read_text(encoding='utf-8')).get('states', [])
+    except (OSError, ValueError):
+        earlier = []
+    ran = {e['state'] for e in log}
+    log = sorted([e for e in earlier if isinstance(e, dict) and e.get('state') not in ran] + log, key=lambda e: e['state'])
+    (OUT / '_run-log.json').write_text(json.dumps({'run_on': today, 'states': log}, indent=1) + '\n')
     return 0
 
 
