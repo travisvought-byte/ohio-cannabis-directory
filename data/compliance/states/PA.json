@@ -2,10 +2,10 @@
   "state": "PA",
   "name": "Pennsylvania",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "The Pennsylvania Department of Health (Office of Medical Marijuana) runs a medical-only program under the Medical Marijuana Act (Act 16 of 2016) and 28 Pa. Code chapters 1141a-1230a. Businesses are grower/processors (one permit covers growing and making products) and dispensaries, with caps on both and high entry costs: a $200,000 grower/processor permit fee plus $2 million in capital. Every ad, label and package needs the Department's approval first, and all product moves through one state-chosen tracking system.",
+  "as_of": "2026-12-25",
+  "summary": "The Pennsylvania Department of Health (Bureau of Medical Marijuana) runs a medical-only program under the Medical Marijuana Act (Act 16 of 2016) and 28 Pa. Code chapters 1141a-1230a. Businesses are grower/processors (one permit covers growing and making products), dispensaries, and approved testing labs, with caps on permits and high entry costs: a $200,000 grower/processor permit fee plus $2 million in capital. Every ad, label and package needs the Department's approval first, and all product moves through one state-chosen tracking system.",
   "regulator": {
-    "name": "Pennsylvania Department of Health, Office of Medical Marijuana",
+    "name": "Pennsylvania Department of Health, Bureau of Medical Marijuana",
     "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana",
     "rules_url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/medical-marijuana-regulations",
     "contact_url": "https://www.pa.gov/agencies/health/contact-us",
@@ -32,12 +32,13 @@
       "id": "dispensary",
       "name": "Dispensary permit",
       "category": "retail",
-      "plain": "Lets you sell medical marijuana products to registered patients and caregivers. One permit can cover up to three locations, and one person may hold up to five dispensary permits. The law started with a cap of 50 dispensary permits. You must show $150,000 in capital.",
-      "annual_fee": "$30,000 per location (initial permit fee); $5,000 renewal each year",
+      "plain": "Lets you sell medical marijuana products to registered patients and caregivers. One permit can cover up to three locations, and one person may hold up to five dispensary permits. The law started with a cap of 50 dispensary permits. You must show $150,000 on deposit.",
+      "annual_fee": "$30,000 per location (initial permit fee, one year); $5,000 renewal each year, covering all locations",
       "application_fee": "$5,000 (nonrefundable)",
       "source_ids": [
         "pa-code-1141a-28",
         "pa-mma",
+        "pa-code-1161a-23",
         "pa-doh-disp"
       ]
     },
@@ -45,11 +46,28 @@
       "id": "clinical-registrant",
       "name": "Clinical registrant",
       "category": "all",
-      "plain": "A grower/processor and dispensary paired with an academic clinical research center to study medical marijuana. Rules are in 28 Pa. Code chapter 1211a.",
+      "plain": "A business that teams up with a medical school research center to study medical marijuana. It may hold one grower/processor permit and one dispensary permit with up to six locations, and no more than three of them in one region or county. It must show $15 million in capital. The rules for growers and dispensaries apply too.",
       "annual_fee": null,
       "application_fee": null,
       "source_ids": [
-        "pa-doh-regs"
+        "pa-1211a-23",
+        "pa-1211a-24",
+        "pa-1211a-27",
+        "pa-doh-research"
+      ]
+    },
+    {
+      "id": "approved-laboratory",
+      "name": "Approved laboratory",
+      "category": "testing",
+      "plain": "Lets an independent, accredited lab collect and test samples for grower/processors and the Department. Approval lasts 2 years, for the named lab at the named location. Owners and staff of growers and dispensaries may not own it.",
+      "annual_fee": null,
+      "application_fee": null,
+      "source_ids": [
+        "pa-1171a-22",
+        "pa-1171a-23",
+        "pa-1171a-37",
+        "pa-doh-labs"
       ]
     }
   ],
@@ -60,22 +78,34 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "plain": "You need a Department of Health permit before you grow, process or dispense. Permits are capped and come up in rounds. The fees are among the highest in the country, and you must prove you have the money to build and run the business.",
+      "plain": "You need a Department of Health permit before you grow, process or dispense, and Department approval before you run a testing lab. Permits are capped and come up in rounds. The fees are high, and you must prove you have the money to build and run the business.",
       "qa": [
         {
-          "q": "Is there a cap on grower/processor permits?",
+          "q": "Is there a cap on permits?",
           "a": "yes",
-          "detail": "The law set the starting number at 25 grower/processors and 50 dispensary permits. One person may hold one grower/processor permit or up to five dispensary permits.",
-          "citation": "35 P.S. § 10231.616",
+          "detail": "The law set the starting number at 25 grower/processor permits and 50 dispensary permits. One person may hold one grower/processor permit and no more than five dispensary permits.",
+          "citation": "35 P.S. § 10231.616; 28 Pa. Code § 1141a.23",
           "source_ids": [
-            "pa-mma"
+            "pa-mma",
+            "pa-code-1141a-28"
           ]
         },
         {
-          "q": "Do I pay the $200,000 grower/processor permit fee if my application is denied?",
-          "a": "no",
+          "q": "Can one company hold both a grower/processor permit and a dispensary permit?",
+          "a": "depends",
+          "detail": "The law lets no more than five grower/processors also hold dispensary permits. Act 63 of 2023 opened a second path: a qualified independent operator could apply for one permit of the other kind. All three application rounds are closed, the last in fall 2025.",
+          "citation": "35 P.S. § 10231.616(5); Act 63 of 2023",
+          "source_ids": [
+            "pa-mma",
+            "pa-doh-act63"
+          ]
+        },
+        {
+          "q": "Do I get the $200,000 grower/processor permit fee back if my application is denied?",
+          "a": "yes",
           "detail": "The $200,000 permit fee is refunded if the permit is not granted. The $10,000 application fee is not refunded.",
           "citation": "28 Pa. Code § 1141a.28(a)",
           "source_ids": [
@@ -83,11 +113,13 @@
           ]
         },
         {
-          "q": "Do I have to prove capital before I apply?",
+          "q": "Do I have to prove capital?",
           "a": "yes",
-          "detail": "Grower/processors must show $2 million in capital with $500,000 on deposit at a bank. Dispensaries must show $150,000.",
+          "detail": "Grower/processors must show at least $2 million in capital with $500,000 on deposit at a financial institution. Dispensaries must show $150,000 on deposit.",
           "citation": "35 P.S. § 10231.607; 28 Pa. Code § 1141a.30",
           "source_ids": [
+            "pa-mma",
+            "pa-code-1141a-28",
             "pa-doh-gp",
             "pa-doh-disp"
           ]
@@ -95,8 +127,77 @@
         {
           "q": "Do I have to renew every year?",
           "a": "yes",
-          "detail": "Permits run one year. Renewal is $10,000 for a grower/processor and $5,000 for a dispensary.",
-          "citation": "28 Pa. Code § 1141a.28",
+          "detail": "Permits run one year from the date of issue. File the renewal no more than 6 months and no less than 4 months before it expires. Renewal is $10,000 for a grower/processor and $5,000 for a dispensary, and covers all locations.",
+          "citation": "28 Pa. Code §§ 1141a.25(e), 1141a.28, 1141a.36; Medical Marijuana Act § 607",
+          "source_ids": [
+            "pa-code-1141a-28",
+            "pa-mma"
+          ]
+        },
+        {
+          "q": "Can I keep operating if my permit expires before I renew?",
+          "a": "no",
+          "detail": "You may not operate on an expired permit unless the Department extends it while it reviews your application.",
+          "citation": "28 Pa. Code § 1141a.37",
+          "source_ids": [
+            "pa-code-1141a-28"
+          ]
+        },
+        {
+          "q": "Do I need tax clearance certificates?",
+          "a": "yes",
+          "detail": "Initial and renewal applications need clearance certificates from the Department of Revenue and the Department of Labor and Industry. The Department may accept a statement that you have asked for them.",
+          "citation": "28 Pa. Code § 1141a.27(c)",
+          "source_ids": [
+            "pa-code-1141a-28",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Is a diversity plan required?",
+          "a": "yes",
+          "detail": "It is part of the application. Each renewal reports on your workforce, recruiting, retention and contracts with diverse groups.",
+          "citation": "28 Pa. Code §§ 1141a.29(b), 1141a.32",
+          "source_ids": [
+            "pa-code-1141a-28",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Do I have a deadline to open?",
+          "a": "yes",
+          "detail": "Tell the Department within 6 months of getting the permit that you are operational. It then inspects. If it finds problems, send a correction plan within 30 days.",
+          "citation": "28 Pa. Code § 1141a.42",
+          "source_ids": [
+            "pa-code-1141a-28"
+          ]
+        },
+        {
+          "q": "Can a dispensary permit cover more than one store?",
+          "a": "yes",
+          "detail": "One permit covers up to three locations. Each added location needs an application, a $5,000 application fee, a $30,000 permit fee and written approval before it opens.",
+          "citation": "28 Pa. Code § 1161a.40",
+          "source_ids": [
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Does a testing lab need state approval?",
+          "a": "yes",
+          "detail": "Approval lasts 2 years, for the named lab at the named location. Apply to renew no more than 6 months and no less than 4 months before it ends. The application needs your accreditation certificate and your sampling and operating procedures.",
+          "citation": "28 Pa. Code §§ 1171a.22(e), 1171a.23, 1171a.25",
+          "source_ids": [
+            "pa-1171a-22",
+            "pa-1171a-23",
+            "pa-1171a-25",
+            "pa-doh-labs"
+          ]
+        },
+        {
+          "q": "Is insurance required?",
+          "a": "yes",
+          "detail": "Carry comprehensive liability and property insurance from the day the permit is issued, and workers compensation once you are operational. The rule sets no dollar amounts.",
+          "citation": "28 Pa. Code § 1141a.44",
           "source_ids": [
             "pa-code-1141a-28"
           ]
@@ -115,21 +216,22 @@
         "manufacturing",
         "retail"
       ],
-      "plain": "Towns must zone a grower/processor like any other manufacturing plant in that district, and a dispensary like any other store. The state law adds a 1,000-foot buffer between dispensaries and schools or day cares.",
+      "plain": "Towns must zone a grower/processor like any other manufacturing plant in that district, and a dispensary like any other store. State law adds a 1,000-foot buffer between dispensaries and schools or day cares.",
       "qa": [
         {
           "q": "Can a dispensary be within 1,000 feet of a school?",
           "a": "no",
-          "detail": "A dispensary may not be within 1,000 feet of the property line of a public, private or parochial school or a day-care center. The Department may change the distance if patient access requires it, with extra conditions.",
-          "citation": "35 P.S. § 10231.802",
+          "detail": "A dispensary may not be within 1,000 feet of a public, private or parochial school or a day-care center, measured from the school or day-care property line to the nearest dispensary wall. The Department may waive the distance on clear proof that patients need the access, with extra conditions.",
+          "citation": "35 P.S. § 10231.802; 28 Pa. Code § 1161a.26(b)-(c)",
           "source_ids": [
-            "pa-mma"
+            "pa-mma",
+            "pa-code-1161a-23"
           ]
         },
         {
           "q": "Does a grower/processor follow the same zoning as other factories?",
           "a": "yes",
-          "detail": "Grower/processors must meet the same municipal zoning and land use rules as other manufacturing, processing and production facilities in their district. Dispensaries match other commercial uses.",
+          "detail": "Grower/processors meet the same zoning and land use rules as other manufacturing, processing and production facilities in the district. Dispensaries match other commercial uses.",
           "citation": "28 Pa. Code § 1141a.49",
           "source_ids": [
             "pa-code-1141a-28"
@@ -139,9 +241,28 @@
           "q": "Can a dispensary share a site with a grow facility?",
           "a": "no",
           "detail": "A dispensary may not operate on the same site as a grower/processor facility.",
-          "citation": "35 P.S. § 10231.802",
+          "citation": "35 P.S. § 10231.802(a)(2)",
           "source_ids": [
-            "pa-mma"
+            "pa-mma",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can a dispensary share office space with a practitioner?",
+          "a": "no",
+          "detail": "A dispensary may not be in the same office space as a practitioner or other physician.",
+          "citation": "28 Pa. Code § 1161a.26(b)(3)",
+          "source_ids": [
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I move my facility to another town?",
+          "a": "depends",
+          "detail": "You need an application, a $250 fee and written approval. The new site must be in the same medical marijuana region as your permit. Move within 180 days of approval. The Department may add up to 90 days.",
+          "citation": "28 Pa. Code § 1141a.40",
+          "source_ids": [
+            "pa-code-1141a-28"
           ]
         }
       ],
@@ -156,9 +277,10 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "plain": "Every seed, plant, product and sale goes into the tracking system the Department picks. Grower/processors track from seed to sale; dispensaries track from purchase to sale and check patient cards in the system. Recalls and disposal are logged there too.",
+      "plain": "Every seed, plant, product and sale goes into the tracking system the Department picks. Grower/processors track from seed to sale. Dispensaries track from purchase to sale and check patient cards in the system. Labs enter test results. Recalls and disposal are logged there too.",
       "qa": [
         {
           "q": "Do I have to use the state's tracking system?",
@@ -167,16 +289,38 @@
           "citation": "28 Pa. Code §§ 1151a.39, 1161a.39; 35 P.S. § 10231.701",
           "source_ids": [
             "pa-1151a-39",
+            "pa-code-1161a-23",
             "pa-mma"
+          ]
+        },
+        {
+          "q": "Can I link my own software to the state system?",
+          "a": "yes",
+          "detail": "Send the Department one API request form for each permit and each main system, with a SOC 2 Type 2 report and a penetration test, both less than one year old. Renew every year. A simpler form has been in use since June 9, 2026.",
+          "citation": "28 Pa. Code §§ 1151a.39, 1161a.39",
+          "source_ids": [
+            "pa-1151a-39",
+            "pa-code-1161a-23",
+            "pa-doh-gp",
+            "pa-doh-api"
           ]
         },
         {
           "q": "Does inventory have to be tracked daily?",
           "a": "yes",
-          "detail": "The law requires daily electronic inventory tracking that the Department can see.",
-          "citation": "35 P.S. § 10231.701",
+          "detail": "The law requires a daily log of opening inventory, acquisitions, sales, disbursements, disposals and closing inventory, with prices paid and amounts collected.",
+          "citation": "35 P.S. § 10231.701(a)(3)",
           "source_ids": [
             "pa-mma"
+          ]
+        },
+        {
+          "q": "Do seeds and plants from outside Pennsylvania go in the system right away?",
+          "a": "yes",
+          "detail": "Log each seed and immature plant within 24 hours of receipt.",
+          "citation": "28 Pa. Code § 1151a.24(c)",
+          "source_ids": [
+            "pa-1151a-24"
           ]
         },
         {
@@ -186,6 +330,16 @@
           "citation": "35 P.S. § 10231.701(a)(5)",
           "source_ids": [
             "pa-mma"
+          ]
+        },
+        {
+          "q": "Do I send the Department regular sales reports?",
+          "a": "yes",
+          "detail": "Reports are due at the end of the first 12 months after the permit is issued and every 3 months after that. They cover amounts and average prices. The Department posts combined totals.",
+          "citation": "28 Pa. Code § 1141a.46",
+          "source_ids": [
+            "pa-code-1141a-28",
+            "pa-doh-faq"
           ]
         }
       ],
@@ -202,57 +356,124 @@
         "manufacturing",
         "retail"
       ],
-      "plain": "Grow and processing sites must be indoors with a professionally monitored alarm and cameras recording 24/7. Video is kept at least 180 days. Systems need 48 hours of backup power.",
+      "plain": "Every site needs a professionally monitored alarm and cameras recording all day, every day. Video is kept at least 180 days. Systems need 48 hours of backup power. A few numbers differ between grower/processors and dispensaries.",
       "qa": [
         {
-          "q": "How long do I keep camera footage?",
-          "a": "depends",
-          "detail": "At least 180 days, longer if it is needed for an investigation or lawsuit. This applies to grower/processors and dispensaries.",
-          "citation": "35 P.S. §§ 10231.702, 10231.802; 28 Pa. Code § 1151a.26",
+          "q": "Do I have to keep camera footage for 180 days?",
+          "a": "yes",
+          "detail": "At least 180 days, for grower/processors and dispensaries. After written notice of an investigation, keep the unaltered recording 4 years or until the matter closes, whichever is longer.",
+          "citation": "35 P.S. §§ 10231.702, 10231.802; 28 Pa. Code §§ 1151a.26(a)(4), (b)(6), 1161a.31(a)(4), (b)(6)",
           "source_ids": [
             "pa-mma",
-            "pa-1151a-26"
+            "pa-1151a-26",
+            "pa-code-1161a-23"
           ]
         },
         {
           "q": "Do cameras have to cover the outside of the building?",
           "a": "yes",
-          "detail": "Cameras must record entrances and exits from inside and outside, and cover 20 feet out from the facility perimeter.",
-          "citation": "28 Pa. Code § 1151a.26",
+          "detail": "Grower/processors cover 20 feet out from the building. Dispensaries cover 5 feet out. Both record entrances and exits from inside and outside.",
+          "citation": "28 Pa. Code §§ 1151a.26(a)(2), 1161a.31(a)(2)",
           "source_ids": [
-            "pa-1151a-26"
+            "pa-1151a-26",
+            "pa-1151a-26-justia",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can cameras record only when they sense motion?",
+          "a": "no",
+          "detail": "They must record all the time, with clear facial detail.",
+          "citation": "28 Pa. Code §§ 1151a.26(a)(2), 1161a.31(a)(2)",
+          "source_ids": [
+            "pa-doh-faq",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can staff watch the cameras from another place?",
+          "a": "yes",
+          "detail": "An October 24, 2026 Department advisory allows it. The people watching must be affiliated with your permit, with a background check and the 2-hour course. Send the Department a written plan for off-site monitoring at least 30 days before you change your plan of operation.",
+          "citation": "28 Pa. Code §§ 1151a.26(b)(5), 1161a.31(b)(5), 1141a.38(a)(2)",
+          "source_ids": [
+            "pa-doh-advisory-2026"
           ]
         },
         {
           "q": "Do I need backup power for security systems?",
           "a": "yes",
-          "detail": "Security and surveillance systems need at least 48 hours of auxiliary power after an outage. Growing and processing areas need the same.",
-          "citation": "28 Pa. Code § 1151a.26",
+          "detail": "Alarms and cameras need at least 48 hours of backup power. Grower/processors need the same for the growing and processing areas named in their plan of operation.",
+          "citation": "28 Pa. Code §§ 1151a.26(a), 1161a.31(a)",
           "source_ids": [
-            "pa-1151a-26"
+            "pa-1151a-26-justia",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Must the alarm company alert someone if the system fails?",
+          "a": "yes",
+          "detail": "A failure alert must reach a named security person within 5 minutes.",
+          "citation": "28 Pa. Code §§ 1151a.26(a)(1)(vi), 1161a.31(a)(1)",
+          "source_ids": [
+            "pa-1151a-26-justia",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Do I report a security system that is down?",
+          "a": "yes",
+          "detail": "Tell the Department at once if it will be down longer than 8 hours at a grower/processor or 4 hours at a dispensary. Backup measures need its approval and can include closing.",
+          "citation": "28 Pa. Code §§ 1151a.26(b)(4), 1161a.31(b)(4)",
+          "source_ids": [
+            "pa-1151a-26",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "How often are the systems checked? Is once a year enough?",
+          "a": "no",
+          "detail": "A qualified vendor inspects and tests them every year, and you also do a maintenance check every month. Keep the records 4 years.",
+          "citation": "28 Pa. Code §§ 1151a.26(b)(1)-(3), 1161a.31(b)(1)-(3)",
+          "source_ids": [
+            "pa-1151a-26",
+            "pa-code-1161a-23"
           ]
         },
         {
           "q": "Can I grow outdoors?",
           "a": "no",
           "detail": "Growing, storage, harvest and processing must be indoors in an enclosed, secure facility in Pennsylvania.",
-          "citation": "35 P.S. § 10231.702(b)",
+          "citation": "35 P.S. § 10231.702(b); 28 Pa. Code § 1151a.23(a)",
           "source_ids": [
-            "pa-mma"
+            "pa-mma",
+            "pa-1151a-23"
           ]
         },
         {
-          "q": "Must the alarm company alert someone if the system fails?",
+          "q": "Do visitors have to sign a log?",
           "a": "yes",
-          "detail": "A failure alert must reach a designated security person within 5 minutes by phone, email or text.",
-          "citation": "28 Pa. Code § 1151a.26",
+          "detail": "Visitors show government ID, sign in and out, wear a badge and stay with an escort. Keep the log 180 days at a grower/processor and 1 year at a dispensary.",
+          "citation": "28 Pa. Code §§ 1151a.25, 1161a.30",
           "source_ids": [
-            "pa-1151a-26"
+            "pa-1151a-25",
+            "pa-1151a-25-cornell",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can anyone under 18 come in?",
+          "a": "depends",
+          "detail": "Never at a grower/processor. At a dispensary, only as a patient or with a parent, guardian or caregiver.",
+          "citation": "28 Pa. Code §§ 1151a.25(c), 1161a.26(d), 1161a.30(a)",
+          "source_ids": [
+            "pa-1151a-25",
+            "pa-code-1161a-23"
           ]
         }
       ],
       "source_ids": [
         "pa-1151a-26",
+        "pa-code-1161a-23",
         "pa-mma"
       ]
     },
@@ -261,31 +482,85 @@
       "title": "Inventory counts and records",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Grower/processors review inventory monthly and do a full count once a year. Each count gets a written or electronic record with the date, what was found and who did it.",
+      "plain": "Review inventory every month and do a full count once a year. Each count gets a record with the date, what was found and who did it. Permit holders keep business records at least 4 years.",
       "qa": [
         {
-          "q": "How often must I count inventory?",
-          "a": "depends",
-          "detail": "Monthly reviews of growing plants and product held for sale, plus a full inventory of seeds, plants and products once a year.",
-          "citation": "28 Pa. Code § 1151a.30",
+          "q": "Do I have to count inventory every month?",
+          "a": "yes",
+          "detail": "Grower/processors and dispensaries review inventory monthly and do a full count once a year.",
+          "citation": "28 Pa. Code §§ 1151a.30(b), 1161a.32(b)",
           "source_ids": [
-            "pa-1151a-30"
+            "pa-1151a-30",
+            "pa-code-1161a-23"
           ]
         },
         {
           "q": "Does each count need a record with who did it?",
           "a": "yes",
           "detail": "The record lists the date, a summary of findings, and the employee ID numbers and titles of the people who did the count.",
-          "citation": "28 Pa. Code § 1151a.30",
+          "citation": "28 Pa. Code §§ 1151a.30(c), 1161a.32(c)",
           "source_ids": [
-            "pa-1151a-30"
+            "pa-1151a-30",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Do I have to keep business records for 4 years?",
+          "a": "yes",
+          "detail": "The Act sets a minimum of 4 years for books, papers, tracking data and other information of a permit holder, unless the Department sets another period. Visitor logs have shorter terms of their own.",
+          "citation": "Medical Marijuana Act § 301(a)(13)",
+          "source_ids": [
+            "pa-mma"
+          ]
+        },
+        {
+          "q": "Do I have to report a theft or loss?",
+          "a": "yes",
+          "detail": "Tell the Department at once. Report it to law enforcement within 24 hours.",
+          "citation": "Medical Marijuana Act § 606(a)(2); 28 Pa. Code § 1141a.38(a)(3)",
+          "source_ids": [
+            "pa-mma",
+            "pa-code-1141a-28"
+          ]
+        },
+        {
+          "q": "Is there a deadline to explain a delivery mismatch?",
+          "a": "yes",
+          "detail": "Refuse the delivery if you cannot settle the mismatch, and report it at once. Send a preliminary report within 7 days and a final report within 30 days.",
+          "citation": "28 Pa. Code §§ 1151a.38, 1161a.37",
+          "source_ids": [
+            "pa-1151a-38",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Do grower/processors have to forecast production?",
+          "a": "yes",
+          "detail": "Forecast the amount and form of product for the first 6 months of operation. Tell the Department in writing within 48 hours of learning that a later forecast may change.",
+          "citation": "28 Pa. Code § 1151a.29(b)",
+          "source_ids": [
+            "pa-1151a-29",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Do labs have to keep certificates of analysis?",
+          "a": "yes",
+          "detail": "Keep every certificate 4 years, and give the Department a copy within 2 days of a request.",
+          "citation": "28 Pa. Code § 1171a.35(b)",
+          "source_ids": [
+            "pa-1171a-35"
           ]
         }
       ],
       "source_ids": [
-        "pa-1151a-30"
+        "pa-1151a-30",
+        "pa-code-1161a-23",
+        "pa-mma"
       ]
     },
     {
@@ -296,38 +571,100 @@
         "manufacturing",
         "testing"
       ],
-      "plain": "Product is tested by an approved independent lab at harvest and again after processing, with stability tests while it sits in dispensaries. A failed lot can be retested once, but a passing retest must be confirmed by a different lab.",
+      "plain": "An approved independent lab tests product at harvest and again after processing, with stability tests while it sits in dispensaries. A failed lot can be retested, but a different lab must confirm a passing retest.",
       "qa": [
-        {
-          "q": "Can I retest a failed sample?",
-          "a": "yes",
-          "detail": "The same lab may retest at your request. If the retest passes, a different approved lab must sample the lot to confirm. The Department may also ask for a root cause analysis.",
-          "citation": "28 Pa. Code § 1171a.31",
-          "source_ids": [
-            "pa-1171a-31"
-          ]
-        },
-        {
-          "q": "Can I fix a lot that failed for mold?",
-          "a": "depends",
-          "detail": "Only a lot that fails retesting for yeast or mold may be processed into a topical product. Other failed lots must be destroyed.",
-          "citation": "28 Pa. Code § 1171a.31",
-          "source_ids": [
-            "pa-1171a-31"
-          ]
-        },
         {
           "q": "Is testing required at both harvest and final product?",
           "a": "yes",
-          "detail": "Testing is required at harvest and at final processing. Retained samples are stability-tested every six months while the product is in dispensary inventory.",
-          "citation": "35 P.S. § 10231.704",
+          "detail": "An independent, Department-approved lab tests at harvest and again at final processing.",
+          "citation": "35 P.S. § 10231.704(a)",
           "source_ids": [
-            "pa-mma"
+            "pa-mma",
+            "pa-1171a-29"
+          ]
+        },
+        {
+          "q": "Do the harvest test and the final test have to come from two different labs?",
+          "a": "no",
+          "detail": "Section 1171a.29(c)(2) says so, but Commonwealth Court blocked § 1171a.29(c)(1)-(2) in 2023. The case went back to that court in September 2025, and the Department says the block stays in place while it continues.",
+          "citation": "28 Pa. Code § 1171a.29(c)(1)-(2); Green Analytics North, LLC v. DOH",
+          "source_ids": [
+            "pa-doh-regs",
+            "pa-1171a-29"
+          ]
+        },
+        {
+          "q": "Can I retest a failed sample?",
+          "a": "yes",
+          "detail": "The same lab may retest at your request. Tell the Department and the lab through the tracking system first. If the retest passes, a different approved lab must sample the lot to confirm.",
+          "citation": "28 Pa. Code § 1171a.31(c)-(d)",
+          "source_ids": [
+            "pa-1171a-31"
+          ]
+        },
+        {
+          "q": "Can I save a lot that failed for mold?",
+          "a": "depends",
+          "detail": "A lot that fails its retest only for yeast or mold may be processed into a topical product. That product must pass a final test and be labeled as remediated. Any other lot that fails its retest must be destroyed.",
+          "citation": "35 P.S. § 10231.702(a)(3); 28 Pa. Code § 1171a.31(c)(1.1)",
+          "source_ids": [
+            "pa-mma",
+            "pa-1171a-31",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Do I test product after it reaches the dispensary?",
+          "a": "yes",
+          "detail": "Grower/processors keep samples from each process lot. Labs test them every 6 months through expiration, and once in the last 6 months if a dispensary still has the product.",
+          "citation": "35 P.S. § 10231.704(b); 28 Pa. Code § 1171a.26",
+          "source_ids": [
+            "pa-mma",
+            "pa-1171a-26"
+          ]
+        },
+        {
+          "q": "Can the lab use PCR tests?",
+          "a": "no",
+          "detail": "The rule says PCR testing is not an approved method.",
+          "citation": "28 Pa. Code § 1171a.29(e.1)",
+          "source_ids": [
+            "pa-1171a-29"
+          ]
+        },
+        {
+          "q": "Can a grower or dispensary owner own part of a lab?",
+          "a": "no",
+          "detail": "Owners, principals, financial backers and employees of permit holders may not own or manage an approved lab. Neither may practitioners.",
+          "citation": "28 Pa. Code § 1171a.37",
+          "source_ids": [
+            "pa-1171a-37"
+          ]
+        },
+        {
+          "q": "Can I use hemp in a medical marijuana product?",
+          "a": "yes",
+          "detail": "Grower/processors may buy harvested hemp from a holder of a Department of Agriculture hemp permit. It still needs harvest and process tests from an approved lab.",
+          "citation": "35 P.S. § 10231.702(a)(4); 28 Pa. Code § 1151a.24(f)-(g)",
+          "source_ids": [
+            "pa-mma",
+            "pa-1151a-24",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Can the Department pull a lab approval?",
+          "a": "yes",
+          "detail": "Reasons include dishonest reports, repeated test errors, taking samples from people who are not grower/processors, advertising to the public, wrong entries in the tracking system, and losing accreditation.",
+          "citation": "28 Pa. Code § 1171a.24",
+          "source_ids": [
+            "pa-1171a-24"
           ]
         }
       ],
       "source_ids": [
         "pa-1171a-31",
+        "pa-1171a-29",
         "pa-mma"
       ]
     },
@@ -344,10 +681,11 @@
         {
           "q": "Does the Department approve my label before I use it?",
           "a": "yes",
-          "detail": "All packaging and label content needs the Department's prior written approval.",
-          "citation": "28 Pa. Code § 1151a.34",
+          "detail": "All packaging and label content needs written approval first. The Department has a form for it.",
+          "citation": "28 Pa. Code § 1151a.34(d)",
           "source_ids": [
-            "pa-1151a-34"
+            "pa-1151a-34",
+            "pa-doh-forms"
           ]
         },
         {
@@ -362,10 +700,59 @@
         {
           "q": "Do I list terpenes on the label?",
           "a": "yes",
-          "detail": "List each terpene and its percentage if it is above 0.0%, along with THC, CBD and other cannabinoids (THC first).",
-          "citation": "28 Pa. Code § 1151a.34(d)",
+          "detail": "List each terpene and its percentage if it is above 0.0%.",
+          "citation": "28 Pa. Code § 1151a.34(d)(6)",
           "source_ids": [
             "pa-1151a-34"
+          ]
+        },
+        {
+          "q": "Do I list THC and CBD even when they are zero?",
+          "a": "yes",
+          "detail": "THC and CBD are always listed. THCA, THCV, CBDA, CBDV, CBN, CBG, CBC and delta-8 are listed when above 0.0%, and any other cannabinoid at 0.1%.",
+          "citation": "28 Pa. Code § 1151a.29(a)",
+          "source_ids": [
+            "pa-1151a-29",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Does the label need an allergen warning?",
+          "a": "yes",
+          "detail": "List all ingredients and warn about known allergens such as tree nuts.",
+          "citation": "28 Pa. Code § 1151a.34(b)(7)",
+          "source_ids": [
+            "pa-1151a-34",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Can a dispensary repackage product?",
+          "a": "no",
+          "detail": "Packaging is done at the grower/processor. A dispensary sells in sealed, correctly labeled packages.",
+          "citation": "28 Pa. Code §§ 1151a.34(a), 1161a.28(b)",
+          "source_ids": [
+            "pa-1151a-34",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Must a safety insert go with each sale?",
+          "a": "yes",
+          "detail": "A Department-approved safety insert goes with every dispensing. It covers use, dangers, problem use, side effects and keeping product from minors.",
+          "citation": "28 Pa. Code § 1161a.28(e)",
+          "source_ids": [
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I sell edibles?",
+          "a": "no",
+          "detail": "Allowed forms are pills, oils, topicals, tinctures, liquids, and forms for vaporizing or nebulizing, including dry leaf for vaporizing. Every product needs written approval before you make it.",
+          "citation": "35 P.S. § 10231.304(b); 28 Pa. Code § 1151a.28",
+          "source_ids": [
+            "pa-mma",
+            "pa-1151a-28"
           ]
         }
       ],
@@ -379,31 +766,52 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "plain": "Ads must follow the federal rules for prescription drug ads (21 CFR 202.1). Every promotional or advertising piece needs Department approval before it runs.",
+      "plain": "Ads must follow the federal rules for prescription drug ads (21 CFR 202.1). Every promotional or advertising piece needs Department approval before it runs. Labs may promote only to grower/processors.",
       "qa": [
         {
           "q": "Do I need approval before I run an ad?",
           "a": "yes",
-          "detail": "Promotional, advertising and marketing materials must be approved by the Department before use.",
+          "detail": "The Department must approve promotional, advertising and marketing materials before use. It has a request form.",
+          "citation": "28 Pa. Code § 1141a.50",
+          "source_ids": [
+            "pa-code-1141a-28",
+            "pa-doh-forms"
+          ]
+        },
+        {
+          "q": "Does product information a grower/processor sends to a dispensary count as an ad?",
+          "a": "no",
+          "detail": "A list of products a grower/processor offers for sale, sent to a dispensary, is not covered.",
           "citation": "28 Pa. Code § 1141a.50",
           "source_ids": [
             "pa-code-1141a-28"
           ]
         },
         {
-          "q": "Does product information a grower/processor sends to a dispensary count as an ad?",
+          "q": "Can a lab advertise to the public?",
           "a": "no",
-          "detail": "Information a grower/processor gives a dispensary about products it offers for sale is not covered.",
-          "citation": "28 Pa. Code § 1141a.50",
+          "detail": "A lab may promote its testing only to grower/processors, and the Department must approve the material first. Sales calls count. A sign that names the lab is allowed.",
+          "citation": "28 Pa. Code § 1171a.36",
           "source_ids": [
-            "pa-code-1141a-28"
+            "pa-1171a-36"
+          ]
+        },
+        {
+          "q": "Can a doctor advertise that they certify patients?",
+          "a": "no",
+          "detail": "Practitioners may not advertise certification services. Do not run ads for them.",
+          "citation": "35 P.S. § 10231.402(a)(3)",
+          "source_ids": [
+            "pa-mma"
           ]
         }
       ],
       "source_ids": [
-        "pa-code-1141a-28"
+        "pa-code-1141a-28",
+        "pa-1171a-36"
       ]
     },
     {
@@ -412,15 +820,16 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
+        "retail",
         "testing"
       ],
-      "plain": "Unused, recalled or expired marijuana and plant waste must be made unusable and unrecognizable before it leaves. Then it goes to a permitted landfill, incinerator or resource recovery facility. Plant material can be composted on site under a state permit-by-rule.",
+      "plain": "Unused, recalled or expired marijuana and plant waste must be made unusable and unrecognizable before it leaves a grower/processor or lab. Then it goes to a permitted landfill, incinerator or resource recovery facility. Plant material can be composted on site under a state permit-by-rule.",
       "qa": [
         {
           "q": "Can I compost plant waste on site?",
           "a": "yes",
           "detail": "Plant material may be composted on site under a permit-by-rule and used at the facility. Notify the DEP regional solid waste manager within 15 days of starting.",
-          "citation": "28 Pa. Code § 1151a.40",
+          "citation": "28 Pa. Code § 1151a.40(g)",
           "source_ids": [
             "pa-1151a-40"
           ]
@@ -428,10 +837,29 @@
         {
           "q": "Is there a required mixing ratio to make waste unusable?",
           "a": "no",
-          "detail": "The rule allows heat treatment, shredding or grinding, or mixing with other municipal waste, but sets no ratio.",
-          "citation": "28 Pa. Code § 1151a.40",
+          "detail": "The rule allows heat treatment or melting, shredding, grinding or tearing, or mixing with other municipal waste, but sets no ratio.",
+          "citation": "28 Pa. Code § 1151a.40(c)",
           "source_ids": [
             "pa-1151a-40"
+          ]
+        },
+        {
+          "q": "Can I pour used hydroponic solution down any drain?",
+          "a": "no",
+          "detail": "Send it to a permitted sewage system, or treat and discharge it under a DEP permit. Only containers under 1 gallon may go to a landfill.",
+          "citation": "28 Pa. Code § 1151a.40(e)",
+          "source_ids": [
+            "pa-1151a-40"
+          ]
+        },
+        {
+          "q": "Does expired or returned product need its own locked storage?",
+          "a": "yes",
+          "detail": "Keep expired, damaged, contaminated, recalled or opened product in a separate, locked, limited access area until it is returned or destroyed.",
+          "citation": "28 Pa. Code §§ 1151a.31(a), 1161a.33(a)",
+          "source_ids": [
+            "pa-1151a-31",
+            "pa-code-1161a-23"
           ]
         }
       ],
@@ -441,32 +869,74 @@
     },
     {
       "id": "pesticides-environment",
-      "title": "Pesticides",
+      "title": "Pesticides, water and added ingredients",
       "applies_to": [
-        "cultivation"
+        "cultivation",
+        "manufacturing"
       ],
-      "plain": "Growers may use only the pesticide active ingredients the Department approves. Each application is recorded within 24 hours and the record is kept 4 years.",
+      "plain": "Growers may use only the pesticides the Secretary of Agriculture lists for grower/processors. Each application is recorded within 24 hours and the record is kept 4 years. Added ingredients need written approval.",
       "qa": [
         {
           "q": "Can I use any pesticide labeled for greenhouse use?",
           "a": "no",
-          "detail": "Only active ingredients approved under 28 Pa. Code § 1151a.27, applied under the Pennsylvania Pesticide Control Act.",
-          "citation": "28 Pa. Code § 1151a.43",
+          "detail": "It must be registered in Pennsylvania and on the list of pesticides approved for grower/processors. The list is reviewed at least once a year.",
+          "citation": "28 Pa. Code §§ 1151a.27(a), 1151a.43(e)",
           "source_ids": [
+            "pa-1151a-27",
             "pa-1151a-43"
           ]
         },
         {
           "q": "Do I keep pesticide records for 4 years?",
           "a": "yes",
-          "detail": "Records are completed within 24 hours of each application and kept 4 years, with product name, EPA number, amount, area and the worker's ID.",
-          "citation": "28 Pa. Code § 1151a.43",
+          "detail": "Records are completed within 24 hours of each application, with product name, EPA number, amount, area and the worker's ID.",
+          "citation": "28 Pa. Code § 1151a.43(c)",
           "source_ids": [
             "pa-1151a-43"
+          ]
+        },
+        {
+          "q": "Do I have to log pest checks too?",
+          "a": "yes",
+          "detail": "Keep a log of every step taken to find pests or plant disease and to control them.",
+          "citation": "28 Pa. Code § 1151a.27(c)",
+          "source_ids": [
+            "pa-1151a-27"
+          ]
+        },
+        {
+          "q": "Can I add flavors, colors or other substances?",
+          "a": "depends",
+          "detail": "Only with written Department approval first. Excipients must be pharmaceutical grade unless the Department says otherwise.",
+          "citation": "28 Pa. Code § 1151a.27(f)",
+          "source_ids": [
+            "pa-1151a-27",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Can I use plant-based terpenes in vape products?",
+          "a": "depends",
+          "detail": "Department approval is still needed. A March 17, 2026 court order stops the Department, for now, from asking whether the FDA permits an added botanical terpene for inhaling.",
+          "citation": "28 Pa. Code § 1151a.27(f)(iii); AES Compassionate Care v. Bogen, No. 176 MD 2025",
+          "source_ids": [
+            "pa-doh-announce",
+            "pa-doh-gp"
+          ]
+        },
+        {
+          "q": "Is there a state odor control plan?",
+          "a": "no",
+          "detail": "The state rules for plans of operation and facilities do not list one. Check your local zoning conditions.",
+          "citation": "28 Pa. Code §§ 1151a.22, 1151a.23",
+          "source_ids": [
+            "pa-1151a-22",
+            "pa-1151a-23"
           ]
         }
       ],
       "source_ids": [
+        "pa-1151a-27",
         "pa-1151a-43"
       ]
     },
@@ -474,25 +944,30 @@
       "id": "employees",
       "title": "Employees: background checks and training",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
       "plain": "Owners, backers and employees get FBI fingerprint checks. Some drug felonies bar you for a time. Anyone who handles product or patients takes the Department's free 2-hour course.",
       "qa": [
         {
           "q": "Can a new hire start before the background check clears?",
-          "a": "depends",
+          "a": "yes",
           "detail": "After fingerprints are taken, the person may work under supervision. If the Department does not approve them, they must be let go right away.",
-          "citation": "28 Pa. Code § 1141a.31",
+          "citation": "28 Pa. Code § 1141a.31(b.1)",
           "source_ids": [
-            "pa-code-1141a-28"
+            "pa-code-1141a-28",
+            "pa-doh-faq"
           ]
         },
         {
           "q": "Does a drug felony bar someone from working here?",
           "a": "depends",
           "detail": "A felony for making or selling a controlled substance bars the person until 10 years after the case ended or 1 year after release from prison, whichever is later.",
-          "citation": "28 Pa. Code § 1141a.31",
+          "citation": "35 P.S. § 10231.614; 28 Pa. Code § 1141a.31(d)",
           "source_ids": [
+            "pa-mma",
             "pa-code-1141a-28"
           ]
         },
@@ -506,12 +981,50 @@
           ]
         },
         {
+          "q": "Is the training repeated every year?",
+          "a": "no",
+          "detail": "The training rule sets one course and no yearly repeat.",
+          "citation": "28 Pa. Code § 1141a.48",
+          "source_ids": [
+            "pa-code-1141a-28"
+          ]
+        },
+        {
+          "q": "Can I hire someone who is 17?",
+          "a": "no",
+          "detail": "Nobody under 18 may work at a grower/processor or dispensary.",
+          "citation": "28 Pa. Code §§ 1151a.21(b)(2), 1161a.22(b)",
+          "source_ids": [
+            "pa-1151a-21",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
           "q": "Does a dispensary need a doctor or pharmacist available?",
           "a": "yes",
-          "detail": "A physician or pharmacist must be available in person or live by video while open. At extra locations a physician assistant or nurse practitioner may fill the role.",
-          "citation": "35 P.S. § 10231.801(b)",
+          "detail": "A physician or pharmacist must be available in person or live by video or phone while you are open. At other locations a physician assistant or nurse practitioner may fill the role. Each location needs its own dedicated professional.",
+          "citation": "35 P.S. § 10231.801(b); 28 Pa. Code § 1161a.25",
           "source_ids": [
-            "pa-mma"
+            "pa-mma",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I fire someone only because they are a certified patient?",
+          "a": "no",
+          "detail": "Pennsylvania employers may not act against a worker solely because the worker is certified to use medical marijuana. You may discipline a worker who is under the influence at work.",
+          "citation": "35 P.S. § 10231.2103(b)",
+          "source_ids": [
+            "pa-findlaw-2103"
+          ]
+        },
+        {
+          "q": "Do I tell the Department when someone leaves?",
+          "a": "yes",
+          "detail": "Use the employee affiliation form. It takes the person off the Department records and ends their tracking system access.",
+          "citation": "Department employee affiliation form",
+          "source_ids": [
+            "pa-doh-affiliation"
           ]
         }
       ],
@@ -522,7 +1035,7 @@
     },
     {
       "id": "sales-limits",
-      "title": "How much a dispensary can sell",
+      "title": "Selling to patients",
       "applies_to": [
         "retail"
       ],
@@ -532,18 +1045,93 @@
           "q": "Is there a cap on how much a patient can buy?",
           "a": "yes",
           "detail": "No more than a 90-day supply, which the rules set at 192 medical marijuana units. More is allowed only once the patient is down to a 7-day supply.",
-          "citation": "28 Pa. Code § 1161a.24",
+          "citation": "28 Pa. Code § 1161a.24(b)",
           "source_ids": [
             "pa-code-1161a-23"
           ]
         },
         {
+          "q": "Is 3.5 grams of dry leaf one unit?",
+          "a": "yes",
+          "detail": "One unit is 3.5 grams of dry leaf, 1 gram of concentrate, or 100 mg of THC in other forms. The tracking system does the math at the register.",
+          "citation": "28 Pa. Code § 1141a.21",
+          "source_ids": [
+            "pa-doh-faq"
+          ]
+        },
+        {
           "q": "Must I check the patient's ID card?",
           "a": "yes",
-          "detail": "Dispense only with a valid patient or caregiver ID card and check limits in the tracking system.",
-          "citation": "35 P.S. § 10231.801",
+          "detail": "The medical professional checks the card in the Department system and reviews the latest certification before any sale.",
+          "citation": "28 Pa. Code § 1161a.23(b); 35 P.S. § 10231.801",
           "source_ids": [
-            "pa-mma"
+            "pa-code-1161a-23",
+            "pa-mma",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Can I skip the consultation?",
+          "a": "depends",
+          "detail": "If the practitioner set form or dose limits, follow them. If not, the medical professional must talk with the patient or caregiver about form and dose.",
+          "citation": "28 Pa. Code § 1161a.23(b)(2)",
+          "source_ids": [
+            "pa-code-1161a-23",
+            "pa-doh-faq"
+          ]
+        },
+        {
+          "q": "Do I file a receipt with the state?",
+          "a": "yes",
+          "detail": "File it before the sale is complete, and give the buyer a copy unless they decline. Then destroy or delete your copy of the certification, except where the Act says otherwise.",
+          "citation": "28 Pa. Code § 1161a.23(c)-(d)",
+          "source_ids": [
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I give away free samples?",
+          "a": "no",
+          "detail": "No free product, unless the Department has approved the patient for financial assistance.",
+          "citation": "28 Pa. Code § 1161a.27(e)(1)",
+          "source_ids": [
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I sell vaporizers and other devices?",
+          "a": "depends",
+          "detail": "Yes, with written Department approval first. You may never make a patient buy one to get medical marijuana.",
+          "citation": "28 Pa. Code § 1161a.27(c), (e)(2)",
+          "source_ids": [
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I sell T-shirts, snacks or other items?",
+          "a": "no",
+          "detail": "A dispensary may not sell items or services unrelated to the use of medical marijuana products.",
+          "citation": "28 Pa. Code § 1161a.27(e)(4)",
+          "source_ids": [
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can a doctor certify patients inside my dispensary?",
+          "a": "no",
+          "detail": "A practitioner or physician may not issue a patient certification while at the facility.",
+          "citation": "28 Pa. Code § 1161a.25(e)",
+          "source_ids": [
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can patients use the product inside the dispensary?",
+          "a": "no",
+          "detail": "The only exception is a patient who works there, if the dispensary allows it.",
+          "citation": "28 Pa. Code § 1161a.22(b)(3)",
+          "source_ids": [
+            "pa-code-1161a-23"
           ]
         }
       ],
@@ -554,54 +1142,101 @@
     },
     {
       "id": "delivery-transport",
-      "title": "Transport between licensees",
+      "title": "Transport and delivery",
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "plain": "Product moves in unmarked vehicles with a locked box, GPS and a two-person team, between 7 a.m. and 9 p.m. The Department gets your daily route schedule.",
+      "plain": "Product moves in unmarked vehicles with a locked box, GPS and a two-person team, between 7 a.m. and 9 p.m. The Department gets your delivery schedule every day. Lab samples travel under the same rules.",
       "qa": [
         {
           "q": "Do I need two people in the transport vehicle?",
           "a": "yes",
           "detail": "Two or more team members, and one stays with the vehicle whenever product is aboard.",
-          "citation": "28 Pa. Code § 1151a.35(c)",
+          "citation": "28 Pa. Code §§ 1151a.35(c), 1161a.35(c)",
           "source_ids": [
-            "pa-1151a-35"
+            "pa-1151a-35",
+            "pa-code-1161a-23"
           ]
         },
         {
           "q": "Can I transport at night?",
           "a": "no",
-          "detail": "Deliveries run between 7 a.m. and 9 p.m. unless the Department approves otherwise.",
-          "citation": "28 Pa. Code § 1151a.35(a)",
+          "detail": "Deliveries run between 7 a.m. and 9 p.m. unless the Department approves other hours. There is a form to ask.",
+          "citation": "28 Pa. Code §§ 1151a.35(a)(1), 1161a.35(a)(1)",
           "source_ids": [
-            "pa-1151a-35"
+            "pa-1151a-35",
+            "pa-code-1161a-23",
+            "pa-doh-forms"
           ]
         },
         {
-          "q": "Can a vehicle have company logos?",
+          "q": "Can a vehicle have markings that show what it carries?",
           "a": "no",
-          "detail": "Vehicles may have no markings showing they carry marijuana.",
-          "citation": "28 Pa. Code § 1151a.35(b)",
+          "detail": "Vehicles may have no markings that show they carry medical marijuana.",
+          "citation": "28 Pa. Code §§ 1151a.35(b)(2), 1161a.35(b)(2)",
           "source_ids": [
-            "pa-1151a-35"
+            "pa-1151a-35",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Do I need a manifest for each trip?",
+          "a": "yes",
+          "detail": "It lists sender, receiver, contacts, quantities with lot numbers, times, the vehicle and the team ID numbers. Each receiver gets a copy.",
+          "citation": "28 Pa. Code §§ 1151a.36, 1161a.36",
+          "source_ids": [
+            "pa-1151a-36",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I hire an outside carrier?",
+          "a": "yes",
+          "detail": "A third-party contractor may do the delivery if it follows the same transport rules.",
+          "citation": "28 Pa. Code §§ 1151a.35(a)(2), 1161a.35(a)(2)",
+          "source_ids": [
+            "pa-1151a-35",
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I ship across state lines?",
+          "a": "no",
+          "detail": "No transport to any place outside Pennsylvania.",
+          "citation": "28 Pa. Code §§ 1151a.35(a)(3), 1151a.37(c), 1161a.35(a)(3)",
+          "source_ids": [
+            "pa-1151a-35",
+            "pa-1151a-37",
+            "pa-code-1161a-23"
           ]
         },
         {
           "q": "Can a dispensary deliver to a patient's home?",
           "a": "no",
-          "detail": "The law requires dispensing in an indoor, enclosed, secure facility or under an approved curbside protocol.",
-          "citation": "35 P.S. § 10231.802",
+          "detail": "No home delivery, by your staff or by a third party.",
+          "citation": "28 Pa. Code § 1161a.27(e)(3)",
           "source_ids": [
-            "pa-mma"
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I hand product to a patient at the curb?",
+          "a": "yes",
+          "detail": "You may dispense to a patient or caregiver in a vehicle on the dispensary site, with the same ID and certification checks.",
+          "citation": "35 P.S. § 10231.802(a)(1); 28 Pa. Code § 1161a.23(a)",
+          "source_ids": [
+            "pa-mma",
+            "pa-code-1161a-23",
+            "pa-doh-faq"
           ]
         }
       ],
       "source_ids": [
         "pa-1151a-35",
-        "pa-mma"
+        "pa-code-1161a-23"
       ]
     },
     {
@@ -617,8 +1252,8 @@
         {
           "q": "Is there a tax on grower/processor sales?",
           "a": "yes",
-          "detail": "5% of gross receipts from sales to dispensaries, paid quarterly (January 20, April 20, July 20, October 20).",
-          "citation": "35 P.S. § 10231.901",
+          "detail": "5% of gross receipts from sales to dispensaries, paid quarterly on the 20th of January, April, July and October.",
+          "citation": "35 P.S. § 10231.901(a)-(b)",
           "source_ids": [
             "pa-mma"
           ]
@@ -627,7 +1262,7 @@
           "q": "Can I add the 5% tax as a line item on the invoice?",
           "a": "no",
           "detail": "The tax may not be added as a separate charge on any invoice or receipt to a dispensary, patient or caregiver.",
-          "citation": "35 P.S. § 10231.901",
+          "citation": "35 P.S. § 10231.901(a)",
           "source_ids": [
             "pa-mma"
           ]
@@ -636,7 +1271,16 @@
           "q": "Do patients pay sales tax?",
           "a": "no",
           "detail": "Medical marijuana is exempt from the sales tax under section 202 of the Tax Reform Code.",
-          "citation": "35 P.S. § 10231.901",
+          "citation": "35 P.S. § 10231.901(e)",
+          "source_ids": [
+            "pa-mma"
+          ]
+        },
+        {
+          "q": "Can the state cap my prices?",
+          "a": "yes",
+          "detail": "If the Department and the Department of Revenue find prices unreasonable or excessive, the Department may set a cap for up to 6 months at a time.",
+          "citation": "35 P.S. § 10231.705",
           "source_ids": [
             "pa-mma"
           ]
@@ -650,14 +1294,16 @@
       "id": "inspections-recalls",
       "title": "Inspections, complaints and recalls",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Inspectors can show up announced or not and must get immediate access. Grower/processors need a written recall plan and must report adverse event decisions within 24 hours.",
+      "plain": "Inspectors can show up announced or not and must get immediate access. Grower/processors need a written recall plan. Dispensaries report adverse events at once.",
       "qa": [
         {
           "q": "Can inspectors come unannounced?",
           "a": "yes",
-          "detail": "The Department may inspect announced or unannounced and must get immediate access to the site, records and staff.",
+          "detail": "The Department may inspect with or without notice and must get immediate access to the site and records.",
           "citation": "28 Pa. Code § 1141a.45",
           "source_ids": [
             "pa-code-1141a-28"
@@ -666,19 +1312,56 @@
         {
           "q": "Must I call the Department right away in a safety recall?",
           "a": "yes",
-          "detail": "For a recall tied to a public health risk, notify the Department by phone immediately, isolate the product, and do not dispose of it until the Department is notified.",
+          "detail": "For a recall tied to a public health risk, phone the Department at once and isolate the product. Dispose of nothing until the Department is told and disposal is arranged with it.",
           "citation": "28 Pa. Code § 1151a.42(c)",
           "source_ids": [
             "pa-1151a-42"
           ]
         },
         {
-          "q": "If I decide an adverse event needs no action, do I report that?",
+          "q": "Do I tell the Department about a voluntary recall?",
           "a": "yes",
-          "detail": "Send the Department your written reasoning within 24 hours.",
+          "detail": "Tell the Department when you start one. A voluntary recall is only for reasons that pose no risk to public health and safety.",
+          "citation": "28 Pa. Code § 1151a.42(b)",
+          "source_ids": [
+            "pa-1151a-42"
+          ]
+        },
+        {
+          "q": "If a grower/processor decides an adverse event needs no action, is that reported?",
+          "a": "yes",
+          "detail": "Send the Department your written reasons within 24 hours.",
           "citation": "28 Pa. Code § 1151a.42(a)(2)",
           "source_ids": [
             "pa-1151a-42"
+          ]
+        },
+        {
+          "q": "Must a dispensary report a bad reaction?",
+          "a": "yes",
+          "detail": "Tell the Department and the grower/processor at once when a patient, caregiver or practitioner complains of an adverse event.",
+          "citation": "28 Pa. Code § 1161a.38(a)",
+          "source_ids": [
+            "pa-code-1161a-23"
+          ]
+        },
+        {
+          "q": "Can I be fined for a rule violation?",
+          "a": "yes",
+          "detail": "Civil penalties run up to $10,000 for each violation, plus up to $1,000 a day while it continues. The Department can also suspend or revoke a permit or order you to stop.",
+          "citation": "28 Pa. Code § 1141a.47; Medical Marijuana Act § 1308",
+          "source_ids": [
+            "pa-code-1141a-28",
+            "pa-mma-pdf"
+          ]
+        },
+        {
+          "q": "Can I get a warning instead of a fine?",
+          "a": "depends",
+          "detail": "The Department may give a written warning, for example when the violation did not threaten safety or health and you fixed it at once.",
+          "citation": "28 Pa. Code § 1141a.47",
+          "source_ids": [
+            "pa-code-1141a-28"
           ]
         }
       ],
@@ -689,11 +1372,13 @@
     },
     {
       "id": "ownership-changes",
-      "title": "Ownership changes",
+      "title": "Ownership, location and closing",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Report every person joining or leaving ownership, with the same background information as a new application, and pay the $250 fee. A change made without the Department knowing is a violation.",
+      "plain": "Report every person joining or leaving ownership, with the same background information as a new application, and pay the $250 fee. A change made without the Department knowing is a violation. Moves, major alterations and closings have their own steps.",
       "qa": [
         {
           "q": "Is there a fee for an ownership change?",
@@ -712,10 +1397,100 @@
           "source_ids": [
             "pa-code-1141a-28"
           ]
+        },
+        {
+          "q": "Can I sell my permit to someone else?",
+          "a": "no",
+          "detail": "A permit cannot be transferred to another person or location. A sale of the business goes through the change in ownership steps.",
+          "citation": "28 Pa. Code §§ 1141a.26, 1141a.39; 35 P.S. § 10231.603",
+          "source_ids": [
+            "pa-code-1141a-28",
+            "pa-mma"
+          ]
+        },
+        {
+          "q": "Does a small investor need a background check?",
+          "a": "depends",
+          "detail": "Owners of publicly traded securities are exempt. So are owners of 5% or less of a private business who have no say in electing the board.",
+          "citation": "28 Pa. Code § 1141a.31(c)",
+          "source_ids": [
+            "pa-code-1141a-28"
+          ]
+        },
+        {
+          "q": "Do I need approval to remodel?",
+          "a": "depends",
+          "detail": "A change in total square footage, a change to an entry that alters limited access areas, a lowered ceiling, added lights or electric fixtures, or electrical work that needs a town inspection takes an application, a $250 fee and approval.",
+          "citation": "28 Pa. Code § 1141a.41",
+          "source_ids": [
+            "pa-code-1141a-28"
+          ]
+        },
+        {
+          "q": "Do I give notice before closing?",
+          "a": "yes",
+          "detail": "Write to the Department at once, and at least 60 days before the closing date, with a closure plan. Remove or destroy nothing until it approves the plan.",
+          "citation": "28 Pa. Code § 1141a.43",
+          "source_ids": [
+            "pa-code-1141a-28"
+          ]
         }
       ],
       "source_ids": [
         "pa-code-1141a-28"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Money, gifts and practitioners",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "The state checks your money at the start and limits some payments. Most limits on gifts protect the patient certification process.",
+      "qa": [
+        {
+          "q": "Do I need money in a bank to get a permit?",
+          "a": "yes",
+          "detail": "Grower/processors need $500,000 on deposit at one or more financial institutions. Dispensaries need $150,000. You also sign a release so the Department can check.",
+          "citation": "28 Pa. Code § 1141a.30",
+          "source_ids": [
+            "pa-code-1141a-28"
+          ]
+        },
+        {
+          "q": "Can I pay a doctor for sending patients?",
+          "a": "no",
+          "detail": "A practitioner may not ask for, take or offer payment to or from a permit holder, its employees or its backers in connection with certifying patients. The exam fee is the only exception.",
+          "citation": "35 P.S. § 10231.402(a)(1)",
+          "source_ids": [
+            "pa-mma"
+          ]
+        },
+        {
+          "q": "Can a certifying practitioner own part of my business?",
+          "a": "no",
+          "detail": "Practitioners may not hold a direct or economic interest in a permit holder.",
+          "citation": "35 P.S. § 10231.402(a)(2)",
+          "source_ids": [
+            "pa-mma"
+          ]
+        },
+        {
+          "q": "Can my staff take money to let a vendor into a secure area?",
+          "a": "no",
+          "detail": "No owner, backer, operator or employee may take payment or benefits for letting someone into a limited access area.",
+          "citation": "28 Pa. Code §§ 1151a.25(h), 1161a.30(g)",
+          "source_ids": [
+            "pa-1151a-25",
+            "pa-code-1161a-23"
+          ]
+        }
+      ],
+      "source_ids": [
+        "pa-code-1141a-28",
+        "pa-mma"
       ]
     }
   ],
@@ -724,44 +1499,113 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "28 Pa. Code §§ 1161a.29(a)(2), 1161a.30, 1161a.31; § 1141a.38(a)(3); §§ 1151a.22(a)(2), 1151a.26 (growers and processors; Justia copy only)",
+      "citation": "28 Pa. Code §§ 1151a.22(a)(2), 1151a.26 (grower/processors); §§ 1161a.29(a)(2), 1161a.31 (dispensaries); § 1141a.38(a)(2)-(3)",
       "must_include": [
-        "Dispensaries: written security policies covering staff identification, attendance monitoring, alarms, video, inventory tracking and personnel security",
-        "Dispensaries: professionally monitored alarm with duress, panic and holdup alarms and at least 48 hours of backup power",
-        "Dispensaries: failure alert to a designated security person within 5 minutes",
-        "Dispensaries: cameras recording continuously 24 hours a day, 7 days a week, with facial detail, at entrances, exits, storage, limited access areas, loading areas and the perimeter five feet out",
-        "Dispensaries: keep all footage at least 180 days, stored at the facility in a locked, secure place; off-site or cloud storage only with Department approval",
-        "Dispensaries: keep an unaltered copy of any recording tied to a pending investigation or proceeding for 4 years or until the investigation or proceeding is closed",
-        "Dispensaries: separate alarm on the room that stores recordings",
-        "Dispensaries: yearly inspection and test by a qualified vendor, monthly maintenance inspections, records kept at the facility 4 years",
-        "Dispensaries: tell the Department immediately if a malfunction will likely last more than 4 hours",
-        "Dispensaries: visitors to limited access areas show government ID, sign the access log, wear a visible temporary badge and are escorted; keep the access log 1 year",
-        "Notify the Department immediately on becoming aware of any theft, loss or diversion (adverse loss)"
+        "Written security part of the plan of operation: staff identification, attendance monitoring, alarms, video, inventory tracking and personal security",
+        "Professionally monitored alarm with duress, panic and holdup alarms, motion detectors, smoke and fire alarms, a failure alert to a named security person within 5 minutes, and 48 hours of backup power",
+        "Professionally monitored cameras recording all day, every day with clear facial detail. Motion-activated systems are not allowed",
+        "Cameras on all limited access areas, storage rooms, rooms with outside windows, walls or roof hatches, and entrances and exits from inside and outside. Grower/processors also cover the recording equipment room and 20 feet out from the building. Dispensaries also cover loading areas and 5 feet out",
+        "Recordings kept at least 180 days in a locked place with limited access. Off-site storage only with written Department approval",
+        "A separate alarm on the room that holds the recordings",
+        "Named employees watching the feeds at all times, on site or off site. Off-site monitoring needs its own written plan sent to the Department first",
+        "Yearly inspection and device test by qualified alarm and camera vendors, and a maintenance check every month",
+        "Service and inspection records kept at the facility for 4 years and handed over within 2 business days of a request",
+        "Tell the Department at once when a system will be down longer than 8 hours (grower/processors) or 4 hours (dispensaries), and get approval for the backup measures",
+        "Commercial-grade doors and locks, all entrances and exits locked, lighting inside and out, and keys or codes held only by named people",
+        "Surveillance room locked, with a list of who may enter"
       ],
       "source_ids": [
         "pa-1151a-22",
         "pa-1151a-26",
         "pa-code-1161a-23",
-        "pa-code-1141a-28"
+        "pa-code-1141a-28",
+        "pa-doh-advisory-2026",
+        "pa-doh-faq",
+        "pa-1151a-26-justia"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Medical Marijuana Act §§ 606(a)(2), 613; 28 Pa. Code §§ 1141a.38(a)(3), 1141a.47(a), 1141a.48, 1151a.38, 1161a.37",
+      "must_include": [
+        "Effective control against diversion at all times. Losing it is a ground to suspend or revoke the permit",
+        "Report any theft, loss or diversion to the Department at once and to law enforcement within 24 hours",
+        "Refuse a delivery with a mismatch you cannot settle on the spot, and report it at once to the Department and law enforcement",
+        "Investigate every mismatch, fix the plan of operation if needed, and send a preliminary report within 7 days and a final report within 30 days",
+        "Diversion prevention covered in the 2-hour staff training",
+        "Theft, loss and diversion investigations disclosed in the renewal application"
+      ],
+      "source_ids": [
+        "pa-mma",
+        "pa-code-1141a-28",
+        "pa-1151a-38",
+        "pa-code-1161a-23"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "28 Pa. Code § 1151a.25 (grower/processors); § 1161a.30 (dispensaries)",
+      "must_include": [
+        "Visitors show government-issued ID, sign in and out, and state why they need to be there",
+        "Check the ID against the log and keep a photocopy of it with the log",
+        "Temporary badge with name, company and badge number, visible at all times",
+        "Staff escort at all times. Visitors never touch plants or products",
+        "Log: full name, badge number, arrival and departure times, purpose, areas visited. Dispensaries also list the employees seen",
+        "Keep the log 180 days (grower/processors) or 1 year (dispensaries), and hand it to the Department or police on request",
+        "Grower/processors: closed to the public, nobody under 18 on site, and the sign the rule spells out at every entrance",
+        "Dispensaries: entrance sign saying the premises are under constant video surveillance. Under 18 only as a patient or with a parent, guardian or caregiver",
+        "Dispensaries: vendors, job applicants and investors enter limited access areas only when no patients or caregivers are present",
+        "Nobody may take payment or benefits for letting a person into a limited access area"
+      ],
+      "source_ids": [
+        "pa-1151a-25",
+        "pa-1151a-25-cornell",
+        "pa-code-1161a-23",
+        "pa-doh-faq"
       ]
     },
     {
       "policy": "employee-training",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "28 Pa. Code §§ 1151a.22(a), 1141a.48",
+      "citation": "28 Pa. Code §§ 1141a.31, 1141a.48, 1151a.21(b)(2), 1151a.22(a)(1), 1161a.22(b)(2), 1161a.25(c), 1161a.29(a)(1)",
       "must_include": [
-        "Employment policies and procedures",
-        "State 2-hour course: law and rules, handling and recordkeeping, diversion prevention, security, emergencies (fire, chemical spill, robbery)",
-        "Attendance records for every principal and employee"
+        "Employment policies and procedures in the plan of operation",
+        "The Department's free 2-hour course: the law and rules, handling, recordkeeping, diversion prevention, security, and what to do in a medical emergency, fire, chemical spill or robbery",
+        "Principals finish the course before the facility opens. Employees who handle product or deal with patients finish within 90 days of starting",
+        "Attendance records ready for the Department",
+        "Fingerprint background check for every principal, financial backer, operator and employee",
+        "New hires work only under supervision until the Department approves them, and leave at once if it does not",
+        "Nobody under 18 is hired",
+        "Dispensaries: physicians, pharmacists, physician assistants and nurse practitioners finish the 4-hour course before starting duties",
+        "Affiliation form sent to the Department for each hire, and again when someone leaves so their tracking system access ends"
       ],
       "source_ids": [
+        "pa-code-1141a-28",
+        "pa-1151a-21",
         "pa-1151a-22",
-        "pa-code-1141a-28"
+        "pa-code-1161a-23",
+        "pa-doh-affiliation"
       ]
     },
     {
@@ -772,38 +1616,79 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "28 Pa. Code §§ 1151a.22(a)(10), 1151a.30, 1161a.29(a)(6), 1161a.32",
+      "citation": "28 Pa. Code §§ 1151a.22(a)(10), 1151a.30, 1161a.29(a)(6), 1161a.32; Medical Marijuana Act § 701(a)(3)",
       "must_include": [
-        "Inventory maintenance and reporting procedures in the plan of operation",
-        "Growers: tracking number for seeds (number, weight, type), plants by count, products by count",
-        "Track damaged, expired or contaminated items awaiting disposal",
-        "Dispensaries: track products received, dispensed and awaiting return or disposal",
-        "Monthly inventory review and a yearly full count",
-        "Written or electronic record of each count: date, findings, employee ID numbers and titles"
+        "Inventory maintenance and reporting steps in the plan of operation",
+        "Grower/processors: tracking number for seeds (number, weight, type), immature plants, plants and products",
+        "Dispensaries: products received, products dispensed, and products waiting for return or disposal",
+        "Damaged, defective, expired or contaminated items counted apart",
+        "Inventory review every month and a full count every year",
+        "Record of each count: date, summary of findings, and the employee ID numbers and titles of the people who did it",
+        "Daily log of opening stock, purchases, sales, disposals and closing stock"
       ],
       "source_ids": [
         "pa-1151a-22",
         "pa-1151a-30",
-        "pa-code-1161a-23"
+        "pa-code-1161a-23",
+        "pa-mma"
       ]
     },
     {
-      "policy": "transport",
+      "policy": "track-trace",
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "citation": "28 Pa. Code §§ 1151a.22(a), 1151a.35",
+      "citation": "Medical Marijuana Act § 701 (35 P.S. § 10231.701); 28 Pa. Code §§ 1151a.24(c), 1151a.39, 1161a.29(a)(8), 1161a.39, 1171a.29(g), 1171a.35",
       "must_include": [
-        "Handling from growing through transport and storage",
-        "Two-person team, GPS, locked cargo area, unmarked vehicle",
-        "Daily route schedule to the Department",
-        "Immediate report of accidents, diversion or loss"
+        "Use the electronic tracking system the Department picked. The Department can see it at any time",
+        "Grower/processors: track from seed or immature plant until sale to a dispensary, and log outside seeds and plants within 24 hours of receipt",
+        "Dispensaries: track from purchase to sale, and verify the patient or caregiver ID card in the system",
+        "Growers and dispensaries: daily log: opening inventory, acquisitions, sales, disbursements, disposals, closing inventory, prices paid and amounts collected",
+        "Growers and dispensaries: recalls and plant waste disposal logged, with the disposal service's name and address",
+        "Growers and dispensaries: sales, price and purchase reports to the Department every 3 months",
+        "Labs: sample ID, supplier, collector, collection and receipt times, sample condition, tests run, completion date and results entered for each sample"
       ],
       "source_ids": [
-        "pa-1151a-22",
-        "pa-1151a-35"
+        "pa-mma",
+        "pa-1151a-24",
+        "pa-1151a-39",
+        "pa-code-1161a-23",
+        "pa-1171a-29",
+        "pa-1171a-35"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "Medical Marijuana Act § 301(a)(13); 28 Pa. Code §§ 1141a.45, 1141a.48, 1151a.25(f), 1151a.26(b), 1151a.43(c), 1161a.30(e), 1161a.31(b), 1171a.35(b)",
+      "must_include": [
+        "Permit holders: books, papers, tracking data and other business records kept at least 4 years, unless the Department sets another period",
+        "Growers and dispensaries: alarm and camera service records: 4 years, at the facility",
+        "Visitor logs: 180 days (grower/processors) or 1 year (dispensaries)",
+        "Growers and dispensaries: camera recordings: 180 days, or 4 years or until the matter closes, whichever is longer, after written notice of an investigation",
+        "Pesticide application records: 4 years",
+        "Labs: a copy of every certificate of analysis for 4 years",
+        "Growers and dispensaries: electronic backup for all electronic records",
+        "Growers and dispensaries: records, staff and premises open to the Department right away at any inspection"
+      ],
+      "source_ids": [
+        "pa-mma",
+        "pa-code-1141a-28",
+        "pa-1151a-25",
+        "pa-1151a-26",
+        "pa-1151a-43",
+        "pa-code-1161a-23",
+        "pa-1171a-35"
       ]
     },
     {
@@ -811,17 +1696,28 @@
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "citation": "28 Pa. Code §§ 1151a.22(a), 1151a.40",
+      "citation": "28 Pa. Code §§ 1151a.22(a)(3), 1151a.31, 1151a.40, 1161a.29(a)(3), 1161a.33(a), 1171a.29(g)",
       "must_include": [
-        "Handling and disposal of medical marijuana waste",
-        "Method to render waste unusable and unrecognizable",
-        "Permitted disposal site, wastewater handling, composting notice if used"
+        "Grower/processors: handling, tracking, transport, storage and disposal of waste written into the plan of operation",
+        "Separate, locked, limited access storage for expired, damaged, mislabeled, contaminated, recalled or opened product until it is returned or destroyed",
+        "Grower/processors and labs: make product and plant material unusable and unrecognizable before it leaves, by heat, shredding or grinding, or mixing with other municipal waste",
+        "Send treated waste to a permitted municipal waste landfill, resource recovery facility or incinerator",
+        "Hazardous waste handled under federal and state hazardous waste law",
+        "Composting on site: notice to the DEP regional solid waste manager within 15 days of starting",
+        "Every disposal logged in the tracking system with the disposal service's name and address",
+        "Dispensaries: return unusable product to the grower/processor, or destroy it under the same rule"
       ],
       "source_ids": [
         "pa-1151a-22",
-        "pa-1151a-40"
+        "pa-1151a-31",
+        "pa-1151a-40",
+        "pa-code-1161a-23",
+        "pa-1171a-29",
+        "pa-mma"
       ]
     },
     {
@@ -829,17 +1725,26 @@
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail"
       ],
-      "citation": "28 Pa. Code § 1151a.22(a)",
+      "citation": "28 Pa. Code §§ 1151a.22(a)(5)-(8), 1151a.27(i), 1151a.32, 1151a.33, 1161a.29(a)(5), 1161a.34",
       "must_include": [
-        "Maintenance, cleaning and sanitation of equipment",
-        "Maintenance and sanitation of the site",
-        "Contamination protocols",
-        "Handling and storage of solvents, gases and chemicals"
+        "Cleaning and upkeep of equipment, site and facility, and contamination protocols, in the plan of operation",
+        "Grower/processors: written equipment process with calibration, checks and inspection at least once a year, and logs of maintenance, cleaning and calibration. The Department gets a copy on request",
+        "Grower/processors: equipment and surfaces cleaned as often as needed with an EPA-registered sanitizer. Processing surfaces are food grade",
+        "Trash removed, floors, walls and ceilings in good repair, and integrated pest management",
+        "Cleaners, solvents and pesticides labeled and stored so they cannot reach product",
+        "Staff who touch product follow the food handler health limits in 28 Pa. Code § 27.153, keep clean, and wash hands before work and when soiled. Grower/processor staff wear gloves. Dispensary staff also wash before dispensing",
+        "Hand-washing sinks with running water, cleanser and towels or dryers, and clean restrooms",
+        "Grower/processors: handling and storage of solvents, gases and other chemicals"
       ],
       "source_ids": [
-        "pa-1151a-22"
+        "pa-1151a-22",
+        "pa-1151a-27",
+        "pa-1151a-32",
+        "pa-1151a-33",
+        "pa-code-1161a-23"
       ]
     },
     {
@@ -847,34 +1752,117 @@
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "testing"
       ],
-      "citation": "28 Pa. Code §§ 1151a.22(a), 1171a.31",
+      "citation": "28 Pa. Code §§ 1151a.22(a)(9), 1171a.23(b), 1171a.26, 1171a.27, 1171a.29, 1171a.30, 1171a.31, 1171a.32; Medical Marijuana Act § 704",
       "must_include": [
-        "Quality control, including THC per process lot and minimizing contamination",
-        "Retest and confirmation steps after a failed test",
-        "Root cause analysis when asked"
+        "Grower/processors: quality control in the plan of operation, including THC levels in each process lot, correct labels and low contamination",
+        "Written contract with an approved lab before any testing, and each test requested through the tracking system",
+        "Testing by an approved lab at harvest and again at final processing",
+        "Tests for pesticides, solvents, water activity and moisture, THC and CBD, microbes, terpenes, heavy metals and mycotoxins",
+        "Stability samples from each process lot tested every 6 months through expiration, and once in the last 6 months if a dispensary still has stock",
+        "Failed test: tell the Department and the lab through the tracking system before a retest. A passing retest must be confirmed by a second approved lab",
+        "A lot that fails its retest is destroyed, unless it failed only for yeast or mold and becomes a topical product",
+        "Labs: accredited sampling and operating procedures, chain of custody, and a way to check staff skills",
+        "Labs: written sampling steps for representative, random or systematic samples, a unique sample ID, and notes on the Department form",
+        "Labs: quality assurance program with an organization chart, sampling, analysis, data checks, corrective action, reports to management and quality controls",
+        "Labs: test equipment calibrated at least once a year. PCR is not an approved method",
+        "Labs: test methods that match the accreditation and meet the 2014 American Herbal Pharmacopoeia cannabis standards"
       ],
       "source_ids": [
         "pa-1151a-22",
-        "pa-1171a-31"
+        "pa-1171a-23",
+        "pa-1171a-26",
+        "pa-1171a-27",
+        "pa-1171a-30",
+        "pa-1171a-29",
+        "pa-1171a-31",
+        "pa-1171a-32",
+        "pa-mma",
+        "pa-doh-faq"
       ]
     },
     {
-      "policy": "complaints",
+      "policy": "packaging-labeling",
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail"
       ],
-      "citation": "28 Pa. Code §§ 1151a.22(a), 1151a.42",
+      "citation": "28 Pa. Code §§ 1151a.29(a), 1151a.34, 1161a.28",
       "must_include": [
-        "Investigating complaints and adverse events from dispensaries, patients, caregivers and practitioners",
-        "Written rationale to the Department within 24 hours when no action is taken"
+        "Written Department approval of all package and label content before use",
+        "Grower/processors: package and label at your own facility. Packages are child-resistant, tamper-evident, resealable, low in oxygen exposure, and opaque (dry leaf may be clear)",
+        "All ingredients listed, with a warning for known allergens such as tree nuts",
+        "No look-alikes of food or drink brands, no government seals, and no cartoons, colors or images that might appeal to children",
+        "Label: grower/processor name, address and permit number; form, quantity and weight; number of doses; batch and lot numbers",
+        "THC and CBD always listed, even at 0.0%. Other cannabinoids and terpenes with their percentages under the rule",
+        "Date packaged, expiration date, storage instructions, packer and shipper employee ID numbers, and the name and address of the dispensary",
+        "Warnings: medicinal use only, pregnancy and breastfeeding, may impair driving, keep out of reach of children, keep in the original container, and unauthorized use is a crime",
+        "Dispensaries: sell only in sealed, correctly labeled packages, with the Department-approved safety insert every time",
+        "Dispensaries: inspect the label of each product against the rule before it is sold"
+      ],
+      "source_ids": [
+        "pa-1151a-29",
+        "pa-1151a-34",
+        "pa-code-1161a-23"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "28 Pa. Code §§ 1141a.50, 1171a.36; Medical Marijuana Act § 301(a)(14)",
+      "must_include": [
+        "Growers and dispensaries: send every promotional, advertising and marketing piece to the Department on its form, and wait for approval before use",
+        "Growers and dispensaries: follow the federal prescription drug ad rules in 21 CFR 202.1",
+        "A grower/processor list of products for sale, sent to a dispensary, is exempt",
+        "Labs: promote testing only to grower/processors, only for tests done at the approved location, and only with approved material. Sales calls count"
+      ],
+      "source_ids": [
+        "pa-code-1141a-28",
+        "pa-mma",
+        "pa-doh-forms",
+        "pa-1171a-36"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "28 Pa. Code §§ 1151a.22(a)(3), 1151a.35 to 1151a.38, 1161a.35 to 1161a.37, 1171a.33",
+      "must_include": [
+        "Deliveries only between 7 a.m. and 9 p.m. unless the Department approves other hours, and never outside Pennsylvania",
+        "Vehicle: GPS, lockbox or locking cargo area, no cannabis markings, temperature control for perishables, current inspection and registration, and proper insurance",
+        "Team of two or more. One stays with the vehicle whenever product is aboard",
+        "Each team member has a phone or other secure contact, an ID badge or card, and a valid driver license, and wears nothing that hints at the cargo",
+        "Product locked up and out of sight, with a direct trip and no needless delays",
+        "Daily delivery schedule with routes and times sent to the Department",
+        "Manifest on every trip: sender and receiver with contacts and permit numbers, quantity and lot numbers, departure and arrival times, vehicle make, model and plate, and team ID numbers",
+        "Copy of the manifest to each receiver, and a printed receipt back when a trip has more than one stop",
+        "Accidents, diversion and losses reported to the Department at once",
+        "A third-party carrier follows every one of these rules",
+        "Lab samples: the same vehicle, team and manifest rules, plus steps that protect the sample from time, heat or anything else that could spoil the result"
       ],
       "source_ids": [
         "pa-1151a-22",
-        "pa-1151a-42"
+        "pa-1151a-35",
+        "pa-1151a-36",
+        "pa-1151a-38",
+        "pa-code-1161a-23",
+        "pa-1171a-33"
       ]
     },
     {
@@ -885,18 +1873,44 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "28 Pa. Code §§ 1151a.42, 1161a.38",
+      "citation": "28 Pa. Code §§ 1151a.22(a)(12), 1151a.42, 1161a.38",
       "must_include": [
-        "Grower/processor written plan: recall coordinators, identify and isolate, retrieve and dispose",
-        "Communications plan for other holders, labs, and notices to patients and caregivers",
-        "Mandatory recall: phone the Department immediately, isolate product, stop distribution, no disposal until coordinated",
-        "Voluntary recall: notify the Department when it starts",
-        "Log recall information in the electronic tracking system",
-        "Dispensaries: report adverse-event complaints to the Department and supplier immediately; stop dispensing on notice; coordinate returns"
+        "Grower/processors: written plan naming one or more recall coordinators",
+        "Steps to find and isolate affected items, then retrieve and dispose of them",
+        "Notices to dispensaries, labs and other holders, and press releases or notices to patients and caregivers when product was dispensed",
+        "How the Department is notified, and how recall data goes into the tracking system",
+        "Risk to public health: phone the Department at once, isolate product, stop distribution, and dispose of nothing until it is arranged with the Department",
+        "Other reasons: a voluntary recall is allowed, and the Department is told when it starts",
+        "No departure from the recall plan without written Department approval",
+        "Dispensaries: stop dispensing recalled product as soon as notice arrives, and arrange its return"
       ],
       "source_ids": [
+        "pa-1151a-22",
         "pa-1151a-42",
         "pa-code-1161a-23"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "28 Pa. Code §§ 1151a.22(a)(11), 1151a.42(a), 1161a.29(a)(7), 1161a.38(a)",
+      "must_include": [
+        "How complaints and possible adverse events are taken in and investigated, in the plan of operation",
+        "Dispensaries: tell the Department and the grower/processor at once about any adverse event complaint",
+        "Grower/processors: investigate at once and decide whether a recall or other step is needed",
+        "Grower/processors: if no action is needed, send the Department the written reasons within 24 hours",
+        "Dispensaries: report on the Department's adverse event form, with the product lot number, dose, symptoms and any medical care"
+      ],
+      "source_ids": [
+        "pa-1151a-22",
+        "pa-1151a-42",
+        "pa-code-1161a-23",
+        "pa-doh-adverse"
       ]
     },
     {
@@ -904,110 +1918,63 @@
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail"
       ],
-      "citation": "28 Pa. Code §§ 1151a.22(a), 1141a.48",
+      "citation": "28 Pa. Code §§ 1141a.48(b), 1151a.22(a)(4), 1161a.29(a)(4), 1151a.26(b)(4), 1161a.31(b)(4)",
       "must_include": [
-        "Workplace safety checks before growing or processing begins",
-        "Safety procedures for medical emergencies, fires, chemical spills and threats such as robbery"
+        "Workplace safety measures in the plan of operation. Grower/processors include the safety checks done before growing or processing starts",
+        "What staff do in a medical emergency, fire, chemical spill, or a threat such as a robbery",
+        "Backup security measures, approved by the Department, when alarms or cameras are down. This can include closing",
+        "48 hours of backup power for alarms and cameras"
       ],
       "source_ids": [
+        "pa-code-1141a-28",
         "pa-1151a-22",
-        "pa-code-1141a-28"
+        "pa-1151a-26",
+        "pa-code-1161a-23"
       ]
     },
     {
       "policy": "pesticide-ipm",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
         "cultivation"
       ],
-      "citation": "28 Pa. Code § 1151a.43",
+      "citation": "28 Pa. Code §§ 1151a.27(a)-(c), 1151a.33(a)(5), 1151a.43",
       "must_include": [
-        "Only Department-approved active ingredients",
-        "Record of each application within 24 hours, kept 4 years",
-        "Labels and Safety Data Sheets on hand"
+        "Only pesticides registered in Pennsylvania and on the Secretary of Agriculture's list for grower/processors, used the approved way",
+        "Log of every step taken to find or control pests and plant disease",
+        "Integrated pest management in the facility",
+        "Each application recorded within 24 hours: date and re-entry hour, place and size of area, product name and EPA number, total amount, rate, and employee ID and applicator permit numbers",
+        "Labels and Safety Data Sheets on file",
+        "Records kept 4 years, open at once to the Department and to medical staff or first responders"
       ],
       "source_ids": [
+        "pa-1151a-27",
+        "pa-1151a-33",
         "pa-1151a-43"
       ]
     },
     {
-      "policy": "packaging-labeling",
+      "policy": "water-environment",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing"
       ],
-      "citation": "28 Pa. Code § 1151a.34",
+      "citation": "28 Pa. Code §§ 1151a.27(d), (j), 1151a.33(e), 1151a.40(e)-(f)",
       "must_include": [
-        "Department prior written approval of all packaging and label content",
-        "Package at the grower/processor facility; child-resistant, tamper-evident, opaque (not dry leaf), resealable",
-        "No food look-alikes, government insignia, or cartoons, colors or images appealing to children",
-        "Label: grower/processor name, address, permit; form, quantity, weight; doses; cannabinoid and terpene percentages",
-        "Batch or lot number, packaging date, expiration date, storage instructions, preparer and shipper employee IDs, receiving dispensary",
-        "Warnings: medicinal use only; pregnancy and breastfeeding; may impair driving; keep out of reach of children",
-        "Warnings to keep in the original container and that unauthorized use is a crime"
+        "Water from a public system, or a private one that supplies enough safe, potable water",
+        "A system that monitors, records and controls temperature, humidity, ventilation, lighting and water supply",
+        "Records of fertilizer types and amounts and any growth additives",
+        "Wastewater and used hydroponic solution sent to a permitted sewage system, or treated and discharged under a DEP permit. Only containers under 1 gallon may go to a landfill",
+        "Hazardous waste kept separate and handled under federal and state law"
       ],
       "source_ids": [
-        "pa-1151a-34"
-      ]
-    },
-    {
-      "policy": "advertising",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "28 Pa. Code § 1141a.50",
-      "must_include": [
-        "Submit every promotional, advertising and marketing piece for Department approval before use",
-        "Follow federal prescription drug ad rules (21 CFR 202.1)",
-        "Product information a grower/processor gives a dispensary is exempt"
-      ],
-      "source_ids": [
-        "pa-code-1141a-28"
-      ]
-    },
-    {
-      "policy": "track-trace",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Medical Marijuana Act § 701 (35 P.S. § 10231.701); 28 Pa. Code §§ 1151a.39, 1161a.29(a)(8), 1161a.39",
-      "must_include": [
-        "Use the electronic tracking system the Department prescribes; Department has direct access",
-        "Track all medical marijuana every day",
-        "Growers: seed or plant until sold to a dispensary",
-        "Dispensaries: purchase until sale, including verifying the patient or caregiver ID card",
-        "Daily log: opening inventory, acquisitions, sales, disbursements, disposals, closing inventory, prices paid and collected",
-        "Log recalls and plant waste disposal, with the disposal service's name and address",
-        "Report sales, prices, purchases and costs every three months",
-        "Dispensary plan of operation covers use of the tracking system"
-      ],
-      "source_ids": [
-        "pa-mma",
-        "pa-1151a-39",
-        "pa-code-1161a-23"
-      ]
-    },
-    {
-      "policy": "vendor-gifts",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "28 Pa. Code § 1161a.27(c), (e)(1)-(2); Medical Marijuana Act § 402(a)(1)",
-      "must_include": [
-        "No free product unless the Department approved the patient for financial assistance",
-        "Never require buying a device, instrument or service to get medical marijuana",
-        "Devices, instruments and services offered only with prior written Department approval",
-        "Practitioners may not take or offer payment from organizations or patients for certifications; exam fee only"
-      ],
-      "source_ids": [
-        "pa-code-1161a-23",
-        "pa-mma"
+        "pa-1151a-27",
+        "pa-1151a-33",
+        "pa-1151a-40"
       ]
     },
     {
@@ -1016,18 +1983,108 @@
       "applies_to": [
         "retail"
       ],
-      "citation": "28 Pa. Code §§ 1161a.23, 1161a.24",
+      "citation": "28 Pa. Code §§ 1161a.23, 1161a.24, 1161a.25; Medical Marijuana Act § 801",
       "must_include": [
-        "Dispense only to a patient or caregiver who shows a valid ID card, in person or from a vehicle on site",
-        "Medical professional verifies the card in the electronic tracking system and reviews the latest certification",
-        "Follow any practitioner limits on form or dose; if none, the medical professional consults on form and dose",
-        "Never exceed the certified amount or a restricted form",
-        "Max 90-day supply or 192 units at once; more only when all but 7 days are used",
-        "Receipt filed in the tracking system before the sale closes: dispensary, patient, date, form and quantity",
-        "Destroy paper and delete electronic copies of the certification after filing"
+        "Sell only to a patient or caregiver who shows a valid ID card, in the store or from a vehicle on the site",
+        "The medical professional checks the card in the Department's system and reviews the latest certification",
+        "Follow the practitioner's limits on form or dose. If there are none, the medical professional talks with the patient or caregiver about form and dose",
+        "Never sell more than the certification allows or a form it restricts",
+        "No more than a 90-day supply (192 units) at a time, and more only when all but a 7-day supply is used",
+        "Receipt filed with the Department before the sale is complete: dispensary, patient and caregiver, date, practitioner limits, form and quantity. The buyer gets a copy unless they decline",
+        "A physician or pharmacist available in person or by live connection whenever the store is open, and one dedicated medical professional at every location"
       ],
       "source_ids": [
-        "pa-code-1161a-23"
+        "pa-code-1161a-23",
+        "pa-mma"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "28 Pa. Code §§ 1161a.23(a), 1161a.26(a), 1161a.27(e)(3); Medical Marijuana Act § 802(a)(1)",
+      "must_include": [
+        "No delivery to a home or any other place, by your staff or a third party",
+        "Curbside service only to a patient or caregiver in a vehicle on the dispensary site",
+        "Same ID card check, certification review, consultation and receipt at the vehicle as in the store",
+        "Handoff made by an authorized employee"
+      ],
+      "source_ids": [
+        "pa-code-1161a-23",
+        "pa-mma",
+        "pa-doh-faq"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "28 Pa. Code §§ 1141a.22(b), 1161a.23(d), 1161a.36(d); Medical Marijuana Act § 701(c)",
+      "must_include": [
+        "After the receipt is filed, destroy paper copies and delete electronic copies of the patient certification, except where the Act says otherwise",
+        "Treat patient and caregiver names, certifications, ID card data and tracking system data as confidential",
+        "Limit who can open patient records",
+        "Separate manifests per receiver when needed to protect confidential details"
+      ],
+      "source_ids": [
+        "pa-code-1161a-23",
+        "pa-code-1141a-28",
+        "pa-mma"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "28 Pa. Code §§ 1151a.25(h), 1161a.25(e), 1161a.27(c), (e), 1161a.30(g), 1171a.22(d), 1171a.37; Medical Marijuana Act § 402(a)",
+      "must_include": [
+        "Nothing of value to or from a practitioner for certifying patients. A practitioner may take only the exam fee, and may not hold a financial interest in a permit holder",
+        "Dispensaries: no free product, unless the Department approved the patient for financial assistance",
+        "Dispensaries: never require the purchase of a device or service to get medical marijuana",
+        "Dispensaries: devices, instruments and services offered only with written Department approval",
+        "Dispensaries: no certifications issued on site",
+        "No payment or benefit for letting anyone into a limited access area",
+        "Labs: no owner, backer, principal or employee of a permit holder, and no practitioner, may own or manage the lab"
+      ],
+      "source_ids": [
+        "pa-1151a-25",
+        "pa-code-1161a-23",
+        "pa-mma",
+        "pa-1171a-22",
+        "pa-1171a-37"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "28 Pa. Code §§ 1141a.38 to 1141a.41, 1141a.43; 28 Pa. Code §§ 1171a.22(e)-(f), 1171a.25",
+      "must_include": [
+        "Growers and dispensaries: written notice to the Department of any change in the facts in your application",
+        "Growers and dispensaries: notice at least 30 days before a change to the plan of operation",
+        "Growers and dispensaries: ownership change: every incoming and outgoing name, full application information for each new person, and the $250 fee",
+        "Growers and dispensaries: move or major alteration: application, $250 fee and written approval first",
+        "Growers and dispensaries: closing: written notice at least 60 days ahead, with a closure plan. Nothing is removed or destroyed until the Department approves it",
+        "Labs: approval covers one named lab at one location for 2 years. Get written consent before any transfer, and renew on time"
+      ],
+      "source_ids": [
+        "pa-code-1141a-28",
+        "pa-1171a-22",
+        "pa-1171a-25"
       ]
     }
   ],
@@ -1057,7 +2114,7 @@
       "id": "tracking-system",
       "title": "One state tracking vendor and weak software links",
       "who": "Grower/processors and dispensaries",
-      "problem": "Operators must use the tracking system the state contracts for. A June 2024 MJBizDaily report said the system (MJ Freeway, now part of Alleaves) lacked a working two-way API, so staff re-keyed lab and sales data by hand, and a September 2023 outage stopped business. The rules already require a secure API that links to business software.",
+      "problem": "Operators must use the tracking system the state contracts for. A June 2024 MJBizDaily report said the system (MJ Freeway, now under the Alleaves brand) had no two-way link to other software, so staff typed in lab and sales data by hand, and that all business stops in an outage like the one the September before. The rules already require a secure API that links to business software. In June 2026 the Department brought in a simpler API request form, but each link still needs a SOC 2 Type 2 report, a penetration test and a yearly renewal.",
       "elsewhere": null,
       "reform_ideas": [
         {
@@ -1071,15 +2128,17 @@
       ],
       "source_ids": [
         "pa-news-mjbiz-tracking-2024",
-        "pa-1151a-39"
+        "pa-1151a-39",
+        "pa-doh-gp",
+        "pa-doh-api"
       ]
     },
     {
       "id": "ad-preapproval",
       "title": "Every ad, label and package needs prior approval",
       "who": "Grower/processors and dispensaries",
-      "problem": "All promotional material must be approved by the Department before use, and so must every package and label. Each new design or campaign waits on a state review, and the rules set no review deadline.",
-      "elsewhere": "Florida's statute requires Department approval for internet ads and limits public-facing ads to the dispensary sign; it does not require approval of every promotional piece.",
+      "problem": "All promotional material must be approved by the Department before use, and so must every package and label. Each new design or campaign waits on a state review, and the rules read for this guide set no review deadline.",
+      "elsewhere": "Florida bars ads the public can see from the street, apart from the dispensary sign, and requires Department approval for internet ads. Its statute does not ask for approval of every promotional piece.",
       "reform_ideas": [
         {
           "idea": "Ask for a set review deadline, or approval only for ads that reach the public, with other materials checked at inspection.",
@@ -1091,19 +2150,41 @@
       ],
       "source_ids": [
         "pa-code-1141a-28",
-        "pa-1151a-34"
+        "pa-1151a-34",
+        "pa-doh-forms"
       ]
     },
     {
       "id": "failed-test-options",
       "title": "Few options after a failed test",
       "who": "Grower/processors",
-      "problem": "A passing retest must be confirmed by a second lab, and the Department may ask for a third. Only lots that fail for yeast or mold may be turned into topicals; other failed lots are destroyed. Part of the lab testing rule (§ 1171a.29(c)) has been tied up in court since 2023.",
+      "problem": "A passing retest must be confirmed by a second lab, and the Department may ask for a third. Only lots that fail for yeast or mold alone may be turned into topicals. Other lots that fail a retest are destroyed. A separate rule that the harvest test and the final test come from two different labs (§ 1171a.29(c)(1)-(2)) has been blocked in court since March 2023. The case is back in Commonwealth Court.",
       "elsewhere": null,
       "reform_ideas": [],
       "source_ids": [
         "pa-1171a-31",
-        "pa-doh-regs"
+        "pa-doh-regs",
+        "pa-1171a-29"
+      ]
+    },
+    {
+      "id": "split-oversight",
+      "title": "A bill to replace the regulator failed by a few votes",
+      "who": "All permit holders",
+      "problem": "Senate Bill 49 would create a Cannabis Control Board. The Senate voted it down 23-27 on June 10, 2026, then voted 29-21 the same day to reconsider. Its last listed step was September 28, 2026, when it came off the table. It did not pass either chamber. The adult-use bill, HB 1200, passed the House 102-101 and stopped in a Senate committee in May 2025. For now the Department of Health stays in charge of a medical-only program.",
+      "elsewhere": null,
+      "reform_ideas": [
+        {
+          "idea": "Tell your senator and representative what you want from a cannabis board, such as review deadlines and a small grower permit.",
+          "example": "Senate Bill 49 (2025-2026).",
+          "source_ids": [
+            "pa-sb49"
+          ]
+        }
+      ],
+      "source_ids": [
+        "pa-sb49",
+        "pa-hb1200"
       ]
     }
   ],
@@ -1136,10 +2217,11 @@
       ]
     },
     "track_trace_system": {
-      "display": "State-contracted electronic tracking system (MJ Freeway, now Alleaves, per a 2024 news report)",
+      "display": "MJ Freeway, the state-contracted system",
       "source_ids": [
-        "pa-1151a-39",
-        "pa-news-mjbiz-tracking-2024"
+        "pa-doh-affiliation",
+        "pa-news-mjbiz-tracking-2024",
+        "pa-1151a-39"
       ]
     },
     "small_or_craft_cultivation_license": {
@@ -1158,26 +2240,28 @@
       ]
     },
     "license_cap": {
-      "display": "Yes: law started with 25 grower/processors and 50 dispensary permits (up to 3 locations each)",
+      "display": "Yes: law started with 25 grower/processor and 50 dispensary permits (up to 3 locations each). Act 63 of 2023 added one extra permit for qualified independent operators",
       "yes": true,
       "source_ids": [
         "pa-mma",
         "pa-doh-gp",
-        "pa-doh-disp"
+        "pa-doh-disp",
+        "pa-doh-act63"
       ]
     },
     "local_opt_out": {
-      "display": "No ban power in the rules: towns zone these businesses like other factories and stores",
+      "display": "No ban power in the state rules: towns zone these businesses like other factories and stores",
       "yes": false,
       "source_ids": [
         "pa-code-1141a-28"
       ]
     },
     "delivery_allowed": {
-      "display": "No home delivery; dispensing indoors or by approved curbside pickup",
+      "display": "No home delivery; dispensing indoors or to a vehicle on the dispensary site",
       "yes": false,
       "source_ids": [
-        "pa-mma"
+        "pa-mma",
+        "pa-code-1161a-23"
       ]
     },
     "social_equity_program": {
@@ -1185,7 +2269,8 @@
       "yes": false,
       "source_ids": [
         "pa-doh-gp",
-        "pa-doh-disp"
+        "pa-doh-disp",
+        "pa-code-1141a-28"
       ]
     },
     "direct_to_consumer_from_farm": {
@@ -1197,17 +2282,23 @@
     }
   },
   "legislature": {
-    "find_legislator_url": "https://www.legis.state.pa.us/cfdocs/legis/home/findyourlegislator/",
+    "find_legislator_url": "https://www.palegis.us/find-my-legislator",
     "legislature_url": "https://www.palegis.us/",
     "committees": [
       {
-        "name": "Senate Law and Justice Committee (heard and rejected adult-use bill HB 1200 on May 13, 2025)",
-        "url": null
+        "name": "Senate Law and Justice Committee (voted down adult-use bill HB 1200, 3-7, on May 13, 2025, and handled SB 49)",
+        "url": "https://www.palegis.us/senate/committees/29/law-and-justice"
+      },
+      {
+        "name": "House committees list (HB 1200 went to House Health)",
+        "url": "https://www.palegis.us/house/committees"
       }
     ],
     "source_ids": [
+      "pa-legis-find",
       "pa-legis-home",
-      "pa-news-mjbiz-hb1200-2025"
+      "pa-hb1200",
+      "pa-sb49"
     ]
   },
   "sources": [
@@ -1217,7 +2308,15 @@
       "publisher": "Pennsylvania General Assembly",
       "title": "Medical Marijuana Act (Act 16 of 2016), as amended through Act 63 of 2023",
       "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2016/0/0016..HTM?23",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-mma-pdf",
+      "kind": "statute",
+      "publisher": "Pennsylvania General Assembly",
+      "title": "Medical Marijuana Act (Act 16 of 2016), PDF copy, read for Chapter 13 (penalties)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/2016/0/0016..PDF",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "pa-doh-mm",
@@ -1233,7 +2332,7 @@
       "publisher": "Pennsylvania Department of Health",
       "title": "Medical marijuana: growers/processors",
       "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/growers-processors",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "pa-doh-disp",
@@ -1241,7 +2340,7 @@
       "publisher": "Pennsylvania Department of Health",
       "title": "Medical marijuana: dispensaries",
       "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/dispensaries.html",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "pa-doh-regs",
@@ -1249,127 +2348,87 @@
       "publisher": "Pennsylvania Department of Health",
       "title": "Medical marijuana regulations (28 Pa. Code chapters 1141a-1230a)",
       "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/medical-marijuana-regulations",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "pa-1151a-22",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1151a.22, Plans of operation",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-22",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "pa-1151a-26",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1151a.26, Security and surveillance",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-26",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "pa-1151a-30",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1151a.30, Inventory data",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-30",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "pa-1151a-34",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1151a.34, Packaging and labeling of medical marijuana products",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-34",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "pa-1151a-35",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1151a.35, Transportation of medical marijuana",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-35",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "pa-1151a-39",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1151a.39, Electronic tracking system",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-39",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "pa-1151a-40",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1151a.40, Management and disposal of medical marijuana waste",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-40",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "pa-1151a-42",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1151a.42, Complaints about or recall of medical marijuana products",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-42",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "pa-1151a-43",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1151a.43, Pesticides",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-43",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "pa-1171a-31",
-      "kind": "compilation",
-      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
-      "title": "28 Pa. Code § 1171a.31, Test results and reporting",
-      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-31",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "pa-news-mjbiz-tracking-2024",
-      "kind": "news",
-      "publisher": "MJBizDaily",
-      "title": "Pennsylvania marijuana operators vexed by state-mandated software (June 24, 2024)",
-      "url": "https://mjbizdaily.com/?p=391935",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "pa-news-mjbiz-hb1200-2025",
-      "kind": "news",
-      "publisher": "MJBizDaily",
-      "title": "Pennsylvania Senate rejects adult-use cannabis bill with state-run retail (May 13, 2025)",
-      "url": "https://mjbizdaily.com/?p=404287",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "ok-omma-tiers",
+      "id": "pa-doh-faq",
       "kind": "regulator",
-      "publisher": "Oklahoma Medical Marijuana Authority",
-      "title": "Tiered licensing (grower, processor and dispensary fees)",
-      "url": "https://oklahoma.gov/omma/businesses/tiered-licensing.html",
-      "retrieved_on": "2026-12-18"
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Frequently asked questions on the final medical marijuana regulations, by chapter",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/OMM%20Perm%20Reg%20FAQs%20by%20Chapter.pdf",
+      "retrieved_on": "2026-11-28"
     },
     {
-      "id": "fl-stat-381-986",
-      "kind": "statute",
-      "publisher": "The Florida Senate",
-      "title": "2026 Florida Statutes, s. 381.986, Medical use of marijuana",
-      "url": "https://m.flsenate.gov/statutes/381.986",
-      "retrieved_on": "2026-12-18"
+      "id": "pa-doh-advisory-2026",
+      "kind": "regulator",
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Technical advisory on continuous monitoring of security and surveillance systems (October 24, 2026)",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/DOH%20tech%20adv%20for%20continuous%20monitoring.pdf",
+      "retrieved_on": "2026-10-26"
     },
     {
-      "id": "pa-legis-home",
-      "kind": "government",
-      "publisher": "Pennsylvania General Assembly",
-      "title": "Pennsylvania General Assembly home page",
-      "url": "https://www.palegis.us/",
-      "retrieved_on": "2026-12-18"
+      "id": "pa-doh-announce",
+      "kind": "regulator",
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Medical marijuana program announcements (includes the March 17, 2026 court order)",
+      "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/announcements",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "pa-doh-forms",
+      "kind": "regulator",
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Medical marijuana forms for grower/processors and dispensaries",
+      "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/gpd-forms",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "pa-doh-api",
+      "kind": "regulator",
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Medical marijuana API request form",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/API%20Request%20Form.pdf",
+      "retrieved_on": "2026-10-13"
+    },
+    {
+      "id": "pa-doh-adverse",
+      "kind": "regulator",
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Medical marijuana adverse event form (03/2025)",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/Adverse%20Event%20Form.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-doh-affiliation",
+      "kind": "regulator",
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Medical marijuana employee affiliation form and guidance",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/Employee%20Affiliations%20Form.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-doh-act63",
+      "kind": "regulator",
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Act 63 of 2023: extra permits for independent operators",
+      "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/act-63",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "pa-doh-labs",
+      "kind": "regulator",
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Medical marijuana approved laboratories",
+      "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/laboratories",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "pa-doh-research",
+      "kind": "regulator",
+      "publisher": "Pennsylvania Department of Health",
+      "title": "Medical marijuana clinical research",
+      "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/clinical-research",
+      "retrieved_on": "2026-12-08"
     },
     {
       "id": "pa-code-1141a-28",
@@ -1377,7 +2436,7 @@
       "publisher": "Pennsylvania Code (Commonwealth of Pennsylvania, pacodeandbulletin.gov)",
       "title": "28 Pa. Code Chapter 1141a, General provisions (official Pennsylvania Code, Chapter 1141a PDF)",
       "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/028/chapter1141a/028_1141a.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "pa-code-1161a-23",
@@ -1385,7 +2444,407 @@
       "publisher": "Pennsylvania Code (Commonwealth of Pennsylvania, pacodeandbulletin.gov)",
       "title": "28 Pa. Code Chapter 1161a, Dispensaries (official Pennsylvania Code, Chapter 1161a PDF)",
       "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/028/chapter1161a/028_1161a.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-21",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.21, Growers/processors generally",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-21",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "pa-1151a-22",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.22, Plans of operation",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-22",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-23",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.23, Grower/processor facilities",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-23",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-24",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.24, Growing and processing inventory",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-24",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-25",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.25, Access to grower/processor facilities",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-25",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "pa-1151a-27",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.27, Requirements for growing and processing medical marijuana",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-27",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-28",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.28, Forms of medical marijuana",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-28",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "pa-1151a-29",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.29, Limit on medical marijuana processing",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-29",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-30",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.30, Inventory data",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-30",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "id": "pa-1151a-31",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.31, Storage requirements",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-31",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-32",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.32, Equipment, operation and maintenance",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-32",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-33",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.33, Sanitation and safety in a facility",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-33",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "id": "pa-1151a-34",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.34, Packaging and labeling of medical marijuana products",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-34",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-36",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.36, Transport manifest",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-36",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-37",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.37, Transportation of seeds, plants and postharvest plant material",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-37",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-38",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.38, Evidence of adverse loss during transport",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-38",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-39",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.39, Electronic tracking system",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-39",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-40",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.40, Management and disposal of medical marijuana waste",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-40",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-42",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.42, Complaints about or recall of medical marijuana products",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-42",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-43",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.43, Pesticides",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-43",
+      "retrieved_on": "2026-10-11"
+    },
+    {
+      "id": "pa-1151a-26",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.26, Security and surveillance",
+      "url": "https://www.law.cornell.edu/regulations/pennsylvania/28-Pa-Code-SS-1151a-26",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "pa-1151a-26-justia",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.26, Security and surveillance (subsection (a))",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1151a/section-1151a-26",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-25-cornell",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.25, Access to grower/processor facilities",
+      "url": "https://www.law.cornell.edu/regulations/pennsylvania/28-Pa-Code-SS-1151a-25",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1151a-35",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1151a.35, Transportation of medical marijuana",
+      "url": "https://www.law.cornell.edu/regulations/pennsylvania/28-Pa-Code-SS-1151a-35",
+      "retrieved_on": "2026-11-06"
+    },
+    {
+      "id": "pa-1171a-22",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.22, Laboratories generally",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-22",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1171a-23",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.23, Approval of laboratories",
+      "url": "https://www.law.cornell.edu/regulations/pennsylvania/28-Pa-Code-SS-1171a-23",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "pa-1171a-25",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.25, Renewal of an approval issued to a laboratory",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-25",
+      "retrieved_on": "2026-10-08"
+    },
+    {
+      "id": "pa-1171a-26",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.26, Stability testing and retention of samples",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-26",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1171a-27",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.27, Sampling procedures for testing",
+      "url": "https://www.law.cornell.edu/regulations/pennsylvania/28-Pa-Code-SS-1171a-27",
+      "retrieved_on": "2026-11-09"
+    },
+    {
+      "id": "pa-1171a-29",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.29, Testing requirements",
+      "url": "https://www.law.cornell.edu/regulations/pennsylvania/28-Pa-Code-SS-1171a-29",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "id": "pa-1171a-31",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.31, Test results and reporting",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-31",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "pa-1171a-32",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.32, Quality assurance program",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-32",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1171a-33",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.33, Transporting samples",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-33",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "pa-1171a-35",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.35, Laboratory reporting",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-35",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1171a-24",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.24, Suspension or revocation of an approval issued to a laboratory",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-24",
+      "retrieved_on": "2026-10-08"
+    },
+    {
+      "id": "pa-1171a-34",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.34, Department request for testing",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-34",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1171a-30",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.30, Standards for testing",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-30",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1171a-36",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.36, Advertising",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-36",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1171a-37",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1171a.37, Ownership prohibition",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1171a/section-1171a-37",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1211a-23",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1211a.23, Limitation on permits",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1211a/section-1211a-23",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1211a-24",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1211a.24, Capital requirements",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1211a/section-1211a-24",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-1211a-27",
+      "kind": "compilation",
+      "publisher": "Justia Regulations (unofficial copy of the Pennsylvania Code)",
+      "title": "28 Pa. Code § 1211a.27, Application for approval of a clinical registrant",
+      "url": "https://regulations.justia.com/states/pennsylvania/title-28/part-ixa/chapter-1211a/section-1211a-27",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-findlaw-2103",
+      "kind": "compilation",
+      "publisher": "FindLaw (unofficial copy of the statute)",
+      "title": "35 P.S. § 10231.2103, Protections for patients and caregivers",
+      "url": "https://codes.findlaw.com/pa/title-35-ps-health-and-safety/pa-st-sect-35-10231-2103/",
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "pa-news-mjbiz-tracking-2024",
+      "kind": "news",
+      "publisher": "MJBizDaily",
+      "title": "Pennsylvania marijuana operators vexed by state-mandated software (June 24, 2024)",
+      "url": "https://mjbizdaily.com/?p=391935",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ok-omma-tiers",
+      "kind": "regulator",
+      "publisher": "Oklahoma Medical Marijuana Authority",
+      "title": "Tiered licensing (grower, processor and dispensary fees)",
+      "url": "https://oklahoma.gov/omma/businesses/tiered-licensing.html",
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "fl-stat-381-986",
+      "kind": "statute",
+      "publisher": "The Florida Senate",
+      "title": "2026 Florida Statutes, s. 381.986, Medical use of marijuana",
+      "url": "https://m.flsenate.gov/statutes/381.986",
+      "retrieved_on": "2026-10-24"
+    },
+    {
+      "id": "pa-legis-find",
+      "kind": "government",
+      "publisher": "Pennsylvania General Assembly",
+      "title": "Find my legislator",
+      "url": "https://www.palegis.us/find-my-legislator",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "pa-legis-home",
+      "kind": "government",
+      "publisher": "Pennsylvania General Assembly",
+      "title": "Pennsylvania General Assembly home page",
+      "url": "https://www.palegis.us/",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "id": "pa-hb1200",
+      "kind": "government",
+      "publisher": "Pennsylvania General Assembly",
+      "title": "House Bill 1200 (2025-2026), adult-use cannabis",
+      "url": "https://www.palegis.us/legislation/bills/2025/hb1200",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "pa-sb49",
+      "kind": "government",
+      "publisher": "Pennsylvania General Assembly",
+      "title": "Senate Bill 49 (2025-2026), Cannabis Control Board",
+      "url": "https://www.palegis.us/legislation/bills/2025/sb49",
+      "retrieved_on": "2026-12-24"
     }
   ],
   "attempts": [
@@ -1493,33 +2952,56 @@
       "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/028/chapter1151a/s1151a.26.html",
       "on": "2026-12-21",
       "result": "Refused (robots_disallowed); nothing retrieved. Not a review."
+    },
+    {
+      "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/028/chapter1151a/028_1151a.pdf",
+      "on": "2026-12-25",
+      "result": "Refused (robots_disallowed); nothing retrieved. Not a review. Unofficial copies used instead."
+    },
+    {
+      "url": "https://www.pacodeandbulletin.gov/Display/pabull?file=%2Fsecure%2Fpabulletin%2Fdata%2Fvol53%2F53-9%2F314.html",
+      "on": "2026-12-25",
+      "result": "Refused (robots_disallowed); nothing retrieved. Not a review."
+    },
+    {
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/2016/0/0016..PDF",
+      "on": "2026-12-25",
+      "result": "Read for Chapter 13. The reader stops at 120,000 characters, inside § 1309, so Chapters 19 to 21 were not reached."
     }
   ],
   "gaps": [
-    "Rule text was read from Justia's unofficial copy (current through mid-2025) because the official Pennsylvania Code site blocks automated reading. Confirm against pacodeandbulletin.gov.",
-    "Find-my-legislator page did not load today; the URL given is the General Assembly's long-standing address and should be confirmed.",
-    "Committee web pages and official bill history for HB 1200 (2025) could not be loaded; committee URL left blank.",
-    "General record retention period for grower/processors and dispensaries not found in the sections read (only pesticide records: 4 years).",
-    "Dispensary-specific security, inventory and transport sections (28 Pa. Code §§ 1161a.31-1161a.37) not read; dispensary items rely on the Act.",
-    "Clinical registrant fees not established.",
-    "Current number of permits issued and current tracking vendor not confirmed on a Department page.",
-    "Rules do not name the tracking system vendor; not confirmed from a Department page today",
-    "No rule found on gifts, rebates or payments between growers/processors and dispensaries (anything-of-value) in 28 Pa. Code chapters 1141a, 1151a, 1161a as read",
-    "Sections 705 and 1301-1309 and 2101.1 of the Medical Marijuana Act were not read (page cut off); they may hold more",
-    "Statute citation 35 P.S. § 10231.701 comes from the cross-reference in 28 Pa. Code § 1151a.39; § 402's P.S. number not confirmed",
-    "Dispensary transport (28 Pa. Code §§ 1161a.35-1161a.37) and dispensary labels (§ 1161a.28) not read today; existing transport entry covers growers/processors only.",
-    "Existing waste (§ 1151a.40), transport (§ 1151a.35) and employee-training (§ 1141a.48) entries were not re-checked this round.",
-    "Justia notes its copy may not be the latest; Pennsylvania Bulletin amendments after the Justia snapshot not checked.",
-    "No general business-record retention period was found in Chapters 1141a or 1161a as read; retention key left out. Grower/processor rules (Chapter 1151a) could not be retrieved (robots block).",
-    "Camera retention of 180 days is confirmed for dispensaries only; grower/processor figure not confirmed today.",
-    "No recurring (annual) training requirement appears in § 1141a.48.",
-    "Security policy (self-audit Dec. 21): grower/processor security rules (28 Pa. Code §§ 1151a.22(a)(2), 1151a.26) were read only on Justia; the official Pennsylvania Code chapter 1151a PDF and section page refused retrieval (robots). The must-include list is confirmed for dispensaries only."
+    "Chapters 1151a, 1171a and 1211a were read from unofficial copies (Justia and Cornell, current to dates between November 2024 and mid-2025, or undated), because the official Pennsylvania Code site blocks automated reading of them. Chapters 1141a and 1161a were read on the official site. The Department regulations page, read December 2026, lists no later rule changes.",
+    "Chapters 19 to 21 of the Medical Marijuana Act (health care organizations, research, and miscellaneous rules such as § 2101.1 on public officials) were not read in the official copy, which cuts off. Section 2103 was read on FindLaw.",
+    "The numeric limits for contaminants are not in this guide. 28 Pa. Code § 1171a.30 sets no numbers. It points to the 2014 American Herbal Pharmacopoeia cannabis standards and to the scope of the lab accreditation.",
+    "The rest of 28 Pa. Code Chapter 1211a (clinical registrants) and Chapters 1181a and 1191a (practitioners, patients) were not read in full.",
+    "Fees for clinical registrants and for lab approval were not found in the sections read, so they are left blank.",
+    "The current number of permits issued was not confirmed on a Department page.",
+    "Section 606(a)(2) of the Act (24-hour report to law enforcement) is written as a continuing duty of a permit applicant. The Department rule for permit holders says to notify the Department at once.",
+    "No state odor control plan rule was found in 28 Pa. Code §§ 1151a.22 and 1151a.23.",
+    "No rule was found on gifts or rebates between grower/processors and dispensaries. The gift policy covers the payment limits that were found.",
+    "Section 702(a)(3) of the Act (turning lots that failed for yeast or mold into topicals) ends when a research initiative notice is published. No such notice was looked up."
   ],
   "operating_rules": {
-    "camera_days": {
-      "value": "180 days (dispensaries; longer when needed for an investigation or litigation)",
-      "citation": "28 Pa. Code § 1161a.31(a)(4)",
+    "retention": {
+      "value": "4 years at least for books, papers, tracking data and other business records of a permit holder, unless the Department sets another period. Also 4 years for security service records, pesticide records and lab certificates of analysis. Shorter: visitor logs 180 days (grower/processors) or 1 year (dispensaries)",
+      "short": "4 years",
+      "citation": "Medical Marijuana Act § 301(a)(13); 28 Pa. Code §§ 1151a.25(f)(1), 1151a.26(b)(3), 1151a.43(c)(2), 1161a.30(e)(1), 1161a.31(b)(3), 1171a.35(b)",
       "source_ids": [
+        "pa-mma",
+        "pa-1151a-25",
+        "pa-1151a-26",
+        "pa-1151a-43",
+        "pa-code-1161a-23",
+        "pa-1171a-35"
+      ]
+    },
+    "camera_days": {
+      "value": "180 days for grower/processors and dispensaries. Longer when needed for an investigation or lawsuit",
+      "short": "180 days",
+      "citation": "Medical Marijuana Act §§ 702(b)(2), 802(a)(1.1); 28 Pa. Code §§ 1151a.26(a)(4), 1161a.31(a)(4)",
+      "source_ids": [
+        "pa-mma",
+        "pa-1151a-26",
         "pa-code-1161a-23"
       ]
     },
@@ -1527,82 +3009,264 @@
       {
         "policies": [
           "security",
+          "diversion-prevention",
           "inventory"
         ],
-        "text": "Notify the Department immediately on becoming aware, or being told by State or local law enforcement, of any adverse loss (theft, loss or diversion).",
-        "citation": "28 Pa. Code § 1141a.38(a)(3)",
+        "text": "Tell the Department at once about any theft, loss or diversion. Report any loss or theft to law enforcement within 24 hours.",
+        "citation": "Medical Marijuana Act § 606(a)(2); 28 Pa. Code § 1141a.38(a)(3)",
+        "source_ids": [
+          "pa-mma",
+          "pa-code-1141a-28"
+        ]
+      },
+      {
+        "policies": [
+          "diversion-prevention",
+          "inventory",
+          "transport"
+        ],
+        "text": "Refuse a delivery with a manifest mismatch you cannot settle, and report it at once to the Department and law enforcement. Send a written preliminary report within 7 days of finding the mismatch and a final report within 30 days.",
+        "citation": "28 Pa. Code §§ 1151a.38, 1161a.37",
+        "source_ids": [
+          "pa-1151a-38",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "ownership-reporting",
+          "sanitation",
+          "emergency"
+        ],
+        "text": "Growers and dispensaries: write to the Department at least 30 days before any change to your plan of operation. Follow the plan and show it on request.",
+        "citation": "28 Pa. Code §§ 1141a.38(a)(2), 1151a.22(b)-(c), 1161a.29(b)-(c)",
+        "source_ids": [
+          "pa-code-1141a-28",
+          "pa-1151a-22",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Alarm and camera failures alert a named security person within 5 minutes. Backup power lasts at least 48 hours.",
+        "citation": "28 Pa. Code §§ 1151a.26(a), 1161a.31(a)",
+        "source_ids": [
+          "pa-1151a-26",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency"
+        ],
+        "text": "Tell the Department at once when an alarm or camera problem will last longer than 8 hours (grower/processors) or 4 hours (dispensaries).",
+        "citation": "28 Pa. Code §§ 1151a.26(b)(4), 1161a.31(b)(4)",
+        "source_ids": [
+          "pa-1151a-26",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Have qualified vendors inspect and test the alarm and camera systems once a year. Do your own maintenance check every month.",
+        "citation": "28 Pa. Code §§ 1151a.26(b)(1)-(2), 1161a.31(b)(1)-(2)",
+        "source_ids": [
+          "pa-1151a-26",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "record-retention"
+        ],
+        "text": "Growers and dispensaries: keep security service records at the facility for 4 years and hand them over within 2 business days of a request. Give up to four screen captures within 2 business days when asked.",
+        "citation": "28 Pa. Code §§ 1151a.26(b)(3), (6), 1161a.31(b)(3), (6)",
+        "source_ids": [
+          "pa-1151a-26",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "record-retention"
+        ],
+        "text": "Growers and dispensaries: keep video at least 180 days. After written notice of an investigation, keep the unaltered recording 4 years or until the matter closes, whichever is longer.",
+        "citation": "28 Pa. Code §§ 1151a.26(a)(4), (b)(6), 1161a.31(a)(4), (b)(6)",
+        "source_ids": [
+          "pa-1151a-26",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "record-retention"
+        ],
+        "text": "Keep visitor logs 180 days (grower/processors) or 1 year (dispensaries).",
+        "citation": "28 Pa. Code §§ 1151a.25(f)(1), 1161a.30(e)(1)",
+        "source_ids": [
+          "pa-1151a-25",
+          "pa-1151a-25-cornell",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Review inventory every month and do a full count every year. Record each one.",
+        "citation": "28 Pa. Code §§ 1151a.30(b)-(c), 1161a.32(b)-(c)",
+        "source_ids": [
+          "pa-1151a-30",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Growers and dispensaries: update the tracking system every day with opening stock, purchases, sales, disposals and closing stock.",
+        "citation": "Medical Marijuana Act § 701(a)",
+        "source_ids": [
+          "pa-mma"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Grower/processors: enter seeds and immature plants brought in from outside Pennsylvania within 24 hours of receipt.",
+        "citation": "28 Pa. Code § 1151a.24(c)",
+        "source_ids": [
+          "pa-1151a-24"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "record-retention"
+        ],
+        "text": "Growers and dispensaries: file sales, price and purchase reports at the end of the first 12 months after the permit is issued and every 3 months after that.",
+        "citation": "28 Pa. Code § 1141a.46(a)",
         "source_ids": [
           "pa-code-1141a-28"
         ]
       },
       {
         "policies": [
-          "all"
+          "inventory"
         ],
-        "text": "Give the Department written notice at least 30 days before modifying the plan of operation, and written notice of any change to information in the permit application. A dispensary must give the Department its full plan of operation (employment, security, recall, sanitation, inventory and complaint procedures, among others) and must follow it.",
-        "citation": "28 Pa. Code § 1141a.38(a)(1)-(2); § 1161a.29(a), (c)",
+        "text": "Grower/processors: send a production forecast for the first 6 months of operation. Tell the Department in writing within 48 hours of learning that a later 6-month forecast may go up or down.",
+        "citation": "28 Pa. Code § 1151a.29(b)",
         "source_ids": [
-          "pa-code-1141a-28"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "A change of facility location cannot happen until the Department approves it in writing. Report the names of people joining or leaving when a change in ownership is impending. Notify the Department of a closure immediately and no less than 60 days before the projected closing date.",
-        "citation": "28 Pa. Code §§ 1141a.39(a), 1141a.40(b), 1141a.43(a)",
-        "source_ids": [
-          "pa-code-1141a-28"
+          "pa-1151a-29",
+          "pa-doh-faq"
         ]
       },
       {
         "policies": [
           "employee-training"
         ],
-        "text": "Principals and employees who deal with patients or caregivers or handle seeds, plants or products must complete the Department's 2-hour training course: principals before the facility starts operating, employees no later than 90 days after starting work. It covers the law, handling, recordkeeping, diversion prevention, security and safety procedures. Keep attendance records for Department inspection.",
-        "citation": "28 Pa. Code § 1141a.48(a)-(c)",
+        "text": "Finish the 2-hour course before opening (principals) or within 90 days of starting work (employees). Dispensary medical professionals finish the 4-hour course before starting duties.",
+        "citation": "28 Pa. Code §§ 1141a.48, 1161a.25(c)",
         "source_ids": [
-          "pa-code-1141a-28"
-        ]
-      },
-      {
-        "policies": [
-          "security"
-        ],
-        "text": "Dispensaries: if a mechanical malfunction of the security or surveillance system is likely to last more than 4 hours, notify the Department immediately. Keep records of security system inspections, servicing and upgrades at the facility for 4 years, and keep an unaltered copy of any recording tied to a pending investigation or proceeding for 4 years or until the investigation or proceeding is closed.",
-        "citation": "28 Pa. Code § 1161a.31(b)(3), (4), (6)(ii)",
-        "source_ids": [
+          "pa-code-1141a-28",
           "pa-code-1161a-23"
         ]
       },
       {
         "policies": [
-          "security"
+          "sanitation"
         ],
-        "text": "Dispensaries: keep visitor access logs for 1 year, on paper or electronically.",
-        "citation": "28 Pa. Code § 1161a.30(e)(1)",
+        "text": "Grower/processors: calibrate, check and inspect equipment and scales at least once a year, or more often if the maker says so.",
+        "citation": "28 Pa. Code § 1151a.32(b)(1)",
         "source_ids": [
-          "pa-code-1161a-23"
+          "pa-1151a-32"
         ]
       },
       {
         "policies": [
-          "inventory"
+          "pesticide-ipm",
+          "record-retention"
         ],
-        "text": "Dispensaries: run monthly inventory reviews and an annual comprehensive inventory. For an inventory discrepancy, send the Department a preliminary report within 7 days of discovery and a final report within 30 days.",
-        "citation": "28 Pa. Code §§ 1161a.32(b), 1161a.37(c)(3)",
+        "text": "Complete each pesticide record within 24 hours of the application and keep it 4 years.",
+        "citation": "28 Pa. Code § 1151a.43(c)(2)",
         "source_ids": [
-          "pa-code-1161a-23"
+          "pa-1151a-43"
         ]
       },
       {
         "policies": [
           "transport"
         ],
-        "text": "Dispensaries: report immediately to the Department any transport incident, diversion or loss, any suspected theft or diversion in transport, and any delivery discrepancy that cannot be resolved. A third-party delivery contractor must follow the same transport rules.",
-        "citation": "28 Pa. Code §§ 1161a.35(a)(2), (f); 1161a.37(a), (b)",
+        "text": "Deliver only between 7 a.m. and 9 p.m. Send the Department your routes and times every day. Report accidents, diversion and losses at once.",
+        "citation": "28 Pa. Code §§ 1151a.35, 1161a.35",
         "source_ids": [
+          "pa-1151a-35",
           "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Test stability samples every 6 months through the expiration period, and once within 6 months of expiration if a dispensary still has the product.",
+        "citation": "Medical Marijuana Act § 704(b); 28 Pa. Code § 1171a.26(b)",
+        "source_ids": [
+          "pa-mma",
+          "pa-1171a-26",
+          "pa-doh-faq"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Ask for a retest through the tracking system before it happens. A passing retest counts only after a second approved lab samples the lot and confirms it.",
+        "citation": "28 Pa. Code § 1171a.31(c)-(d)",
+        "source_ids": [
+          "pa-1171a-31"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Labs: keep every certificate of analysis 4 years and give the Department a copy within 2 days of a request. E-mail the certificate at once when a result does not go into the tracking system.",
+        "citation": "28 Pa. Code § 1171a.35(b)",
+        "source_ids": [
+          "pa-1171a-35"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: report any prohibited pesticide, or pesticide results over the limit, to the Department at once. Provide a lab contract within 2 days of a request.",
+        "citation": "28 Pa. Code §§ 1171a.29(a), 1171a.31(f)",
+        "source_ids": [
+          "pa-1171a-29",
+          "pa-1171a-31"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: calibrate test equipment at least once a year, or more often if the maker says so.",
+        "citation": "28 Pa. Code § 1171a.32(a)",
+        "source_ids": [
+          "pa-1171a-32"
         ]
       },
       {
@@ -1610,10 +3274,125 @@
           "complaints",
           "recall"
         ],
-        "text": "Dispensaries: notify the Department and the grower/processor immediately on learning of any adverse-event complaint, and stop dispensing recalled product immediately on the grower/processor's notice.",
-        "citation": "28 Pa. Code § 1161a.38(a), (b)",
+        "text": "Dispensaries: tell the Department and the grower/processor at once about an adverse event complaint. Grower/processors: investigate at once, and send written reasons within 24 hours if no action is needed.",
+        "citation": "28 Pa. Code §§ 1151a.42(a), 1161a.38(a)",
+        "source_ids": [
+          "pa-1151a-42",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Risk to public health: phone the Department at once and stop distribution. Dispose of nothing until the Department has been told and disposal is arranged with it. Dispensaries stop sales as soon as notice arrives.",
+        "citation": "28 Pa. Code §§ 1151a.42(c), 1161a.38(b)",
+        "source_ids": [
+          "pa-1151a-42",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Tell the DEP regional solid waste manager within 15 days of starting to compost on site.",
+        "citation": "28 Pa. Code § 1151a.40(g)",
+        "source_ids": [
+          "pa-1151a-40"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Growers and dispensaries: file the renewal application no more than 6 months and no less than 4 months before the permit expires. You may not operate on an expired permit unless the Department extends it.",
+        "citation": "28 Pa. Code §§ 1141a.36, 1141a.37",
+        "source_ids": [
+          "pa-code-1141a-28"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Growers and dispensaries: after a move is approved, relocate within 180 days. The Department may add up to 90 days. A dispensary may swap its primary, secondary and tertiary labels with 14 days of written notice.",
+        "citation": "28 Pa. Code §§ 1141a.40, 1161a.40(f)",
+        "source_ids": [
+          "pa-code-1141a-28",
+          "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Growers and dispensaries: give written notice of closing at once, and at least 60 days before the closing date. Stop buying seeds, plants, product and equipment from the day of the notice.",
+        "citation": "28 Pa. Code § 1141a.43",
+        "source_ids": [
+          "pa-code-1141a-28"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Sell no more than a 90-day supply (192 units) until the patient is down to a 7-day supply. File the receipt before the sale is complete.",
+        "citation": "28 Pa. Code §§ 1161a.23(c), 1161a.24(b)",
         "source_ids": [
           "pa-code-1161a-23"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "If fingerprints are rejected for poor quality, the person has 30 days to be printed again. Keep proof of training at the work site.",
+        "citation": "Department employee affiliation form; 28 Pa. Code §§ 1141a.31, 1141a.48",
+        "source_ids": [
+          "pa-doh-affiliation",
+          "pa-code-1141a-28"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "If your own software links to the state system, renew the link every year with a SOC 2 Type 2 report and penetration test less than one year old.",
+        "citation": "Department API request form; 28 Pa. Code §§ 1151a.39, 1161a.39",
+        "source_ids": [
+          "pa-doh-api"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Labs: approval lasts 2 years. File the renewal no more than 6 months and no less than 4 months before it ends.",
+        "citation": "28 Pa. Code §§ 1171a.22(e), 1171a.25",
+        "source_ids": [
+          "pa-1171a-22",
+          "pa-1171a-25"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: when the Department sends a test sample, report the results within 7 days of the day it was collected, or sooner if asked.",
+        "citation": "28 Pa. Code § 1171a.34(b)",
+        "source_ids": [
+          "pa-1171a-34"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Grower/processors: name the growing and processing areas that need backup power in the plan of operation. That power also lasts at least 48 hours.",
+        "citation": "28 Pa. Code § 1151a.26(a)(1)(viii)",
+        "source_ids": [
+          "pa-1151a-26-justia"
         ]
       }
     ]

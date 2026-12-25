@@ -2,8 +2,8 @@
   "state": "NV",
   "name": "Nevada",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Nevada Cannabis Compliance Board (CCB) licenses cultivation, production, retail, distribution, testing and consumption lounge businesses under NRS chapters 678A-678D and its regulations, now codified in NAC chapters 678A-678D. Retail licenses are capped by county population, there is no small or craft grow license, and cannabis is taxed twice: 15% at the first wholesale sale and 10% at retail. A 2026 CCB subcommittee report found flower prices fell about half between 2019 and 2025 while cultivation output more than doubled.",
+  "as_of": "2026-12-25",
+  "summary": "The Nevada Cannabis Compliance Board (CCB) licenses cultivation, production, retail, distribution, testing and consumption lounge businesses under NRS chapters 678A-678D and NAC chapters 678A-678D. Two large rule packages, R152-24 and R103-26, were filed on December 16, 2026. They raised delivery limits, lowered the top fine to $20,000 per violation, added a second ID check and changed security, packaging and waste rules. Retail licenses are capped by county population, there is no small or craft grow license, and cannabis is taxed at 15% wholesale and 10% retail.",
   "regulator": {
     "name": "Nevada Cannabis Compliance Board (CCB)",
     "url": "https://ccb.nv.gov/",
@@ -51,7 +51,7 @@
       "id": "adult-use-distributor",
       "name": "Adult-use cannabis distributor",
       "category": "distribution",
-      "plain": "Transport cannabis between licensed establishments.",
+      "plain": "Transport cannabis between licensed establishments. Loads going to a store need this license, with narrow medical and lab exceptions.",
       "annual_fee": "Up to $15,000 initial, $5,000 renewal (statutory maximums)",
       "application_fee": "$5,000",
       "source_ids": [
@@ -73,9 +73,20 @@
       "id": "consumption-lounge",
       "name": "Cannabis consumption lounge (retail or independent)",
       "category": "retail",
-      "plain": "A place where adults may use cannabis on site. Independent lounges are capped at 20, and at least 10 of the first 20 go to social equity applicants.",
+      "plain": "A place where adults may use cannabis on site. A retail lounge must be attached or next to its store. Independent lounges are capped at 20, and at least 10 of the first 20 go to social equity applicants.",
       "annual_fee": "Up to $10,000 initial, $10,000 renewal (statutory maximums)",
       "application_fee": "$100,000 (retail lounge) or $10,000 (independent lounge)",
+      "source_ids": [
+        "nv-nrs-678b"
+      ]
+    },
+    {
+      "id": "medical-establishment",
+      "name": "Medical cannabis establishment (dispensary, cultivation, production or lab)",
+      "category": "retail",
+      "plain": "Serve registered patients. The fees shown are for a dispensary. Medical cultivation and production licenses are up to $3,000 to start and $1,000 to renew, and medical labs up to $5,000 and $3,000.",
+      "annual_fee": "Up to $30,000 initial, $5,000 renewal (statutory maximums)",
+      "application_fee": "$5,000 one-time, nonrefundable",
       "source_ids": [
         "nv-nrs-678b"
       ]
@@ -84,8 +95,8 @@
       "id": "agent-card",
       "name": "Cannabis establishment agent registration card",
       "category": "all",
-      "plain": "Required for every owner, officer and worker; must be carried while working or transporting.",
-      "annual_fee": "$150 (renewal $150)",
+      "plain": "Required for every owner, officer and worker, lasts 2 years, and must be carried while working or transporting. Owners of 5 percent or more need an executive card.",
+      "annual_fee": "Up to $150, paid every 2 years",
       "application_fee": null,
       "source_ids": [
         "nv-nrs-678b",
@@ -100,13 +111,22 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Nevada caps retail stores by county population and charges a $5,000 application fee on most licenses. One person may not hold more than one license or 10% of licenses allocated in a county of 100,000 or more, whichever is greater.",
+      "plain": "Nevada caps retail stores by county population. State law sets the most the Board may charge: $5,000 to apply for most licenses, then a separate fee for the license and for each yearly renewal. A new license stays conditional until the local license and the Board's inspection are done.",
       "qa": [
         {
           "q": "Is there a cap on retail stores?",
           "a": "yes",
-          "detail": "80 in a county of 700,000+, 20 in counties of 100,000-699,999, 4 in counties of 55,000-99,999 and 2 in smaller counties.",
+          "detail": "80 in a county of 700,000 or more, 20 in counties of 100,000 to 699,999, 4 in counties of 55,000 to 99,999 and 2 in smaller counties.",
           "citation": "NRS 678B.260(1)",
+          "source_ids": [
+            "nv-nrs-678b"
+          ]
+        },
+        {
+          "q": "Can I apply at any time of year?",
+          "a": "no",
+          "detail": "The Board takes applications only in open windows, which may total no more than 10 business days in a calendar year unless a rule sets a longer time.",
+          "citation": "NRS 678B.300",
           "source_ids": [
             "nv-nrs-678b"
           ]
@@ -114,17 +134,8 @@
         {
           "q": "Is there a small or craft grow license?",
           "a": "no",
-          "detail": "The fee statute lists one adult-use cultivation facility license with no size tiers.",
-          "citation": "NRS 678B.390",
-          "source_ids": [
-            "nv-nrs-678b"
-          ]
-        },
-        {
-          "q": "Can I sell my license?",
-          "a": "depends",
-          "detail": "Licenses are nontransferable unless CCB regulations allow it; independent lounge licenses cannot transfer until 2 years after opening.",
-          "citation": "NRS 678B.380",
+          "detail": "The fee law lists one adult-use cultivation facility license with no size tiers.",
+          "citation": "NRS 678B.390(1)",
           "source_ids": [
             "nv-nrs-678b"
           ]
@@ -132,15 +143,58 @@
         {
           "q": "Is the application fee refundable?",
           "a": "no",
-          "detail": "$5,000, one-time and nonrefundable for most licenses ($100,000 for a retail consumption lounge).",
+          "detail": "It is one time and nonrefundable: $5,000 for most licenses, $10,000 for an independent lounge and $100,000 for a retail lounge, plus background check costs.",
           "citation": "NRS 678B.390(3)",
+          "source_ids": [
+            "nv-nrs-678b"
+          ]
+        },
+        {
+          "q": "Can social equity applicants pay less for a lounge?",
+          "a": "yes",
+          "detail": "The Board may cut certain lounge license and application fees by up to 75 percent for social equity applicants.",
+          "citation": "NRS 678B.390(2)",
+          "source_ids": [
+            "nv-nrs-678b"
+          ]
+        },
+        {
+          "q": "Does the Board bill me for its time?",
+          "a": "yes",
+          "detail": "The Board charges by the hour, plus travel, for inspections, audits and many investigations. You can dispute the bill.",
+          "citation": "NAC 678B.283 (formerly NCCR 6.025), as amended by R152-24, Sec. 48",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I open as soon as the Board gives me a license?",
+          "a": "depends",
+          "detail": "A new license is conditional until you meet local rules, hold the local business license and pass the Board's inspection. Final inspection is due within 12 months unless the Board extends it.",
+          "citation": "NRS 678B.320; NAC 678B.107(1)",
+          "source_ids": [
+            "nv-nrs-678b",
+            "nv-nac-678b"
+          ]
+        },
+        {
+          "q": "Can one person hold a store license and an independent lounge license?",
+          "a": "no",
+          "detail": "The Board may not issue one person both. A store owner may hold a retail lounge license for a lounge attached or next to the store.",
+          "citation": "NRS 678B.322, 678B.325",
           "source_ids": [
             "nv-nrs-678b"
           ]
         }
       ],
       "source_ids": [
-        "nv-nrs-678b"
+        "nv-nrs-678b",
+        "nv-nccr-reg-6",
+        "nv-lcb-r152-24ap",
+        "nv-ccb-nccr-nac-index",
+        "nv-nac-678b"
       ]
     },
     {
@@ -149,10 +203,10 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Local governments may zone cannabis businesses or ban adult-use establishments outright. A state license stays conditional until local business licensing is done.",
+      "plain": "Local governments may zone cannabis businesses or ban adult-use establishments outright. They can also set stricter ad rules.",
       "qa": [
         {
-          "q": "Can my county ban cannabis stores?",
+          "q": "Can my city or county ban cannabis stores?",
           "a": "yes",
           "detail": "State law does not stop a local government from adopting measures, including one that prohibits adult-use cannabis establishments.",
           "citation": "NRS 678D.510(1)(d)",
@@ -163,17 +217,35 @@
         {
           "q": "Do I need a local business license too?",
           "a": "yes",
-          "detail": "A state license is conditional until local business licensing is complete where the locality issues business licenses.",
-          "citation": "NRS 678B.320(1)",
+          "detail": "Where the city or county issues business licenses, the state license stays conditional until you have one.",
+          "citation": "NRS 678B.320",
           "source_ids": [
             "nv-nrs-678b"
           ]
         },
         {
-          "q": "Can local ad rules be stricter?",
+          "q": "Can local ad rules be stricter than the state's?",
           "a": "yes",
-          "detail": "Local governments may adopt more restrictive advertising rules.",
-          "citation": "NRS 678B.520",
+          "detail": "Local governments may adopt tighter rules on signs, handouts, displays and ad content.",
+          "citation": "NRS 678B.520(13)",
+          "source_ids": [
+            "nv-nrs-678b-520"
+          ]
+        },
+        {
+          "q": "Can I open near a school?",
+          "a": "no",
+          "detail": "A proposed site may not be within 1,000 feet of a school or 300 feet of a community facility that was already there. In counties of 100,000 or more it also may not be within 1,500 feet of a casino with a nonrestricted gaming license.",
+          "citation": "NRS 678B.250(3)",
+          "source_ids": [
+            "nv-nrs-678b"
+          ]
+        },
+        {
+          "q": "Do I need local approval to move to a new address in the same city or county?",
+          "a": "yes",
+          "detail": "The local government approves the move at a public hearing, with written notice at least 7 working days before.",
+          "citation": "NRS 678B.500(2)",
           "source_ids": [
             "nv-nrs-678b"
           ]
@@ -181,7 +253,8 @@
       ],
       "source_ids": [
         "nv-nrs-678d",
-        "nv-nrs-678b"
+        "nv-nrs-678b",
+        "nv-nrs-678b-520"
       ]
     },
     {
@@ -190,142 +263,561 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Licensees use the seed-to-sale tracking system run by the CCB's contractor and pay its fees. Inventory is recorded daily and counted physically every quarter.",
+      "plain": "Every licensee uses the seed-to-sale system run by the Board's contractor, now Metrc, and pays its fees. The system must follow cannabis from raw input to final sale.",
       "qa": [
         {
-          "q": "Do I pay for the tracking system?",
+          "q": "Do I have to use Metrc?",
           "a": "yes",
-          "detail": "You pay any fees the board's contractor charges for using the system.",
-          "citation": "NAC 678B.217",
+          "detail": "You must use the system run by the contractor the Board picks. The Board's 2026 guidance names Metrc as the current one.",
+          "citation": "NAC 678B.217 (formerly NCCR 6.082)",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-6"
+            "nv-nccr-reg-6",
+            "nv-ccb-split-payment",
+            "nv-ccb-nccr-nac-index"
           ]
         },
         {
-          "q": "How often do I count inventory?",
+          "q": "Do I pay for the tracking system?",
           "a": "yes",
-          "detail": "Daily inventory records, plus a quarterly physical count by people independent of the manufacturing process, reconciled to your records.",
-          "citation": "NAC 678B.214",
+          "detail": "You pay the contractor's fees, including user and API fees.",
+          "citation": "NAC 678B.217 (formerly NCCR 6.082(3))",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-lcb-r103-26a"
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do I have to tag every plant?",
+          "a": "depends",
+          "detail": "Every mature plant and every package needs a tag. Immature plants may be tagged as a batch of no more than 150.",
+          "citation": "NAC 678B.217, as amended by R152-24, Sec. 51",
+          "source_ids": [
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can the Board quarantine untagged cannabis?",
+          "a": "yes",
+          "detail": "The Board may quarantine cannabis that is not tagged or does not follow the tagging rule.",
+          "citation": "NAC 678B.217, as amended by R152-24, Sec. 51",
+          "source_ids": [
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index"
           ]
         },
         {
           "q": "Must delivery manifests come from the tracking system?",
           "a": "yes",
-          "detail": "Delivery manifests are generated from the seed-to-sale system in a board-approved format.",
-          "citation": "NAC 678B.324",
+          "detail": "The manifest is made in the seed-to-sale system in a format the Board approves. Enter the delivery before it leaves and do not change it afterward.",
+          "citation": "NAC 678B.324 (formerly NCCR 7.045)",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-7"
+            "nv-nccr-reg-7",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I pay part of a product's price to an out-of-state brand?",
+          "a": "no",
+          "detail": "The Board's June 23, 2026 bulletin bars split payments. The whole price goes to the licensed seller on one invoice and is recorded in Metrc. The brand gets paid by the licensed producer from the producer's own revenue.",
+          "citation": "CCB Split Payment Guidance (June 23, 2026); NAC 678B.214(2), 678B.217",
+          "source_ids": [
+            "nv-ccb-split-payment"
           ]
         }
       ],
       "source_ids": [
         "nv-nccr-reg-6",
-        "nv-nac-678b"
+        "nv-ccb-split-payment",
+        "nv-ccb-nccr-nac-index",
+        "nv-lcb-r152-24ap",
+        "nv-nccr-reg-7"
       ]
     },
     {
       "id": "security",
-      "title": "Alarms and cameras",
+      "title": "Alarms, cameras and entrances",
       "applies_to": [
         "all"
       ],
-      "plain": "Cameras record 24 hours a day and footage is kept 30 days. Cameras at entrances, exits, vaults and registers record at 1920 x 1080; other areas at 720 x 480 or better. Alarms must alert law enforcement right away.",
+      "plain": "Cameras record 24 hours a day and footage is kept 30 days. Every entrance must be secured, and you need a written security procedure. Broken alarms and cameras are reported within 24 hours and fixed within 72.",
       "qa": [
         {
-          "q": "How long do I keep footage?",
+          "q": "Do I need to keep camera footage at least 30 days?",
           "a": "yes",
-          "detail": "At least 30 calendar days, on site, off site or through an on-demand service.",
-          "citation": "NAC 678B.220",
+          "detail": "At least 30 calendar days. You must also be able to copy at least 7 days of video from 7 cameras onto portable drives.",
+          "citation": "NAC 678B.220 (formerly NCCR 6.085(1)(c)(3)(VI))",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-lcb-r103-26a",
-            "nv-nccr-reg-6"
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
           ]
         },
         {
           "q": "Is there a camera quality rule?",
           "a": "yes",
-          "detail": "1920 x 1080 at 15 frames per second at entrances, exits, vaults and point of sale; 720 x 480 at 15 fps elsewhere in limited access areas.",
-          "citation": "NAC 678B.220",
+          "detail": "1920 x 1080 at entrances, exits, vaults and point of sale. 720 x 480 or better in other limited access areas. Both at 15 frames per second or more.",
+          "citation": "NAC 678B.220 (formerly NCCR 6.085(1)(c)(3))",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-lcb-r103-26a",
-            "nv-nccr-reg-6"
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I have more than one entrance?",
+          "a": "yes",
+          "detail": "The old rule called for one single secure entrance. Since December 16, 2026 the rule is that all entrances are secured.",
+          "citation": "NRS 678B.510(2); NAC 678B.220(1)(a), as amended by R103-26, Sec. 21",
+          "source_ids": [
+            "nv-nrs-678b",
+            "nv-lcb-r103-26ap"
           ]
         },
         {
           "q": "Must I report a broken alarm or camera?",
           "a": "yes",
-          "detail": "Notify the board and law enforcement within 24 hours and make a reasonable effort to repair within 72 hours. Keep the malfunction log 1 year.",
-          "citation": "NAC 678B.220",
+          "detail": "Notify the Board and local police within 24 hours with a correction plan, and repair it within 72 hours. Put other coverage in place right away and keep the repair log 1 year after the last entry.",
+          "citation": "NAC 678B.220 (formerly NCCR 6.085(3)-(5))",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-lcb-r103-26a",
-            "nv-nccr-reg-6"
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
           ]
         },
         {
-          "q": "Do outdoor grows need 24-hour monitoring?",
+          "q": "Do I need a written security procedure?",
           "a": "yes",
-          "detail": "Outdoor cultivation needs alarms and cameras monitored 24 hours a day.",
-          "citation": "NAC 678B.220",
+          "detail": "A written security standard operating procedure is now part of the rule.",
+          "citation": "NAC 678B.220(1), as amended by R103-26, Sec. 21",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-lcb-r103-26a",
-            "nv-nccr-reg-6"
+            "nv-lcb-r103-26ap"
+          ]
+        },
+        {
+          "q": "Do I need a security manager?",
+          "a": "yes",
+          "detail": "That person audits security every 6 months, trains staff before they start and once a year, and checks outside security companies before hiring them.",
+          "citation": "NAC 678B.220 (formerly NCCR 6.085(6))",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can police watch my cameras live?",
+          "a": "yes",
+          "detail": "The video system must let law enforcement view it remotely in real time on request. The Board and its agents need remote access too.",
+          "citation": "NRS 678B.510(6); NAC 678B.220",
+          "source_ids": [
+            "nv-nrs-678b",
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do outdoor grows need two fences?",
+          "a": "yes",
+          "detail": "A wall or chain-link fence at least 8 feet high, and a second one 10 to 20 feet inside it. Police must be able to respond within 15 minutes unless the agency accepts another time.",
+          "citation": "NAC 678B.220 (formerly NCCR 6.085(1)(c)(5), (8))",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do visitors need a badge and an escort?",
+          "a": "yes",
+          "detail": "Anyone not on the allowed list for your license type gets a badge, stays with an agent, and may not handle cannabis or money. Log the name, date, time and purpose.",
+          "citation": "NAC 678B.205 (formerly NCCR 6.070)",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
           ]
         }
       ],
       "source_ids": [
-        "nv-nccr-reg-6"
+        "nv-nccr-reg-6",
+        "nv-ccb-nccr-nac-index",
+        "nv-nrs-678b",
+        "nv-lcb-r103-26ap"
       ]
     },
     {
       "id": "inventory-records",
-      "title": "Records",
+      "title": "Inventory and records",
       "applies_to": [
         "all"
       ],
-      "plain": "Keep inventory and acquisition records, and other required documents, for 5 years. Keep written policies on site and show them to the board on request.",
+      "plain": "Record inventory every day and count it by hand every quarter. Keep inventory records and loss reports for 5 years. Keep your written policies on site for the Board.",
       "qa": [
         {
-          "q": "How long do I keep records?",
+          "q": "Do I have to keep records for 5 years?",
           "a": "yes",
-          "detail": "At least 5 years.",
-          "citation": "NAC 678B.214; 678B.259",
+          "detail": "Inventory, loss and theft records are kept at least 5 years from the date on the document. Some logs have shorter times.",
+          "citation": "NAC 678B.214(11)(a), 678B.259 (formerly NCCR 6.080(10), 6.130)",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-lcb-r103-26a",
-            "nv-nccr-reg-6"
+            "nv-lcb-r103-26ap",
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
           ]
         },
         {
-          "q": "Must waste disposal be documented?",
+          "q": "Do I have to do a physical count every quarter?",
           "a": "yes",
-          "detail": "Record the reason, date, method, the agent responsible and confirmation it was made unusable.",
-          "citation": "NAC 678B.211; 678B.214",
+          "detail": "People who do not work in manufacturing do the count and match it to your running records. Testing labs count their samples every quarter too.",
+          "citation": "NAC 678B.214(8)(c), (12)(b), as amended by R103-26, Sec. 20",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-lcb-r103-26a",
-            "nv-nccr-reg-6"
+            "nv-lcb-r103-26ap"
+          ]
+        },
+        {
+          "q": "Do I report a loss or theft within 24 hours?",
+          "a": "yes",
+          "detail": "Report it to police and to the Board within 24 hours of discovery.",
+          "citation": "NAC 678B.259 (formerly NCCR 6.130)",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do I report an inventory drop I cannot explain?",
+          "a": "yes",
+          "detail": "Tell the Board within 24 hours of finding it, investigate, take corrective action, and send the results within 24 hours after you finish.",
+          "citation": "NAC 678B.214(9), as amended by R103-26, Sec. 20",
+          "source_ids": [
+            "nv-lcb-r103-26ap"
+          ]
+        },
+        {
+          "q": "Can I be fined for a small inventory variance?",
+          "a": "yes",
+          "detail": "An undocumented variance above 0.25 percent and up to 2 percent is a Category VI violation, which starts with a warning. Above 10 percent is Category II, with up to $20,000, suspension or revocation the first time.",
+          "citation": "NCCR 4.035 and 4.060, as amended by R152-24, Secs. 25, 29",
+          "source_ids": [
+            "nv-lcb-r152-24ap"
+          ]
+        },
+        {
+          "q": "Must my written policies stay at the site?",
+          "a": "yes",
+          "detail": "Keep copies of the policies on jobs, business records, inventory, customer education and training at the establishment, and give them to the Board on request.",
+          "citation": "NAC 678B.211(2), as amended by R103-26, Sec. 19",
+          "source_ids": [
+            "nv-lcb-r103-26ap"
+          ]
+        },
+        {
+          "q": "Do I send the Board a quarterly report?",
+          "a": "yes",
+          "detail": "Cultivation, production and sales facilities file it by the 30th of January, April, July and October, even with no activity.",
+          "citation": "NAC 678B.262 (formerly NCCR 6.135)",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
           ]
         }
       ],
       "source_ids": [
+        "nv-lcb-r103-26ap",
+        "nv-nccr-reg-6",
+        "nv-ccb-nccr-nac-index",
+        "nv-lcb-r152-24ap"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Lab testing",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "testing",
+        "retail"
+      ],
+      "plain": "Nothing is sold, combined or moved until all required tests are done. The lab collects the sample. A failed lot is destroyed unless the Board agent approves a retest or a fix.",
+      "qa": [
+        {
+          "q": "Can I sell a lot before test results come back?",
+          "a": "no",
+          "detail": "No lot may be sold or transferred until all required testing is done. Since December 16, 2026 you may not combine lots before then either.",
+          "citation": "NAC 678B.235 (formerly NCCR 6.100), as amended by R103-26, Sec. 23",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-lcb-r103-26ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I pick my own sample for the lab?",
+          "a": "no",
+          "detail": "The lab selects and collects the sample, then seals and tags it.",
+          "citation": "NAC 678B.566 (formerly NCCR 11.070)",
+          "source_ids": [
+            "nv-nccr-reg-11",
+            "nv-lcb-r104-26p",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I use two labs on the same lot?",
+          "a": "no",
+          "detail": "One lab per lot or production run, unless the Board agent approves another.",
+          "citation": "NAC 678B.566 (formerly NCCR 11.070)",
+          "source_ids": [
+            "nv-nccr-reg-11",
+            "nv-lcb-r104-26p",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I ask for a retest after a failure?",
+          "a": "yes",
+          "detail": "Ask the Board agent in writing on the Board's form, and pay for it. The Board agent picks the lab. The limit is 50 requests in a calendar year before you need special permission. A lot that was remediated after sampling does not qualify.",
+          "citation": "NAC 678B.569 (formerly NCCR 11.075)",
+          "source_ids": [
+            "nv-nccr-reg-11",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I treat a lot that failed for mold or solvents?",
+          "a": "depends",
+          "detail": "Only if the Board agent approves the process first. The lot must then pass every required test. You document any treatment after harvest and disclose it in writing with the lot.",
+          "citation": "NAC 678B.569 (formerly NCCR 11.075), as amended by R152-24, Secs. 73, 75",
+          "source_ids": [
+            "nv-nccr-reg-11",
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Must customers be able to see test results?",
+          "a": "yes",
+          "detail": "Stores and lounges give the certificate of analysis to a customer right away on request, and post a notice that treatment, test and soil amendment information is available.",
+          "citation": "NAC 678B.617 (formerly NCCR 12.050), as amended by R152-24, Secs. 75, 83",
+          "source_ids": [
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index",
+            "nv-nccr-reg-12"
+          ]
+        },
+        {
+          "q": "Does a lab need ISO 17025 accreditation?",
+          "a": "yes",
+          "detail": "Within 1 year after it is licensed. Reports from the accreditor go to the Board within 3 business days.",
+          "citation": "NRS 678B.290; NAC 678B.536, as amended by R152-24, Sec. 65",
+          "source_ids": [
+            "nv-nrs-678b",
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        }
+      ],
+      "source_ids": [
+        "nv-nccr-reg-6",
+        "nv-lcb-r103-26ap",
+        "nv-ccb-nccr-nac-index",
+        "nv-nccr-reg-11",
+        "nv-lcb-r104-26p",
+        "nv-lcb-r152-24ap",
+        "nv-nrs-678b",
+        "nv-nccr-reg-12"
+      ]
+    },
+    {
+      "id": "packaging-labeling",
+      "title": "Packages and labels",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Packages must be opaque and child resistant when sold. All cannabis packages, not only edibles, now need the two bold warnings. Edibles are capped at 10 mg THC a serving and 100 mg a package.",
+      "qa": [
+        {
+          "q": "Do I need Board approval for my packaging?",
+          "a": "yes",
+          "detail": "You may not use packaging until the Board agent approves it.",
+          "citation": "NAC 678B.590 (formerly NCCR 6.123)",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Does flower need \"THIS PRODUCT CONTAINS CANNABIS\" on the package?",
+          "a": "yes",
+          "detail": "The bold statements \"THIS PRODUCT CONTAINS CANNABIS\" and \"KEEP OUT OF REACH OF CHILDREN\" used to be a packaging rule for edibles. They now cover the other cannabis products too, unless the label already carries them.",
+          "citation": "NAC 678B.596 (formerly NCCR 12.015), as amended by R103-26, Sec. 32",
+          "source_ids": [
+            "nv-lcb-r103-26ap",
+            "nv-lcb-r103-26i",
+            "mjh-2026-12",
+            "nv-ccb-nccr-nac-index",
+            "nv-nccr-reg-12"
+          ]
+        },
+        {
+          "q": "Is there a THC limit for edibles?",
+          "a": "yes",
+          "detail": "10 mg THC per serving and 100 mg per package for adult use.",
+          "citation": "NRS 678D.420(1)-(2)",
+          "source_ids": [
+            "nv-nrs-678d"
+          ]
+        },
+        {
+          "q": "Can a package hold more than 1 ounce of flower?",
+          "a": "yes",
+          "detail": "State law allows up to 2.5 ounces of usable cannabis in one package. Concentrate packages may hold up to 3,500 mg THC, and infused pre-rolls up to 7 grams.",
+          "citation": "NRS 678D.420(2)",
+          "source_ids": [
+            "nv-nrs-678d"
+          ]
+        },
+        {
+          "q": "Must edibles carry the Nevada universal symbol?",
+          "a": "yes",
+          "detail": "Each serving is stamped or molded with the symbol, or wrapped with the symbol on the wrapper when stamping is not practical. Medical edibles now need it too.",
+          "citation": "NAC 678B.599 (formerly NCCR 12.020), as amended by R152-24, Sec. 78",
+          "source_ids": [
+            "nv-nccr-reg-12",
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can packaging use a cartoon or mascot?",
+          "a": "no",
+          "detail": "No cartoon characters, mascots, action figures, balloons or toys, and nothing modeled on children's brands. The one exception is a production facility's own logo.",
+          "citation": "NRS 678B.520(1); NAC 678B.596",
+          "source_ids": [
+            "nv-nrs-678b-520",
+            "nv-nccr-reg-12",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Is there a minimum label font?",
+          "a": "yes",
+          "detail": "At least 8 points and not italic on labels. The written warnings given at sale are at least 12 points.",
+          "citation": "NAC 678B.593, 678B.617 (formerly NCCR 12.010, 12.050)",
+          "source_ids": [
+            "nv-nccr-reg-12",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do I still have to label irradiated cannabis?",
+          "a": "no",
+          "detail": "The radiation statement and symbol rule was repealed. Growers and producers instead disclose microbial treatments in writing with each lot.",
+          "citation": "R152-24, Secs. 75, 89 (repeals NCCR 12.065)",
+          "source_ids": [
+            "nv-lcb-r152-24ap",
+            "nv-nccr-reg-12"
+          ]
+        }
+      ],
+      "source_ids": [
+        "nv-nccr-reg-6",
+        "nv-ccb-nccr-nac-index",
+        "nv-lcb-r103-26ap",
+        "nv-lcb-r103-26i",
+        "mjh-2026-12",
+        "nv-nrs-678d",
+        "nv-nccr-reg-12",
+        "nv-lcb-r152-24ap",
+        "nv-nrs-678b-520"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Ads and signs",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Ads may not appeal to anyone under 21, make health claims, or run where 30 percent or more of the audience is likely under 21. Every ad carries two warnings plus your name and Board ID number.",
+      "qa": [
+        {
+          "q": "Can I put a billboard near a school?",
+          "a": "no",
+          "detail": "No ads within 1,000 feet of a school, playground, public park or library.",
+          "citation": "NRS 678B.520(11)(c)",
+          "source_ids": [
+            "nv-nrs-678b-520"
+          ]
+        },
+        {
+          "q": "Must every ad carry warnings?",
+          "a": "yes",
+          "detail": "\"Keep out of reach of children\" and \"For use only by adults 21 years of age and older\", easy to see and read, plus your name and license or Board ID number. A sign with only your business name or logo does not need the warnings.",
+          "citation": "NRS 678B.520(11)(e)-(f); NAC 678B.247, 678B.253, as amended by R103-26, Secs. 24-25",
+          "source_ids": [
+            "nv-nrs-678b-520",
+            "nv-lcb-r103-26ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I advertise free cannabis?",
+          "a": "no",
+          "detail": "You may not advertise or offer cannabis as \"free\" or \"donated\" unless the customer buys something in the same transaction.",
+          "citation": "NRS 678B.520(11)(d); NAC 678B.247, as amended by R103-26, Sec. 24",
+          "source_ids": [
+            "nv-nrs-678b-520",
+            "nv-lcb-r103-26ap"
+          ]
+        },
+        {
+          "q": "Do I have to keep audience-age records?",
+          "a": "yes",
+          "detail": "Keep the documents that show how you estimated the audience's age for at least 5 years.",
+          "citation": "NRS 678B.520(14)",
+          "source_ids": [
+            "nv-nrs-678b-520"
+          ]
+        },
+        {
+          "q": "Can I sponsor a concert?",
+          "a": "depends",
+          "detail": "Not if 30 percent or more of the people there are likely under 21. Ads are barred at sports events that let in people under 21.",
+          "citation": "NRS 678B.520(11)(c)",
+          "source_ids": [
+            "nv-nrs-678b-520"
+          ]
+        },
+        {
+          "q": "Does the Board have to approve my ads first?",
+          "a": "no",
+          "detail": "The Board's guidance lets you send an ad in for a voluntary review. It does not make you do it.",
+          "citation": "CCB Advertising Guidance (January 2023)",
+          "source_ids": [
+            "nv-ccb-ad-guidance"
+          ]
+        },
+        {
+          "q": "Can I say cannabis treats a condition?",
+          "a": "no",
+          "detail": "No health claims, including healing, curing, treating or lowering risk. Lab results may be promoted only on the product label.",
+          "citation": "NAC 678B.250 (formerly NCCR 6.020)",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do ad violations carry their own fines?",
+          "a": "yes",
+          "detail": "Within 2 years: up to $1,250 for the first, $2,500 for the second, $5,000 for the third and $10,000 for the fourth.",
+          "citation": "NRS 678B.520(16)",
+          "source_ids": [
+            "nv-nrs-678b-520"
+          ]
+        }
+      ],
+      "source_ids": [
+        "nv-nrs-678b-520",
+        "nv-lcb-r103-26ap",
+        "nv-ccb-nccr-nac-index",
+        "nv-ccb-ad-guidance",
         "nv-nccr-reg-6"
       ]
     },
@@ -335,21 +827,146 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Cannabis must be made unusable before disposal, and each disposal is documented.",
+      "plain": "Tell the Board through the tracking system first, then make the cannabis unusable and dispose of it. Every disposal is documented.",
       "qa": [
         {
           "q": "Must waste be made unusable?",
           "a": "yes",
-          "detail": "Disposal records must confirm the cannabis was rendered unusable. Waste is ground and mixed with other waste (food, yard waste or soil for organic disposal; paper, cardboard or plastic for landfill) so cannabis is under 50% of the mixture by volume, after notice to the Board in the seed-to-sale system.",
-          "citation": "NAC 678B.214; 678B.475",
+          "detail": "Grind it and mix it so cannabis is less than 50 percent of the mix by volume, unless the Board approves another way.",
+          "citation": "NAC 678B.475 (formerly NCCR 10.080)",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-10"
+            "nv-nccr-reg-10",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do I notify the Board before I destroy cannabis?",
+          "a": "yes",
+          "detail": "Notice goes through the seed-to-sale system before you make it unusable. Since December 16, 2026 large disposals need extra notice.",
+          "citation": "NAC 678B.475, as amended by R103-26, Sec. 30",
+          "source_ids": [
+            "nv-nccr-reg-10",
+            "nv-lcb-r103-26ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Must I document each disposal?",
+          "a": "yes",
+          "detail": "Record what it was, the reason, date, method, proof it was made unusable, and the card number of the agent responsible.",
+          "citation": "NAC 678B.214(7)(d) (formerly NCCR 6.080(7)(d)(9)); NAC 678B.475",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-lcb-r103-26ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I sell or give away compost made from cannabis waste?",
+          "a": "no",
+          "detail": "Composting needs approval from a Board agent, and the compost may not be used outside the licensed establishment.",
+          "citation": "NAC 678B.475 (formerly NCCR 10.080)",
+          "source_ids": [
+            "nv-nccr-reg-10",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can a store send waste back to the grower or producer?",
+          "a": "yes",
+          "detail": "Distributors and stores may return product to the cultivation or production facility to be made unusable.",
+          "citation": "NAC 678B.475 (formerly NCCR 10.080)",
+          "source_ids": [
+            "nv-nccr-reg-10",
+            "nv-ccb-nccr-nac-index"
           ]
         }
       ],
       "source_ids": [
+        "nv-nccr-reg-10",
+        "nv-ccb-nccr-nac-index",
+        "nv-lcb-r103-26ap",
+        "nv-nccr-reg-6"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Growing inputs, odor and water",
+      "applies_to": [
+        "cultivation"
+      ],
+      "plain": "Use only pesticides on the State Department of Agriculture's list, keep a private applicator, and give stores a soil amendment report with every lot.",
+      "qa": [
+        {
+          "q": "Can I use any pesticide sold for food crops?",
+          "a": "no",
+          "detail": "Only pesticides on the State Department of Agriculture's cannabis list. A lot fails if a pesticide that is not on the list is detected.",
+          "citation": "NAC 678B.563 (formerly NCCR 11.065), as amended by R152-24, Sec. 71; NRS 586.550",
+          "source_ids": [
+            "nv-nccr-reg-11",
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do I need a licensed pesticide applicator?",
+          "a": "yes",
+          "detail": "Keep at least one private applicator. The rule used to say certified applicator.",
+          "citation": "NAC 678B.472 (formerly NCCR 10.075), as amended by R152-24, Sec. 61",
+          "source_ids": [
+            "nv-nccr-reg-10",
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do I send a report with each lot to the store?",
+          "a": "yes",
+          "detail": "A soil amendment report listing the fertilizers, pesticides and other growing aids used, plus the lab's name and the certificate of analysis.",
+          "citation": "NAC 678B.350 (formerly NCCR 8.010), as amended by R152-24, Sec. 58",
+          "source_ids": [
+            "nv-nccr-reg-8",
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I grow outdoors?",
+          "a": "yes",
+          "detail": "First get a State Department of Agriculture verification that the site is isolated from other cannabis and hemp, send it to the Board, and get Board approval. Plants must be out of public view.",
+          "citation": "NAC 678B.353, 678B.356 (formerly NCCR 8.015, 8.020)",
+          "source_ids": [
+            "nv-nccr-reg-8",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can an indoor grow smell from outside?",
+          "a": "no",
+          "detail": "A facility that does not grow outdoors may not give off a strong odor that is clearly detectable from outside.",
+          "citation": "NAC 678B.353 (formerly NCCR 8.015)",
+          "source_ids": [
+            "nv-nccr-reg-8",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do I pay if my site pollutes?",
+          "a": "yes",
+          "detail": "The establishment pays the state or locality for all costs of cleaning up environmental damage it caused.",
+          "citation": "NAC 678B.256 (formerly NCCR 6.125)",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        }
+      ],
+      "source_ids": [
+        "nv-nccr-reg-11",
+        "nv-lcb-r152-24ap",
+        "nv-ccb-nccr-nac-index",
+        "nv-nccr-reg-10",
+        "nv-nccr-reg-8",
         "nv-nccr-reg-6"
       ]
     },
@@ -359,46 +976,79 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Every worker needs a CCB agent registration card ($150) and must carry it while working or transporting. Training on security, emergency response and cannabis law comes before the first shift.",
+      "plain": "Every worker needs a Board agent card, up to $150, and must carry it at work. Training on security, emergencies and cannabis law comes before the first shift. Workers must be 21 or older.",
       "qa": [
         {
           "q": "Must workers carry their agent card?",
           "a": "yes",
-          "detail": "A valid card or temporary authorization must be in the agent's immediate possession while working or transporting.",
-          "citation": "NAC 678B.223",
+          "detail": "A valid card or temporary authorization must be with them while working, transporting or delivering.",
+          "citation": "NAC 678B.223 (formerly NCCR 6.087(1))",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-6"
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I hire someone under 21?",
+          "a": "no",
+          "detail": "People under 21 and people with an excluded felony may not be agents.",
+          "citation": "NRS 678B.340(6)",
+          "source_ids": [
+            "nv-nrs-678b"
+          ]
+        },
+        {
+          "q": "Can a new hire start before the card arrives?",
+          "a": "yes",
+          "detail": "A complete application counts as temporary registration for up to 45 days.",
+          "citation": "NRS 678B.340(12)",
+          "source_ids": [
+            "nv-nrs-678b"
           ]
         },
         {
           "q": "Is training required before starting work?",
           "a": "yes",
-          "detail": "Training on security, emergency response and state and federal cannabis laws comes first. Security staff need 8 hours on site and 8 hours in class.",
-          "citation": "NAC 678B.208; 678B.220",
+          "detail": "Security and diversion, emergency response, and state and federal cannabis law, plus topics for your license type.",
+          "citation": "NAC 678B.208 (formerly NCCR 6.072)",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-6"
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Do I tell the Board when someone leaves?",
+          "a": "yes",
+          "detail": "Within 10 business days.",
+          "citation": "NRS 678B.340(5)",
+          "source_ids": [
+            "nv-nrs-678b"
           ]
         },
         {
           "q": "Can employees use cannabis on duty?",
           "a": "no",
-          "detail": "Employees are prohibited from consuming cannabis while on duty.",
-          "citation": "NAC 678B.220",
+          "detail": "Employees may not use cannabis on duty, and you need steps to keep impaired staff from working.",
+          "citation": "NAC 678B.220 (formerly NCCR 6.085(14))",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-6"
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can one card cover jobs at two companies?",
+          "a": "yes",
+          "detail": "A card lets the person work at any Nevada establishment in that card's category. Independent contractor cards work at any establishment.",
+          "citation": "NRS 678B.340(10)-(11)",
+          "source_ids": [
+            "nv-nrs-678b"
           ]
         },
         {
           "q": "Do small investors need an agent card?",
           "a": "no",
-          "detail": "Holders of less than 5% do not need an agent card; 5% or more requires an executive card first.",
-          "citation": "NRS 678B.340(13); 678B.350(1)",
+          "detail": "Not below 5 percent. An owner of 5 percent or more needs an executive card first.",
+          "citation": "NRS 678B.340(13), 678B.350(1)",
           "source_ids": [
             "nv-nrs-678b"
           ]
@@ -406,108 +1056,266 @@
       ],
       "source_ids": [
         "nv-nccr-reg-6",
+        "nv-ccb-nccr-nac-index",
         "nv-nrs-678b"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Purchase limits and ID",
+      "title": "Store sales, limits and ID",
       "applies_to": [
         "retail"
       ],
-      "plain": "Adults 21 and older may possess up to 2.5 ounces of usable cannabis and one-quarter ounce of concentrate. Stores scan a government photo ID before each sale.",
+      "plain": "Staff check ID by eye at the door and at the register, and a scanner confirms it. One sale tops out at 2.5 ounces of flower or a quarter ounce of concentrate.",
       "qa": [
         {
-          "q": "What is the adult possession limit?",
+          "q": "Do I check ID twice?",
           "a": "yes",
-          "detail": "2.5 ounces of usable cannabis and one-fourth ounce of concentrated cannabis at one time.",
-          "citation": "NRS 678D.200(3)(d)",
+          "detail": "A person checks the photo ID at the entrance and again at the point of sale. A Board-approved scanner must be used at one of the two.",
+          "citation": "NRS 678B.545; NAC 678B.303, as amended by R103-26, Sec. 26",
           "source_ids": [
-            "nv-nrs-678d"
+            "nv-nrs-678b-545",
+            "nv-lcb-r103-26ap",
+            "mjh-2026-12",
+            "nv-ccb-nccr-nac-index"
           ]
         },
         {
-          "q": "Is there a package size limit?",
+          "q": "Can I sell 2.5 ounces of flower in one sale?",
           "a": "yes",
-          "detail": "A single package may hold no more than 2.5 ounces of usable cannabis, and concentrate packages are capped at 3,500 mg THC.",
-          "citation": "NRS 678D.420(2)",
+          "detail": "The per-sale limit now follows state law: 2.5 ounces of usable cannabis or one-quarter ounce of concentrate. The old store rule stopped at 1 ounce.",
+          "citation": "NRS 678D.200(3)(d); NAC 678B.309, as amended by R152-24, Sec. 54",
           "source_ids": [
-            "nv-nrs-678d"
+            "nv-nrs-678d",
+            "nv-lcb-r152-24ap",
+            "mjh-2026-09",
+            "nv-ccb-nccr-nac-index"
           ]
         },
         {
-          "q": "Must I scan IDs?",
+          "q": "Can a customer order curbside after they park?",
           "a": "yes",
-          "detail": "Agents verify age by scanning a government photo ID with a board-approved scanner and refuse the sale without valid ID showing 21+.",
-          "citation": "NAC 678B.303; 678B.306",
+          "detail": "Orders no longer have to be placed ahead. You need Board approval and written curbside procedures, and customers stay in the vehicle.",
+          "citation": "NAC 678B.318 (formerly NCCR 7.060), as amended by R103-26, Sec. 28",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-7"
+            "nv-nccr-reg-7",
+            "nv-lcb-r103-26ap",
+            "mjh-2026-12",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I sell snacks, drinks or vapes with nicotine?",
+          "a": "no",
+          "detail": "No food, drinks or personal care items without cannabis, and nothing with nicotine. Alcohol that needs a license under NRS chapter 369 is out too.",
+          "citation": "NAC 678B.312 (formerly NCCR 7.030)",
+          "source_ids": [
+            "nv-nccr-reg-7",
+            "nv-lcb-r103-26i",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I use a vending machine?",
+          "a": "no",
+          "detail": "Cannabis may not be sold or dispensed from a vending machine.",
+          "citation": "NRS 678B.510(7); NAC 678B.241 (formerly NCCR 6.110)",
+          "source_ids": [
+            "nv-nrs-678b",
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Must a store offer lockable containers?",
+          "a": "yes",
+          "detail": "Offer containers for sale that lock and are made to keep children out.",
+          "citation": "NRS 678B.520(5); NAC 678B.312",
+          "source_ids": [
+            "nv-nrs-678b-520",
+            "nv-nccr-reg-7",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can customers handle the product before buying?",
+          "a": "no",
+          "detail": "Product stays behind a counter or barrier. Smelling jars are allowed with 3.5 grams or less under a mesh screen, never left unattended and never sold.",
+          "citation": "NAC 678B.315, 678B.350 (formerly NCCR 7.035, 8.010)",
+          "source_ids": [
+            "nv-nccr-reg-7",
+            "nv-nccr-reg-8",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can a medical patient buy more THC than other adults?",
+          "a": "yes",
+          "detail": "A registry cardholder may have up to 10,000 mg THC in concentrates or in edibles, and 2.5 ounces of usable cannabis.",
+          "citation": "NAC 678B.003(2)",
+          "source_ids": [
+            "nv-nac-678b"
+          ]
+        },
+        {
+          "q": "Can people use cannabis in the store?",
+          "a": "no",
+          "detail": "Only a licensed lounge may allow use on site.",
+          "citation": "NRS 678B.510(4)",
+          "source_ids": [
+            "nv-nrs-678b"
+          ]
+        },
+        {
+          "q": "Can a lounge customer take leftovers home?",
+          "a": "no",
+          "detail": "Nothing leaves the lounge. Product that was sold but not used is destroyed as cannabis waste.",
+          "citation": "NAC 678D.370(1)-(2)",
+          "source_ids": [
+            "nv-nac-678d"
+          ]
+        },
+        {
+          "q": "Can a lounge serve alcohol?",
+          "a": "no",
+          "detail": "Alcohol, tobacco and nicotine may not be used or sold in the lounge.",
+          "citation": "NAC 678D.250",
+          "source_ids": [
+            "nv-nac-678d"
+          ]
+        },
+        {
+          "q": "Does a lounge need its own written plans?",
+          "a": "yes",
+          "detail": "Health policy, overconsumption, sexual assault, impaired driving, and ventilation and odor. A retail lounge also needs a Board-approved plan for product bought at the store.",
+          "citation": "NAC 678D.310(2), 678D.320, 678D.330, 678D.370(3)",
+          "source_ids": [
+            "nv-nac-678d"
           ]
         }
       ],
       "source_ids": [
+        "nv-lcb-r103-26ap",
+        "mjh-2026-12",
+        "nv-ccb-nccr-nac-index",
         "nv-nrs-678d",
-        "nv-nccr-reg-7"
+        "nv-lcb-r152-24ap",
+        "mjh-2026-09",
+        "nv-nccr-reg-7",
+        "nv-lcb-r103-26i",
+        "nv-nrs-678b",
+        "nv-nccr-reg-6",
+        "nv-nrs-678b-520",
+        "nv-nccr-reg-8",
+        "nv-nac-678b",
+        "nv-nac-678d",
+        "nv-nrs-678b-545"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Delivery",
+      "title": "Delivery and transport",
       "applies_to": [
         "retail",
-        "delivery"
+        "delivery",
+        "distribution",
+        "cultivation",
+        "manufacturing",
+        "testing"
       ],
-      "plain": "Retail stores may deliver to consumers during store hours, inside Nevada, and not to places with a gaming license. Each trip carries at most 5 ounces, and vehicles need an alarm and locked, hidden storage.",
+      "plain": "Stores may deliver to adults inside Nevada during store hours. Trip and home limits went up in December 2026. Only a licensed distributor may move product to a store, with a few exceptions.",
       "qa": [
         {
-          "q": "Can a store deliver?",
+          "q": "Can a store deliver to homes?",
           "a": "yes",
-          "detail": "Yes, if the agent is registered and the board has confirmed the facility, and ID and age are checked at the door.",
-          "citation": "NAC 678B.321",
+          "detail": "By agents with a sales facility card, in a Board-approved vehicle, with ID scanned at the door.",
+          "citation": "NAC 678B.321 (formerly NCCR 7.040)",
           "source_ids": [
-            "nv-nac-678b",
+            "nv-nccr-reg-7",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can a driver carry more than 5 ounces?",
+          "a": "yes",
+          "detail": "The trip limit went from 5 ounces to 12.5 ounces, and the home limit from 1 ounce to 2.5 ounces a day.",
+          "citation": "NAC 678B.327 (formerly NCCR 7.050), as amended by R152-24, Sec. 57",
+          "source_ids": [
+            "nv-lcb-r152-24ap",
+            "mjh-2026-09",
             "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-7"
+            "nv-nccr-reg-7",
+            "igniteit-2026-09"
           ]
         },
         {
           "q": "Can I deliver to a casino hotel?",
           "a": "no",
-          "detail": "Deliveries may not go to locations that hold a gaming license.",
-          "citation": "NAC 678B.321; 678B.327",
+          "detail": "No delivery to any place that holds a gaming license.",
+          "citation": "NAC 678B.327 (formerly NCCR 7.050(3))",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-7"
-          ]
-        },
-        {
-          "q": "Is there a per-trip limit?",
-          "a": "yes",
-          "detail": "No more than 5 ounces per trip across all customers (10 ounces for medical-only trips).",
-          "citation": "NAC 678B.327",
-          "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-7"
+            "nv-nccr-reg-7",
+            "nv-ccb-nccr-nac-index"
           ]
         },
         {
           "q": "Can I deliver on a scooter?",
           "a": "no",
-          "detail": "Two-wheeled vehicles are not allowed. Vehicles need board approval, an audible alarm, no cannabis markings and a lockbox.",
-          "citation": "NAC 678B.330",
+          "detail": "Two-wheeled vehicles are not allowed. Vehicles need Board approval, an audible alarm, no cannabis markings, and a lockbox or locked cargo area.",
+          "citation": "NAC 678B.330 (formerly NCCR 7.055)",
           "source_ids": [
-            "nv-nac-678b",
-            "nv-ccb-nccr-nac-index",
-            "nv-nccr-reg-7"
+            "nv-nccr-reg-7",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can a delivery app take the order?",
+          "a": "depends",
+          "detail": "A store may not sell through an unlicensed third party. Any digital platform used for delivery must be approved by the Board.",
+          "citation": "NRS 678D.430(3); NAC 678B.321 (formerly NCCR 7.040(11))",
+          "source_ids": [
+            "nv-nrs-678d",
+            "nv-nccr-reg-7",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can a grower drive its own flower to a store?",
+          "a": "no",
+          "detail": "A cultivation facility may take product to another cultivation facility, a production facility or a lab. Loads to a store need a distributor license, with narrow medical and lab exceptions.",
+          "citation": "NAC 678D.010(2), 678D.070, 678D.080",
+          "source_ids": [
+            "nv-nac-678d"
+          ]
+        },
+        {
+          "q": "Must a distributor report a crash within 24 hours?",
+          "a": "yes",
+          "detail": "Report crashes and unplanned stops to the Board within 24 hours. Before December 16, 2026 the crash deadline was 2 hours.",
+          "citation": "NAC 678D.010(7), as amended by R152-24, Sec. 85",
+          "source_ids": [
+            "nv-nac-678d",
+            "nv-lcb-r152-24ap"
+          ]
+        },
+        {
+          "q": "Do I ever need two people in the truck?",
+          "a": "yes",
+          "detail": "When the load's insured wholesale value is over $75,000 and the trip is more than 100 miles.",
+          "citation": "NAC 678D.040(5)",
+          "source_ids": [
+            "nv-nac-678d"
           ]
         }
       ],
       "source_ids": [
-        "nv-nccr-reg-7"
+        "nv-nccr-reg-7",
+        "nv-ccb-nccr-nac-index",
+        "nv-lcb-r152-24ap",
+        "mjh-2026-09",
+        "nv-nrs-678d",
+        "nv-nac-678d",
+        "igniteit-2026-09"
       ]
     },
     {
@@ -517,38 +1325,142 @@
         "cultivation",
         "retail"
       ],
-      "plain": "Cultivators pay a 15% excise tax on the first wholesale sale, based on a state fair market value. Stores collect a 10% retail excise tax on adult-use sales; medical cardholders are exempt from the 10%. Returns are filed monthly.",
+      "plain": "Growers pay 15% on the first wholesale sale. Stores collect 10% at the register on adult-use sales, plus regular sales tax. Returns are filed every month.",
       "qa": [
         {
           "q": "Do growers pay a tax?",
           "a": "yes",
-          "detail": "15% excise on the first wholesale sale, owed by the cultivation facility; fair market value is updated quarterly.",
+          "detail": "15% on the first wholesale sale, owed by the cultivation facility.",
           "citation": "Nevada Department of Taxation, Cannabis Tax",
           "source_ids": [
             "nv-tax-cannabis"
           ]
         },
         {
-          "q": "What is the retail tax?",
-          "a": "yes",
-          "detail": "10% retail excise tax on adult-use sales.",
-          "citation": "Nevada Department of Taxation, Cannabis Tax",
+          "q": "Is the 15% always based on the state's fair market value?",
+          "a": "no",
+          "detail": "Fair market value applies to sales between affiliates. Sales to anyone else use the actual price. The state resets fair market value every quarter.",
+          "citation": "Nevada Department of Taxation, Tax Fundamentals for Cannabis Establishments (January 2025)",
           "source_ids": [
+            "nv-tax-fundamentals",
             "nv-tax-cannabis"
+          ]
+        },
+        {
+          "q": "Is there a retail cannabis tax?",
+          "a": "yes",
+          "detail": "10% of the price on adult-use sales, shown separately on the receipt.",
+          "citation": "Nevada Department of Taxation, Tax Fundamentals for Cannabis Establishments (January 2025)",
+          "source_ids": [
+            "nv-tax-fundamentals",
+            "nv-tax-cannabis"
+          ]
+        },
+        {
+          "q": "Does regular sales tax apply too?",
+          "a": "yes",
+          "detail": "Sales tax is collected from the customer at the county rate and filed every month.",
+          "citation": "Nevada Department of Taxation, Tax Fundamentals for Cannabis Establishments (January 2025)",
+          "source_ids": [
+            "nv-tax-fundamentals"
           ]
         },
         {
           "q": "Do medical patients pay the 10%?",
           "a": "no",
-          "detail": "Sales to patient cardholders are not subject to the 10% retail excise tax.",
+          "detail": "Sales to patient cardholders are exempt from the 10% retail tax.",
           "citation": "Nevada Department of Taxation, Cannabis Tax",
           "source_ids": [
-            "nv-tax-cannabis"
+            "nv-tax-cannabis",
+            "nv-tax-fundamentals"
+          ]
+        },
+        {
+          "q": "Are cannabis tax returns due every month?",
+          "a": "yes",
+          "detail": "By the last day of the month after the month you are reporting. A late return can cost up to 10% of the tax plus 0.75% interest a month.",
+          "citation": "Nevada Department of Taxation, Tax Fundamentals for Cannabis Establishments (January 2025)",
+          "source_ids": [
+            "nv-tax-fundamentals"
           ]
         }
       ],
       "source_ids": [
-        "nv-tax-cannabis"
+        "nv-tax-cannabis",
+        "nv-tax-fundamentals"
+      ]
+    },
+    {
+      "id": "inspections-recalls",
+      "title": "Inspections, fines and product holds",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "The Board can inspect at any time and must inspect most licensees every year. Fines were reset in December 2026, with a top penalty of $20,000 per violation. No standard recall rule was found, but the Board can put product on hold.",
+      "qa": [
+        {
+          "q": "Can the Board show up without notice?",
+          "a": "yes",
+          "detail": "Board agents may enter at any time, with or without notice, look at records and equipment, and seize product. The Board inspects at least once a year, and labs at least every 2 years.",
+          "citation": "NAC 678B.104(1), (3), (6), (7), as amended by R152-24, Sec. 43",
+          "source_ids": [
+            "nv-nac-678b",
+            "nv-lcb-r152-24ap"
+          ]
+        },
+        {
+          "q": "Is $20,000 the most the Board can fine for one violation?",
+          "a": "yes",
+          "detail": "R152-24 lowered the cap from $90,000 to $20,000 per violation. Suspension and revocation are still possible.",
+          "citation": "NCCR 4.030, as amended by R152-24, Sec. 24",
+          "source_ids": [
+            "nv-lcb-r152-24ap"
+          ]
+        },
+        {
+          "q": "Can I move product that is under a Board hold?",
+          "a": "no",
+          "detail": "Not without written approval, and only a Board agent may remove the hold tags. The hold ends after 30 days unless a hearing officer extends it.",
+          "citation": "LCB File No. R103-26, Sec. 1 (new section in NAC 678A)",
+          "source_ids": [
+            "nv-lcb-r103-26ap"
+          ]
+        },
+        {
+          "q": "Do I have to shut the whole site for a health hazard?",
+          "a": "no",
+          "detail": "Stop work in the affected area only. Report it to the Board as soon as practicable once everyone is safe, fix it as the agent directs, and tell the Board before you restart.",
+          "citation": "NAC 678A.540, as amended by R103-26, Sec. 5",
+          "source_ids": [
+            "nv-lcb-r103-26ap"
+          ]
+        },
+        {
+          "q": "Is a long power outage a reportable hazard?",
+          "a": "yes",
+          "detail": "An outage of more than 2 hours, or any loss of water, counts. With an emergency plan the Board agent already approved, you may keep working.",
+          "citation": "NRS 678B.387(2); NAC 678A.540, as amended by R103-26, Sec. 5",
+          "source_ids": [
+            "nv-nrs-678b",
+            "nv-lcb-r103-26ap"
+          ]
+        },
+        {
+          "q": "Can I get a hearing after a suspension?",
+          "a": "yes",
+          "detail": "File a petition within 7 days of the order to keep the 14-day hearing deadline. The Board must reinspect within 2 business days after a signed written request.",
+          "citation": "NRS 678B.3875(1)-(2); NAC 678A.550, as amended by R103-26, Sec. 6",
+          "source_ids": [
+            "nv-nrs-678b",
+            "nv-lcb-r103-26ap"
+          ]
+        }
+      ],
+      "source_ids": [
+        "nv-nac-678b",
+        "nv-lcb-r152-24ap",
+        "nv-lcb-r103-26ap",
+        "nv-nrs-678b"
       ]
     },
     {
@@ -557,29 +1469,88 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Anyone holding 5% or more must get an executive card first. One person may not hold more than one license, or 10% of the licenses allocated in a county of 100,000 or more, whichever is greater.",
+      "plain": "Every ownership transfer needs Board approval, whatever its size. Owners of 5 percent or more need an executive card first.",
       "qa": [
         {
-          "q": "Do I need approval before buying 5% of a business?",
+          "q": "Do I need approval before I sell a 2 percent stake?",
           "a": "yes",
-          "detail": "A person may not hold 5% or more unless they first secure an executive card.",
-          "citation": "NRS 678B.350(1)",
+          "detail": "No transfer of any amount takes effect until the Board is notified and approves the buyer. You can ask for a waiver for a transfer under 5 percent.",
+          "citation": "NAC 678B.119, 678B.122 (formerly NCCR 5.110, 5.112)",
+          "source_ids": [
+            "nv-nccr-reg-5",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Can I sell my license?",
+          "a": "depends",
+          "detail": "Licenses may be transferred only as the Board's rules allow, with Board approval of the new owner. An independent lounge license cannot move until 2 years after the lounge opens.",
+          "citation": "NRS 678B.380; NAC 678B.119 (formerly NCCR 5.110)",
+          "source_ids": [
+            "nv-nrs-678b",
+            "nv-nccr-reg-5",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Does a 5 percent owner need an executive card first?",
+          "a": "yes",
+          "detail": "So do officers, managing members and board members. Cards last 2 years, with an affidavit at the first anniversary.",
+          "citation": "NRS 678B.350; NAC 678B.146 (formerly NCCR 5.130)",
+          "source_ids": [
+            "nv-nrs-678b",
+            "nv-nccr-reg-5",
+            "nv-ccb-nccr-nac-index"
+          ]
+        },
+        {
+          "q": "Is there a limit on how many licenses one person can hold?",
+          "a": "yes",
+          "detail": "In counties of 100,000 or more, the greater of one license or 10 percent of the licenses that can be issued in the county. Lounge licenses have their own limit.",
+          "citation": "NRS 678B.270(1), 678B.328",
           "source_ids": [
             "nv-nrs-678b"
           ]
         },
         {
-          "q": "Is there an ownership concentration limit?",
+          "q": "Do I need to notify the Board before I close?",
           "a": "yes",
-          "detail": "In counties of 100,000 or more, no one person may hold more than the greater of one license or 10% of allocable licenses.",
-          "citation": "NRS 678B.270(1)",
+          "detail": "At least 15 days before. If you have to close for a short time with no warning, tell the Board within 24 hours.",
+          "citation": "NAC 678B.110, as amended by R152-24, Sec. 44",
           "source_ids": [
-            "nv-nrs-678b"
+            "nv-nac-678b",
+            "nv-lcb-r152-24ap"
+          ]
+        },
+        {
+          "q": "Must I tell the Board about an eviction notice?",
+          "a": "yes",
+          "detail": "In writing, within 24 hours after you receive it.",
+          "citation": "NAC 678B.196 (formerly NCCR 6.060), as amended by R152-24, Sec. 49",
+          "source_ids": [
+            "nv-lcb-r152-24ap",
+            "nv-ccb-nccr-nac-index",
+            "nv-nccr-reg-6"
+          ]
+        },
+        {
+          "q": "Do I need approval to remodel or change equipment?",
+          "a": "yes",
+          "detail": "Send written notice first, and do not start using a material change, such as new walls, HVAC or extraction equipment, until the Board has inspected it or says no inspection is needed.",
+          "citation": "NAC 678B.196 (formerly NCCR 6.060)",
+          "source_ids": [
+            "nv-nccr-reg-6",
+            "nv-ccb-nccr-nac-index"
           ]
         }
       ],
       "source_ids": [
-        "nv-nrs-678b"
+        "nv-nccr-reg-5",
+        "nv-ccb-nccr-nac-index",
+        "nv-nrs-678b",
+        "nv-nac-678b",
+        "nv-lcb-r152-24ap",
+        "nv-nccr-reg-6"
       ]
     }
   ],
@@ -590,22 +1561,47 @@
       "applies_to": [
         "all"
       ],
-      "citation": "NAC 678B.220",
+      "citation": "NAC 678B.220 (formerly NCCR 6.085), as amended by LCB File No. R103-26, Sec. 21",
       "must_include": [
-        "Written policies: restrict and identify who enters cannabis areas, prevent loitering, electronic monitoring",
-        "Automatic notice to police of unauthorized breaches",
-        "Limit cash in retail areas, train staff on it, and tell the public (a sign may do)",
-        "Keep video at least 30 calendar days",
-        "Fix alarm or camera malfunctions within 72 hours; notify the Board and police within 24 hours with a correction plan",
-        "Malfunction log kept 1 year after last entry",
-        "Security manager: semiannual audit, annual training, vetting of outside security providers",
-        "Report crimes needing an in-person police response to the Board within 24 hours"
+        "A written security standard operating procedure, with every entrance to the building secured and no cannabis visible from outside",
+        "Limits on who may enter cannabis areas, how authorized people are identified, and how loitering is prevented",
+        "Intrusion detection, outside lighting, and automatic notice to local police of an interior break-in",
+        "Cameras recording 24 hours a day at 15 frames per second: 1920 x 1080 at entrances, exits, vaults and point of sale, and 720 x 480 or better in other limited access areas",
+        "A call-up monitor of at least 55 inches, a printer for still photos, low-light cameras, and remote live access for police and the Board",
+        "Recordings kept at least 30 calendar days, plus equipment to copy at least 7 days of video from 7 cameras onto portable drives",
+        "Alarm or camera failure: notice to the Board and a correction plan within 24 hours, other coverage right away, repair within 72 hours, and a log kept 1 year after the last entry",
+        "Low cash on the sales floor, staff training on it, and a notice to the public, which may be a sign",
+        "A security manager who audits security every 6 months, trains staff before they start and once a year, and checks outside security firms before hiring them",
+        "Crimes that bring police to the site reported to the Board within 24 hours",
+        "Outdoor grows: two fences or walls at least 8 feet high, the inner one 10 to 20 feet inside the outer, a secure building, and police able to respond within 15 minutes unless the agency accepts another time",
+        "Lounges: cameras over the whole consumer area, live monitoring while open, and no firearms"
       ],
       "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-lcb-r103-26a",
-        "nv-nccr-reg-6"
+        "nv-nccr-reg-6",
+        "nv-lcb-r103-26ap",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "NAC 678B.208, 678B.214(9)-(10), 678B.220 and 678B.259 (formerly NCCR 6.072, 6.080, 6.085, 6.130)",
+      "must_include": [
+        "Training for every agent on stopping diversion, theft and loss before they start work",
+        "Limits on who may enter areas where cannabis is kept",
+        "Unexplained inventory drop: notice to the Board within 24 hours of finding it, an investigation, written corrective action, and the results to the Board within 24 hours after the investigation ends",
+        "Suspected crime by an agent reported in writing to the Board, and to police, within 24 hours",
+        "Any loss or theft reported to police and the Board within 24 hours of discovery",
+        "Purchases only from Nevada licensed establishments, with the narrow seed and consumer exceptions for cultivators",
+        "Sales facilities: each agent trained in their own part of the diversion plan"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-6",
+        "nv-lcb-r103-26ap",
+        "nv-ccb-nccr-nac-index"
       ]
     },
     {
@@ -614,142 +1610,23 @@
       "applies_to": [
         "all"
       ],
-      "citation": "NAC 678B.211; 678B.214; 678B.259",
+      "citation": "NAC 678B.211(1)(c), 678B.214 (formerly NCCR 6.075, 6.080), as amended by R103-26, Secs. 19-20; NAC 678B.259 (formerly NCCR 6.130)",
       "must_include": [
-        "Daily records of beginning inventory, acquisitions, harvests, sales, disbursements, disposals and ending inventory, in grams and mg THC",
-        "Reconcile raw material to finished product per job; report significant variances to the Executive Director immediately",
-        "Quarterly physical count by people independent of the manufacturing process",
-        "Investigate and document unexplained losses; report suspected agent crime to the Board and police within 24 hours",
-        "Report loss or theft to police and the Board within 24 hours of discovery",
-        "Keep inventory documentation at least 5 years"
+        "A written policy on tracking, packaging, purchases from other establishments, waste disposal, and refunds to the supplier",
+        "One agent named in writing to oversee inventory control",
+        "Daily records of opening inventory, purchases, harvests, sales, disbursements, waste and closing inventory: plant counts, flower, trim, seed and concentrate weights in grams, and THC in milligrams",
+        "For each purchase: product, batch, lot or run number, supplier name and license number, both agents' card numbers, and the date",
+        "For each cultivated batch: seeds or cuttings, strain, number planted, planting date, chemical additives, plants grown to maturity, harvest date, final yield, and the responsible agent",
+        "A physical count every quarter by people who do not work in manufacturing, matched to the running records",
+        "Raw material matched to finished product for each job, with significant variances documented, investigated by management and reported to the Board agent immediately",
+        "Significant count variances reported to the Board agent within 24 hours after the investigation ends",
+        "Testing labs: every sample tracked, with opening and closing inventory each business day, plus the quarterly count",
+        "Inventory records kept at least 5 years from the date on the document and shown to the Board on request"
       ],
       "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-lcb-r103-26a",
-        "nv-nccr-reg-6"
-      ]
-    },
-    {
-      "policy": "record-retention",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "NAC 678B.211; 678B.214; 678B.220",
-      "must_include": [
-        "Five-year retention",
-        "Business records policy kept on site",
-        "Security malfunction log kept 1 year after last entry"
-      ],
-      "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-lcb-r103-26a",
-        "nv-nccr-reg-6"
-      ]
-    },
-    {
-      "policy": "employee-training",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "NAC 678B.208; 678B.211; 678B.220",
-      "must_include": [
-        "Job descriptions",
-        "Training before work on security, emergency response and cannabis laws",
-        "16 hours of training for security staff",
-        "No on-duty cannabis use"
-      ],
-      "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-lcb-r103-26a",
-        "nv-nccr-reg-6"
-      ]
-    },
-    {
-      "policy": "waste",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "NAC 678B.475; 678B.211; 678B.214",
-      "must_include": [
-        "Written policy for disposing of waste and unused cannabis rendered unusable",
-        "Render unusable before it leaves: grind and mix so cannabis is under 50% of the mixture by volume",
-        "Mix with food or yard waste or soil (organic disposal) or paper, cardboard or plastic (landfill)",
-        "Notify the Board through the seed-to-sale system before rendering unusable and disposing",
-        "Log reason, date, method, confirmation it was made unusable, and responsible agent's name and card number",
-        "Keep disposal records at least 5 years"
-      ],
-      "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-lcb-r103-26a",
-        "nv-nccr-reg-10",
-        "nv-nccr-reg-6"
-      ]
-    },
-    {
-      "policy": "sales-id",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "NAC 678B.303; 678B.306; 678B.003",
-      "must_include": [
-        "Scan a government photo ID with a Board-approved scanner before each sale",
-        "Accept only valid, unexpired ID showing photo and date of birth: driver license or permit, state ID, military ID, passport or green card, Coast Guard credential, tribal ID",
-        "Refuse sale to anyone without ID proving 21+",
-        "Adult limit: 1 ounce usable cannabis, or the equivalent of 1/8 ounce concentrate (max 3,543 mg THC), or 3,543 mg THC in edibles, or a combination within the limit",
-        "Medical cardholder limit: 2.5 ounces usable cannabis or 10,000 mg THC concentrate or edibles",
-        "Enter amount, date and time, agent card number and license number in the tracking system",
-        "Offer consumer education materials before sale"
-      ],
-      "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-nccr-reg-7"
-      ]
-    },
-    {
-      "policy": "delivery",
-      "required": "required",
-      "applies_to": [
-        "retail",
-        "delivery"
-      ],
-      "citation": "NAC 678B.321-678B.330",
-      "must_include": [
-        "Deliveries only during store hours and inside Nevada",
-        "No deliveries to gaming-licensed locations",
-        "Per-trip 5-ounce limit and 1 ounce per residence per day",
-        "Manifest generated from the tracking system; phone confirmation log",
-        "Vehicle approval, alarm, lockbox, cold storage below 41 F for perishable products"
-      ],
-      "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-nccr-reg-7"
-      ]
-    },
-    {
-      "policy": "sanitation",
-      "required": "expected",
-      "applies_to": [
-        "cultivation",
-        "manufacturing"
-      ],
-      "citation": "NAC 678B.226; 678B.229",
-      "must_include": [
-        "Hygiene rules for workers, including 20-second hand washing"
-      ],
-      "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-nccr-reg-6"
+        "nv-lcb-r103-26ap",
+        "nv-nccr-reg-6",
+        "nv-ccb-nccr-nac-index"
       ]
     },
     {
@@ -758,92 +1635,102 @@
       "applies_to": [
         "all"
       ],
-      "citation": "NAC 678B.217; 678B.214; 678B.303; 678B.324",
+      "citation": "NAC 678B.217, 678B.214(8)(a), 678B.303, 678B.324 (formerly NCCR 6.082, 6.080, 7.015, 7.045)",
       "must_include": [
-        "Use the seed-to-sale system run by the Board's contractor, connected through its API",
-        "Tag cannabis and cannabis products as the system requires",
-        "Licensee pays the contractor's user and API fees",
-        "Before each retail sale, enter amount, date and time, agent card number and license number",
-        "Enter each delivery before it goes out; never alter entered delivery data",
-        "Reconcile all transactions to the system at close of business each day"
+        "Use of the seed-to-sale system run by the Board's contractor (currently Metrc), connected through its API, with user and API fees paid by the licensee",
+        "Tags on mature plants, on packages, and on batches of up to 150 immature plants",
+        "A record that follows cannabis from raw input through processing, packaging and final sale, with real-time entries and an audit trail",
+        "Each retail sale entered with the amount, date and time, agent card number and license number",
+        "Each delivery entered before it leaves, and never changed afterward",
+        "Sales facilities that deliver: all transactions matched to the system at close of business each day",
+        "The full purchase price recorded, with no part of it paid to an unlicensed company"
       ],
       "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-lcb-r103-26a",
         "nv-nccr-reg-6",
-        "nv-nccr-reg-7"
+        "nv-nccr-reg-7",
+        "nv-lcb-r103-26ap",
+        "nv-lcb-r152-24ap",
+        "nv-ccb-nccr-nac-index",
+        "nv-ccb-split-payment"
       ]
     },
     {
-      "policy": "advertising",
+      "policy": "waste",
       "required": "required",
       "applies_to": [
         "all"
       ],
-      "citation": "NAC 678B.247; 678B.250",
+      "citation": "NAC 678B.475 and 678B.211(1)(c) (formerly NCCR 10.080, 6.075), as amended by R103-26, Sec. 30",
       "must_include": [
-        "No false or misleading ads, over-consumption, depicted consumption, or anything appealing to under-21s (toys, characters, cartoons)",
-        "Ads are not allowed in any medium where 30% or more of the audience is expected to be under 21",
-        "Ads are not allowed within 1,000 feet of a school, playground, public park or library",
-        "Ads are not allowed on transit vehicles or shelters, at events admitting under-21s, on company vehicles, or on hand-carried handbills",
-        "Board warnings on every ad, including 'Keep out of reach of children' and 'For use only by adults 21 years of age and older'",
-        "No health claims; lab results may be promoted only as shown on the label",
-        "Required in-store signs: no on-site or public use, no sales under 21, possession limit, no interstate transport"
+        "A written policy for disposing of cannabis waste",
+        "Notice to the Board through the seed-to-sale system before cannabis is made unusable and thrown out",
+        "Extra notice to the Board before large disposals, as set in NAC 678B.475",
+        "Waste ground up and mixed so cannabis is less than 50 percent of the mix by volume, unless the Board approves another method",
+        "Mix-in for composting: food waste, yard waste or soil. Mix-in for landfill: paper, cardboard, plastic or similar",
+        "Compost never used as compost or soil outside the licensed site",
+        "A record of what was destroyed, why, the date, how, proof it was made unusable, and the agent's card number",
+        "How root balls, solvents and testing waste are handled",
+        "Lounges: cannabis sold but not used is destroyed the same way, and none leaves with the customer"
       ],
       "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-nccr-reg-6"
-      ]
-    },
-    {
-      "policy": "vendor-gifts",
-      "required": "required",
-      "applies_to": [
-        "retail",
-        "delivery"
-      ],
-      "citation": "NAC 678B.247; 678B.214; 678B.321",
-      "must_include": [
-        "Never advertise or offer cannabis as 'free' or 'donated' without a purchase",
-        "Acquire cannabis only from Nevada licensed establishments (seed and consumer-sourcing exceptions for cultivators)",
-        "Delivery may carry only cannabis-related merchandise, packaging or promotional items",
-        "Delivery agents may not buy product and get repaid by the consumer"
-      ],
-      "source_ids": [
-        "nv-nac-678b",
-        "nv-ccb-nccr-nac-index",
-        "nv-lcb-r103-26a",
+        "nv-nccr-reg-10",
         "nv-nccr-reg-6",
-        "nv-nccr-reg-7"
+        "nv-lcb-r103-26ap",
+        "nv-nac-678d",
+        "nv-ccb-nccr-nac-index"
       ]
     },
     {
-      "policy": "transport",
-      "required": "required",
+      "policy": "recall",
+      "required": "expected",
       "applies_to": [
-        "distribution",
         "cultivation",
         "manufacturing",
-        "retail",
-        "testing"
+        "retail"
       ],
-      "citation": "NAC 678D.010-678D.070",
+      "citation": "NRS 678B.387(1)(a); NAC 678A.540 (formerly NCCR 4.065) and the Board's hold orders under R103-26, Sec. 1",
       "must_include": [
-        "Manifest generated in the seed-to-sale system: approximate departure time, origin, destination and distributor license details, products and quantities, estimated arrival, vehicle, and each agent's details",
-        "Agent keeps a manifest copy, registration card (or temporary authorization) in immediate possession and a means of communication; each receiving establishment documents discrepancies in the seed-to-sale system; the driver also carries proof of insurance, a copy of the distributor license, a valid driver's license and the vehicle registration",
-        "Board-approved vehicle (identification card kept in it) with no cannabis markings, audible alarm, and lockbox or locked cargo area out of view",
-        "No one in the vehicle except distributor agents providing the transport; two agents if insured fair market wholesale value over $75,000 and trip over 100 miles",
-        "Stay in Nevada; travel only to and from establishments with no stops not disclosed in the trip plan and manifest; keep a list of designated fuel stops for the Board; load and unload within view of video surveillance",
-        "Potentially hazardous products kept below 41 F, using a temperature control method approved by a Board agent",
-        "Report a crash to the distributor's designated contact and the Board within 2 hours; notify the Board of any stop other than an establishment or designated fuel stop, and of a crash or breakdown that interrupts travel; the agent reports loss or theft immediately to the distributor's designee, who immediately reports to law enforcement and the Board and logs each report for Board review",
-        "Originating establishment enters the transfer in seed-to-sale before it occurs; distributor may not alter it; storage over 72 hours needs written consent from the appropriate Board agent",
-        "Product travels in sealed, unopened packages tagged with the Board's seed-to-sale label; a trunk counts as locked storage only if it cannot be reached from inside the vehicle and opens with a different key",
-        "Verify and record the vehicle inventory before off-loading into storage and before loading out"
+        "Who decides to stop sales and who calls the Board when a product or the site may be a health hazard",
+        "Operations stopped in the affected area at once, with notice to the Board",
+        "Product under a Board hold pulled, separated, labeled and not moved or sold until the Board lifts the hold",
+        "Batch, lot and production run records used to trace where product went",
+        "How stores and customers are told, and how returned product is logged and destroyed"
       ],
       "source_ids": [
-        "nv-nac-678d",
+        "nv-nrs-678b",
+        "nv-lcb-r103-26ap",
+        "nv-lcb-r152-24ap"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "testing"
+      ],
+      "citation": "NAC 678B.235, 678B.539, 678B.542, 678B.554, 678B.560, 678B.563, 678B.566, 678B.569 (formerly NCCR 6.100, 11.025 to 11.075)",
+      "must_include": [
+        "No lot sold, combined or transferred until every required test is done",
+        "Flower and trim separated into uniform lots, and products into production runs, before the lab samples them",
+        "The lab, not the licensee, picks and collects the sample, and seals and tags it",
+        "The whole lot or run held in a secure, cool, dry place until the certificate of analysis arrives",
+        "Only one lab per lot or run unless the Board agent approves another",
+        "A failed lot or run destroyed, unless the Board agent approves a retest or remediation, and logged in the seed-to-sale system",
+        "Remediated product passes every required test before sale",
+        "Labs: written procedures, a quality control program, chain of custody, secured storage, and a record of each sample disposal",
+        "Labs: certificates of analysis filed electronically with the Board, pass or fail",
+        "Labs: proficiency testing on every required analyte at least every 12 months",
+        "Labs: a safety program, and a written ethics policy that staff are trained on and sign",
+        "Any microbial treatment or remediation approved by the Board agent first, documented, and disclosed in writing with each lot"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-6",
+        "nv-nccr-reg-11",
+        "nv-lcb-r103-26ap",
+        "nv-lcb-r104-26p",
+        "nv-lcb-r152-24ap",
         "nv-ccb-nccr-nac-index"
       ]
     },
@@ -855,20 +1742,385 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "NAC 678B.593-678B.620",
+      "citation": "NAC 678B.590 to 678B.626 (formerly NCCR 6.123, 12.010 to 12.065), as amended by R152-24 and R103-26, Secs. 31-32; NRS 678D.420",
       "must_include": [
-        "Opaque child-resistant packaging meeting 16 CFR 1700 at the sales facility, effective for multiple openings",
-        "Edibles: KEEP OUT OF REACH OF CHILDREN in bold and the Nevada universal symbol; servings stamped or molded with the symbol",
-        "Max 10 mg THC per serving and 100 mg per edible package; 1 ounce per usable cannabis package",
-        "Retail label: producer or cultivator name and ID, batch or run number, net weight, cannabinoid profile, harvest or manufacture date, store name and address",
-        "Warnings: may be intoxicating and habit forming; may be unlawful outside Nevada; edibles add 2+ hour delayed-effect caution",
-        "Consumer labels at least 8-point font; accompanying warnings at least 12-point",
-        "Written labeling procedures and use of standard label (12.055)"
+        "Written procedures for issuing labels, with labels strictly controlled and checked against each batch",
+        "Packaging approved by the Board agent before use",
+        "Opaque, child-resistant packaging at the point of sale that keeps working after it is opened",
+        "\"THIS PRODUCT CONTAINS CANNABIS\" and \"KEEP OUT OF REACH OF CHILDREN\" in bold on all cannabis packages, not only edibles",
+        "Edibles: servings of no more than 10 mg THC, no more than 100 mg per package, stamped or molded with the Nevada universal symbol",
+        "No packaging modeled on children's brands, and no cartoon characters, mascots, action figures, balloons or toys",
+        "Store label: producer name and ID, batch and lot or production run number, net weight, cannabinoid profile, harvest or production date, and store name and address",
+        "Warnings that the product may be intoxicating and habit forming and may be unlawful outside Nevada, plus the 2-hour delay warning on edibles",
+        "Label text of at least 8 points and the written warnings of at least 12 points, neither in italics",
+        "A sample of finished packages checked for correct labels, with the result recorded"
       ],
       "source_ids": [
-        "nv-nac-678b",
+        "nv-nccr-reg-12",
+        "nv-nccr-reg-6",
+        "nv-lcb-r103-26ap",
+        "nv-lcb-r103-26i",
         "nv-ccb-nccr-nac-index",
-        "nv-nccr-reg-12"
+        "nv-nrs-678d",
+        "nv-lcb-r152-24ap"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "NRS 678B.520(4), (11), (14); NAC 678B.247, 678B.250 and 678B.253 (formerly NCCR 6.120, 6.020, 12.070), as amended by R103-26, Secs. 24-25",
+      "must_include": [
+        "No false or misleading ads, no overconsumption, no one shown using cannabis, and nothing that appeals to people under 21, such as toys, characters or cartoons",
+        "No ads where 30 percent or more of the audience is expected to be under 21",
+        "No ads within 1,000 feet of a school, playground, public park or library, on public transit vehicles or shelters, at sports events open to people under 21, or where local rules forbid them",
+        "On each ad, easy to see and read: \"Keep out of reach of children\" and \"For use only by adults 21 years of age and older\"",
+        "The establishment's name and Board ID number on each ad",
+        "No health claims, and lab results promoted only on the product label",
+        "Records of how the audience's age was estimated for each ad, kept at least 5 years",
+        "Nothing advertised or offered as \"free\" or \"donated\" unless the customer buys something in the same transaction",
+        "Sales facilities: the required warning signs at customer entrances and drive-through windows"
+      ],
+      "source_ids": [
+        "nv-nrs-678b-520",
+        "nv-nccr-reg-6",
+        "nv-nccr-reg-12",
+        "nv-lcb-r103-26ap",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "NAC 678B.208, 678B.211(1)(a) and (e), 678B.220, 678B.223 (formerly NCCR 6.072, 6.075, 6.085, 6.087); NAC 678D.310",
+      "must_include": [
+        "Written job descriptions and employment terms: duties, qualifications, supervision, confidentiality, performance reviews, discipline, and health risks of the work",
+        "Written policy on training specific to the site: operations, the seed-to-sale system, product handling, security, and anything else the Board requires",
+        "Before any work: security and diversion, emergency response, and state and federal cannabis law",
+        "Sales facilities: strains, ways to use cannabis, signs of impairment, warnings, checking ID and spotting fakes, refusing sales, and handling disturbances",
+        "Cultivation: growing and fertilizing methods, pests and disease, post-harvest steps, and equipment safety",
+        "Production: product types, production steps, and safe handling, packaging and storage. Labs: good laboratory practice and quality control",
+        "Distributors: handling and transport steps and the driver license each load needs",
+        "Security training within 3 months of hire for the security manager, at least one employee or a security contractor: 8 hours on site and 8 hours in class, with first aid and CPR",
+        "Lounges: at least 8 paid hours of training at the start and 4 paid hours each year after",
+        "No cannabis use on duty, and steps to keep impaired staff from working",
+        "Agent card or temporary authorization carried at all times at work"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-6",
+        "nv-lcb-r103-26ap",
+        "nv-nac-678d",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "testing",
+        "retail"
+      ],
+      "citation": "NAC 678B.205 (formerly NCCR 6.070); NAC 678B.353 (formerly NCCR 8.015)",
+      "must_include": [
+        "Who may enter without a badge, by business type",
+        "A visitor badge from an agent before anyone else enters, worn where it can be seen and returned on the way out",
+        "An agent with each visitor at all times, and no visitor touching cannabis or money",
+        "A log with each visitor's name, the date, the time and the specific purpose, shown to the Board on request",
+        "No visitor badges for employees, volunteers or laborers, who all need agent cards",
+        "Cultivation: only officers, board members and agents in the locked growing area, with an agent beside anyone else",
+        "Animals limited to service animals in customer areas, security dogs with police or guards, and aquarium fish"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-6",
+        "nv-nccr-reg-8",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "distribution",
+        "cultivation",
+        "manufacturing",
+        "testing",
+        "retail"
+      ],
+      "citation": "NAC 678D.010 to 678D.080, as amended by R152-24, Sec. 85",
+      "must_include": [
+        "Who may move product: cultivation and production facilities to each other and to labs, sales facilities and labs to labs, and a licensed distributor for loads going to a store",
+        "A manifest from the seed-to-sale system with departure and arrival times, sender, receiver and distributor details, products and amounts, vehicle, and each agent's card number and signature",
+        "The sender enters the transfer before it leaves. The distributor may not change it",
+        "Agents carry the manifest, their agent card and a way to call in. Drivers also carry insurance, a copy of the license, a driver license and registration",
+        "Vehicles approved by the Board, with no cannabis markings, an audible alarm and a lockbox or locked cargo area out of view",
+        "Sealed, tagged packages that stay closed, loaded and unloaded in view of cameras",
+        "Only the distributor's agents in the vehicle. Two agents if the load is worth more than $75,000 wholesale and the trip is over 100 miles",
+        "Trips inside Nevada only, with no stops outside the trip plan and a list of planned fuel stops",
+        "Hazardous foods kept below 41 F, using a method the Board agent approved",
+        "Crashes and unplanned stops reported to the Board within 24 hours, and loss or theft reported at once to the company contact and police, then to the Board, all logged",
+        "Storage of more than 72 hours only with written consent from the Board agent",
+        "The receiver checks the load against the manifest and records any difference"
+      ],
+      "source_ids": [
+        "nv-nac-678d",
+        "nv-lcb-r152-24ap",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "NAC 678B.303, 678B.306, 678B.309, 678B.312 (formerly NCCR 7.015 to 7.030), as amended by R152-24 and R103-26, Sec. 26; NAC 678D.210 to 678D.230",
+      "must_include": [
+        "A person checks a valid government photo ID at the entrance and again at the point of sale",
+        "A Board-approved scanner confirms the ID at the entrance or at the sale",
+        "Accepted ID, unexpired and with photo and birth date: driver license or permit, state ID, U.S. military ID, Coast Guard credential, passport or permanent resident card, or tribal ID",
+        "No sale to anyone who cannot prove they are 21 or older",
+        "Adult limit for one sale: 2.5 ounces of usable cannabis or one-quarter ounce of concentrate",
+        "Education materials offered before the sale, and lockable storage containers for sale",
+        "The sale entered with amount, date and time, agent card number and license number",
+        "No recommendations to pregnant or breastfeeding customers, and no nicotine products or food without cannabis for sale",
+        "Curbside pickup only with Board approval and written procedures covering security, the pickup plan, the marked pickup spot and payment protection",
+        "Lounges: per-order limits of 3.5 grams of usable cannabis, 300 mg THC inhalable extract, 100 mg patches and other products, 400 mg topicals and 10 mg edibles"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-7",
+        "nv-lcb-r103-26ap",
+        "nv-lcb-r103-26i",
+        "nv-lcb-r152-24ap",
+        "nv-nrs-678d",
+        "nv-nac-678d",
+        "nv-ccb-nccr-nac-index",
+        "mjh-2026-09"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "NAC 678B.321 to 678B.330 (formerly NCCR 7.040 to 7.055), as amended by R152-24, Sec. 57",
+      "must_include": [
+        "Delivery only during store hours and only inside Nevada",
+        "Agents with a sales facility card, employed by the store or by a contractor the Board has been told about and lists on its website",
+        "Order confirmed by phone, with the call logged, and ID scanned at the door before handover",
+        "No more than 12.5 ounces per trip and 2.5 ounces per home per day",
+        "No delivery to any place that holds a gaming license",
+        "A seed-to-sale manifest for each trip, entered before departure and never changed",
+        "A Board-approved vehicle with its ID card inside, an audible alarm, no cannabis markings, and a lockbox or locked cargo area. No two-wheeled vehicles",
+        "No one in the vehicle except the store's agents or contractors, and no stops outside the trip plan except logged fuel stops",
+        "Hazardous foods kept below 41 F",
+        "Loss or theft reported at once to police, then to the Board. Crashes and unplanned stops reported",
+        "Refused or undeliverable product returned to the store and matched in the system the same day"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-7",
+        "nv-lcb-r152-24ap",
+        "mjh-2026-09",
+        "nv-ccb-nccr-nac-index",
+        "igniteit-2026-09"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "NAC 678B.350, 678B.472, 678B.563 (formerly NCCR 8.010, 10.075, 11.065); NRS 586.550",
+      "must_include": [
+        "Only pesticides on the State Department of Agriculture's cannabis list",
+        "A written procedure for insecticides, fungicides, rodenticides, fumigants and cleaning agents, followed by contractors and temporary staff too",
+        "At least one private applicator kept on for pest control",
+        "A record for each lot of every soil amendment, fertilizer, pesticide and other growing aid used",
+        "That soil amendment report sent with each lot to the store, with the lab's name and certificate of analysis. Stores give customers a copy on request",
+        "What happens when a lot fails for pesticides"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-8",
+        "nv-nccr-reg-10",
+        "nv-nccr-reg-11",
+        "nv-lcb-r152-24ap",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "distribution",
+        "testing"
+      ],
+      "citation": "NAC 678B.226, 678B.229, 678B.232, 678B.472, 678B.490 to 678B.520 (formerly NCCR 6.090 to 6.095, 10.015 to 10.075)",
+      "must_include": [
+        "Written cleaning procedures: who does it, how often, which methods, equipment and materials",
+        "Hand washing for at least 20 seconds on entry, before handling product, and after the restroom, eating, smoking or touching dirty equipment",
+        "Agents with vomiting, diarrhea, jaundice, fever with sore throat or open infected sores kept away from open product",
+        "Notice to the Board within 24 hours of any agent with jaundice or a listed infection, such as Salmonella, Shigella, E. coli, hepatitis A or norovirus",
+        "Cultivation, production, stores and lounges: a quality control unit with written duties, and written procedures for materials, process control and equipment care",
+        "Cleaning, sanitizing, maintenance and inspection records for equipment",
+        "Production: a certified food protection manager on site whenever food is made, and food surfaces in use with hazardous foods cleaned at least every 4 hours",
+        "Production: hazardous foods held at 41 F or below or 135 F or above, with a 7-day use limit once opened or made",
+        "Items stored at least 6 inches off the floor"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-6",
+        "nv-nccr-reg-9",
+        "nv-nccr-reg-10",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "NAC 678B.208, 678B.220 (formerly NCCR 6.072, 6.085); NRS 678B.387; NAC 678A.540 (formerly NCCR 4.065)",
+      "must_include": [
+        "Emergency response procedures that every agent is trained on before starting work",
+        "Backup coverage when alarms or cameras fail, with immediate notice to the Board",
+        "What counts as an imminent health hazard, such as fire, flood, loss of power or water, or a sanitation failure, and who stops operations",
+        "The Board told as soon as practicable once people are safe",
+        "The cause fixed as the Board agent directs, and the Board told before work restarts",
+        "Lounges: all use stops while police, fire or medical crews are on site"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-6",
+        "nv-nrs-678b",
+        "nv-lcb-r152-24ap",
+        "nv-lcb-r103-26ap",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "retail"
+      ],
+      "citation": "NAC 678B.353 (formerly NCCR 8.015); NAC 678D.330 and 678D.340",
+      "must_include": [
+        "Indoor grows: no strong cannabis odor that can clearly be detected outside",
+        "Growing plants not visible from outside or from a public place",
+        "Lounges: a ventilation and odor plan approved by the Board and in place before the final license",
+        "Lounges: separate air systems with at least 20 air changes an hour in the smoking room and 6 elsewhere, negative pressure in the smoking room and MERV 14 filters",
+        "Lounges: odor equipment, an assessment approved by a certified professional engineer, a maintenance plan, and a log of any breakdown",
+        "Lounges: protocols that limit staff exposure to smoke, with N95 or KN95 masks or respirators"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-8",
+        "nv-nac-678d",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "NAC 678B.466, 678B.256 (formerly NCCR 10.065, 6.125)",
+      "must_include": [
+        "Drinking-quality water that meets federal standards (40 C.F.R. Part 141)",
+        "Plumbing with no defects that could contaminate product, and drains sized for the work",
+        "Solvents, fertilizers and other waste disposed of under state and local law",
+        "Who pays and who acts if there is a spill. The licensee owes the state or locality the full cost of any cleanup"
+      ],
+      "source_ids": [
+        "nv-nccr-reg-10",
+        "nv-nccr-reg-6",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "NAC 678B.211(1)(b) and (2), 678B.214(11), 678B.220, 678B.259 (formerly NCCR 6.075, 6.080, 6.085, 6.130)",
+      "must_include": [
+        "A written policy on business records: assets, liabilities, transactions, ledgers and the papers behind them",
+        "Inventory records kept at the site at least 5 years from the date on each document",
+        "Loss and theft records kept at least 5 years",
+        "Security malfunction log kept at least 1 year after the last entry",
+        "Camera footage kept at least 30 calendar days",
+        "Labs: proficiency test findings kept at least 5 years. Lounges: illness logs kept at least 2 years",
+        "Written policies kept at the site and shown to the Board on request"
+      ],
+      "source_ids": [
+        "nv-lcb-r103-26ap",
+        "nv-nccr-reg-6",
+        "nv-nccr-reg-11",
+        "nv-nac-678d",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "NRS 678B.340(5), 678B.350(1); NAC 678B.119, 678B.140, 678B.146, 678B.223 (formerly NCCR 5.110, 5.120, 5.130, 6.087)",
+      "must_include": [
+        "Board approval before any ownership transfer, whatever the size, takes effect",
+        "An executive card for every owner of 5 percent or more, officer, managing member and board member",
+        "Notice to the Board within 10 business days when an agent or owner leaves",
+        "Notice within 5 business days of learning that an owner has held 5 percent or more for 45 days in a row",
+        "Agent and executive cards renewed every 2 years, with a yearly affidavit in between",
+        "Who tracks card dates, the Board contact person and the annual license renewal"
+      ],
+      "source_ids": [
+        "nv-nrs-678b",
+        "nv-nccr-reg-5",
+        "nv-nccr-reg-6",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "NAC 678B.214(2), 678B.247, 678B.312, 678B.350, 678B.533 (formerly NCCR 6.080, 6.120, 7.030, 8.010, 11.015); NRS 678B.520(11)(d)",
+      "must_include": [
+        "Cannabis bought only from Nevada licensed establishments, with the whole price paid to the licensed seller",
+        "No royalty, licensing or \"technology\" fee to an unlicensed company as part of a product price",
+        "Nothing advertised or offered to customers as \"free\" or \"donated\" without a purchase in the same transaction",
+        "Display samples from cultivators: 3.5 grams or less in a sealed jar with a mesh screen, never sold or left unattended, then returned or destroyed and logged",
+        "Edible display samples from producers with no cannabis in them",
+        "Labs: no financial interest in a cannabis business, and no refund, rebate, waived fee or different price tied to a failing result"
+      ],
+      "source_ids": [
+        "nv-lcb-r103-26ap",
+        "nv-nccr-reg-6",
+        "nv-nccr-reg-7",
+        "nv-nccr-reg-8",
+        "nv-nccr-reg-11",
+        "nv-ccb-split-payment",
+        "nv-nrs-678b-520",
+        "nv-ccb-nccr-nac-index"
       ]
     }
   ],
@@ -877,12 +2129,12 @@
       "id": "price-collapse",
       "title": "Prices cut in half while output doubled",
       "who": "Cultivators and producers",
-      "problem": "A CCB subcommittee found the price of flower fell from $9.02 to $4.46 per gram between 2019 and 2025 (about 50.5%), while cultivator outbound weight rose from 278,355 to 617,442 pounds (about 121.8%). Cannabis excise revenue fell from a $159 million peak in FY2021 to $111.8 million in FY2025.",
+      "problem": "A CCB subcommittee found the price of flower fell from about $9.02 to $4.46 per gram between 2019 and 2025 (about 50.5%), while cultivator outbound weight rose from about 278,355 to 617,442 pounds (about 121.8%). Money sent to the State Education Fund fell from a $159 million peak in fiscal year 2021 to $95.8 million in fiscal year 2025.",
       "elsewhere": "Oregon reported a median price of $3.75 per gram in 2024, its largest harvest on record, and responded with per-capita license caps.",
       "reform_ideas": [
         {
-          "idea": "Drop the 15% wholesale tax and make it up with a 12% to 15% retail rate",
-          "example": "Nevada CCB Subcommittee on Taxation of Cannabis, 2026 report to the Joint Interim Standing Committee on Revenue (AB 76, 2025)",
+          "idea": "If the 15% wholesale tax is dropped, make it up with a 12% to 15% retail rate",
+          "example": "Nevada CCB Subcommittee on Taxation of Cannabis, 2026 report. The report takes no position on whether to drop the wholesale tax",
           "source_ids": [
             "nv-ccb-tax-report-2026"
           ]
@@ -897,7 +2149,7 @@
       "id": "two-level-tax",
       "title": "Taxed at wholesale and again at retail",
       "who": "Cultivators and retailers",
-      "problem": "Cultivators pay 15% on the first wholesale sale, based on a state fair market value, and stores collect 10% at retail. The subcommittee estimated dropping the wholesale tax would cut about $21 million a year from the State Education Fund unless the retail rate rises.",
+      "problem": "Cultivators pay 15% on the first wholesale sale, and stores collect 10% at retail. Sales between affiliates are taxed on a state fair market value, and other sales on the actual price. The subcommittee estimated that dropping the wholesale tax would cut about $21 million a year from the State Education Fund unless the retail rate rises.",
       "elsewhere": "Washington (37%) and Oregon (17%, plus up to 3% local) tax only the retail sale. Colorado, like Nevada, taxes the grower's first transfer at 15%.",
       "reform_ideas": [
         {
@@ -920,19 +2172,20 @@
         "nv-ccb-tax-report-2026",
         "wa-rcw-69-50-535",
         "or-dor-marijuana-tax",
-        "co-dor-marijuana-excise-tax"
+        "co-dor-marijuana-excise-tax",
+        "nv-tax-fundamentals"
       ]
     },
     {
       "id": "untaxed-competition",
       "title": "Illicit sellers and intoxicating hemp",
       "who": "Licensed retailers and growers",
-      "problem": "The subcommittee estimated the illicit market at about $145 million against a licensed market of about $725 million, and intoxicating hemp sales at about $43 million a year, sold outside the cannabis tax and licensing system.",
+      "problem": "The subcommittee estimated the illicit market at about $145 million against a licensed market of about $725 million. It put intoxicating hemp sales at about $43 million a year, a figure scaled from Minnesota data, sold outside the cannabis tax and licensing system.",
       "elsewhere": null,
       "reform_ideas": [
         {
           "idea": "Put intoxicating hemp retailers under CCB oversight and tax them at cannabis rates",
-          "example": "Nevada CCB subcommittee recommendation 4 (2026)",
+          "example": "Nevada CCB subcommittee report (2026), hemp recommendation",
           "source_ids": [
             "nv-ccb-tax-report-2026"
           ]
@@ -946,7 +2199,7 @@
       "id": "camera-specs",
       "title": "Full-HD camera requirement",
       "who": "All licensees",
-      "problem": "Cameras at entrances, exits, vaults and registers must record 1920 x 1080 at 15 frames per second, 24 hours a day, with 30 days of storage and 24-hour reporting of malfunctions.",
+      "problem": "Cameras at entrances, exits, vaults and registers must record at 1920 x 1080 and 15 frames per second, 24 hours a day, with 30 days of storage, a 55-inch monitor and 24-hour reporting of malfunctions.",
       "elsewhere": "Washington requires 640 x 470 at 10 frames per second. Colorado sets no number, only that playback be suitable for viewing and faces identifiable at the register.",
       "reform_ideas": [
         {
@@ -967,7 +2220,7 @@
       "id": "retail-entry-cost",
       "title": "High fees and capped store licenses",
       "who": "People trying to open a store",
-      "problem": "Retail stores are capped by county (2 in counties under 55,000 people) and the statute allows up to $20,000 to issue a retail license plus a $5,000 nonrefundable application fee.",
+      "problem": "Retail stores are capped by county (2 in counties under 55,000 people). The law allows up to $20,000 to issue a retail license, on top of a $5,000 nonrefundable application fee.",
       "elsewhere": "Washington charges $250 to apply and $1,781 a year for a retail license.",
       "reform_ideas": [],
       "source_ids": [
@@ -978,14 +2231,14 @@
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "Up to $1,000 renewal ($3,000 initial) for an adult-use cultivation facility (statutory maximum)",
+      "display": "Up to $1,000 to renew, up to $3,000 to start, for an adult-use cultivation facility (statutory maximums)",
       "usd": 1000,
       "source_ids": [
         "nv-nrs-678b"
       ]
     },
     "application_fee": {
-      "display": "$5,000 one-time, nonrefundable",
+      "display": "$5,000 one-time, nonrefundable, for most licenses",
       "usd": 5000,
       "source_ids": [
         "nv-nrs-678b"
@@ -999,14 +2252,16 @@
       ]
     },
     "other_cannabis_taxes": {
-      "display": "15% wholesale excise on first wholesale sale, paid by cultivators",
+      "display": "15% wholesale excise on the first wholesale sale, paid by cultivators, plus regular sales tax at retail",
       "source_ids": [
-        "nv-tax-cannabis"
+        "nv-tax-cannabis",
+        "nv-tax-fundamentals"
       ]
     },
     "track_trace_system": {
-      "display": "Seed-to-sale system run by the CCB's contractor; licensees pay its fees",
+      "display": "Metrc; licensees pay user and API fees",
       "source_ids": [
+        "nv-ccb-split-payment",
         "nv-nccr-reg-6"
       ]
     },
@@ -1039,10 +2294,13 @@
       ]
     },
     "delivery_allowed": {
-      "display": "Yes, by retail stores during open hours; 5 ounces per trip",
+      "display": "Yes, by retail stores during open hours; up to 12.5 ounces per trip and 2.5 ounces per home a day",
       "yes": true,
       "source_ids": [
-        "nv-nccr-reg-7"
+        "nv-lcb-r152-24ap",
+        "mjh-2026-09",
+        "nv-nccr-reg-7",
+        "igniteit-2026-09"
       ]
     },
     "social_equity_program": {
@@ -1075,47 +2333,47 @@
       "publisher": "Nevada Cannabis Compliance Board",
       "title": "Laws and regulations",
       "url": "https://ccb.nv.gov/laws-regulations/",
-      "retrieved_on": "2026-12-20"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "nv-nrs-678b",
       "kind": "statute",
       "publisher": "Nevada Legislature",
-      "title": "NRS chapter 678B, Licensing and control of cannabis (including 678B.260, 678B.270, 678B.390)",
+      "title": "NRS chapter 678B, Licensing and control of cannabis (read through 678B.515)",
       "url": "https://www.leg.state.nv.us/NRS/NRS-678B.html",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "nv-nrs-678d",
       "kind": "statute",
       "publisher": "Nevada Legislature",
-      "title": "NRS chapter 678D, Adult use of cannabis (678D.200, 678D.420, 678D.510)",
+      "title": "NRS chapter 678D, Adult use of cannabis",
       "url": "https://www.leg.state.nv.us/NRS/NRS-678D.html",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "nv-nac-678b",
       "kind": "statute",
       "publisher": "Nevada Legislature",
-      "title": "NAC chapter 678B, Licensing and control of cannabis (revised 4-26; section index)",
+      "title": "NAC chapter 678B, Licensing and control of cannabis (index, and section text through 678B.113)",
       "url": "https://www.leg.state.nv.us/nac/NAC-678B.html",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nv-nccr-reg-6",
       "kind": "statute",
       "publisher": "Nevada Cannabis Compliance Board",
-      "title": "NCCR Regulation 6, Production and distribution of cannabis (v. 4/17/24, historical)",
+      "title": "NCCR Regulation 6, Production and distribution of cannabis (v. 4/17/24, now NAC 678B)",
       "url": "https://ccb.nv.gov/wp-content/uploads/2024/04/Reg-6_v041724.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "nv-nccr-reg-7",
       "kind": "statute",
       "publisher": "Nevada Cannabis Compliance Board",
-      "title": "NCCR Regulation 7, Cannabis sales facility (v. 11/15/21, historical)",
+      "title": "NCCR Regulation 7, Cannabis sales facility (v. 11/15/21, now NAC 678B)",
       "url": "https://ccb.nv.gov/wp-content/uploads/2021/12/Reg-7_v111521.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-07"
     },
     {
       "id": "nv-tax-cannabis",
@@ -1123,7 +2381,7 @@
       "publisher": "Nevada Department of Taxation",
       "title": "Cannabis Tax",
       "url": "https://tax.nv.gov/tax-types/cannabis-tax/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nv-ccb-tax-report-2026",
@@ -1131,7 +2389,7 @@
       "publisher": "Nevada Cannabis Compliance Board, Cannabis Advisory Commission",
       "title": "Report and Recommendation of the Subcommittee on Taxation of Cannabis (2026)",
       "url": "https://ccb.nv.gov/wp-content/uploads/2026/09/Taxation-of-Cannabis-Report-Recommendations_9.4.26.pdf",
-      "retrieved_on": "2026-12-11"
+      "retrieved_on": "2026-12-22"
     },
     {
       "id": "nv-leg-home",
@@ -1201,182 +2459,533 @@
       "id": "nv-nccr-reg-10",
       "kind": "statute",
       "publisher": "Nevada Cannabis Compliance Board",
-      "title": "NCCR Regulation 10 (v111423), Production and sanitation; 10.080 waste",
+      "title": "NCCR Regulation 10, Minimum good manufacturing practices (v. 11/14/23, now NAC 678B)",
       "url": "https://ccb.nv.gov/wp-content/uploads/2024/01/Reg-10_v111423.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-23"
     },
     {
       "id": "nv-nccr-reg-12",
       "kind": "statute",
       "publisher": "Nevada Cannabis Compliance Board",
-      "title": "NCCR Regulation 12, Packaging, labeling and advertising",
+      "title": "NCCR Regulation 12, Packaging, labeling and advertising (now NAC 678B)",
       "url": "https://ccb.nv.gov/wp-content/uploads/2025/07/Reg-12.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-22"
     },
     {
       "id": "nv-ccb-nccr-nac-index",
       "kind": "regulator",
       "publisher": "Nevada Cannabis Compliance Board",
-      "title": "Nevada Cannabis Compliance Regulations to Nevada Administrative Code Index (6/18/2026)",
+      "title": "Nevada Cannabis Compliance Regulations to Nevada Administrative Code Index (June 18, 2026)",
       "url": "https://ccb.nv.gov/wp-content/uploads/2026/06/Guidance-NCCR-NAC_INDEX_FINAL.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nv-nac-678d",
       "kind": "statute",
-      "publisher": "Nevada Legislature (Legislative Counsel Bureau)",
-      "title": "NAC chapter 678D, Adult-use cannabis distributors (678D.010-678D.070; rev. 4-26)",
-      "url": "https://www.leg.state.nv.us/NAC/NAC-678D.html",
-      "retrieved_on": "2026-12-21"
+      "publisher": "Nevada Legislature",
+      "title": "NAC chapter 678D, Adult-use cannabis distributors and cannabis consumption lounges (678D.010-678D.400)",
+      "url": "https://www.leg.state.nv.us/nac/NAC-678D.html",
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "nv-lcb-r103-26a",
-      "kind": "regulator",
+      "id": "nv-lcb-r103-26ap",
+      "kind": "statute",
       "publisher": "Nevada Legislative Counsel Bureau (Register of Administrative Regulations)",
-      "title": "Adopted Regulation of the Cannabis Compliance Board, LCB File No. R103-26 (amends NAC 678A and 678B; on the Dec. 15, 2026 Legislative Commission list, effect not confirmed). Reprints current NAC 678B.211, .214 and part of .220 with deletions in brackets.",
-      "url": "http://www.leg.state.nv.us/Register/RegsReviewed/$R103-26A.PDF",
-      "retrieved_on": "2026-12-21"
+      "title": "Approved Regulation, LCB File No. R103-26, filed December 16, 2026 (amends NAC 678A and 678B; digest and Secs. 1-21 read)",
+      "url": "https://www.leg.state.nv.us/Register/2026Register/R103-26AP.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nv-lcb-r152-24ap",
+      "kind": "statute",
+      "publisher": "Nevada Legislative Counsel Bureau (Register of Administrative Regulations)",
+      "title": "Approved Regulation, LCB File No. R152-24, filed December 16, 2026 (digest and Secs. 1-36 read)",
+      "url": "https://www.leg.state.nv.us/Register/2024Register/R152-24AP.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nv-lcb-r103-26i",
+      "kind": "statute",
+      "publisher": "Nevada Legislative Counsel Bureau (Register of Administrative Regulations)",
+      "title": "Proposed regulation as first submitted, LCB File No. R103-26I (April 2026 wording of the packaging, ID and store sections)",
+      "url": "https://www.leg.state.nv.us/Register/2026Register/R103-26I.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nv-lcb-r104-26p",
+      "kind": "statute",
+      "publisher": "Nevada Legislative Counsel Bureau (Register of Administrative Regulations)",
+      "title": "Proposed Regulation, LCB File No. R104-26P (reprints current NAC 678B.542, 678B.554 and 678B.566)",
+      "url": "https://www.leg.state.nv.us/Register/2026Register/R104-26P.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "nv-nccr-reg-5",
+      "kind": "statute",
+      "publisher": "Nevada Cannabis Compliance Board",
+      "title": "NCCR Regulation 5, Licensing and registration cards (v. 4/17/24, now NAC 678B)",
+      "url": "https://ccb.nv.gov/wp-content/uploads/2024/04/Reg-5_v041724-1.pdf",
+      "retrieved_on": "2026-11-21"
+    },
+    {
+      "id": "nv-nccr-reg-8",
+      "kind": "statute",
+      "publisher": "Nevada Cannabis Compliance Board",
+      "title": "NCCR Regulation 8, Cannabis cultivation facility (now NAC 678B)",
+      "url": "https://ccb.nv.gov/wp-content/uploads/2021/05/Reg-8_rev2.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nv-nccr-reg-9",
+      "kind": "statute",
+      "publisher": "Nevada Cannabis Compliance Board",
+      "title": "NCCR Regulation 9, Production of cannabis products (v. 7/21/22, now NAC 678B)",
+      "url": "https://ccb.nv.gov/wp-content/uploads/2022/07/Reg-9_v072122.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nv-nccr-reg-11",
+      "kind": "statute",
+      "publisher": "Nevada Cannabis Compliance Board",
+      "title": "NCCR Regulation 11, Cannabis independent testing laboratory (v. 10/24/23, now NAC 678B)",
+      "url": "https://ccb.nv.gov/wp-content/uploads/2023/11/Reg-11_v102423.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nv-ccb-split-payment",
+      "kind": "regulator",
+      "publisher": "Nevada Cannabis Compliance Board",
+      "title": "Split Payment Guidance (June 23, 2026)",
+      "url": "https://ccb.nv.gov/wp-content/uploads/2026/06/Split-Payment-Guidance.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "nv-ccb-ad-guidance",
+      "kind": "regulator",
+      "publisher": "Nevada Cannabis Compliance Board",
+      "title": "Advertising Guidance (January 2023)",
+      "url": "https://ccb.nv.gov/wp-content/uploads/2023/01/Advertising-Guidance-Issued-January-2023.pdf",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "id": "nv-nrs-678b-520",
+      "kind": "compilation",
+      "publisher": "Counsel Stack (copy of the Nevada Revised Statutes)",
+      "title": "NRS 678B.520, Requirements concerning cannabis products; advertising",
+      "url": "https://law.counselstack.com/statute/nv/678B.520",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "nv-nrs-678b-545",
+      "kind": "compilation",
+      "publisher": "Counsel Stack (copy of the Nevada Revised Statutes)",
+      "title": "NRS 678B.545, Requirement to verify age of consumer",
+      "url": "https://law.counselstack.com/statute/nv/678B.545",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nv-tax-fundamentals",
+      "kind": "government",
+      "publisher": "Nevada Department of Taxation",
+      "title": "Tax Fundamentals for Cannabis Establishments (January 2025)",
+      "url": "https://tax.nv.gov/wp-content/uploads/2025/01/Tax-Fundamentals-for-Cannabis-Establishments_Jan25.pdf",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "mjh-2026-09",
+      "kind": "news",
+      "publisher": "The Marijuana Herald",
+      "title": "Nevada Lawmakers Give Final Approval to Sweeping Marijuana Regulations (September 24, 2026)",
+      "url": "https://themarijuanaherald.com/2026/09/nevada-lawmakers-give-final-approval-to-sweeping-marijuana-regulations-covering-delivery-testing-advertising-and-packaging/",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "mjh-2026-12",
+      "kind": "news",
+      "publisher": "The Marijuana Herald",
+      "title": "Nevada Marijuana Dispensaries Now Allowed to Take Curbside Orders Onsite, New ID Requirements Take Effect (December 2026)",
+      "url": "https://themarijuanaherald.com/2026/12/nevada-marijuana-dispensaries-now-allowed-to-take-curbside-orders-onsite-new-id-requirements-take-effect/",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "igniteit-2026-09",
+      "kind": "news",
+      "publisher": "IgniteIt",
+      "title": "Nevada Cannabis Rules Clear Legislative Review, Expanding Delivery Limits and Changing Testing Requirements (September 25, 2026)",
+      "url": "https://www.igniteitcannabis.com/news/nevada-cannabis-delivery-testing-rules/",
+      "retrieved_on": "2026-12-24"
     }
   ],
   "attempts": [
-    {
-      "url": "https://www.leg.state.nv.us/nac/NAC-678B.html",
-      "on": "2026-12-21",
-      "result": "page too long for the fetch tool; only the table of contents and sections through about 678B.089 (incl. 678B.003) were readable, so NAC section bodies for waste, labels, sales and training were not read"
-    },
-    {
-      "url": "https://www.leg.state.nv.us/NAC/NAC-678B.html",
-      "on": "2026-12-21",
-      "result": "fetch tool reads only the first 120,000 characters (offset past 120,000 returns nothing); table of contents (678B.003-678B.626) and section bodies through 678B.089 readable. Bodies of 678B.208-.330, .475 and .593-.620 not readable here."
-    },
-    {
-      "url": "https://www.leg.state.nv.us/nac/NAC-678A.html",
-      "on": "2026-12-21",
-      "result": "same 120,000-character cut; not needed for these citations"
-    },
-    {
-      "url": "http://www.leg.state.nv.us/Register/RegsReviewed/$R103-26A.PDF",
-      "on": "2026-12-21",
-      "result": "read through Sec. 21; reprints current NAC 678B.211 and .214 in full and 678B.220 through 1(c)(3) (cut mid-sentence). Italics for new text are lost in the text copy, so only bracketed (deleted, i.e. current) wording and wording that matches NCCR 6 could be treated as current."
-    },
-    {
-      "url": "http://www.leg.state.nv.us/Register/RegsReviewed/$R152-24RA.PDF",
-      "on": "2026-12-21",
-      "result": "still amends NCCR numbers (not NAC) and is deferred; not usable for NAC text"
-    },
-    {
-      "url": "https://www.leg.state.nv.us/Register/2026Register/R104-26I.pdf",
-      "on": "2026-12-21",
-      "result": "proposed amendments to NCCR 1, 10, 11 (testing); no NAC text"
-    },
-    {
-      "url": "https://ccb.nv.gov/laws-regulations/",
-      "on": "2026-12-21",
-      "result": "read (stored copy 12-20): NAC 678A-678D linked as current, NCCR labelled historical; no per-section NAC files"
-    },
-    {
-      "url": "https://ccb.nv.gov/guidance/",
-      "on": "2026-12-21",
-      "result": "read; no NAC section texts posted"
-    },
-    {
-      "url": "https://www.leg.state.nv.us/nac/NAC-678B.html",
-      "on": "2026-12-21",
-      "result": "fetch tool keeps only the first 120,000 characters; body text ends inside NAC 678B.089. NAC 678B.208 (training), .211 (policies and procedures), .214, .220 (security), .259 and .289 appear only in the table of contents. Offset 300000 refused (page text capped at 120,000)."
-    },
-    {
-      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NAC/NAC-678B.html",
-      "on": "2026-12-21",
-      "result": "same cap; target sections not reached"
-    },
     {
       "url": "https://www.leg.state.nv.us/NAC/NAC-678B.html",
       "on": "2026-12-21",
       "result": "curl refused by this session's network proxy (403)"
     },
     {
-      "url": "https://ccb.nv.gov/wp-content/uploads/2026/06/Guidance-NCCR-NAC_INDEX_FINAL.pdf",
-      "on": "2026-12-21",
-      "result": "opened; maps NCCR 6.072 to NAC 678B.208, 6.075 to .211, 6.080 to .214, 6.085 to .220, 6.130 to .259, 5.115 to .289 (numbers only, no titles)"
+      "url": "https://www.leg.state.nv.us/nac/NAC-678B.html",
+      "on": "2026-12-25",
+      "result": "read in slices; the page text stops at 120,000 characters, inside NAC 678B.116. Section bodies from 678B.119 on do not load here"
     },
     {
-      "url": "https://ccb.nv.gov/wp-content/uploads/2025/10/R152-24-CCB-rev-100125.pdf",
-      "on": "2026-12-21",
-      "result": "opened; draft proposed regulation R152-24, not adopted; not used as a source"
+      "url": "https://www.leg.state.nv.us/Register/2026Register/R103-26AP.pdf",
+      "on": "2026-12-25",
+      "result": "opened; the text stops at 120,000 characters, inside Sec. 21 (NAC 678B.220). Secs. 22-34 read only through the Legislative Counsel's Digest"
+    },
+    {
+      "url": "https://www.leg.state.nv.us/Register/2024Register/R152-24AP.pdf",
+      "on": "2026-12-25",
+      "result": "opened; the text stops at 120,000 characters, near Sec. 40. Later sections read only through the Legislative Counsel's Digest"
+    },
+    {
+      "url": "https://www.leg.state.nv.us/Register/2026Register/R104-26AP.pdf",
+      "on": "2026-12-25",
+      "result": "did not open"
+    },
+    {
+      "url": "http://www.leg.state.nv.us/Register/RegsReviewed/$R104-26A.PDF",
+      "on": "2026-12-25",
+      "result": "did not open"
+    },
+    {
+      "url": "https://law.justia.com/codes/nevada/chapter-678b/statute-678b-520/",
+      "on": "2026-12-25",
+      "result": "did not open"
+    },
+    {
+      "url": "https://law.justia.com/codes/nevada/chapter-678b/statute-678b-545/",
+      "on": "2026-12-25",
+      "result": "did not open"
     },
     {
       "url": "https://www.leg.state.nv.us/NRS/NRS-678B.html",
-      "on": "2026-12-21",
-      "result": "opened; read in two passes (offset 0 and 100000)"
-    },
-    {
-      "url": "https://www.leg.state.nv.us/NRS/NRS-678B.html",
-      "on": "2026-12-21",
-      "result": "First 100,000 characters ended before 678B.510; read 678B.510 at offset 100,000."
+      "on": "2026-12-25",
+      "result": "read in slices; the text stops inside NRS 678B.515, so 678B.520 and 678B.545 were read in a compilation copy"
     }
   ],
   "gaps": [
-    "The CCB now labels the NCCR as historical; current rules are in NAC chapters 678A-678D. Operating details here come from NCCR Regulations 6 (2024) and 7 (2021); the NAC 678B page was cut off after section 678B.089, so the current NAC text for security (678B.220), tracking (678B.217), waste (678B.475) and delivery (678B.321-330) was not read. The CCB's NCCR-to-NAC index was not opened.",
-    "NCCR 7.025 (2021) set a 1-ounce per-sale limit, but NRS 678D.200 now sets a 2.5-ounce possession limit; the current per-transaction rule was not confirmed.",
-    "Fees in NRS 678B.390 are statutory maximums; the actual fees the CCB charges were not confirmed.",
-    "The tracking rule does not name the vendor (Metrc was not confirmed from a Nevada primary source) or its fees.",
-    "Whether regular sales tax also applies to cannabis was not stated on the Department of Taxation page.",
-    "Testing and failed-lot rules (Regulation 11 / NAC), packaging and labeling (Regulation 12), advertising rules (NRS 678B.520 text) and the waste mixing method were not read.",
+    "NAC 678B.119 to 678B.626 could not be opened as NAC text. Those sections are cited by their current NAC number and were read in the Board's former NCCR regulations, matched with the Board's June 18, 2026 index, then updated from R152-24 and R103-26.",
+    "R152-24, Secs. 40 to 89, and R103-26, Secs. 22 to 34, were read through the Legislative Counsel's Digest, not the full text.",
+    "The new delivery limits (12.5 ounces per trip, 2.5 ounces per home a day) come from two news reports on R152-24. The digest confirms the limits changed but gives no numbers. The new limit for medical-only delivery trips (10 ounces before) was not found.",
+    "The size of a waste disposal that needs extra Board notice was not confirmed. The Board's April 2026 draft used 23,000 grams, 4,000 units or 50 pounds, with photos and camera coverage of the destruction.",
+    "R103-26 also changed other camera and security details in NAC 678B.220 that could not be read. The April 2026 draft raised camera battery backup from 5 to 60 minutes. The draft of R152-24 called for notice of a malfunction to local police only if the agency asks for it.",
+    "R104-26 (lab sampling, ASTM D8334, new sample sizes) was read as proposed. Whether it is final was not confirmed.",
+    "The per-sale limit for edibles sold to adults was not confirmed after R152-24. Before it, the limit was 3,543 mg THC.",
+    "The new THC limit for a package of pills was not confirmed in the rule. NRS 678D.420(2) sets 1,000 mg.",
+    "No recall rule was found. The recall policy here is built on the health hazard and hold order rules.",
+    "No rule was found on what to do during a seed-to-sale system outage, or on hours allowed to enter a harvest or a transfer.",
+    "NRS 678B.520 and 678B.545 were read in a compilation copy, because the Legislature's page stops loading at 678B.515.",
+    "Fees in NRS 678B.390 are statutory maximums. What the Board now charges for each license was not confirmed. The Board's current hourly rate was not confirmed either.",
+    "The violation categories in R152-24 still use NCCR numbers. Their NAC 678A section numbers were not confirmed.",
     "Whether cultivators may sell directly to consumers was not checked.",
-    "Standing committees that hear cannabis bills were not identified from a source; committee URLs not confirmed.",
-    "NCCR 6.082 does not name the seed-to-sale vendor; the CCB laws page links 'Metrc Industry Bulletins' under Guidance, which points to Metrc, but no regulation text naming Metrc was read.",
-    "No rule found on how fast harvests, transfers or manufacturing steps must be entered in the tracking system, or on what to do during a system outage.",
-    "No anything-of-value, inducement or rebate rule between licensees found in NCCR Regulations 6 or 7 as read; only the no-'free'-cannabis advertising rule. NRS 678B and NCCR 13 (distributors) not checked for one.",
-    "NCCR 6.120 does not mention billboards by name, coupons, discounts or event sponsorship beyond events admitting under-21s.",
-    "Regulation 7 on the CCB site is the Nov. 15, 2021 version; Regulation 6 is the Apr. 17, 2024 version. Later amendments, if any, were not found on the laws page.",
-    "No recall section found: NCCR 6, 10 and 13 and the NAC 678B table of contents (rev. 6/7/2026) have none; CCB index lists none. Recall policy not added.",
-    "Could not read NAC 678B bodies (678B.475, .593-.626, .208, .303-.309) to confirm the NAC text matches the NCCR versions cited.",
-    "GPS for distributor vehicles not addressed in NCCR 13.",
-    "The Compliance Board now lists the NCCR as historical and NAC 678A-678D as current. Its NCCR-to-NAC index (June 18, 2026) maps the sections cited here (for example 6.085 to NAC 678B.220 security, 6.082 to 678B.217 tracking, 10.080 to 678B.475 waste). Only NAC 678D (transport) was read in full on Dec 21, 2026; the other entries still cite NCCR wording until the NAC text is read.",
-    "NAC 678B bodies for 678B.208, .217, .223-.229, .247, .250, .259, .303-.330, .475 and .593-.620 could not be read: the Legislature's chapter page is cut at about 678B.089 by the fetch limit and the site offers no per-section pages. Citations moved by the CCB's own NCCR-to-NAC index and checked against the NAC 678B table-of-contents titles; the wording still rests on the last NCCR versions (Reg 6 v. 4/17/24, Reg 7 v. 11/15/21, Reg 10 v. 11/14/23, Reg 12 posted 7/2025), which the index says were codified. Re-read when a full-text copy can be opened.",
-    "Subsection pins (for example 6.085(1)(c)(3), 6.080(10)) were dropped: R103-26A's reprint shows 678B.214 retention at subsection 11 where NCCR 6.080 had it at 10, so NAC subsection numbers cannot be assumed to match NCCR.",
-    "Adopted regulation R103-26 (amends NAC 678A and 678B, including .211, .214, .220) was on the Legislative Commission's Dec. 15, 2026 list; whether it was approved and filed was not confirmed. If it takes effect, 678B.214 variance reports go to 'the appropriate Board agent' instead of immediately to the Executive Director, the security section changes (R103-26I summary: camera battery backup 5 to 60 minutes, entrance wording), training expands, and ID-check and curbside rules change. Re-check NV after filing.",
-    "NCCR 12.070 maps to NAC 678B.253 (required warnings and disclosures in advertising); the ad-warning item in the advertising policy is cited to 678B.247 (NCCR 6.120(1)(e)) and 678B.253 was not added because its text was not read.",
-    "NCCR 7.025 maps to NAC 678B.309 (prohibition on sale exceeding certain amounts); the per-transaction limit was not read, so the sales-id policy still states possession limits from NAC 678B.003.",
-    "Topic-level source_ids for the security, track-trace, inventory-records, waste, employees, sales-limits and delivery-transport topics still list only NCCR sources; add nv-nac-678b and nv-ccb-nccr-nac-index when applying.",
-    "Source co-ccr-3-225 (Colorado, law.cornell.edu copy) is in NV.json for a comparison; not swapped in this NV pass.",
-    "Record retention period not confirmed: it sits in NAC 678B.211 (former NCCR 6.075), which the fetch tool could not reach; the state file's five-year figure comes from the historical NCCR 6.075 and was not re-read today.",
-    "Camera retention not confirmed: NAC 678B.220 (former NCCR 6.085) was not reachable; the state file's 30-day figure is from historical NCCR 6.085.",
-    "Board notice deadlines for theft, loss, security breaches and alarm outages (former NCCR 5.115 / 6.085, now NAC 678B.289 / .220) were not readable today.",
-    "The Board's current NAC text needs another route (a per-section page, a Word copy, or the Legislative Counsel Bureau Register file that codified the NCCR).",
-    "Transport policy (self-audit Dec. 21): whether any license type other than a licensed distributor may transport its own product between adult-use establishments under NAC 678D was not checked."
+    "Limits on coupons, discounts, loyalty programs and gifts between licensees were not found, apart from the free or donated rule and the lab independence rule.",
+    "The banking topic is left out. No Nevada banking rule for cannabis was read.",
+    "Standing committees that hear cannabis bills were not identified from a source."
   ],
   "operating_rules": {
+    "retention": {
+      "value": "5 years from the date on the document for inventory, loss and theft records and for records behind audience-age estimates in ads. Shorter times: 1 year after the last entry for the security malfunction log, and 2 years for lounge illness logs",
+      "citation": "NAC 678B.214(11), 678B.259, 678B.220 (formerly NCCR 6.080, 6.130, 6.085); NRS 678B.520(14); NAC 678D.270(3)",
+      "short": "5 years",
+      "source_ids": [
+        "nv-lcb-r103-26ap",
+        "nv-nccr-reg-6",
+        "nv-nac-678d",
+        "nv-nrs-678b-520",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
+    "camera_days": {
+      "value": "30 calendar days, on site, off site or through a service that gives recordings on demand",
+      "citation": "NAC 678B.220 (formerly NCCR 6.085(1)(c)(3)(VI))",
+      "short": "30 days",
+      "source_ids": [
+        "nv-nccr-reg-6",
+        "nv-ccb-nccr-nac-index"
+      ]
+    },
     "points": [
       {
         "policies": [
-          "all",
-          "employee-training",
+          "diversion-prevention",
+          "inventory",
+          "security"
+        ],
+        "text": "Report any loss or theft to police and the Board within 24 hours of discovering it. Keep the records at least 5 years.",
+        "citation": "NAC 678B.259 (formerly NCCR 6.130)",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "When inventory drops for a reason that is not documented, tell the Board within 24 hours of finding it, investigate, fix the cause in writing, and send the results within 24 hours after the investigation ends.",
+        "citation": "NAC 678B.214(9), as amended by LCB File No. R103-26, Sec. 20",
+        "source_ids": [
+          "nv-lcb-r103-26ap"
+        ]
+      },
+      {
+        "policies": [
+          "diversion-prevention",
+          "inventory"
+        ],
+        "text": "Report an agent suspected of a crime to the Board in writing, and to police, within 24 hours.",
+        "citation": "NAC 678B.214(10), as amended by R103-26, Sec. 20",
+        "source_ids": [
+          "nv-lcb-r103-26ap"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Count all inventory by hand every quarter, using people who do not work in manufacturing. Report a significant variance to the Board agent within 24 hours after the investigation ends.",
+        "citation": "NAC 678B.214(8)(c), as amended by R103-26, Sec. 20",
+        "source_ids": [
+          "nv-lcb-r103-26ap"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Match raw material to finished product for each job. Report a significant variance to the Board agent immediately, and to the establishment that ordered the product.",
+        "citation": "NAC 678B.214(8)(b), as amended by R103-26, Sec. 20",
+        "source_ids": [
+          "nv-lcb-r103-26ap"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Record opening and closing inventory, purchases, harvests, sales, disbursements and waste every day.",
+        "citation": "NAC 678B.214(7)(a)",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-lcb-r103-26ap"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Undocumented variances are violations above 0.25 percent. Above 10 percent is a Category II violation, with a fine of up to $20,000, suspension or revocation for a first offense.",
+        "citation": "NCCR 4.035, 4.040, 4.050, 4.060, as amended by R152-24, Secs. 25-29",
+        "source_ids": [
+          "nv-lcb-r152-24ap"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "delivery"
+        ],
+        "text": "Match all delivery and sales transactions to the seed-to-sale system at close of business each day.",
+        "citation": "NAC 678B.324 (formerly NCCR 7.045(13))",
+        "source_ids": [
+          "nv-nccr-reg-7",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Tag every mature plant and package, and tag immature plants in batches of no more than 150.",
+        "citation": "NAC 678B.217 (formerly NCCR 6.082), as amended by R152-24, Sec. 51",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-lcb-r152-24ap",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Keep camera recordings at least 30 calendar days, and be able to copy at least 7 days of video from 7 cameras onto portable drives.",
+        "citation": "NAC 678B.220 (formerly NCCR 6.085(1)(c)(3)(VI))",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "When an alarm or camera fails, notify the Board within 24 hours with a plan of correction and repair it within 72 hours of finding it. Tell the local police within 24 hours too.",
+        "citation": "NAC 678B.220 (formerly NCCR 6.085(3))",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "When a camera fails, put other coverage in place right away and tell the Board immediately.",
+        "citation": "NAC 678B.220 (formerly NCCR 6.085(4))",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "security",
           "record-retention"
         ],
-        "text": "The establishment's operating documents must include procedures for oversight, accurate recordkeeping and training of the agents who work or volunteer there, including agents supplied by an independent contractor, plus any other procedures the Board sets by regulation.",
-        "citation": "NRS 678B.510(1), (1)(b)-(c)",
+        "text": "Keep the security malfunction and repair log at least 1 year after the last entry.",
+        "citation": "NAC 678B.220 (formerly NCCR 6.085(5))",
         "source_ids": [
-          "nv-nrs-678b"
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
         ]
       },
       {
         "policies": [
           "security"
         ],
-        "text": "Install a video monitoring system that transmits and stores the video feed and that law enforcement can access remotely in real time on request.",
-        "citation": "NRS 678B.510(6)(a)-(b)",
+        "text": "The security manager runs a security audit every 6 months.",
+        "citation": "NAC 678B.220 (formerly NCCR 6.085(6)(a))",
         "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "employee-training"
+        ],
+        "text": "Security training for employees before they start work and once a year after.",
+        "citation": "NAC 678B.220 (formerly NCCR 6.085(6)(b))",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "employee-training"
+        ],
+        "text": "Within 3 months of hire, the security manager, at least one employee or a security contractor completes at least 8 hours of on-site and 8 hours of classroom security training, with a signed attestation.",
+        "citation": "NAC 678B.220 (formerly NCCR 6.085(7))",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Report to the Board within 24 hours of learning of any crime that brought police to the site.",
+        "citation": "NAC 678B.220 (formerly NCCR 6.085(12))",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "emergency",
+          "recall"
+        ],
+        "text": "Stop work in the affected area as soon as you find an imminent health hazard. Report it to the Board as soon as practicable once everyone is safe, and tell the Board before you restart.",
+        "citation": "NAC 678A.540, as amended by R103-26, Sec. 5; NRS 678B.387(1)(a)",
+        "source_ids": [
+          "nv-lcb-r103-26ap",
           "nv-nrs-678b"
         ]
       },
       {
         "policies": [
-          "employee-training",
-          "security"
+          "emergency"
         ],
-        "text": "No one may work or volunteer at an establishment without a Board agent registration card (cannabis executives need an executive registration card); applicant agents sign a pledge not to dispense or divert cannabis to unauthorized persons.",
-        "citation": "NRS 678B.340(1), (2)(b); NRS 678B.350(1)",
+        "text": "A power outage of more than 2 hours or any loss of water counts as a health hazard. You may keep working only under an emergency operating plan the Board agent has approved.",
+        "citation": "NAC 678A.540, as amended by R103-26, Sec. 5; NRS 678B.387(2)",
+        "source_ids": [
+          "nv-lcb-r103-26ap",
+          "nv-nrs-678b"
+        ]
+      },
+      {
+        "policies": [
+          "recall",
+          "inventory"
+        ],
+        "text": "Product under a Board hold may not be moved or sold, and its tags may not be removed, without written approval. A hold ends after 30 days unless a hearing officer extends it.",
+        "citation": "LCB File No. R103-26, Sec. 1 (new section in NAC 678A)",
+        "source_ids": [
+          "nv-lcb-r103-26ap"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "employee-training"
+        ],
+        "text": "Tell the Board within 10 business days after an agent stops working or volunteering, or an owner under 5 percent leaves.",
+        "citation": "NRS 678B.340(5); NAC 678B.140 (formerly NCCR 5.120(4))",
+        "source_ids": [
+          "nv-nrs-678b",
+          "nv-nccr-reg-5",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "employee-training"
+        ],
+        "text": "Tell the Board in writing within 10 working days after a new officer, employee, volunteer or contractor starts.",
+        "citation": "NAC 678B.223 (formerly NCCR 6.087(3))",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "No ownership transfer of any size takes effect until the Board approves the new owner.",
+        "citation": "NAC 678B.119 (formerly NCCR 5.110(1))",
+        "source_ids": [
+          "nv-nccr-reg-5",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "If an owner of less than 5 percent reaches 5 percent and stays there 45 days in a row, tell the Board within 5 business days of learning of it.",
+        "citation": "NAC 678B.119 (formerly NCCR 5.110(10)(e))",
+        "source_ids": [
+          "nv-nccr-reg-5",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "employee-training"
+        ],
+        "text": "Agent and executive cards last 2 years. File the affidavit of no changes on the first anniversary, and renew before the card expires.",
+        "citation": "NRS 678B.340(8)-(9), 678B.350",
         "source_ids": [
           "nv-nrs-678b"
         ]
@@ -1385,32 +2994,275 @@
         "policies": [
           "employee-training"
         ],
-        "text": "Notify the Board within 10 business days after an agent stops working at the establishment.",
-        "citation": "NRS 678B.340(5)",
+        "text": "Ask for a replacement agent card within 3 working days after a card is lost, stolen or destroyed. The old $75 replacement fee was removed.",
+        "citation": "NAC 678B.152 (formerly NCCR 5.140), as amended by R152-24, Sec. 45",
         "source_ids": [
-          "nv-nrs-678b"
+          "nv-nccr-reg-5",
+          "nv-lcb-r152-24ap",
+          "nv-ccb-nccr-nac-index"
         ]
       },
       {
         "policies": [
-          "recall",
-          "quality-testing",
+          "employee-training"
+        ],
+        "text": "An agent who changes name or address updates the Board within 45 days.",
+        "citation": "NAC 678B.155 (formerly NCCR 5.145)",
+        "source_ids": [
+          "nv-nccr-reg-5",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Pay the yearly renewal before the license expires, or stop operating. A license not renewed within 90 days counts as given up.",
+        "citation": "NAC 678B.113",
+        "source_ids": [
+          "nv-nac-678b"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "emergency"
+        ],
+        "text": "Give the Board at least 15 days notice before closing, or notice within 24 hours when a temporary closing could not be planned.",
+        "citation": "NAC 678B.110, as amended by R152-24, Sec. 44",
+        "source_ids": [
+          "nv-nac-678b",
+          "nv-lcb-r152-24ap"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Tell the Board in writing within 24 hours of getting an eviction notice.",
+        "citation": "NAC 678B.196 (formerly NCCR 6.060), as amended by R152-24, Sec. 49",
+        "source_ids": [
+          "nv-lcb-r152-24ap",
+          "nv-ccb-nccr-nac-index",
+          "nv-nccr-reg-6"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Cultivation, production and sales facilities send the quarterly report to the Board by the 30th of January, April, July and October, even with no activity.",
+        "citation": "NAC 678B.262 (formerly NCCR 6.135)",
+        "source_ids": [
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Distributors: report a crash or an unplanned stop to the Board within 24 hours. Report loss or theft to police immediately, and to the Board once people are safe.",
+        "citation": "NAC 678D.010(7), as amended by R152-24, Sec. 85",
+        "source_ids": [
+          "nv-nac-678d",
+          "nv-lcb-r152-24ap"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Store product for no more than 72 hours without written consent from the Board agent.",
+        "citation": "NAC 678D.030(5)",
+        "source_ids": [
+          "nv-nac-678d"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Send two agents when the load is insured for more than $75,000 wholesale and the trip is over 100 miles.",
+        "citation": "NAC 678D.040(5)",
+        "source_ids": [
+          "nv-nac-678d"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery"
+        ],
+        "text": "Keep potentially hazardous products below 41 F (5 C) for the whole trip.",
+        "citation": "NAC 678D.050(5); NAC 678B.330 (formerly NCCR 7.055(4))",
+        "source_ids": [
+          "nv-nac-678d",
+          "nv-nccr-reg-7",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Carry no more than 12.5 ounces per delivery trip, and deliver no more than 2.5 ounces to one home in a day.",
+        "citation": "NAC 678B.327 (formerly NCCR 7.050), as amended by R152-24, Sec. 57",
+        "source_ids": [
+          "nv-lcb-r152-24ap",
+          "mjh-2026-09",
+          "nv-ccb-nccr-nac-index",
+          "nv-nccr-reg-7",
+          "igniteit-2026-09"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Delivery agents report a crash to the store's contact as soon as reasonably possible, and within 12 hours. The store reports loss or theft to police immediately, and to the Board once people are safe.",
+        "citation": "NAC 678B.327 (formerly NCCR 7.050(9)), as amended by R152-24, Sec. 57",
+        "source_ids": [
+          "nv-nccr-reg-7",
+          "nv-lcb-r152-24ap",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "A cultivation facility may ask for up to 50 retests in a calendar year. One lab per lot unless the Board agent approves a second.",
+        "citation": "NAC 678B.566, 678B.569 (formerly NCCR 11.070, 11.075)",
+        "source_ids": [
+          "nv-nccr-reg-11",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: weigh wet cannabis for extraction within 2 hours after harvest, and keep failed samples 30 days before disposal.",
+        "citation": "NAC 678B.554, 678B.566 (formerly NCCR 11.050, 11.070)",
+        "source_ids": [
+          "nv-nccr-reg-11",
+          "nv-lcb-r104-26p",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: tell the Board agent in writing within 24 hours of failing a proficiency test, and repeat it within 30 days. Send accreditation reports to the Board within 3 business days.",
+        "citation": "NAC 678B.536, 678B.548 (formerly NCCR 11.020, 11.040), as amended by R152-24, Sec. 65",
+        "source_ids": [
+          "nv-nccr-reg-11",
+          "nv-lcb-r152-24ap",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: the scientific director works on site at least 10 workdays a month and lives within 200 miles. An interim director may serve up to 90 days unless the Board agent extends it.",
+        "citation": "NAC 678B.530 (formerly NCCR 11.010), as amended by R152-24, Sec. 63",
+        "source_ids": [
+          "nv-nccr-reg-11",
+          "nv-lcb-r152-24ap",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
           "sanitation"
         ],
-        "text": "On becoming aware of a substantial hazard to public health, immediately stop operations and notify the Board.",
-        "citation": "NRS 678B.387(1)(a)",
+        "text": "Tell the Board within 24 hours of any agent with jaundice or a listed infection. Keep an agent with hepatitis A, norovirus, Shigella or toxin-producing E. coli away from open product for 30 days unless the health authority clears them.",
+        "citation": "NAC 678B.226 (formerly NCCR 6.090(5), (7))",
         "source_ids": [
-          "nv-nrs-678b"
+          "nv-nccr-reg-6",
+          "nv-ccb-nccr-nac-index"
         ]
       },
       {
         "policies": [
-          "all"
+          "sanitation"
         ],
-        "text": "The license holder, or a designee, must make themself available for Board inspections.",
-        "citation": "NRS 678B.510(5)",
+        "text": "Production: clean surfaces that touch hazardous foods at least every 4 hours, and cooking and baking surfaces every 24 hours. Mark opened hazardous foods for use within 7 days.",
+        "citation": "NAC 678B.429, 678B.444, 678B.447 (formerly NCCR 9.040, 9.090, 9.100)",
         "source_ids": [
-          "nv-nrs-678b"
+          "nv-nccr-reg-9",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "advertising",
+          "record-retention"
+        ],
+        "text": "Keep the records behind each audience-age estimate at least 5 years.",
+        "citation": "NRS 678B.520(14)",
+        "source_ids": [
+          "nv-nrs-678b-520"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "track-trace"
+        ],
+        "text": "Tell the Board through the seed-to-sale system before making cannabis unusable and disposing of it. Large disposals need extra notice.",
+        "citation": "NAC 678B.475 (formerly NCCR 10.080), as amended by R103-26, Sec. 30",
+        "source_ids": [
+          "nv-nccr-reg-10",
+          "nv-lcb-r103-26ap",
+          "nv-ccb-nccr-nac-index"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Lounges: at least 8 paid hours of training at the start, then 4 paid hours each year.",
+        "citation": "NAC 678D.310(3)",
+        "source_ids": [
+          "nv-nac-678d"
+        ]
+      },
+      {
+        "policies": [
+          "emergency",
+          "sales-id"
+        ],
+        "text": "Lounges: report to the Board within 24 hours any incident where cannabis or food led to medical treatment. Keep illness logs at least 2 years.",
+        "citation": "NAC 678D.270(3), 678D.300",
+        "source_ids": [
+          "nv-nac-678d"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Lounges: stop sales 30 minutes before closing, unless open 24 hours a day.",
+        "citation": "NAC 678D.200(3)",
+        "source_ids": [
+          "nv-nac-678d"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "security"
+        ],
+        "text": "The license holder, or a designee, must be available for Board inspections at any time, with or without notice. The Board inspects at least once a year, and labs at least every 2 years.",
+        "citation": "NRS 678B.510(5); NAC 678B.104(3), (7), as amended by R152-24, Sec. 43",
+        "source_ids": [
+          "nv-nrs-678b",
+          "nv-nac-678b",
+          "nv-lcb-r152-24ap"
         ]
       }
     ]

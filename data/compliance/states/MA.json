@@ -2,15 +2,16 @@
   "state": "MA",
   "name": "Massachusetts",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Cannabis Control Commission (CCC) licenses marijuana establishments under 935 CMR 500 (adult use) and 501 (medical). Small operators have three paths: Tier 1 cultivation (up to 5,000 sq ft), a microbusiness, or a Craft Marijuana Cooperative, with fee waivers for microbusinesses and equity owners. Compliance is heavy on security (90-day video, yearly outside security audit) and towns negotiate host community agreements with fees of up to 3% of gross sales.",
+  "as_of": "2026-12-25",
+  "summary": "The Cannabis Control Commission (CCC) licenses adult-use businesses under 935 CMR 500 and medical businesses under 935 CMR 501. A 2026 reform law doubled the purchase limit to 2 ounces, raised the store cap from three to six, ended required vertical integration for medical businesses and rebuilt the Commission with three members. New grow licenses are frozen through June 30, 2027. The daily work is security (90 days of video and a yearly outside audit), Metrc tracking, 24-hour incident reports and a host community agreement or waiver with your town.",
   "regulator": {
     "name": "Massachusetts Cannabis Control Commission",
     "url": "https://masscannabiscontrol.com/",
-    "rules_url": "https://www.law.cornell.edu/regulations/massachusetts/department-935-CMR/title-935-CMR-500.000",
-    "contact_url": null,
+    "rules_url": "https://masscannabiscontrol.com/public-documents/regulations/",
+    "contact_url": "https://masscannabiscontrol.com/frequently-asked-questions/",
     "source_ids": [
-      "ma-ccc-500-005"
+      "ma-ccc-regs",
+      "ma-ccc-faq"
     ]
   },
   "license_types": [
@@ -18,35 +19,38 @@
       "id": "cultivator-tier-1",
       "name": "Marijuana Cultivator, Tier 1",
       "category": "cultivation",
-      "plain": "Smallest grow tier: up to 5,000 sq ft of canopy. Tiers go up in steps to 100,000 sq ft (Tier 11).",
+      "plain": "Smallest grow tier: up to 5,000 sq ft of canopy. Tiers go up in steps to 100,000 sq ft (Tier 11). New applications are frozen from June 16, 2026 through June 30, 2027.",
       "annual_fee": "$1,250 indoor / $625 outdoor",
       "application_fee": "$200 indoor / $100 outdoor",
       "source_ids": [
-        "ma-ccc-500-005",
-        "ma-500-050"
+        "ma-ccc-500",
+        "ma-500-050",
+        "ma-freeze"
       ]
     },
     {
       "id": "cultivator-tier-2-11",
       "name": "Marijuana Cultivator, Tiers 2 to 11",
       "category": "cultivation",
-      "plain": "Larger grows from 5,001 sq ft (Tier 2) to 100,000 sq ft (Tier 11). No entity may control more than 100,000 sq ft of canopy in total.",
+      "plain": "Larger grows from 5,001 sq ft (Tier 2) to 100,000 sq ft (Tier 11). No one may control more than 100,000 sq ft of canopy in total, medical grows included. New applications are frozen from June 16, 2026 through June 30, 2027.",
       "annual_fee": "Tier 2 $2,500 indoor / $1,250 outdoor up to Tier 11 $50,000 indoor / $25,000 outdoor",
       "application_fee": "$400-$2,000 indoor / $200-$1,500 outdoor",
       "source_ids": [
-        "ma-ccc-500-005",
-        "ma-500-050"
+        "ma-ccc-500",
+        "ma-500-050",
+        "ma-ccc-500-june",
+        "ma-freeze"
       ]
     },
     {
       "id": "craft-coop",
       "name": "Craft Marijuana Cooperative",
       "category": "cultivation",
-      "plain": "A cooperative of Massachusetts residents (12 months) that may grow up to 100,000 sq ft total across locations, manufacture at up to 3 locations, and sell to other licensees, but not to consumers. One license per cooperative.",
+      "plain": "A cooperative of people who have lived in Massachusetts for 12 months. It may grow up to 100,000 sq ft in total across locations, manufacture at up to three locations, and sell to other licensees, but not to consumers. One license per cooperative. At least one member must have filed a federal Schedule F farm return in the past five years, or the co-op must lease land from someone who files one.",
       "annual_fee": "Fee for its total canopy, plus $1,250 indoor / $625 outdoor per location beyond six",
       "application_fee": "Fee for its total canopy, plus $200 indoor / $100 outdoor per location beyond six",
       "source_ids": [
-        "ma-ccc-500-005",
+        "ma-ccc-500",
         "ma-500-050"
       ]
     },
@@ -54,105 +58,223 @@
       "id": "microbusiness",
       "name": "Marijuana Microbusiness",
       "category": "microbusiness",
-      "plain": "A Tier 1 grow (up to 5,000 sq ft) and/or product manufacturer that may buy up to 2,000 lbs a year from others. A majority of owners must be Massachusetts residents for 12 months. With a delivery endorsement it may deliver its own products to consumers.",
-      "annual_fee": "50% of the Tier 1 cultivator and/or product manufacturer fee (e.g., $625 indoor grow)",
+      "plain": "A Tier 1 grow (up to 5,000 sq ft), a product manufacturer, or both. A manufacturing microbusiness may buy up to 2,000 pounds a year (or the equivalent in raw concentrate) from other licensees. Most of its executives or members must have lived in Massachusetts for 12 months. With a delivery endorsement it may deliver its own products to consumers. During the grow freeze, new applications are taken only from businesses majority-owned by social equity or economic empowerment participants.",
+      "annual_fee": "50% of the matching cultivator and/or product manufacturer fee (e.g., $625 for an indoor Tier 1 grow)",
       "application_fee": "$0",
       "source_ids": [
-        "ma-ccc-500-005",
-        "ma-500-050"
+        "ma-ccc-500",
+        "ma-500-050",
+        "ma-freeze"
       ]
     },
     {
       "id": "product-manufacturer",
       "name": "Marijuana Product Manufacturer",
       "category": "manufacturing",
-      "plain": "Makes concentrates, edibles and other marijuana products.",
+      "plain": "Makes concentrates, edibles, vapes and other marijuana products. May sell to other licensees, not to consumers. Limit of three per owner.",
       "annual_fee": "$10,000",
       "application_fee": "$1,500",
       "source_ids": [
-        "ma-ccc-500-005"
+        "ma-ccc-500",
+        "ma-500-050",
+        "ma-gl-94g-16"
       ]
     },
     {
       "id": "retailer",
       "name": "Marijuana Retailer",
       "category": "retail",
-      "plain": "Sells to adults 21 and older. No entity may hold more than three licenses in one class.",
+      "plain": "Sells to adults 21 and older. An owner may hold up to six store licenses. For the first 12 months of the higher cap, only a social equity business may take the sixth; everyone else stops at five.",
       "annual_fee": "$10,000",
       "application_fee": "$1,500",
       "source_ids": [
-        "ma-ccc-500-005",
-        "ma-500-050"
+        "ma-ccc-500",
+        "ma-gl-94g-16",
+        "ma-ch65"
+      ]
+    },
+    {
+      "id": "social-consumption-supplemental",
+      "name": "Social Consumption: Supplemental On-site",
+      "category": "retail",
+      "plain": "Lets an existing licensee, such as a store, grower or microbusiness, add an on-site consumption area. For the first 36 months, only majority social equity or economic empowerment businesses, microbusinesses and craft cooperatives may get one. Your town must opt in.",
+      "annual_fee": "$5,000",
+      "application_fee": "$1,500",
+      "source_ids": [
+        "ma-ccc-500",
+        "ma-ccc-sce",
+        "ma-vicente-sce"
+      ]
+    },
+    {
+      "id": "social-consumption-hospitality",
+      "name": "Social Consumption: Hospitality On-site",
+      "category": "retail",
+      "plain": "A consumption business of its own, or one hosted inside a non-cannabis business. Same 36-month exclusivity and town opt-in as the supplemental license.",
+      "annual_fee": "$5,000",
+      "application_fee": "$1,500",
+      "source_ids": [
+        "ma-ccc-500",
+        "ma-ccc-sce",
+        "ma-vicente-sce"
+      ]
+    },
+    {
+      "id": "event-organizer",
+      "name": "Social Consumption: Marijuana Event Organizer",
+      "category": "retail",
+      "plain": "Runs temporary consumption events under a plan the Commission approves. Up to 30 event days in each town each calendar year.",
+      "annual_fee": "$5,000",
+      "application_fee": "$1,000",
+      "source_ids": [
+        "ma-ccc-500",
+        "ma-ccc-sce",
+        "ma-vicente-sce"
       ]
     },
     {
       "id": "transporter",
       "name": "Marijuana Transporter",
       "category": "distribution",
-      "plain": "Moves product between licensees.",
+      "plain": "Moves product between licensees. An existing licensee may add this license, or a third-party transporter may hold it alone.",
       "annual_fee": "$5,000",
       "application_fee": "$1,500 third-party; $1,000 existing licensee",
       "source_ids": [
-        "ma-ccc-500-005"
+        "ma-ccc-500",
+        "ma-500-050"
       ]
     },
     {
       "id": "courier",
       "name": "Marijuana Courier",
       "category": "delivery",
-      "plain": "Delivers retailer orders to consumers. For an exclusivity period, open only to businesses majority-owned and controlled by Social Equity Program participants or Economic Empowerment applicants.",
-      "annual_fee": "$5,000 (100% off the first year and 50% after for equity-controlled businesses)",
+      "plain": "Delivers orders for a store, or for a medical dispensary, under a delivery agreement. It does not sell. Through April 1, 2029, open only to businesses majority-owned and controlled by Social Equity Program participants or Economic Empowerment applicants. Limit of three.",
+      "annual_fee": "$5,000 (first license fee waived and 50% off after that for equity-owned businesses)",
       "application_fee": "$1,500",
       "source_ids": [
-        "ma-ccc-500-005",
-        "ma-500-050"
+        "ma-ccc-500",
+        "ma-500-050",
+        "ma-delivery-2029"
       ]
     },
     {
       "id": "delivery-operator",
       "name": "Marijuana Delivery Operator",
       "category": "delivery",
-      "plain": "Buys wholesale, warehouses and delivers to consumers. Same equity exclusivity as couriers.",
-      "annual_fee": "$10,000 (100% off the first year and 50% after for equity-controlled businesses)",
+      "plain": "Buys wholesale, runs a warehouse and sells and delivers to consumers. No storefront. Same equity exclusivity and limit of three as couriers.",
+      "annual_fee": "$10,000 (first license fee waived and 50% off after that for equity-owned businesses)",
       "application_fee": "$1,500",
       "source_ids": [
-        "ma-ccc-500-005",
-        "ma-500-050"
+        "ma-ccc-500",
+        "ma-500-050",
+        "ma-delivery-2029"
+      ]
+    },
+    {
+      "id": "delivery-endorsement",
+      "name": "Delivery Endorsement (microbusiness)",
+      "category": "microbusiness",
+      "plain": "Lets a microbusiness deliver what it makes straight to consumers. Same equity exclusivity as the other delivery licenses.",
+      "annual_fee": "$5,000",
+      "application_fee": "$500",
+      "source_ids": [
+        "ma-ccc-500",
+        "ma-500-050",
+        "ma-delivery-2029"
+      ]
+    },
+    {
+      "id": "testing-lab",
+      "name": "Independent Testing Laboratory",
+      "category": "testing",
+      "plain": "Tests product for licensees. Must hold ISO/IEC 17025 accreditation (or another certification the Commission approves) before final licensure. A lab, its owners and its controllers may not hold any other kind of cannabis license.",
+      "annual_fee": "$10,000",
+      "application_fee": "$1,500",
+      "source_ids": [
+        "ma-ccc-500",
+        "ma-500-050",
+        "ma-ccc-500-june"
+      ]
+    },
+    {
+      "id": "research-facility",
+      "name": "Marijuana Research Facility",
+      "category": "all",
+      "plain": "For cannabis research. Each research project also needs a permit ($1,000 application and $1,000 fee).",
+      "annual_fee": "$1,000",
+      "application_fee": "$300",
+      "source_ids": [
+        "ma-ccc-500"
+      ]
+    },
+    {
+      "id": "medical-treatment-center",
+      "name": "Fully Integrated Medical Marijuana Treatment Center",
+      "category": "all",
+      "plain": "Grows, makes and dispenses medical marijuana for registered patients. Limit of three. Since April 2026 the law no longer requires a medical business to do all three. The Commission may create other medical licenses, and those go only to social equity businesses for the first 24 months.",
+      "annual_fee": "$50,000",
+      "application_fee": "$3,500",
+      "source_ids": [
+        "ma-ccc-501",
+        "ma-gl-94g-16",
+        "ma-ch65"
       ]
     }
   ],
   "topics": [
     {
       "id": "licensing",
-      "title": "Licenses and ownership limits",
+      "title": "Licenses, limits and fees",
       "applies_to": [
         "all"
       ],
-      "plain": "No one may control more than three licenses in a class or more than 100,000 sq ft of canopy. Microbusinesses pay no application fee and half the license fee; equity and certified small MBE, WBE and VBE businesses get fee waivers too.",
+      "plain": "One owner may control up to six stores, three grow licenses, three manufacturing licenses and three medical treatment centers, and no more than 100,000 sq ft of canopy. New grow licenses are frozen through June 30, 2027. Microbusinesses pay no application fee and half the license fee. Equity businesses and certified small minority-, women- and veteran-owned businesses get fee breaks too.",
       "qa": [
         {
           "q": "Can I own four retail stores?",
-          "a": "no",
-          "detail": "No entity with direct or indirect control may hold more than three licenses in one class.",
-          "citation": "935 CMR 500.050(1)(b)1",
+          "a": "yes",
+          "detail": "The cap went from three to six on April 19, 2026. For the first 12 months after the Commission began taking applications under the new cap, only a social equity business may hold a sixth. Others stop at five.",
+          "citation": "M.G.L. c. 94G, § 16(a); St. 2026, c. 65, § 60; 935 CMR 500.050(1)(b)1",
           "source_ids": [
-            "ma-500-050"
+            "ma-gl-94g-16",
+            "ma-ch65",
+            "ma-ccc-500"
+          ]
+        },
+        {
+          "q": "Does a small investment count toward the cap?",
+          "a": "depends",
+          "detail": "Not if the person holds less than 20% of the equity and has no direct or indirect control of the business. Owners of 10% or more are still disclosed and background checked.",
+          "citation": "M.G.L. c. 94G, § 16(b)",
+          "source_ids": [
+            "ma-gl-94g-16",
+            "ma-vicente-regs"
+          ]
+        },
+        {
+          "q": "Can I apply for a new grow license now?",
+          "a": "no",
+          "detail": "The Commission froze new indoor and outdoor cultivator applications on June 16, 2026 and extended the freeze to June 30, 2027. Microbusiness applications that are majority owned by equity participants are still accepted, and applications filed before June 16 stay in review.",
+          "citation": "Commission bulletins of June 12 and October 9, 2026",
+          "source_ids": [
+            "ma-freeze",
+            "ma-freeze-mjbiz"
           ]
         },
         {
           "q": "Does a microbusiness pay an application fee?",
           "a": "no",
-          "detail": "The application fee is $0, and the annual fee is 50% of the matching Tier 1 cultivator and/or manufacturer fee.",
-          "citation": "935 CMR 500.005",
+          "detail": "The application fee is $0, and the annual fee is 50% of the matching cultivator and/or manufacturer fee.",
+          "citation": "935 CMR 500.005(1)",
           "source_ids": [
-            "ma-ccc-500-005"
+            "ma-ccc-500"
           ]
         },
         {
           "q": "Can a craft cooperative sell to consumers?",
           "a": "no",
           "detail": "It may grow, manufacture, package, brand and transfer to licensees, but not sell to consumers.",
-          "citation": "935 CMR 500.050(3)(f)",
+          "citation": "935 CMR 500.050(3)",
           "source_ids": [
             "ma-500-050"
           ]
@@ -160,16 +282,96 @@
         {
           "q": "Do equity-owned businesses get a fee break?",
           "a": "yes",
-          "detail": "Application fees are waived and annual fees cut 50% for businesses majority-owned by Social Equity Program participants or Economic Empowerment applicants, and for certified small MBE, WBE and VBE businesses.",
-          "citation": "935 CMR 500.005",
+          "detail": "Application fees are waived and annual fees cut 50% for businesses majority-owned by Social Equity Program participants or Economic Empowerment applicants, and for certified small minority-, women- and veteran-owned businesses. Background check costs are not waived.",
+          "citation": "935 CMR 500.005(1)(b)",
           "source_ids": [
-            "ma-ccc-500-005"
+            "ma-ccc-500"
+          ]
+        },
+        {
+          "q": "Does my license expire every year?",
+          "a": "yes",
+          "detail": "A license runs one year from the date of the provisional license. File the renewal and fee at least 90 calendar days before it expires, with proof of what you did on your positive impact and diversity plans.",
+          "citation": "935 CMR 500.103(4)(a)-(b)",
+          "source_ids": [
+            "ma-500-103"
+          ]
+        },
+        {
+          "q": "Can I start building before the Commission approves my plans?",
+          "a": "no",
+          "detail": "Construction may not begin until the Commission approves the architectural plans. The review fee is $1,500.",
+          "citation": "935 CMR 500.103(1)(a); 500.005(1)(e)",
+          "source_ids": [
+            "ma-500-103",
+            "ma-ccc-500"
+          ]
+        },
+        {
+          "q": "Can a grower move up a tier?",
+          "a": "depends",
+          "detail": "Yes if you sold at least 85% of your product while at the top of your tier: over six months indoors, or over the last harvest season outdoors. If you sold less than 70%, the Commission may drop you a tier at renewal.",
+          "citation": "935 CMR 500.050(2)(c)-(d)",
+          "source_ids": [
+            "ma-500-050"
+          ]
+        },
+        {
+          "q": "Can a testing lab owner also own a store?",
+          "a": "no",
+          "detail": "A testing lab, its controllers and anyone with 10% or more of its equity may not hold any other class of license.",
+          "citation": "935 CMR 500.050(1)(b)2",
+          "source_ids": [
+            "ma-ccc-500-june"
+          ]
+        },
+        {
+          "q": "Does a medical business still have to grow, make and sell?",
+          "a": "no",
+          "detail": "Since April 2026 the state may not require a medical licensee to do all three. Fully integrated centers can keep doing so.",
+          "citation": "St. 2026, c. 65, §§ 51, 53, 61",
+          "source_ids": [
+            "ma-ch65",
+            "ma-vicente-ch65"
+          ]
+        },
+        {
+          "q": "Is the Commission still the regulator after the 2026 reform law?",
+          "a": "yes",
+          "detail": "The law cut it from five members to three, all named by the governor. A new chair and two commissioners were named on May 19, 2026. Existing licenses and approvals carried over.",
+          "citation": "St. 2026, c. 65, §§ 1, 62-63 (M.G.L. c. 6, § 223)",
+          "source_ids": [
+            "ma-ch65",
+            "ma-gov-ccc"
+          ]
+        },
+        {
+          "q": "Did voters repeal adult-use sales in 2026?",
+          "a": "no",
+          "detail": "Question 8 failed in November 2026, with about 76% voting against repeal when nearly 90% of votes were counted.",
+          "citation": "2026 Massachusetts ballot, Question 8",
+          "source_ids": [
+            "ma-q8"
+          ]
+        },
+        {
+          "q": "Are the rules changing again soon?",
+          "a": "yes",
+          "detail": "Draft rules were released on December 17, 2026. Comments run January 1 to February 2, 2027, with a hearing on February 2 and a final vote expected in March. They cover testing, ads, agent registration, medical licenses and overdue bills. Follow the current rules until then.",
+          "citation": "Commission draft regulations of December 17, 2026",
+          "source_ids": [
+            "ma-draft-2027",
+            "ma-ccc-regs"
           ]
         }
       ],
       "source_ids": [
+        "ma-gl-94g-16",
+        "ma-ch65",
+        "ma-ccc-500",
         "ma-500-050",
-        "ma-ccc-500-005"
+        "ma-500-103",
+        "ma-freeze"
       ]
     },
     {
@@ -178,13 +380,13 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Towns may limit or (often by ballot vote) ban types of marijuana establishments. Every new or renewing licensee signs a host community agreement; any community impact fee is capped at 3% of gross sales, must match documented town costs, and ends after year eight. The CCC must approve each agreement.",
+      "plain": "Towns may limit or (often by ballot vote) ban types of marijuana businesses. Every new or renewing licensee needs a host community agreement or a signed waiver from the town. Any community impact fee is capped at 3% of gross sales, must match documented town costs, and ends after year eight. The Commission approves each agreement.",
       "qa": [
         {
           "q": "Can my town ban marijuana businesses?",
           "a": "depends",
-          "detail": "Yes, but a by-law that bans a type of establishment or caps retailers below 20% of package-store licenses must go to the voters first.",
-          "citation": "M.G.L. c. 94G, § 3(a)(2)",
+          "detail": "Yes, but a by-law that bans a type of business or caps stores below 20% of the town's package-store licenses must go to the voters first.",
+          "citation": "M.G.L. c. 94G, § 3(a)(2), (e)",
           "source_ids": [
             "ma-gl-94g-3"
           ]
@@ -192,19 +394,58 @@
         {
           "q": "Can the town charge more than 3% of my sales?",
           "a": "no",
-          "detail": "A community impact fee may not exceed 3% of gross sales, must relate to documented costs, and cannot be charged after the eighth year.",
-          "citation": "M.G.L. c. 94G, § 3(d)(2)(i)",
+          "detail": "A community impact fee may not exceed 3% of gross sales, must relate to documented costs, and cannot be charged after the eighth year. It may not be written as a flat percentage of sales.",
+          "citation": "M.G.L. c. 94G, § 3(d)(2)(i); 935 CMR 500.180(2)(k)",
           "source_ids": [
-            "ma-gl-94g-3"
+            "ma-gl-94g-3",
+            "ma-500-180"
           ]
         },
         {
           "q": "Can the town ask for donations on top of the fee?",
           "a": "no",
-          "detail": "The fee covers all payments; other monetary, in-kind or charitable obligations are barred and void.",
-          "citation": "M.G.L. c. 94G, § 3(d)(2)(ii)",
+          "detail": "The fee covers all payments. Other monetary, in-kind or charitable obligations in the agreement are barred.",
+          "citation": "M.G.L. c. 94G, § 3(d)(2)(ii); 935 CMR 500.180(2)(k)-(l)",
           "source_ids": [
-            "ma-gl-94g-3"
+            "ma-gl-94g-3",
+            "ma-500-180"
+          ]
+        },
+        {
+          "q": "Can the town waive the host community agreement?",
+          "a": "yes",
+          "detail": "A written waiver signed by both sides and filed with the Commission replaces the agreement. It must be a full waiver with no conditions or end date.",
+          "citation": "M.G.L. c. 94G, § 3(d)(4); 935 CMR 500.180(5)",
+          "source_ids": [
+            "ma-gl-94g-3",
+            "ma-500-180"
+          ]
+        },
+        {
+          "q": "Is there a deadline for the town to bill the impact fee?",
+          "a": "yes",
+          "detail": "The town must send an itemized invoice within one month after your license anniversary or lose that year's fee. You send the invoice to the Commission within 30 calendar days of getting it.",
+          "citation": "935 CMR 500.180(4)(a)6-7",
+          "source_ids": [
+            "ma-500-180"
+          ]
+        },
+        {
+          "q": "Do I have to stay away from schools?",
+          "a": "yes",
+          "detail": "The entrance must be at least 500 feet from a school entrance unless a local ordinance sets a shorter distance.",
+          "citation": "935 CMR 500.110(3)",
+          "source_ids": [
+            "ma-500-110"
+          ]
+        },
+        {
+          "q": "Do I hold a public meeting before I apply?",
+          "a": "yes",
+          "detail": "Hold a community outreach meeting within the six months before you apply. Publish notice at least 14 calendar days ahead and mail neighbors within 300 feet at least seven calendar days ahead.",
+          "citation": "935 CMR 500.101(1)(a)9",
+          "source_ids": [
+            "ma-500-101"
           ]
         },
         {
@@ -218,52 +459,88 @@
         }
       ],
       "source_ids": [
-        "ma-gl-94g-3"
+        "ma-gl-94g-3",
+        "ma-500-180",
+        "ma-500-101"
       ]
     },
     {
       "id": "track-trace",
-      "title": "Seed-to-sale tracking",
+      "title": "Seed-to-sale tracking (Metrc)",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail",
-        "microbusiness",
-        "delivery"
+        "all"
       ],
-      "plain": "All plants and packages carry tags and are tracked in the state seed-to-sale system of record. Failing to enter inventory can cost the license. Small businesses skip the monthly program fee but still pay for tags.",
+      "plain": "The state system of record is Metrc. All plants and packages carry tags, and every sale, transfer, sample and waste entry goes in. Failing to enter inventory can cost the license. Small and equity businesses skip the monthly program fee but still pay for tags.",
       "qa": [
         {
           "q": "Do I have to tag plants and packages?",
           "a": "yes",
-          "detail": "Plant tags and package tags are required and all product is tracked in the seed-to-sale system of record.",
-          "citation": "935 CMR 500.105(8)(e), (g)",
+          "detail": "Plant tags and package tags are required, and all seeds, clones, plants and products are tracked in the system.",
+          "citation": "935 CMR 500.105(8)(e)",
           "source_ids": [
             "ma-500-105"
+          ]
+        },
+        {
+          "q": "Is Metrc the state system?",
+          "a": "yes",
+          "detail": "The Commission names Metrc as its seed-to-sale system of record.",
+          "citation": "Commission FAQ",
+          "source_ids": [
+            "ma-ccc-faq"
           ]
         },
         {
           "q": "Do microbusinesses pay the monthly seed-to-sale fee?",
           "a": "no",
-          "detail": "Monthly program fees are waived for craft cooperatives, microbusinesses, equity-controlled businesses and certified small MBE/WBE/VBEs. Tag fees are not waived.",
-          "citation": "935 CMR 500.005",
+          "detail": "Monthly program fees are waived for craft cooperatives, microbusinesses, equity-owned businesses and certified small minority-, women- and veteran-owned businesses. Tag fees are not waived.",
+          "citation": "935 CMR 500.005(1)(b)",
           "source_ids": [
-            "ma-ccc-500-005"
+            "ma-ccc-500"
           ]
         },
         {
           "q": "Can not entering inventory cost me my license?",
           "a": "yes",
-          "detail": "Failing to enter inventory into the system of record may lead to suspension or revocation.",
-          "citation": "935 CMR 500.105(8)(f)",
+          "detail": "Failing to enter inventory into the system may lead to suspension or revocation. So can distributing product that is not tracked.",
+          "citation": "935 CMR 500.105(8)(f)-(g)",
           "source_ids": [
             "ma-500-105"
+          ]
+        },
+        {
+          "q": "Do counts have to match Metrc every day?",
+          "a": "yes",
+          "detail": "Commission guidance says physical inventory must match Metrc by the end of the day, and all waste is accounted for by the end of the business day.",
+          "citation": "Commission Seed-to-Sale Guidance (May 2021)",
+          "source_ids": [
+            "ma-ccc-s2s"
+          ]
+        },
+        {
+          "q": "Is there a deadline to fix a wrong sale in Metrc?",
+          "a": "yes",
+          "detail": "Void or edit each affected receipt and reconcile both Metrc and your register within 24 hours.",
+          "citation": "Commission Seed-to-Sale Guidance (May 2021)",
+          "source_ids": [
+            "ma-ccc-s2s"
+          ]
+        },
+        {
+          "q": "Can I average plant weights at harvest?",
+          "a": "no",
+          "detail": "Weigh each plant. If a wet weight was entered wrong, ask Metrc Support for a fix within 48 hours; after that, file an incident report with a corrective plan.",
+          "citation": "Commission Seed-to-Sale Guidance (May 2021)",
+          "source_ids": [
+            "ma-ccc-s2s"
           ]
         }
       ],
       "source_ids": [
         "ma-500-105",
-        "ma-ccc-500-005"
+        "ma-ccc-s2s",
+        "ma-ccc-faq",
+        "ma-ccc-500"
       ]
     },
     {
@@ -272,13 +549,13 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Cameras record 24 hours a day and footage is kept 90 days. Alarms need a backup and a panic button tied to police, and systems must run 4 hours on backup power. A Commission-approved vendor audits security every year at your cost.",
+      "plain": "Cameras record 24 hours a day and footage is kept 90 days. Alarms need a backup and a panic button tied to public safety, and systems must run 4 hours on backup power. Test everything every 30 days. A Commission-approved vendor audits security every year at your cost.",
       "qa": [
         {
-          "q": "How long must I keep video?",
-          "a": "depends",
-          "detail": "At least 90 calendar days, recorded 24 hours a day, or longer if the CCC asks.",
-          "citation": "935 CMR 500.110(5)(a)5",
+          "q": "Is there a minimum time to keep video?",
+          "a": "yes",
+          "detail": "At least 90 calendar days, recorded 24 hours a day, or longer if the Commission asks or an investigation is open.",
+          "citation": "935 CMR 500.110(5)(a)5, (6)(a)5",
           "source_ids": [
             "ma-500-110"
           ]
@@ -286,17 +563,17 @@
         {
           "q": "Do I need a yearly outside security audit?",
           "a": "yes",
-          "detail": "A Commission-approved vendor audits each year at your expense; the report is due within 30 days, and a mitigation plan within 10 business days if concerns are found.",
+          "detail": "A Commission-approved vendor audits each year at your expense. The report is due within 30 calendar days of the audit, and a mitigation plan within 10 business days after that if concerns are found.",
           "citation": "935 CMR 500.110(10)",
           "source_ids": [
             "ma-500-110"
           ]
         },
         {
-          "q": "How fast do I report a break-in?",
-          "a": "depends",
-          "detail": "Immediately, and no later than 24 hours, to police and the CCC; written report within 10 calendar days.",
-          "citation": "935 CMR 500.110(9)",
+          "q": "Is there a deadline to report a break-in?",
+          "a": "yes",
+          "detail": "Tell police and the Commission immediately, and no later than 24 hours after you discover it. File a written report within 10 calendar days.",
+          "citation": "935 CMR 500.110(9)(a)-(b)",
           "source_ids": [
             "ma-500-110"
           ]
@@ -304,8 +581,54 @@
         {
           "q": "Do I need backup power for security?",
           "a": "yes",
-          "detail": "Indoor systems must keep running at least 4 hours in an outage.",
+          "detail": "Cameras and alarms must keep running at least 4 hours in an outage. If it looks longer, work out extra steps with the Commission.",
           "citation": "935 CMR 500.110(5)(a)8",
+          "source_ids": [
+            "ma-500-110"
+          ]
+        },
+        {
+          "q": "Do I have to test the equipment?",
+          "a": "yes",
+          "detail": "Inspect and test all security equipment at least once every 30 calendar days.",
+          "citation": "935 CMR 500.110(5)(f), (6)(e)",
+          "source_ids": [
+            "ma-500-110"
+          ]
+        },
+        {
+          "q": "Do I report a broken alarm?",
+          "a": "depends",
+          "detail": "Yes if it is expected to stay down more than eight hours. Report within 24 hours. The system itself must alert your staff within five minutes of a failure.",
+          "citation": "935 CMR 500.110(5)(a)2, (9)(a)8",
+          "source_ids": [
+            "ma-500-110"
+          ]
+        },
+        {
+          "q": "Can visitors walk through the grow or back room?",
+          "a": "depends",
+          "detail": "Only 21 or older, logged in and out, wearing a visitor badge and escorted by an agent. The log must be open to the Commission at all times.",
+          "citation": "935 CMR 500.110(4)(e); 500.002",
+          "source_ids": [
+            "ma-500-110",
+            "ma-ccc-500"
+          ]
+        },
+        {
+          "q": "Do police get my floor plan and security plan?",
+          "a": "yes",
+          "detail": "Share the floor plan and the security plan with local police, and the fire department where the rule calls for it, and send updates when the plan changes in a material way.",
+          "citation": "935 CMR 500.110(1)(p)-(q)",
+          "source_ids": [
+            "ma-500-110"
+          ]
+        },
+        {
+          "q": "Can I use a different security measure than the rule lists?",
+          "a": "depends",
+          "detail": "Yes if the Commission approves it. Ask on its form. The local police chief gets 30 days to give an opinion.",
+          "citation": "935 CMR 500.110(2)",
           "source_ids": [
             "ma-500-110"
           ]
@@ -321,12 +644,12 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Count growing and stored marijuana monthly and do a full inventory each year. Report unusual discrepancies within 24 hours. Training records are kept 4 years and waste records 3 years.",
+      "plain": "Count growing and finished marijuana every month and do a full inventory each year. Report discrepancies within 24 hours. Training records are kept 4 years, waste records 3 years, and most other records at least 1 year.",
       "qa": [
         {
-          "q": "How often do I count inventory?",
-          "a": "depends",
-          "detail": "Monthly for marijuana in cultivation and finished stock, plus an annual comprehensive inventory, each signed by the people who did it.",
+          "q": "Do I have to count inventory every month?",
+          "a": "yes",
+          "detail": "Count marijuana in cultivation and finished stock monthly, and do a full inventory at least once a year. Each record shows the date, the findings, and the names, signatures and titles of the people who counted.",
           "citation": "935 CMR 500.105(8)(c)-(d)",
           "source_ids": [
             "ma-500-105"
@@ -335,25 +658,66 @@
         {
           "q": "Must I report an inventory discrepancy?",
           "a": "yes",
-          "detail": "Within 24 hours.",
-          "citation": "935 CMR 500.110(8)(f); 500.105(13)(b)",
+          "detail": "Tell police and the Commission immediately and within 24 hours at most, then send a written report within 10 calendar days.",
+          "citation": "935 CMR 500.110(9)(a)1, (9)(b)",
           "source_ids": [
+            "ma-500-110"
+          ]
+        },
+        {
+          "q": "Is there one retention period for all records?",
+          "a": "no",
+          "detail": "Training records 4 years. Waste records 3 years. Personnel files at least 12 months after someone leaves. Manifests, incident reports and test results at least 1 year. Keeping everything 4 years covers all of these.",
+          "citation": "935 CMR 500.105(2)(a), (9)(d), (12)(d), (13)(f)5; 500.110(9)(c); 500.160(5)",
+          "source_ids": [
+            "ma-500-105",
             "ma-500-110",
+            "ma-500-160"
+          ]
+        },
+        {
+          "q": "Do I keep records after I close?",
+          "a": "yes",
+          "detail": "At least two years after closing, at your expense, in a form and place the Commission accepts.",
+          "citation": "935 CMR 500.105(9)(g)",
+          "source_ids": [
             "ma-500-105"
           ]
         },
         {
-          "q": "How long do I keep test results?",
-          "a": "depends",
-          "detail": "At least one year. Results older than a year are expired and the product must be retested before sale.",
+          "q": "Is there a time limit on test results?",
+          "a": "yes",
+          "detail": "Keep them at least one year. Results older than a year are expired, and the product must be retested before sale.",
           "citation": "935 CMR 500.160(5)",
           "source_ids": [
             "ma-500-160"
           ]
+        },
+        {
+          "q": "Do I keep pay and bonus records for owners?",
+          "a": "yes",
+          "detail": "Business records must cover assets, transactions, books of account, sales records, and salary, bonuses and anything of value paid to people with control.",
+          "citation": "935 CMR 500.105(9)(e)",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Do stores that also serve patients set product aside?",
+          "a": "yes",
+          "detail": "A shop that also serves medical patients reserves 35% of its products in its first six months, then enough to meet the last six months of patient sales. Check that supply every week and keep those records six months.",
+          "citation": "935 CMR 500.140(15); 501.140(13)",
+          "source_ids": [
+            "ma-500-140",
+            "ma-501-140"
+          ]
         }
       ],
       "source_ids": [
-        "ma-500-105"
+        "ma-500-105",
+        "ma-500-110",
+        "ma-500-160",
+        "ma-500-140"
       ]
     },
     {
@@ -362,40 +726,81 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "microbusiness"
+        "microbusiness",
+        "retail",
+        "testing"
       ],
-      "plain": "Nothing is sold until an independent lab passes it for cannabinoids and contaminants (vapes also for metals and vitamin E acetate). After a contaminant failure you choose: reanalyze (with a second-lab confirmation), remediate (up to twice), or destroy.",
+      "plain": "Nothing is sold until an independent lab passes it for cannabinoids and contaminants. Vapes are also screened for heavy metals and vitamin E acetate. After a contaminant failure you choose: reanalyze (with a second-lab confirmation), remediate (up to twice), or destroy.",
       "qa": [
         {
           "q": "Can I retest a failed batch?",
           "a": "depends",
-          "detail": "Yes, at the original lab; if it passes, a second lab must confirm before sale.",
+          "detail": "Yes, at the original lab. If it passes, a second lab must confirm before sale.",
           "citation": "935 CMR 500.160(13)(a)",
           "source_ids": [
             "ma-500-160"
           ]
         },
         {
-          "q": "How many times can I remediate?",
-          "a": "depends",
-          "detail": "At most two times. Fail after the second remediation and the product must be destroyed.",
+          "q": "Can I remediate as many times as I want?",
+          "a": "no",
+          "detail": "Two times at most, with a full-panel test each time. If it fails after the second remediation, it must be destroyed.",
           "citation": "935 CMR 500.160(13)(b)",
           "source_ids": [
             "ma-500-160"
           ]
         },
         {
-          "q": "Do I tell the CCC when contamination can't be fixed?",
+          "q": "Do I tell the Commission when contamination can't be fixed?",
           "a": "yes",
-          "detail": "Within 72 hours, with a destruction plan and a plan to find the source. The lab reports separately.",
+          "detail": "Within 72 hours, with a plan to destroy the product and find the source. The lab gives its own separate notice.",
           "citation": "935 CMR 500.160(4)",
           "source_ids": [
             "ma-500-160"
           ]
+        },
+        {
+          "q": "Do clones and seeds need testing?",
+          "a": "depends",
+          "detail": "Clones are tested but skip the metals test. Seeds are not subject to these testing rules.",
+          "citation": "935 CMR 500.160(6)-(7)",
+          "source_ids": [
+            "ma-500-160"
+          ]
+        },
+        {
+          "q": "Do vapes need extra testing?",
+          "a": "yes",
+          "detail": "The finished vape is screened for heavy metals and vitamin E acetate. Makers keep a certificate of analysis for each thickener, thinner and terpene and pass it on to wholesale buyers.",
+          "citation": "935 CMR 500.160(2); 500.130(4)(c)",
+          "source_ids": [
+            "ma-500-160",
+            "ma-500-130"
+          ]
+        },
+        {
+          "q": "Do I need a written plan for failed tests?",
+          "a": "yes",
+          "detail": "Every licensee needs a written policy for responding to results above the limits.",
+          "citation": "935 CMR 500.160(4)",
+          "source_ids": [
+            "ma-500-160"
+          ]
+        },
+        {
+          "q": "Can lab staff take payment from a grower or store?",
+          "a": "no",
+          "detail": "Lab workers may not take pay from a business the lab tests, beyond reasonable contract fees to the lab, and may not work for other cannabis businesses while they are lab agents.",
+          "citation": "935 CMR 500.029; 500.050(7)",
+          "source_ids": [
+            "ma-ccc-500",
+            "ma-500-050"
+          ]
         }
       ],
       "source_ids": [
-        "ma-500-160"
+        "ma-500-160",
+        "ma-500-130"
       ]
     },
     {
@@ -405,41 +810,84 @@
         "cultivation",
         "manufacturing",
         "microbusiness",
-        "retail"
+        "retail",
+        "delivery"
       ],
-      "plain": "Packaging is opaque, plain and child-resistant. No edible serving may exceed 5 mg THC; solid edibles must be scored and drinks single-serving. Labels show batch, weight, cannabinoid profile, the CCC symbol and a test statement.",
+      "plain": "Packaging is opaque, plain and child-resistant. No edible serving may exceed 5 mg THC and no package may exceed 100 mg, before the 10% testing variance. Solid edibles must be scored and drinks single-serving. Labels show batch, weight, cannabinoid profile, the Commission's symbols and a test statement.",
       "qa": [
         {
-          "q": "What is the most THC per edible serving?",
-          "a": "depends",
-          "detail": "5 mg per serving, within a ±10% testing variance.",
-          "citation": "935 CMR 500.105(6)(e); 500.160(12)",
+          "q": "Is there a THC limit for edibles?",
+          "a": "yes",
+          "detail": "5 mg per serving and 20 servings (100 mg) per package. With the 10% testing variance, the hard limits are 5.5 mg and 110 mg.",
+          "citation": "935 CMR 500.105(6)(e); 500.150(4); 500.160(12)",
           "source_ids": [
             "ma-500-105",
+            "ma-500-150",
             "ma-500-160"
           ]
         },
         {
           "q": "Can packaging use bright colors or cartoons?",
           "a": "no",
-          "detail": "Packaging must be opaque and plain; neon colors, cartoons and imitations of other brands are banned.",
+          "detail": "Packaging must be opaque and plain. Neon colors, cartoons, images of minors and imitations of other brands are banned.",
           "citation": "935 CMR 500.105(6)(a)-(b)",
           "source_ids": [
             "ma-500-105"
           ]
         },
         {
+          "q": "Can I make gummies shaped like fruit or animals?",
+          "a": "no",
+          "detail": "Edibles may not be shaped like a person, animal, fruit or sporting item. Plain geometric shapes with fruit flavor are fine.",
+          "citation": "935 CMR 500.150(1)(b)-(c)",
+          "source_ids": [
+            "ma-500-150"
+          ]
+        },
+        {
           "q": "Must edible labels warn about delayed effects?",
           "a": "yes",
-          "detail": "\"The impairment effects of edible products may be delayed by two hours or more.\"",
-          "citation": "935 CMR 500.105(5)(b)",
+          "detail": "The label says the effects may be delayed by two hours or more. It also lists servings, mg per serving, nutrition values, allergens and a use-by date you may not change later.",
+          "citation": "935 CMR 500.105(5)(b); 500.150(3)",
+          "source_ids": [
+            "ma-500-105",
+            "ma-500-150"
+          ]
+        },
+        {
+          "q": "Does a multi-serving pack need its own wording?",
+          "a": "yes",
+          "detail": "Print 'INCLUDES MULTIPLE SERVINGS' in at least 10-point type, and mark or wrap each serving with the Commission's symbol.",
+          "citation": "935 CMR 500.105(6)(c)-(d)",
           "source_ids": [
             "ma-500-105"
+          ]
+        },
+        {
+          "q": "Do I need the Commission to approve my label first?",
+          "a": "no",
+          "detail": "Preapproval is optional. It costs $50 per product and covers looks, legibility and the required warnings, not test results.",
+          "citation": "935 CMR 500.105(7); 500.005(1)(e)",
+          "source_ids": [
+            "ma-500-105",
+            "ma-ccc-500"
+          ]
+        },
+        {
+          "q": "Do I have to file product photos before I sell?",
+          "a": "yes",
+          "detail": "Manufacturers, and stores or delivery operators that repackage or white label, send product information and photos for the Commission's product database before the product goes on sale.",
+          "citation": "935 CMR 500.130(6); 500.140(10); 500.146(8)",
+          "source_ids": [
+            "ma-500-130",
+            "ma-500-140",
+            "ma-500-146"
           ]
         }
       ],
       "source_ids": [
-        "ma-500-105"
+        "ma-500-105",
+        "ma-500-150"
       ]
     },
     {
@@ -448,21 +896,21 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Ads in any medium need data showing at least 85% of the audience is 21 or older. Ads need set warnings, and lit outdoor signs go dark from 30 minutes before sundown until closing.",
+      "plain": "Ads in any medium need data showing at least 85% of the audience is 21 or older. Public ads need 'Please Consume Responsibly', two warnings and the FDA statement. A lit or outside sign may be on only from 30 minutes before sundown until closing. Discounts and loyalty points are still banned while the Commission writes rules under the 2026 law.",
       "qa": [
         {
-          "q": "What share of my ad audience must be adults?",
-          "a": "depends",
-          "detail": "At least 85% reasonably expected to be 21 or older, based on reliable current data.",
-          "citation": "935 CMR 500.105(4)(b)2",
+          "q": "Is there an audience rule for ads?",
+          "a": "yes",
+          "detail": "At least 85% of the audience must be reasonably expected to be 21 or older, based on reliable current data. For event sponsorships, keep the audience data one year.",
+          "citation": "935 CMR 500.105(4)(a)4, (4)(b)2",
           "source_ids": [
             "ma-500-105"
           ]
         },
         {
           "q": "Can my storefront sign be lit at night?",
-          "a": "no",
-          "detail": "Illuminated or external signs are barred from 30 minutes before sundown until closing.",
+          "a": "depends",
+          "detail": "Yes, from 30 minutes before sundown until closing time. Outside that window an illuminated or external sign may not be used.",
           "citation": "935 CMR 500.105(4)(b)9",
           "source_ids": [
             "ma-500-105"
@@ -471,10 +919,49 @@
         {
           "q": "Must ads include warnings?",
           "a": "yes",
-          "detail": "\"Please Consume Responsibly,\" two of five listed warnings, and the FDA disclaimer.",
+          "detail": "'Please Consume Responsibly', at least two of the five listed warnings, and the full FDA statement.",
           "citation": "935 CMR 500.105(4)(a)7-8",
           "source_ids": [
             "ma-500-105"
+          ]
+        },
+        {
+          "q": "Can I run a sale, coupon or loyalty program?",
+          "a": "no",
+          "detail": "The rule bans gifts, giveaways, discounts, coupons, points and free or donated marijuana. The April 2026 law lets the Commission allow discounts and loyalty programs in the store or by opt-in email. Its draft rules are open for comment in January 2027.",
+          "citation": "935 CMR 500.105(4)(b)20; St. 2026, c. 65, § 21",
+          "source_ids": [
+            "ma-500-105",
+            "ma-ch65",
+            "ma-draft-2027"
+          ]
+        },
+        {
+          "q": "Can I put my logo on shirts, cups or a delivery van?",
+          "a": "no",
+          "detail": "Branded goods, ads on public or private vehicles, and ads at bus stops, stations and airports are banned.",
+          "citation": "935 CMR 500.105(4)(b)15-16",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Can I post prices online?",
+          "a": "yes",
+          "detail": "A price list or catalogue may be in the store and on your website. Other price advertising is banned.",
+          "citation": "935 CMR 500.105(4)(a)6, (4)(b)18",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Does my website need an age check?",
+          "a": "yes",
+          "detail": "The site must verify that the visitor is 21 or older. Delivery licensees also show their license number.",
+          "citation": "935 CMR 500.105(4)(b)13; 500.145(1)(q)",
+          "source_ids": [
+            "ma-500-105",
+            "ma-500-145"
           ]
         }
       ],
@@ -491,9 +978,9 @@
       "plain": "Grind and mix marijuana waste with other waste until unusable, with two agents witnessing. Keep electronic records 3 years and lock outside bins.",
       "qa": [
         {
-          "q": "How many people witness disposal?",
-          "a": "depends",
-          "detail": "At least two agents, named and signing the electronic record.",
+          "q": "Does one person sign off on disposal?",
+          "a": "no",
+          "detail": "At least two agents witness it, and both names and signatures go in the electronic record.",
           "citation": "935 CMR 500.105(12)(d)",
           "source_ids": [
             "ma-500-105"
@@ -502,17 +989,35 @@
         {
           "q": "Is there a set mixing ratio?",
           "a": "no",
-          "detail": "The rule requires grinding and mixing until unusable but gives no ratio.",
+          "detail": "The rule says grind and mix until the marijuana is unusable but gives no ratio.",
           "citation": "935 CMR 500.105(12)(c)",
           "source_ids": [
             "ma-500-105"
           ]
         },
         {
-          "q": "How long are waste records kept?",
-          "a": "depends",
-          "detail": "At least 3 years, longer during discipline.",
+          "q": "Do I keep waste records?",
+          "a": "yes",
+          "detail": "At least 3 years, longer during discipline or by order. Record the date, type and amount, how and where it was handled, and both agents.",
           "citation": "935 CMR 500.105(12)(d)",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Can I compost plant waste?",
+          "a": "yes",
+          "detail": "Grind it with other organic material first, then compost or digest it at a facility that meets state rules. Recycle what you can.",
+          "citation": "935 CMR 500.105(12)(c)",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Can liquid waste go down the drain?",
+          "a": "depends",
+          "detail": "Only in line with state and federal water rules. Otherwise hold it in an industrial wastewater holding tank.",
+          "citation": "935 CMR 500.105(12)(b)",
           "source_ids": [
             "ma-500-105"
           ]
@@ -523,18 +1028,139 @@
       ]
     },
     {
+      "id": "pesticides-environment",
+      "title": "Pesticides, energy, water and odor",
+      "applies_to": [
+        "cultivation",
+        "microbusiness",
+        "manufacturing"
+      ],
+      "plain": "Pesticide use follows state pesticide law (M.G.L. c. 132B). Growers use best practices against mold and pests, follow the Commission's pest management guidance, meet lighting limits, and report 12 months of energy and water use at each renewal. State air rules on odor and noise apply.",
+      "qa": [
+        {
+          "q": "Can I use any registered pesticide?",
+          "a": "no",
+          "detail": "Use must follow M.G.L. c. 132B and 333 CMR 2.00 to 14.00. A test result that shows a violation is reported to the Commission immediately, and it may go to the state agriculture department.",
+          "citation": "935 CMR 500.120(5)",
+          "source_ids": [
+            "ma-500-120"
+          ]
+        },
+        {
+          "q": "Do I need an integrated pest management plan?",
+          "a": "yes",
+          "detail": "Applicants file a cultivation plan with policies that follow the Commission's pest management guidance, and growers must use best practices to limit mold, pests and disease.",
+          "citation": "935 CMR 500.101(1)(d)2; 500.120(9)",
+          "source_ids": [
+            "ma-500-101",
+            "ma-500-120"
+          ]
+        },
+        {
+          "q": "Can I call my flower organic?",
+          "a": "depends",
+          "detail": "Only if all cultivation meets the federal organic rules (7 CFR 205) and state pesticide rules.",
+          "citation": "935 CMR 500.120(7)",
+          "source_ids": [
+            "ma-500-120"
+          ]
+        },
+        {
+          "q": "Is there a limit on grow lights?",
+          "a": "yes",
+          "detail": "36 watts per sq ft, or 50 for Tiers 1 and 2. You may instead use listed fixtures at least 15% more efficient than the standard, or get a waiver. Growers making 80% of their energy on site from renewables are exempt.",
+          "citation": "935 CMR 500.120(11)(b), (e)",
+          "source_ids": [
+            "ma-500-120"
+          ]
+        },
+        {
+          "q": "Do I report energy and water use?",
+          "a": "yes",
+          "detail": "Growers report the past 12 months of energy and water use with each renewal.",
+          "citation": "935 CMR 500.103(4)(c); 500.120(11)",
+          "source_ids": [
+            "ma-500-103",
+            "ma-500-120"
+          ]
+        },
+        {
+          "q": "Are odor and noise regulated?",
+          "a": "yes",
+          "detail": "Growers must meet 310 CMR 7.00 on air, odor and noise. Your town may set its own terms in the host agreement.",
+          "citation": "935 CMR 500.120(11); 500.180(2)(e)",
+          "source_ids": [
+            "ma-500-120",
+            "ma-500-180"
+          ]
+        },
+        {
+          "q": "Do I tell the Commission what I feed the plants?",
+          "a": "yes",
+          "detail": "Disclose all growing media and plant nutrients before you start and whenever asked.",
+          "citation": "935 CMR 500.120(2)",
+          "source_ids": [
+            "ma-500-120"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ma-500-120",
+        "ma-500-101",
+        "ma-500-103"
+      ]
+    },
+    {
       "id": "employees",
-      "title": "Training",
+      "title": "Workers, badges and training",
       "applies_to": [
         "all"
       ],
-      "plain": "Every agent gets 8 hours of training a year, including the 4-hour Responsible Vendor Training for staff who handle or sell marijuana. New hires take the core curriculum within 90 days.",
+      "plain": "Every owner, employee and volunteer is 21 or older and registered as an agent ($115 each). Every agent gets 8 hours of training a year, including 4 hours of Responsible Vendor Training for people who handle or sell marijuana. New hires take the Basic Core course within 90 days.",
       "qa": [
         {
-          "q": "How many training hours a year?",
-          "a": "depends",
-          "detail": "8 hours for all agents, at least 4 from Responsible Vendor Training (administrative staff exempt from the 4 hours).",
-          "citation": "935 CMR 500.105(2)(a)",
+          "q": "Can I hire someone who is 20?",
+          "a": "no",
+          "detail": "Every agent must be 21 or older.",
+          "citation": "935 CMR 500.030(1)(a)",
+          "source_ids": [
+            "ma-ccc-500",
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Do I report when someone leaves?",
+          "a": "yes",
+          "detail": "Tell the Commission within one business day. The badge is void at once.",
+          "citation": "935 CMR 500.030(4)",
+          "source_ids": [
+            "ma-ccc-500"
+          ]
+        },
+        {
+          "q": "Do I report a lost badge or a new address?",
+          "a": "yes",
+          "detail": "Within five business days.",
+          "citation": "935 CMR 500.030(6)",
+          "source_ids": [
+            "ma-ccc-500"
+          ]
+        },
+        {
+          "q": "Does each of my licenses need its own badge for the same worker?",
+          "a": "no",
+          "detail": "One card can cover all licenses held by the same controlling owners. A worker who does both medical and adult-use tasks still needs both kinds of registration.",
+          "citation": "935 CMR 500.030",
+          "source_ids": [
+            "ma-ccc-500",
+            "ma-vicente-sce"
+          ]
+        },
+        {
+          "q": "Are there yearly training hours?",
+          "a": "yes",
+          "detail": "8 hours for all agents, with at least 4 from Responsible Vendor Training. Office staff who do not handle or sell marijuana skip the 4 hours. Train people before they start the job.",
+          "citation": "935 CMR 500.105(2)(a)-(b)",
           "source_ids": [
             "ma-500-105"
           ]
@@ -542,8 +1168,8 @@
         {
           "q": "Do I keep training records?",
           "a": "yes",
-          "detail": "For 4 years, available for inspection.",
-          "citation": "935 CMR 500.105(2)(a)5",
+          "detail": "For 4 years, open for inspection.",
+          "citation": "935 CMR 500.105(2)(a)",
           "source_ids": [
             "ma-500-105"
           ]
@@ -551,15 +1177,35 @@
         {
           "q": "Must I fire someone caught diverting?",
           "a": "yes",
-          "detail": "SOPs must require immediate dismissal and a report to police and the CCC.",
+          "detail": "Your procedures must call for immediate dismissal and a report to police and the Commission. The same goes for unsafe practices (report to the Commission) and convictions for distributing drugs to a minor.",
           "citation": "935 CMR 500.105(1)(m)",
           "source_ids": [
             "ma-500-105"
           ]
+        },
+        {
+          "q": "Do I need a code of ethics and a whistle-blower policy?",
+          "a": "yes",
+          "detail": "Personnel policies must include both, plus a policy on disability rights and reasonable accommodation.",
+          "citation": "935 CMR 500.105(9)(d)",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Can staff use cannabis at work?",
+          "a": "no",
+          "detail": "You need written alcohol-, smoke- and drug-free workplace policies. Samples may not be used on licensed premises.",
+          "citation": "935 CMR 500.105(1)(k); 500.140(12)(c)",
+          "source_ids": [
+            "ma-500-105",
+            "ma-500-140"
+          ]
         }
       ],
       "source_ids": [
-        "ma-500-105"
+        "ma-500-105",
+        "ma-ccc-500"
       ]
     },
     {
@@ -569,22 +1215,43 @@
         "retail",
         "delivery"
       ],
-      "plain": "Check ID at the door and at the register. Sell no more than 1 ounce of flower per day, or 5 grams of THC in concentrate or 500 mg THC in edibles as the equivalent. The point-of-sale system must block over-limit sales.",
+      "plain": "Check ID at the door and at the register. Since April 19, 2026 the limit is 2 ounces of flower per customer, or 10 grams of THC in concentrate, or 1,000 mg of THC in edibles. The register must block sales over the limit.",
       "qa": [
         {
-          "q": "What is the daily sales limit?",
-          "a": "depends",
-          "detail": "1 ounce of flower or its equivalent: 5 g THC in concentrate or 500 mg THC in edibles. Topicals have no limit. This is the rule text read (Cornell copy); St. 2026, c. 65 amended chapter 94G in April 2026, so confirm the current limit with the CCC.",
-          "citation": "935 CMR 500.140(3)(a)",
+          "q": "Can a customer buy more than 1 ounce?",
+          "a": "yes",
+          "detail": "The limit doubled on April 19, 2026 to 2 ounces of flower, 10 g of THC in concentrate, or 1,000 mg of THC in edibles. Topicals have no limit. Set your register to block anything over it.",
+          "citation": "St. 2026, c. 65, § 29; 935 CMR 500.140(3)",
           "source_ids": [
+            "ma-ch65",
+            "ma-vicente-ch65",
+            "ma-vicente-regs",
             "ma-500-140"
           ]
         },
         {
           "q": "Do I check ID at the door?",
           "a": "yes",
-          "detail": "Verify age 21+ before entry and inspect ID again at the point of sale.",
+          "detail": "Verify age 21 or older right at entry, and inspect ID again at the point of sale.",
           "citation": "935 CMR 500.140(2)(a)-(b)",
+          "source_ids": [
+            "ma-500-140"
+          ]
+        },
+        {
+          "q": "Can I scan and keep customer data?",
+          "a": "depends",
+          "detail": "Collect only what a normal store sale needs. Anything more takes the customer's voluntary written permission.",
+          "citation": "935 CMR 500.140(2)(c)",
+          "source_ids": [
+            "ma-500-140"
+          ]
+        },
+        {
+          "q": "Can staff refuse a sale?",
+          "a": "yes",
+          "detail": "They must refuse anyone without valid ID, and refuse when a sale would put the customer or the public at risk.",
+          "citation": "935 CMR 500.140(4)",
           "source_ids": [
             "ma-500-140"
           ]
@@ -592,57 +1259,181 @@
         {
           "q": "Can staff take vendor samples?",
           "a": "depends",
-          "detail": "Yes within monthly caps (e.g., 4 g per strain up to 7 strains, 5 g concentrate, 500 mg edibles in 5 mg servings), logged in the POS. Samples may not be sold.",
+          "detail": "Yes within monthly caps for each employee: 4 g per strain up to 7 strains, 5 g concentrate, 500 mg edibles in servings of 5 mg or less, logged in the register. Samples may not be sold or used on site.",
           "citation": "935 CMR 500.140(12)",
           "source_ids": [
             "ma-500-140"
           ]
+        },
+        {
+          "q": "Do I check my register for tampering?",
+          "a": "yes",
+          "detail": "Run a monthly check of the equipment and sales data and keep the record. If you find manipulation, tell the Commission immediately.",
+          "citation": "935 CMR 500.140(5)(d)-(e)",
+          "source_ids": [
+            "ma-500-140"
+          ]
+        },
+        {
+          "q": "Can I sell pre-orders from pickup lockers?",
+          "a": "yes",
+          "detail": "File a written operations plan with the Commission first. The units must be fixed inside the building, open only to the buyer, and empty overnight.",
+          "citation": "935 CMR 500.140(9)",
+          "source_ids": [
+            "ma-500-140"
+          ]
+        },
+        {
+          "q": "Do I have to hand out consumer information?",
+          "a": "yes",
+          "detail": "Offer education materials on health risks, dosing, delayed effects, impaired driving and where to get help, in the languages the Commission names.",
+          "citation": "935 CMR 500.140(6)",
+          "source_ids": [
+            "ma-500-140"
+          ]
+        },
+        {
+          "q": "Can a store sell snacks and drinks without cannabis?",
+          "a": "yes",
+          "detail": "Since January 2, 2026 stores and delivery operators may sell pre-packaged, shelf-stable food and drinks once they have the permits.",
+          "citation": "Commission rules effective January 2, 2026",
+          "source_ids": [
+            "ma-vicente-sce"
+          ]
+        },
+        {
+          "q": "Is there a supply limit for medical patients?",
+          "a": "yes",
+          "detail": "A 60-day supply, set at ten ounces unless the patient's provider sets a different amount.",
+          "citation": "935 CMR 501.002; 501.140(3)",
+          "source_ids": [
+            "ma-ccc-501",
+            "ma-501-140"
+          ]
+        },
+        {
+          "q": "Can customers consume at my store?",
+          "a": "depends",
+          "detail": "Only with a separate social consumption license, in a town that has opted in. No alcohol or tobacco is allowed there, and agents finish both the Basic Core and Social Consumption Core courses before they work.",
+          "citation": "Commission Municipal Guidance on Social Consumption, parts III and VI",
+          "source_ids": [
+            "ma-ccc-sce",
+            "ma-vicente-sce"
+          ]
         }
       ],
       "source_ids": [
-        "ma-500-140"
+        "ma-500-140",
+        "ma-ch65",
+        "ma-vicente-ch65"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Transport and delivery",
+      "title": "Transport and home delivery",
       "applies_to": [
-        "distribution",
-        "delivery",
-        "microbusiness"
+        "all"
       ],
-      "plain": "Report transport discrepancies and accidents within 24 hours, keep manifests at least a year, and return to base if GPS or communication fails. Delivery staff wear body cameras, with video kept 30 days.",
+      "plain": "Trips between licensees need two agents, a manifest and video of the weigh-out. Report discrepancies and accidents within 24 hours. Home delivery runs 7 a.m. to 11 p.m. with at least one agent, a body camera and GPS checks every 30 minutes.",
       "qa": [
         {
-          "q": "What if my GPS fails on the road?",
+          "q": "Do I need two people in the vehicle?",
           "a": "depends",
-          "detail": "Return to the originating location until the systems work again.",
+          "detail": "Between licensees, yes, and one always stays with the product. For home delivery one agent is enough up to $5,000 in retail value; two agents may carry up to $10,000.",
+          "citation": "935 CMR 500.105(13)(a)6; 500.145(1)(h), (6)(e)",
+          "source_ids": [
+            "ma-500-105",
+            "ma-500-145"
+          ]
+        },
+        {
+          "q": "Is there a deadline to check a delivery I receive?",
+          "a": "yes",
+          "detail": "Re-weigh or re-count it on video within eight hours of arrival.",
+          "citation": "935 CMR 500.105(13)(a)8",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Can I keep driving if my GPS fails?",
+          "a": "no",
+          "detail": "Return to the starting location until GPS and communications work again.",
           "citation": "935 CMR 500.105(13)(e)6",
           "source_ids": [
             "ma-500-105"
           ]
         },
         {
-          "q": "How long are manifests kept?",
-          "a": "depends",
-          "detail": "At least one year.",
-          "citation": "935 CMR 500.105(13)(f)5",
+          "q": "Do I keep manifests?",
+          "a": "yes",
+          "detail": "At least one year, for transport and for home delivery.",
+          "citation": "935 CMR 500.105(13)(f)5; 500.145(7)(d)",
           "source_ids": [
-            "ma-500-105"
+            "ma-500-105",
+            "ma-500-145"
           ]
         },
         {
           "q": "Do delivery workers need body cameras?",
           "a": "yes",
-          "detail": "Body-camera video is kept at least 30 days, longer during an investigation.",
-          "citation": "935 CMR 500.110(8)(b)5",
+          "detail": "They record every delivery, and the customer is told. Keep the video at least 30 days, or longer for an investigation, then erase it.",
+          "citation": "935 CMR 500.110(8)(b)",
           "source_ids": [
             "ma-500-110"
+          ]
+        },
+        {
+          "q": "Are there set hours for home delivery?",
+          "a": "yes",
+          "detail": "All deliveries finish between 7 a.m. and 11 p.m. A town may shorten those hours but not stretch them.",
+          "citation": "935 CMR 500.145(1)(n)",
+          "source_ids": [
+            "ma-500-145"
+          ]
+        },
+        {
+          "q": "Can I deliver to any town?",
+          "a": "depends",
+          "detail": "The rule covers your own town, towns that allow stores, and towns that opt in. The April 2026 law tells the Commission to license limited delivery in every town, and a town with no stores may ask for a two-year waiver.",
+          "citation": "935 CMR 500.145(1)(m); St. 2026, c. 65, § 25",
+          "source_ids": [
+            "ma-500-145",
+            "ma-ch65"
+          ]
+        },
+        {
+          "q": "Can I deliver to a dorm?",
+          "a": "no",
+          "detail": "Couriers and operators deliver only to a home. College dorms and federal public housing are off limits. One delivery per customer per home per day.",
+          "citation": "935 CMR 500.145(2)-(3)",
+          "source_ids": [
+            "ma-500-145"
+          ]
+        },
+        {
+          "q": "Can a non-equity business get a delivery license?",
+          "a": "no",
+          "detail": "Courier, delivery operator and delivery endorsement licenses are held for equity-owned businesses through April 1, 2029. The Commission may extend that.",
+          "citation": "Commission rules effective March 27, 2026",
+          "source_ids": [
+            "ma-delivery-2029"
+          ]
+        },
+        {
+          "q": "Can a driver carry a firearm?",
+          "a": "no",
+          "detail": "Firearms are banned in the vehicle and on the agent.",
+          "citation": "935 CMR 500.105(13)(c)5; 500.145(6)(p)",
+          "source_ids": [
+            "ma-500-105",
+            "ma-500-145"
           ]
         }
       ],
       "source_ids": [
         "ma-500-105",
+        "ma-500-145",
         "ma-500-110"
       ]
     },
@@ -653,7 +1444,7 @@
         "retail",
         "delivery"
       ],
-      "plain": "Retail buyers pay a 10.75% state marijuana excise plus 6.25% state sales tax, plus up to 3% local excise where the town adopts it.",
+      "plain": "Retail buyers pay a 10.75% state marijuana excise plus 6.25% state sales tax, plus up to 3% local excise where the town adopts it. File one monthly return online. Sales to registered patients are exempt.",
       "qa": [
         {
           "q": "Is the marijuana excise on top of sales tax?",
@@ -669,25 +1460,285 @@
           "q": "Can my town add its own tax?",
           "a": "yes",
           "detail": "Up to 3% of the retail price, if the town adopts it.",
-          "citation": "M.G.L. c. 64N, § 3(a)",
+          "citation": "M.G.L. c. 64N, § 3(a); 830 CMR 64N.1.1(5)(b)",
           "source_ids": [
-            "ma-gl-64n-3"
+            "ma-gl-64n-3",
+            "ma-830-64n"
           ]
         },
         {
           "q": "Does the excise apply to wholesale sales between licensees?",
           "a": "no",
-          "detail": "It applies to retail sales to buyers other than marijuana establishments.",
-          "citation": "M.G.L. c. 64N, § 2",
+          "detail": "The buyer shows its license. For sales tax, keep the buyer's resale certificate (Form ST-4) on file.",
+          "citation": "M.G.L. c. 64N, § 2; 830 CMR 64N.1.1(3)",
           "source_ids": [
-            "ma-gl-64n-2"
+            "ma-gl-64n-2",
+            "ma-830-64n"
+          ]
+        },
+        {
+          "q": "Do medical patients pay these taxes?",
+          "a": "no",
+          "detail": "Sales by a medical marijuana business to a registered patient are exempt. Check the patient card and a government ID, and leave those sales off the marijuana tax return.",
+          "citation": "M.G.L. c. 64N, § 4; 830 CMR 64N.1.1(3)",
+          "source_ids": [
+            "ma-gl-64n-4",
+            "ma-830-64n",
+            "ma-dor-faq"
+          ]
+        },
+        {
+          "q": "Is the tax return due every month?",
+          "a": "yes",
+          "detail": "File and pay on MassTaxConnect by the 30th day of the next month. If you owed more than $150,000 in the prior year, advance payments apply too.",
+          "citation": "830 CMR 64N.1.1(7)(b)-(c)",
+          "source_ids": [
+            "ma-830-64n",
+            "ma-dor-faq"
           ]
         }
       ],
       "source_ids": [
         "ma-gl-64n-2",
         "ma-gl-64n-3",
-        "ma-gl-64h-2"
+        "ma-gl-64h-2",
+        "ma-830-64n"
+      ]
+    },
+    {
+      "id": "inspections-recalls",
+      "title": "Inspections, fines and recalls",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "The Commission can inspect at any time without notice, vehicles included. Fines run up to $50,000 per violation. You get 10 business days to file a plan of correction. Growers and manufacturers need written recall procedures.",
+      "qa": [
+        {
+          "q": "Can inspectors come without notice?",
+          "a": "yes",
+          "detail": "At any time. Give immediate access to the site, and immediately hand over the information they ask for.",
+          "citation": "935 CMR 500.301(1)-(3)",
+          "source_ids": [
+            "ma-500-301"
+          ]
+        },
+        {
+          "q": "Is there a deadline to answer a deficiency statement?",
+          "a": "yes",
+          "detail": "Send a written plan of correction within 10 business days. If it is rejected, fix and resend it within 5 business days.",
+          "citation": "935 CMR 500.320(1), (4)",
+          "source_ids": [
+            "ma-500-320"
+          ]
+        },
+        {
+          "q": "Can fines go over $10,000?",
+          "a": "yes",
+          "detail": "Up to $50,000 per violation, and each day can count as its own violation. Payment is due within 30 calendar days. Reporting your own mistake before an investigation counts in your favor.",
+          "citation": "935 CMR 500.360(2)-(4)",
+          "source_ids": [
+            "ma-500-360"
+          ]
+        },
+        {
+          "q": "Can I appeal a fine or a suspension?",
+          "a": "yes",
+          "detail": "Ask for a hearing within 30 days of the notice's effective date, and spell out each fact and issue you dispute.",
+          "citation": "935 CMR 500.500(4)",
+          "source_ids": [
+            "ma-500-500"
+          ]
+        },
+        {
+          "q": "Do I need a written recall procedure?",
+          "a": "yes",
+          "detail": "Growers, manufacturers and medical treatment centers need written procedures for voluntary and mandatory recalls. The adult-use store rules do not ask for one, but stores must act at once on a removal order.",
+          "citation": "935 CMR 500.120(12)(b); 500.130(5)(b); 501.120(13)(b); 501.130(5)(b)",
+          "source_ids": [
+            "ma-500-120",
+            "ma-500-130",
+            "ma-501-120",
+            "ma-501-130"
+          ]
+        },
+        {
+          "q": "Do stores take back a product the state pulls?",
+          "a": "yes",
+          "detail": "After a removal order, stop selling at once and accept returns of unused, unopened product for 30 days.",
+          "citation": "935 CMR 500.335(6), (9)-(10)",
+          "source_ids": [
+            "ma-500-335"
+          ]
+        },
+        {
+          "q": "Can I destroy product that is on hold?",
+          "a": "no",
+          "detail": "Product under an administrative hold is kept apart in a limited access area and may not be sold, moved or destroyed until the Commission says so. A quarantine order takes effect at once too.",
+          "citation": "935 CMR 500.321(2); 500.340(3)",
+          "source_ids": [
+            "ma-500-321",
+            "ma-500-340"
+          ]
+        },
+        {
+          "q": "Does the Commission buy my products to test them?",
+          "a": "yes",
+          "detail": "Its secret shoppers can buy from any licensee without notice to check lab results and ID checks. Bad results can lead to fines or action on the license. Since March 2026 outside groups can do the buying too.",
+          "citation": "935 CMR 500.303",
+          "source_ids": [
+            "ma-500-303",
+            "ma-shopper-news"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ma-500-301",
+        "ma-500-320",
+        "ma-500-360",
+        "ma-500-335"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Selling a license or changing owners",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "The Commission approves a sale, a new controlling person, a move, a name change or a remodel before it happens. Fees run from $500 per person to $5,000 per new entity.",
+      "qa": [
+        {
+          "q": "Do I need approval before I add an owner?",
+          "a": "yes",
+          "detail": "Get approval before anyone reaches 10% of the equity, puts in 10% of the start-up capital, or gains direct or indirect control.",
+          "citation": "935 CMR 500.104(1)(b)",
+          "source_ids": [
+            "ma-500-104"
+          ]
+        },
+        {
+          "q": "Is there a fee to change owners?",
+          "a": "yes",
+          "detail": "$5,000 per license for each entity gaining ownership or control, and $500 for each individual, such as a board member.",
+          "citation": "935 CMR 500.005(1)(e)",
+          "source_ids": [
+            "ma-ccc-500"
+          ]
+        },
+        {
+          "q": "Can I move or remodel without asking?",
+          "a": "no",
+          "detail": "A move and any physical change that is not cosmetic need approval first. A structural change costs $1,000, and a move costs half the license fee.",
+          "citation": "935 CMR 500.104(1)(a), (c); 500.005(1)(e)",
+          "source_ids": [
+            "ma-500-104",
+            "ma-ccc-500"
+          ]
+        },
+        {
+          "q": "Do I report other changes to my file?",
+          "a": "yes",
+          "detail": "Report changes or additions to required information within five business days after they happen.",
+          "citation": "935 CMR 500.104(5)",
+          "source_ids": [
+            "ma-500-104"
+          ]
+        },
+        {
+          "q": "Can I hand my license to a creditor or a court receiver?",
+          "a": "depends",
+          "detail": "An assignment for the benefit of creditors needs Commission approval first. Give notice at least five business days before you file a court petition, and the receiver must be someone the Commission finds qualified.",
+          "citation": "935 CMR 500.104(3)-(4)",
+          "source_ids": [
+            "ma-500-104"
+          ]
+        },
+        {
+          "q": "Is my list of owners and executives public?",
+          "a": "yes",
+          "detail": "Give the list of board members, directors, members and executives to anyone who asks. Posting it on your website meets the rule.",
+          "citation": "935 CMR 500.105(1)(n)",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ma-500-104",
+        "ma-ccc-500",
+        "ma-500-105"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Cash, insurance and credit",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "You need a written cash policy, liability insurance and a bond or escrow before you open. From January 1, 2028, unpaid cannabis bills older than 60 days go on a state list.",
+      "qa": [
+        {
+          "q": "Do I need a written cash policy?",
+          "a": "yes",
+          "detail": "It covers where cash is stored, how often it is collected and how it gets to the bank. Keep cash in a locked safe away from the sales area, on camera.",
+          "citation": "935 CMR 500.105(1)(o); 500.110(7)",
+          "source_ids": [
+            "ma-500-105",
+            "ma-500-110"
+          ]
+        },
+        {
+          "q": "Do I have to use an armored car?",
+          "a": "depends",
+          "detail": "Yes, unless the Commission approves another way. That takes a locked bag, an unmarked vehicle, two agents, GPS, two-way radio or phone, no product on board, and your bank's approval.",
+          "citation": "935 CMR 500.110(7)",
+          "source_ids": [
+            "ma-500-110"
+          ]
+        },
+        {
+          "q": "Is liability insurance required?",
+          "a": "yes",
+          "detail": "General and product liability, each at least $1 million per occurrence and $2 million a year, with a deductible of $5,000 or less. If you can't get it, hold $250,000 in escrow.",
+          "citation": "935 CMR 500.105(10)",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Do I need a bond?",
+          "a": "yes",
+          "detail": "A surety bond equal to your license fee. If you can't get one, at least $5,000 in escrow.",
+          "citation": "935 CMR 500.105(16)",
+          "source_ids": [
+            "ma-500-105"
+          ]
+        },
+        {
+          "q": "Can I give another licensee more than 60 days to pay?",
+          "a": "depends",
+          "detail": "Until December 31, 2027, that is between you. From January 1, 2028, credit stops at 60 days, late bills are reported within three days, and a business on the delinquent list pays in full on delivery. Fines go up to $5,000 per violation.",
+          "citation": "St. 2026, c. 65, §§ 37, 66 (M.G.L. c. 94G, § 23)",
+          "source_ids": [
+            "ma-ch65",
+            "ma-vicente-ch65"
+          ]
+        },
+        {
+          "q": "Can a delivery app take a cut of my sales?",
+          "a": "no",
+          "detail": "A delivery licensee may not share profits or a percentage of sales with a technology platform, and the platform may not own part of the business. Report a new platform contract within five days.",
+          "citation": "935 CMR 500.050(1)(b)6; 500.145(1)(g)",
+          "source_ids": [
+            "ma-ccc-500-june",
+            "ma-500-050",
+            "ma-500-145"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-110",
+        "ma-ch65"
       ]
     }
   ],
@@ -698,16 +1749,161 @@
       "applies_to": [
         "all"
       ],
-      "citation": "935 CMR 500.105(1)(a)-(b); 500.110",
+      "citation": "935 CMR 500.105(1)(a)-(b); 500.110; 501.110 (medical)",
       "must_include": [
-        "Security measures under 500.110",
-        "Employee security policies, personal safety and crime prevention",
-        "Monthly (30-day) equipment tests",
-        "Annual outside security audit"
+        "Checks that everyone who enters is 21 or older and has a reason to be there, and no loitering",
+        "Limited access areas with signs at least 12 by 12 inches and letters at least one inch high, kept to essential staff, with a diagram on file",
+        "Finished product in a locked safe or vault; no keys left in locks; codes and passwords limited",
+        "Perimeter alarm, a second backup alarm, and a panic or holdup alarm connected to public safety; staff alerted within five minutes of a failure",
+        "Cameras on entries, exits, parking lots, safes, vaults, cash, sales and processing areas, recording 24 hours a day with date and time stamp",
+        "Video kept at least 90 calendar days, and longer for an open investigation or if the Commission asks",
+        "At least 4 hours of operation in a power outage",
+        "All security equipment inspected and tested at least every 30 calendar days",
+        "Outdoor grows: fence, commercial-grade locks and a monitored alarm",
+        "A current list of people allowed into the surveillance room, which stays locked",
+        "Floor plan and security plan shared with local police, and updates after material changes",
+        "Employee security, personal safety and crime prevention rules",
+        "Yearly security audit by a Commission-approved vendor, with the report in 30 calendar days"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-110",
+        "ma-501-110"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(1)(m), (p); 500.110(1)(m), (9); 500.120(12)(a); 500.130(5)(a); 501.105(1)",
+      "must_include": [
+        "Steps to keep marijuana from people under 21",
+        "How staff spot, record and report diversion, theft or loss, and fix inventory errors",
+        "Call police and the Commission immediately, and within 24 hours at most; written report within 10 calendar days",
+        "Immediate dismissal of any agent who diverts marijuana, with a report to police and the Commission",
+        "Immediate dismissal for unsafe practices (report to the Commission) and for a conviction for distributing drugs to a minor",
+        "After an incident, a review of whether more safeguards are needed",
+        "Disposal of marijuana beyond what normal operations need"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-110",
+        "ma-500-120",
+        "ma-500-130",
+        "ma-501-105"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(1)(g); 500.105(8)(b)-(d), (i)-(j)",
+      "must_include": [
+        "Written procedures for inventory reviews and full inventories",
+        "Real-time inventory of plants, seeds, clones, product ready for sale, and damaged or expired product waiting for disposal",
+        "Monthly inventory of plants in cultivation and finished, stored marijuana",
+        "Full inventory at least once a year",
+        "Each count record: date, summary of findings, names, signatures and titles of who counted",
+        "Discrepancies reported to police and the Commission within 24 hours",
+        "Businesses that serve both markets: separate medical and adult-use stock in the tracking system before sale and reconcile after sale"
       ],
       "source_ids": [
         "ma-500-105",
         "ma-500-110"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(8)(a), (e)-(j); Commission Seed-to-Sale Guidance (May 2021)",
+      "must_include": [
+        "Track every seed, clone, plant and product in Metrc, the state system",
+        "Plant tags on plants and clones; package tags on finished marijuana and products; enough tags on hand for daily reconciliation",
+        "Match physical inventory to Metrc by the end of each day",
+        "Weigh each plant at harvest, with no averaging, and account for all waste by the end of the business day",
+        "Fix wrong sales receipts in both Metrc and the register within 24 hours",
+        "Transfer only product that is entered in the system and has test results",
+        "Give vendor and quality control samples their own tag and name, and record who got them",
+        "At least 8 hours of ongoing training a year for staff who enter data",
+        "Failure to enter inventory can lead to suspension or revocation"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-ccc-s2s"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(1)(g), (9); 501.105(9) (medical)",
+      "must_include": [
+        "Records open to the Commission on request, and financial records that follow generally accepted accounting principles",
+        "Written operating procedures, inventory records and tracking records",
+        "Personnel records: job descriptions, organization chart, a file for each agent kept at least 12 months after they leave, staffing plan, personnel policies and background check reports",
+        "Business records: assets, transactions, books of account, sales records, and pay or anything of value given to people with control",
+        "Training records 4 years; waste records 3 years; manifests, incident reports and test results at least 1 year",
+        "After closing, all records at least two years at your own cost"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-110",
+        "ma-500-160",
+        "ma-501-105"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(1)(i), (k), (m), (r); 500.105(2); 500.105(9)(d)",
+      "must_include": [
+        "At least 8 hours of role-based training a year, with training done before agents start the job",
+        "At least 4 of those hours from Responsible Vendor Training; the rest can be in-house or on-the-job. Office staff who do not handle or sell marijuana skip the 4 hours",
+        "Basic Core course within 90 days of hire for agents who handle or sell adult-use marijuana",
+        "Delivery staff finish the Delivery Core course before making deliveries",
+        "Social consumption staff finish the Basic Core and Social Consumption Core courses before they work",
+        "Tracking-system staff get at least 8 hours of ongoing training a year",
+        "Training records kept 4 years",
+        "Agents registered, 21 or older and carrying their card; departures reported within one business day",
+        "Staffing plan, code of ethics, whistle-blower policy, and disability rights and accommodation policy",
+        "Alcohol-, smoke- and drug-free workplace, and workplace safety that follows OSHA rules"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-ccc-500",
+        "ma-ccc-sce"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.110(1)(a)-(b), (e), (4); 500.002 (Visitor)",
+      "must_include": [
+        "Visitors, vendors and contractors are 21 or older and there for an operational purpose",
+        "Visitor badge issued before entry to a limited access area, worn in plain view and returned on the way out",
+        "An agent escorts each visitor the whole time",
+        "Every visitor logged in and out, with the log open to the Commission at all times",
+        "Employees wear their ID badge where it can be seen",
+        "Access for Commission staff, police, health and permitting officials and emergency crews doing their jobs"
+      ],
+      "source_ids": [
+        "ma-500-110",
+        "ma-ccc-500"
       ]
     },
     {
@@ -719,46 +1915,12 @@
       "citation": "935 CMR 500.105(1)(d); 500.105(12)",
       "must_include": [
         "Written storage and waste disposal procedures",
-        "Lock outside waste receptacles",
-        "Grind and mix with other organic or solid waste on site until unusable, then compost, digest or take to a permitted facility; recycle what can be",
-        "Liquid waste under water-discharge rules or held in a wastewater holding tank (314 CMR 18.00)",
+        "Locked outside waste bins",
+        "Separate storage for outdated, damaged, mislabeled or contaminated product, and for opened packages, until destroyed",
+        "Grind and mix with other organic or solid waste until unusable, then compost, digest or take to a permitted facility; recycle what can be",
+        "Liquid waste under water rules or held in an industrial wastewater holding tank (314 CMR 18.00)",
         "At least two agents witness and document on-site handling",
         "Electronic record: date, type and amount, method, location, both agents' names and signatures; kept at least 3 years"
-      ],
-      "source_ids": [
-        "ma-500-105"
-      ]
-    },
-    {
-      "policy": "record-retention",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.105(1)(g)",
-      "must_include": [
-        "Recordkeeping procedures",
-        "Inventory protocols for transfer and inventory"
-      ],
-      "source_ids": [
-        "ma-500-105"
-      ]
-    },
-    {
-      "policy": "inventory",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.105(1)(g); 500.105(8)(c)-(e), (j)",
-      "must_include": [
-        "Written inventory review procedures",
-        "Monthly inventory of plants in cultivation and finished, stored marijuana",
-        "Comprehensive inventory at least once a year",
-        "Each count record: date, summary of findings, names, signatures and titles of who counted",
-        "Plant and package tagging with seed-to-sale tracking",
-        "Reconcile inventory in the SOR after point of sale",
-        "Separate medical and adult-use stock"
       ],
       "source_ids": [
         "ma-500-105"
@@ -768,150 +1930,86 @@
       "policy": "quality-testing",
       "required": "required",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "microbusiness"
+        "all"
       ],
-      "citation": "935 CMR 500.105(1)(h); 500.160(4)",
+      "citation": "935 CMR 500.105(1)(h); 500.160; 500.050(7) (labs)",
       "must_include": [
-        "Quality control including contaminant testing",
-        "Written policy for failed results",
-        "72-hour notice when contamination can't be remediated"
+        "Quality control plan that includes contaminant testing",
+        "No sale until an independent lab has tested the product and it meets the limits",
+        "Vapes also screened for heavy metals and vitamin E acetate",
+        "Written policy for failed results: reanalyze, remediate or destroy",
+        "Reanalysis at the first lab, then a passing test at a second lab before sale",
+        "Two remediation tries at most, each with a full-panel test",
+        "Commission told within 72 hours when contamination cannot be fixed, with a plan to destroy the product and find the source",
+        "Results kept at least one year; product with older results retested before sale",
+        "Labs: ISO/IEC 17025 accreditation, no pay from licensees beyond reasonable contract fees, and their own separate notice of failed results"
       ],
       "source_ids": [
         "ma-500-105",
-        "ma-500-160"
+        "ma-500-160",
+        "ma-500-050",
+        "ma-ccc-500"
       ]
     },
     {
-      "policy": "emergency",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.105(1)(j)",
-      "must_include": [
-        "Emergency procedures",
-        "Disaster plan for fire and other emergencies"
-      ],
-      "source_ids": [
-        "ma-500-105"
-      ]
-    },
-    {
-      "policy": "employee-training",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.105(1)(i), (k), (m), (r); 500.105(2)",
-      "must_include": [
-        "At least 8 hours of role-based training a year, finished before agents do the job",
-        "At least 4 of those hours from Responsible Vendor Training; the rest can be in-house or on-the-job",
-        "Basic Core Curriculum within 90 days of hire for agents handling adult-use marijuana",
-        "Delivery staff finish Delivery Core before making deliveries",
-        "Seed-to-sale (SOR) data-entry staff get at least 8 hours of ongoing training a year",
-        "Keep training records 4 years",
-        "Staffing plan, drug-free workplace, immediate dismissal for diversion, OSHA-consistent safety"
-      ],
-      "source_ids": [
-        "ma-500-105"
-      ]
-    },
-    {
-      "policy": "patient-privacy",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.105(1)(l)",
-      "must_include": [
-        "Keeping confidential information and records confidential"
-      ],
-      "source_ids": [
-        "ma-500-105"
-      ]
-    },
-    {
-      "policy": "diversion-prevention",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.105(1)(p)",
-      "must_include": [
-        "Preventing diversion to people under 21"
-      ],
-      "source_ids": [
-        "ma-500-105"
-      ]
-    },
-    {
-      "policy": "bank-aml",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.105(1)(o)",
-      "must_include": [
-        "Cash storage",
-        "How often cash is collected",
-        "Transport to the bank"
-      ],
-      "source_ids": [
-        "ma-500-105"
-      ]
-    },
-    {
-      "policy": "water-environment",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.105(1)(q)",
-      "must_include": [
-        "Energy efficiency and conservation policies"
-      ],
-      "source_ids": [
-        "ma-500-105"
-      ]
-    },
-    {
-      "policy": "ownership-reporting",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.105(1)(n)",
-      "must_include": [
-        "List of board members, executives and members, available on request"
-      ],
-      "source_ids": [
-        "ma-500-105"
-      ]
-    },
-    {
-      "policy": "transport",
+      "policy": "recall",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "distribution",
+        "microbusiness",
+        "retail",
+        "delivery"
+      ],
+      "citation": "935 CMR 500.120(12)(b); 500.130(5)(b); 501.120(13)(b); 501.130(5)(b); 500.335(6), (9)-(10)",
+      "must_include": [
+        "Growers, manufacturers and medical treatment centers: written procedures for voluntary and mandatory recalls, including recalls the Commission orders and defective product you pull yourself",
+        "Growers and manufacturers: outdated, damaged, mislabeled or contaminated product kept apart and destroyed, with written records",
+        "Unique batch IDs so product can be traced back to its harvest or production batch",
+        "Commission told within 72 hours of results showing contamination that cannot be fixed, with a destruction plan",
+        "Every license, stores included: stop making or selling a product as soon as a removal order arrives, and post a notice at the entrance if asked",
+        "Every license, stores included: accept returns of unused, unopened product for 30 days after a removal order takes effect",
+        "Product on hold kept apart in a limited access area and not sold, moved or destroyed until the Commission allows it"
+      ],
+      "source_ids": [
+        "ma-500-120",
+        "ma-500-130",
+        "ma-501-120",
+        "ma-501-130",
+        "ma-500-335",
+        "ma-500-321",
+        "ma-500-160",
+        "ma-ccc-500"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
         "delivery",
         "microbusiness"
       ],
-      "citation": "935 CMR 500.105(13)",
+      "citation": "935 CMR 500.105(5)-(6); 500.150; 500.130(6); 500.140(8), (10); 500.146(7)-(8)",
       "must_include": [
-        "Manifest before every trip, sent to the destination, kept in the vehicle and kept at least 1 year",
-        "At least two agents per vehicle, one always with it; agents registered, licensed to drive and carrying their agent card",
-        "Owned or leased, insured vehicle with alarm, cameras in storage and driver areas, GPS and secure communications; no firearms or other products",
-        "Product in a locked, non-removable compartment, out of sight; each client's product kept separate",
-        "Weigh or count on video before leaving; destination re-weighs within 8 hours",
-        "Randomize routes and times and stay within Massachusetts",
-        "Report discrepancies, accidents, diversion and losses to the Commission and police within 24 hours"
+        "Label lettering at least 1/16 inch, applied before sale or transfer",
+        "Flower label: licensee name, license number and contact details, packaging date, batch number, net weight (US and metric), cannabinoid profile, contaminant-testing statement and test date, FDA statement",
+        "Two Commission symbols: one showing the package contains marijuana, one showing it is harmful to children",
+        "Edibles add servings, mg per serving, nutrition values, use-by date (never changed later), allergens and the 'may be delayed by two hours or more' warning",
+        "Concentrates and vapes add processing method, solvents, additives and terpene source",
+        "Child-resistant, opaque, plain packaging certified under 16 CFR 1700, resealable for multi-use products; if that is not workable, a certified exit package marked 'KEEP OUT OF REACH OF CHILDREN.' in at least 10-point type",
+        "No neon colors, cartoons, images of minors or look-alikes of other brands; no edibles shaped like people, animals, fruit or sporting items",
+        "Multi-serving packs say 'INCLUDES MULTIPLE SERVINGS'; servings scored and marked with the symbol; 5 mg THC per serving and 100 mg per package, before the 10% testing variance; beverages single-serving",
+        "Product information and photos sent to the Commission's product database before sale: manufacturers, and stores or delivery operators that repackage or white label"
       ],
       "source_ids": [
-        "ma-500-105"
+        "ma-500-105",
+        "ma-500-150",
+        "ma-500-130",
+        "ma-500-140",
+        "ma-500-146"
       ]
     },
     {
@@ -922,55 +2020,19 @@
       ],
       "citation": "935 CMR 500.105(4)",
       "must_include": [
-        "TV, radio, internet, social, billboard, outdoor and print ads only where at least 85% of the audience is reasonably expected to be 21+",
-        "\"Please Consume Responsibly\" plus at least two listed warnings, and the FDA disclaimer on all ads",
-        "No people under 21, mascots, cartoons, celebrity endorsements or youth-appealing sponsorships",
-        "No false or misleading claims and no safety or curative claims without substantial evidence",
-        "No transit or vehicle ads, exterior brand or product signs, or illuminated signs from 30 minutes before sundown to closing",
-        "Website must verify visitors are 21+",
-        "No branded promotional items such as clothing or cups; no price ads beyond posted prices and catalogue",
-        "No gifts, giveaways, discounts, coupons, loyalty points or free or donated marijuana (employee discounts and take-away bags excepted)"
+        "TV, radio, internet, social, billboard, outdoor and print ads only where at least 85% of the audience is reasonably expected to be 21 or older",
+        "'Please Consume Responsibly' plus at least two listed warnings, and the full FDA statement",
+        "No people under 21, and no mascots, cartoons, celebrity endorsements or sponsorships that appeal to them",
+        "No false or misleading claims, and no safety or curative claims without substantial evidence",
+        "No ads on vehicles or at stops, stations and airports; no brand or product signs on the outside of the building",
+        "Lit or outside signs on only from 30 minutes before sundown until closing",
+        "Website verifies visitors are 21 or older",
+        "No branded goods such as clothing or cups; no price ads beyond posted prices and the catalogue",
+        "No gifts, giveaways, discounts, coupons, loyalty points or free or donated marijuana (employee discounts and branded take-away bags are allowed)",
+        "Audience data for event sponsorships kept at least one year"
       ],
       "source_ids": [
         "ma-500-105"
-      ]
-    },
-    {
-      "policy": "sales-id",
-      "required": "expected",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "935 CMR 500.140(2)-(4)",
-      "must_include": [
-        "ID check at entry and at sale",
-        "Daily 1 oz limit and equivalents enforced in the POS",
-        "Refusing sales without valid ID"
-      ],
-      "source_ids": [
-        "ma-500-140"
-      ]
-    },
-    {
-      "policy": "track-trace",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "935 CMR 500.002 (Seed-to-sale SOR definitions); 935 CMR 500.105(8)",
-      "must_include": [
-        "Track every seed, clone, plant and product in the Commission's Seed-to-sale System of Record (SOR)",
-        "Plant tags on all plants and clones; package tags on finished marijuana and products",
-        "Any secondary tracking system must integrate with the SOR in the form the Commission sets",
-        "Transfers depend on the product being entered in the SOR",
-        "Move product to the correct license in the SOR before sale; reconcile SOR inventory after point of sale",
-        "Vendor and quality control samples get their own ID and SOR designation",
-        "Failure to enter inventory can lead to suspension or revocation"
-      ],
-      "source_ids": [
-        "ma-ccc-500-2026",
-        "ma-500-105",
-        "ma-500-120"
       ]
     },
     {
@@ -980,77 +2042,782 @@
         "cultivation",
         "manufacturing",
         "retail",
-        "delivery"
+        "delivery",
+        "microbusiness"
       ],
-      "citation": "935 CMR 500.105(4)(b)20; 500.120(12)-(13); 500.130(5)(j), (8); 500.050(1)(b)6",
+      "citation": "935 CMR 500.105(4)(b)20; 500.120(12)(h)-(i), (13)-(14); 500.130(5)(j)-(k), (8)-(9); 500.140(11)-(12); 500.146(9)-(10); 500.050(1)(b)6",
       "must_include": [
         "No free promotions to consumers: gifts, giveaways, discounts, coupons, loyalty points, free or donated marijuana",
-        "Vendor samples only from cultivators and manufacturers to manufacturers, retailers or delivery operators",
+        "Vendor samples come only from cultivators and manufacturers",
         "Cultivator limit per recipient per month: 4 grams per strain, up to 7 strains",
-        "Manufacturer limit per recipient per month: 5 g concentrate, 500 mg edibles, 5 units per product line, up to 6 lines",
-        "Label \"VENDOR SAMPLE NOT FOR RESALE\", test under 500.160, enter in the SOR",
+        "Manufacturer limit per recipient per month: 5 g concentrate, 500 mg edibles in servings of 5 mg or less, 5 units per product line, up to 6 lines",
+        "Quality control samples for a grower's or maker's own staff: tested, tagged, tracked and logged by employee",
+        "Label 'VENDOR SAMPLE NOT FOR RESALE' or 'QUALITY CONTROL SAMPLE NOT FOR RESALE', test under 500.160, enter in the tracking system",
         "Samples never sold to a licensee or consumer and never consumed on licensed premises",
-        "Written policies to track and document every vendor sample",
-        "Delivery licensees: no investment from, or profit sharing with, a third-party technology platform"
+        "Written policies to track every sample received and every sample given to an employee, with the employee's name and registration number, in the register",
+        "Delivery licensees: no investment from, and no profit or sales sharing with, a technology platform"
       ],
       "source_ids": [
         "ma-500-105",
         "ma-500-120",
         "ma-500-130",
-        "ma-500-050"
+        "ma-500-140",
+        "ma-500-146",
+        "ma-500-050",
+        "ma-ccc-500-june"
       ]
     },
     {
-      "policy": "packaging-labeling",
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(13); 500.101(1)(c)8.d; 500.120(12)(d); 500.130(5)(d)",
+      "must_include": [
+        "Manifest before every trip, sent to the destination, kept in the vehicle until delivery is done and kept at least 1 year",
+        "At least two registered agents per vehicle, one always with it, each licensed to drive in Massachusetts and carrying the agent card. A lab vehicle with $5,000 or less in product may use one",
+        "Owned or leased, insured vehicle with a Commission-approved alarm, cameras in storage and driver areas, GPS and secure communications; no firearms, other products or outside markings",
+        "Product in a locked compartment that is part of the vehicle, out of sight; each client's product kept separate",
+        "Weigh or count on video before leaving; the destination weighs or counts again on video within 8 hours of arrival",
+        "Random routes and times, always inside Massachusetts",
+        "Test GPS and communications before and right after leaving; go back if either fails",
+        "A log of every emergency stop with reason, time and place",
+        "Discrepancies, accidents, diversion and losses reported to the Commission and police within 24 hours",
+        "Refused or undeliverable product goes back to the sender"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-101",
+        "ma-500-120",
+        "ma-500-130"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "delivery",
+        "microbusiness"
+      ],
+      "citation": "935 CMR 500.145; 500.146; 500.110(8); 501.145 (medical)",
+      "must_include": [
+        "Delivery only between 7 a.m. and 11 p.m., or the shorter hours your town sets",
+        "ID verified before the first order, and again at the door: matching ID, proof of order and signature, by the person who ordered",
+        "Residences only; no dorms or federal public housing; one delivery per customer per home per day",
+        "At least one agent per vehicle; up to $5,000 in retail value with one agent, $10,000 with two; every item tied to an order",
+        "Body camera on for every delivery, customer told; video kept at least 30 days and then erased unless there is an investigation",
+        "Vehicle alarm, cameras, separate locked storage for product and cash, and GPS location checks at least every 30 minutes; equipment tested every 30 days",
+        "Vehicle inspected and approved by the Commission before use, and at least $1,000,000 in vehicle liability insurance",
+        "Signed manifest for each delivery, kept at least one year",
+        "Couriers return undelivered product the same day to the store it came from, and operators to their warehouse",
+        "Delivery operators: a warehouse that meets the security rules, monthly register checks, consumer education materials and written vendor sample policies",
+        "Technology platform contracts filed before final licensure, and changes reported within five days"
+      ],
+      "source_ids": [
+        "ma-500-145",
+        "ma-500-146",
+        "ma-500-110",
+        "ma-501-145"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "935 CMR 500.140(2)-(6); 500.146(2)-(5); 500.101(1)(c)8.h; 501.140 (medical); St. 2026, c. 65, § 29",
+      "must_include": [
+        "ID check right at entry and again at the sale; 21 or older only",
+        "Limit of 2 ounces of flower, 10 g of THC in concentrate or 1,000 mg of THC in edibles, blocked in the register",
+        "Refusal of anyone without valid ID, or when a sale would put the customer or the public at risk",
+        "No products with nicotine, or with alcohol that would need a liquor license",
+        "Customer data limited to a normal store sale unless the customer agrees in writing",
+        "Commission-approved register, monthly check for tampering, and immediate disclosure if any is found",
+        "Consumer education materials in the languages the Commission names",
+        "Pickup lockers only with a written operations plan on file, and empty overnight",
+        "Stores that also serve patients: separate lines, a private consultation area, 35% of products reserved for patients in the first six months, weekly supply checks",
+        "Medical sales: registration card and photo ID, no more than a 60-day supply, and provider told within 24 hours of a refusal for risk"
+      ],
+      "source_ids": [
+        "ma-500-140",
+        "ma-500-146",
+        "ma-500-101",
+        "ma-501-140",
+        "ma-ch65",
+        "ma-vicente-ch65"
+      ]
+    },
+    {
+      "policy": "sanitation",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail",
+        "delivery",
         "microbusiness"
       ],
-      "citation": "935 CMR 500.105(5)-(6)",
+      "citation": "935 CMR 500.105(3); 500.130(2)(a), (5)(g); 500.150(2)",
       "must_include": [
-        "Labels legible, firmly attached, lettering at least 1/16 inch",
-        "Flower label: licensee name and number, packaging date, batch number, net weight (US and metric), cannabinoid profile, contaminant-testing statement, FDA disclaimer",
-        "Two Commission symbols: one showing the package contains marijuana, one showing it is harmful to children",
-        "Edibles add servings, mg per serving, nutrition values, use-by date, allergens and a 'may be delayed by two hours or more' statement",
-        "Child-resistant, opaque, plain, resealable packaging certified under 16 CFR 1700; if impracticable, exit package marked 'KEEP OUT OF REACH OF CHILDREN.'",
-        "No neon colors, cartoons, images of minors or look-alike consumer products",
-        "Multi-serving packs say 'INCLUDES MULTIPLE SERVINGS'; edible servings scored and stamped; 5 mg THC per serving; beverages single-serving"
+        "Clean, sanitary handling; only well-cured flower and leaf free of seeds, stems, dirt, mold and pests",
+        "Food-grade stainless steel tables and no bare-hand contact with product",
+        "Food-handler rules (105 CMR 300.000) for staff who touch product, with hand washing before work and whenever hands are soiled",
+        "Hand-wash stations with running water, sanitizer and drying supplies in production areas",
+        "Contact surfaces and equipment cleaned as often as needed with an EPA-registered sanitizer used by its label",
+        "Cleanable floors, walls and ceilings, safety lighting, safe water, sound plumbing and clean toilets",
+        "Toxic items labeled and stored away from product; litter and waste removed to limit odor and pests",
+        "Edibles made under the state food code (105 CMR 590.000)"
       ],
       "source_ids": [
-        "ma-500-105"
+        "ma-500-105",
+        "ma-500-130",
+        "ma-500-150"
       ]
     },
     {
-      "policy": "recall",
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "935 CMR 500.120(2), (5), (7)-(9); 500.101(1)(d)2; 501.120(5), (9)",
+      "must_include": [
+        "Pesticides used only under M.G.L. c. 132B and 333 CMR 2.00 to 14.00",
+        "Cultivation practices that follow the Commission's guidance on integrated pest management",
+        "Best practices to limit mold, mildew, pests, disease and other contamination",
+        "A test result that shows a pesticide violation reported to the Commission immediately",
+        "Growing media and plant nutrients disclosed before opening and on request; nutrients applied to land under 330 CMR 31.00",
+        "Soil that meets the federal standards the Commission names",
+        "'Organic' only when cultivation meets 7 CFR 205 and state pesticide rules"
+      ],
+      "source_ids": [
+        "ma-500-120",
+        "ma-500-101",
+        "ma-501-120"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(1)(q), (15); 500.120(11), (12)(e); 500.130(3), (5)(e); 500.103(4)(c)",
+      "must_include": [
+        "Ways to cut energy use, with a plan to put them in place",
+        "Renewable energy considered, with a reason if you pass on it",
+        "Ways to cut electric demand, such as lighting schedules, load management and storage",
+        "Use of utility or municipal light plant efficiency programs",
+        "Growers and manufacturers: written policies to cut energy and water use and environmental harm",
+        "Growers: lighting at or under 36 watts per sq ft (50 for Tiers 1 and 2), or listed high-efficiency fixtures",
+        "Growers: an energy compliance letter before final licensure, and 12 months of energy and water use reported at each renewal"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-120",
+        "ma-500-130",
+        "ma-500-103"
+      ]
+    },
+    {
+      "policy": "odor-control",
       "required": "expected",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "microbusiness"
       ],
-      "citation": "935 CMR 500.002 (Cultivation Batch, Production Batch); 500.160(4), (13)",
+      "citation": "935 CMR 500.120(11); 500.130(3); 310 CMR 7.00",
       "must_include": [
-        "Unique sequential batch IDs on every cultivation and production batch so products can be traced and recalled",
-        "Written policy to notify the Commission within 72 hours of lab results showing contamination that cannot be remediated",
-        "Notice includes a plan to destroy the product and find the source of contamination",
-        "Failed product may not be sold or transferred until it passes a second test or is remediated (two tries at most)",
-        "Dispose of failed product under 500.105(12)"
+        "Odor and noise kept within the state air rules (310 CMR 7.00)",
+        "Any odor or noise terms in your host community agreement or local permits",
+        "Waste and litter removed so odor stays low"
       ],
       "source_ids": [
-        "ma-ccc-500-2026",
-        "ma-500-160"
+        "ma-500-120",
+        "ma-500-130",
+        "ma-500-105"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(1)(j); 500.110(1)(m), (5)(a)8; 500.120(12)(f); 500.130(5)(i), (7)",
+      "must_include": [
+        "Emergency procedures, with a disaster plan for fire and other emergencies",
+        "What to do after diversion, theft or loss",
+        "Power outage plan: 4 hours of backup for security, and extra steps worked out with the Commission if it looks longer",
+        "Access for emergency crews",
+        "Growers: fire safety for chemicals and fertilizers under 527 CMR 1.00",
+        "Manufacturers: safe use of extraction equipment under 527 CMR 1.00, the extraction method posted at every entrance, and the flammables permit posted"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-110",
+        "ma-500-120",
+        "ma-500-130"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(1)(l); 500.140(2)(c)-(f); 501.105(1)(l)",
+      "must_include": [
+        "A plan to keep confidential information and records confidential",
+        "Customer data beyond a normal sale collected only with voluntary written permission",
+        "Delivery: only name, birth date, address, phone and email, used only for the delivery",
+        "Body camera video kept confidential",
+        "Medical businesses: patient records protected, and privacy training noted in personnel files"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-140",
+        "ma-500-110",
+        "ma-501-105"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.105(1)(o); 500.110(7)",
+      "must_include": [
+        "Where cash is stored: a locked safe or vault apart from the sales area, on camera",
+        "How often cash is collected, with a written process for deposits in small steps",
+        "How cash gets to the bank: a licensed armored carrier, or a Commission-approved alternative",
+        "The alternative: locked bag, unmarked vehicle, two agents, live GPS, two-way communication, no marijuana on board, and the bank's approval",
+        "The written cash policy open to inspection, with security details kept confidential"
+      ],
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-110"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "935 CMR 500.104; 500.105(1)(n); 500.005(1)(e); 500.030(4), (6)",
+      "must_include": [
+        "List of board members, directors, members and executives, given to anyone who asks or posted on your website",
+        "Commission approval before an owner reaches 10% of equity, someone new gains control, or 10% or more of start-up capital comes in",
+        "Commission approval before a move, a name change or any physical change that is not cosmetic",
+        "Changes to required information reported within five business days",
+        "Agents who leave reported within one business day",
+        "At least five business days' notice before a court petition for a receiver, and approval before an assignment for creditors"
+      ],
+      "source_ids": [
+        "ma-500-104",
+        "ma-500-105",
+        "ma-ccc-500"
       ]
     }
   ],
+  "operating_rules": {
+    "retention": {
+      "value": "4 years for training records and 3 years for waste records. At least 1 year for transport and delivery manifests, incident reports, test results, medical sales records and event-audience data. Personnel files at least 12 months after someone leaves. After closing, all records at least 2 years. Keeping everything 4 years covers each of these periods for a business that is open",
+      "short": "4 years",
+      "citation": "935 CMR 500.105(2)(a), (4)(a)4, (9)(d), (9)(g), (12)(d), (13)(f)5; 500.110(9)(c); 500.145(7)(d); 500.160(5); 501.140(5)(e)",
+      "source_ids": [
+        "ma-500-105",
+        "ma-500-110",
+        "ma-500-145",
+        "ma-500-160",
+        "ma-501-140"
+      ]
+    },
+    "camera_days": {
+      "value": "90 days at the licensed site, indoor or outdoor, and longer for an open investigation or if the Commission asks. 30 days for delivery body cameras",
+      "short": "90 days",
+      "citation": "935 CMR 500.110(5)(a)5, (6)(a)5, (8)(b)5; 501.110(5)(a)5",
+      "source_ids": [
+        "ma-500-110",
+        "ma-501-110"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "security",
+          "diversion-prevention",
+          "emergency"
+        ],
+        "text": "Tell police and the Commission immediately, and within 24 hours at most, of theft, loss, diversion, crime on site, suspicious activity, lost or altered records, or any other security breach.",
+        "citation": "935 CMR 500.110(9)(a)",
+        "source_ids": [
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "diversion-prevention",
+          "inventory"
+        ],
+        "text": "Send the Commission a written incident report within 10 calendar days, and keep the file at least 1 year or until any investigation ends.",
+        "citation": "935 CMR 500.110(9)(b)-(c)",
+        "source_ids": [
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Report an alarm failure expected to last more than 8 hours within 24 hours. The system must alert your staff within 5 minutes of a failure.",
+        "citation": "935 CMR 500.110(5)(a)2, (9)(a)8",
+        "source_ids": [
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Inspect and test all security equipment at least every 30 calendar days.",
+        "citation": "935 CMR 500.110(5)(f), (6)(e), (8)(a)7",
+        "source_ids": [
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Get a security audit every year from a Commission-approved vendor. Send the report within 30 calendar days of the audit, and a mitigation plan within 10 business days after that if concerns are found.",
+        "citation": "935 CMR 500.110(10)",
+        "source_ids": [
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency"
+        ],
+        "text": "Keep cameras and alarms running at least 4 hours in a power outage.",
+        "citation": "935 CMR 500.110(5)(a)8",
+        "source_ids": [
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access"
+        ],
+        "text": "Log every visitor in and out and keep the log ready for the Commission at all times. The rule sets no number of years.",
+        "citation": "935 CMR 500.110(4)(e)",
+        "source_ids": [
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Count plants in cultivation and finished stock every month. Do a full inventory at least once a year.",
+        "citation": "935 CMR 500.105(8)(c)",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "Report an inventory discrepancy to police and the Commission within 24 hours.",
+        "citation": "935 CMR 500.110(9)(a)1",
+        "source_ids": [
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "inventory"
+        ],
+        "text": "Match physical inventory to Metrc by the end of each day. Fix wrong sales receipts in both Metrc and the register within 24 hours.",
+        "citation": "Commission Seed-to-Sale Guidance (May 2021)",
+        "source_ids": [
+          "ma-ccc-s2s"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "waste"
+        ],
+        "text": "Account for all cultivation waste in Metrc by the end of the business day. Ask Metrc Support to fix a wrong harvest weight within 48 hours.",
+        "citation": "Commission Seed-to-Sale Guidance (May 2021)",
+        "source_ids": [
+          "ma-ccc-s2s"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "record-retention"
+        ],
+        "text": "Two agents witness waste handling. Keep the electronic record at least 3 years.",
+        "citation": "935 CMR 500.105(12)(d)",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Train each agent before they start, then at least 8 hours a year, with 4 hours of Responsible Vendor Training for people who handle or sell marijuana.",
+        "citation": "935 CMR 500.105(2)(a)-(b)",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "New hires who handle or sell adult-use marijuana finish the Basic Core course within 90 days. Keep training records 4 years.",
+        "citation": "935 CMR 500.105(2)(a)-(b)",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "ownership-reporting"
+        ],
+        "text": "Tell the Commission within 1 business day when an agent leaves. Report a lost badge or changed agent details within 5 business days.",
+        "citation": "935 CMR 500.030(4), (6)",
+        "source_ids": [
+          "ma-ccc-500"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "record-retention"
+        ],
+        "text": "Keep each agent's personnel file at least 12 months after they leave.",
+        "citation": "935 CMR 500.105(9)(d)",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "recall"
+        ],
+        "text": "Tell the Commission within 72 hours of lab results showing contamination that cannot be fixed, with a plan to destroy the product and find the source.",
+        "citation": "935 CMR 500.160(4)",
+        "source_ids": [
+          "ma-500-160"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Test results are good for 1 year. Retest older product before sale, and keep results at least 1 year.",
+        "citation": "935 CMR 500.160(5)",
+        "source_ids": [
+          "ma-500-160"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Remediate a failed batch no more than twice, with a full-panel test each time.",
+        "citation": "935 CMR 500.160(13)(b)",
+        "source_ids": [
+          "ma-500-160"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "After a removal order, stop sales at once and accept returns of unused, unopened product for 30 days.",
+        "citation": "935 CMR 500.335(6), (9)-(10)",
+        "source_ids": [
+          "ma-500-335"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Weigh or count product on video before it leaves. The receiver weighs or counts it again on video within 8 hours of arrival.",
+        "citation": "935 CMR 500.105(13)(a)7-9",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "diversion-prevention"
+        ],
+        "text": "Report transport discrepancies, accidents, diversion and losses to the Commission and police within 24 hours.",
+        "citation": "935 CMR 500.105(13)(b)",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery",
+          "record-retention"
+        ],
+        "text": "Keep manifests at least 1 year.",
+        "citation": "935 CMR 500.105(13)(f)5; 500.145(7)(d)",
+        "source_ids": [
+          "ma-500-105",
+          "ma-500-145"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Finish home deliveries between 7 a.m. and 11 p.m. Check the vehicle's GPS location at least every 30 minutes.",
+        "citation": "935 CMR 500.145(1)(n); 500.110(8)(a)5",
+        "source_ids": [
+          "ma-500-145",
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Keep body camera video at least 30 days, longer for an investigation, then erase it.",
+        "citation": "935 CMR 500.110(8)(b)5, 7",
+        "source_ids": [
+          "ma-500-110"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Report a new or changed technology platform contract within 5 days. Tell the Commission within 21 days when responsibility for white labeling changes.",
+        "citation": "935 CMR 500.145(1)(g)2; 500.146(7)(b)",
+        "source_ids": [
+          "ma-500-145",
+          "ma-500-146"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Check the register and sales data for tampering every month. Tell the Commission immediately if you find any.",
+        "citation": "935 CMR 500.140(5)(d)-(e); 500.146(4)(d)",
+        "source_ids": [
+          "ma-500-140",
+          "ma-500-146"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "inventory"
+        ],
+        "text": "Stores that serve patients: check the patient supply every week, keep those records 6 months, and be able to restock on site within 48 hours. Send the Commission an inventory plan twice a year.",
+        "citation": "935 CMR 500.140(15)(c)-(d); 501.140(13)",
+        "source_ids": [
+          "ma-500-140",
+          "ma-501-140"
+        ]
+      },
+      {
+        "policies": [
+          "advertising",
+          "record-retention"
+        ],
+        "text": "Keep the audience data behind an event sponsorship 1 year.",
+        "citation": "935 CMR 500.105(4)(a)4",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Use lit or outside signs only from 30 minutes before sundown until closing.",
+        "citation": "935 CMR 500.105(4)(b)9",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts"
+        ],
+        "text": "Vendor sample caps reset each calendar month: 4 g per strain and 7 strains of flower, 5 g concentrate, 500 mg edibles, and 5 units per product line for up to 6 lines.",
+        "citation": "935 CMR 500.120(13)(c); 500.130(8)(c); 500.140(12)(d)",
+        "source_ids": [
+          "ma-500-120",
+          "ma-500-130",
+          "ma-500-140"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Send product details and photos to the product database before a product goes on sale, and again after a real change to the package or label.",
+        "citation": "935 CMR 500.130(6)(c); 500.140(10)(c); 500.146(8)(c)",
+        "source_ids": [
+          "ma-500-130",
+          "ma-500-140",
+          "ma-500-146"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm"
+        ],
+        "text": "Report a test result that shows a pesticide violation to the Commission immediately.",
+        "citation": "935 CMR 500.120(5)",
+        "source_ids": [
+          "ma-500-120"
+        ]
+      },
+      {
+        "policies": [
+          "water-environment"
+        ],
+        "text": "Growers report 12 months of energy and water use with each yearly renewal.",
+        "citation": "935 CMR 500.103(4)(c); 500.120(11)",
+        "source_ids": [
+          "ma-500-103",
+          "ma-500-120"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Get approval before an ownership, control, location, name or structural change. Report other changes within 5 business days after they happen.",
+        "citation": "935 CMR 500.104(1), (5)",
+        "source_ids": [
+          "ma-500-104"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "record-retention"
+        ],
+        "text": "File the renewal and fee at least 90 calendar days before the license expires. Good-standing certificates must be no more than 90 days old.",
+        "citation": "935 CMR 500.103(4)(a), (e)",
+        "source_ids": [
+          "ma-500-103"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Send the town's impact fee invoice to the Commission within 30 calendar days of getting it.",
+        "citation": "935 CMR 500.180(4)(a)7",
+        "source_ids": [
+          "ma-500-180"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml"
+        ],
+        "text": "Refill an insurance or bond escrow account within 10 business days after money is taken out.",
+        "citation": "935 CMR 500.105(10)(c), (16)(d)",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml"
+        ],
+        "text": "From January 1, 2028, collect or pay cannabis bills within 60 days. The seller reports a late account within 3 days.",
+        "citation": "St. 2026, c. 65, §§ 37, 66",
+        "source_ids": [
+          "ma-ch65",
+          "ma-vicente-ch65"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Answer a deficiency statement with a written plan of correction within 10 business days. If it is rejected, resend it within 5 business days.",
+        "citation": "935 CMR 500.320(1), (4)",
+        "source_ids": [
+          "ma-500-320"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Ask for a hearing within 30 days of a notice. Pay a fine within 30 calendar days.",
+        "citation": "935 CMR 500.360(4); 500.500(4)",
+        "source_ids": [
+          "ma-500-360",
+          "ma-500-500"
+        ]
+      },
+      {
+        "policies": [
+          "emergency"
+        ],
+        "text": "Event organizers file the event plan at least 90 days before the first event day, get town approval, and brief police, fire and EMS before it opens.",
+        "citation": "935 CMR 500.050(6); Commission Municipal Guidance on Social Consumption, part VII",
+        "source_ids": [
+          "ma-ccc-sce"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "After closing, keep all records at least 2 years at your own cost.",
+        "citation": "935 CMR 500.105(9)(g)",
+        "source_ids": [
+          "ma-500-105"
+        ]
+      }
+    ]
+  },
   "pain_points": [
     {
       "id": "security-cost",
       "title": "Long video storage and a yearly paid security audit",
       "who": "All licensees, felt most by microbusinesses and small farms",
-      "problem": "Indoor cameras must record 24 hours a day with 90 days of storage, and every licensee pays a Commission-approved vendor for a security audit every year, with a mitigation plan due within 10 business days if problems are found.",
+      "problem": "Cameras must record 24 hours a day with 90 days of storage. Every licensee also pays a Commission-approved vendor for a security audit every year, with a mitigation plan due within 10 business days if problems are found.",
       "elsewhere": "New Jersey requires a 30-day video archive; New York requires 60 days and has no annual third-party audit in its security section.",
       "reform_ideas": [
         {
@@ -1078,8 +2845,8 @@
       "id": "host-community-fees",
       "title": "Host community fees on top of state and local taxes",
       "who": "All licensees, especially new small businesses",
-      "problem": "Every licensee negotiates a host community agreement. Fees can reach 3% of gross sales for up to eight years, on top of the town's optional 3% local excise. The CCC has 90 days to review each agreement, and a final license can't issue without approval.",
-      "elsewhere": "New York has no host community agreement; towns get a share of a 4% local retail excise instead (25% to the county, 75% to cities, towns and villages).",
+      "problem": "Every licensee needs a host community agreement or a waiver from the town. Fees can reach 3% of gross sales for up to eight years, on top of the town's optional 3% local excise. The Commission has 90 days to review each agreement.",
+      "elsewhere": "New York towns get a share of a 4% local retail excise instead: 25% to the county, 75% to cities, towns and villages.",
       "reform_ideas": [
         {
           "idea": "Replace host community fees with a single shared local excise",
@@ -1091,15 +2858,16 @@
       ],
       "source_ids": [
         "ma-gl-94g-3",
-        "ma-gl-64n-3"
+        "ma-gl-64n-3",
+        "ny-localities"
       ]
     },
     {
       "id": "craft-coop-no-retail",
       "title": "Small farms can't sell to consumers",
       "who": "Craft cooperatives and Tier 1 growers",
-      "problem": "A Craft Marijuana Cooperative can grow up to 100,000 sq ft but may not sell to consumers. A microbusiness may deliver its own products only with a delivery endorsement subject to equity exclusivity rules.",
-      "elsewhere": "New York lets a microbusiness (up to 10,000 sq ft outdoor) sell its own products to consumers in a store or by delivery.",
+      "problem": "A Craft Marijuana Cooperative can grow up to 100,000 sq ft but may not sell to consumers. A microbusiness may deliver its own products only with a delivery endorsement, and those are held for equity-owned businesses through April 1, 2029.",
+      "elsewhere": "New York lets an authorized microbusiness sell the products it grows or makes straight to consumers, in person or by delivery.",
       "reform_ideas": [
         {
           "idea": "Allow microbusinesses or cooperatives a farm-store retail option",
@@ -1110,7 +2878,9 @@
         }
       ],
       "source_ids": [
-        "ma-500-050"
+        "ma-500-050",
+        "ma-delivery-2029",
+        "ny-123-11"
       ]
     },
     {
@@ -1124,30 +2894,34 @@
           "idea": "Lower the state excise rate",
           "example": "New Jersey has no separate retail cannabis excise (6.625% sales tax only, plus local)",
           "source_ids": [
-            "nj-crc-faq"
+            "nj-crc-faq",
+            "nj-tb104"
           ]
         }
       ],
       "source_ids": [
         "ma-gl-64n-2",
         "ma-gl-64h-2",
-        "ma-gl-64n-3"
+        "ma-gl-64n-3",
+        "nj-crc-faq",
+        "nj-tb104"
       ]
     }
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "$625 for Tier 1 outdoor (up to 5,000 sq ft); microbusiness pays half of Tier 1",
+      "display": "$625 for Tier 1 outdoor (up to 5,000 sq ft); a microbusiness pays half of Tier 1. New grow applications are frozen through June 30, 2027",
       "usd": 625,
       "source_ids": [
-        "ma-ccc-500-005"
+        "ma-ccc-500",
+        "ma-freeze"
       ]
     },
     "application_fee": {
-      "display": "$100 (Tier 1 outdoor) to $1,500; $0 for microbusinesses",
+      "display": "$100 (Tier 1 outdoor) to $2,000 (large indoor grows); $1,500 for a store; $0 for microbusinesses",
       "usd": 100,
       "source_ids": [
-        "ma-ccc-500-005"
+        "ma-ccc-500"
       ]
     },
     "retail_excise_tax": {
@@ -1166,8 +2940,9 @@
       ]
     },
     "track_trace_system": {
-      "display": "State seed-to-sale system of record with plant and package tags",
+      "display": "Metrc, with plant and package tags",
       "source_ids": [
+        "ma-ccc-faq",
         "ma-500-105"
       ]
     },
@@ -1179,18 +2954,22 @@
       ]
     },
     "microbusiness_license": {
-      "display": "Yes: Tier 1 grow and/or manufacturing, no application fee, half license fee",
+      "display": "Yes: Tier 1 grow and/or manufacturing, no application fee, half license fee. During the grow freeze, new ones go only to majority equity-owned businesses",
       "yes": true,
       "source_ids": [
         "ma-500-050",
-        "ma-ccc-500-005"
+        "ma-ccc-500",
+        "ma-freeze"
       ]
     },
     "license_cap": {
-      "display": "No more than 3 licenses per class and 100,000 sq ft canopy per entity",
+      "display": "Per owner: 6 stores (5 at first for most owners), 3 grows, 3 manufacturers, 3 medical centers, and 100,000 sq ft of canopy. No statewide number, but new grow licenses are frozen through June 30, 2027",
       "yes": true,
       "source_ids": [
-        "ma-500-050"
+        "ma-gl-94g-16",
+        "ma-ch65",
+        "ma-ccc-500-june",
+        "ma-freeze"
       ]
     },
     "local_opt_out": {
@@ -1201,18 +2980,21 @@
       ]
     },
     "delivery_allowed": {
-      "display": "Yes: courier and delivery operator licenses, equity-exclusive for a set period",
+      "display": "Yes: courier and delivery operator licenses, held for equity-owned businesses through April 1, 2029",
       "yes": true,
       "source_ids": [
-        "ma-500-050"
+        "ma-500-050",
+        "ma-delivery-2029"
       ]
     },
     "social_equity_program": {
-      "display": "Yes: Social Equity Program and Economic Empowerment; fee waivers and delivery exclusivity",
+      "display": "Yes: Social Equity Program and Economic Empowerment. Fee waivers, delivery and social consumption exclusivity, and first claim on a sixth store license",
       "yes": true,
       "source_ids": [
-        "ma-ccc-500-005",
-        "ma-500-050"
+        "ma-ccc-500",
+        "ma-500-050",
+        "ma-delivery-2029",
+        "ma-ch65"
       ]
     },
     "direct_to_consumer_from_farm": {
@@ -1228,54 +3010,295 @@
     "legislature_url": "https://malegislature.gov/",
     "committees": [
       {
-        "name": "Joint committees of the General Court (list)",
-        "url": "https://malegislature.gov/Committees/Joint"
+        "name": "Joint Committee on Cannabis Policy",
+        "url": "https://malegislature.gov/Committees/Detail/J50"
       }
     ],
     "source_ids": [
-      "ma-find-legislator"
+      "ma-find-legislator",
+      "ma-committees"
     ]
   },
   "sources": [
     {
+      "id": "ma-ccc-500",
+      "kind": "regulator",
+      "publisher": "Massachusetts Cannabis Control Commission",
+      "title": "935 CMR 500.000, Adult Use of Marijuana, as effective September 11, 2026 (read from 500.001 to the start of 500.050)",
+      "url": "https://masscannabiscontrol.com/document/935-cmr-500-000-adult-use-of-marijuana-effective-09-11-26-pdf/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-ccc-501",
+      "kind": "regulator",
+      "publisher": "Massachusetts Cannabis Control Commission",
+      "title": "935 CMR 501.000, Medical Use of Marijuana, as effective September 11, 2026 (read from 501.001 to 501.025)",
+      "url": "https://masscannabiscontrol.com/document/935-cmr-501-000-medical-use-of-marijuana-effective-09-11-26-pdf/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-ccc-500-june",
+      "kind": "regulator",
+      "publisher": "Massachusetts Cannabis Control Commission",
+      "title": "935 CMR 500.000, Chapter 65 emergency regulations, June 18, 2026 (read for 500.050(1)(b))",
+      "url": "https://masscannabiscontrol.com/wp-content/uploads/2026/06/20260618-935-CMR-500-Ch.-65-Emergency-Regualtions-Website-Clean.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ma-ccc-regs",
+      "kind": "regulator",
+      "publisher": "Massachusetts Cannabis Control Commission",
+      "title": "Regulations: current, draft and archived versions",
+      "url": "https://masscannabiscontrol.com/public-documents/regulations/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-ccc-faq",
+      "kind": "regulator",
+      "publisher": "Massachusetts Cannabis Control Commission",
+      "title": "Frequently asked questions",
+      "url": "https://masscannabiscontrol.com/frequently-asked-questions/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-ccc-s2s",
+      "kind": "regulator",
+      "publisher": "Massachusetts Cannabis Control Commission",
+      "title": "Seed-to-Sale Guidance, May 2021",
+      "url": "https://masscannabiscontrol.com/wp-content/uploads/2021/05/20210517_Guidance_Seed-to-Sale.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ma-ccc-sce",
+      "kind": "regulator",
+      "publisher": "Massachusetts Cannabis Control Commission",
+      "title": "Municipal Guidance on Social Consumption, December 2026",
+      "url": "https://masscannabiscontrol.com/wp-content/uploads/2026/12/Municipal-Guidance-on-Social-Consumption.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
       "id": "ma-500-050",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
       "title": "935 CMR 500.050, Marijuana establishments",
       "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-050",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "id": "ma-500-101",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.101, Application requirements",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-101",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "id": "ma-500-103",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.103, Licensure and renewal",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-103",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "id": "ma-500-104",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.104, Notification and approval of changes",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-104",
+      "retrieved_on": "2026-11-01"
     },
     {
       "id": "ma-500-105",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
       "title": "935 CMR 500.105, General operational requirements",
       "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-105",
       "retrieved_on": "2026-12-21"
     },
     {
       "id": "ma-500-110",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
       "title": "935 CMR 500.110, Security requirements",
       "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-110",
       "retrieved_on": "2026-12-15"
     },
     {
+      "id": "ma-500-120",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.120, Additional operational requirements for cultivators",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-120",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "ma-500-130",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.130, Additional operational requirements for product manufacturers",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-130",
+      "retrieved_on": "2026-10-26"
+    },
+    {
       "id": "ma-500-140",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
       "title": "935 CMR 500.140, Additional operational requirements for retail sale",
       "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-140",
-      "retrieved_on": "2026-12-13"
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "ma-500-145",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.145, Additional operational requirements for delivery",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-145",
+      "retrieved_on": "2026-11-02"
+    },
+    {
+      "id": "ma-500-146",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.146, Additional operational requirements for delivery operators",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-146",
+      "retrieved_on": "2026-09-28"
+    },
+    {
+      "id": "ma-500-150",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.150, Edibles",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-150",
+      "retrieved_on": "2026-12-02"
     },
     {
       "id": "ma-500-160",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
       "title": "935 CMR 500.160, Testing of marijuana and marijuana products",
       "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-160",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-11-01"
+    },
+    {
+      "id": "ma-500-180",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.180, Host community agreements",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-180",
+      "retrieved_on": "2026-11-10"
+    },
+    {
+      "id": "ma-500-301",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.301, Inspections and compliance",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-301",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-500-320",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.320, Plans of correction",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-320",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-500-321",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.321, Administrative hold",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-321",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-500-335",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.335, Removal and prohibition of marijuana and marijuana products",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-335",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-500-340",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.340, Quarantine order",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-340",
+      "retrieved_on": "2026-11-17"
+    },
+    {
+      "id": "ma-500-360",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.360, Fines and sanctions",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-360",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-500-500",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 500.500, Hearings and appeals",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-500",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "ma-501-105",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 501.105, General operational requirements for medical marijuana treatment centers",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-501-105",
+      "retrieved_on": "2026-10-19"
+    },
+    {
+      "id": "ma-501-110",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 501.110, Security requirements for medical marijuana treatment centers",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-501-110",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ma-501-120",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 501.120, Cultivation, acquisition and distribution (medical)",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-501-120",
+      "retrieved_on": "2026-10-04"
+    },
+    {
+      "id": "ma-501-130",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 501.130, Production of marijuana-infused products (medical)",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-501-130",
+      "retrieved_on": "2026-09-30"
+    },
+    {
+      "id": "ma-501-140",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 501.140, Patient sales",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-501-140",
+      "retrieved_on": "2026-10-27"
+    },
+    {
+      "id": "ma-501-145",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
+      "title": "935 CMR 501.145, Patient delivery",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-501-145",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-ch65",
+      "kind": "statute",
+      "publisher": "Massachusetts Legislature",
+      "title": "St. 2026, c. 65, An Act Modernizing the Commonwealth's Cannabis Laws (approved April 19, 2026)",
+      "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter65",
+      "retrieved_on": "2026-10-22"
     },
     {
       "id": "ma-gl-94g-3",
@@ -1283,7 +3306,15 @@
       "publisher": "Massachusetts Legislature",
       "title": "M.G.L. c. 94G, § 3, Local control (as amended by St. 2026, c. 65)",
       "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94G/Section3",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-10-22"
+    },
+    {
+      "id": "ma-gl-94g-16",
+      "kind": "statute",
+      "publisher": "Massachusetts Legislature",
+      "title": "M.G.L. c. 94G, § 16, License limits",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94G/Section16",
+      "retrieved_on": "2026-10-20"
     },
     {
       "id": "ma-gl-64n-2",
@@ -1291,7 +3322,7 @@
       "publisher": "Massachusetts Legislature",
       "title": "M.G.L. c. 64N, § 2, Marijuana retail excise",
       "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64N/Section2",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ma-gl-64n-3",
@@ -1299,7 +3330,15 @@
       "publisher": "Massachusetts Legislature",
       "title": "M.G.L. c. 64N, § 3, Local option excise",
       "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64N/Section3",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-gl-64n-4",
+      "kind": "statute",
+      "publisher": "Massachusetts Legislature",
+      "title": "M.G.L. c. 64N, § 4, Medical exemption",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64N/Section4",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ma-gl-64h-2",
@@ -1307,7 +3346,95 @@
       "publisher": "Massachusetts Legislature",
       "title": "M.G.L. c. 64H, § 2, Sales tax rate",
       "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64H/Section2",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-830-64n",
+      "kind": "statute",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "title": "830 CMR 64N.1.1, Marijuana retail taxes",
+      "url": "https://www.sec.state.ma.us/reg_pub/pdf/800/830064N.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-dor-faq",
+      "kind": "government",
+      "publisher": "Massachusetts Department of Revenue",
+      "title": "Marijuana retail taxes FAQs",
+      "url": "https://www.mass.gov/info-details/marijuana-retail-taxes-faqs",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-gov-ccc",
+      "kind": "government",
+      "publisher": "Office of the Governor of Massachusetts",
+      "title": "Governor Healey appoints new Cannabis Control Commissioners (May 19, 2026)",
+      "url": "https://www.mass.gov/news/governor-healey-appoints-new-cannabis-control-commissioners-following-major-reform-law",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "ma-vicente-ch65",
+      "kind": "news",
+      "publisher": "Vicente LLP",
+      "title": "Massachusetts governor signs comprehensive cannabis reform bill into law (2026)",
+      "url": "https://vicentellp.com/?p=5563",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-vicente-regs",
+      "kind": "news",
+      "publisher": "Vicente LLP",
+      "title": "Massachusetts Cannabis Control Commission to publish emergency regulations (June 2026)",
+      "url": "https://vicentellp.com/insights/massachusetts-cannabis-control-commission-to-publish-emergency-regulations/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-vicente-sce",
+      "kind": "news",
+      "publisher": "Vicente LLP",
+      "title": "Final social consumption establishment regulations (January 28, 2026)",
+      "url": "https://vicentellp.com/insights/massachusetts-cannabis-control-commission-publishes-final-social-consumption-establishment-regulations/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-delivery-2029",
+      "kind": "news",
+      "publisher": "Talking Joints Memo",
+      "title": "Massachusetts cannabis delivery license exclusivity period officially extended (2026)",
+      "url": "https://talkingjointsmemo.com/massachusetts-cannabis-delivery-license-exclusivity-period-officially-extended/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-freeze",
+      "kind": "news",
+      "publisher": "CannabisNews.org",
+      "title": "Massachusetts extends adult-use cultivation license moratorium through June 2027",
+      "url": "https://www.cannabisnews.org/united-states-cannabis-news/massachusetts-ccc-cultivation-license-moratorium-june-2027/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-freeze-mjbiz",
+      "kind": "news",
+      "publisher": "MJBizDaily",
+      "title": "Massachusetts halts cannabis cultivation permitting, but doubles retail cap (June 2026)",
+      "url": "https://mjbizdaily.com/news/massachusetts-caps-cannabis-cultivation-expands-retail/616537/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-draft-2027",
+      "kind": "news",
+      "publisher": "MJBizDaily",
+      "title": "Massachusetts advances sweeping changes to cannabis regulations (December 17, 2026)",
+      "url": "https://mjbizdaily.com/news/massachusetts-advances-sweeping-changes-to-cannabis-regulations/619695/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ma-q8",
+      "kind": "news",
+      "publisher": "STAT",
+      "title": "Repeal of recreational marijuana sales fails (November 4, 2026)",
+      "url": "https://www.statnews.com/2026/11/04/massachusetts-marijuana-question-8-results-recreational-cannabis/",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ma-find-legislator",
@@ -1318,12 +3445,20 @@
       "retrieved_on": "2026-10-26"
     },
     {
+      "id": "ma-committees",
+      "kind": "government",
+      "publisher": "Massachusetts Legislature",
+      "title": "Joint committees",
+      "url": "https://malegislature.gov/Committees/Joint",
+      "retrieved_on": "2026-10-24"
+    },
+    {
       "id": "nj-9-10",
-      "kind": "statute",
+      "kind": "compilation",
       "publisher": "Cornell Legal Information Institute",
       "title": "N.J.A.C. 17:30-9.10, Security",
       "url": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-17-30-9-10",
-      "retrieved_on": "2026-12-01"
+      "retrieved_on": "2026-12-20"
     },
     {
       "id": "nj-crc-faq",
@@ -1331,19 +3466,27 @@
       "publisher": "New Jersey Cannabis Regulatory Commission",
       "title": "General FAQs",
       "url": "https://www.nj.gov/cannabis/resources/faqs/general",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "nj-tb104",
+      "kind": "government",
+      "publisher": "New Jersey Division of Taxation",
+      "title": "TB-104(R), Recreational cannabis taxes (revised November 12, 2024)",
+      "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb104.pdf",
       "retrieved_on": "2026-12-16"
     },
     {
       "id": "ny-125-3",
-      "kind": "statute",
+      "kind": "compilation",
       "publisher": "Cornell Legal Information Institute",
       "title": "9 NYCRR § 125.3, Security and storage of cannabis",
       "url": "https://www.law.cornell.edu/regulations/new-york/9-NYCRR-125.3",
-      "retrieved_on": "2026-12-16"
+      "retrieved_on": "2026-12-19"
     },
     {
       "id": "ny-123-11",
-      "kind": "statute",
+      "kind": "compilation",
       "publisher": "Cornell Legal Information Institute",
       "title": "9 NYCRR § 123.11, Microbusiness authorizations",
       "url": "https://www.law.cornell.edu/regulations/new-york/9-NYCRR-123.11",
@@ -1358,97 +3501,73 @@
       "retrieved_on": "2026-12-18"
     },
     {
-      "id": "ma-ccc-500-2026",
-      "kind": "regulator",
-      "publisher": "Massachusetts Cannabis Control Commission",
-      "title": "935 CMR 500.000, Adult Use of Marijuana (CCC posting dated April 24, 2026; read through 500.030)",
-      "url": "https://masscannabiscontrol.com/wp-content/uploads/2026/03/20260424-935-CMR-500-Adult-Use-Regulations.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ma-500-120",
-      "kind": "statute",
+      "id": "ma-500-303",
+      "kind": "compilation",
       "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
-      "title": "935 CMR 500.120, Additional operational requirements for marijuana cultivators (vendor and quality control samples)",
-      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-120",
-      "retrieved_on": "2026-12-21"
+      "title": "935 CMR 500.303, Secret shopper program",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-303",
+      "retrieved_on": "2026-10-11"
     },
     {
-      "id": "ma-500-130",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Code of Massachusetts Regulations)",
-      "title": "935 CMR 500.130, Additional operational requirements for marijuana product manufacturers (vendor samples)",
-      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-130",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ma-ccc-500-005",
-      "kind": "statute",
-      "publisher": "Massachusetts Cannabis Control Commission",
-      "title": "935 CMR 500.005, Fees (935 CMR 500.000 as effective 9/11/2026, CCC current regulations)",
-      "url": "https://masscannabiscontrol.com/document/935-cmr-500-000-adult-use-of-marijuana-effective-09-11-26-pdf/",
-      "retrieved_on": "2026-12-21"
+      "id": "ma-shopper-news",
+      "kind": "news",
+      "publisher": "The Marijuana Herald",
+      "title": "Massachusetts regulators extend delivery exclusivity for three more years, expand secret shopper program (March 2026)",
+      "url": "https://themarijuanaherald.com/2026/03/massachusetts-regulators-extend-delivery-exclusivity-for-three-more-years-expands-secret-shopper-program/",
+      "retrieved_on": "2026-12-25"
     }
   ],
   "attempts": [
     {
-      "url": "https://www.mass.gov/info-details/marijuana-retail-taxes",
-      "on": "2026-12-18",
-      "result": "client error; not retrieved (tax rates read in the statutes instead)"
-    },
-    {
-      "url": "https://masscannabiscontrol.com/wp-content/uploads/2026/06/20260618-935-CMR-500-Ch.-65-Emergency-Regualtions-Website-Clean.pdf",
-      "on": "2026-12-18",
-      "result": "Read in part; the text did not show which provisions St. 2026, c. 65 changed"
-    },
-    {
       "url": "https://masscannabiscontrol.com/document/935-cmr-500-000-adult-use-of-marijuana-effective-09-11-26-pdf/",
-      "on": "2026-12-21",
-      "result": "Opened; fetch tool reads only the first 120,000 characters (through the start of 500.050), so 500.050, 500.105, 500.110, 500.120, 500.130, 500.140 and 500.160 could not be compared."
+      "on": "2026-12-25",
+      "result": "Read to the end of what the reader returns (120,000 characters, start of 500.050). Everything after that was read from Cornell section pages."
     },
     {
-      "url": "https://masscannabiscontrol.com/document/935-cmr-500-000-adult-use-of-marijuana-effective-09-11-26-pdf/",
-      "on": "2026-12-21",
-      "result": "not re-read: earlier attempt today-round showed WebFetch's hard 120,000-character cap ends at the start of 500.050; every official copy found (CCC PDFs, mass.gov /doc/ downloads) is a whole-chapter file, so 500.050, .105, .110, .120, .130, .140, .160 sit past the cap"
+      "url": "https://masscannabiscontrol.com/document/935-cmr-501-000-medical-use-of-marijuana-effective-09-11-26-pdf/",
+      "on": "2026-12-25",
+      "result": "Read to 501.025, where the reader stops. Later sections were read from Cornell."
     },
     {
-      "url": "https://masscannabiscontrol.com/document/935-cmr-500-000-adult-use-of-marijuana-effective-09-11-26-pdf/",
-      "on": "2026-12-21",
-      "result": "Cut off at 120,000 characters, partway through 935 CMR 500.029; 500.105 and 500.110 not reached."
+      "url": "https://masscannabiscontrol.com/document/draft-935-cmr-500-000-adult-use-of-marijuana-12-17-26-word-redlined/",
+      "on": "2026-12-25",
+      "result": "Word file; no readable text came back."
     },
     {
-      "url": "https://www.mass.gov/doc/935-cmr-500-adult-use-of-marijuana/download",
-      "on": "2026-12-21",
-      "result": "Copy marked Mass. Register #1535, 11/22/2024; cut off before 500.105 and 500.110."
-    },
-    {
-      "url": "https://masscannabiscontrol.com/2022/08/bulletin-armed-robberies-break-in-and-thefts-attempts-social-engineering-schemes-reminder-for-incident-reporting-requirements/",
-      "on": "2026-12-21",
+      "url": "https://masscannabiscontrol.com/2026/04/administrative-order-relative-to-equivalency-and-conversion-standards-for-marijuana-products-april-19-2026/",
+      "on": "2026-12-25",
       "result": "Redirect loop (https to http); not read."
+    },
+    {
+      "url": "https://masscannabiscontrol.com/2026/06/emergency-regulations-enacted-by-massachusetts-cannabis-control-commission/",
+      "on": "2026-12-25",
+      "result": "Redirect loop; not read."
+    },
+    {
+      "url": "https://masscannabiscontrol.com/2026/06/bulletin-temporary-moratorium-of-marijuana-cultivator-license-applications-june-12-2026/",
+      "on": "2026-12-25",
+      "result": "Redirect loop; not read."
+    },
+    {
+      "url": "https://masscannabiscontrol.com/2026/03/bulletin-2026-regulatory-reforms-delivery-exclusivity-period-and-secret-shopper-program/",
+      "on": "2026-12-25",
+      "result": "Redirect loop; not read."
+    },
+    {
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/935-CMR-500-141",
+      "on": "2026-12-25",
+      "result": "Read, but it is the 2024 text. The social consumption rules were rewritten on January 2, 2026, so nothing from it is used."
     }
   ],
   "gaps": [
-    "St. 2026, c. 65 (An Act Modernizing the Commonwealth's Cannabis Laws) and June 2026 emergency rules may have changed 935 CMR 500 after the Cornell copies read (fees amended 11/22/2024); changes were not identified. Verify limits and fees against the CCC's current rules.",
-    "The vendor of the state seed-to-sale system (commonly Metrc) is not named in the rule text read; not stated as fact.",
-    "Plant and package tag prices were not established.",
-    "Employee minimum age and delivery rules in 935 CMR 500.145 were not read.",
-    "The legislature's cannabis committee page was not confirmed; only the joint committee list is linked.",
-    "CCC contact page not read.",
-    "Some pages were served from stored copies; retrieved_on uses the stored-copy date where one was shown.",
-    "The SOR vendor (commonly Metrc) is not named in the rule text read; not stated.",
-    "No deadline for entering data in the SOR (real time, 24 hours) was found in 500.105(8) or 500.002.",
-    "The CCC's April 2026 PDF could only be read through 500.030; 500.105, 500.120 and 500.130 were read from Cornell copies (Cornell showed stored copies dated Oct. 26 to Dec. 18, 2026; 500.050 and 500.105 list last amendment 11/22/2024). St. 2026, c. 65 and the June 2026 emergency rules may have changed these sections.",
-    "500.130(8)(f) label text size reads '716 inch' on Cornell, likely 7/16 inch; not confirmed.",
-    "No general anything-of-value or tied-house rule between licensees (e.g., slotting fees from growers to retailers) found in 500.050 or 500.105 as read; the regulations define 'Inducement' in 500.002 but the section that uses it was not located.",
-    "No standalone recall section found in 935 CMR 500 as read (500.105 on Cornell, 500.160, and the first part of the Commission's April 24, 2026 PDF). No rule found requiring a written recall plan, consumer notice or mock recalls; 'recall' appears only in the batch definitions.",
-    "The Commission symbol images and exact symbol size are not given in the page text of 500.105(5).",
-    "The waste rule (500.105(12)) sets no numeric mixing ratio and no hold time.",
-    "Existing sales-id entry (500.140) not re-read today; left as is.",
-    "Record retention (state file lead 935 CMR 500.105(9)) and video retention (lead: 90 days, 500.110) could not be confirmed: every official full-text copy of 935 CMR 500.000 found (CCC PDFs, mass.gov download) is longer than the 120,000 characters WebFetch reads, and the sections sit past the cut-off. Cornell LII section pages are leads only.",
-    "Incident, discrepancy and lab-failure notice deadlines (state file leads: 24 hours, 72 hours) were not confirmed for the same reason.",
-    "Suggested fix: a person or tool that can open the CCC PDF of 935 CMR 500.000 in full, or the Secretary of the Commonwealth's per-chapter copy, to read 500.105(1), (2), (9), (13) and 500.110(5)-(9)."
-  ],
-  "operating_rules": {
-    "points": []
-  }
+    "The Commission's PDF of 935 CMR 500 (effective September 11, 2026) could be read only to the start of 500.050. Sections 500.050 and later come from Cornell pages last amended November 22, 2024. The 2026 amendments we could confirm are worked in: social consumption (January 2), delivery exclusivity and secret shoppers (March 27), and the Chapter 65 changes to limits, store cap and control (June 18 and September 11).",
+    "The Commission's web pages for its 2026 bulletins and its order on equivalent amounts would not load. The 2-ounce, 10-gram and 1,000-milligram limits come from the law (2 ounces) and a law firm summary (concentrate and edibles). The grow freeze and the 2029 delivery date come from news reports.",
+    "The current text of 500.141 (social consumption operations) was not read. That license is described from the Commission's December 2026 guidance to towns and a law firm summary. As of January 2026 the application process was not open; no opening date was found.",
+    "The date the Commission began taking applications for a fourth to sixth store was not found, so the end of the five-store limit is not given. The law told it to start within two months of April 19, 2026.",
+    "The notice rule at 500.104 uses 10% of equity in the text read. The 2026 law raised the control test to 20% for license caps, while the 10% disclosure stays.",
+    "No Metrc tag price or monthly program fee amount was found. The Metrc guidance read is from May 2021.",
+    "No rule was found that asks licensees for a written complaint procedure, a mock recall or a set number of years for visitor logs.",
+    "State tax record-keeping (830 CMR 62C.25.1) was not read, so no number of years is given for tax records.",
+    "The study of hemp-derived cannabinoids the law ordered by December 15, 2026 was not looked for."
+  ]
 }

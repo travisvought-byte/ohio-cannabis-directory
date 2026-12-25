@@ -2,15 +2,16 @@
   "state": "MI",
   "name": "Michigan",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Cannabis Regulatory Agency (CRA) licenses and inspects marijuana businesses under the Michigan Regulation and Taxation of Marihuana Act and the CRA rules in Mich. Admin. Code R 420. Michigan has the cheapest small grow license among these five states ($1,200 a year for a 100-plant Class A grower) and a 150-plant microbusiness that can sell to adults, but since January 1, 2026 a 24% wholesale tax sits on top of the 10% retail excise tax and 6% sales tax.",
+  "as_of": "2026-12-25",
+  "summary": "The Cannabis Regulatory Agency (CRA) licenses and inspects marijuana businesses under the Michigan Regulation and Taxation of Marihuana Act and one set of rules, R 420.1 to R 420.1004, most of it in force since March 7, 2022. A small grower can start with a 100-plant Class A license at $1,200 a year, and two kinds of microbusiness can grow and sell straight to adults. Every business needs written procedures on site. Since January 1, 2026 a 24% wholesale tax sits on top of the 10% retail excise tax and 6% sales tax.",
   "regulator": {
     "name": "Cannabis Regulatory Agency (CRA)",
     "url": "https://michigan.gov/cra/sections/adult-use",
-    "rules_url": "https://www.law.cornell.edu/regulations/michigan/department-licensing-and-regulatory-affairs/marijuana-regulatoty-agency",
+    "rules_url": "https://www.michigan.gov/cra/laws-rules-other",
     "contact_url": "https://www.michigan.gov/cra/contact-us",
     "source_ids": [
-      "mi-cra-adult-use"
+      "mi-cra-adult-use",
+      "mi-cra-laws"
     ]
   },
   "license_types": [
@@ -18,72 +19,76 @@
       "id": "class-a-grower",
       "name": "Class A Marijuana Grower",
       "category": "cultivation",
-      "plain": "Grow up to 100 plants and sell to other licensed marijuana businesses (not to the public).",
+      "plain": "Grow up to 100 mature plants and sell to other licensed marijuana businesses, not to the public.",
       "annual_fee": "$1,200",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees",
-        "mi-mcl-27959"
+        "mi-jcar-licensees"
       ]
     },
     {
       "id": "class-b-grower",
       "name": "Class B Marijuana Grower",
       "category": "cultivation",
-      "plain": "Grow up to 500 plants and sell to other licensed marijuana businesses.",
+      "plain": "Grow up to 500 mature plants and sell to other licensed marijuana businesses.",
       "annual_fee": "$6,000",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees",
-        "mi-mcl-27959"
+        "mi-jcar-licensees"
       ]
     },
     {
       "id": "class-c-grower",
       "name": "Class C Marijuana Grower",
       "category": "cultivation",
-      "plain": "Grow up to 2,000 plants and sell to other licensed marijuana businesses.",
+      "plain": "Grow up to 2,000 mature plants and sell to other licensed marijuana businesses.",
       "annual_fee": "$24,000",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees",
-        "mi-mcl-27959"
+        "mi-jcar-licensees"
       ]
     },
     {
       "id": "excess-grower",
       "name": "Excess Marijuana Grower",
       "category": "cultivation",
-      "plain": "For a business that already holds 5 Class C grower licenses and wants to grow more.",
-      "annual_fee": "$24,000",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "plain": "For a business that already holds 5 stacked adult-use Class C licenses and at least 2 medical Class C grower licenses. Plants are added in steps of 2,000.",
+      "annual_fee": "$24,000 for each 2,000 plants",
+      "application_fee": "None",
       "source_ids": [
-        "mi-cra-fees",
-        "mi-ars-r420-1"
+        "mi-cra-rules"
       ]
     },
     {
       "id": "microbusiness",
       "name": "Marijuana Microbusiness",
       "category": "microbusiness",
-      "plain": "Grow up to 150 plants, process and package it, and sell it straight to adults 21 and older or to a testing lab. A microbusiness may not sell to other marijuana businesses.",
+      "plain": "Grow up to 150 mature plants, process and package them, and sell straight to adults 21 and older at one location. It may not sell to other marijuana businesses.",
       "annual_fee": "$8,300",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees",
-        "mi-mcl-27953"
+        "mi-jcar-licensees"
       ]
     },
     {
       "id": "class-a-microbusiness",
       "name": "Class A Marijuana Microbusiness",
       "category": "microbusiness",
-      "plain": "A larger microbusiness tier listed by the CRA. It runs its grow, processing and retail areas under the same rules as growers, processors and retailers.",
+      "plain": "Grow up to 300 mature plants, package them, and sell straight to adults 21 and older at one location. It buys concentrates and infused products from a licensed processor and does not process its own.",
       "annual_fee": "$18,600",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees",
-        "mi-r420-213"
+        "mi-jcar-licensees"
       ]
     },
     {
@@ -92,8 +97,9 @@
       "category": "manufacturing",
       "plain": "Make concentrates, edibles and other marijuana products and sell them to other licensed businesses.",
       "annual_fee": "$24,000",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees"
       ]
     },
@@ -101,24 +107,28 @@
       "id": "retailer",
       "name": "Marijuana Retailer",
       "category": "retail",
-      "plain": "Sell marijuana products to adults 21 and older. Retailers may also deliver once the CRA approves their delivery procedures.",
+      "plain": "Sell marijuana products to adults 21 and older. A retailer may also deliver once the CRA approves its delivery procedures.",
       "annual_fee": "$15,000",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees",
-        "mi-ars-r420-1"
+        "mi-jcar-ops-22-09"
       ]
     },
     {
       "id": "secure-transporter",
       "name": "Marijuana Secure Transporter",
       "category": "distribution",
-      "plain": "Pick up marijuana from licensed businesses and carry it to other licensed businesses.",
+      "plain": "Store and carry marijuana, and the money tied to it, between licensed businesses for a fee. It may not own, buy or sell product.",
       "annual_fee": "$15,000",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees",
-        "mi-mcl-27953"
+        "mi-jcar-licensees",
+        "mi-jcar-ops-22-09",
+        "mi-mcl-27961"
       ]
     },
     {
@@ -127,9 +137,11 @@
       "category": "testing",
       "plain": "Test marijuana and marijuana products for potency and contaminants.",
       "annual_fee": "$15,000",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
-        "mi-cra-fees"
+        "mi-cra-rules",
+        "mi-cra-fees",
+        "mi-jcar-licensees"
       ]
     },
     {
@@ -138,21 +150,87 @@
       "category": "retail",
       "plain": "A licensed space where adults 21 and older may use marijuana on site.",
       "annual_fee": "$1,000",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
-        "mi-cra-fees",
-        "mi-ars-r420-1"
+        "mi-cra-rules",
+        "mi-cra-fees"
       ]
     },
     {
       "id": "event-organizer",
       "name": "Marijuana Event Organizer",
       "category": "all",
-      "plain": "Hold temporary marijuana events. Each event also needs its own temporary event license (fee set in R 420.26).",
+      "plain": "Hold temporary marijuana events of 1 to 7 days in a town that approves them. Apply for each event at least 90 days ahead. Each event costs $500 a day, plus $500 for each licensee that sells there.",
       "annual_fee": "$1,000",
-      "application_fee": "$3,000 prequalification (nonrefundable)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees"
+      ]
+    },
+    {
+      "id": "medical-grower",
+      "name": "Medical Marijuana Grower (Class A, B or C)",
+      "category": "cultivation",
+      "plain": "Grow for licensed medical facilities under the medical act: up to 500, 1,000 or 1,500 plants per license.",
+      "annual_fee": "Class A $2,500, Class B $4,000, Class C $15,000 (October 1, 2026 to September 30, 2027)",
+      "application_fee": "$3,000 (nonrefundable)",
+      "source_ids": [
+        "mi-mmfla-fy27",
+        "mi-cra-rules",
+        "mi-jcar-licensees"
+      ]
+    },
+    {
+      "id": "medical-processor",
+      "name": "Medical Marijuana Processor",
+      "category": "manufacturing",
+      "plain": "Make medical products from marijuana bought from licensed growers, and sell them to provisioning centers and other processors.",
+      "annual_fee": "$5,500 (October 1, 2026 to September 30, 2027)",
+      "application_fee": "$3,000 (nonrefundable)",
+      "source_ids": [
+        "mi-mmfla-fy27",
+        "mi-cra-rules",
+        "mi-jcar-licensees"
+      ]
+    },
+    {
+      "id": "provisioning-center",
+      "name": "Medical Marijuana Provisioning Center",
+      "category": "retail",
+      "plain": "Sell medical marijuana to registered patients and caregivers.",
+      "annual_fee": "$3,813 (October 1, 2026 to September 30, 2027)",
+      "application_fee": "$3,000 (nonrefundable)",
+      "source_ids": [
+        "mi-mmfla-fy27",
+        "mi-cra-rules",
+        "mi-jcar-licensees"
+      ]
+    },
+    {
+      "id": "medical-secure-transporter",
+      "name": "Medical Marijuana Secure Transporter",
+      "category": "distribution",
+      "plain": "Store and carry marijuana and money between medical facilities.",
+      "annual_fee": "$3,813 (October 1, 2026 to September 30, 2027)",
+      "application_fee": "$3,000 (nonrefundable)",
+      "source_ids": [
+        "mi-mmfla-fy27",
+        "mi-cra-rules",
+        "mi-jcar-licensees"
+      ]
+    },
+    {
+      "id": "medical-safety-compliance",
+      "name": "Medical Marijuana Safety Compliance Facility (testing lab)",
+      "category": "testing",
+      "plain": "Test product for licensed medical facilities.",
+      "annual_fee": "No fee (October 1, 2026 to September 30, 2027)",
+      "application_fee": "$3,000 (nonrefundable)",
+      "source_ids": [
+        "mi-mmfla-fy27",
+        "mi-cra-rules",
+        "mi-jcar-licensees"
       ]
     }
   ],
@@ -163,47 +241,114 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Every adult-use business needs a state license from the CRA and must also meet local rules. You first pay a $3,000 prequalification fee, then a yearly license fee that depends on the license type. Michigan residents had first access to Class A grower and microbusiness licenses during the first 24 months of the program.",
+      "plain": "Every adult-use business needs a state license from the CRA and must also meet its town's rules. You pay a $3,000 application fee first, then a yearly license fee that depends on the license type. Medical marijuana businesses hold separate licenses under a different act, with their own yearly fees.",
       "qa": [
         {
-          "q": "Is there a separate application fee before the license fee?",
+          "q": "Is there an application fee on top of the license fee?",
           "a": "yes",
-          "detail": "A nonrefundable $3,000 prequalification fee, then the license fee (for example $1,200 a year for a Class A grower).",
-          "citation": "CRA fee FAQ",
+          "detail": "A nonrefundable $3,000 application fee, then the license fee (for example $1,200 a year for a Class A grower). Excess grower applicants skip the application fee.",
+          "citation": "Mich. Admin. Code R 420.7, R 420.23(11)",
           "source_ids": [
+            "mi-cra-rules",
             "mi-cra-fees"
           ]
         },
         {
           "q": "Is the renewal fee the same as the first-year fee?",
           "a": "yes",
-          "detail": "The CRA fee table lists the same amount for initial licensure and renewal for every license type.",
-          "citation": "CRA fee FAQ",
+          "detail": "The rule lists one amount for the first license and for each renewal, for every adult-use license type.",
+          "citation": "Mich. Admin. Code R 420.7",
           "source_ids": [
+            "mi-cra-rules",
             "mi-cra-fees"
+          ]
+        },
+        {
+          "q": "Can I keep operating if I miss the adult-use renewal date?",
+          "a": "no",
+          "detail": "Licenses run 1 year, and you can file to renew in the 90 calendar days before expiration. A licensee that has not applied must stop operating. Medical licensees that file late have a 60-day window.",
+          "citation": "Mich. Admin. Code R 420.13(1), (6), (10)",
+          "source_ids": [
+            "mi-cra-rules"
+          ]
+        },
+        {
+          "q": "Is there a deadline to pass the pre-license inspection?",
+          "a": "yes",
+          "detail": "Adult-use applicants must pass within 60 days of submitting a complete application. An application defect must be fixed within 5 days of the notice.",
+          "citation": "Mich. Admin. Code R 420.4(14), R 420.5(4)-(5), R 420.12(2)(o)",
+          "source_ids": [
+            "mi-cra-rules"
+          ]
+        },
+        {
+          "q": "Do I need insurance to get a license?",
+          "a": "yes",
+          "detail": "Show proof of at least $100,000 of coverage for bodily injury from adulterated product before a license is issued or renewed. Transporters also show auto insurance and registration.",
+          "citation": "Mich. Admin. Code R 420.10(1)",
+          "source_ids": [
+            "mi-cra-rules"
           ]
         },
         {
           "q": "Can one owner hold more than one microbusiness?",
           "a": "no",
-          "detail": "The act bars a license to a person who will hold an interest in more than 1 microbusiness or more than 5 growers.",
+          "detail": "The act bars a license to anyone who would hold an interest in more than 1 microbusiness or more than 5 growers.",
           "citation": "MCL 333.27959(3)",
           "source_ids": [
             "mi-mcl-27959"
           ]
         },
         {
-          "q": "Can I get a fee discount as a social equity applicant?",
+          "q": "Can a Class C grower get an excess grower license right away?",
+          "a": "no",
+          "detail": "You must already hold 5 stacked adult-use Class C licenses and at least 2 medical Class C grower licenses. The license comes in steps of 2,000 plants.",
+          "citation": "Mich. Admin. Code R 420.23(3), (7)",
+          "source_ids": [
+            "mi-cra-rules"
+          ]
+        },
+        {
+          "q": "Can I get lower fees as a social equity applicant?",
           "a": "depends",
-          "detail": "The CRA must run a plan with fee waivers or reductions for people from communities hit hardest by prohibition. In 2019 the agency described cuts of up to 60%.",
+          "detail": "Majority owners can get 25% off for 5 years of residence in a listed community in the past 10 years or for a marijuana misdemeanor, 40% for a marijuana felony, and 10% for 2 years as a registered caregiver between 2008 and 2017.",
           "citation": "Mich. Admin. Code R 420.19",
           "source_ids": [
-            "mi-ars-r420-1",
-            "mi-cra-se-2019"
+            "mi-cra-rules",
+            "mi-cra-se"
+          ]
+        },
+        {
+          "q": "Do I have to file financial statements with the state?",
+          "a": "yes",
+          "detail": "File when the CRA assigns you a due date and emails a notice, about 6 months ahead. An independent Michigan CPA does the work on the CRA's form. Lounges and event organizers are exempt for fiscal year 2026.",
+          "citation": "Mich. Admin. Code R 420.20; CRA advisory bulletin, December 30, 2025",
+          "source_ids": [
+            "mi-cra-rules",
+            "mi-cra-afs-fy26"
+          ]
+        },
+        {
+          "q": "Can I open near a school?",
+          "a": "no",
+          "detail": "Not within 1,000 feet of a public or private school that was already there, unless the town set a shorter distance. Areas zoned only for homes are off limits too.",
+          "citation": "MCL 333.27959(3)(c)",
+          "source_ids": [
+            "mi-mcl-27959"
+          ]
+        },
+        {
+          "q": "Can a marijuana processor work with industrial hemp?",
+          "a": "yes",
+          "detail": "A processor may obtain and process hemp if it follows the state hemp act. Store hemp apart from marijuana, keep records of all hemp obtained, and enter it in Metrc.",
+          "citation": "Mich. Admin. Code R 420.1003",
+          "source_ids": [
+            "mi-r420-1003"
           ]
         }
       ],
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees",
         "mi-mcl-27959"
       ]
@@ -214,7 +359,7 @@
       "applies_to": [
         "all"
       ],
-      "plain": "A city, village or township can ban marijuana businesses or cap how many it allows. Towns that allow them can set rules on signs and hours of operation and can charge a local fee. Residents can force a vote by petition.",
+      "plain": "A city, village or township can ban marijuana businesses or cap how many it allows. Towns that allow them can set the time, place and manner of operation, limit signs, require a town license and charge a yearly fee. Residents can force a vote by petition.",
       "qa": [
         {
           "q": "Can my town ban marijuana businesses completely?",
@@ -229,7 +374,7 @@
           "q": "Is the local fee capped?",
           "a": "yes",
           "detail": "A municipality may charge an annual fee of no more than $5,000 per establishment.",
-          "citation": "MCL 333.27956",
+          "citation": "MCL 333.27956(4)",
           "source_ids": [
             "mi-mcl-27956"
           ]
@@ -237,8 +382,8 @@
         {
           "q": "Can residents put a ban or an opt-in on the ballot?",
           "a": "yes",
-          "detail": "A petition signed by more than 5% of the votes cast for governor in the town at the last election sends the ordinance to voters.",
-          "citation": "MCL 333.27956",
+          "detail": "A petition signed by more than 5% of the votes cast for governor in the town at the last election for governor sends the ordinance to voters.",
+          "citation": "MCL 333.27956(1)",
           "source_ids": [
             "mi-mcl-27956"
           ]
@@ -247,7 +392,16 @@
           "q": "Can a local violation bring jail time?",
           "a": "no",
           "detail": "Local penalties must be civil infractions with fines of up to $500.",
-          "citation": "MCL 333.27956",
+          "citation": "MCL 333.27956(2)(d)",
+          "source_ids": [
+            "mi-mcl-27956"
+          ]
+        },
+        {
+          "q": "Can a town stop a grower, processor and store from sharing one building?",
+          "a": "no",
+          "detail": "A town that allows them may not bar growers, processors and retailers from operating in a single facility, or at a site shared with a medical facility.",
+          "citation": "MCL 333.27956(5)",
           "source_ids": [
             "mi-mcl-27956"
           ]
@@ -268,15 +422,51 @@
         "microbusiness",
         "testing"
       ],
-      "plain": "Michigan's statewide monitoring system is Metrc. Products in storage, waste, transfers and sales must be recorded in it. Since October 1, 2024 the state, not the licensee, pays the monthly Metrc fees.",
+      "plain": "Michigan's statewide monitoring system is Metrc. Every license type must enter all transactions and current inventory accurately. Product with no batch number, tag or label may not be on site. Since October 1, 2024 the state, not the licensee, pays the monthly Metrc fees.",
       "qa": [
         {
-          "q": "Does a plant need a tag before it is sold or transferred?",
+          "q": "Do I have to tag every plant?",
           "a": "yes",
-          "detail": "A package tag with the RFID number from the state system must be on the plant or its container, inside a tamper-proof seal, with strain, harvest date and the universal symbol.",
+          "detail": "Every plant taller or wider than 8 inches gets its own tag, which stays with the plant and is destroyed before packaging. Smaller plants go in named batches of no more than 100.",
+          "citation": "Mich. Admin. Code R 420.303(1)-(4)",
+          "source_ids": [
+            "mi-jcar-test-22-05"
+          ]
+        },
+        {
+          "q": "Does a plant need a package tag before it is sold or transferred?",
+          "a": "yes",
+          "detail": "The tag goes on the plant or its container in a tamper-proof seal, with the business name, license number, RFID number, strain, seed strain, harvest date and universal symbol.",
           "citation": "Mich. Admin. Code R 420.503",
           "source_ids": [
-            "mi-r420-503"
+            "mi-jcar-sale-22-04"
+          ]
+        },
+        {
+          "q": "Can I hold product that is not in Metrc yet?",
+          "a": "no",
+          "detail": "Product must be tagged, identified or recorded at once, and a tag can't be moved to another package.",
+          "citation": "Mich. Admin. Code R 420.210(1)-(3)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Do I have to enter new employees in Metrc?",
+          "a": "yes",
+          "detail": "Enter each employee and their access level within 7 business days of hiring, and remove access within 7 business days after they leave.",
+          "citation": "Mich. Admin. Code R 420.602(2)(b)-(c)",
+          "source_ids": [
+            "mi-r420-602"
+          ]
+        },
+        {
+          "q": "Must waste be recorded in the system?",
+          "a": "yes",
+          "detail": "Product and plant waste made unusable must be recorded in Metrc.",
+          "citation": "Mich. Admin. Code R 420.211(4)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
           ]
         },
         {
@@ -287,28 +477,12 @@
           "source_ids": [
             "mi-cra-metrc-fees"
           ]
-        },
-        {
-          "q": "Do I have to enter new employees in Metrc?",
-          "a": "yes",
-          "detail": "Enter each employee and their access level within 7 business days of hiring, and remove a fired employee's access within 7 business days.",
-          "citation": "Mich. Admin. Code R 420.602(2)(b)-(c)",
-          "source_ids": [
-            "mi-ars-r420-1"
-          ]
-        },
-        {
-          "q": "Must waste be recorded in the system?",
-          "a": "yes",
-          "detail": "Product rendered unusable, and plant waste, must be recorded in the statewide monitoring system.",
-          "citation": "Mich. Admin. Code R 420.211(4)",
-          "source_ids": [
-            "mi-ars-r420-1"
-          ]
         }
       ],
       "source_ids": [
-        "mi-r420-503",
+        "mi-jcar-test-22-05",
+        "mi-jcar-ops-22-09",
+        "mi-jcar-licensees",
         "mi-cra-metrc-fees"
       ]
     },
@@ -323,107 +497,135 @@
         "microbusiness",
         "testing"
       ],
-      "plain": "You need a written security plan, commercial-grade locks, an alarm and a video system. Cameras must record entrances, exits, sales counters, storage, loading and destruction areas. Footage must be kept at least 30 days.",
+      "plain": "You need a security plan, commercial-grade locks, an alarm and a video system. Cameras must cover entrances, exits, sales counters, storage, loading and destruction areas. Keep recordings at least 30 days. Consumption lounges and event organizers are exempt from this rule.",
       "qa": [
         {
-          "q": "How long must I keep camera footage?",
+          "q": "Can I delete camera footage after 30 days?",
           "a": "depends",
-          "detail": "At least 30 calendar days, and longer if the CRA is investigating or inspecting, until it says the footage may be destroyed.",
-          "citation": "Mich. Admin. Code R 420.209",
+          "detail": "Yes, if at least 30 calendar days have passed and the agency is not investigating or inspecting. If it is, wait until it says the footage may be destroyed.",
+          "citation": "Mich. Admin. Code R 420.209(11)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
           ]
         },
         {
-          "q": "Is there a minimum camera resolution?",
+          "q": "Is there a minimum camera quality?",
           "a": "yes",
-          "detail": "720p or better, motion-activated, with accurate time and date stamps.",
-          "citation": "Mich. Admin. Code R 420.209",
+          "detail": "720p or better, recording on motion, with a correct time and date stamp, clear enough to show faces.",
+          "citation": "Mich. Admin. Code R 420.209(6)(b), (7), (9)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
           ]
         },
         {
-          "q": "Must cameras cover the outside of the doors?",
+          "q": "Do I need an alert when the cameras fail?",
           "a": "yes",
-          "detail": "Entrances and exits must be recorded from inside and outside, covering activity within 20 feet of every entry and exit point.",
-          "citation": "Mich. Admin. Code R 420.209",
+          "detail": "A failure notification system must tell you when video is interrupted. The rule sets no deadline to tell the agency.",
+          "citation": "Mich. Admin. Code R 420.209(13)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
           ]
         },
         {
           "q": "Do visitors need an escort?",
           "a": "yes",
-          "detail": "Non-employees must be escorted at all times in limited and restricted access areas.",
-          "citation": "Mich. Admin. Code R 420.209",
+          "detail": "Anyone who is not an employee must be escorted at all times in limited and restricted access areas, and logged in.",
+          "citation": "Mich. Admin. Code R 420.209(2), R 420.602(6)-(7)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09",
+            "mi-r420-602"
           ]
         },
         {
           "q": "Do theft and loss have to be reported?",
           "a": "yes",
-          "detail": "Report theft, loss or criminal activity to the CRA and local police within 24 hours of learning of it.",
-          "citation": "Mich. Admin. Code R 420.15",
+          "detail": "Report theft, loss or criminal activity to the CRA and local police within 24 hours of when you knew, or should have known.",
+          "citation": "Mich. Admin. Code R 420.15(1)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-cra-rules"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-jcar-ops-22-09",
+        "mi-cra-rules"
       ]
     },
     {
       "id": "inventory-records",
-      "title": "Storage, inventory and written procedures",
+      "title": "Storage, records and written procedures",
       "applies_to": [
         "all"
       ],
-      "plain": "Product must be stored in locked limited or restricted access areas and tracked in Metrc. Every business must keep up-to-date written standard operating procedures on site. If the CRA finds a procedure wrong, you may have to fix the practice right away and update the document within 1 business day.",
+      "plain": "Product is stored in secured limited or restricted access areas and tracked in Metrc. Records are kept at least 4 years. Every business keeps up-to-date written procedures on site, and the CRA has published a list of the topics it expects growers, processors and stores to cover.",
       "qa": [
         {
           "q": "Do I need written standard operating procedures?",
           "a": "yes",
-          "detail": "Up-to-date written SOPs must be on site at all times and shown to the CRA on request.",
-          "citation": "Mich. Admin. Code R 420.206a",
+          "detail": "Up-to-date written procedures must be on site at all times, and must detail the work needed to follow the law and the rules. Show them to the CRA when asked.",
+          "citation": "Mich. Admin. Code R 420.206a(1)-(3)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
           ]
         },
         {
-          "q": "How fast must I fix an SOP the CRA says is wrong?",
+          "q": "Does the CRA say what a procedure must look like?",
           "a": "yes",
-          "detail": "The CRA can require the practice fixed immediately and the SOP updated within 1 business day.",
+          "detail": "Each one needs a clear title, the person or role responsible for each task, every required step, and any checks used, such as audits.",
+          "citation": "CRA technical bulletin, August 18, 2022",
+          "source_ids": [
+            "mi-cra-sop-bulletin"
+          ]
+        },
+        {
+          "q": "Can the CRA make me fix a procedure the next day?",
+          "a": "yes",
+          "detail": "It can require the practice fixed immediately and the document updated within 1 business day.",
           "citation": "Mich. Admin. Code R 420.206a(4)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Do I have to keep records for 4 years?",
+          "a": "yes",
+          "detail": "At least 4 years, and longer during an agency investigation or inspection. This covers cash logs, sales, purchases, invoices, deposit slips, payroll and tax records.",
+          "citation": "Mich. Admin. Code R 420.203(2)(f)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
           ]
         },
         {
           "q": "Can customers handle product on the sales floor?",
           "a": "no",
-          "detail": "Products must be kept behind a counter or other barrier, in a dedicated point-of-sale room.",
-          "citation": "Mich. Admin. Code R 420.206(9); R 420.212(6)",
+          "detail": "Product stays behind a counter or other barrier in a separate point-of-sale room.",
+          "citation": "Mich. Admin. Code R 420.206(9), R 420.212(6)",
           "source_ids": [
-            "mi-ars-r420-1",
-            "mi-r420-212"
+            "mi-jcar-ops-22-09"
           ]
         },
         {
-          "q": "Must chemicals be stored apart from product?",
-          "a": "yes",
-          "detail": "Chemicals and solvents go in closed containers in locked storage away from marijuana products.",
-          "citation": "Mich. Admin. Code R 420.212(3)",
+          "q": "Can I sell by mail order or on consignment?",
+          "a": "no",
+          "detail": "Mobile businesses, mail order and consignment are all prohibited. A business works from one fixed location.",
+          "citation": "Mich. Admin. Code R 420.203(2)(g)",
           "source_ids": [
-            "mi-r420-212"
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Can I run a grow and a store at the same address?",
+          "a": "depends",
+          "detail": "Yes, with agency approval, a license and fee for each, and local rules that allow it. Keep separate areas, inventory, records and sales counters, and a store entrance that is clearly its own.",
+          "citation": "Mich. Admin. Code R 420.204",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1",
-        "mi-r420-212"
+        "mi-jcar-ops-22-09",
+        "mi-cra-sop-bulletin"
       ]
     },
     {
@@ -435,38 +637,75 @@
         "microbusiness",
         "testing"
       ],
-      "plain": "Products must pass safety testing at a licensed lab before sale. A batch that fails can be retested, but it must then pass two separate tests in a row, each on a new sample, and the business pays for the retests.",
+      "plain": "Product must pass all required safety tests at a licensed lab, and the results must show in Metrc, before it is packaged or sold. A failed batch must pass two tests in a row, each on new samples, and the business pays. If it is not fixed, it is destroyed within 90 days.",
       "qa": [
+        {
+          "q": "Can I sell or package a batch while tests are pending?",
+          "a": "no",
+          "detail": "Keep it quarantined until passing results are in Metrc.",
+          "citation": "Mich. Admin. Code R 420.304(2)(k)",
+          "source_ids": [
+            "mi-jcar-test-22-05"
+          ]
+        },
+        {
+          "q": "Must my employee be there when the lab takes samples?",
+          "a": "yes",
+          "detail": "An employee must watch, but may not help or touch the product or the equipment. Both people sign and date the chain of custody form.",
+          "citation": "Mich. Admin. Code R 420.304(2)(g)-(i)",
+          "source_ids": [
+            "mi-jcar-test-22-05"
+          ]
+        },
         {
           "q": "Can a failed batch be retested?",
           "a": "yes",
-          "detail": "It must pass 2 separate consecutive tests with new samples before it can be sold or transferred.",
-          "citation": "Mich. Admin. Code R 420.306",
+          "detail": "It must pass 2 separate tests in a row on new samples before it can be sold or transferred. If it is not fixed, destroy the whole batch within 90 calendar days.",
+          "citation": "Mich. Admin. Code R 420.305(6), R 420.306(1)-(2)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-test-22-05"
           ]
         },
         {
-          "q": "Who pays for the retest?",
+          "q": "Do I pay for the retest?",
           "a": "yes",
           "detail": "The business that supplied the sample pays all retest costs.",
-          "citation": "Mich. Admin. Code R 420.306",
+          "citation": "Mich. Admin. Code R 420.306(5)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-test-22-05"
           ]
         },
         {
-          "q": "Can product that failed for Aspergillus be remediated?",
+          "q": "Can product that failed for Aspergillus be fixed?",
           "a": "depends",
-          "detail": "Yes, after follow-up testing for mycotoxins, and under any remediation protocol the CRA issues.",
-          "citation": "Mich. Admin. Code R 420.306",
+          "detail": "Yes, after follow-up testing for mycotoxins, and under any remediation protocol the CRA publishes.",
+          "citation": "Mich. Admin. Code R 420.306(3)-(4)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-test-22-05"
+          ]
+        },
+        {
+          "q": "Do vape cartridges need extra tests?",
+          "a": "yes",
+          "detail": "Labs test every vape cartridge for vitamin E acetate and for MCT oil. MCT testing became mandatory October 1, 2024.",
+          "citation": "CRA sampling and testing guidance, version 5.2",
+          "source_ids": [
+            "mi-cra-test-guide"
+          ]
+        },
+        {
+          "q": "Are adult-use and medical mold limits the same?",
+          "a": "no",
+          "detail": "For flower, shake and kief, total yeast and mold may reach 100,000 CFU per gram for adult use and 10,000 for medical.",
+          "citation": "CRA sampling and testing guidance, version 5.2, Table 3",
+          "source_ids": [
+            "mi-cra-test-guide"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-jcar-test-22-05",
+        "mi-cra-test-guide"
       ]
     },
     {
@@ -478,47 +717,70 @@
         "retail",
         "microbusiness"
       ],
-      "plain": "Packages must be sealed and labeled before they reach a sales location. Labels list the producer and Metrc tag, harvest date, strain, net weight, THC and CBD from lab results, the lab, the universal symbol and set warnings. Ingredients go in descending order by weight.",
+      "plain": "State law says adult-use product is sold only in an opaque, resealable, child-resistant package. Packages are sealed and labeled before they go to or from a store. The label lists who made it, the Metrc tag, harvest date, strain, net weight, THC and CBD, the lab, the universal symbol and set warnings.",
       "qa": [
+        {
+          "q": "Does flower need child-resistant packaging?",
+          "a": "yes",
+          "detail": "A retailer may not sell marijuana that is not in an opaque, resealable, child-resistant package, unless it is used on the premises.",
+          "citation": "MCL 333.27961(j)",
+          "source_ids": [
+            "mi-mcl-27961"
+          ]
+        },
         {
           "q": "Do labels need a pregnancy warning?",
           "a": "yes",
-          "detail": "A boxed warning about use while pregnant or breastfeeding, plus driving, Poison Control (1-800-222-1222) and keep-away-from-children statements.",
-          "citation": "Mich. Admin. Code R 420.504",
+          "detail": "A boxed warning on use while pregnant or breastfeeding, plus driving, Poison Control (1-800-222-1222) and keep out of reach of children statements.",
+          "citation": "Mich. Admin. Code R 420.504(1)(j)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-r420-504",
+            "mi-jcar-sale-22-04"
           ]
         },
         {
-          "q": "Must the label say THC may vary?",
+          "q": "Do stores need an education pamphlet?",
           "a": "yes",
-          "detail": "THC and CBD from post-testing results, with a note that the actual value may vary by 10%.",
-          "citation": "Mich. Admin. Code R 420.504(1)(f)",
+          "detail": "Offer one with every sale, at least 3.5 by 5 inches, with the Poison Control line and at least two of the rule's statements on teen use.",
+          "citation": "Mich. Admin. Code R 420.504(4)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-r420-504",
+            "mi-jcar-sale-22-04"
           ]
         },
         {
-          "q": "Must stores hand out an education pamphlet?",
-          "a": "yes",
-          "detail": "At least 3.5 by 5 inches, with the Poison Control line and at least two statements about adolescent use.",
-          "citation": "Mich. Admin. Code R 420.504",
+          "q": "Can I call an edible candy?",
+          "a": "no",
+          "detail": "The words candy and candies are banned on edible packages. So are shapes of humans, animals or fruit, and anything that appeals to minors. Fruit flavor in a geometric shape is fine.",
+          "citation": "Mich. Admin. Code R 420.403(9)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-infused-22-08"
           ]
         },
         {
-          "q": "Must ingredients be listed?",
+          "q": "Do edibles need an expiration date?",
           "a": "yes",
-          "detail": "In descending order of predominance by weight, including non-marijuana inactive ingredients.",
-          "citation": "Mich. Admin. Code R 420.206(10)-(11)",
+          "detail": "The date can't be changed to a later one, and expired product must be destroyed. Edibles must be shelf stable.",
+          "citation": "Mich. Admin. Code R 420.403(11)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-infused-22-08"
+          ]
+        },
+        {
+          "q": "Is there a THC limit for adult-use edibles?",
+          "a": "yes",
+          "detail": "The CRA publishes the limits by product. For adult-use gummies the bulletin gives 200 mg of THC in all per container, with no more than 20 mg of that from delta-8.",
+          "citation": "CRA technical bulletin, April 24, 2025",
+          "source_ids": [
+            "mi-cra-thc-limits"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-mcl-27961",
+        "mi-jcar-sale-22-04",
+        "mi-r420-504",
+        "mi-jcar-infused-22-08"
       ]
     },
     {
@@ -527,47 +789,58 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Ads may not be false or misleading and may not make health claims. Adult-use products may be marketed only to people 21 and older. Paid ads on TV, radio, internet or print need reliable evidence that no more than 30% of the audience is under age.",
+      "plain": "Ads may not be false or misleading and may not make health claims. Adult-use product may be marketed only to people 21 and older. You need reliable evidence that no more than 30% of an ad's audience is expected to be under age.",
       "qa": [
         {
           "q": "Can I advertise where under-21s are more than 30% of the audience?",
           "a": "no",
-          "detail": "You need reliable evidence that no more than 30% of the audience or readership is expected to be under age.",
-          "citation": "Mich. Admin. Code R 420.507(4)",
+          "detail": "You need reliable evidence that no more than 30% of the audience is reasonably expected to be under 21. For medical product the age is 17 or younger.",
+          "citation": "Mich. Admin. Code R 420.507(4), (7), (9)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-sale-22-04"
           ]
         },
         {
           "q": "Can I make health claims?",
           "a": "no",
-          "detail": "Not in marketing, packaging or labels, except narrow FDA-recognized claims.",
+          "detail": "Not in marketing, packaging or labels, except the narrow kind the FDA recognizes.",
           "citation": "Mich. Admin. Code R 420.507(3)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-sale-22-04"
           ]
         },
         {
           "q": "Can I sponsor events aimed at under-21s?",
           "a": "no",
-          "detail": "Sponsorships that target people under 21 are prohibited for adult-use products.",
-          "citation": "Mich. Admin. Code R 420.507(8)-(9)",
+          "detail": "Sponsorships that target people under 21 are prohibited for adult-use product.",
+          "citation": "Mich. Admin. Code R 420.507(9)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-sale-22-04"
           ]
         },
         {
-          "q": "Do local sign rules also apply?",
-          "a": "yes",
-          "detail": "Ads must follow municipal ordinances and state sign laws too.",
-          "citation": "Mich. Admin. Code R 420.507(1)",
+          "q": "Can product be seen from the street?",
+          "a": "no",
+          "detail": "Growing, processing, sales and displays of product or accessories may not be visible from a public place without binoculars or similar help.",
+          "citation": "MCL 333.27961(a)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-mcl-27961"
+          ]
+        },
+        {
+          "q": "Do brand licensing deals need state approval?",
+          "a": "yes",
+          "detail": "Send the full signed agreement to the agency for approval before anyone performs under it. The paid party is then responsible for marketing by either side.",
+          "citation": "Mich. Admin. Code R 420.112a(2), R 420.507(5)",
+          "source_ids": [
+            "mi-jcar-licensees",
+            "mi-jcar-sale-22-04"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-jcar-sale-22-04",
+        "mi-mcl-27961"
       ]
     },
     {
@@ -576,38 +849,94 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Product to be destroyed must be ground or otherwise made unusable and unrecognizable, mixed so the result is at least 50% non-marijuana waste, recorded in Metrc and disposed of at an approved landfill, compost, digester or incinerator.",
+      "plain": "Product to be destroyed is ground or otherwise made unusable and unrecognizable, then mixed so at least half is not marijuana. Record it in Metrc and send it to an approved landfill, composter, digester or incinerator.",
       "qa": [
         {
-          "q": "What do I mix waste with?",
-          "a": "depends",
-          "detail": "Product waste: paper, cardboard, plastic, food, soil or other approved waste, at least 50% of the mix. Plant waste not processed with solvent: compostable waste, at least 50%.",
+          "q": "Can I throw out product without mixing it?",
+          "a": "no",
+          "detail": "Mix product waste with paper, cardboard, plastic, food, soil or other approved waste so at least 50% is not marijuana. Plant waste not processed with solvent is mixed with compostable waste, also at least 50%.",
           "citation": "Mich. Admin. Code R 420.211(1)-(2)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
           ]
         },
         {
-          "q": "Can I sell waste or trim set for destruction?",
-          "a": "no",
-          "detail": "Waste and product to be destroyed may not be sold.",
-          "citation": "Mich. Admin. Code R 420.211(5)",
-          "source_ids": [
-            "mi-ars-r420-1"
-          ]
-        },
-        {
-          "q": "Must waste records reconcile?",
+          "q": "Is there a deadline to destroy product?",
           "a": "yes",
-          "detail": "Keep accurate records that account for and reconcile all disposal activity.",
-          "citation": "Mich. Admin. Code R 420.211(8)",
+          "detail": "90 calendar days from when you knew it had to be destroyed. That covers failed, expired, recalled and returned product.",
+          "citation": "Mich. Admin. Code R 420.502(6), R 420.305(6), R 420.214c(2)(b)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-sale-22-04",
+            "mi-jcar-test-22-05",
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Can a grower compost plant waste on site?",
+          "a": "depends",
+          "detail": "Yes, with agency approval and in line with state environmental law.",
+          "citation": "Mich. Admin. Code R 420.211(13)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-jcar-ops-22-09"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Pesticides, water and fire safety",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness"
+      ],
+      "plain": "The CRA publishes one list of approved chemical ingredients and one list of banned ones, and labs test for the banned ones. Wastewater and hazardous waste follow state environmental law. The Bureau of Fire Services inspects before licensing and after changes.",
+      "qa": [
+        {
+          "q": "Can I use any pesticide sold in stores?",
+          "a": "no",
+          "detail": "Use the agency's approved list. Product over a published limit for a banned chemical fails testing.",
+          "citation": "Mich. Admin. Code R 420.206(3)-(4), R 420.305(3)(d), (10)",
+          "source_ids": [
+            "mi-jcar-ops-22-09",
+            "mi-jcar-test-22-05"
+          ]
+        },
+        {
+          "q": "Are there rules for wastewater?",
+          "a": "yes",
+          "detail": "Wastewater from growing and processing must be disposed of under state and local law.",
+          "citation": "Mich. Admin. Code R 420.211(7)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Can I grow outdoors?",
+          "a": "yes",
+          "detail": "The outdoor area must be next to the building, fully enclosed by fences or barriers, and hidden from public view. Drying, trimming, curing and packaging happen inside.",
+          "citation": "Mich. Admin. Code R 420.206(1)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Do I need a new fire inspection after I change my extraction setup?",
+          "a": "yes",
+          "detail": "Changes to extraction methods, equipment, grow areas, storage or the building all call for one.",
+          "citation": "Mich. Admin. Code R 420.208(6)(b)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09",
+        "mi-jcar-test-22-05",
+        "mi-cra-sop-bulletin"
       ]
     },
     {
@@ -616,88 +945,148 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Adult-use businesses may not let anyone under 21 work or volunteer. Run a criminal background check before hiring and check the CRA's excluded-employee list. Keep a training manual covering safety, security and education.",
+      "plain": "Adult-use businesses may not let anyone under 21 work or volunteer. Run a background check before hiring and check the CRA's excluded employee list. Keep a written training manual on file.",
       "qa": [
         {
           "q": "Can I hire an 18-year-old?",
           "a": "no",
           "detail": "Adult-use licensees may not let anyone under 21 work or volunteer.",
-          "citation": "Mich. Admin. Code R 420.602(2)(j)",
+          "citation": "Mich. Admin. Code R 420.602(2)(j); MCL 333.27961(e)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-r420-602",
+            "mi-mcl-27961"
           ]
         },
         {
           "q": "Is a background check required?",
           "a": "yes",
-          "detail": "Before hiring, and the results are kept for as long as the person works for you.",
+          "detail": "Run it before hiring, and keep the results for as long as the person works for you.",
           "citation": "Mich. Admin. Code R 420.602(1)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-r420-602"
           ]
         },
         {
           "q": "Do I need a written training manual?",
           "a": "yes",
-          "detail": "Covering employee safety, guidelines, security protocol and education; retailers add a responsible operations plan and point-of-sale procedures.",
+          "detail": "It covers safety procedures, employee guidelines, security protocol and education. Adult-use sellers add a responsible operations plan, and stores add point-of-sale procedures.",
           "citation": "Mich. Admin. Code R 420.602(2)(d)-(f)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-r420-602"
           ]
         },
         {
           "q": "Must I report an employee's felony charge?",
           "a": "yes",
-          "detail": "Controlled-substance or other felony charges or convictions must be reported to the CRA immediately.",
+          "detail": "Report any felony charge or conviction to the CRA immediately. You also need a policy that makes employees tell you.",
           "citation": "Mich. Admin. Code R 420.602(2)(a)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-r420-602"
+          ]
+        },
+        {
+          "q": "Does a felony stop me from hiring someone?",
+          "a": "depends",
+          "detail": "Adult-use rules bar one group outright: people convicted of distributing a controlled substance to a minor. Also check the agency's excluded employee list. Medical transporters have a stricter 5-year rule.",
+          "citation": "Mich. Admin. Code R 420.602(2)(g), (k), R 420.808a(9), R 420.110(4)(b)",
+          "source_ids": [
+            "mi-r420-602",
+            "mi-r420-808a",
+            "mi-jcar-licensees"
+          ]
+        },
+        {
+          "q": "Do edible makers need a food safety manager?",
+          "a": "yes",
+          "detail": "A certified Food Protection Manager must be on site whenever edibles are made, and every employee takes food safety training each year.",
+          "citation": "Mich. Admin. Code R 420.403(8)(c)-(d)",
+          "source_ids": [
+            "mi-jcar-infused-22-08"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-r420-602",
+        "mi-jcar-infused-22-08"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Purchase limits",
+      "title": "Sales, ID checks and purchase limits",
       "applies_to": [
         "retail",
         "microbusiness"
       ],
-      "plain": "An adult 21 or older may buy up to 2.5 ounces in one transaction, of which no more than 15 grams may be concentrate. Medical patients have daily and monthly limits checked in the state system.",
+      "plain": "An adult 21 or older may buy up to 2.5 ounces in one transaction, of which no more than 15 grams may be concentrate. Check photo ID every time. Medical patients have daily and monthly limits that you check in Metrc.",
       "qa": [
         {
-          "q": "What is the adult-use limit per sale?",
+          "q": "Is there an adult-use limit per sale?",
           "a": "yes",
-          "detail": "2.5 ounces per transaction, with no more than 15 grams of concentrate.",
-          "citation": "Mich. Admin. Code R 420.506",
+          "detail": "2.5 ounces per transaction, with no more than 15 grams of it as concentrate.",
+          "citation": "Mich. Admin. Code R 420.506(3)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-sale-22-04"
           ]
         },
         {
-          "q": "Can stores sell immature plants?",
+          "q": "Must I check ID on every sale?",
           "a": "yes",
-          "detail": "Up to 3 immature plants per transaction.",
-          "citation": "Mich. Admin. Code R 420.506",
+          "detail": "See a valid driver's license or government photo ID that shows the buyer is 21 or older. An agent who made a reasonable check of an ID is protected if the buyer turns out to be underage.",
+          "citation": "Mich. Admin. Code R 420.505(1)(c); MCL 333.27960(2)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-sale-22-04",
+            "mi-mcl-27960"
+          ]
+        },
+        {
+          "q": "Do I have to keep adult-use customer names?",
+          "a": "no",
+          "detail": "A retailer or microbusiness need keep only the payment method, amount, time of sale, quantity and product details.",
+          "citation": "Mich. Admin. Code R 420.505(4)",
+          "source_ids": [
+            "mi-jcar-sale-22-04"
           ]
         },
         {
           "q": "Is there a monthly cap for medical patients?",
           "a": "yes",
-          "detail": "2.5 ounces a day and 10 ounces a month, verified in the state system before the sale.",
-          "citation": "Mich. Admin. Code R 420.506",
+          "detail": "10 ounces a month, on top of 2.5 ounces a day, checked in Metrc before the sale.",
+          "citation": "Mich. Admin. Code R 420.506(1)-(2)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-sale-22-04"
+          ]
+        },
+        {
+          "q": "Can I do curbside or drive-through sales?",
+          "a": "yes",
+          "detail": "Unless your town bars it. You need a written procedure, an anti-theft policy, cameras on the area, business hours only and opaque bags. Show the area on your location plan.",
+          "citation": "Mich. Admin. Code R 420.207a",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Can a customer return a product?",
+          "a": "depends",
+          "detail": "Only product that caused an adverse reaction or is defective, and only if you have a written return policy. Never resell it.",
+          "citation": "Mich. Admin. Code R 420.214c",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Can I give free samples to customers?",
+          "a": "no",
+          "detail": "Trade samples and employee samples may never go to a consumer.",
+          "citation": "Mich. Admin. Code R 420.508(3), R 420.509(2)",
+          "source_ids": [
+            "mi-jcar-sale-22-04"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-jcar-sale-22-04",
+        "mi-jcar-ops-22-09"
       ]
     },
     {
@@ -708,47 +1097,78 @@
         "microbusiness",
         "distribution"
       ],
-      "plain": "Retailers can deliver to a home after the CRA approves their delivery procedures. Drivers must be the retailer's own employees. Vehicles need GPS and a locked compartment, and there are dollar caps on what a car may carry.",
+      "plain": "Stores can deliver to a home after the CRA approves their delivery procedures. Drivers must be the store's own employees. Between businesses, most product moves by a licensed secure transporter with a two-person crew.",
       "qa": [
         {
-          "q": "How much product can a delivery car carry?",
-          "a": "depends",
-          "detail": "No more than $5,000 retail value at a time, and no more than $3,000 not tied to an order taken before leaving; adult-use retailers also max out at 15 ounces or 60 grams of concentrate.",
-          "citation": "Mich. Admin. Code R 420.207(9)-(10)",
+          "q": "Can I start home delivery without approval?",
+          "a": "no",
+          "detail": "The agency must approve your delivery procedures first, and can suspend or withdraw approval.",
+          "citation": "Mich. Admin. Code R 420.207(1), (5)(g)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
           ]
         },
         {
-          "q": "Do delivery cars need GPS?",
+          "q": "Is there a cap on what a delivery car can carry?",
           "a": "yes",
-          "detail": "An active GPS device, with the store able to see each vehicle's location at all times.",
+          "detail": "No more than $5,000 of product at retail price, and no more than $3,000 without a processed order. Adult-use trips also stop at 15 ounces or 60 grams of concentrate.",
+          "citation": "Mich. Admin. Code R 420.207(9)(d), (10)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Do delivery drivers need GPS?",
+          "a": "yes",
+          "detail": "An active GPS device stays with the driver, and the store must be able to find every vehicle and driver.",
           "citation": "Mich. Admin. Code R 420.207(9)(c)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
           ]
         },
         {
           "q": "Can I use a third-party driver?",
           "a": "no",
-          "detail": "Deliveries must be made by the sales location's own employees, each working for only one location.",
-          "citation": "Mich. Admin. Code R 420.207",
+          "detail": "Deliveries are made by the store's own employees, and a driver may work for only one location.",
+          "citation": "Mich. Admin. Code R 420.207(4)(c), (9)(e)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
           ]
         },
         {
           "q": "Must the driver check ID at the door?",
           "a": "yes",
-          "detail": "Valid photo ID showing age 21 or older, and a delivery log signed by the recipient.",
-          "citation": "Mich. Admin. Code R 420.207(6), (13)",
+          "detail": "Valid photo ID that shows age 21 or older, and the recipient signs the delivery log.",
+          "citation": "Mich. Admin. Code R 420.207(6)(b), (13)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Can I move small amounts between licensees myself?",
+          "a": "depends",
+          "detail": "The act stops everyone but secure transporters at 15 ounces of marijuana or 60 grams of concentrate at one time. The rules send most sales between businesses through a secure transporter, with exceptions such as same-site transfers, trade samples and immature plants between growers.",
+          "citation": "MCL 333.27961(g); Mich. Admin. Code R 420.102(3)-(6), R 420.508(2)",
+          "source_ids": [
+            "mi-mcl-27961",
+            "mi-jcar-licensees",
+            "mi-jcar-sale-22-04"
+          ]
+        },
+        {
+          "q": "Does a secure transporter need two people?",
+          "a": "yes",
+          "detail": "One stays with the vehicle at all times, and drivers hold a Michigan chauffeur's license.",
+          "citation": "Mich. Admin. Code R 420.106(3)(a)-(b)",
+          "source_ids": [
+            "mi-jcar-licensees"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-jcar-ops-22-09",
+        "mi-jcar-licensees",
+        "mi-mcl-27961"
       ]
     },
     {
@@ -757,66 +1177,144 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Retail adult-use sales carry a 10% excise tax plus Michigan's 6% sales tax. Since January 1, 2026 a 24% wholesale tax also applies to the first sale or transfer of adult-use marijuana to a retailer, paid by the wholesaler.",
+      "plain": "Adult-use sales carry a 10% excise tax plus Michigan's 6% sales tax. Since January 1, 2026 a 24% wholesale tax also applies to the first sale or transfer of adult-use product to a retailer. The wholesaler owes it and files every quarter.",
       "qa": [
         {
-          "q": "What is the retail excise tax?",
+          "q": "Do adult-use sales carry a retail excise tax?",
           "a": "yes",
-          "detail": "10% of the sales price on adult-use sales; medical sales are exempt.",
+          "detail": "10% of the sales price. Medical sales are exempt.",
           "citation": "MCL 333.27963",
           "source_ids": [
             "mi-mcl-27963"
           ]
         },
         {
-          "q": "Who pays the 24% wholesale tax?",
-          "a": "depends",
-          "detail": "The business making the first sale or transfer to a retailer. A microbusiness owes it on what it grows and sells itself. Grower-to-processor transfers are not taxed.",
+          "q": "Does the 10% excise still apply on top of the 24%?",
+          "a": "yes",
+          "detail": "Treasury says the wholesale tax applies in addition to the 10% excise tax and the 6% sales tax.",
           "citation": "Treasury wholesale tax FAQ",
           "source_ids": [
             "mi-treas-wholesale-faq"
           ]
         },
         {
-          "q": "Does the 10% excise still apply on top of the 24%?",
+          "q": "Does the store owe the 24% wholesale tax?",
+          "a": "no",
+          "detail": "The business that makes the first sale or transfer to a retailer owes it, even if the store never pays its bill. It may add the tax to the price.",
+          "citation": "MCL 205.905(a); Treasury RAB 2026-3",
+          "source_ids": [
+            "mi-rab-2026-3",
+            "mi-treas-wholesale-faq"
+          ]
+        },
+        {
+          "q": "Has a court thrown out the 24% tax?",
+          "a": "no",
+          "detail": "It is still in effect. In April 2026 the Michigan Supreme Court sent one case back to the Court of Appeals for a faster review. News reports in December 2026 list two lawsuits still open and no repeal passed.",
+          "citation": "MiCIA, April 24, 2026; Beard Bros Pharms, Dec. 23, 2026",
+          "source_ids": [
+            "mi-micia-sct",
+            "mi-news-tax-dec"
+          ]
+        },
+        {
+          "q": "Do microbusinesses pay the wholesale tax?",
           "a": "yes",
-          "detail": "Treasury says the wholesale tax applies in addition to the 10% retail excise tax.",
+          "detail": "On product they grow and sell themselves, once, when it is packaged for retail. The tax uses Treasury's average wholesale price.",
+          "citation": "MCL 205.905(b); Treasury RAB 2026-3",
+          "source_ids": [
+            "mi-rab-2026-3"
+          ]
+        },
+        {
+          "q": "Is a grower's sale to a processor taxed at 24%?",
+          "a": "no",
+          "detail": "Only the first sale or transfer to a retailer is taxed.",
           "citation": "Treasury wholesale tax FAQ",
           "source_ids": [
             "mi-treas-wholesale-faq"
+          ]
+        },
+        {
+          "q": "Can commonly owned companies use their own transfer price?",
+          "a": "no",
+          "detail": "When one side owns more than 50% of the other, or both share that much ownership, the tax uses Treasury's published average wholesale price for the quarter.",
+          "citation": "MCL 205.903(a), (b), (m)(ii); Treasury RAB 2026-3",
+          "source_ids": [
+            "mi-rab-2026-3"
+          ]
+        },
+        {
+          "q": "Is the wholesale tax due every month?",
+          "a": "no",
+          "detail": "Every quarter: April 20, July 20, October 20 and January 20.",
+          "citation": "Treasury FAQ, Reporting and Remitting",
+          "source_ids": [
+            "mi-treas-reporting"
+          ]
+        },
+        {
+          "q": "Can I still avoid penalties for 2026?",
+          "a": "depends",
+          "detail": "Treasury waives penalties and interest for the first three quarters if you paid at least 75% of each quarter's tax, and you file every 2026 return and pay in full by January 20, 2027.",
+          "citation": "Treasury FAQ, Reporting and Remitting",
+          "source_ids": [
+            "mi-treas-reporting"
           ]
         }
       ],
       "source_ids": [
         "mi-mcl-27963",
         "mi-treas-wholesale",
-        "mi-treas-wholesale-faq"
+        "mi-treas-wholesale-faq",
+        "mi-rab-2026-3",
+        "mi-treas-reporting"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections",
+      "title": "Inspections, recalls and discipline",
       "applies_to": [
         "all"
       ],
-      "plain": "The CRA can walk in during operating hours without a warrant or notice and inspect, examine and audit records, including Metrc data. You may not refuse access.",
+      "plain": "The CRA can walk in during operating hours without a warrant or notice. You may not refuse access. It can put product on hold and order recalls. Adverse reactions are reported within 1 business day.",
       "qa": [
         {
           "q": "Can the CRA inspect without notice?",
           "a": "yes",
-          "detail": "During operating hours, without a warrant and without notice.",
-          "citation": "Mich. Admin. Code R 420.16(3)",
+          "detail": "During operating hours, without a warrant and without notice. The act also bars you from refusing.",
+          "citation": "Mich. Admin. Code R 420.16(3); MCL 333.27961(d)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-cra-rules",
+            "mi-mcl-27961"
           ]
         },
         {
-          "q": "Do emails and electronic files count as records?",
-          "a": "yes",
-          "detail": "Records include correspondence, electronic storage media and data in the state system.",
-          "citation": "Mich. Admin. Code R 420.16(9)",
+          "q": "Can I sell product that is on hold?",
+          "a": "no",
+          "detail": "Check Metrc before every sale. Product on administrative hold, recalled or ordered destroyed may not be sold or transferred.",
+          "citation": "Mich. Admin. Code R 420.502(3), (5)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-sale-22-04"
+          ]
+        },
+        {
+          "q": "Must I report a customer's bad reaction?",
+          "a": "yes",
+          "detail": "Tell the CRA and enter it in Metrc within 1 business day, even if another licensee sold the product.",
+          "citation": "Mich. Admin. Code R 420.214b",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Are there set duties in a recall?",
+          "a": "yes",
+          "detail": "Processors pull recalled infused product from production at once. Stores take it off the sales floor at once. Nobody sells or transfers it. The agency can also order notices at the counter.",
+          "citation": "Mich. Admin. Code R 420.403(4), R 420.502(2)",
+          "source_ids": [
+            "mi-jcar-infused-22-08",
+            "mi-jcar-sale-22-04"
           ]
         },
         {
@@ -825,12 +1323,153 @@
           "detail": "Within 6 months of adoption, unless there is a public health or safety risk.",
           "citation": "Mich. Admin. Code R 420.206(16)",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Are the new CRA rules in effect yet?",
+          "a": "no",
+          "detail": "The rewrite had its second public hearing on July 23, 2026, and the state's rule tracker still lists filing as pending. The notice gives most of the new rules a start date 180 days after filing. Until then the 2022 rules apply.",
+          "citation": "Rule set 2023-25 LR, notice of public hearing",
+          "source_ids": [
+            "mi-rfr-1452",
+            "mi-cra-hearing-2026"
+          ]
+        },
+        {
+          "q": "Is there a cap on fines?",
+          "a": "yes",
+          "detail": "Up to $10,000 per violation or your daily gross receipts, whichever is greater, and fines can add up for each day. The CRA can also suspend, limit, revoke or refuse to renew a license.",
+          "citation": "Mich. Admin. Code R 420.806(2)(a), (c)-(d)",
+          "source_ids": [
+            "mi-r420-806"
+          ]
+        },
+        {
+          "q": "Is there a deadline to answer a formal complaint?",
+          "a": "yes",
+          "detail": "Ask for a compliance conference, a hearing, or both within 21 business days of getting the complaint.",
+          "citation": "Mich. Admin. Code R 420.808(4)",
+          "source_ids": [
+            "mi-r420-808"
           ]
         }
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-cra-rules",
+        "mi-jcar-ops-22-09",
+        "mi-jcar-sale-22-04"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Ownership and business changes",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Tell the CRA about material changes before you make them, and wait for approval. Other events have short clocks: 3 business days for criminal and disciplinary matters, 10 calendar days for lawsuits.",
+      "qa": [
+        {
+          "q": "Can I add an owner and tell the CRA later?",
+          "a": "no",
+          "detail": "Changes in owners, officers, members or managers are reported before they happen and need approval.",
+          "citation": "Mich. Admin. Code R 420.14(3)(a), R 420.18(1)",
+          "source_ids": [
+            "mi-cra-rules"
+          ]
+        },
+        {
+          "q": "Can I sell my license?",
+          "a": "depends",
+          "detail": "Any attempted transfer, sale or conveyance of an interest in a license is a material change, so report it first and wait for approval.",
+          "citation": "Mich. Admin. Code R 420.14(3)(e), R 420.18(1)",
+          "source_ids": [
+            "mi-cra-rules"
+          ]
+        },
+        {
+          "q": "Can I move to a new building on the same license?",
+          "a": "no",
+          "detail": "A new location needs notice, approval, a new application, and possibly new fees and inspections.",
+          "citation": "Mich. Admin. Code R 420.18(2)",
+          "source_ids": [
+            "mi-cra-rules"
+          ]
+        },
+        {
+          "q": "Do I have to report being sued?",
+          "a": "yes",
+          "detail": "Within 10 calendar days of the start or end of a lawsuit, legal proceeding or government investigation. A second rule says 10 business days, so use the shorter one.",
+          "citation": "Mich. Admin. Code R 420.14(5), R 420.802(5)",
+          "source_ids": [
+            "mi-cra-rules",
+            "mi-r420-802"
+          ]
+        },
+        {
+          "q": "Does a management contract need approval?",
+          "a": "yes",
+          "detail": "Send the full signed agreement before work starts. A partner who takes more than 10% of gross or net profit, or helps run the business, may have to apply as an owner.",
+          "citation": "Mich. Admin. Code R 420.112a(2), (4)",
+          "source_ids": [
+            "mi-jcar-licensees"
+          ]
+        },
+        {
+          "q": "Do I have to report my own employee's violation?",
+          "a": "yes",
+          "detail": "Tell the CRA within 3 business days of when you knew, or should have known, that an employee broke the act or the rules. Also report anyone disciplined or removed for misconduct tied to sales or transfers.",
+          "citation": "Mich. Admin. Code R 420.802(4)(d), (9)",
+          "source_ids": [
+            "mi-r420-802"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mi-cra-rules",
+        "mi-jcar-licensees",
+        "mi-r420-802"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Cash and books",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "The rules spell out the books a business keeps. Cash logs, deposit slips and invoices stay on file at least 4 years, and big deposits must trace back to single sales. That same trail is what a bank asks to see.",
+      "qa": [
+        {
+          "q": "Do I have to keep cash logs?",
+          "a": "yes",
+          "detail": "Cash logs, sales records, purchases, invoices, receipts, deposit slips, cancelled checks, payroll and tax records are all listed in the rule.",
+          "citation": "Mich. Admin. Code R 420.203(2)(f)(i)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Can I make one bulk deposit for the week?",
+          "a": "depends",
+          "detail": "Yes, if the deposit can be traced to each sale in it.",
+          "citation": "Mich. Admin. Code R 420.203(2)(f)(ii)",
+          "source_ids": [
+            "mi-jcar-ops-22-09"
+          ]
+        },
+        {
+          "q": "Can a secure transporter move my cash?",
+          "a": "yes",
+          "detail": "It may move money tied to sales between licensed businesses. The money rides in its own locked, sealed container and is logged.",
+          "citation": "Mich. Admin. Code R 420.206(7)(a), (c)-(d), R 420.106(1)",
+          "source_ids": [
+            "mi-jcar-ops-22-09",
+            "mi-jcar-licensees"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09"
       ]
     }
   ],
@@ -846,156 +1485,106 @@
         "microbusiness",
         "testing"
       ],
-      "citation": "Mich. Admin. Code R 420.209; R 420.15(1); R 420.28(3)",
+      "citation": "Mich. Admin. Code R 420.209(1)-(14), R 420.206a(1), (3), R 420.15(1)",
       "must_include": [
-        "Security plan submitted with the application",
-        "Commercial-grade, nonresidential locks or electronic or keypad access on all entry points, windows and the interior rooms the agency requires",
-        "Alarm system and who monitors it; give the agency alarm monitoring and activity information on request",
-        "Cameras at least 720p, permanently mounted in fixed locations, recording within 20 feet of entry and exit points and entrances from indoor and outdoor vantage points, with motion-triggered recording, an accurate time and date display, and a color printer for still photos",
-        "Cameras cover where product is weighed, packed, loaded, unloaded and moved; transfers between rooms; access points to the surveillance storage area; and entrances between businesses at the same location",
-        "Keep footage at least 30 calendar days, longer while the agency is investigating or inspecting; allow immediate on-site viewing and give the agency copies within the time it sets",
-        "A video failure notification system that alerts the licensee to any interruption or failure of the video system or storage device",
-        "Log of employees who monitor the video system, the employee who removes a recording (with date and time) and the employee who destroys a recording",
-        "Escort non-employees at all times while they are in limited access and restricted access areas",
-        "Notify the agency and local law enforcement within 24 hours of becoming aware of theft, loss or criminal activity"
+        "Security plan, sent in with the license application",
+        "Commercial-grade, nonresidential locks or electronic or keypad access on entry and exit points, windows and any interior room the agency names",
+        "Alarm system, with alarm information ready for the agency on request",
+        "Cameras at 720p or better, fixed in place, that record on motion with a correct date and time stamp and show faces clearly within 20 feet of every entry and exit",
+        "Cameras on all areas where product is weighed, packed, stored, loaded, unloaded, prepared, moved or destroyed, on limited access areas and security rooms, on sales counters, on entrances and exits from inside and outside, and on doors between businesses at the same site",
+        "At least one camera on the way in to the place where recordings are stored, and storage locked against tampering or theft",
+        "Enough lighting for the cameras to work",
+        "Recordings kept at least 30 calendar days, longer during an agency investigation or inspection",
+        "Recordings that can be viewed and copied on site at once when the agency asks",
+        "System that alerts the licensee when video stops or fails",
+        "Recording log: who monitors the system, who removed a recording with the date and time, and who destroyed a recording",
+        "Escort for every person who is not an employee in limited and restricted access areas",
+        "Theft, loss or criminal activity reported to the agency and local police within 24 hours"
       ],
       "source_ids": [
-        "mi-ars-r420-1",
-        "mi-jcar-ops-22-09"
+        "mi-jcar-ops-22-09",
+        "mi-cra-rules"
       ]
     },
     {
-      "policy": "employee-training",
+      "policy": "visitor-access",
       "required": "required",
       "applies_to": [
-        "all"
-      ],
-      "citation": "Mich. Admin. Code R 420.602(2)(d)-(f); R 420.403(8)",
-      "must_include": [
-        "Employee safety procedures and employee guidelines",
-        "Security protocol",
-        "Educational training",
-        "Adult-use sellers: responsible operations plan on over-intoxication, underage access, illegal sales and criminal activity",
-        "Point-of-sale and dosage training for sales staff",
-        "Edible producers: annual employee training and a certified Food Protection Manager on site during production"
-      ],
-      "source_ids": [
-        "mi-ars-r420-1",
-        "mi-r420-403"
-      ]
-    },
-    {
-      "policy": "sales-id",
-      "required": "required",
-      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
         "retail",
         "microbusiness",
-        "delivery"
+        "testing"
       ],
-      "citation": "Mich. Admin. Code R 420.505(1)-(4); R 420.506; R 420.602(2)(f)",
+      "citation": "Mich. Admin. Code R 420.209(2), R 420.203(2)(e), R 420.602(3), (5)-(7)",
       "must_include": [
-        "Check a valid driver's license or government photo ID before every sale; adult use buyers must be 21 or older",
-        "Medical: photo ID of the patient or caregiver plus a valid, current, unrevoked registry card; visiting patients' out-of-state cards accepted",
-        "Do not exceed purchase limits: 2.5 oz per transaction, 15 g concentrate (R 420.506); check medical limits in the state system",
-        "Sell only tested product that is labeled and packaged under R 420.504",
-        "Record every transaction and current inventory in Metrc; adult-use sellers keep no customer data beyond payment and product details",
-        "Point-of-sale procedures and dosage and serving size training for sales staff"
+        "Limited and restricted access areas open only to the licensee, employees, escorted visitors and the agency",
+        "Visitor log for visitors and for outside trade and service workers",
+        "Escort at all times in limited and restricted access areas",
+        "No visitors in areas where hazardous materials are used, handled or stored, other than service providers",
+        "No food or drink where product is stored, processed or packaged. A separate enclosed break area is allowed",
+        "Everyone else on site must be listed as a licensee or employee in Metrc"
       ],
       "source_ids": [
-        "mi-r420-505",
-        "mi-ars-r420-1"
-      ]
-    },
-    {
-      "policy": "delivery",
-      "required": "required",
-      "applies_to": [
-        "retail",
-        "microbusiness"
-      ],
-      "citation": "Mich. Admin. Code R 420.207",
-      "must_include": [
-        "Delivery procedures approved by the CRA before starting",
-        "Vehicle records: make, model, VIN, plate, insurance",
-        "GPS tracking and locked compartment",
-        "$5,000 and $3,000 value caps",
-        "ID check and signed delivery log",
-        "Stop log kept at least 1 year",
-        "Reporting theft, accidents and diversion"
-      ],
-      "source_ids": [
-        "mi-ars-r420-1"
-      ]
-    },
-    {
-      "policy": "waste",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Mich. Admin. Code R 420.211",
-      "must_include": [
-        "Grinding or other method to make waste unusable and unrecognizable",
-        "50% mix with non-marijuana waste",
-        "Entry in Metrc",
-        "Approved disposal destination",
-        "Reconciliation records"
-      ],
-      "source_ids": [
-        "mi-ars-r420-1"
-      ]
-    },
-    {
-      "policy": "inventory",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Mich. Admin. Code R 420.206a; R 420.212",
-      "must_include": [
-        "Storage in limited or restricted access areas",
-        "Container labeling and tracking in Metrc",
-        "Separate storage of chemicals and of unpackaged product",
-        "Behind-the-counter storage at sales locations"
-      ],
-      "source_ids": [
-        "mi-ars-r420-1",
-        "mi-r420-212"
+        "mi-jcar-ops-22-09",
+        "mi-r420-602"
       ]
     },
     {
       "policy": "diversion-prevention",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Mich. Admin. Code R 420.15",
-      "must_include": [
-        "Who reports theft, loss or criminal activity",
-        "Notice to the CRA and local police within 24 hours"
-      ],
-      "source_ids": [
-        "mi-ars-r420-1"
-      ]
-    },
-    {
-      "policy": "quality-testing",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
+        "distribution",
+        "retail",
         "microbusiness",
         "testing"
       ],
-      "citation": "Mich. Admin. Code R 420.306; R 420.212(7)",
+      "citation": "Mich. Admin. Code R 420.15(1), R 420.210(1)-(3), R 420.602(2)(c); MCL 333.27961(f)",
       "must_include": [
-        "Holding failed batches",
-        "Retest plan: 2 consecutive passes on new samples",
-        "Lab chain of custody for samples"
+        "Who reports theft, loss or criminal activity",
+        "Notice to the agency and to local police within 24 hours of when you knew, or should have known",
+        "No product on site that is missing from Metrc, or has no batch number, tag or label",
+        "A tag is never moved to another package once it is tied to one in Metrc",
+        "Site access and Metrc access removed within 7 business days after an employee leaves",
+        "Product bought only from licensed sources"
       ],
       "source_ids": [
-        "mi-ars-r420-1",
-        "mi-r420-212"
+        "mi-cra-rules",
+        "mi-jcar-ops-22-09",
+        "mi-r420-602",
+        "mi-mcl-27961"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "microbusiness",
+        "testing"
+      ],
+      "citation": "Mich. Admin. Code R 420.212, R 420.210, R 420.206(17), R 420.304(2)(k), R 420.206a(1), (3), R 420.502(3)-(4)",
+      "must_include": [
+        "All product stored in a secured limited or restricted access area and tracked in Metrc",
+        "Containers used to move product between businesses marked, closed on all sides, and latched or locked",
+        "Chemicals and solvents in closed containers in locked storage, away from product",
+        "Infused and edible products kept away from toxic or flammable materials",
+        "Product not yet in final packaging stored apart from other product types",
+        "Product under test quarantined from other product, and held, recalled or expired product kept out of sale",
+        "Sales locations: product behind a counter or other barrier, separate from stock rooms",
+        "Deliveries from a secure transporter: start the transfer within 30 minutes of arrival",
+        "Labs: chain of custody and sample storage instructions"
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09",
+        "mi-jcar-test-22-05",
+        "mi-jcar-sale-22-04"
       ]
     },
     {
@@ -1004,50 +1593,59 @@
       "applies_to": [
         "all"
       ],
-      "citation": "Mich. Admin. Code R 420.502, R 420.503, R 420.505(2), R 420.508(4), R 420.509(3); R 420.206(13)-(14)",
+      "citation": "Mich. Admin. Code R 420.102(7), R 420.103(3), R 420.104(3)(b), R 420.105(4), R 420.105a(4), R 420.106(2), R 420.107(4)(d), R 420.210, R 420.502, R 420.503, R 420.303, R 420.303a, R 420.508 to R 420.510, R 420.602(2)(b)-(c), R 420.211(4)",
       "must_include": [
-        "Statewide monitoring system is Metrc, a real-time system with RFID plant tags and package labels (CRA)",
-        "Label every product sold or transferred with its system tracking ID numbers",
-        "Before any sale or transfer, check the system that product is not on hold, recalled or ordered destroyed",
-        "Destroy product required to be destroyed within 90 calendar days",
-        "Plants tagged before transfer: RFID tag, license number, strain, harvest date, universal symbol, tamper-proof seal",
-        "Sales locations enter all transactions and current inventory in the system",
-        "Record every trade sample and internal employee sample transfer",
-        "Enter cannabinoid ingredients; combined-product inputs need passing tests in the system first"
+        "All transactions, current inventory and other required information entered in Metrc, accurately",
+        "Growers: each batch of immature plants has one batch name and no more than 100 plants",
+        "Growers: an individual tag on every plant taller or wider than 8 inches, kept with the plant through the growing cycle and destroyed before packaging",
+        "New package tag whenever a product changes form or goes into another product",
+        "Product tagged, identified or recorded at once. Nothing on site without a batch number, tag or label",
+        "Before every sale or transfer, a check in Metrc that the product is not on hold, recalled or ordered destroyed",
+        "Plants for sale or transfer: package tag in a tamper-proof seal with business name, license number, RFID tag, strain, seed strain, harvest date and universal symbol",
+        "New employees and changes in access entered within 7 business days, and access removed within 7 business days after an employee leaves",
+        "Trade samples, employee samples, product development and research tests recorded in Metrc",
+        "Waste recorded in Metrc"
       ],
       "source_ids": [
-        "mi-r420-502",
-        "mi-r420-503",
-        "mi-r420-505",
-        "mi-r420-508",
-        "mi-r420-509",
-        "mi-ars-r420-1",
-        "mi-cra-metrc-how"
+        "mi-jcar-licensees",
+        "mi-jcar-ops-22-09",
+        "mi-jcar-test-22-05",
+        "mi-jcar-sale-22-04",
+        "mi-r420-602"
       ]
     },
     {
-      "policy": "advertising",
+      "policy": "waste",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "microbusiness",
+        "testing"
       ],
-      "citation": "Mich. Admin. Code R 420.507; R 420.206a",
+      "citation": "Mich. Admin. Code R 420.211(1)-(8), R 420.305(6), R 420.502(4), (6)",
       "must_include": [
-        "Follow municipal ordinances and state sign and advertising rules",
-        "No deceptive, false or misleading ads, products, signs or documents",
-        "No health claims unless backed by an FDA enforcement-discretion letter or FDA approval",
-        "Advertise only with reliable evidence that no more than 30% of the audience is under 21 (17 or younger for medical)",
-        "Ads must carry the warnings in R 420.504(1)(k)",
-        "Adult-use products marketed as \"marihuana\" for 21+ only; medical as \"medical marihuana\" for registered patients and caregivers",
-        "No marketing or sponsorships aimed at people under 21",
-        "Brand licensing partners are responsible for each other's marketing"
+        "Product ground or otherwise made unusable and unrecognizable",
+        "Product waste mixed with paper, plastic, cardboard, food, grease, soil or other approved waste, so at least 50% of the mix is not marijuana",
+        "Plant waste not processed with solvent mixed with compostable waste, so at least 50% of the mix is not marijuana",
+        "Waste held in a secured receptacle",
+        "Disposal at a licensed municipal landfill, or at a composter, digester or in-state incinerator approved under Michigan environmental law",
+        "Entry in Metrc, and records that account for and reconcile all disposal",
+        "Camera coverage of the destruction area",
+        "Product that must be destroyed is destroyed within 90 calendar days",
+        "Waste is never sold",
+        "Hazardous waste handled under Part 111 of the state environmental act"
       ],
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-jcar-ops-22-09",
+        "mi-jcar-test-22-05",
+        "mi-jcar-sale-22-04"
       ]
     },
     {
-      "policy": "vendor-gifts",
+      "policy": "recall",
       "required": "required",
       "applies_to": [
         "cultivation",
@@ -1055,40 +1653,48 @@
         "retail",
         "microbusiness"
       ],
-      "citation": "Mich. Admin. Code R 420.508; R 420.509",
+      "citation": "Mich. Admin. Code R 420.403(4), R 420.502(2)-(6), R 420.505(1)(a)-(b), R 420.214b",
       "must_include": [
-        "Trade samples only from cultivators or producers, only to producers or sales locations",
-        "Trade-sample cap: 2.5 oz flower or 15 g concentrate in total per 30 days",
-        "Label \"TRADE SAMPLE NOT FOR RESALE\" in bold capitals; test before transfer; record in Metrc",
-        "Trade samples never resold or given to another licensee or a consumer",
-        "Employee sample caps per 30 days: 1 oz flower, 6 g concentrate, 2,000 mg THC infused",
-        "Internal product samples only to own employees, tested first, never to other licensees or consumers"
+        "Processors: pull recalled infused product from production at once. Stores: take it off the sales floor at once. Nobody sells or transfers it",
+        "Check in Metrc before every sale or transfer that product is not on hold, recalled or ordered destroyed",
+        "Recalled and held product kept out of sale until the agency releases it or it is destroyed",
+        "Agency notices or handouts posted at the point of sale when the agency requires them",
+        "Recalled or expired product that must be destroyed is destroyed within 90 calendar days and recorded in Metrc",
+        "Adverse reactions reported to the agency and entered in Metrc within 1 business day"
       ],
       "source_ids": [
-        "mi-r420-508",
-        "mi-r420-509"
+        "mi-jcar-infused-22-08",
+        "mi-jcar-sale-22-04",
+        "mi-jcar-ops-22-09"
       ]
     },
     {
-      "policy": "transport",
+      "policy": "quality-testing",
       "required": "required",
       "applies_to": [
-        "distribution"
+        "cultivation",
+        "manufacturing",
+        "microbusiness",
+        "testing"
       ],
-      "citation": "Mich. Admin. Code R 420.106(2)-(5); R 420.206(7), (17)",
+      "citation": "Mich. Admin. Code R 420.303, R 420.303a, R 420.304(2), R 420.305, R 420.305b, R 420.306, R 420.206(14)",
       "must_include": [
-        "Only licensed secure transporters move product between establishments; not to patients or caregivers",
-        "Route plan and manifest entered in the statewide monitoring system (Metrc), carried in the vehicle and shown to police on request",
-        "Two-person crew with Michigan chauffeur's licenses; one stays with the vehicle while carrying product",
-        "Locked, sealed containers not reachable in transit; no commingling; no product that is not on a manifest; no outside markings",
-        "Vehicles recorded with the agency, registered with the Secretary of State, and stored at the business unless the plan says otherwise",
-        "Stay on site until product is weighed and accepted or rejected; custody no longer than 96 hours without agency permission",
-        "Receiving business starts the transfer within 30 minutes of arrival; transporter-to-transporter handoffs only at a licensed transporter location and on the manifest",
-        "Log and track all money carried between businesses"
+        "Every batch tested by a licensed lab, with passed results in Metrc before it is packaged or sold",
+        "Harvest batches of no more than 50 pounds, never combined, and quarantined by product type while results are pending",
+        "A business employee watches the lab take samples and does not help, or touch the product or the equipment",
+        "Chain of custody form signed and dated by both the business employee and the lab employee",
+        "No interference with sampling, no picking the best material and no change to samples",
+        "Failed batch: either 2 passed tests in a row on new samples, or destruction recorded in Metrc within 90 calendar days",
+        "Aspergillus failures remediated only after mycotoxin testing",
+        "Every part of a combined product has passing results in Metrc before it is mixed",
+        "Labs: results entered in Metrc within 3 business days of finishing the test, pass or fail",
+        "Labs: samples kept at least 30 calendar days after the test",
+        "Labs: written quality assurance manual, quality control manual and SOPs, with SOPs approved by the agency before any safety test",
+        "Labs: proficiency testing for all required analytes at least once a year, with results sent by the vendor straight to the agency"
       ],
       "source_ids": [
-        "mi-r420-106",
-        "mi-ars-r420-1"
+        "mi-jcar-test-22-05",
+        "mi-jcar-ops-22-09"
       ]
     },
     {
@@ -1100,41 +1706,399 @@
         "retail",
         "microbusiness"
       ],
-      "citation": "Mich. Admin. Code R 420.504(1)-(4); R 420.403(7), (9), (10)",
+      "citation": "MCL 333.27961(j); Mich. Admin. Code R 420.504(1)-(4), R 420.403(7)-(11), R 420.206(10)-(11)",
       "must_include": [
-        "Sealed and labeled before any sale or transfer at a sales location",
-        "Label: grower or producer and packager names and license numbers, Metrc package tag, harvest date, strain, net weight",
-        "THC and CBD from the lab with a note that actual values may vary 10%; activation time; testing lab and test date",
-        "Universal symbol from the agency's website",
-        "Warnings: no driving while impaired, Poison Control 1-800-222-1222, 21+ or patients only, keep from children, boxed pregnancy and breastfeeding warning",
-        "Infused products: name with a 'marijuana product' type modifier, ingredients by weight, net weight, production date; allergens for edibles",
-        "Edibles in opaque, child-resistant packaging (16 CFR 1700.15), resealable if multi-serving; no shapes or labels that appeal to minors and no 'candy'",
-        "Consumer pamphlet at least 3.5 x 5 inches with Poison Control and adolescent-use statements at every sale"
+        "Sold at retail only in an opaque, resealable, child-resistant package",
+        "Sealed and labeled before any sale or transfer to or by a sales location",
+        "Name and license number of the grower or processor, and of the packager if different, plus the Metrc package tag",
+        "Harvest date and strain if they apply, net weight, activation time",
+        "THC and CBD as the lab reported them, with a statement that the actual value may vary by 10%",
+        "Name of the lab that passed the final product, and the test analysis date",
+        "Universal symbol from the agency website",
+        "Warnings: driving, Poison Control 1-800-222-1222, 21 or older or registered patients only, keep out of reach of children, and the boxed pregnancy and breastfeeding warning",
+        "Infused products: a name with words like 'marijuana product' in the same size or larger, ingredients by weight, net weight or volume, and production date",
+        "Edibles: allergens, an expiration date that is never changed to a later one, no shape or label that appeals to minors, no human, animal or fruit shapes, and never the words candy or candies",
+        "Sales locations: pamphlet at least 3.5 by 5 inches offered with every sale, with the Poison Control line and at least two of the rule's statements on teen use"
       ],
       "source_ids": [
-        "mi-ars-r420-1",
-        "mi-r420-403"
+        "mi-mcl-27961",
+        "mi-jcar-sale-22-04",
+        "mi-r420-504",
+        "mi-jcar-infused-22-08",
+        "mi-jcar-ops-22-09"
       ]
     },
     {
-      "policy": "recall",
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Mich. Admin. Code R 420.507(1)-(9), R 420.504(1)(j); MCL 333.27961(a)",
+      "must_include": [
+        "Check local sign rules, state law and the agency's rules before any ad runs",
+        "No deceptive, false or misleading ads, signs, products or documents",
+        "No health claims, except the narrow FDA-recognized kind",
+        "Proof on file that no more than 30% of the audience is expected to be under 21 (17 or younger for medical products)",
+        "Required label warnings on advertised products",
+        "Adult-use product marketed as 'marihuana' for people 21 or older only, and medical product as 'medical marihuana' for patients and caregivers only",
+        "No marketing or sponsorship aimed at people under 21 (17 or younger for medical products)",
+        "Licensing deals for brands or recipes: the paid party answers for marketing done by either side",
+        "No product or accessories on display where the public can see them from outside"
+      ],
+      "source_ids": [
+        "mi-jcar-sale-22-04",
+        "mi-mcl-27961"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Mich. Admin. Code R 420.602(1)-(2), R 420.403(8)(c)-(d), R 420.808a(9), R 420.802(9)",
+      "must_include": [
+        "Written training manual on file: safety procedures, employee guidelines, security protocol, and education on products, dosage and purchase limits",
+        "Criminal background check before hiring, with results kept as long as the person works for you",
+        "Check against the agency's excluded employee list before hiring, and nobody on it works there",
+        "Policy that employees must report new or pending criminal charges and convictions to you",
+        "Felony charges and convictions reported to the agency at once",
+        "Staff disciplined or removed for misconduct tied to sales or transfers reported to the agency",
+        "Nobody under 21 works or volunteers at an adult-use business, and nobody convicted of distributing drugs to a minor is hired there",
+        "Employees entered in Metrc within 7 business days of hiring, and access removed within 7 business days after leaving",
+        "Adult-use sellers: responsible operations plan on over-intoxication, underage access, illegal sales and other crime",
+        "Sales locations: training on dosage, serving size, products, THC and CBD, purchase limits, warnings and the point of sale",
+        "Edible makers: food safety training every year for all employees, at least 2 hours a course, with proof of food handler certification",
+        "Edible makers: a certified Food Protection Manager on site whenever edibles are made"
+      ],
+      "source_ids": [
+        "mi-r420-602",
+        "mi-jcar-infused-22-08",
+        "mi-r420-808a",
+        "mi-r420-802"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "Mich. Admin. Code R 420.505, R 420.506, R 420.602(2)(e)-(f), R 420.207a(5), (7)",
+      "must_include": [
+        "Valid driver's license or government photo ID checked before every sale. Adult-use buyers must be 21 or older",
+        "Medical: photo ID plus a valid, current registry card checked in Metrc. Visiting patients show their own state's card",
+        "Adult limit: 2.5 ounces per transaction, of which no more than 15 grams is concentrate",
+        "Medical limit: 2.5 ounces a day and 10 ounces a month per patient, checked in Metrc first",
+        "No more than 3 immature plants per customer per transaction",
+        "Product not on hold, recalled or expired, and tested, packaged and labeled",
+        "Every sale entered in Metrc, and sales records ready for the agency",
+        "Point of sale procedures on file, with dosage, serving size and product information",
+        "Responsible operations plan: how staff spot and stop over-intoxication, underage access, illegal sales and other crime",
+        "Curbside or drive-through: a written procedure, an anti-theft policy, business hours only, cameras, and opaque bags"
+      ],
+      "source_ids": [
+        "mi-jcar-sale-22-04",
+        "mi-r420-602",
+        "mi-jcar-ops-22-09"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "Mich. Admin. Code R 420.207(1)-(14), R 420.213; MCL 333.27961(g)",
+      "must_include": [
+        "Delivery procedures approved by the agency before the first delivery",
+        "Drivers are employees of the sales location and drive for only that one location",
+        "Deliver only to a home address, or for adult use to a licensed consumption lounge, given with the order",
+        "Photo ID checked at the door, and the person is the one who ordered and is 21 or older (or the patient or caregiver)",
+        "No more than $5,000 of product in the vehicle, and no more than $3,000 without a processed order",
+        "Adult-use trips carry no more than 15 ounces of marijuana or 60 grams of concentrate",
+        "No leaving without at least one processed order, and back to the store after 30 minutes with no delivery request",
+        "Active GPS on the driver, and constant phone contact with the store",
+        "Product in a marked, latched or locked compartment, and never in an unattended vehicle unless it is locked with an active alarm",
+        "Driver carries employee ID number, license number, store address and contacts, delivery requests and the delivery log",
+        "Inventory ledger made before leaving and updated after each stop",
+        "Stop log with the reason for each stop, kept at least 1 year from the delivery date",
+        "Delivery log: start and end time, driver, amount, tag number and strain, and the recipient's signature",
+        "Vehicle file: make, model, color, VIN, plate, registration and insurance",
+        "Theft, loss, crime, vehicle accidents and diversion reported to the agency, and to police where it applies"
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09",
+        "mi-mcl-27961"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "distribution",
+        "testing"
+      ],
+      "citation": "Mich. Admin. Code R 420.106(2)-(5), R 420.110, R 420.206(7), (17), R 420.304(2)(a)",
+      "must_include": [
+        "Route plan and manifest entered in Metrc, carried in the vehicle and shown to police on request",
+        "Transporters: 2-person crew, with one person always with the vehicle, and drivers who hold a Michigan chauffeur's license",
+        "Product in locked, sealed containers nobody can reach on the road, with no mixing of loads",
+        "No product that is not on the manifest, and no markings that show the vehicle carries marijuana",
+        "Transporters: vehicles recorded with the agency and registered with the Secretary of State, with any off-site parking address reported",
+        "Transporters: stay until the product is weighed and accepted or rejected",
+        "Transporters: hold product no longer than 96 hours without agency permission",
+        "Transporters: handoffs to another transporter only at a licensed transporter's site, on the manifest, and at the sender's request",
+        "Transporters: log and track all money moved between businesses, in its own locked, sealed container",
+        "Transporters never buy, sell or hold title to product",
+        "Labs: samples put in sealed, labeled containers and identified in Metrc before they leave"
+      ],
+      "source_ids": [
+        "mi-jcar-licensees",
+        "mi-jcar-ops-22-09",
+        "mi-jcar-test-22-05",
+        "mi-mcl-27961"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "Mich. Admin. Code R 420.206(3)-(4), R 420.206a(1), (3), R 420.208(4)(b), R 420.212(3), R 420.305(3)(d); CRA technical bulletin, August 18, 2022",
+      "must_include": [
+        "Only active ingredients on the agency's approved list, and none on its banned list",
+        "How each chemical or plant treatment is applied, with the concentration and how often",
+        "Chemicals in closed containers in locked storage away from product",
+        "Fumigation or insecticide fogging only with any permit the Bureau of Fire Services requires"
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09",
+        "mi-jcar-test-22-05",
+        "mi-cra-sop-bulletin"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "Mich. Admin. Code R 420.602(2)(h), (5), R 420.403(8), (11), R 420.206a; CRA technical bulletin, August 18, 2022",
+      "must_include": [
+        "Employees handle product under the federal food safety standards in 21 CFR part 117",
+        "Handwashing, employee health and hygiene",
+        "Cleaning and sanitizing of food contact surfaces",
+        "Protection from contamination and allergen contact",
+        "No food or drink where product is stored, processed or packaged",
+        "Edibles: hazardous-if-warm ingredients kept at 40 degrees Fahrenheit or below",
+        "Edibles: only shelf-stable products, with written formulation records (recipe, shelf-stability work and test results for ingredients)",
+        "Edibles: follow 21 CFR part 117 or ISO 22000"
+      ],
+      "source_ids": [
+        "mi-r420-602",
+        "mi-jcar-infused-22-08",
+        "mi-cra-sop-bulletin",
+        "mi-jcar-ops-22-09"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness",
+        "testing"
+      ],
+      "citation": "Mich. Admin. Code R 420.211(3), (7), R 420.203(3)(a), R 420.206a(1), (3)",
+      "must_include": [
+        "Where wastewater goes, and the state or local approval that covers it",
+        "Hazardous waste identified, stored and shipped under Part 111 of the state environmental act",
+        "Compliance with the Natural Resources and Environmental Protection Act, 1994 PA 451",
+        "On-site composting of plant waste only with agency approval"
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Mich. Admin. Code R 420.14(7), R 420.208(3)-(6), R 420.403(8)(c)(vi)",
+      "must_include": [
+        "Fire: who calls 911, and who tells the agency and the Bureau of Fire Services within 1 business day",
+        "Fire inspection and permits on file for gases, flammable liquids, extraction, fumigation and high racks",
+        "Leak or gas detection wherever flammable gas or liquid is used to extract",
+        "A new fire safety inspection after changes to grow areas, storage, extraction or the building",
+        "Fire, flood and sewer backup steps, which edible makers must teach every year"
+      ],
+      "source_ids": [
+        "mi-cra-rules",
+        "mi-jcar-ops-22-09",
+        "mi-jcar-infused-22-08"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness",
+        "retail"
+      ],
+      "citation": "Mich. Admin. Code R 420.208(5)(c), R 420.22(7)(b); MCL 333.27956(2)(b)",
+      "must_include": [
+        "Growers, processors, labs and microbusinesses: exhaust ventilation for noxious gases and fumes that meets the fire and mechanical codes",
+        "The town's own odor rules, which towns may set through their power over the time, place and manner of operation",
+        "Consumption lounges that allow smoking: filtration that removes visible smoke and all odor at the property line"
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09",
+        "mi-cra-rules",
+        "mi-mcl-27956"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Mich. Admin. Code R 420.203(2)(f), R 420.206(12), R 420.207(9)(j), R 420.211(8), R 420.602(1)",
+      "must_include": [
+        "Financial records and source papers: cash logs, sales records, purchases, invoices, receipts, deposit slips, cancelled checks, payroll and tax records",
+        "Records kept at least 4 years, and longer while the agency investigates or inspects",
+        "Bulk deposits that can be traced back to each sale in them",
+        "Processors: formulation records ready for the agency on request",
+        "Delivery stop logs kept at least 1 year",
+        "Camera recordings kept at least 30 calendar days",
+        "Background check results kept as long as the person works for you",
+        "Waste records that account for and reconcile all disposal",
+        "Who gives records to the agency when it asks"
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09",
+        "mi-r420-602"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Mich. Admin. Code R 420.14(1)-(8), R 420.18(1)-(2), R 420.13, R 420.802",
+      "must_include": [
+        "Material changes reported and approved before they happen: owners, officers, members, managers, entity name, sale of an interest, equipment, processes, size, layout and security",
+        "Change of location only with prior notice, agency approval and a new license application",
+        "Criminal charges, convictions, civil judgments, discipline, and violations by employees or contract partners reported within 3 business days",
+        "New or ended lawsuits, legal proceedings and government investigations reported within 10 calendar days",
+        "Alleged local ordinance or zoning violations reported within 10 calendar days",
+        "Court-appointed receiver, trustee, guardian or representative, and changes to licensing or management agreements, reported within 10 business days",
+        "Contact details kept current in writing",
+        "Renewal calendar: file within the 90 calendar days before the license expires"
+      ],
+      "source_ids": [
+        "mi-cra-rules",
+        "mi-r420-802"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "Mich. Admin. Code R 420.214b, R 420.214c",
+      "must_include": [
+        "Adverse reactions: tell the agency and enter them in Metrc within 1 business day",
+        "Sales locations that take returns: a written return policy",
+        "Returns only for product that caused an adverse reaction or is defective",
+        "Returned product tracked in Metrc as waste and destroyed within 90 calendar days",
+        "Returned product never resold, repackaged or passed to a customer or another business",
+        "Drivers never take returns",
+        "Expired product may go back to the processor that made it for destruction",
+        "A line in the policy that breaking it can lead to discipline"
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
       "required": "expected",
       "applies_to": [
         "retail",
-        "microbusiness",
-        "cultivation",
-        "manufacturing"
+        "microbusiness"
       ],
-      "citation": "Mich. Admin. Code R 420.505(1)(a); R 420.502 (recall check in Metrc)",
+      "citation": "Mich. Admin. Code R 420.505(4), R 420.207(6)(e)",
       "must_include": [
-        "Before every sale or transfer, check Metrc that the product is not on administrative hold, recalled or ordered destroyed",
-        "Do not sell expired product",
-        "Hold recalled or held product out of sale until the agency releases it",
-        "Destroy product the agency orders destroyed within 90 calendar days and record it in Metrc (R 420.502, per the existing track-trace entry)"
+        "Adult-use customers: keep only what the state asks for, which is payment method, amount, time, quantity and product details",
+        "Delivery customers: written consent that covers the information needed to make the delivery",
+        "Medical customers: registry card checks done in Metrc, before each sale"
       ],
       "source_ids": [
-        "mi-r420-505",
-        "mi-r420-502"
+        "mi-jcar-sale-22-04",
+        "mi-jcar-ops-22-09"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Mich. Admin. Code R 420.203(2)(f)(i)-(ii), R 420.206(7)(d), R 420.20",
+      "must_include": [
+        "Accurate cash logs and sales records",
+        "Bulk deposits and transactions that can be traced to each sale inside them",
+        "Deposit slips, cancelled checks, invoices and tax records kept at least 4 years",
+        "Money moved by a secure transporter logged and tracked",
+        "Books kept so a Michigan CPA can review the financial statements the agency asks for"
+      ],
+      "source_ids": [
+        "mi-jcar-ops-22-09",
+        "mi-cra-rules"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "Mich. Admin. Code R 420.508, R 420.509, R 420.510",
+      "must_include": [
+        "Trade samples only from growers and processors, and only to processors or stores",
+        "No more than 2.5 ounces of marijuana and 15 grams of concentrate in trade samples to a processor or store in 30 days",
+        "Samples tested before they are handed over",
+        "Label on each trade sample: TRADE SAMPLE NOT FOR RESALE, in bold capital letters",
+        "Every sample recorded in Metrc",
+        "Trade samples never resold or passed to another licensee or a consumer",
+        "Stores and processors may pass trade samples to their own employees to help decide what to buy: at most 1 ounce of marijuana, 6 grams of concentrate and infused products with 2,000 mg of THC per employee in 30 days",
+        "Samples of your own product for employees, per person in 30 days: growers 1 ounce; processors 6 grams of concentrate and 2,000 mg of THC in infused products; stores and microbusinesses all three",
+        "Product development stock is tested first, tracked in Metrc and never used on site"
+      ],
+      "source_ids": [
+        "mi-jcar-sale-22-04"
       ]
     }
   ],
@@ -1143,14 +2107,15 @@
       "id": "stacked-taxes",
       "title": "A 24% wholesale tax on top of retail taxes",
       "who": "Growers, processors and microbusinesses selling adult-use product",
-      "problem": "Since January 1, 2026 a 24% tax applies to the first sale to a retailer, on top of the 10% retail excise and 6% sales tax. Microbusinesses owe it on product they grow and sell themselves. Public radio reported January 2026 sales were nearly 16% lower than January 2025.",
+      "problem": "Since January 1, 2026 a 24% tax applies to the first sale to a retailer, on top of the 10% retail excise and 6% sales tax. Microbusinesses owe it on product they grow and sell themselves, at Treasury's average price rather than their own. The seller owes it even if the store never pays. Public radio reported January 2026 sales were nearly 16% lower than January 2025.",
       "elsewhere": "Missouri charges a 6% state retail tax with no wholesale tax. Ohio charges a 10% adult-use tax at retail with no wholesale tax.",
       "reform_ideas": [
         {
           "idea": "Repeal the 24% wholesale tax",
-          "example": "Michigan Senate bill reported as 2026-SIB-0810 (March 2026), referred to Government Operations",
+          "example": "Michigan Senate Bill 810 (February 2026) would repeal it. The bill had stalled in committee as of December 2026",
           "source_ids": [
-            "mi-wemu-sb810"
+            "mi-wemu-sb810",
+            "mi-news-tax-dec"
           ]
         },
         {
@@ -1166,7 +2131,8 @@
         "mi-treas-wholesale-faq",
         "mi-wemu-sb810",
         "mo-ref-tax",
-        "oh-ref-tax"
+        "oh-ref-tax",
+        "mi-rab-2026-3"
       ]
     },
     {
@@ -1194,7 +2160,7 @@
       "id": "local-opt-out",
       "title": "Most towns said no to stores",
       "who": "People looking for a location; consumers in rural areas",
-      "problem": "Towns can ban or cap marijuana businesses. Michigan Public reported in November 2019 that roughly 80% of communities had opted out of retail. Where towns allow it, they can add an annual fee of up to $5,000.",
+      "problem": "Towns can ban or cap marijuana businesses. Michigan Public reported in November 2019 that roughly 80% of communities had opted out of retail. Where towns allow it, they can add a yearly fee of up to $5,000.",
       "elsewhere": "Minnesota bars cities and counties from banning cannabis businesses; they may cap stores, but at no fewer than one per 12,500 residents.",
       "reform_ideas": [
         {
@@ -1214,36 +2180,39 @@
       "id": "rules-in-flux",
       "title": "Operating rules have been under rewrite since 2025",
       "who": "All licensees",
-      "problem": "The CRA's rule rewrite drew more than 700 suggested changes in 2025 and needed a second public hearing in July 2026. Businesses are writing SOPs to the 2022 rules while new ones are pending, and must update an SOP within 1 business day if the CRA finds it wrong.",
+      "problem": "The CRA's rule rewrite drew more than 700 suggested changes in 2025. The agency made more than 120 changes and held a second public hearing on July 23, 2026. The state's rule tracker still lists it as pending. Most new rules would start 180 days after filing. Until then businesses write procedures to the 2022 rules, and may have to update one within 1 business day if the CRA finds it wrong.",
       "elsewhere": "Michigan's own rule gives licensees 6 months to meet new CRA standards unless there is a health or safety risk.",
       "reform_ideas": [
         {
           "idea": "Ask for a grace period to update SOPs after new rules take effect",
           "example": "Michigan's own rule already gives 6 months to meet new CRA standards (R 420.206(16))",
           "source_ids": [
-            "mi-ars-r420-1"
+            "mi-jcar-ops-22-09"
           ]
         }
       ],
       "source_ids": [
         "mi-lara-rules-2026",
-        "mi-ars-r420-1"
+        "mi-rfr-1452",
+        "mi-cra-hearing-2026",
+        "mi-jcar-ops-22-09"
       ]
     }
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "$1,200 a year for a Class A grower (up to 100 plants)",
+      "display": "$1,200 a year for a Class A grower (up to 100 mature plants)",
       "usd": 1200,
       "source_ids": [
-        "mi-cra-fees",
-        "mi-mcl-27959"
+        "mi-cra-rules",
+        "mi-cra-fees"
       ]
     },
     "application_fee": {
-      "display": "$3,000 nonrefundable prequalification fee",
+      "display": "$3,000 nonrefundable application fee",
       "usd": 3000,
       "source_ids": [
+        "mi-cra-rules",
         "mi-cra-fees"
       ]
     },
@@ -1255,10 +2224,11 @@
       ]
     },
     "other_cannabis_taxes": {
-      "display": "24% wholesale tax on the first sale to a retailer, since January 1, 2026",
+      "display": "24% wholesale tax on the first sale to a retailer, since January 1, 2026, filed every quarter",
       "source_ids": [
         "mi-treas-wholesale",
-        "mi-treas-wholesale-faq"
+        "mi-treas-wholesale-faq",
+        "mi-treas-reporting"
       ]
     },
     "track_trace_system": {
@@ -1268,22 +2238,22 @@
       ]
     },
     "small_or_craft_cultivation_license": {
-      "display": "Yes: Class A grower, up to 100 plants",
+      "display": "Yes: Class A grower, up to 100 mature plants",
       "yes": true,
       "source_ids": [
-        "mi-mcl-27959"
+        "mi-jcar-licensees"
       ]
     },
     "microbusiness_license": {
-      "display": "Yes: microbusiness (150 plants, sells to adults) and Class A microbusiness",
+      "display": "Yes: microbusiness (150 plants) and Class A microbusiness (300 plants), both sell to adults",
       "yes": true,
       "source_ids": [
-        "mi-mcl-27953",
-        "mi-cra-fees"
+        "mi-jcar-licensees",
+        "mi-cra-rules"
       ]
     },
     "license_cap": {
-      "display": "No statewide cap found in the act; towns may cap or ban",
+      "display": "No statewide cap in the licensing sections of the act. Towns may cap or ban",
       "yes": false,
       "source_ids": [
         "mi-mcl-27956",
@@ -1299,25 +2269,25 @@
       ]
     },
     "delivery_allowed": {
-      "display": "Yes, by retailers' own employees after CRA approval",
+      "display": "Yes, by a store's own employees after CRA approval",
       "yes": true,
       "source_ids": [
-        "mi-ars-r420-1"
+        "mi-jcar-ops-22-09"
       ]
     },
     "social_equity_program": {
-      "display": "Yes: fee reductions for residents of disproportionately impacted communities",
+      "display": "Yes: 10% to 40% off adult-use fees for qualifying majority owners",
       "yes": true,
       "source_ids": [
-        "mi-ars-r420-1",
-        "mi-cra-se-2019"
+        "mi-cra-se",
+        "mi-cra-rules"
       ]
     },
     "direct_to_consumer_from_farm": {
-      "display": "Yes, through a microbusiness license",
+      "display": "Yes, through either microbusiness license",
       "yes": true,
       "source_ids": [
-        "mi-mcl-27953"
+        "mi-jcar-licensees"
       ]
     }
   },
@@ -1371,15 +2341,7 @@
       "publisher": "Michigan Department of Licensing and Regulatory Affairs",
       "title": "CRA announces savings for licensees on monthly statewide monitoring fees (Sept. 11, 2024)",
       "url": "https://www.michigan.gov/lara/news-releases/2024/09/11/cra-announces-savings-for-licensees-on-monthly-statewide-monitoring-fees",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "mi-cra-se-2019",
-      "kind": "regulator",
-      "publisher": "Michigan Cannabis Regulatory Agency",
-      "title": "Marijuana Regulatory Agency announces social equity program expansion (Oct. 2, 2019)",
-      "url": "https://www.michigan.gov/cra/spotlight/michigans-marijuana-regulatory-agency-announces-social-equity-program-expansion",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mi-lara-rules-2026",
@@ -1390,20 +2352,12 @@
       "retrieved_on": "2026-12-21"
     },
     {
-      "id": "mi-mcl-27953",
-      "kind": "statute",
-      "publisher": "Michigan Legislature",
-      "title": "MCL 333.27953, definitions (MRTMA section 3)",
-      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-333-27953",
-      "retrieved_on": "2026-12-18"
-    },
-    {
       "id": "mi-mcl-27956",
       "kind": "statute",
       "publisher": "Michigan Legislature",
       "title": "MCL 333.27956, municipal ordinances (MRTMA section 6)",
       "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-333-27956",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-10-24"
     },
     {
       "id": "mi-mcl-27959",
@@ -1411,7 +2365,7 @@
       "publisher": "Michigan Legislature",
       "title": "MCL 333.27959, licensing; grower classes (MRTMA section 9)",
       "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-333-27959",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mi-mcl-27963",
@@ -1419,31 +2373,7 @@
       "publisher": "Michigan Legislature",
       "title": "MCL 333.27963, excise tax (MRTMA section 13)",
       "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-333-27963",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "mi-r420-212",
-      "kind": "statute",
-      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
-      "title": "Mich. Admin. Code R 420.212, storage of marihuana product",
-      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-212",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "mi-r420-213",
-      "kind": "statute",
-      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
-      "title": "Mich. Admin. Code R 420.213, microbusiness and class A microbusiness operation",
-      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-213",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "mi-r420-503",
-      "kind": "statute",
-      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
-      "title": "Mich. Admin. Code R 420.503, marihuana plant; tracking requirements",
-      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-503",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mi-treas-wholesale",
@@ -1451,7 +2381,7 @@
       "publisher": "Michigan Department of Treasury",
       "title": "Wholesale Marijuana Tax",
       "url": "https://www.michigan.gov/taxes/business-taxes/wholesale-marihuana-tax",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "mi-treas-wholesale-faq",
@@ -1467,7 +2397,7 @@
       "publisher": "Michigan Department of Treasury",
       "title": "Average wholesale price guidance, October 1 to December 31, 2026",
       "url": "https://www.michigan.gov/taxes/business-taxes/wholesale-marijuana-tax/average-wholesale-prices/2026/price-guidance-2026-q4",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "mi-sfa-prices",
@@ -1475,7 +2405,7 @@
       "publisher": "Michigan Senate Fiscal Agency",
       "title": "Chart: cannabis flower prices, January 2020 through April 2025 (source: CRA)",
       "url": "https://sfa.senate.michigan.gov/Chart/2025/Chart-Cannabis_Flower_Prices-072125.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mi-wemu-sb810",
@@ -1483,7 +2413,7 @@
       "publisher": "WEMU",
       "title": "Bill introduced in Michigan State Senate would repeal 24% marijuana tax (March 4, 2026)",
       "url": "https://www.wemu.org/wemu-news/2026-03-04/bill-introduced-in-michigan-state-senate-would-repeal-24-marijuana-tax",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mi-mpr-optout",
@@ -1491,7 +2421,7 @@
       "publisher": "Michigan Public",
       "title": "4 out of 5 Michigan communities opt out of recreational marijuana retail market (Nov. 15, 2019)",
       "url": "https://www.michiganpublic.org/post/4-out-5-michigan-communities-opt-out-recreational-marijuana-retail-market",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mi-som-legislative",
@@ -1515,15 +2445,15 @@
       "publisher": "Missouri Revisor of Statutes",
       "title": "Missouri Constitution, Article XIV, Section 2 (6% retail sales tax on adult-use marijuana)",
       "url": "https://revisor.mo.gov/main/OneSection.aspx?section=XIV+++2&constit=y",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "oh-ref-tax",
       "kind": "statute",
       "publisher": "Ohio Legislative Service Commission",
-      "title": "Ohio Revised Code chapter 3796 (section 3796.40, excise tax on adult-use marijuana, 10%)",
-      "url": "https://codes.ohio.gov/ohio-revised-code/chapter-3796",
-      "retrieved_on": "2026-12-18"
+      "title": "Ohio Revised Code section 3796.40, excise tax on adult-use marijuana (10%)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3796.40",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "il-ref-craft",
@@ -1531,7 +2461,7 @@
       "publisher": "Illinois General Assembly",
       "title": "410 ILCS 705/30-5, issuance of craft grower licenses (cap of 150)",
       "url": "https://ilga.gov/legislation/ilcs/documents/041007050K30-5.htm",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mn-ref-342-13",
@@ -1539,7 +2469,7 @@
       "publisher": "Minnesota Office of the Revisor of Statutes",
       "title": "Minn. Stat. § 342.13, local control",
       "url": "https://www.revisor.mn.gov/statutes/cite/342.13",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-09"
     },
     {
       "id": "il-ref-1-10",
@@ -1547,71 +2477,15 @@
       "publisher": "Illinois General Assembly",
       "title": "410 ILCS 705/1-10, definitions (craft grower canopy 5,000 to 14,000 sq ft)",
       "url": "https://ilga.gov/legislation/ilcs/documents/041007050K1-10.htm",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "mi-r420-502",
-      "kind": "statute",
-      "publisher": "Michigan Cannabis Regulatory Agency (via Cornell LII)",
-      "title": "Mich. Admin. Code R 420.502, tracking identification; labeling requirements; general",
-      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-502",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mi-r420-505",
-      "kind": "statute",
-      "publisher": "Michigan Cannabis Regulatory Agency (via Cornell LII)",
-      "title": "Mich. Admin. Code R 420.505, sale or transfer; marihuana sales location",
-      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-505",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mi-r420-508",
-      "kind": "statute",
-      "publisher": "Michigan Cannabis Regulatory Agency (via Cornell LII)",
-      "title": "Mich. Admin. Code R 420.508, trade samples",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
+      "title": "Mich. Admin. Code R 420.508, trade samples (eff. 3/7/2022)",
       "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-508",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mi-r420-509",
-      "kind": "statute",
-      "publisher": "Michigan Cannabis Regulatory Agency (via Cornell LII)",
-      "title": "Mich. Admin. Code R 420.509, internal product samples",
-      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-509",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mi-cra-metrc-how",
-      "kind": "regulator",
-      "publisher": "Michigan Cannabis Regulatory Agency",
-      "title": "Metrc FAQ: How does the system work?",
-      "url": "https://www.michigan.gov/cra/resources/statewide-monitoring-system-information-metrc/metrc-faqs/how-does-the-system-work",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mi-r420-106",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Michigan Administrative Code)",
-      "title": "Mich. Admin. Code R 420.106, Marihuana secure transporter license (eff. 3/7/2022)",
-      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-106",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mi-r420-403",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Michigan Administrative Code)",
-      "title": "Mich. Admin. Code R 420.403, Requirements and restrictions on marihuana-infused products; edible marihuana product (eff. 3/7/2022)",
-      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-403",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mi-ars-r420-1",
-      "kind": "statute",
-      "publisher": "Michigan Department of Licensing and Regulatory Affairs, Administrative Rules System (Michigan Administrative Code)",
-      "title": "Mich. Admin. Code R 420.1, definitions (official compilation, Marihuana Rules R 420.1 to R 420.1004)",
-      "url": "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20420.1%20to%20R%20420.1004.pdf&ReturnHTML=True",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-07"
     },
     {
       "id": "mi-jcar-ops-22-09",
@@ -1619,7 +2493,223 @@
       "publisher": "Michigan Legislature, Joint Committee on Administrative Rules",
       "title": "Marihuana Operations, R 420.201 to R 420.214c, final rule (strike-bold version), rule set 22-09",
       "url": "https://www.legislature.mi.gov/Publications/JCAR/JCAR%20Files/Rules%20before%20JCAR/Past%20Rules%20Before%20JCAR/22-09%20Marihuana%20Operations/FinalRule_StrikeBold_Version.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-cra-rules",
+      "kind": "statute",
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Marihuana Rules, R 420.1 to R 420.1004 (official compilation; read from R 420.1 to R 420.103)",
+      "url": "https://www.michigan.gov/cra/-/media/Project/Websites/cra/Laws-Rules-Other-Resources/Marihuana-Rules---R-4201-to-R-4201004.pdf?rev=6cd362a58ef3413abaa6fc9f6b6685d1&hash=E5CB34E4E3E2B768DB96501E11BCC511",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "mi-cra-laws",
+      "kind": "regulator",
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Laws, rules and other resources",
+      "url": "https://www.michigan.gov/cra/laws-rules-other",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-jcar-test-22-05",
+      "kind": "statute",
+      "publisher": "Michigan Legislature, Joint Committee on Administrative Rules",
+      "title": "Marihuana Sampling and Testing, R 420.301 to R 420.307, final rule, rule set 22-05",
+      "url": "https://www.legislature.mi.gov/Publications/JCAR/JCAR%20Files/Rules%20before%20JCAR/Past%20Rules%20Before%20JCAR/22-05%20Marihuana%20Sampling%20and%20Testing/FinalRule_StrikeBold_Version.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-jcar-infused-22-08",
+      "kind": "statute",
+      "publisher": "Michigan Legislature, Joint Committee on Administrative Rules",
+      "title": "Marihuana-Infused Products and Edible Marihuana Product, R 420.401 to R 420.403, final rule, rule set 22-08",
+      "url": "https://www.legislature.mi.gov/Publications/JCAR/JCAR%20Files/Rules%20before%20JCAR/Past%20Rules%20Before%20JCAR/22-08%20Marihuana-Infused%20Products_Edible%20Marihuana%20Products/FinalRule_StrikeBold_Version.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-jcar-sale-22-04",
+      "kind": "statute",
+      "publisher": "Michigan Legislature, Joint Committee on Administrative Rules",
+      "title": "Marihuana Sale or Transfer, R 420.501 to R 420.510, final rule, rule set 22-04",
+      "url": "https://www.legislature.mi.gov/Publications/JCAR/JCAR%20Files/Rules%20before%20JCAR/Past%20Rules%20Before%20JCAR/22-04%20Marihuana%20Sale%20or%20Transfer/FinalRule_StrikeBold_Version.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-jcar-licensees",
+      "kind": "statute",
+      "publisher": "Michigan Legislature, Joint Committee on Administrative Rules",
+      "title": "Marihuana Licensees, R 420.101 to R 420.112a, final rule, rule set 2020-120 LR",
+      "url": "http://legislature.mi.gov/publications/jcar/JCAR%20Files/Rule%20Documents%20by%20Department%20and%20Rule%20Number/Department%20of%20Licensing%20and%20Regulatory%20Affairs/2020-120%20LR/FinalRule_StrikeBold_Version.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-r420-602",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
+      "title": "Mich. Admin. Code R 420.602, employees; requirements (eff. 3/7/2022)",
+      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-602",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "mi-r420-504",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
+      "title": "Mich. Admin. Code R 420.504, labeling and packaging (corrected 2023 MR 23)",
+      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-504",
+      "retrieved_on": "2026-12-15"
+    },
+    {
+      "id": "mi-cra-sop-bulletin",
+      "kind": "regulator",
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Technical bulletin: expectations for standard operating procedures (Aug. 18, 2022)",
+      "url": "https://www.michigan.gov/cra/-/media/Project/Websites/cra/bulletin/5Technical/Marijuana-Operations---Expectations-for-Maintenance-of-Standard-Operating-Procedures.pdf",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mi-cra-thc-limits",
+      "kind": "regulator",
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Technical bulletin: maximum THC limits for infused and edible products (April 24, 2025)",
+      "url": "https://www.michigan.gov/cra/-/media/Project/Websites/cra/bulletin/5Technical/Marihuana-Infused-Products-and-Edible-Marihuana-Product---Maximum-THC-limits-revised-42425.pdf",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "mi-cra-test-guide",
+      "kind": "regulator",
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Sampling and Testing, Technical Guidance for Marijuana Products, version 5.2 (Sept. 23, 2024)",
+      "url": "https://www.michigan.gov/cra/-/media/Project/Websites/cra/bulletin/5Technical/Sampling_and_Testing-_Technical_Guidance_for_Marijuana_Products_694124_7.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "mi-mmfla-fy27",
+      "kind": "regulator",
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Medical facility regulatory assessments, fiscal year 2027 (July 6, 2026)",
+      "url": "https://www.michigan.gov/cra/-/media/Project/Websites/cra/bulletin/2MMFL-Advisory/MMFLA-Regulatory-Assessments-FY2027.pdf",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "mi-cra-afs-fy26",
+      "kind": "regulator",
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Advisory bulletin: fiscal year 2026 annual financial statement requirement (Dec. 30, 2025)",
+      "url": "https://www.michigan.gov/cra/-/media/Project/Websites/cra/Annual-Financial-Statement/Advisory-Bulletin---FY26-AFS-Requirement.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-cra-se",
+      "kind": "regulator",
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Social Equity Program: fee reductions",
+      "url": "https://www.michigan.gov/cra/sections/social-equity-program/social-equity-program",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "mi-rfr-1452",
+      "kind": "government",
+      "publisher": "Michigan Office of Administrative Hearings and Rules",
+      "title": "Rule set 2023-25 LR, Marihuana Rules: rulemaking status",
+      "url": "https://ars.apps.lara.state.mi.us/Transaction/RFRTransaction?TransactionID=1452",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-rab-2026-3",
+      "kind": "government",
+      "publisher": "Michigan Department of Treasury",
+      "title": "Revenue Administrative Bulletin 2026-3, wholesale marihuana excise tax",
+      "url": "https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-3",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "id": "mi-treas-reporting",
+      "kind": "government",
+      "publisher": "Michigan Department of Treasury",
+      "title": "Wholesale Marijuana Tax FAQ: Reporting and Remitting Tax to Treasury",
+      "url": "https://www.michigan.gov/taxes/business-taxes/wholesale-marijuana-tax/faq/reporting-and-remitting-tax-to-treasury",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-mcl-27960",
+      "kind": "statute",
+      "publisher": "Michigan Legislature",
+      "title": "MCL 333.27960, lawful acts; ID check protection (MRTMA section 10)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-333-27960",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-mcl-27961",
+      "kind": "statute",
+      "publisher": "Michigan Legislature",
+      "title": "MCL 333.27961, operating requirements (MRTMA section 11)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-333-27961",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-r420-802",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
+      "title": "Mich. Admin. Code R 420.802, notification and reporting (eff. 3/7/2022)",
+      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-802",
+      "retrieved_on": "2026-10-22"
+    },
+    {
+      "id": "mi-r420-806",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
+      "title": "Mich. Admin. Code R 420.806, penalties (eff. 3/7/2022)",
+      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-806",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-r420-808",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
+      "title": "Mich. Admin. Code R 420.808, formal complaint",
+      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-808",
+      "retrieved_on": "2026-10-12"
+    },
+    {
+      "id": "mi-r420-808a",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
+      "title": "Mich. Admin. Code R 420.808a, exclusion",
+      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-808a",
+      "retrieved_on": "2026-10-29"
+    },
+    {
+      "id": "mi-r420-1003",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of the Michigan Administrative Code)",
+      "title": "Mich. Admin. Code R 420.1003, processing industrial hemp",
+      "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-420-1003",
+      "retrieved_on": "2026-10-30"
+    },
+    {
+      "id": "mi-cra-hearing-2026",
+      "kind": "regulator",
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Notice of public hearing, rule set 2023-25 LR (July 23, 2026)",
+      "url": "https://www.michigan.gov/cra/-/media/Project/Websites/cra/Agency-Public-Meeting/Administrative-Rules-Public-Hearing/NoPHForm_2023-25_LR-%28002%29.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mi-news-tax-dec",
+      "kind": "news",
+      "publisher": "Beard Bros Pharms",
+      "title": "Michigan's incoming leaders open door to cannabis tax fix (Dec. 23, 2026)",
+      "url": "https://beardbrospharms.com/michigans-incoming-leaders-open-door-to-cannabis-tax-fix/",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "mi-micia-sct",
+      "kind": "organization",
+      "publisher": "Michigan Cannabis Industry Association",
+      "title": "Michigan Supreme Court orders review of 24% cannabis tax (April 24, 2026)",
+      "url": "https://micia.org/2026/04/24/michigan-supreme-court-orders-review-of-24-cannabis-tax/",
+      "retrieved_on": "2026-12-24"
     }
   ],
   "attempts": [
@@ -1667,41 +2757,48 @@
       "url": "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20420.1%20to%20R%20420.1004.pdf&ReturnHTML=True",
       "on": "2026-12-21",
       "result": "Opened via WebFetch in two parts (offset 0 and 100000); page text reported as 120,000 characters ending in R 420.103(3). R 420.14(3)-(7), R 420.15(1), R 420.18(2), R 420.28(3) seen; R 420.203 and R 420.209 not in the received text."
+    },
+    {
+      "url": "https://www.wtol.com/article/news/local/michigan/court-of-appeals-rules-24-marijuana-wholesale-tax-remain-in-place/69-52c60ab3-28f5-433b-aafc-fd869d91a957",
+      "on": "2026-12-25",
+      "result": "Page failed to load; Court of Appeals ruling not read"
+    },
+    {
+      "url": "https://www.michigan.gov/cra/-/media/Project/Websites/cra/bulletin/5Technical/Marihuana-Infused-Products-and-Edible-Marihuana-Product---Maximum-THC-limits-revised-42425.pdf",
+      "on": "2026-12-25",
+      "result": "Text opened, but its table of limits did not"
     }
   ],
   "gaps": [
-    "Michigan Administrative Code text was read on the Legal Information Institute copy (served from stored copies dated September to December 2026), not the state's own ARS site; each rule shows history 2022 MR 5, eff. 3/7/2022. Recheck against the state copy.",
-    "A rewrite of the CRA rules (second public hearing July 23, 2026) was not final as of the May 14, 2026 update; no newer status found. Rules here are the March 7, 2022 versions.",
-    "Class A microbusiness plant limit not confirmed from rule text (not in R 420.1 or R 420.213).",
-    "Record retention period in years not found in R 420.206, R 420.16 or R 420.211.",
-    "No statewide license cap was found in MRTMA; the 'no cap' entry is inferred from MCL 333.27956 and 333.27959 and should be confirmed.",
-    "Local opt-out share (about 80%) is a 2019 news figure; no current CRA count was retrieved.",
-    "Current status of the social equity fee reductions (the 60% figure is from 2019) not confirmed.",
-    "The Michigan legislature's bill page for the 2026 wholesale tax repeal bill was not retrieved; bill number is as reported by WEMU.",
-    "House committee list (e.g., Regulatory Reform) not retrieved.",
-    "No anything-of-value, inducement, rebate or tied-house rule between licensees, and no rule on consumer discounts or giveaways, found in R 420.501-420.510 (Sale or Transfer rules) as read. The trade-sample and internal-sample limits are the only free-product rules found.",
-    "Warning text required by R 420.504(1)(k) not re-read today.",
-    "No Metrc entry deadline (hours or days) found in the rules read; CRA describes Metrc only as real-time.",
-    "Security (R 420.209) and existing inventory entry (R 420.212) not re-read today; citations unchecked.",
-    "CRA's 2026 rule rewrite is not final (second comment period and hearing pending as of the May 14, 2026 notice); rule numbers may change when adopted.",
-    "No Michigan rule found that requires a written recall procedure or sets licensee recall notice deadlines; R 420.206, R 420.802 and the Part list on Cornell show none. Recall entry is 'expected' and rests on the Metrc hold/recall check",
-    "R 420.106 does not address stops, incident reporting deadlines or armed guards",
-    "R 420.504 itself has no child-resistant rule for flower; the child-resistant, opaque and resealable rule found is for edibles (R 420.403(10))",
-    "LARA announced a rules promulgation update in May 2026 (mi-lara-rules-2026); Cornell copies carry the 3/7/2022 history notes, so any newer amendments were not checked",
-    "Retention, camera and SOP points come from the 22-09 final rule text on the Legislature's JCAR site, not from the current official compilation (which was cut off before R 420.203). The CRA's May 14, 2026 rules update means later amendments may exist; confirm R 420.203 and R 420.209 against the current Administrative Code before relying on them.",
-    "Employee training rule R 420.602 was not reached in any official copy read today.",
-    "No agency notice deadline found for camera or alarm outages or for recalls in R 420.201 to R 420.214c."
+    "New rules (rule set 2023-25 LR) were pending on December 25, 2026. Rule numbers and duties here are from the rules in effect since March 7, 2022 and need a fresh check once the new set is filed.",
+    "The official compilation cuts off in R 420.103 when read here. R 420.101 to R 420.510 were read in the final rule files on the Legislature's site. R 420.504 was also read in Cornell's copy, which carries a 2023 correction.",
+    "R 420.602, R 420.802 to R 420.808a and R 420.1003 were read only in Cornell's copies, because no official copy opened. R 420.701 to R 420.709 (hearings), R 420.821 to R 420.823 and R 420.1002 were not read.",
+    "The CRA's THC limit table did not load. Only the adult-use gummy figure of 200 mg per container and the 10% delta-8 cap were read, and no per-serving limit is given here.",
+    "The CRA's disciplinary guidelines (fine ranges by violation) are a Word file that did not open.",
+    "No rule sets a deadline to tell the agency about a camera or alarm outage.",
+    "No rule sets how often a physical inventory count must be done.",
+    "No rebate, credit or tied-house rule between licensees, and no rule on customer discounts, was found in R 420.501 to R 420.510. The sample limits are the only free-product rules found.",
+    "Treasury's bulletin on the wholesale tax requires adequate books and records but gives no number of years.",
+    "The date and outcome of the Court of Appeals review ordered in April 2026 were not confirmed from a court source.",
+    "The local opt-out share (about 80%) is a 2019 news figure. No current CRA count was found.",
+    "No statewide license cap was found in the licensing sections of the act (MCL 333.27956 and 333.27959).",
+    "The fee cut for a business located in a listed community has no percentage on the CRA's program page.",
+    "Medical license fees come from the fiscal year 2027 bulletin. Medical-only rules were read for licensing, delivery, sales and transport, not the full medical act.",
+    "House committee list was not retrieved."
   ],
   "operating_rules": {
     "retention": {
-      "value": "4 years",
-      "citation": "Mich. Admin. Code R 420.203(2)(f)(iii) (Marihuana Operations rules, final rule text as sent to JCAR)",
+      "value": "At least 4 years, and longer while the agency is investigating or inspecting. Delivery stop logs: at least 1 year. Background check results: as long as the person works for you",
+      "short": "4 years",
+      "citation": "Mich. Admin. Code R 420.203(2)(f)(iii), R 420.207(9)(j), R 420.602(1)",
       "source_ids": [
-        "mi-jcar-ops-22-09"
+        "mi-jcar-ops-22-09",
+        "mi-r420-602"
       ]
     },
     "camera_days": {
-      "value": "30 calendar days (longer while the agency is investigating or inspecting)",
+      "value": "At least 30 calendar days, and longer while the agency is investigating or inspecting",
+      "short": "30 days",
       "citation": "Mich. Admin. Code R 420.209(11)",
       "source_ids": [
         "mi-jcar-ops-22-09"
@@ -1711,52 +2808,21 @@
       {
         "policies": [
           "security",
-          "inventory",
-          "diversion-prevention"
+          "diversion-prevention",
+          "inventory"
         ],
-        "text": "Notify the Cannabis Regulatory Agency and local law enforcement within 24 hours of becoming aware (or when you should have become aware) of theft, loss or criminal activity.",
+        "text": "Tell the agency and local law enforcement within 24 hours of when you knew, or should have known, of theft, loss or criminal activity.",
         "citation": "Mich. Admin. Code R 420.15(1); R 420.28(3)",
         "source_ids": [
-          "mi-ars-r420-1"
+          "mi-cra-rules"
         ]
       },
       {
         "policies": [
-          "all"
+          "security"
         ],
-        "text": "Report proposed material changes, including a change in owners, officers, members or managers, to the agency before making them; a change of location needs agency notice and approval first.",
-        "citation": "Mich. Admin. Code R 420.14(3); R 420.18(2)",
-        "source_ids": [
-          "mi-ars-r420-1"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "Report to the agency within 3 business days any criminal conviction or charge, civil judgment or disciplinary action; within 10 calendar days any new judgment, lawsuit, investigation or alleged zoning violation; and within 1 business day any unwanted fire.",
-        "citation": "Mich. Admin. Code R 420.14(4)-(7)",
-        "source_ids": [
-          "mi-ars-r420-1"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "Keep up-to-date written standard operating procedures on site at all times.",
-        "citation": "Mich. Admin. Code R 420.206a(1)",
-        "source_ids": [
-          "mi-jcar-ops-22-09"
-        ]
-      },
-      {
-        "policies": [
-          "quality-testing",
-          "recall"
-        ],
-        "text": "Notify the agency within 1 business day of becoming aware of an adverse reaction to a product.",
-        "citation": "Mich. Admin. Code R 420.214b(1)",
+        "text": "Keep camera recordings at least 30 calendar days. Keep them longer during an agency investigation or inspection, until the agency says they may be destroyed.",
+        "citation": "Mich. Admin. Code R 420.209(11)",
         "source_ids": [
           "mi-jcar-ops-22-09"
         ]
@@ -1765,8 +2831,271 @@
         "policies": [
           "security"
         ],
-        "text": "Escort every person who is not an employee at all times while they are in limited access and restricted access areas, and keep cameras permanently mounted in fixed locations.",
-        "citation": "Mich. Admin. Code R 420.209(2), (7)",
+        "text": "Recordings must be viewable and copyable on site at once when the agency asks. Send copies within the time the agency sets.",
+        "citation": "Mich. Admin. Code R 420.209(12)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Run a system that alerts you to any video interruption or failure. The rule sets no number of hours for a repair or for a notice to the agency.",
+        "citation": "Mich. Admin. Code R 420.209(13)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "security"
+        ],
+        "text": "Escort every non-employee at all times in limited and restricted access areas, and log each visitor and outside service worker.",
+        "citation": "Mich. Admin. Code R 420.209(2), R 420.602(6)-(7)",
+        "source_ids": [
+          "mi-jcar-ops-22-09",
+          "mi-r420-602"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "employee-training",
+          "diversion-prevention"
+        ],
+        "text": "Enter each new employee and their access level in Metrc within 7 business days of hiring. Update changes within 7 business days, and remove site and Metrc access within 7 business days after an employee leaves.",
+        "citation": "Mich. Admin. Code R 420.602(2)(b)-(c)",
+        "source_ids": [
+          "mi-r420-602"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "ownership-reporting"
+        ],
+        "text": "Report an employee's felony charge or conviction to the agency immediately. For adult-use licensees that includes a conviction for distributing a controlled substance to a minor.",
+        "citation": "Mich. Admin. Code R 420.602(2)(a)",
+        "source_ids": [
+          "mi-r420-602"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "record-retention"
+        ],
+        "text": "Keep background check results for as long as the person works for you.",
+        "citation": "Mich. Admin. Code R 420.602(1)",
+        "source_ids": [
+          "mi-r420-602"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "sanitation"
+        ],
+        "text": "Edible makers: train every employee in food safety once a year, in a course of at least 2 hours, and keep proof of food handler certification.",
+        "citation": "Mich. Admin. Code R 420.403(8)(c)",
+        "source_ids": [
+          "mi-jcar-infused-22-08"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report material changes, such as new owners, officers, members or managers, a new entity name, new equipment or a changed layout, before you make them, and wait for approval.",
+        "citation": "Mich. Admin. Code R 420.14(3), R 420.18(1)",
+        "source_ids": [
+          "mi-cra-rules"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Get agency approval before you move. A move needs a new license application.",
+        "citation": "Mich. Admin. Code R 420.18(2)",
+        "source_ids": [
+          "mi-cra-rules"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "employee-training"
+        ],
+        "text": "Report within 3 business days of when you knew, or should have known: criminal charges, convictions, civil judgments, disciplinary actions, and any violation of the act or rules by an employee or a contract partner.",
+        "citation": "Mich. Admin. Code R 420.14(4), R 420.802(4)",
+        "source_ids": [
+          "mi-cra-rules",
+          "mi-r420-802"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report the start or end of any lawsuit, legal proceeding, charge or government investigation within 10 calendar days. Report a notice of an alleged local ordinance or zoning violation within 10 calendar days of getting it. A second rule allows 10 business days. The shorter clock is the safe one.",
+        "citation": "Mich. Admin. Code R 420.14(5)-(6), R 420.802(5)-(6)",
+        "source_ids": [
+          "mi-cra-rules",
+          "mi-r420-802"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report within 10 business days: a court-appointed personal representative, guardian, conservator, receiver or trustee, and any change to or end of a licensing or management agreement.",
+        "citation": "Mich. Admin. Code R 420.14(8), R 420.802(7)-(8)",
+        "source_ids": [
+          "mi-cra-rules",
+          "mi-r420-802"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "File the renewal in the 90 calendar days before the license expires, and pay the fee with it. An adult-use license with no renewal application on file at expiration must stop operating.",
+        "citation": "Mich. Admin. Code R 420.13(1), (10)",
+        "source_ids": [
+          "mi-cra-rules"
+        ]
+      },
+      {
+        "policies": [
+          "emergency"
+        ],
+        "text": "Tell the agency and the Bureau of Fire Services within 1 business day after an unwanted fire.",
+        "citation": "Mich. Admin. Code R 420.14(7)",
+        "source_ids": [
+          "mi-cra-rules"
+        ]
+      },
+      {
+        "policies": [
+          "complaints",
+          "recall",
+          "quality-testing"
+        ],
+        "text": "Tell the agency about an adverse reaction, and enter it in Metrc, within 1 business day of when you knew, or should have known.",
+        "citation": "Mich. Admin. Code R 420.214b(1)-(2)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "complaints",
+          "waste"
+        ],
+        "text": "Destroy returned product within 90 calendar days of when you knew it had to be destroyed.",
+        "citation": "Mich. Admin. Code R 420.214c(2)(b)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "recall",
+          "quality-testing",
+          "track-trace"
+        ],
+        "text": "Destroy product that must be destroyed, including expired product and failed batches that are not remediated, within 90 calendar days, and record it in Metrc.",
+        "citation": "Mich. Admin. Code R 420.502(4), (6), R 420.305(6), R 420.211(4)",
+        "source_ids": [
+          "mi-jcar-sale-22-04",
+          "mi-jcar-test-22-05",
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Mix ground product or plant waste so that at least 50% of the result is not marijuana.",
+        "citation": "Mich. Admin. Code R 420.211(1)-(2)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Keep harvest batches to 50 pounds or less, and immature plant batches to 100 plants or less.",
+        "citation": "Mich. Admin. Code R 420.303(1), R 420.304(2)(c)",
+        "source_ids": [
+          "mi-jcar-test-22-05"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "A failed batch must pass 2 separate tests in a row, each on new samples, before it can move toward sale.",
+        "citation": "Mich. Admin. Code R 420.306(2)",
+        "source_ids": [
+          "mi-jcar-test-22-05"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "track-trace"
+        ],
+        "text": "Labs: enter and file all results, pass or fail, within 3 business days of finishing the test. Keep samples at least 30 calendar days after the test.",
+        "citation": "Mich. Admin. Code R 420.304(2)(j), R 420.305(8), (12)-(13)",
+        "source_ids": [
+          "mi-jcar-test-22-05"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: be accredited to ISO/IEC 17025:2017 within 1 year after the license is issued, and do no testing for licensees until accreditation is shown to the agency. Pass proficiency tests for all required analytes at least once a year.",
+        "citation": "Mich. Admin. Code R 420.305(1), (14), R 420.107(2)-(3)",
+        "source_ids": [
+          "mi-jcar-test-22-05",
+          "mi-jcar-licensees"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "employee-training"
+        ],
+        "text": "Labs: tell the agency in writing within 7 days when the laboratory manager leaves, name an interim manager within the same 7 days, and hire a permanent one within 60 calendar days unless the agency grants a waiver.",
+        "citation": "Mich. Admin. Code R 420.206(8)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "inventory"
+        ],
+        "text": "Start the transfer within 30 minutes after a secure transporter arrives.",
+        "citation": "Mich. Admin. Code R 420.206(17)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Transporters: hold product no longer than 96 hours without agency permission.",
+        "citation": "Mich. Admin. Code R 420.206(7)(j)",
         "source_ids": [
           "mi-jcar-ops-22-09"
         ]
@@ -1775,10 +3104,127 @@
         "policies": [
           "delivery"
         ],
-        "text": "Delivery staff must be employees of the sales location, and the sales location keeps its delivery log at least 1 year from the date of delivery.",
-        "citation": "Mich. Admin. Code R 420.207(4)(c), (9)(j)",
+        "text": "Drivers go back to the store after 30 minutes with no delivery request. Return undelivered product to stock and update Metrc.",
+        "citation": "Mich. Admin. Code R 420.207(9)(l)",
         "source_ids": [
           "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Carry no more than $5,000 of product in a delivery vehicle, and no more than $3,000 without a processed order. Adult-use trips also stop at 15 ounces of marijuana or 60 grams of concentrate.",
+        "citation": "Mich. Admin. Code R 420.207(9)(d), (10)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "delivery",
+          "record-retention"
+        ],
+        "text": "Keep the driver's stop log at least 1 year from the delivery date.",
+        "citation": "Mich. Admin. Code R 420.207(9)(j)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts"
+        ],
+        "text": "Trade samples: each 30 days, no more than 2.5 ounces of marijuana and 15 grams of concentrate in total to a processor or store. Employee samples: per person in 30 days, no more than 1 ounce, 6 grams of concentrate and infused products with 2,000 mg of THC.",
+        "citation": "Mich. Admin. Code R 420.508(6), (8), R 420.509(4)-(6)",
+        "source_ids": [
+          "mi-jcar-sale-22-04",
+          "mi-r420-508"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Keep up-to-date written procedures on site at all times. If the agency finds one wrong, update it within 1 business day. Fix the practice at once if told to.",
+        "citation": "Mich. Admin. Code R 420.206a(1), (4)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Meet new or updated agency standards within 6 months after they are adopted, or sooner where there is a public health or safety risk.",
+        "citation": "Mich. Admin. Code R 420.206(16)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "bank-aml"
+        ],
+        "text": "Keep required records at least 4 years. Keep them longer during an agency investigation or inspection, until the agency says they may be destroyed.",
+        "citation": "Mich. Admin. Code R 420.203(2)(f)(iii)",
+        "source_ids": [
+          "mi-jcar-ops-22-09"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml",
+          "record-retention"
+        ],
+        "text": "Pay the 24% wholesale tax every quarter: April 20, July 20, October 20 and January 20. For 2026 only, penalties are waived for the first three quarters if at least 75% of each quarter was paid on time and all 2026 returns are filed and paid in full by January 20, 2027.",
+        "citation": "Michigan Treasury, Wholesale Marijuana Tax FAQ, Reporting and Remitting",
+        "source_ids": [
+          "mi-treas-reporting"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml"
+        ],
+        "text": "File the CRA annual financial statement by the due date on your own notice. The agency emails the notice 6 months ahead. An independent Michigan CPA must do the work on the agency's form.",
+        "citation": "Mich. Admin. Code R 420.20; CRA advisory bulletin, December 30, 2025",
+        "source_ids": [
+          "mi-cra-rules",
+          "mi-cra-afs-fy26"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "track-trace",
+          "recall"
+        ],
+        "text": "Before any sale or transfer, check in Metrc that product is not on hold, recalled or ordered destroyed, and that it is not expired.",
+        "citation": "Mich. Admin. Code R 420.502(3)-(5)",
+        "source_ids": [
+          "mi-jcar-sale-22-04"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Answer a formal complaint within 21 business days of getting it, by asking for a compliance conference, a hearing, or both.",
+        "citation": "Mich. Admin. Code R 420.808(4)",
+        "source_ids": [
+          "mi-r420-808"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Recalled infused product comes out of production, and off the sales floor, immediately.",
+        "citation": "Mich. Admin. Code R 420.403(4)",
+        "source_ids": [
+          "mi-jcar-infused-22-08"
         ]
       }
     ]

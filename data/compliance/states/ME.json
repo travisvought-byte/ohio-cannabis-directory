@@ -2,14 +2,15 @@
   "state": "ME",
   "name": "Maine",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Office of Cannabis Policy (OCP) licenses adult-use cannabis businesses under Title 28-B and runs the medical program for caregivers and dispensaries. Growers choose a tier, from Tier 1 (30 mature plants or 500 square feet of canopy, $100 application and as little as $9 per outdoor plant) up to Tier 4 (20,000 square feet), and Tier 1 and Tier 2 growers may sell straight to consumers by delivery. Towns must opt in before adult-use businesses can open, and the state taxes cannabis twice: a per-pound excise tax paid by growers and a 14% sales tax at retail since January 1, 2026.",
+  "as_of": "2026-12-25",
+  "summary": "The Office of Cannabis Policy (OCP) licenses adult-use cannabis businesses under Title 28-B and registers medical caregivers and dispensaries under Title 22. Small growers have good options: Tier 1 starts at $100 to apply and $9 per outdoor plant, Tier 1 and 2 growers may deliver to customers, and outdoor-only caregivers may grow 150 mature plants. Adult-use rules are strict: an approved facility and security plan, Metrc entries by 11:59 p.m. every day, 45 days of video, and new testing rules since December 7, 2026.",
   "regulator": {
     "name": "Maine Department of Administrative and Financial Services, Office of Cannabis Policy",
-    "url": "https://www.maine.gov/dafs/ocp/resources/faq",
-    "rules_url": null,
+    "url": "https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules",
+    "rules_url": "https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules",
     "contact_url": "https://www.maine.gov/dafs/ocp/resources/faq",
     "source_ids": [
+      "me-ocp-rules",
       "me-ocp-faq"
     ]
   },
@@ -19,12 +20,13 @@
       "name": "Tier 1 cultivation (plant count)",
       "category": "cultivation",
       "plain": "Up to 30 mature plants and unlimited immature plants and seedlings. May sell to consumers by delivery.",
-      "annual_fee": "Up to $9 per mature plant outdoors, $17 per mature plant indoors or mixed light",
+      "annual_fee": "$9 per mature plant outdoors, $17 per mature plant indoors or mixed",
       "application_fee": "$100",
       "source_ids": [
         "me-mrs-28b-301",
-        "me-mrs-28b-207",
-        "me-mrs-28b-501"
+        "me-mrs-28b-501",
+        "me-ccr-10",
+        "me-mrs-28b-207"
       ]
     },
     {
@@ -32,12 +34,13 @@
       "name": "Tier 1 cultivation (canopy)",
       "category": "cultivation",
       "plain": "Up to 500 square feet of plant canopy. May sell to consumers by delivery.",
-      "annual_fee": "Up to $250 outdoors, $500 indoors or mixed light",
+      "annual_fee": "$500 indoors or mixed; up to $250 outdoors",
       "application_fee": "$100",
       "source_ids": [
         "me-mrs-28b-301",
-        "me-mrs-28b-207",
-        "me-mrs-28b-501"
+        "me-mrs-28b-501",
+        "me-ccr-10",
+        "me-mrs-28b-207"
       ]
     },
     {
@@ -45,12 +48,13 @@
       "name": "Tier 2 cultivation",
       "category": "cultivation",
       "plain": "Up to 2,000 square feet of plant canopy. May sell to consumers by delivery.",
-      "annual_fee": "Up to $1,500 outdoors, $3,000 indoors or mixed light",
+      "annual_fee": "$1,500 outdoors, $3,000 indoors or mixed",
       "application_fee": "$500",
       "source_ids": [
         "me-mrs-28b-301",
-        "me-mrs-28b-207",
-        "me-mrs-28b-501"
+        "me-mrs-28b-501",
+        "me-ccr-10",
+        "me-mrs-28b-207"
       ]
     },
     {
@@ -58,10 +62,11 @@
       "name": "Tier 3 cultivation",
       "category": "cultivation",
       "plain": "Up to 7,000 square feet of plant canopy.",
-      "annual_fee": "Up to $5,000 outdoors, $10,000 indoors or mixed light",
+      "annual_fee": "$5,000 outdoors, $10,000 indoors or mixed",
       "application_fee": "$500",
       "source_ids": [
         "me-mrs-28b-301",
+        "me-ccr-10",
         "me-mrs-28b-207"
       ]
     },
@@ -69,11 +74,13 @@
       "id": "tier-4",
       "name": "Tier 4 cultivation",
       "category": "cultivation",
-      "plain": "Up to 20,000 square feet of plant canopy, with approved canopy increases possible.",
-      "annual_fee": "Up to $15,000 outdoors, $30,000 indoors or mixed light, plus up to $5,000 or $10,000 for each approved canopy increase",
+      "plain": "Up to 20,000 square feet of plant canopy. OCP may approve increases of up to 7,000 square feet, no more than once every 2 years.",
+      "annual_fee": "$15,000 outdoors, $30,000 indoors or mixed, plus $5,000 or $10,000 for each approved canopy increase",
       "application_fee": "$500",
       "source_ids": [
         "me-mrs-28b-301",
+        "me-ccr-20",
+        "me-ccr-10",
         "me-mrs-28b-207"
       ]
     },
@@ -81,47 +88,55 @@
       "id": "nursery",
       "name": "Nursery cultivation facility",
       "category": "cultivation",
-      "plain": "Up to 1,000 square feet of canopy. Grows immature plants, seedlings and seeds, and may sell those and gardening supplies to consumers from a dedicated area or by delivery. No flower or trim sales.",
+      "plain": "Up to 1,000 square feet of canopy. Grows immature plants, seedlings and seeds, and may sell those and gardening supplies to adults from a set area or by delivery. No flower or trim sales, no curbside pickup.",
       "annual_fee": "$350",
       "application_fee": "$60",
       "source_ids": [
         "me-mrs-28b-301",
-        "me-mrs-28b-207",
-        "me-mrs-28b-501"
+        "me-mrs-28b-501",
+        "me-ccr-30-final",
+        "me-ccr-10",
+        "me-mrs-28b-207"
       ]
     },
     {
       "id": "products-manufacturing",
       "name": "Products manufacturing facility",
       "category": "manufacturing",
-      "plain": "Makes cannabis products, including concentrate by extraction.",
-      "annual_fee": "Up to $2,500",
+      "plain": "Makes cannabis products, including concentrate by extraction. May sell its products to adults by delivery.",
+      "annual_fee": "$2,500",
       "application_fee": "$250",
       "source_ids": [
-        "me-mrs-28b-207",
-        "me-mrs-28b-501"
+        "me-ccr-20",
+        "me-ccr-10",
+        "me-mrs-28b-207"
       ]
     },
     {
       "id": "cannabis-store",
       "name": "Cannabis store",
       "category": "retail",
-      "plain": "Sells to adults 21 and older in store, curbside or by delivery.",
-      "annual_fee": "Up to $2,500",
+      "plain": "Sells to adults 21 and older in store, at curbside, by delivery, or at an approved event.",
+      "annual_fee": "$2,500",
       "application_fee": "$250",
       "source_ids": [
-        "me-mrs-28b-207",
-        "me-mrs-28b-504"
+        "me-mrs-28b-504",
+        "me-ccr-20",
+        "me-ccr-10",
+        "me-mrs-28b-207"
       ]
     },
     {
       "id": "testing-facility",
       "name": "Testing facility",
       "category": "testing",
-      "plain": "Tests cannabis and products.",
-      "annual_fee": "Up to $1,000",
+      "plain": "Tests cannabis and products. Needs ISO/IEC 17025 accreditation and certification from the Maine CDC. Owners may not hold an interest in a grow, maker, store or medical business.",
+      "annual_fee": "$1,000",
       "application_fee": "$250",
       "source_ids": [
+        "me-ccr-5",
+        "me-mrs-28b-205",
+        "me-ccr-10",
         "me-mrs-28b-207"
       ]
     },
@@ -129,40 +144,80 @@
       "id": "sample-collector",
       "name": "Sample collector",
       "category": "testing",
-      "plain": "Collects samples for testing.",
-      "annual_fee": "Up to $250",
+      "plain": "Collects samples for required testing and drives them to the lab.",
+      "annual_fee": "$250",
       "application_fee": "$100",
       "source_ids": [
+        "me-ccr-20",
+        "me-ccr-10",
         "me-mrs-28b-207"
       ]
     },
     {
       "id": "medical-caregiver",
-      "name": "Medical registered caregiver (medical program)",
+      "name": "Registered caregiver (medical program)",
       "category": "cultivation",
-      "plain": "Grows for medical patients. Up to two cultivation areas: one for up to 60 immature plants (or 1,000 sq ft immature canopy) and one for up to 30 mature plants (or 500 sq ft mature canopy).",
-      "annual_fee": "$240 (6 mature plants) to $1,200 (30 mature plants); canopy caregiver $1,500",
+      "plain": "Grows and sells to medical patients. Up to 30 mature and 60 immature plants, or 500 square feet of mature canopy and 1,000 square feet of immature canopy, plus unlimited seedlings. May run one retail store for patients.",
+      "annual_fee": "$240 for each group of 6 mature plants, up to $1,200 for 30; canopy option $1,500",
       "application_fee": null,
       "source_ids": [
+        "me-ocp-faq",
+        "me-mrs-22-2423a",
+        "me-mrs-22-2425a"
+      ]
+    },
+    {
+      "id": "medical-caregiver-outdoor",
+      "name": "Registered caregiver, outdoor only (medical program)",
+      "category": "cultivation",
+      "plain": "New since July 29, 2026. All mature plants grow in an area that mainly uses sunlight, March through December. Up to 150 mature and 300 immature plants, or 2,500 square feet of mature canopy and 5,000 square feet of immature canopy.",
+      "annual_fee": "$240 for each group of 30 mature plants, up to $1,200 for 150; canopy option $1,500",
+      "application_fee": null,
+      "source_ids": [
+        "me-ocp-outdoor-2026-07",
+        "me-mrs-22-2423a",
+        "me-mrs-22-2425a"
+      ]
+    },
+    {
+      "id": "medical-dispensary",
+      "name": "Registered dispensary (medical program)",
+      "category": "retail",
+      "plain": "Grows for and sells to medical patients. One cultivation area, with no plant limit in the law.",
+      "annual_fee": "$5,000 to $12,000 a year (range set in the law)",
+      "application_fee": null,
+      "source_ids": [
+        "me-mrs-22-2428",
+        "me-mrs-22-2425a",
         "me-ocp-faq"
+      ]
+    },
+    {
+      "id": "medical-manufacturing",
+      "name": "Registered manufacturing facility (medical program)",
+      "category": "manufacturing",
+      "plain": "Makes medical cannabis products and concentrate. There are two tiers, plus a separate registration for extraction with inherently hazardous substances.",
+      "annual_fee": "Tier 1: $50 to $150. Tier 2: $150 to $250. Hazardous extraction: $250 to $350 (ranges set in the law)",
+      "application_fee": null,
+      "source_ids": [
+        "me-mrs-22-2425a"
       ]
     }
   ],
   "topics": [
     {
       "id": "licensing",
-      "title": "Cultivation tiers and fees",
+      "title": "Licenses, tiers and fees",
       "applies_to": [
-        "cultivation",
         "all"
       ],
-      "plain": "Growers pick a tier by plant count or canopy. Fees are set in statute as maximums, with lower fees for outdoor grows. A cultivation license does not allow retail sales from the farm, except deliveries by Tier 1, Tier 2 and nurseries.",
+      "plain": "Growers pick a tier by plant count or canopy. Every adult-use license lasts one year and starts with a conditional license, then local approval, then an active license. Medical caregivers and dispensaries register under a separate law.",
       "qa": [
         {
           "q": "Is there a small-grower license?",
           "a": "yes",
-          "detail": "Tier 1: 30 mature plants (unlimited immature plants and seedlings) or 500 square feet of canopy. You pick one option in your cultivation plan. Application fee $100.",
-          "citation": "28-B M.R.S. §§ 301, 207",
+          "detail": "Tier 1: 30 mature plants with unlimited immature plants and seedlings, or 500 square feet of canopy. You pick one option. The application fee is $100.",
+          "citation": "28-B M.R.S. §§ 301, 207(1)(A)",
           "source_ids": [
             "me-mrs-28b-301",
             "me-mrs-28b-207"
@@ -171,58 +226,142 @@
         {
           "q": "Is outdoor cheaper than indoor?",
           "a": "yes",
-          "detail": "Tier 1 plant-count fees are up to $9 per mature plant outdoors versus $17 indoors; Tier 2 is up to $1,500 outdoors versus $3,000 indoors.",
-          "citation": "28-B M.R.S. § 207(1)",
+          "detail": "Tier 1 costs $9 per mature plant outdoors and $17 indoors. Tier 2 costs $1,500 outdoors and $3,000 indoors.",
+          "citation": "28-B M.R.S. § 207(1); 18-691 C.M.R. ch. 10, § 2(6)",
           "source_ids": [
+            "me-ccr-10",
             "me-mrs-28b-207"
           ]
         },
         {
-          "q": "Can a grower sell to anyone without a store license?",
-          "a": "no",
-          "detail": "Cultivation facilities sell to manufacturers, stores and other cultivation facilities. Consumer sales need a store license, except Tier 1, Tier 2 and nursery deliveries. Free giveaways to consumers are prohibited.",
-          "citation": "28-B M.R.S. § 501(1), (2), (11)",
+          "q": "Does growing in a greenhouse count as outdoor?",
+          "a": "depends",
+          "detail": "Since July 29, 2026, outdoor means mature plants grow between March and December in an area that mainly uses sunlight. Anything else is indoor. You can switch to outdoor when you renew.",
+          "citation": "28-B M.R.S. § 102-A(32-A), (41-A); OCP guidance, July 27, 2026",
           "source_ids": [
-            "me-mrs-28b-501"
+            "me-mrs-28b-102a",
+            "me-ocp-outdoor-2026-07"
+          ]
+        },
+        {
+          "q": "Can I start growing or selling with a conditional license?",
+          "a": "no",
+          "detail": "A conditional license lasts one year and cannot be renewed. You need the active license before you grow, make, test or sell.",
+          "citation": "28-B M.R.S. § 205(3)",
+          "source_ids": [
+            "me-mrs-28b-205"
+          ]
+        },
+        {
+          "q": "Do I need a written facility plan to get an active license?",
+          "a": "yes",
+          "detail": "It covers layout, limited access areas, the visitor log, security, hours, and the details for your license type. OCP approves it, and it becomes your plan of record.",
+          "citation": "18-691 C.M.R. ch. 20, § 8(4); ch. 30, § 1(4)",
+          "source_ids": [
+            "me-ccr-20",
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Is there a limit on how many grows one person can own?",
+          "a": "yes",
+          "detail": "No more than 3 cultivation licenses, or 30,000 square feet of combined canopy. Approved Tier 4 increases do not count against the canopy limit.",
+          "citation": "28-B M.R.S. § 205(2)(A)",
+          "source_ids": [
+            "me-mrs-28b-205"
+          ]
+        },
+        {
+          "q": "Can a lab owner also own a grow or a store?",
+          "a": "no",
+          "detail": "People with an interest in a grow, maker, store or dispensary cannot hold a testing or sample collector license. Caregivers cannot either.",
+          "citation": "28-B M.R.S. § 205(2)(B)",
+          "source_ids": [
+            "me-mrs-28b-205"
+          ]
+        },
+        {
+          "q": "Do I pay extra if I renew late?",
+          "a": "depends",
+          "detail": "OCP may charge $2,500 more if your complete renewal comes in less than 30 days before the license expires. It cannot accept a renewal after that date.",
+          "citation": "18-691 C.M.R. ch. 10, § 2(9)",
+          "source_ids": [
+            "me-ccr-10"
           ]
         },
         {
           "q": "Can I share space with my medical caregiver grow?",
           "a": "depends",
-          "detail": "Yes if at least one owner is a registered caregiver or dispensary owner, with a permanent wall or fence between adult-use and medical areas and every plant tagged as one or the other.",
-          "citation": "28-B M.R.S. § 501(5)",
+          "detail": "Yes, if you are also a registered caregiver or dispensary and OCP approves a plan for both. You need a permanent wall or fence between the two, separate records and storage, and a written procedure so equipment is never used for both at once.",
+          "citation": "28-B M.R.S. § 501(5); 18-691 C.M.R. ch. 30, § 1(5)(F)",
           "source_ids": [
-            "me-mrs-28b-501"
+            "me-mrs-28b-501",
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Can a registered caregiver grow more plants outdoors?",
+          "a": "yes",
+          "detail": "Outdoor-only caregivers may grow 150 mature and 300 immature plants, or 2,500 and 5,000 square feet of canopy, from March through December. The older limit is 30 mature and 60 immature plants.",
+          "citation": "22 M.R.S. § 2423-A(2)(B), (B-1); OCP guidance, July 27, 2026",
+          "source_ids": [
+            "me-mrs-22-2423a",
+            "me-ocp-outdoor-2026-07"
           ]
         }
       ],
       "source_ids": [
         "me-mrs-28b-301",
         "me-mrs-28b-207",
-        "me-mrs-28b-501"
+        "me-ccr-10",
+        "me-mrs-28b-102a",
+        "me-ocp-outdoor-2026-07",
+        "me-mrs-28b-205",
+        "me-ccr-20",
+        "me-ccr-30-final",
+        "me-mrs-28b-501",
+        "me-mrs-22-2423a"
       ]
     },
     {
       "id": "local-approval",
-      "title": "Town opt-in",
+      "title": "Town approval",
       "applies_to": [
         "all"
       ],
-      "plain": "A town must opt in to at least one type of adult-use establishment before it can open there. The state reimburses up to $20,000 of a town's opt-in costs, once per town.",
+      "plain": "A town must vote to allow a type of adult-use business before one can open there. Medical caregivers may grow in any town, but a new caregiver store needs a town vote.",
       "qa": [
         {
-          "q": "Can I open in a town that hasn't opted in?",
+          "q": "Can I open in a town that has not opted in?",
           "a": "no",
-          "detail": "Towns opt in by establishment type: cultivation, manufacturing, testing or stores.",
-          "citation": "Office of Cannabis Policy FAQ",
+          "detail": "The town must vote to allow your type of business: cultivation, manufacturing, testing or stores. You also need every local permit.",
+          "citation": "28-B M.R.S. § 402(1), (3)",
           "source_ids": [
-            "me-ocp-faq"
+            "me-mrs-28b-402"
+          ]
+        },
+        {
+          "q": "How close to a school can I be?",
+          "a": "depends",
+          "detail": "At least 1,000 feet from the school property line. A town may shorten that to no less than 500 feet.",
+          "citation": "28-B M.R.S. § 402(2)(A)",
+          "source_ids": [
+            "me-mrs-28b-402"
+          ]
+        },
+        {
+          "q": "Does the town have to answer me by a deadline?",
+          "a": "yes",
+          "detail": "It has 90 days, or 180 if it tells you in writing before the 90 days end. If it does not act in time, the request is denied, and you can appeal to Superior Court.",
+          "citation": "28-B M.R.S. § 402(4), (5)",
+          "source_ids": [
+            "me-mrs-28b-402"
           ]
         },
         {
           "q": "Does the state help towns pay to opt in?",
           "a": "yes",
-          "detail": "Up to $20,000 of qualifying costs such as legal fees and staff time, applied for within three years of the ordinance, once per town.",
+          "detail": "Up to $20,000 of qualifying costs, applied for within three years of the ordinance, once per town.",
           "citation": "Office of Cannabis Policy FAQ",
           "source_ids": [
             "me-ocp-faq"
@@ -231,17 +370,27 @@
         {
           "q": "Can a town stop deliveries to homes?",
           "a": "no",
-          "detail": "Municipalities may not prohibit authorized deliveries, and deliveries go to private residences whether or not the town opted in.",
-          "citation": "28-B M.R.S. § 504(9); OCP FAQ",
+          "detail": "Towns may not ban authorized deliveries. They can mark public property as a safe zone, and deliveries cannot go there.",
+          "citation": "28-B M.R.S. § 504(9)",
           "source_ids": [
-            "me-mrs-28b-504",
-            "me-ocp-faq"
+            "me-mrs-28b-504"
+          ]
+        },
+        {
+          "q": "Can a town ban registered caregivers?",
+          "a": "no",
+          "detail": "A town cannot ban them or cap their number. New caregiver stores, dispensaries and medical makers need a town vote first.",
+          "citation": "22 M.R.S. § 2429-D",
+          "source_ids": [
+            "me-mrs-22-2429d"
           ]
         }
       ],
       "source_ids": [
+        "me-mrs-28b-402",
         "me-ocp-faq",
-        "me-mrs-28b-504"
+        "me-mrs-28b-504",
+        "me-mrs-22-2429d"
       ]
     },
     {
@@ -253,71 +402,671 @@
         "retail",
         "testing"
       ],
-      "plain": "Adult-use cannabis is tracked from immature plant to sale, transfer or destruction, including returns. OCP uses Metrc.",
+      "plain": "Adult-use cannabis is tracked in Metrc from immature plant to sale or destruction. Everything is reconciled by 11:59 p.m. the same day. Medical caregivers and dispensaries keep transfer records and trip tickets instead.",
       "qa": [
         {
-          "q": "Do I have to track every plant?",
-          "a": "yes",
-          "detail": "Adult-use cannabis is tracked from immature plant to delivery, transfer or destruction under § 105. Shared medical and adult-use grows tag each plant as one or the other.",
-          "citation": "28-B M.R.S. § 501(5), (10)",
+          "q": "Do I have to tag every plant?",
+          "a": "no",
+          "detail": "Plants of the same strain and stage in the same area can be tracked as a group with one tag. Shared medical and adult-use grows still mark every plant as one or the other.",
+          "citation": "28-B M.R.S. §§ 105, 501(5)(D)",
           "source_ids": [
+            "me-mrs-28b-105",
             "me-mrs-28b-501"
           ]
         },
         {
-          "q": "What system does Maine use?",
+          "q": "Does each worker need their own Metrc login?",
           "a": "yes",
-          "detail": "OCP's seed-to-sale software is Metrc.",
-          "citation": "Office of Cannabis Policy FAQ",
+          "detail": "Train and authorize each user first. People log activity only under their own account. Cancel the account when someone leaves.",
+          "citation": "18-691 C.M.R. ch. 30, § 2(1)(D)(3)",
           "source_ids": [
-            "me-ocp-faq"
+            "me-ccr-30-2"
+          ]
+        },
+        {
+          "q": "Do I need a system administrator?",
+          "a": "yes",
+          "detail": "Name one person with an individual identification card (IIC). They must finish the required training, and OCP may require more later.",
+          "citation": "18-691 C.M.R. ch. 30, § 2(1)(C)",
+          "source_ids": [
+            "me-ccr-30-2"
+          ]
+        },
+        {
+          "q": "Is there a daily deadline?",
+          "a": "yes",
+          "detail": "Reconcile stock on site, stock in transit and all sales by 11:59 p.m. the same day.",
+          "citation": "18-691 C.M.R. ch. 30, § 2(1)(D)(1)",
+          "source_ids": [
+            "me-ccr-30-2"
+          ]
+        },
+        {
+          "q": "Can I ship while Metrc is down?",
+          "a": "no",
+          "detail": "Tell OCP at once and keep detailed records. No shipping until access is back and the activity is entered, unless OCP allows it in writing.",
+          "citation": "18-691 C.M.R. ch. 30, § 2(1)(F)",
+          "source_ids": [
+            "me-ccr-30-2"
+          ]
+        },
+        {
+          "q": "Did the Metrc fee go up?",
+          "a": "yes",
+          "detail": "The monthly user fee rose by $5 on December 3, 2026. You pay all Metrc costs yourself.",
+          "citation": "OCP update, October 22, 2026; 18-691 C.M.R. ch. 30, § 2(1)(C)(6)",
+          "source_ids": [
+            "me-ocp-metrc-2026-10",
+            "me-ccr-30-2"
           ]
         },
         {
           "q": "Do returns need to be tracked?",
           "a": "yes",
-          "detail": "Returns from stores to cultivation or manufacturing facilities are tracked.",
-          "citation": "28-B M.R.S. §§ 501(10), 504(11)",
+          "detail": "Record returns from customers and from other licensees.",
+          "citation": "18-691 C.M.R. ch. 30, § 2(1)(B)(9); 28-B M.R.S. § 504(11)",
           "source_ids": [
-            "me-mrs-28b-501",
-            "me-mrs-28b-504"
-          ]
-        }
-      ],
-      "source_ids": [
-        "me-mrs-28b-501",
-        "me-ocp-faq"
-      ]
-    },
-    {
-      "id": "inventory-records",
-      "title": "Store records",
-      "applies_to": [
-        "retail"
-      ],
-      "plain": "Stores track cannabis from receipt through sale, transfer, return or disposal, and keep written delivery consents from hotels and businesses.",
-      "qa": [
-        {
-          "q": "Must a store track product after it arrives?",
-          "a": "yes",
-          "detail": "From receipt through sale, transfer, return or disposal.",
-          "citation": "28-B M.R.S. § 504(8)",
-          "source_ids": [
+            "me-ccr-30-2",
             "me-mrs-28b-504"
           ]
         },
         {
-          "q": "Do I keep delivery consent forms?",
-          "a": "yes",
-          "detail": "Written consent for deliveries to hotels and businesses is kept and available for inspection.",
-          "citation": "28-B M.R.S. § 504(9)(C)",
+          "q": "Do medical caregivers have to use Metrc?",
+          "a": "no",
+          "detail": "A bill to require testing and tracking of medical cannabis, LD 1847, died on April 29, 2026. Caregivers still keep records of every transfer.",
+          "citation": "LD 1847 (132nd Legislature); 22 M.R.S. § 2430-J(1)",
           "source_ids": [
+            "me-ld-1847",
+            "me-mrs-22-2430j"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-mrs-28b-105",
+        "me-mrs-28b-501",
+        "me-ccr-30-2",
+        "me-ocp-metrc-2026-10",
+        "me-mrs-28b-504",
+        "me-ld-1847",
+        "me-mrs-22-2430j"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Adult-use licensees need an OCP-approved written security plan, a monitored alarm, and cameras with 45 days of video. Medical caregivers need locked, enclosed grow areas.",
+      "qa": [
+        {
+          "q": "Do I need an approved security plan before I open?",
+          "a": "yes",
+          "detail": "You may not grow, make, test, sell, store or move cannabis until OCP approves it.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(2)(D)(1)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "How long do I keep camera video?",
+          "a": "yes",
+          "detail": "At least 45 days. Give OCP copies on request.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(2)(A)(4)(c)-(d)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Can cameras run on motion only?",
+          "a": "yes",
+          "detail": "Yes, if they record at 15 frames per second or more and save the 120 seconds before and after the motion. The picture must be at least 720p.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(2)(A)(4)(b)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Does the alarm have to be monitored?",
+          "a": "yes",
+          "detail": "A licensed security company must watch it and be able to reach you and the police.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(2)(A)(3)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Do outdoor grows need a fence?",
+          "a": "yes",
+          "detail": "Adult use: security-grade fencing at least 6 feet high that blocks the view. Outdoor-only medical caregivers need a chain link or stockade fence at least 6 feet tall. Livestock, snow and welded wire fencing do not count.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(2)(B)(1); OCP guidance, August 27, 2026",
+          "source_ids": [
+            "me-ccr-30-final",
+            "me-ocp-outdoor-2026-08"
+          ]
+        },
+        {
+          "q": "Can I move a camera without asking?",
+          "a": "no",
+          "detail": "Moving, adding or removing a camera or sensor needs approval first. In an emergency, make the change and report it within 24 hours.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(2)(D)(2)-(3)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Can I use facial recognition cameras?",
+          "a": "no",
+          "detail": "The rule bans facial surveillance software.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(2)(A)(4)(b)(vii)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-ccr-30-final",
+        "me-ocp-outdoor-2026-08"
+      ]
+    },
+    {
+      "id": "inventory-records",
+      "title": "Inventory and records",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Adult-use licensees keep business records for the current tax year and the 6 before it. Medical registrants keep theirs 4 years.",
+      "qa": [
+        {
+          "q": "How long do adult-use licensees keep business records?",
+          "a": "yes",
+          "detail": "The current tax year plus the 6 tax years before it. Electronic copies are fine if you can print them.",
+          "citation": "28-B M.R.S. § 511(1); 18-691 C.M.R. ch. 30, § 2(4)(A)",
+          "source_ids": [
+            "me-mrs-28b-511",
+            "me-ccr-30-2"
+          ]
+        },
+        {
+          "q": "How long do medical caregivers keep records?",
+          "a": "yes",
+          "detail": "4 years. Record every transfer of plants and harvested cannabis, and show the records when OCP asks.",
+          "citation": "22 M.R.S. § 2430-J(1)",
+          "source_ids": [
+            "me-mrs-22-2430j"
+          ]
+        },
+        {
+          "q": "Do my scales have to be certified?",
+          "a": "yes",
+          "detail": "Scales used for Metrc weights must be certified under state weights and measures law. Inspectors check caregivers for this too.",
+          "citation": "18-691 C.M.R. ch. 30, § 2(1)(D)(2); OCP caregiver inspection criteria",
+          "source_ids": [
+            "me-ccr-30-2",
+            "me-ocp-caregiver-inspection"
+          ]
+        },
+        {
+          "q": "Do I get notice before a records audit?",
+          "a": "yes",
+          "detail": "At least 24 hours, during business hours, and no more than twice in 6 months. OCP can look at Metrc data at any time.",
+          "citation": "28-B M.R.S. § 511(1)",
+          "source_ids": [
+            "me-mrs-28b-511"
+          ]
+        },
+        {
+          "q": "Do I keep delivery permission forms?",
+          "a": "yes",
+          "detail": "Keep the written permission for each hotel or business delivery, on the OCP form, and hand it over on request.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(8)(F)(8); 28-B M.R.S. § 504(9)(C)",
+          "source_ids": [
+            "me-ccr-30-final",
             "me-mrs-28b-504"
           ]
         }
       ],
       "source_ids": [
+        "me-mrs-28b-511",
+        "me-ccr-30-2",
+        "me-mrs-22-2430j",
+        "me-ocp-caregiver-inspection",
+        "me-ccr-30-final",
         "me-mrs-28b-504"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Product testing",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "New testing rules took effect December 7, 2026. Every adult-use batch passes a certified lab before sale. Edibles made from concentrate that already passed need only potency, homogeneity and cannabinoid tests.",
+      "qa": [
+        {
+          "q": "Can I sell a batch before results come back?",
+          "a": "no",
+          "detail": "Nothing moves to sale until it passes. Store the batch sealed and marked \"PRODUCT NOT TESTED.\"",
+          "citation": "18-691 C.M.R. ch. 40, § 2; ch. 30, § 5(8)(A)",
+          "source_ids": [
+            "me-ccr-40",
+            "me-ccr-30-5"
+          ]
+        },
+        {
+          "q": "Do edibles need contaminant tests again?",
+          "a": "no",
+          "detail": "Not if the concentrate in them passed all required tests. They still need potency, homogeneity and cannabinoid tests.",
+          "citation": "18-691 C.M.R. ch. 40, § 2(2)(A); OCP guidance, April 28, 2026",
+          "source_ids": [
+            "me-ccr-40",
+            "me-ocp-edibles-2026-04"
+          ]
+        },
+        {
+          "q": "Can I collect my own samples?",
+          "a": "yes",
+          "detail": "First send OCP the required paperwork. Then follow the state sampling procedure and the Best Practices Guide every time.",
+          "citation": "18-691 C.M.R. ch. 40, § 1(1)(C); ch. 5, § 5(1)(C)",
+          "source_ids": [
+            "me-ccr-40",
+            "me-ccr-5"
+          ]
+        },
+        {
+          "q": "Is there a maximum batch size?",
+          "a": "yes",
+          "detail": "10 kilograms of flower or trim, 5 kilograms of concentrate, or 10,000 product units. Split anything larger.",
+          "citation": "18-691 C.M.R. ch. 5, § 5(5)(A)(2)",
+          "source_ids": [
+            "me-ccr-5"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that failed for pesticides or metals?",
+          "a": "no",
+          "detail": "You may retest it, but not remediate it. Other failures may be remediated and tested again.",
+          "citation": "18-691 C.M.R. ch. 40, § 2(4)",
+          "source_ids": [
+            "me-ccr-40"
+          ]
+        },
+        {
+          "q": "Is there a deadline after a failed test?",
+          "a": "yes",
+          "detail": "Retest, remediate or destroy the batch within 30 days of the lab notice. After that OCP may order it destroyed.",
+          "citation": "18-691 C.M.R. ch. 40, § 2(4)(E), § 2(6)",
+          "source_ids": [
+            "me-ccr-40"
+          ]
+        },
+        {
+          "q": "Can I retest just to get a higher THC number?",
+          "a": "no",
+          "detail": "One potency retest is allowed, but then you must use the retest number instead of the first one. A batch that passed contaminant tests cannot be retested for a better result.",
+          "citation": "18-691 C.M.R. ch. 40, § 2(4)-(5)",
+          "source_ids": [
+            "me-ccr-40"
+          ]
+        },
+        {
+          "q": "Does medical cannabis have to be tested?",
+          "a": "depends",
+          "detail": "No general rule requires it. If your label lists potency, cannabinoids or contaminants, a lab must verify the numbers for that batch.",
+          "citation": "22 M.R.S. § 2429-A(3); OCP guidance, December 23, 2024",
+          "source_ids": [
+            "me-mrs-22-2429a",
+            "me-ocp-potency-labels"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-ccr-40",
+        "me-ccr-30-5",
+        "me-ocp-edibles-2026-04",
+        "me-ccr-5",
+        "me-mrs-22-2429a",
+        "me-ocp-potency-labels"
+      ]
+    },
+    {
+      "id": "packaging-labeling",
+      "title": "Packaging and labels",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Products leave the store in child-resistant, tamper-evident packaging. Labels carry the license number, tracking ID, test statement, cannabinoid content, universal symbol and warnings.",
+      "qa": [
+        {
+          "q": "Is there a THC limit for edibles?",
+          "a": "yes",
+          "detail": "10 mg per serving and 200 mg per package.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(7)(B)(5)-(6), § 5(4)",
+          "source_ids": [
+            "me-ccr-30-final",
+            "me-ccr-30-5"
+          ]
+        },
+        {
+          "q": "Can the store use a child-resistant exit bag?",
+          "a": "yes",
+          "detail": "Exit packaging can meet the rule for flower, pre-rolls and vapes. Edibles need a container that is child-resistant itself. Keep the certificate for your exit bags.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(8)(K), § 5(3)(A), § 5(4)(A)",
+          "source_ids": [
+            "me-ccr-30-final",
+            "me-ccr-30-5"
+          ]
+        },
+        {
+          "q": "Can I put fruit or a cartoon on the label?",
+          "a": "no",
+          "detail": "No people, animals, fruit or cartoon characters, and not the word \"candy.\"",
+          "citation": "18-691 C.M.R. ch. 30, § 5(1)(C)",
+          "source_ids": [
+            "me-ccr-30-5"
+          ]
+        },
+        {
+          "q": "Must I say if flower was irradiated or ozone treated?",
+          "a": "yes",
+          "detail": "The label says \"Contents have been treated with\" and names the method, in at least 6-point type.",
+          "citation": "18-691 C.M.R. ch. 30, § 5(3)(B)(3)",
+          "source_ids": [
+            "me-ccr-30-5"
+          ]
+        },
+        {
+          "q": "Can I ask OCP to check my label first?",
+          "a": "yes",
+          "detail": "Review is voluntary. OCP answers within 30 days. Print the approval number on the label and keep the record.",
+          "citation": "18-691 C.M.R. ch. 30, § 5(1)(D)-(F)",
+          "source_ids": [
+            "me-ccr-30-5"
+          ]
+        },
+        {
+          "q": "Do medical products need child-resistant packaging?",
+          "a": "yes",
+          "detail": "At retail sale: child-resistant, tamper-evident and opaque, with a mark that it contains harvested cannabis. No people, animals or fruit on the label.",
+          "citation": "22 M.R.S. § 2429-A(1)-(2)",
+          "source_ids": [
+            "me-mrs-22-2429a"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-ccr-30-final",
+        "me-ccr-30-5",
+        "me-mrs-22-2429a"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Signs and advertising",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Ads cannot target minors, show use, or make health claims. Every ad carries the 21+ statement and your license number. Signs stay 1,000 feet from schools unless the town set another distance.",
+      "qa": [
+        {
+          "q": "Do ads need a set statement?",
+          "a": "yes",
+          "detail": "\"For use only by adults twenty-one years of age and older,\" plus your license number.",
+          "citation": "18-691 C.M.R. ch. 30, § 3(3)",
+          "source_ids": [
+            "me-ccr-30-3"
+          ]
+        },
+        {
+          "q": "Can I put a sign near a school?",
+          "a": "depends",
+          "detail": "Not within 1,000 feet of the school property line. A town may set another distance, but never under 500 feet.",
+          "citation": "28-B M.R.S. § 702(1)(C); 18-691 C.M.R. ch. 30, § 3(1)(C)(4)",
+          "source_ids": [
+            "me-mrs-28b-702",
+            "me-ccr-30-3"
+          ]
+        },
+        {
+          "q": "Can I say cannabis helps with pain or sleep?",
+          "a": "no",
+          "detail": "No health, physical benefit or curative claims, on ads or labels.",
+          "citation": "18-691 C.M.R. ch. 30, § 3(1)(B)(10)-(11)",
+          "source_ids": [
+            "me-ccr-30-3"
+          ]
+        },
+        {
+          "q": "Can I hand out flyers on the street?",
+          "a": "no",
+          "detail": "No handbills in public areas or on public property.",
+          "citation": "18-691 C.M.R. ch. 30, § 3(1)(C)(2)",
+          "source_ids": [
+            "me-ccr-30-3"
+          ]
+        },
+        {
+          "q": "Can I text or push ads to phones?",
+          "a": "depends",
+          "detail": "Location-based phone ads are banned unless a person 21 or older installed your app and can opt out easily and for good.",
+          "citation": "18-691 C.M.R. ch. 30, § 3(1)(C)(5)",
+          "source_ids": [
+            "me-ccr-30-3"
+          ]
+        },
+        {
+          "q": "Does OCP check caregiver ads?",
+          "a": "yes",
+          "detail": "Inspectors look at social media and signs for appeal to people under 21, health claims, school distance, and mixing medical and adult-use ads.",
+          "citation": "OCP caregiver inspection criteria (February 2023)",
+          "source_ids": [
+            "me-ocp-caregiver-inspection"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-ccr-30-3",
+        "me-mrs-28b-702",
+        "me-ocp-caregiver-inspection"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Waste",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Cannabis waste is made unusable before it leaves the premises. Every destruction is entered in Metrc with the reason.",
+      "qa": [
+        {
+          "q": "Can I put cannabis waste in the trash?",
+          "a": "no",
+          "detail": "Grind it and mix it so at least 50% of the volume is something else, like food or yard waste. Any other method must be approved in your facility plan first.",
+          "citation": "18-691 C.M.R. ch. 30, § 4(2)(B)",
+          "source_ids": [
+            "me-ccr-30-4"
+          ]
+        },
+        {
+          "q": "Do stalks and root balls count as cannabis waste?",
+          "a": "no",
+          "detail": "Stalks, root balls, soil and trimmed leaves go out as normal waste if they have no flower and no leaves with visible trichomes.",
+          "citation": "18-691 C.M.R. ch. 30, § 4(3)",
+          "source_ids": [
+            "me-ccr-30-4"
+          ]
+        },
+        {
+          "q": "Do I need a camera on the waste area?",
+          "a": "yes",
+          "detail": "Cameras cover where waste is stored and destroyed.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(2)(A)(4)(a)(iv)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Can I resell what a customer brings back?",
+          "a": "no",
+          "detail": "Customer returns are destroyed. A sealed delivery package that never reached the customer is not a return.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(3)(B)(7)(a), § 2(2)(F)(3)",
+          "source_ids": [
+            "me-ccr-30-final",
+            "me-ccr-30-2"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-ccr-30-4",
+        "me-ccr-30-final",
+        "me-ccr-30-2"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Growing, pesticides and water",
+      "applies_to": [
+        "cultivation"
+      ],
+      "plain": "You need a pesticide applicator license to apply pesticides. Outdoor grows keep 20 feet from another licensed outdoor grow.",
+      "qa": [
+        {
+          "q": "Do I need a license to spray?",
+          "a": "yes",
+          "detail": "Only a person licensed with the Board of Pesticides Control may apply pesticides, and only products allowed on cannabis.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(5)(B)(2)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Do medical caregivers need one too?",
+          "a": "yes",
+          "detail": "The caregiver or an assistant must be certified. Assistants who touch treated plants need the federal safety training.",
+          "citation": "22 M.R.S. § 2423-A(2)(J)",
+          "source_ids": [
+            "me-mrs-22-2423a"
+          ]
+        },
+        {
+          "q": "Do I list pesticides in my plan?",
+          "a": "yes",
+          "detail": "The facility plan lists every pesticide, fungicide, insecticide and fertilizer, and any other plants used for pest control.",
+          "citation": "18-691 C.M.R. ch. 20, § 8(4)(J)(7)-(8)",
+          "source_ids": [
+            "me-ccr-20"
+          ]
+        },
+        {
+          "q": "Can two licensees share a fence outdoors?",
+          "a": "no",
+          "detail": "No shared wall or fence. The outer edges must be at least 20 feet apart.",
+          "citation": "28-B M.R.S. § 501(7)",
+          "source_ids": [
+            "me-mrs-28b-501"
+          ]
+        },
+        {
+          "q": "Are there rules for wastewater?",
+          "a": "yes",
+          "detail": "Follow state and local law for grow and manufacturing water. Report any hazardous spill to the State Police right away.",
+          "citation": "18-691 C.M.R. ch. 30, § 4(1), § 4(4)",
+          "source_ids": [
+            "me-ccr-30-4"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-ccr-30-final",
+        "me-mrs-22-2423a",
+        "me-ccr-20",
+        "me-mrs-28b-501",
+        "me-ccr-30-4"
+      ]
+    },
+    {
+      "id": "employees",
+      "title": "Employees and ID cards",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Anyone who handles adult-use cannabis or can use Metrc or the register needs a state individual identification card (IIC). Cards cost $50 and last two years.",
+      "qa": [
+        {
+          "q": "Does every worker need a state ID card?",
+          "a": "yes",
+          "detail": "Anyone who handles cannabis, uses the tracking or sales system, or runs the business. They must be 21 or older. The card costs $50 and lasts two years.",
+          "citation": "18-691 C.M.R. ch. 20, § 1(1)(A), § 1(2)(C), § 1(3)(C); ch. 10, § 2(3)",
+          "source_ids": [
+            "me-ccr-20",
+            "me-ccr-10"
+          ]
+        },
+        {
+          "q": "Do electricians and plumbers need a card?",
+          "a": "no",
+          "detail": "They sign the visitor log and wear a visitor badge. They must be 21 or older and not handle cannabis.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(1)(C)(7)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Can staff use cannabis at work?",
+          "a": "depends",
+          "detail": "Not in general. A medical patient may use their own medical cannabis. Staff may taste or apply products for quality checks or training, but not smoke, and not run machines or drive while impaired.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(3)(A)(3)(e)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Do delivery drivers need training?",
+          "a": "yes",
+          "detail": "They learn to check ID, confirm the buyer is 21 or older and placed the order, and stop the sale if they cannot.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(8)(F)(3)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Is there a yearly training rule for sample collectors?",
+          "a": "yes",
+          "detail": "8 hours at the start and 8 hours a year, when available. Each collector signs a copy of the sampling procedure.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(10)(A)(3), (D)(3)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Can a caregiver hire people under 21?",
+          "a": "depends",
+          "detail": "Assistants must be 21 or older. Family members may start at 18.",
+          "citation": "22 M.R.S. § 2423-A(2)(I), (I-1)",
+          "source_ids": [
+            "me-mrs-22-2423a"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-ccr-20",
+        "me-ccr-10",
+        "me-ccr-30-final",
+        "me-mrs-22-2423a"
       ]
     },
     {
@@ -325,131 +1074,195 @@
       "title": "Purchase limits and ID",
       "applies_to": [
         "retail",
-        "delivery"
+        "cultivation"
       ],
-      "plain": "One transaction can include up to 2.5 ounces of cannabis or combined products, with no more than 5 grams of concentrate, plus up to 12 seedlings or immature plants. Every buyer shows valid photo ID proving they are 21.",
+      "plain": "A store sells one adult up to 2.5 ounces a day, with no more than 10 grams of concentrate in that total. Every buyer shows government photo ID.",
       "qa": [
         {
-          "q": "What is the per-transaction limit?",
+          "q": "Is there a daily purchase limit?",
           "a": "yes",
-          "detail": "2.5 ounces combined, including no more than 5 grams of concentrate, and up to 12 seedlings or immature plants. No limit on seeds.",
-          "citation": "28-B M.R.S. § 504(2)(B); OCP FAQ",
+          "detail": "2.5 ounces of cannabis and concentrate combined per person per day, with no more than 10 grams of concentrate. Samples count. OCP’s FAQ page still says 5 grams, but the law and rule say 10.",
+          "citation": "28-B M.R.S. § 1501(1)(F); 18-691 C.M.R. ch. 30, § 1(8)(B)(1)",
           "source_ids": [
-            "me-ocp-faq",
-            "me-mrs-28b-504"
+            "me-mrs-28b-1501",
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Is there a plant limit at a nursery?",
+          "a": "yes",
+          "detail": "12 seedlings or immature plants per person per day.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(8)(B)(2)",
+          "source_ids": [
+            "me-ccr-30-final"
           ]
         },
         {
           "q": "Must I check ID before every sale?",
           "a": "yes",
-          "detail": "In store, curbside and on delivery, before the sale is completed.",
-          "citation": "28-B M.R.S. § 504(4)",
+          "detail": "Check it face to face, in store, at curbside and on delivery. Do not take payment before you confirm the buyer is 21 or older.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(8)(C)(1), (8), (9); 28-B M.R.S. § 504(4)",
           "source_ids": [
+            "me-ccr-30-final",
             "me-mrs-28b-504"
           ]
         },
         {
-          "q": "Can I give free samples?",
-          "a": "depends",
-          "detail": "Up to 2 samples per person per day (1/2 gram flower, 10 mg edible or one 1/2 gram vape cartridge), never to someone visibly intoxicated.",
-          "citation": "28-B M.R.S. § 504(12)",
+          "q": "Can I sell late at night?",
+          "a": "no",
+          "detail": "Sales run from 7 a.m. to 10 p.m., or shorter hours if the town says so.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(8)(A)(1), (C)(17)",
           "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Can a store give free samples?",
+          "a": "yes",
+          "detail": "Up to 2 samples per person per day: half a gram of flower, a 10 mg edible, or one half-gram vape cartridge. In the store only, never at curbside, delivery or events.",
+          "citation": "28-B M.R.S. § 504(12); 18-691 C.M.R. ch. 30, § 1(8)(L)",
+          "source_ids": [
+            "me-mrs-28b-504",
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Can a store sell medical and adult-use cannabis together?",
+          "a": "no",
+          "detail": "They cannot be sold in the same building.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(8)(C)(11); 28-B M.R.S. § 504(5)",
+          "source_ids": [
+            "me-ccr-30-final",
             "me-mrs-28b-504"
+          ]
+        },
+        {
+          "q": "Can a store run a sale?",
+          "a": "depends",
+          "detail": "Sale prices are fine, but not far below what you paid or the wholesale price. No discount for buying cannabis with another item.",
+          "citation": "28-B M.R.S. § 504(13); 18-691 C.M.R. ch. 30, § 1(8)(C)(15)-(16)",
+          "source_ids": [
+            "me-mrs-28b-504",
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Is there a limit on caregiver sales to a patient?",
+          "a": "yes",
+          "detail": "2.5 ounces of harvested cannabis per transaction. Visiting patients may get 2.5 ounces in any 15 days.",
+          "citation": "22 M.R.S. § 2423-A(2)(A-1)",
+          "source_ids": [
+            "me-mrs-22-2423a"
           ]
         }
       ],
       "source_ids": [
-        "me-ocp-faq",
-        "me-mrs-28b-504"
+        "me-mrs-28b-1501",
+        "me-ccr-30-final",
+        "me-mrs-28b-504",
+        "me-mrs-22-2423a"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Delivery",
+      "title": "Delivery and transport",
       "applies_to": [
-        "retail",
-        "delivery",
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Stores, cultivation facilities and manufacturers may run a limited delivery service. Deliveries go to the person who ordered, are paid face to face, and stop between 10 p.m. and 7 a.m.",
+      "plain": "Stores, Tier 1 and 2 growers, nurseries and makers may deliver to adults with their own staff. Every trip carries a Metrc manifest.",
       "qa": [
         {
           "q": "Can a small farm deliver to customers?",
           "a": "yes",
-          "detail": "Tier 1 and Tier 2 cultivation facilities and nurseries may sell to consumers by delivery under the store delivery rules.",
-          "citation": "28-B M.R.S. § 501(11)",
+          "detail": "Tier 1 and Tier 2 growers and nurseries may, under the store delivery rules. Nurseries deliver plants, seeds and supplies only.",
+          "citation": "28-B M.R.S. § 501(11); 18-691 C.M.R. ch. 30, § 1(9)",
           "source_ids": [
-            "me-mrs-28b-501"
+            "me-mrs-28b-501",
+            "me-ccr-30-final"
           ]
         },
         {
           "q": "Can customers pay online?",
           "a": "no",
-          "detail": "Payment must be made face to face.",
-          "citation": "Office of Cannabis Policy FAQ",
-          "source_ids": [
-            "me-ocp-faq"
-          ]
-        },
-        {
-          "q": "Can I deliver to a hotel or campground?",
-          "a": "depends",
-          "detail": "The statute allows delivery to hotels and businesses only with written consent from an authorized employee, kept for inspection. OCP guidance lists hotels, motels, inns, lodging houses, campgrounds and safe zones as places deliveries may not go.",
-          "citation": "28-B M.R.S. § 504(9); OCP FAQ",
+          "detail": "They can place an order online, but they pay in person after the ID check.",
+          "citation": "Office of Cannabis Policy FAQ; 18-691 C.M.R. ch. 30, § 1(8)(C)(7)-(8)",
           "source_ids": [
             "me-ocp-faq",
-            "me-mrs-28b-504"
+            "me-ccr-30-final"
           ]
         },
         {
-          "q": "Are there delivery hours?",
-          "a": "yes",
-          "detail": "No deliveries between 10 p.m. and 7 a.m., or tighter if the town limits sales hours.",
-          "citation": "Office of Cannabis Policy FAQ",
+          "q": "Can I hire a delivery app?",
+          "a": "no",
+          "detail": "Third-party delivery services are banned. Use your own staff with ID cards, in a motor vehicle.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(8)(C)(7), (F)(4)",
           "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Can I deliver to a hotel?",
+          "a": "depends",
+          "detail": "The law and rule allow it with written permission on the OCP form. OCP’s FAQ page still lists hotels as off limits, so confirm with OCP first.",
+          "citation": "28-B M.R.S. § 504(9)(C); 18-691 C.M.R. ch. 30, § 1(8)(F)(8)",
+          "source_ids": [
+            "me-mrs-28b-504",
+            "me-ccr-30-final",
             "me-ocp-faq"
+          ]
+        },
+        {
+          "q": "Can I put two stores on one manifest?",
+          "a": "no",
+          "detail": "One manifest for each stop, and no changes after you leave. A driver may carry several customer orders, each with its own manifest.",
+          "citation": "18-691 C.M.R. ch. 30, § 2(2)(A)(2)-(3), (D)(2)",
+          "source_ids": [
+            "me-ccr-30-2"
+          ]
+        },
+        {
+          "q": "Can a friend ride along?",
+          "a": "no",
+          "detail": "Only people with an ID card who are on the trip may ride. Keep product locked and out of sight.",
+          "citation": "18-691 C.M.R. ch. 30, § 2(2)(E)(4), (6), (12)",
+          "source_ids": [
+            "me-ccr-30-2"
+          ]
+        },
+        {
+          "q": "Do medical caregivers need paperwork to move cannabis?",
+          "a": "yes",
+          "detail": "Carry a trip ticket on the OCP form: three copies between registrants, two copies for a patient delivery. Keep them 4 years.",
+          "citation": "22 M.R.S. § 2430-J(2); OCP trip ticket instructions",
+          "source_ids": [
+            "me-mrs-22-2430j",
+            "me-ocp-trip-ticket"
+          ]
+        },
+        {
+          "q": "Can caregivers sell at a trade show?",
+          "a": "yes",
+          "detail": "Since July 29, 2026, they may sell to patients at medical cannabis trade shows and industry events. No use on site, and all label and record rules still apply.",
+          "citation": "22 M.R.S. § 2423-A(2)(O); P.L. 2025, ch. 512",
+          "source_ids": [
+            "me-mrs-22-2423a",
+            "me-ocp-laws-2026"
           ]
         }
       ],
       "source_ids": [
         "me-mrs-28b-501",
+        "me-ccr-30-final",
+        "me-ocp-faq",
         "me-mrs-28b-504",
-        "me-ocp-faq"
-      ]
-    },
-    {
-      "id": "employees",
-      "title": "Delivery staff training",
-      "applies_to": [
-        "retail",
-        "delivery",
-        "cultivation"
-      ],
-      "plain": "Delivery staff must be trained, under OCP rules, to verify age and avoid delivering to anyone under 21.",
-      "qa": [
-        {
-          "q": "Do delivery drivers need training?",
-          "a": "yes",
-          "detail": "Training on verifying age and preventing delivery to anyone under 21, as set by OCP rule.",
-          "citation": "28-B M.R.S. § 504(9)(A)",
-          "source_ids": [
-            "me-mrs-28b-504"
-          ]
-        },
-        {
-          "q": "What ID does the driver check?",
-          "a": "yes",
-          "detail": "Authentic, unexpired photo ID showing the recipient is 21 or older and is the person who ordered.",
-          "citation": "Office of Cannabis Policy FAQ",
-          "source_ids": [
-            "me-ocp-faq"
-          ]
-        }
-      ],
-      "source_ids": [
-        "me-mrs-28b-504",
-        "me-ocp-faq"
+        "me-ccr-30-2",
+        "me-mrs-22-2430j",
+        "me-ocp-trip-ticket",
+        "me-mrs-22-2423a",
+        "me-ocp-laws-2026"
       ]
     },
     {
@@ -457,128 +1270,369 @@
       "title": "Taxes",
       "applies_to": [
         "cultivation",
+        "manufacturing",
         "retail"
       ],
-      "plain": "Growers pay an excise tax by weight when they sell to other licensees. Stores collect a 14% sales tax on adult-use cannabis (10% before January 1, 2026).",
+      "plain": "On January 1, 2026 the grower excise tax dropped by about a third and the adult-use sales tax rose from 10% to 14%.",
       "qa": [
         {
-          "q": "What is the excise tax?",
+          "q": "Did the grower excise tax change in 2026?",
           "a": "yes",
-          "detail": "$335 per pound of flower, $94 per pound of trim, $1.50 per immature plant or seedling and 30 cents per seed, paid by the cultivation licensee on sales to other licensees.",
-          "citation": "36 M.R.S. § 4923",
+          "detail": "It is now $223 per pound of flower, $63 per pound of trim, $23 per mature plant, $1 per immature plant or seedling, and 20 cents per seed.",
+          "citation": "36 M.R.S. § 4923(1)-(4)",
+          "source_ids": [
+            "me-mrs-36-4923",
+            "me-mrs-gib-115"
+          ]
+        },
+        {
+          "q": "Do I pay excise tax when I sell to another grower?",
+          "a": "no",
+          "detail": "Sales and transfers to another cultivation facility are not taxed. A 2025 law says nursery sales still are.",
+          "citation": "36 M.R.S. § 4923(7)",
+          "source_ids": [
+            "me-mrs-36-4923",
+            "me-mrs-gib-115"
+          ]
+        },
+        {
+          "q": "Is flower taxed when I send it out to be treated?",
+          "a": "no",
+          "detail": "Not if the manufacturer returns it to you in the same form and weight within 30 days.",
+          "citation": "36 M.R.S. § 4923(8)",
           "source_ids": [
             "me-mrs-36-4923"
           ]
         },
         {
-          "q": "What is the sales tax on adult-use cannabis?",
+          "q": "Is the adult-use sales tax 14%?",
           "a": "yes",
-          "detail": "14% for sales on or after January 1, 2026; it was 10% before that.",
+          "detail": "14% since January 1, 2026. It was 10% before that.",
           "citation": "36 M.R.S. § 1811(1)(D)(5)",
           "source_ids": [
             "me-mrs-36-1811"
           ]
         },
         {
-          "q": "Do nurseries collect sales tax?",
-          "a": "yes",
-          "detail": "Nurseries collect and remit sales tax on consumer sales.",
-          "citation": "28-B M.R.S. § 501(3)(D), (9)",
+          "q": "Do medical sales pay the 14% rate?",
+          "a": "no",
+          "detail": "Sales to patients pay the regular 5.5% rate, and edibles pay the 8% prepared food rate. Caregivers who sell must register with Maine Revenue Services.",
+          "citation": "36 M.R.S. § 1811(1)(D); MRS Instructional Bulletin No. 60",
           "source_ids": [
-            "me-mrs-28b-501"
+            "me-mrs-36-1811",
+            "me-mrs-ib-60"
+          ]
+        },
+        {
+          "q": "Can I deduct business costs on my Maine income tax?",
+          "a": "yes",
+          "detail": "Maine lets you subtract what federal section 280E blocks. This covers caregivers and dispensaries since 2018 and adult-use licensees since 2023. This is the individual income tax rule.",
+          "citation": "36 M.R.S. § 5122(2)(PP)",
+          "source_ids": [
+            "me-mrs-36-5122"
           ]
         }
       ],
       "source_ids": [
         "me-mrs-36-4923",
-        "me-mrs-36-1811"
+        "me-mrs-gib-115",
+        "me-mrs-36-1811",
+        "me-mrs-ib-60",
+        "me-mrs-36-5122"
       ]
     },
     {
-      "id": "pesticides-environment",
-      "title": "Outdoor grows",
+      "id": "inspections-recalls",
+      "title": "Inspections, penalties and recalls",
       "applies_to": [
-        "cultivation"
-      ],
-      "plain": "Outdoor grows are allowed. Neighboring licensed outdoor grows cannot share a wall or fence, and their outer edges must be at least 20 feet apart.",
-      "qa": [
-        {
-          "q": "Can I grow outdoors?",
-          "a": "yes",
-          "detail": "Yes, and outdoor license fees are lower. OCP may set rules on outdoor security and screening from public view.",
-          "citation": "28-B M.R.S. §§ 207(1), 501(7)",
-          "source_ids": [
-            "me-mrs-28b-501",
-            "me-mrs-28b-207"
-          ]
-        },
-        {
-          "q": "Can two licensees share a fence outdoors?",
-          "a": "no",
-          "detail": "Outer boundaries must be at least 20 feet apart.",
-          "citation": "28-B M.R.S. § 501(7)",
-          "source_ids": [
-            "me-mrs-28b-501"
-          ]
-        }
-      ],
-      "source_ids": [
-        "me-mrs-28b-501"
-      ]
-    },
-    {
-      "id": "advertising",
-      "title": "Signs and advertising",
-      "applies_to": [
-        "retail",
         "all"
       ],
-      "plain": "Store signs, marketing and advertising must follow 28-B M.R.S. § 702 and OCP rules. Growers may give samples to stores and manufacturers for business use only.",
+      "plain": "OCP can inspect during your business hours. A first minor problem gets technical help, not a fine. OCP can order a recall and freeze product in Metrc.",
       "qa": [
         {
-          "q": "Do store ads follow a separate law?",
-          "a": "yes",
-          "detail": "Signs, marketing and advertising must follow § 702 and its rules.",
-          "citation": "28-B M.R.S. § 504(6)",
+          "q": "Can I turn an inspector away?",
+          "a": "no",
+          "detail": "Let them in during business hours, with an ID card holder to walk with them. Refusing can lead to a hold, fines or loss of the license.",
+          "citation": "18-691 C.M.R. ch. 30, § 6(1)(A)",
           "source_ids": [
-            "me-mrs-28b-504"
+            "me-ccr-30-6"
           ]
         },
         {
-          "q": "Can growers hand out samples to the public?",
+          "q": "Is a first mistake always a fine?",
           "a": "no",
-          "detail": "Samples go only to manufacturers or stores for business or marketing, and cannot be used on the premises.",
-          "citation": "28-B M.R.S. § 501(8)",
+          "detail": "A first minor violation gets technical assistance. If you do not fix it, OCP can act.",
+          "citation": "18-691 C.M.R. ch. 30, § 6(1)(G)",
           "source_ids": [
-            "me-mrs-28b-501"
+            "me-ccr-30-6"
+          ]
+        },
+        {
+          "q": "Is there a deadline to answer a violation notice?",
+          "a": "yes",
+          "detail": "If OCP asks for a plan of correction, send it within 5 business days of the notice. Medical registrants have 5 days.",
+          "citation": "18-691 C.M.R. ch. 30, § 6(1)(H); 22 M.R.S. § 2430-I(10)",
+          "source_ids": [
+            "me-ccr-30-6",
+            "me-mrs-22-2430i"
+          ]
+        },
+        {
+          "q": "Can adult-use fines reach $20,000?",
+          "a": "yes",
+          "detail": "Up to $20,000 for a major violation that affects public safety, $10,000 for other major violations, and $2,500 for minor ones.",
+          "citation": "18-691 C.M.R. ch. 30, § 6(2)",
+          "source_ids": [
+            "me-ccr-30-6"
+          ]
+        },
+        {
+          "q": "Are caregiver fines lower?",
+          "a": "yes",
+          "detail": "A caregiver without a store pays up to $200 for a minor violation, $600 for a major one and $1,500 if it affects public safety. Other registrants pay up to $1,000, $3,000 and $7,500.",
+          "citation": "22 M.R.S. § 2430-I(3)",
+          "source_ids": [
+            "me-mrs-22-2430i"
+          ]
+        },
+        {
+          "q": "Can OCP order a recall?",
+          "a": "yes",
+          "detail": "For unsafe pesticides, a failed test, contamination, bad labels or product from an unlicensed source. You may have to tell buyers and destroy the product.",
+          "citation": "18-691 C.M.R. ch. 30, § 6(10)",
+          "source_ids": [
+            "me-ccr-30-6"
           ]
         }
       ],
       "source_ids": [
-        "me-mrs-28b-504",
-        "me-mrs-28b-501"
+        "me-ccr-30-6",
+        "me-mrs-22-2430i"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Changing owners, moving or closing",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "A change of 5% or more needs approval first. So do most changes to your building, equipment and security.",
+      "qa": [
+        {
+          "q": "Do I need approval to bring in a new owner?",
+          "a": "yes",
+          "detail": "Yes, for any new or larger stake of 5% or more. Apply with a $250 fee, and new principals get a background check. Wait for approval.",
+          "citation": "18-691 C.M.R. ch. 20, § 12(1); ch. 10, § 2(8)",
+          "source_ids": [
+            "me-ccr-20-12",
+            "me-ccr-10"
+          ]
+        },
+        {
+          "q": "Do I report when an owner or investor leaves?",
+          "a": "yes",
+          "detail": "Within 5 business days of the end of, or a big change to, a financial interest.",
+          "citation": "18-691 C.M.R. ch. 20, § 12(2)(C)",
+          "source_ids": [
+            "me-ccr-20-12"
+          ]
+        },
+        {
+          "q": "Can I move to a new address?",
+          "a": "yes",
+          "detail": "Get conditional approval, then local approval, then an updated license. The fee is $250. Finish leaving the old site within 90 days of moving the first product.",
+          "citation": "18-691 C.M.R. ch. 20, § 11; ch. 10, § 2(8)",
+          "source_ids": [
+            "me-ccr-20-11",
+            "me-ccr-10"
+          ]
+        },
+        {
+          "q": "Can I remodel without telling OCP?",
+          "a": "no",
+          "detail": "Changes to the floor plan, equipment, security or cannabis areas need approval first. So does starting or stopping delivery, or closing for more than 30 days. OCP answers within 30 days.",
+          "citation": "18-691 C.M.R. ch. 30, § 1(4)(D)",
+          "source_ids": [
+            "me-ccr-30-final"
+          ]
+        },
+        {
+          "q": "Do I give notice before I close for good?",
+          "a": "yes",
+          "detail": "Written notice at least 48 hours before you stop, with a full count of your inventory.",
+          "citation": "18-691 C.M.R. ch. 30, § 6(6)",
+          "source_ids": [
+            "me-ccr-30-6"
+          ]
+        },
+        {
+          "q": "Does a caregiver report changes?",
+          "a": "yes",
+          "detail": "Tell OCP about any changed information and get a new card. Report a lost card within 10 days.",
+          "citation": "22 M.R.S. § 2425-A(11)",
+          "source_ids": [
+            "me-mrs-22-2425a"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-ccr-20-12",
+        "me-ccr-10",
+        "me-ccr-20-11",
+        "me-ccr-30-final",
+        "me-ccr-30-6",
+        "me-mrs-22-2425a"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking and federal law",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Banks may serve state-licensed cannabis businesses. Federal law now treats state-licensed medical cannabis differently from adult use.",
+      "qa": [
+        {
+          "q": "Can a bank serve an adult-use business?",
+          "a": "depends",
+          "detail": "It is the bank’s choice. FinCEN’s December 10, 2026 guidance tells banks to weigh your license, its status and its scope. Adult use is still illegal under federal law.",
+          "citation": "FinCEN FIN-2026-G001",
+          "source_ids": [
+            "us-fincen-2026"
+          ]
+        },
+        {
+          "q": "Is medical cannabis now in Schedule III?",
+          "a": "yes",
+          "detail": "Since April 28, 2026, cannabis under a state medical license is in federal Schedule III. Adult-use cannabis is not covered.",
+          "citation": "FR Doc. 2026-08176 (April 28, 2026)",
+          "source_ids": [
+            "us-fr-2026-08176"
+          ]
+        },
+        {
+          "q": "Does my Maine medical registration count as a DEA registration?",
+          "a": "no",
+          "detail": "DEA has its own application. OCP says it cannot advise on it and tells registrants to ask a lawyer and a tax professional.",
+          "citation": "OCP memo, November 10, 2026; 21 CFR 1301.13(k)",
+          "source_ids": [
+            "me-ocp-dea-2026-11",
+            "us-fr-2026-08176"
+          ]
+        },
+        {
+          "q": "Does federal 280E still apply to adult-use businesses?",
+          "a": "yes",
+          "detail": "280E covers Schedule I and II drugs, and adult-use cannabis stays outside the Schedule III change. The April 2026 order says state medical licensees will no longer be subject to it.",
+          "citation": "FR Doc. 2026-08176 (April 28, 2026)",
+          "source_ids": [
+            "us-fr-2026-08176"
+          ]
+        }
+      ],
+      "source_ids": [
+        "us-fincen-2026",
+        "us-fr-2026-08176",
+        "me-ocp-dea-2026-11"
       ]
     }
   ],
   "policies": [
     {
-      "policy": "delivery",
+      "policy": "security",
       "required": "required",
       "applies_to": [
+        "cultivation",
+        "manufacturing",
         "retail",
-        "delivery",
-        "cultivation"
+        "testing"
       ],
-      "citation": "28-B M.R.S. § 504(9)",
+      "citation": "18-691 C.M.R. ch. 30, § 1(1)(C)(5), § 1(2), § 1(6)(H)",
       "must_include": [
-        "Training delivery staff to verify age",
-        "No deliveries to safe zones; written consent for hotels and businesses, kept for inspection",
-        "ID check before the sale is completed",
-        "Face-to-face payment and 10 p.m. to 7 a.m. blackout (OCP guidance)"
+        "OCP approval of the written security plan before you grow, make, test, sell, store or move cannabis",
+        "The plan covers lighting, lockable doors and windows, fencing, alarm sensors, camera places, camera and storage specs, and locked displays",
+        "Commercial-grade locks on outside doors and on doors into limited access areas",
+        "Alarm on every outside door and window, monitored by a licensed security company, with a siren it can shut off remotely",
+        "Cameras inside and outside each entry, over every growing, making, storage and waste area, and at each point of sale; delivery and curbside sales are recorded too",
+        "720p or better, on 24 hours a day, or motion recording at 15 frames per second with 120 seconds before and after",
+        "Video kept at least 45 days in a locked place, with a list of who can see it and how access is controlled",
+        "Delivery and event video uploaded within 24 hours; no facial recognition software",
+        "Outdoor and greenhouse grows: security-grade fence at least 6 feet high that blocks the view, with light 10 feet around each entry",
+        "Labs: access cards that log each entry, alarm, visitor log, locked sample storage, and written steps to prevent theft and loss",
+        "OCP approval before a security change; emergency changes and security breaches reported within 24 hours"
       ],
       "source_ids": [
-        "me-mrs-28b-504",
-        "me-ocp-faq"
+        "me-ccr-30-final"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "retail"
+      ],
+      "citation": "22 M.R.S. § 2423-A(3)(B), § 2428(6)(E), (I); OCP guidance, August 27, 2026",
+      "must_include": [
+        "Medical caregivers: every growing area enclosed and locked, with each location disclosed to OCP",
+        "Medical caregivers: no more than 2 growing areas, with mature plants kept apart from immature plants and seedlings",
+        "Medical caregivers: only the caregiver, assistants and people under the caregiver’s direct supervision may enter",
+        "Outdoor-only caregivers: chain link or stockade fence at least 6 feet tall; no snow, livestock or welded wire fencing",
+        "Dispensaries: security measures that stop unauthorized entry and theft at the store and the growing site",
+        "Dispensaries: growing area open only to officers, directors and assistants with cards who are doing their jobs"
+      ],
+      "source_ids": [
+        "me-mrs-22-2423a",
+        "me-mrs-22-2428",
+        "me-ocp-outdoor-2026-08",
+        "me-ocp-laws-2026"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 1(1)(A), § 1(1)(C); ch. 20, § 8(4)(E)",
+      "must_include": [
+        "Sign at each entry to a limited access area, at least 8.5 by 11 inches with half-inch letters: \"Pursuant to State Law: Do Not Enter – Authorized Persons Only\"",
+        "Visitors are 21 or older, do not handle cannabis, sign the log and wear a numbered or marked badge in plain sight",
+        "Log: date and time in and out, full name, government ID number, badge mark and reason for the visit",
+        "An ID card holder escorts visitors; maintenance contractors doing maintenance are the exception",
+        "State staff show ID, are not treated as visitors, and are never refused entry",
+        "Grows, makers and labs: no minors except in an emergency, reported to OCP within 48 hours",
+        "Stores: minors only with a parent, guardian or custodian who is 21 or older, and never in a limited access area"
+      ],
+      "source_ids": [
+        "me-ccr-30-final",
+        "me-ccr-20"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 2(1)(B), (D)(1)-(2), (I), § 2(2)(F)(1); § 1(6)(B)(4)",
+      "must_include": [
+        "Full inventory in Metrc: seeds, seedlings, clones, immature, mother and mature plants, cannabis, concentrate and products",
+        "Stock on site, stock in transit and sales reconciled by 11:59 p.m. the same day",
+        "Certified scales for every weight",
+        "Shipments checked for condition and quantity, and entered by close of business that day; damage, refusals and differences recorded",
+        "The reason noted for every destruction and weight change",
+        "Theft recorded in Metrc"
+      ],
+      "source_ids": [
+        "me-ccr-30-2",
+        "me-ccr-30-final"
       ]
     },
     {
@@ -587,17 +1641,24 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "citation": "28-B M.R.S. §§ 501(10), 504(8), 504(11)",
+      "citation": "18-691 C.M.R. ch. 30, § 2(1); 28-B M.R.S. § 105",
       "must_include": [
-        "Tracking from immature plant to delivery, transfer or destruction",
-        "Tracking returns",
-        "Tagging each plant as adult use or medical in shared facilities"
+        "One ID card holder named as Metrc administrator, trained before use",
+        "Each user trained and authorized first, using only their own account; access cancelled when they leave",
+        "Harvests, batches, destruction, waste, transfers, theft, sales, free samples, returns, test results and real prices entered",
+        "Growing room recorded for each plant or group; one tag for each plant group",
+        "Shared medical and adult-use grows: every plant marked as one or the other",
+        "Metrc notices watched and resolved before they are dismissed",
+        "Outage: tell OCP at once, keep records of all activity, note when it was lost, why, and when it came back, then enter everything and tell OCP",
+        "No shipping during an outage unless OCP allows it in writing"
       ],
       "source_ids": [
-        "me-mrs-28b-501",
-        "me-mrs-28b-504"
+        "me-ccr-30-2",
+        "me-mrs-28b-105",
+        "me-mrs-28b-501"
       ]
     },
     {
@@ -605,164 +1666,76 @@
       "required": "required",
       "applies_to": [
         "retail",
-        "delivery"
+        "cultivation"
       ],
-      "citation": "28-B M.R.S. § 504(2), (4), (12); 18-691 C.M.R. ch. 30, § 1(1)(A)(4), (6), § 1(8)(B)-(F)",
+      "citation": "28-B M.R.S. §§ 504, 1501(1)(F); 18-691 C.M.R. ch. 30, § 1(1)(A)(4)-(6), § 1(8)(A)-(E), (L)",
       "must_include": [
-        "Designated ID check points; face-to-face check of government photo ID showing 21+ before any sale",
-        "No payment accepted before age is verified; same check for curbside and delivery",
-        "Limit per person per day, samples included: 2.5 oz of cannabis and concentrate combined, no more than 10 g concentrate",
-        "Nurseries: no more than 12 seedlings or immature plants per person per day",
-        "No sales or samples to anyone visibly intoxicated; delivery staff refuse if under 21 or unverifiable",
-        "Samples: 21+ only, no more than 2 per person per day"
+        "A set spot where staff check government photo ID face to face before every sale; no payment until age is confirmed",
+        "Stores: 2.5 ounces per person per day, with no more than 10 grams of concentrate, samples included",
+        "Nurseries: 12 seedlings or immature plants per person per day; no curbside pickup",
+        "Hours of 7 a.m. to 10 p.m., or the shorter local hours",
+        "No sale to anyone visibly intoxicated, or to someone who seems to be buying for a minor",
+        "Curbside: only at the approved spot on camera, and only to the person who ordered",
+        "Samples: 21 or older, 2 a day at most, in the store only, tested, tracked and labeled",
+        "No vending machines, drive-through, online sales or third-party delivery, and no use on site"
       ],
       "source_ids": [
         "me-mrs-28b-504",
+        "me-mrs-28b-1501",
         "me-ccr-30-final"
       ]
     },
     {
-      "policy": "security",
+      "policy": "sales-id",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "retail"
       ],
-      "citation": "18-691 C.M.R. ch. 30, § 1(1)(C), (2)(A), (2)(D)",
+      "citation": "22 M.R.S. § 2423-A(2)(A-1), (K-1), (O), (P), § 2428, § 2429-A(4), § 2430-I(4)",
       "must_include": [
-        "OCP-approved written security plan before operating, kept in the plan of record: lighting, locks, fencing, alarm sensors, camera locations and specs, locked displays",
-        "Prior OCP approval for material changes (sensors, cameras, entry points, monitoring company); emergency changes reported within 24 hours",
-        "Commercial-grade locks on perimeter doors and doors to limited access areas; lockable windows",
-        "Alarm on all perimeter doors and windows, monitored by a licensed security company",
-        "Cameras at every entry and exit, grow, production and storage areas, and each point of sale (purchaser identifiable), plus curbside and delivery handoffs",
-        "720p minimum, 15 fps, 24/7 or motion with 120 seconds before and after; keep footage 45 days, secured from tampering",
-        "List of who can access recordings and how access is controlled",
-        "Visitors 21+, badged, logged and escorted; breaches reported to OCP in writing within 24 hours"
+        "Medical sales only to patients, or wholesale to other registered caregivers and dispensaries; selling to anyone else leads to penalties",
+        "No more than 2.5 ounces of harvested cannabis per patient sale",
+        "Visiting patients: no more than 2.5 ounces in any 15 days, so keep a patient sales log",
+        "Patient education material offered at each sale, on paper or online",
+        "Caregivers: one retail store at most, with town approval",
+        "Wholesale stock resold only to patients or to registrants who serve them"
       ],
       "source_ids": [
-        "me-ccr-30-final"
+        "me-mrs-22-2423a",
+        "me-mrs-22-2428",
+        "me-mrs-22-2429a",
+        "me-mrs-22-2429d",
+        "me-mrs-22-2430i",
+        "me-ocp-caregiver-inspection"
       ]
     },
     {
-      "policy": "inventory",
+      "policy": "delivery",
       "required": "required",
       "applies_to": [
-        "all"
+        "retail",
+        "cultivation",
+        "manufacturing"
       ],
-      "citation": "18-691 C.M.R. ch. 30, § 2(1)(B), (1)(D)(1), (1)(I), (2)(F)(1), (4)",
+      "citation": "28-B M.R.S. § 504(9), § 501(11); 18-691 C.M.R. ch. 30, § 1(8)(F), § 1(9), § 2(2)(D), (E)",
       "must_include": [
-        "Complete inventory in the tracking system: seeds, clones, immature, mother and mature plants, cannabis, concentrate and products",
-        "Reconcile on-premises and in-transit inventory and sales in the system by 11:59 p.m. the same day",
-        "Enter received product before end of business that day; record damaged, refused or discrepant product on receipt",
-        "Explanatory notes for every destruction and weight adjustment",
-        "Record theft in the system",
-        "Keep business records for the current tax year plus the 6 before it"
+        "Delivery listed in the approved facility plan; only stores, Tier 1 and 2 growers, nurseries and makers may deliver",
+        "Your own trained staff with ID cards, in a motor vehicle",
+        "Real, unexpired photo ID checked at the door: 21 or older, and the same person who ordered",
+        "Sale stopped if the ID cannot be verified or the buyer is visibly intoxicated",
+        "Homes, hotels and businesses only, never a town safe zone; hotels and businesses need written permission on the OCP form, kept on file",
+        "One Metrc delivery manifest per order, with the driver’s card number and the buyer’s ID number",
+        "Delivery and buyer recorded on camera; video uploaded within 24 hours",
+        "Payment in person after the ID check, and no deliveries from 10 p.m. to 7 a.m.",
+        "Refused orders and their manifests brought back the same day, and the delivery record finished by 11:59 p.m."
       ],
       "source_ids": [
-        "me-ccr-30-2"
-      ]
-    },
-    {
-      "policy": "track-trace",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "18-691 C.M.R. ch. 30, § 2(1)-(2)",
-      "must_include": [
-        "Use OCP's inventory tracking system, Metrc (OCP letter, April 2, 2026)",
-        "Track from immature plant to point of sale",
-        "Enter harvests, destructions, waste, transfers, theft, all sales (delivery, curbside, events), free consumer samples, returns, test results and actual prices",
-        "Same-day reconciliation by 11:59 p.m.; delivery records completed by 11:59 p.m.",
-        "System-generated transport manifest for every transfer; not voided or changed after departure",
-        "Only trained, authorized users; cancel a user's account when they leave",
-        "Outage: notify OCP immediately, keep paper records, enter them after restoration, no transfers until restored"
-      ],
-      "source_ids": [
+        "me-mrs-28b-504",
+        "me-mrs-28b-501",
+        "me-ccr-30-final",
         "me-ccr-30-2",
-        "me-ocp-metrc-2026-04"
-      ]
-    },
-    {
-      "policy": "advertising",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "28-B M.R.S. § 702; 18-691 C.M.R. ch. 30, § 3",
-      "must_include": [
-        "Ads may not target minors, imitate candy or snack ads, or use the word \"candy\"",
-        "No depicting consumption, potency claims beyond cannabinoid content, curative or health claims, or claims that regulation makes cannabis safe",
-        "Ads are not allowed within 1,000 feet of a school (towns may set 500 feet or more); no handbills in public places",
-        "Reasonable steps to keep TV, radio, print and internet ads from reaching minors; location-based ads only via a 21+ installed app with opt-out",
-        "Every print, TV, radio and internet ad states \"For use only by adults twenty-one years of age and older.\" and the license number",
-        "Websites verify visitors are 21+",
-        "If a third party misuses your brand: notify OCP immediately and send a cease-and-desist",
-        "Optional OCP review: written decision within 30 days; print the approval number on approved material"
-      ],
-      "source_ids": [
-        "me-mrs-28b-702",
-        "me-ccr-30-3"
-      ]
-    },
-    {
-      "policy": "vendor-gifts",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "18-691 C.M.R. ch. 30, § 3(8); § 1(8)(C)(4), (15), (16), (23); § 1(6)(B)(6)",
-      "must_include": [
-        "Trade samples only from cultivation (not nursery) and manufacturing facilities, only for business-to-business marketing; no plants or seeds",
-        "Trade samples never sold, bartered, swapped or given for any payment or consideration; tracked, labeled, not consumed on site or resold",
-        "Trade-sample cap per recipient per month: 2.5 oz cannabis, concentrate with 10 g THC, edibles under 5 g THC in 10 mg servings",
-        "Employee samples voluntary and tested: 2.5 oz (max 10 g concentrate) per 90 days; edible packages max 200 mg THC",
-        "Stores give away nothing but consumer samples, and only on store premises (not events, curbside or delivery)",
-        "No discounts on cannabis sold together with other items; no sales significantly below the price paid or wholesale",
-        "Testing lab staff may not accept gifts of goods, services or money from licensees"
-      ],
-      "source_ids": [
-        "me-ccr-30-3",
-        "me-ccr-30-final"
-      ]
-    },
-    {
-      "policy": "waste",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "18-691 C.M.R. ch. 30, § 4(2)-(4); § 1(2)(A)(4)(a)(iv); § 1(3)(B)(7)(a); § 1(6)(G)",
-      "must_include": [
-        "Render cannabis waste unusable before it leaves the establishment",
-        "Grind and mix so non-cannabis waste (food or yard waste, or other approved waste) is at least 50% by volume, or use a method approved in the facility plan of record",
-        "Cameras cover areas where waste is stored before or while being made unusable",
-        "Destroy product returned by consumers",
-        "Exempt if free of flower and trichome-bearing leaves: root balls, soil, stalks, leaves and branches from clones and plants",
-        "Wastewater disposed of under state and local law; composting may fall under DEP rule 06-096 C.M.R. ch. 410",
-        "Sample collectors may not dispose of waste; samples go back to the licensee they came from",
-        "Testing labs dispose of samples and waste under their written SOPs"
-      ],
-      "source_ids": [
-        "me-ccr-30-4",
-        "me-ccr-30-final"
-      ]
-    },
-    {
-      "policy": "recall",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "18-691 C.M.R. ch. 30, § 6(10)",
-      "must_include": [
-        "The Department orders recalls when public health and safety is at risk",
-        "Grounds: unauthorized pesticide, unmitigated failed test, contamination, improper packaging or labeling, or product not grown or made by a licensed establishment",
-        "Department notifies the public and licensees and places affected product on administrative hold in the tracking system",
-        "Licensee may be required to notify each person it sold the product to",
-        "Licensee may be required to destroy recalled product"
-      ],
-      "source_ids": [
-        "me-ccr-30-6"
+        "me-ocp-faq"
       ]
     },
     {
@@ -771,42 +1744,99 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "testing",
         "retail",
-        "delivery"
+        "testing"
       ],
-      "citation": "18-691 C.M.R. ch. 30, § 2(2), § 2(4)",
+      "citation": "18-691 C.M.R. ch. 30, § 2(2)(A)-(F); ch. 5, § 5(1)(F)",
       "must_include": [
-        "Tracking-system manifest before every transfer: both licensees, products and amounts, departure and arrival times, vehicle, names, signatures and IIC numbers",
-        "One destination per manifest; no changes after departure; two copies carried on licensee-to-licensee trips",
-        "Only IIC holders listed on the manifest in the vehicle",
-        "Product in an enclosed, locked area, out of public view; insured vehicle with at least a factory alarm",
-        "Travel directly; stops only for meals and rest, fuel, emergencies or delivery stops; report emergency stops promptly",
-        "Receiver checks condition and quantity, records damaged or refused product and enters receipt in the system the same business day",
-        "Tracking outage: notify the Department immediately and stop transfers unless allowed in writing",
-        "Keep business records for the current tax year plus six prior years"
+        "Metrc manifest before each transfer: both licensees, products and amounts, times, vehicle, names, signatures and card numbers",
+        "One stop per manifest, never changed after departure; carry two copies and leave one with the receiver",
+        "Product locked in an enclosed area, out of sight, in an insured vehicle with at least a factory alarm",
+        "Only ID card holders on the trip in the vehicle",
+        "Straight there: stops only for the delivery, required meals or rest, fuel or an emergency, and emergency stops are reported",
+        "Test samples in sealed containers marked \"For Testing Purposes Only\"",
+        "Sample collectors: same-day drop-off; overnight storage only in an emergency, locked, at the right temperature, with an email to OCP",
+        "Vehicle open to OCP inspection; everyone shows their card and the manifest to police"
       ],
       "source_ids": [
-        "me-ccr-30-2"
+        "me-ccr-30-2",
+        "me-ccr-5"
       ]
     },
     {
-      "policy": "employee-training",
+      "policy": "transport",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "retail"
       ],
-      "citation": "18-691 C.M.R. ch. 30, § 1(1)(C)(3), (7); § 1(3)(A)(3); § 1(6)(H)(4); § 1(7)(D)(5)(e); § 1(8)(F)(3)",
+      "citation": "22 M.R.S. § 2430-J(2), § 2423-A(2)(O); OCP trip ticket instructions",
       "must_include": [
-        "Owners, managers and employees display a valid individual identification card (IIC) to enter limited access areas",
-        "Visitors wear a visitor badge in a conspicuous place",
-        "An IIC holder on site during business hours to cooperate with inspections",
-        "Delivery staff trained to check that photo ID is authentic and unexpired, confirm 21+ and the person who ordered, and end the sale when they can't",
-        "Extraction staff get fire-prevention and equipment safety training",
-        "Testing labs include the written security protocol in training materials"
+        "Trip ticket on the OCP form with every load of medical cannabis",
+        "It shows who sends it and who gets it, with registry numbers, the product and amount, the date and time, and the destination",
+        "Between registrants: three copies. Leave one, keep one, and have one for police",
+        "Patient delivery: two copies. Keep one and have one for police",
+        "No sales or deliveries on public property marked as a safe zone",
+        "Trip tickets and transfer records kept 4 years"
       ],
       "source_ids": [
-        "me-ccr-30-final"
+        "me-mrs-22-2430j",
+        "me-mrs-22-2423a",
+        "me-ocp-trip-ticket"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "18-691 C.M.R. ch. 40, §§ 1-2, Appendix A; ch. 30, § 5(7)-(8), § 1(11)(A)",
+      "must_include": [
+        "No sale before the batch passes: filth, solvents, pesticides, metals, yeast and mold, microbes, potency and water activity",
+        "Edibles from concentrate that already passed: potency, homogeneity and cannabinoid tests only",
+        "Batches of 10 kg of flower, 5 kg of concentrate or 10,000 units at most",
+        "State in writing, before sampling, whether the test is required or for research",
+        "Self-sampling only after OCP has your paperwork, following the state procedure (Appendix A) and Best Practices Guide",
+        "Lab contacted first, its instructions written down, and samples sealed and initialed by the collector and a witness with an ID card",
+        "Waiting batches sealed and labeled with the batch number and \"PRODUCT NOT TESTED\" in 12-point bold capitals",
+        "Failed batch retested, remediated or destroyed within 30 days; pesticide and metal failures cannot be remediated",
+        "Remediation steps entered in Metrc; collection records kept 5 years"
+      ],
+      "source_ids": [
+        "me-ccr-40",
+        "me-ccr-5",
+        "me-ccr-30-5",
+        "me-ccr-30-1"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 5, §§ 2-5; ch. 40, § 2(3); ch. 30, § 1(6), § 1(10)-(11)",
+      "must_include": [
+        "Labs: quality manual reviewed every year and written procedures for sampling, receipt, analysis, instruments, data and corrective action, reviewed at least yearly",
+        "Labs: signed policy on freedom from outside pressure, conflict disclosure, client confidentiality and chain of custody",
+        "Labs: a passed proficiency test for each method every calendar year, and an internal audit at least once a year",
+        "Labs: written sample acceptance policy; reject broken, tampered, undersized or wrong-temperature samples and record what happened to them",
+        "Labs: passing results in Metrc within one business day of final review; failures go to OCP and the client",
+        "Labs: a photo of the sample as received on each certificate of analysis, and weekly data files to OCP by 5 p.m. Monday",
+        "Labs: director on site at least 60% of business hours on average",
+        "Labs: OCP and the CDC told within 48 hours when an instrument stops working, then the clients",
+        "Collectors: call the lab before each pickup, follow the state sampling procedure and enter samples in Metrc by 11:59 p.m.",
+        "Collectors: 8 hours of training at the start and 8 a year when available, signed procedures, and a current staff and vehicle list"
+      ],
+      "source_ids": [
+        "me-ccr-5",
+        "me-ccr-40",
+        "me-ccr-30-final",
+        "me-ccr-30-1",
+        "me-ocp-testing-notice-2026-11"
       ]
     },
     {
@@ -817,28 +1847,417 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "18-691 C.M.R. ch. 30, § 5; § 1(7)(F)(2)",
+      "citation": "18-691 C.M.R. ch. 30, § 5; § 1(7)(F), § 1(8)(K)",
       "must_include": [
-        "Enclosed, resealable packaging that protects from contamination; child-resistant and tamper-evident (or in CR/TE exit packaging), with bold warnings when not",
-        "Label: retailer license number, tracking batch ID, 'Passed mandatory testing', net weight, production or harvest date, cannabinoid content and extraction solvents",
-        "Universal symbol at least 1/2 inch square on the front, Department black and red colors; edible servings marked with a 1/4 inch symbol",
-        "Warning in 6-point type starting 'Keep out of reach of children and pets'; text no smaller than 6-point or 1/12 inch",
-        "Edibles: 10 mg THC serving cap, 200 mg per package, servings count, nutrition facts, allergens, 'effects may not be felt for up to 4 hours'",
-        "No humans, animals, fruit, cartoons, the word 'candy', or health claims",
-        "Untested batches stored sealed and labeled 'PRODUCT NOT TESTED' in 12-point bold capitals"
+        "Enclosed packaging that protects the product; child-resistant and tamper-evident by the time it leaves the store",
+        "Edibles: child-resistant container under 16 C.F.R. Part 1700 with a tamper-evident seal, 10 mg THC per serving and 200 mg per package",
+        "Label: seller’s license number, Metrc batch ID, \"Passed mandatory testing,\" net weight, harvest or production date, cannabinoids and solvents used",
+        "Universal symbol at least half an inch square on the front, in the state’s colors on white, and on each edible serving where practical",
+        "Warning that starts \"WARNING: Keep out of reach of children and pets,\" in at least 6-point type",
+        "Edibles: servings, ingredients, allergens, nutrition facts, \"This product contains cannabis. Keep away from children.\" and \"Effects of this product may not be felt for up to 4 hours.\"",
+        "Vapes and pre-rolls: total THC and CBD, ingredients, and any radiation or ozone treatment",
+        "Topicals: \"For Topical Application - Do Not Eat or Smoke.\" Seeds: \"For cultivation only by consumers 21 years of age or older.\"",
+        "No people, animals, fruit, cartoons, the word \"candy,\" or health claims",
+        "Exit packaging certificate and any OCP approval numbers kept on file"
       ],
       "source_ids": [
         "me-ccr-30-5",
         "me-ccr-30-final"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "retail",
+        "manufacturing"
+      ],
+      "citation": "22 M.R.S. § 2429-A; OCP guidance, December 23, 2024",
+      "must_include": [
+        "Medical retail sales: child-resistant, tamper-evident and opaque, either prepackaged or at the final sale",
+        "A mark that the package contains harvested cannabis, edibles included",
+        "Multi-serving liquids: a built-in measure and a child-resistant cap",
+        "No people, animals or fruit, nothing that copies a trademark, and nothing made to appeal to people under 21",
+        "Potency, cannabinoid or contaminant claims only when a lab verified that batch, in the form it is sold"
+      ],
+      "source_ids": [
+        "me-mrs-22-2429a",
+        "me-ocp-potency-labels"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "28-B M.R.S. § 702; 18-691 C.M.R. ch. 30, § 3(1)-(7)",
+      "must_include": [
+        "Every ad carries \"For use only by adults twenty-one years of age and older\" and your license number",
+        "No false claims, no showing use, no health claims, and no saying it is safe because it is tested or regulated",
+        "Nothing aimed at minors, no candy or snack look, and no word \"candy\"",
+        "No sign or ad within 1,000 feet of a school, or the distance the town set (never under 500 feet)",
+        "No handbills in public places; websites check that visitors are over 21",
+        "No location-based phone ads except in an app an adult installed, with an easy opt-out",
+        "If a third party misuses your brand: tell OCP right away, send a cease-and-desist notice and follow up",
+        "OCP approvals kept on file, with the approval number printed on the piece"
+      ],
+      "source_ids": [
+        "me-mrs-28b-702",
+        "me-ccr-30-3"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "retail"
+      ],
+      "citation": "OCP Criteria for Registered Caregiver Inspections (February 2023)",
+      "must_include": [
+        "Medical caregivers: nothing that appeals to, or is likely to reach, people under 21",
+        "No signs or ads within 1,000 feet of a school, or 500 feet where the town allows it",
+        "No medical and adult-use cannabis in the same ad",
+        "No health claims and no unsolicited internet ads"
+      ],
+      "source_ids": [
+        "me-ocp-caregiver-inspection"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 20, § 1; ch. 30, § 1(1)(C)(3), § 1(3)(A)(3), § 1(7)(D)(5), § 1(8)(F)(3), § 2(1)(C)-(D)",
+      "must_include": [
+        "A valid state ID card (IIC) for each owner, manager and worker who handles cannabis or uses Metrc or the register; 21 or older",
+        "An ID card holder on site in business hours to work with inspectors",
+        "Metrc training before a user gets access",
+        "Delivery staff: how to tell a real, unexpired ID, confirm age and buyer, and end the sale",
+        "Extraction staff: fire prevention and equipment safety",
+        "Labs: written theft and loss steps included in the training",
+        "Rules for on-site use, visible intoxication and staff samples",
+        "Lost or stolen cards reported at once; fake or misused cards reported within 24 hours"
+      ],
+      "source_ids": [
+        "me-ccr-20",
+        "me-ccr-30-final",
+        "me-ccr-30-2"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 1(3)(B), § 1(7)(A), (E), (H)",
+      "must_include": [
+        "No one works around product with open sores, or with vomiting or diarrhea",
+        "Handwashing before work, before touching product, and any time hands get dirty",
+        "Handwashing stations with warm running water, soap and towels; clean toilets in good repair",
+        "Litter and waste removed so they do not contaminate product; product held so germs do not grow",
+        "Makers: food-grade equipment, surfaces that clean easily, cold storage for food that spoils, and chemicals stored safely",
+        "Makers of edibles: a state food license and the Maine Food Code",
+        "Makers that also make non-cannabis food: a written procedure to wash and sanitize between batches and never run both at once"
+      ],
+      "source_ids": [
+        "me-ccr-30-final"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 4(1)-(3), § 1(2)(A)(4)(a)(iv), § 1(3)(B)(7)(a), § 1(6)(G), § 1(10)(E), § 2(1)(I)(9)",
+      "must_include": [
+        "Cannabis waste made unusable before it leaves",
+        "Ground and mixed so at least 50% of the volume is food waste, yard waste or other approved waste, or another method approved in the facility plan",
+        "Cameras on waste storage and destruction",
+        "Destruction entered in Metrc with the reason",
+        "Customer returns destroyed",
+        "Clean stalks, root balls, soil and trimmed leaves may go out as normal waste if free of flower and visible trichomes",
+        "Labs follow their own written waste procedures; sample collectors return waste to the licensee it came from",
+        "Hazardous waste kept separate and handled under state environmental rules"
+      ],
+      "source_ids": [
+        "me-ccr-30-4",
+        "me-ccr-30-final",
+        "me-ccr-30-2"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 4(1), § 4(2)(C), § 4(4)",
+      "must_include": [
+        "Wastewater from growing or manufacturing disposed of under state and local law",
+        "Any hazardous spill reported to the State Police right away: 1-800-452-4664 or 207-624-7000",
+        "Large spills also called in to the National Response Center: 1-800-424-8802, and to the fire department if they leave the site",
+        "Composting checked against state composting rules (06-096 C.M.R. ch. 410)"
+      ],
+      "source_ids": [
+        "me-ccr-30-4"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 1(5)(B)(2); ch. 20, § 8(4)(J)(7)-(8); 22 M.R.S. § 2423-A(2)(J)",
+      "must_include": [
+        "Pesticides applied only by a person licensed with the Board of Pesticides Control, and only products allowed on cannabis",
+        "Every pesticide, fungicide, insecticide and fertilizer listed in the facility plan, with any plants used for pest control",
+        "Medical caregivers and dispensaries: label directions followed, products registered in Maine, and one certified applicator",
+        "Medical assistants who touch treated plants: federal worker safety training",
+        "A pesticide test failure cannot be remediated, so record what was sprayed on each group"
+      ],
+      "source_ids": [
+        "me-ccr-30-final",
+        "me-ccr-20",
+        "me-mrs-22-2423a",
+        "me-mrs-22-2428",
+        "me-ccr-40"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 6(9)-(10)",
+      "must_include": [
+        "How you find, pull and lock up every unit of a batch when OCP orders a recall or a hold",
+        "Held product kept apart, still tracked and guarded, and never sold or moved",
+        "How you reach each person or licensee who got the product",
+        "Destruction of recalled product when OCP orders it",
+        "Triggers to know: banned pesticide, unfixed failed test, contamination, bad packaging or label, or unlicensed source"
+      ],
+      "source_ids": [
+        "me-ccr-30-6"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 1(2)(D)(2), § 2(1)(F), § 2(2)(E)(11)-(12), § 4(1), § 6(5); ch. 20, § 8(4)(L)(5), § 12(4)",
+      "must_include": [
+        "Security changes made in an emergency reported within 24 hours",
+        "Any other step outside your approved plan in an emergency: tell OCP within 1 business day and update the plan within 5 business days",
+        "Metrc outage: tell OCP at once, keep written records and stop shipping",
+        "Emergency stops on the road reported",
+        "Hazardous spill calls made right away",
+        "Death or disability of an owner: who steps in, and the filing deadline of 45 or 60 days",
+        "Extraction: ventilation, ignition control, protective gear and fire marshal access",
+        "Labs: written workplace safety plan"
+      ],
+      "source_ids": [
+        "me-ccr-30-final",
+        "me-ccr-30-2",
+        "me-ccr-30-4",
+        "me-ccr-30-6",
+        "me-ccr-20",
+        "me-ccr-20-12"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "28-B M.R.S. § 511; 18-691 C.M.R. ch. 30, § 2(4), § 1(6)(E)-(F), § 1(10)(D), § 1(11)(A)",
+      "must_include": [
+        "All business records, manifests included, for the current tax year and the 6 before it; electronic is fine if it can be printed",
+        "Labs: analytical records at least 5 years, with password-protected data",
+        "Sample collection records 5 years, with a copy to the licensee",
+        "Records ready for OCP on 24 hours’ notice; labs answer a missing-records request within 7 calendar days",
+        "Medical and adult-use records kept apart where both share a site"
+      ],
+      "source_ids": [
+        "me-mrs-28b-511",
+        "me-ccr-30-2",
+        "me-ccr-30-final",
+        "me-ccr-30-1"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "retail",
+        "manufacturing"
+      ],
+      "citation": "22 M.R.S. § 2430-J(1)",
+      "must_include": [
+        "Medical registrants: a record of every transfer of plants and harvested cannabis",
+        "All books and records kept 4 years and shown when OCP asks",
+        "No patient names in records sent through the state portal",
+        "Batch records that match each lab-verified label"
+      ],
+      "source_ids": [
+        "me-mrs-22-2430j",
+        "me-ocp-potency-labels"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "retail",
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 1(1)(A)(5), § 1(6)(H)(3)-(4), (7), § 1(8)(B)(4)-(5), § 1(10)(F)",
+      "must_include": [
+        "Stores and nurseries: no loitering by minors and no sale to someone who seems to be buying for a minor",
+        "Stores and nurseries: police told about anyone who says they will divert cannabis, and about any known diversion",
+        "Labs: written steps to prevent theft, loss and diversion of samples, taught to all staff",
+        "Labs: OCP told within one business day of an unexplained loss of 5% or more of a batch sample, or of any packaged unit, and of any theft or crime",
+        "Sample collectors: steps to prevent theft on the road"
+      ],
+      "source_ids": [
+        "me-ccr-30-final"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "retail",
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 2, § 6(B)(2); 22 M.R.S. § 2430-J; 18-691 C.M.R. ch. 30, § 1(6)(B)(7)",
+      "must_include": [
+        "Medical caregivers: patient information shared only with the patient’s signed consent",
+        "Use a patient ID number instead of a name in transfer records",
+        "Labs: results shared only with the person who sent the sample, police, the Maine CDC and OCP"
+      ],
+      "source_ids": [
+        "me-ccr-2",
+        "me-mrs-22-2430j",
+        "me-ccr-30-final"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "18-691 C.M.R. ch. 20, §§ 10-12; 28-B M.R.S. § 213; ch. 30, § 1(4)(D), § 6(6); 22 M.R.S. § 2425-A(11)",
+      "must_include": [
+        "OCP approval before anyone gets or grows a stake of 5% or more",
+        "Written notice before a new principal starts, with name, address and date of birth, plus a background check and ID card",
+        "Other new financial interests reported before they begin; ended or changed interests reported within 5 business days",
+        "OCP approval before a move or a change to the facility plan, including closing for more than 30 days",
+        "Written notice at least 48 hours before closing, with a full inventory count",
+        "Labs: key staff changes reported within 5 days",
+        "Medical registrants: changed information and new locations reported, and lost cards within 10 days"
+      ],
+      "source_ids": [
+        "me-ccr-20",
+        "me-ccr-20-11",
+        "me-ccr-20-12",
+        "me-mrs-28b-213",
+        "me-ccr-30-final",
+        "me-ccr-30-6",
+        "me-ocp-testing-notice-2026-11",
+        "me-mrs-22-2425a"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "18-691 C.M.R. ch. 30, § 3(8); § 1(6)(B)(6); § 1(8)(C)(4), (15), (16), (23)",
+      "must_include": [
+        "Trade samples only from growers (not nurseries) and makers, only for business-to-business marketing, and never plants or seeds",
+        "Trade samples never sold, swapped or given for anything in return; tracked, marked \"Trade Sample. Not for Sale.\" and not used on site",
+        "Monthly cap for each business that receives them: 2.5 ounces of cannabis, concentrate with 10 grams of THC, and edibles with less than 5 grams of THC",
+        "Staff samples: never forced, tested, recorded, not used on site and not passed on",
+        "Staff cap per 90 days: 2.5 ounces, with no more than 10 grams of concentrate; edible packages of 200 mg THC at most",
+        "Stores give the public nothing but approved in-store samples",
+        "No discount for buying cannabis with another item, and no price far below cost or wholesale",
+        "Lab owners, staff and contractors accept no gifts of goods, services or money from the businesses they test"
+      ],
+      "source_ids": [
+        "me-ccr-30-3",
+        "me-ccr-30-5",
+        "me-ccr-30-final"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "FinCEN FIN-2026-G001; 28-B M.R.S. § 511(1)",
+      "must_include": [
+        "Current license, its status and scope ready for the bank",
+        "Up-to-date ownership and control information",
+        "Expected cash and card volume, and who your main suppliers are",
+        "Books that match Metrc sales, cash counts, deposits and tax returns"
+      ],
+      "source_ids": [
+        "us-fincen-2026",
+        "me-mrs-28b-511"
       ]
     }
   ],
   "pain_points": [
     {
       "id": "stacked-taxes",
-      "title": "Two taxes, and the retail rate rose to 14%",
+      "title": "The retail tax rose to 14% while the grower tax fell",
       "who": "Growers, stores and customers",
-      "problem": "Growers pay $335 per pound of flower and $94 per pound of trim when they sell to other licensees, and stores collect a sales tax on adult-use cannabis that rose from 10% to 14% on January 1, 2026.",
+      "problem": "On January 1, 2026 the adult-use sales tax went from 10% to 14%. The grower excise tax fell from $335 to $223 per pound of flower and from $94 to $63 per pound of trim. Growers still pay by weight, so the tax takes a bigger share when prices drop.",
       "elsewhere": "Arizona uses one 16% excise tax at retail plus regular sales tax. Alaska's weight tax is $50 per ounce ($800 per pound), which a 2023 Alaska task force put at 24% to 50% of wholesale value.",
       "reform_ideas": [
         {
@@ -851,6 +2270,7 @@
       ],
       "source_ids": [
         "me-mrs-36-4923",
+        "me-mrs-gib-115",
         "me-mrs-36-1811",
         "az-ars-42-5452",
         "ak-task-force-2023"
@@ -860,7 +2280,7 @@
       "id": "town-opt-in",
       "title": "Towns must opt in first",
       "who": "Anyone opening an adult-use business",
-      "problem": "No adult-use establishment can open in a town until the town opts in to that type of business. The state offers towns up to $20,000 to cover opt-in costs, once per town.",
+      "problem": "No adult-use business can open in a town until the town’s legislative body votes to allow that type of business. The state offers towns up to $20,000 to cover opt-in costs, once per town.",
       "elsewhere": "New Mexico law bars local governments from completely prohibiting licensees.",
       "reform_ideas": [
         {
@@ -872,6 +2292,7 @@
         }
       ],
       "source_ids": [
+        "me-mrs-28b-402",
         "me-ocp-faq"
       ]
     },
@@ -879,29 +2300,55 @@
       "id": "indoor-fee-gap",
       "title": "Indoor small grows pay about twice the fee",
       "who": "Tier 1 and Tier 2 indoor growers",
-      "problem": "Indoor and mixed-light fees are roughly double outdoor fees at every tier: up to $17 versus $9 per mature plant for Tier 1, and up to $3,000 versus $1,500 for Tier 2.",
+      "problem": "Indoor and mixed fees are about double the outdoor fee at every tier: $17 versus $9 per mature plant for Tier 1, and $3,000 versus $1,500 for Tier 2.",
       "elsewhere": "Montana licenses only indoor cultivation for new growers, with a $1,000 fee for its 250-square-foot micro tier.",
       "reform_ideas": [],
       "source_ids": [
+        "me-ccr-10",
         "me-mrs-28b-207",
         "mt-mca-16-12-223",
         "mt-arm-42-39-104"
+      ]
+    },
+    {
+      "id": "no-micro-license",
+      "title": "No single license for a small farm that grows, makes and sells",
+      "who": "Small growers who want their own shop",
+      "problem": "A small grower needs separate licenses to grow, make products and run a store: $100 to $500, $250 and $250 to apply, and $2,500 a year each for the maker and store licenses. LD 1831 would have created one micro license. It ended on May 28, 2025 after the committee voted it down.",
+      "elsewhere": "New Mexico licenses an integrated cannabis microbusiness that can grow, make and sell under one license.",
+      "reform_ideas": [
+        {
+          "idea": "Create one micro license that covers growing, making and selling at a small size",
+          "example": "Maine LD 1831 (2025); New Mexico integrated cannabis microbusiness",
+          "source_ids": [
+            "me-ld-1831",
+            "nm-nmsa-26-2c"
+          ]
+        }
+      ],
+      "source_ids": [
+        "me-ccr-10",
+        "me-mrs-28b-207",
+        "me-ld-1831",
+        "nm-nmsa-26-2c"
       ]
     }
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "Up to $250 a year for Tier 1 outdoor canopy (500 sq ft), or up to $9 per mature plant outdoors; nursery $350",
+      "display": "Up to $250 a year for Tier 1 outdoor canopy (500 sq ft), or $9 per mature plant outdoors; nursery $350",
       "usd": 250,
       "source_ids": [
-        "me-mrs-28b-207"
+        "me-mrs-28b-207",
+        "me-ccr-10"
       ]
     },
     "application_fee": {
-      "display": "$100 for Tier 1 cultivation; $500 for Tiers 2-4; $250 for stores and manufacturers",
+      "display": "$100 for Tier 1 cultivation; $500 for Tiers 2 to 4; $250 for stores, makers and labs",
       "usd": 100,
       "source_ids": [
-        "me-mrs-28b-207"
+        "me-mrs-28b-207",
+        "me-ccr-10"
       ]
     },
     "retail_excise_tax": {
@@ -912,51 +2359,61 @@
       ]
     },
     "other_cannabis_taxes": {
-      "display": "Grower excise tax: $335 per pound of flower, $94 per pound of trim, $1.50 per immature plant, 30 cents per seed",
+      "display": "Grower excise tax since January 1, 2026: $223 per pound of flower, $63 per pound of trim, $23 per mature plant, $1 per immature plant, 20 cents per seed",
       "source_ids": [
-        "me-mrs-36-4923"
+        "me-mrs-36-4923",
+        "me-mrs-gib-115"
       ]
     },
     "track_trace_system": {
       "display": "Metrc",
       "source_ids": [
-        "me-ocp-faq"
+        "me-ocp-faq",
+        "me-ocp-metrc-2026-10"
       ]
     },
     "small_or_craft_cultivation_license": {
-      "display": "Yes: Tier 1, 30 mature plants or 500 sq ft canopy",
+      "display": "Yes: Tier 1, 30 mature plants or 500 sq ft of canopy",
       "yes": true,
       "source_ids": [
         "me-mrs-28b-301"
       ]
     },
     "microbusiness_license": {
-      "display": "No microbusiness license in the fee statute",
+      "display": "No. A 2025 bill to create one, LD 1831, did not pass",
       "yes": false,
       "source_ids": [
-        "me-mrs-28b-207"
+        "me-mrs-28b-207",
+        "me-ld-1831"
       ]
     },
-    "license_cap": null,
+    "license_cap": {
+      "display": "No statewide cap in the licensing law. One person may hold up to 3 grow licenses or 30,000 sq ft of canopy",
+      "yes": false,
+      "source_ids": [
+        "me-mrs-28b-205"
+      ]
+    },
     "local_opt_out": {
       "display": "Yes: towns must opt in before adult-use businesses can open",
       "yes": true,
       "source_ids": [
+        "me-mrs-28b-402",
         "me-ocp-faq"
       ]
     },
     "delivery_allowed": {
-      "display": "Yes, by stores, Tier 1 and 2 growers, nurseries and manufacturers; towns cannot block home delivery",
+      "display": "Yes, by stores, Tier 1 and 2 growers, nurseries and makers; towns cannot ban it",
       "yes": true,
       "source_ids": [
         "me-mrs-28b-504",
         "me-mrs-28b-501",
-        "me-ocp-faq"
+        "me-ccr-30-final"
       ]
     },
     "social_equity_program": null,
     "direct_to_consumer_from_farm": {
-      "display": "Yes: Tier 1 and Tier 2 growers and nurseries may sell to consumers by delivery",
+      "display": "Yes: Tier 1 and 2 growers and nurseries may sell to adults by delivery",
       "yes": true,
       "source_ids": [
         "me-mrs-28b-501"
@@ -966,9 +2423,15 @@
   "legislature": {
     "find_legislator_url": "https://legislature.maine.gov/",
     "legislature_url": "https://legislature.maine.gov/",
-    "committees": [],
+    "committees": [
+      {
+        "name": "Joint Standing Committee on Veterans and Legal Affairs (cannabis regulation)",
+        "url": "https://legislature.maine.gov/committee/#Committees"
+      }
+    ],
     "source_ids": [
-      "me-leg-home"
+      "me-leg-home",
+      "me-leg-committees"
     ]
   },
   "sources": [
@@ -978,15 +2441,247 @@
       "publisher": "Maine Office of Cannabis Policy",
       "title": "Frequently asked questions",
       "url": "https://www.maine.gov/dafs/ocp/resources/faq",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-rules",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Adult Use Cannabis Program Rules (current chapters and effective dates)",
+      "url": "https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ccr-30-final",
+      "kind": "statute",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "18-691 CMR ch. 30, Compliance Rules for Adult Use Cannabis Establishments (final, effective November 6, 2024)",
+      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ccr-30-1",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
+      "title": "18-691 C.M.R. ch. 30, § 1, General Compliance (sub-§ 11, sample collection records)",
+      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-1",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "me-ccr-30-2",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
+      "title": "18-691 C.M.R. ch. 30, § 2, Tracking, Transportation and Authorized Transfers",
+      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-2",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ccr-30-3",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
+      "title": "18-691 C.M.R. ch. 30, § 3, Advertising",
+      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-3",
+      "retrieved_on": "2026-10-09"
+    },
+    {
+      "id": "me-ccr-30-4",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
+      "title": "18-691 C.M.R. ch. 30, § 4, Waste Management",
+      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-4",
+      "retrieved_on": "2026-10-20"
+    },
+    {
+      "id": "me-ccr-30-5",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
+      "title": "18-691 C.M.R. ch. 30, § 5, Packaging and Labeling",
+      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-5",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "id": "me-ccr-30-6",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
+      "title": "18-691 C.M.R. ch. 30, § 6, Enforcement",
+      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-6",
+      "retrieved_on": "2026-10-10"
+    },
+    {
+      "id": "me-ccr-20",
+      "kind": "statute",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "18-691 CMR ch. 20, Rules for the Licensure of Adult Use Cannabis Establishments (final, effective November 6, 2024)",
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2020%20Final.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ccr-20-11",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
+      "title": "18-691 C.M.R. ch. 20, § 11, Application for Relocation of Licensed Premises",
+      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-20-SS-11",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ccr-20-12",
+      "kind": "compilation",
+      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
+      "title": "18-691 C.M.R. ch. 20, § 12, Transfer of Ownership and/or Change of Principal(s)",
+      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-20-SS-12",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "me-ccr-10",
+      "kind": "statute",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "18-691 CMR ch. 10, Rules for the Administration of the Adult Use Cannabis Program (final, effective November 6, 2024)",
+      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2010%20Final.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ccr-5",
+      "kind": "statute",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "18-691 CMR ch. 5, Rules for the Certification of Cannabis Testing Facilities (effective December 7, 2026)",
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%205%20Final%20Effective%2012.07.26.pdf",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "me-ccr-40",
+      "kind": "statute",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "18-691 CMR ch. 40, Rules for the Testing of Adult Use Cannabis (effective December 7, 2026)",
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2040%20Final%20Effective%2012.07.26.pdf",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "me-ocp-testing-notice-2026-11",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Advance Notice of Revised Adult Use Testing Rules Effective December 7, 2026 (November 19, 2026)",
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/2026-11/Advance%20Notice%20of%20Revised%20Adult%20Use%20Testing%20Rules%20Effective%20December%207%2C%202026.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-edibles-2026-04",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Guidance for Mandatory Testing of Adult Use Edibles (April 28, 2026)",
+      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/OCP%20Guidance%20for%20Mandatory%20Testing%20of%20Adult%20Use%20Edibles%20April%202026.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-metrc-2026-10",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "October Update on New Adult Use Inventory Tracking Features and Pricing (October 22, 2026)",
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/OCP%20October%20Update%20on%20New%20Adult%20Use%20Inventory%20Tracking%20Features%20and%20Pricing.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-laws-2026",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Cannabis-related Legislation Update, Second Regular Session of the 132nd Legislature (May 2026)",
+      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/OCP%20Cannabis-related%20Legislation%20Update%20-%20132nd%20Second%20Regular%20Session.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-outdoor-2026-07",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Registration and Licensing Requirements for the Outdoor Cultivation of Cannabis (July 27, 2026)",
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Outdoor%20Cultivation%20Registration%20%26%20Licensing%20Requirements%20July%202026.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-outdoor-2026-08",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Additional Guidance for Registered Caregivers Regarding Outdoor Only Cultivation (August 27, 2026)",
+      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Caregiver%20Outdoor%20Only%20Cultivation%20Guidance%208.27.26.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-caregiver-inspection",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Criteria for Registered Caregiver Inspections (February 2023)",
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Caregiver%20Inspection%20List_February%202023.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-trip-ticket",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Medical program trip ticket instructions",
+      "url": "https://www11.maine.gov/dafs/ocp/medical-use/applications-forms/instructions",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-potency-labels",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Guidance on Verifying Potency Information on Medical Cannabis and Cannabis Product Labels (December 23, 2024)",
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Guidance%20Verifying%20Potency%20Information%20on%20Medical%20Cannabis%20%26%20Cannabis%20Product%20Labels.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ocp-dea-2026-11",
+      "kind": "regulator",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "Memo on Federal Reclassification of Medical Cannabis and Related DEA Registration (November 10, 2026)",
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/OCP%20Federal%20Reclassification%20of%20Medical%20Cannabis%20and%20Related%20DEA%20Registration%20Memo.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ccr-2",
+      "kind": "statute",
+      "publisher": "Maine Office of Cannabis Policy",
+      "title": "18-691 CMR ch. 2, Medical program rule (in effect since May 2018, older than much of the current medical law)",
+      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Administrative_Rule_18-691_CMR_ch2-Medical_Marijuana_Program_Rule.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-mrs-28b-102a",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 102-A, Definitions (data extracted 10/05/2026)",
+      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec102-A.html",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "me-mrs-28b-105",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 105, Tracking system (data extracted 10/05/2026)",
+      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec105.html",
+      "retrieved_on": "2026-11-07"
+    },
+    {
+      "id": "me-mrs-28b-205",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 205, License issuance and ownership limits",
+      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html",
+      "retrieved_on": "2026-11-28"
     },
     {
       "id": "me-mrs-28b-207",
       "kind": "statute",
-      "publisher": "Maine Legislature",
-      "title": "28-B M.R.S. § 207, Application fees; license fees",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 207, Application fees; license fees (data extracted 10/05/2026)",
       "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec207.html",
-      "retrieved_on": "2026-11-22"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-mrs-28b-213",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 213, Notice of new principal",
+      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec213.html",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "me-mrs-28b-301",
@@ -995,6 +2690,14 @@
       "title": "28-B M.R.S. § 301, Cultivation facility license types (data extracted 10/05/2026)",
       "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec301.html",
       "retrieved_on": "2026-11-21"
+    },
+    {
+      "id": "me-mrs-28b-402",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 402, Local authorization within municipalities",
+      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html",
+      "retrieved_on": "2026-11-28"
     },
     {
       "id": "me-mrs-28b-501",
@@ -1007,26 +2710,146 @@
     {
       "id": "me-mrs-28b-504",
       "kind": "statute",
-      "publisher": "Maine Legislature",
-      "title": "28-B M.R.S. § 504, Operation of cannabis stores",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 504, Operation of cannabis stores (data extracted 10/05/2026)",
       "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-20"
+    },
+    {
+      "id": "me-mrs-28b-511",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 511, Record keeping and inspection of records; audits",
+      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec511.html",
+      "retrieved_on": "2026-11-07"
+    },
+    {
+      "id": "me-mrs-28b-702",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 702, Signs, advertising and marketing",
+      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec702.html",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "me-mrs-28b-1501",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "28-B M.R.S. § 1501, Personal adult use of cannabis (data extracted 10/05/2026)",
+      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-mrs-22-2423a",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "22 M.R.S. § 2423-A, Authorized conduct for the medical use of cannabis",
+      "url": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html",
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "me-mrs-22-2425a",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "22 M.R.S. § 2425-A, Registry identification cards and registration certificates",
+      "url": "https://legislature.maine.gov/statutes/22/title22sec2425-A.html",
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "me-mrs-22-2428",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "22 M.R.S. § 2428, Registered dispensaries",
+      "url": "https://legislature.maine.gov/statutes/22/title22sec2428.html",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "id": "me-mrs-22-2429a",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "22 M.R.S. § 2429-A, Packaging and labeling requirements",
+      "url": "https://legislature.maine.gov/statutes/22/title22sec2429-A.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-mrs-22-2429d",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "22 M.R.S. § 2429-D, Local regulation",
+      "url": "https://legislature.maine.gov/statutes/22/title22sec2429-D.html",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "me-mrs-22-2430i",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "22 M.R.S. § 2430-I, Penalties, suspension and revocation",
+      "url": "https://legislature.maine.gov/statutes/22/title22sec2430-I.html",
+      "retrieved_on": "2026-12-11"
+    },
+    {
+      "id": "me-mrs-22-2430j",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "22 M.R.S. § 2430-J, Reporting; record keeping; labels (data extracted 10/05/2026)",
+      "url": "https://legislature.maine.gov/statutes/22/title22sec2430-J.html",
+      "retrieved_on": "2026-12-01"
     },
     {
       "id": "me-mrs-36-4923",
       "kind": "statute",
-      "publisher": "Maine Legislature",
-      "title": "36 M.R.S. § 4923, Excise tax imposed",
-      "url": "https://legislature.maine.gov/statutes/36/title36sec4923.html",
-      "retrieved_on": "2026-12-18"
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "36 M.R.S. § 4923, Excise tax imposed (data extracted 10/05/2026, with 2026 rates)",
+      "url": "https://legislature.maine.gov/statutes/36/title36sec4923-2.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-mrs-gib-115",
+      "kind": "government",
+      "publisher": "Maine Revenue Services",
+      "title": "General Information Bulletin No. 115, adult use cannabis tax changes (October 17, 2025)",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/GIB%20115_FINAL_2025_10_17_0.pdf",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "me-mrs-36-1811",
       "kind": "statute",
-      "publisher": "Maine Legislature",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
       "title": "36 M.R.S. § 1811, Sales tax",
       "url": "https://legislature.maine.gov/statutes/36/title36sec1811.html",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "id": "me-mrs-ib-60",
+      "kind": "government",
+      "publisher": "Maine Revenue Services",
+      "title": "Instructional Bulletin No. 60, Sales of Medical Cannabis (December 22, 2025)",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/IB60%20FINAL%20Sales%20of%20Medical%20Cannabis_2025_12_22_0.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-mrs-36-5122",
+      "kind": "statute",
+      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
+      "title": "36 M.R.S. § 5122, Income tax modifications",
+      "url": "https://legislature.maine.gov/legis/statutes/36/title36sec5122.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ld-1831",
+      "kind": "government",
+      "publisher": "Maine Legislature",
+      "title": "LD 1831, 132nd Legislature, micro cannabis facility license (text and status)",
+      "url": "https://www.mainelegislature.org/legis/bills/display_ps.asp?paper=HP1226&snum=132&PID=0",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "me-ld-1847",
+      "kind": "government",
+      "publisher": "Maine Legislature",
+      "title": "LD 1847, 132nd Legislature, medical cannabis testing and tracking (text and status)",
+      "url": "https://legislature.maine.gov/legis/bills/display_ps.asp?ld=1847&snum=132",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "me-leg-home",
@@ -1035,6 +2858,30 @@
       "title": "Maine Legislature home page (Find My Representative and Find My Senator)",
       "url": "https://legislature.maine.gov/",
       "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "me-leg-committees",
+      "kind": "government",
+      "publisher": "Maine Legislature",
+      "title": "Committee jurisdiction",
+      "url": "https://legislature.maine.gov/committee-jurisdiction",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "us-fincen-2026",
+      "kind": "government",
+      "publisher": "Financial Crimes Enforcement Network",
+      "title": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+      "url": "https://www.fincen.gov/sites/default/files/100/FinCEN-Guidance-FIN-2026-G001.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "us-fr-2026-08176",
+      "kind": "government",
+      "publisher": "Drug Enforcement Administration, Federal Register",
+      "title": "Schedules of Controlled Substances: rescheduling of certain marijuana to Schedule III, FR Doc. 2026-08176 (April 28, 2026)",
+      "url": "https://www.federalregister.gov/documents/2026/04/28/2026-08176/schedules-of-controlled-substances-rescheduling-of-food-and-drug-administration-approved-products",
+      "retrieved_on": "2026-10-27"
     },
     {
       "id": "az-ars-42-5452",
@@ -1083,166 +2930,77 @@
       "title": "ARM 42.39.104, License, application, and renewal fees",
       "url": "https://www.law.cornell.edu/regulations/montana/ARM-42-39-104",
       "retrieved_on": "2026-10-31"
-    },
-    {
-      "id": "me-mrs-28b-702",
-      "kind": "statute",
-      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
-      "title": "28-B M.R.S. § 702, Signs, advertising and marketing (data extracted 10/05/2026)",
-      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec702.html",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "me-ccr-30-final",
-      "kind": "statute",
-      "publisher": "Maine Office of Cannabis Policy",
-      "title": "18-691 CMR ch. 30, Compliance Rules for Adult Use Cannabis Establishments (final, effective November 6, 2024)",
-      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "me-ccr-30-2",
-      "kind": "statute",
-      "publisher": "Maine Office of Cannabis Policy (via Cornell LII)",
-      "title": "18-691 C.M.R. ch. 30, § 2, Tracking, Transportation and Authorized Transfers",
-      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-2",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "me-ccr-30-3",
-      "kind": "statute",
-      "publisher": "Maine Office of Cannabis Policy (via Cornell LII)",
-      "title": "18-691 C.M.R. ch. 30, § 3, Advertising",
-      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-3",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "me-ocp-metrc-2026-04",
-      "kind": "regulator",
-      "publisher": "Maine Office of Cannabis Policy",
-      "title": "An Update from OCP on Upcoming Adult Use Inventory Tracking System Features and Price Changes (April 2, 2026)",
-      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/An%20Update%20from%20OCP%20on%20Upcoming%20Adult%20Use%20Inventory%20Tracking%20System%20Features%20and%20Price%20Changes.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "me-ccr-30-4",
-      "kind": "statute",
-      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
-      "title": "18-691 C.M.R. ch. 30, § 4, Waste Management",
-      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-4",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "me-ccr-30-5",
-      "kind": "statute",
-      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
-      "title": "18-691 C.M.R. ch. 30, § 5, Packaging and Labeling",
-      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-5",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "me-ccr-30-6",
-      "kind": "statute",
-      "publisher": "Legal Information Institute (copy of Maine Office of Cannabis Policy rule)",
-      "title": "18-691 C.M.R. ch. 30, § 6, Enforcement (sub-§ 10, Cannabis Recalls)",
-      "url": "https://www.law.cornell.edu/regulations/maine/18-691-C-M-R-ch-30-SS-6",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "me-mrs-28b-511",
-      "kind": "statute",
-      "publisher": "Maine Legislature, Office of the Revisor of Statutes",
-      "title": "28-B M.R.S. § 511, Record keeping and inspection of records; audits (data extracted 10/05/2026)",
-      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec511.html",
-      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
     {
-      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec105.html",
-      "on": "2026-12-21",
-      "result": "rate limited (hourly web-fetch limit)"
+      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%205%20Final%20Effective%2012.07.26.pdf",
+      "on": "2026-12-25",
+      "result": "failed at www.maine.gov (client error); the same file opened at www1.maine.gov"
     },
     {
-      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec511.html",
-      "on": "2026-12-21",
-      "result": "rate limited (hourly web-fetch limit)"
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf",
+      "on": "2026-12-25",
+      "result": "the reader stops at 120,000 characters, at the start of § 1(11); §§ 2 to 6 were read on the Cornell LII copies"
     },
     {
-      "url": "https://www.maine.gov/dafs/ocp/stakeholders/inventory-tracking",
-      "on": "2026-12-21",
-      "result": "failed at the site (client error); nothing retrieved"
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2020%20Final.pdf",
+      "on": "2026-12-25",
+      "result": "the reader stops at 120,000 characters, at the start of § 11; §§ 11 and 12 were read on the Cornell LII copies"
     },
     {
-      "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/691c030 - JUL 2025.docx",
-      "on": "2026-12-21",
-      "result": "failed at site (client error), nothing retrieved"
-    },
-    {
-      "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/691c030%20-%20JUL%202025.docx",
-      "on": "2026-12-21",
-      "result": "failed at site (client error), nothing retrieved"
-    },
-    {
-      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf",
-      "on": "2026-12-21",
-      "result": "loaded; reader cut off at 120,000 characters inside § 1(8)(F); §§ 2-6 seen only in table of contents"
-    },
-    {
-      "url": "https://revenue.mt.gov/cannabis/cannabis-licenses/cultivator-licenses",
-      "on": "2026-12-21",
-      "result": "not fetched: robots.txt could not be read"
+      "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%205%20Final%20Effective%2012.07.26.pdf",
+      "on": "2026-12-25",
+      "result": "the reader stops at 120,000 characters, at the start of § 6; §§ 6 to 11 not read in the December 2026 version"
     },
     {
       "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/691c030%20-%20JUL%202025.docx",
-      "on": "2026-12-21",
-      "result": "failed at site (client error); nothing retrieved"
+      "on": "2026-12-25",
+      "result": "failed at site (client error) on December 21, 2026; nothing retrieved"
     },
     {
-      "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf",
-      "on": "2026-12-21",
-      "result": "Read the 120,000 characters WebFetch returns (two passes); the file is longer and the end was cut off (recall, tracking-outage and ownership sections not reached). Stored copy, date unknown."
+      "url": "https://legislature.maine.gov/statutes/22/title22sec2430-G.html",
+      "on": "2026-12-25",
+      "result": "loaded, but the section is repealed; record duties are now in § 2430-J"
     },
     {
-      "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec511.html",
-      "on": "2026-12-21",
-      "result": "Read."
+      "url": "https://legislature.maine.gov/statutes/36/title36sec4923.html",
+      "on": "2026-12-25",
+      "result": "loaded an older stored copy with the 2025 rates; the current version is title36sec4923-2.html"
     }
   ],
   "gaps": [
-    "Adult-use program rule (18-691 CMR ch. 1) not read: the rule's web address could not be located with today's research tool limits. Security, video, waste, testing, packaging, labeling, inventory counts, employee badge and record-retention rules are therefore missing, as are the written policies that rule requires.",
-    "The fee statute sets maximum license fees; the amounts OCP actually charges were not confirmed.",
-    "Statewide license cap and social equity program not established (comparison values left null).",
-    "Medical program rules for caregivers and dispensaries (beyond the OCP FAQ fee table) not reviewed.",
-    "Find My Representative and Find My Senator are listed on the Legislature's home page; their direct addresses were not confirmed. Committee that hears cannabis bills not confirmed from a source.",
-    "Number of towns that have opted in not established.",
-    "No physical inventory count frequency found in 18-691 C.M.R. ch. 30, § 2 or the readable part of § 1; only same-day system reconciliation.",
-    "Plant tagging thresholds not in ch. 30, § 2.",
-    "Consumer sample per-day limits not confirmed from the rule (§ 1 text past 100,000 characters was not read); the existing OCP FAQ figure (2 per person per day) was not re-read today.",
-    "No audience-percentage limit (e.g. 30% or 15% under 21) in 28-B § 702 or ch. 30, § 3; the rule uses 'reasonable steps' to avoid minors.",
-    "No general anything-of-value or tied-house rule between licensees found in ch. 30 as read; the trade-sample 'no consideration' rule, store discount and below-cost rules, and the testing-lab gift ban are what exists.",
-    "28-B M.R.S. §§ 105 (tracking system), 510 (limited access areas) and 511 (record keeping, audits) not read: fetch limit.",
-    "Existing entries (delivery, track-trace, sales-id citing 28-B §§ 501, 504 and the OCP FAQ) were not re-read today; citations unchecked.",
-    "Cornell copies of ch. 30 show no history note; the OCP final PDF gives effective date November 6, 2024. Later amendments not checked.",
-    "No rule text found on how cannabis waste destruction is witnessed or logged (beyond camera coverage); § 4 sets no witness, log or hold-time rule.",
-    "Recall rule sets no deadlines for licensee notice, holds or destruction, and does not address licensee-started recalls or a written recall plan.",
-    "No general required training hours or topics for all employees found in ch. 30; IIC issuance rules are in another chapter (reported as ch. 20) that was not read.",
-    "Acceptable ID types are set by Department rule (28-B § 504(4)(B)) and were not listed in ch. 30 § 1 as read.",
-    "Accident reporting during transport is not addressed in § 2.",
-    "The OCP final PDF of ch. 30 was read only through its table of contents for §§ 4-6 (text past 100,000 characters not reached); section text came from the Cornell LII copies.",
-    "Ch. 30 recall notice (§ 6(10)), tracking-system outage notice and change-of-ownership or manager notice were past the point where the PDF was cut off; the state file's leads for these come from Cornell LII, not an official copy read today.",
-    "No employee training frequency found in the part of ch. 30 read."
+    "18-691 C.M.R. ch. 5, §§ 6 to 11 (certificates of analysis, lab records, waste, change notices, fees) in the version effective December 7, 2026 could not be read. The older Cornell copy asks for 30 days’ notice of lab ownership, location, floor plan and major equipment changes and a 3-business-day hold on lab waste; not confirmed in the new version, so left out of the policies.",
+    "18-691 C.M.R. ch. 30, §§ 2 to 6 and ch. 20, §§ 11 and 12 were read on Cornell LII copies, because the official PDFs are cut off by the reading tool. OCP lists both chapters as unchanged since November 6, 2024.",
+    "18-691 C.M.R. ch. 30, § 1(11)(A)(5) onward (the rest of the sample collection, transport and receipt records list) not read.",
+    "Tier 1 canopy fee: the law allows up to $250 outdoors. The fee table in ch. 10, § 2(6) as read shows only the $500 indoor figure.",
+    "The medical program rule on OCP’s site (18-691 C.M.R. ch. 2) dates from 2018, and the medical law has changed many times since. Where they differ, this file follows the law and newer OCP guidance.",
+    "18-691 C.M.R. ch. 4 (medical manufacturing facilities) not read. Fees for dispensaries and medical makers are the ranges in the law, not the amounts OCP charges.",
+    "The law found for caregivers does not spell out how to check a patient’s certification and ID before a sale.",
+    "Fingerprint checks for medical registrants (P.L. 2025, ch. 611) wait on FBI approval, which OCP had not received when it wrote its 2026 update.",
+    "36 M.R.S. § 4923(7) has two 2025 versions that conflict on nursery sales; the later one keeps nursery sales taxable.",
+    "No physical count schedule, alarm test schedule, odor plan, adverse event deadline or public complaint procedure found in the adult-use rules read.",
+    "No social equity program found; comparison value left null. The number of towns that have opted in was not found in an official source.",
+    "Accepted ID types: the rule asks for approved government-issued photo ID, but the list was not found in the parts read.",
+    "The caregiver inspection criteria are dated February 2023; the medical law has changed since.",
+    "The direct address of the legislator lookup tool was not confirmed; the link goes to the Legislature’s home page, which has it."
   ],
   "operating_rules": {
     "retention": {
-      "value": "current tax year plus the 6 tax years before it",
-      "citation": "28-B M.R.S. § 511(1)",
+      "value": "The current tax year plus the 6 tax years before it for adult-use licensees. Medical caregivers and dispensaries keep records 4 years. Lab analytical records and sample collection records are kept at least 5 years",
+      "short": "the current tax year plus the 6 tax years before it",
+      "citation": "28-B M.R.S. § 511(1); 18-691 C.M.R. ch. 30, § 2(4)(A), § 1(6)(E), § 1(11)(A); 22 M.R.S. § 2430-J(1)(B)",
       "source_ids": [
-        "me-mrs-28b-511"
+        "me-mrs-28b-511",
+        "me-ccr-30-2",
+        "me-ccr-30-final",
+        "me-ccr-30-1",
+        "me-mrs-22-2430j"
       ]
     },
     "camera_days": {
       "value": "45 days",
+      "short": "45 days",
       "citation": "18-691 C.M.R. ch. 30, § 1(2)(A)(4)(c)",
       "source_ids": [
         "me-ccr-30-final"
@@ -1253,7 +3011,7 @@
         "policies": [
           "security"
         ],
-        "text": "Report security breaches to the Office of Cannabis Policy in writing within 24 hours.",
+        "text": "Report any security breach to OCP in writing within 24 hours.",
         "citation": "18-691 C.M.R. ch. 30, § 1(1)(C)(5)(c)",
         "source_ids": [
           "me-ccr-30-final"
@@ -1261,9 +3019,10 @@
       },
       {
         "policies": [
-          "security"
+          "security",
+          "emergency"
         ],
-        "text": "Get Office approval before material changes to security systems; a change made in an emergency must be reported within 24 hours.",
+        "text": "Get OCP approval before a material security change. Report a change made in an emergency within 24 hours.",
         "citation": "18-691 C.M.R. ch. 30, § 1(2)(D)(2)",
         "source_ids": [
           "me-ccr-30-final"
@@ -1271,35 +3030,404 @@
       },
       {
         "policies": [
-          "all"
+          "security",
+          "delivery"
         ],
-        "text": "Develop, get approval for and operate under the facility plan of record; the licensee is solely responsible for operating the establishment under that plan.",
-        "citation": "18-691 C.M.R. ch. 30, § 1(4)(A)(1), (4)(C)",
+        "text": "Upload delivery and event video to your server within 24 hours.",
+        "citation": "18-691 C.M.R. ch. 30, § 1(2)(A)(4)(b)(vi)",
         "source_ids": [
           "me-ccr-30-final"
         ]
       },
       {
         "policies": [
-          "all",
-          "employee-training"
+          "visitor-access"
         ],
-        "text": "The licensee is responsible for running the business in line with Maine law and rules and for controlling its own conduct and the conduct of its employees.",
-        "citation": "18-691 C.M.R. ch. 30, § 1(3)(A)(1), (3)",
+        "text": "If an emergency brings a minor into a grow, maker or lab, tell OCP within 48 hours.",
+        "citation": "18-691 C.M.R. ch. 30, § 1(1)(A)(1)(a)",
         "source_ids": [
           "me-ccr-30-final"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Reconcile stock on site, stock in transit and all sales in Metrc by 11:59 p.m. the same day.",
+        "citation": "18-691 C.M.R. ch. 30, § 2(1)(D)(1)",
+        "source_ids": [
+          "me-ccr-30-2"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "transport"
+        ],
+        "text": "Enter received product in Metrc by close of business the day it arrives.",
+        "citation": "18-691 C.M.R. ch. 30, § 2(2)(F)(1)(c)",
+        "source_ids": [
+          "me-ccr-30-2"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "emergency"
+        ],
+        "text": "Tell OCP at once when you lose Metrc access. Enter all outage activity when it returns, tell OCP again, and write down the cause and times.",
+        "citation": "18-691 C.M.R. ch. 30, § 2(1)(F)",
+        "source_ids": [
+          "me-ccr-30-2"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Finish each delivery record in Metrc by 11:59 p.m. the same day. Bring refused orders back the same day.",
+        "citation": "18-691 C.M.R. ch. 30, § 2(2)(D)(5), (E)(10)",
+        "source_ids": [
+          "me-ccr-30-2"
         ]
       },
       {
         "policies": [
           "delivery",
-          "sales-id",
-          "employee-training"
+          "sales-id"
         ],
-        "text": "Staff who deliver cannabis must be trained to verify the age and identity of the customer.",
-        "citation": "18-691 C.M.R. ch. 30, § 8(F)(3)",
+        "text": "No sales or deliveries between 10 p.m. and 7 a.m., or outside shorter local hours.",
+        "citation": "18-691 C.M.R. ch. 30, § 1(8)(A)(1), (C)(17)",
         "source_ids": [
           "me-ccr-30-final"
+        ]
+      },
+      {
+        "policies": [
+          "diversion-prevention",
+          "quality-testing"
+        ],
+        "text": "Labs: tell OCP within one business day of an unexplained loss of 5% or more of an unpackaged batch sample, of any packaged unit, or of theft or other crime.",
+        "citation": "18-691 C.M.R. ch. 30, § 1(6)(H)(7)",
+        "source_ids": [
+          "me-ccr-30-final"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: enter passing results in Metrc within one business day of the final quality review.",
+        "citation": "18-691 C.M.R. ch. 40, § 2(3)(B)",
+        "source_ids": [
+          "me-ccr-40"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Retest, remediate or destroy a failed batch within 30 days of the lab’s notice.",
+        "citation": "18-691 C.M.R. ch. 40, § 2(4)(E)",
+        "source_ids": [
+          "me-ccr-40"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: tell OCP and the Maine CDC within 48 hours when an instrument stops working.",
+        "citation": "18-691 C.M.R. ch. 5, § 5(7)(A)(1)",
+        "source_ids": [
+          "me-ccr-5"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: send weekly data files to OCP by 5 p.m. each Monday.",
+        "citation": "OCP notice of revised testing rules, November 19, 2026",
+        "source_ids": [
+          "me-ocp-testing-notice-2026-11"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: answer a failed proficiency test within 30 days and file the corrective action report within 180 days. Keep proficiency records 5 years.",
+        "citation": "18-691 C.M.R. ch. 5, § 3(4)(C)(2), (D)(1)",
+        "source_ids": [
+          "me-ccr-5"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: apply for certification renewal at least 60 days before it expires. Answer on-site assessment findings within 30 days.",
+        "citation": "18-691 C.M.R. ch. 5, § 3(1)(A)(3), (B)(2)-(3)",
+        "source_ids": [
+          "me-ccr-5"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "ownership-reporting"
+        ],
+        "text": "Labs: send proof of accreditation within 5 business days of getting it. Report a denial within 1 business day.",
+        "citation": "18-691 C.M.R. ch. 5, § 2(2)(B)",
+        "source_ids": [
+          "me-ccr-5"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "ownership-reporting"
+        ],
+        "text": "Labs: report key staff changes within 5 days. Tell OCP and the CDC if the director will be away more than 60 days in a row.",
+        "citation": "OCP notice, November 19, 2026; 18-691 C.M.R. ch. 5, § 4(1)(B)(4)",
+        "source_ids": [
+          "me-ocp-testing-notice-2026-11",
+          "me-ccr-5"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "employee-training"
+        ],
+        "text": "Sample collectors: 8 hours of training at the start and 8 hours each year, when available.",
+        "citation": "18-691 C.M.R. ch. 30, § 1(10)(A)(3)",
+        "source_ids": [
+          "me-ccr-30-final"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "track-trace"
+        ],
+        "text": "Sample collectors and labs: enter samples in Metrc by 11:59 p.m. the day they are collected or received.",
+        "citation": "18-691 C.M.R. ch. 30, § 1(6)(B)(4), § 1(10)(B)(4)",
+        "source_ids": [
+          "me-ccr-30-final"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Keep sample collection records at least 5 years. Labs keep analytical records at least 5 years and answer a missing-records request within 7 calendar days.",
+        "citation": "18-691 C.M.R. ch. 30, § 1(6)(E), § 1(10)(D)(2), § 1(11)(A)",
+        "source_ids": [
+          "me-ccr-30-final",
+          "me-ccr-30-1"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "State ID cards last two years. Report a lost or stolen card at once, and a fake or misused card within 24 hours.",
+        "citation": "18-691 C.M.R. ch. 20, § 1(1)(B), § 1(3)(C), (F)",
+        "source_ids": [
+          "me-ccr-20"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Get OCP approval before anyone gets or grows an ownership stake of 5% or more.",
+        "citation": "18-691 C.M.R. ch. 20, § 12(1)",
+        "source_ids": [
+          "me-ccr-20-12"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Tell OCP within 5 business days when a financial interest ends or changes in a big way.",
+        "citation": "18-691 C.M.R. ch. 20, § 12(2)(C)",
+        "source_ids": [
+          "me-ccr-20-12"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "emergency"
+        ],
+        "text": "If an owner dies, is disabled or goes bankrupt, file within 45 days when a court named the stand-in, or 60 days when OCP approved one.",
+        "citation": "18-691 C.M.R. ch. 20, § 12(4)(D)-(E)",
+        "source_ids": [
+          "me-ccr-20-12"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "When you move, stop all activity at the old site within 90 days of moving the first product, and tell OCP in writing when it ends.",
+        "citation": "18-691 C.M.R. ch. 20, § 11(2)(C)",
+        "source_ids": [
+          "me-ccr-20-11"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Get approval before any material facility plan change, including closing for more than 30 days. OCP answers within 30 days.",
+        "citation": "18-691 C.M.R. ch. 30, § 1(4)(D)",
+        "source_ids": [
+          "me-ccr-30-final"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Give OCP written notice at least 48 hours before you close for good, with a full inventory count.",
+        "citation": "18-691 C.M.R. ch. 30, § 6(6)",
+        "source_ids": [
+          "me-ccr-30-6"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Renew every year. OCP reminds you 90 days ahead and may charge $2,500 more if your complete renewal arrives less than 30 days before the license expires.",
+        "citation": "18-691 C.M.R. ch. 20, § 10(1)(D); ch. 10, § 2(9)",
+        "source_ids": [
+          "me-ccr-20",
+          "me-ccr-10"
+        ]
+      },
+      {
+        "policies": [
+          "emergency"
+        ],
+        "text": "If an emergency forces you off your approved plan, tell OCP within 1 business day and update the plan within 5 business days.",
+        "citation": "18-691 C.M.R. ch. 30, § 6(5)",
+        "source_ids": [
+          "me-ccr-30-6"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "If OCP asks for a plan of correction, send it within 5 business days of the notice. Medical registrants have 5 days.",
+        "citation": "18-691 C.M.R. ch. 30, § 6(1)(H); 22 M.R.S. § 2430-I(10)",
+        "source_ids": [
+          "me-ccr-30-6",
+          "me-mrs-22-2430i"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Have business records ready when OCP gives 24 hours’ notice. OCP can audit no more than twice in 6 months.",
+        "citation": "28-B M.R.S. § 511(1)",
+        "source_ids": [
+          "me-mrs-28b-511"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "transport"
+        ],
+        "text": "Medical caregivers, dispensaries and makers: keep all books, transfer records and trip tickets 4 years.",
+        "citation": "22 M.R.S. § 2430-J(1)(B)",
+        "source_ids": [
+          "me-mrs-22-2430j"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Medical sales: 2.5 ounces per patient transaction, and 2.5 ounces in any 15 days for a visiting patient.",
+        "citation": "22 M.R.S. § 2423-A(2)(A-1), § 2428",
+        "source_ids": [
+          "me-mrs-22-2423a",
+          "me-mrs-22-2428"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Medical registrants: cards for caregivers last 1 year. Report a lost card within 10 days.",
+        "citation": "22 M.R.S. § 2425-A(5), (11)(A)",
+        "source_ids": [
+          "me-mrs-22-2425a"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts"
+        ],
+        "text": "Trade sample caps run by calendar month for each business that receives them. Staff sample caps run by 90 days for each worker.",
+        "citation": "18-691 C.M.R. ch. 30, § 3(8)(A)(4), (B)(1)(g)",
+        "source_ids": [
+          "me-ccr-30-3"
+        ]
+      },
+      {
+        "policies": [
+          "advertising",
+          "packaging-labeling"
+        ],
+        "text": "Allow 30 days if you ask OCP to review an ad or label first. Keep each approval and print its number on the piece.",
+        "citation": "18-691 C.M.R. ch. 30, § 3(7), § 5(1)(E)-(F)",
+        "source_ids": [
+          "me-ccr-30-3",
+          "me-ccr-30-5"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm"
+        ],
+        "text": "Outdoor-only caregivers: mature plants from March through December only. From January 1, 2028, no growing at all in January and February unless the law changes.",
+        "citation": "22 M.R.S. § 2423-A(2)(B-1); OCP guidance, August 27, 2026",
+        "source_ids": [
+          "me-mrs-22-2423a",
+          "me-ocp-outdoor-2026-08"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Event sales: ask the town at least 45 days ahead and file the $200 state permit application at least 30 days ahead.",
+        "citation": "18-691 C.M.R. ch. 20, § 9(2)",
+        "source_ids": [
+          "me-ccr-20"
+        ]
+      },
+      {
+        "policies": [
+          "sanitation",
+          "emergency"
+        ],
+        "text": "Hazardous extraction: get a Maine-licensed engineer’s certification from within the last 24 months at renewal.",
+        "citation": "18-691 C.M.R. ch. 20, § 10(1)(G)",
+        "source_ids": [
+          "me-ccr-20"
         ]
       }
     ]

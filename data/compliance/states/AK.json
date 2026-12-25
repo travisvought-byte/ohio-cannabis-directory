@@ -2,16 +2,17 @@
   "state": "AK",
   "name": "Alaska",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Marijuana Control Board, staffed by the Alcohol and Marijuana Control Office (AMCO), licenses marijuana businesses under AS 17.38 and 3 AAC 306. Small growers can get a limited cultivation license for fewer than 500 square feet ($1,000 application fee plus $1,000 license fee, $1,400 to renew). The biggest cost is the state tax: cultivators pay $50 per ounce when they sell to stores and manufacturers, which a 2023 state task force found equals 24% to 50% of wholesale value.",
+  "as_of": "2026-12-25",
+  "summary": "The Marijuana Control Board makes the rules and the Alcohol and Marijuana Control Office (AMCO) runs the program, under AS 17.38 and 3 AAC 306. A small grower with fewer than 500 square feet pays a $1,000 application fee and $1,000 a year. The hardest cost is the state tax: growers pay $50 an ounce on mature bud. The strictest limits are residency (every owner must be an Alaska resident) and no home delivery.",
   "regulator": {
     "name": "Alaska Marijuana Control Board and Alcohol & Marijuana Control Office (AMCO)",
     "url": "https://www.commerce.alaska.gov/web/amco/MarijuanaFAQs",
-    "rules_url": "https://commerce.alaska.gov/web/Portals/9/pub/MCB/StatutesAndRegulations/3 AAC 306 - Marijuana Regulations Effective 4.25.2025.pdf",
+    "rules_url": "https://www.commerce.alaska.gov/web/amco/MarijuanaRegulations",
     "contact_url": "https://www.commerce.alaska.gov/web/amco/MarijuanaFAQs",
     "source_ids": [
+      "ak-amco-regs",
       "ak-amco-faq",
-      "ak-3aac-306"
+      "ak-amco-aac-pdf"
     ]
   },
   "license_types": [
@@ -19,46 +20,52 @@
       "id": "limited-cultivation",
       "name": "Limited marijuana cultivation facility",
       "category": "cultivation",
-      "plain": "For grows with fewer than 500 square feet under cultivation.",
-      "annual_fee": "$1,000 new; $1,400 renewal (plus $600 renewal application fee)",
+      "plain": "For grows with fewer than 500 square feet under cultivation. Same rights and limits as a standard grower otherwise.",
+      "annual_fee": "$1,000, new or renewal (plus $600 renewal application fee)",
       "application_fee": "$1,000",
       "source_ids": [
-        "ak-3aac-306",
-        "ak-3aac-306-400"
+        "ak-306-400",
+        "ak-306-410",
+        "ak-306-100"
       ]
     },
     {
       "id": "standard-cultivation",
       "name": "Standard marijuana cultivation facility",
       "category": "cultivation",
-      "plain": "Commercial cultivation with no size limit stated in the license section.",
-      "annual_fee": "$5,000 new; $7,000 renewal (plus $600 renewal application fee)",
+      "plain": "Grows, cures, packages and sells marijuana to stores, makers and other growers. The license section sets no size limit.",
+      "annual_fee": "$5,000, new or renewal (plus $600 renewal application fee)",
       "application_fee": "$1,000",
       "source_ids": [
-        "ak-3aac-306",
-        "ak-3aac-306-400"
+        "ak-306-400",
+        "ak-306-405",
+        "ak-306-100"
       ]
     },
     {
       "id": "retail-store",
       "name": "Retail marijuana store",
       "category": "retail",
-      "plain": "Sells marijuana and products to adults 21 and older. May add an onsite consumption endorsement.",
-      "annual_fee": "$5,000 new; $7,000 renewal (plus $600 renewal application fee)",
+      "plain": "Sells marijuana and products to adults 21 and older, in the store or through an approved walk-up or drive-through window.",
+      "annual_fee": "$5,000, new or renewal (plus $600 renewal application fee)",
       "application_fee": "$1,000",
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-305",
+        "ak-306-380",
+        "ak-306-100"
       ]
     },
     {
       "id": "product-manufacturing",
       "name": "Standard marijuana product manufacturing facility",
       "category": "manufacturing",
-      "plain": "Makes edibles, concentrates and other products.",
-      "annual_fee": "$5,000 new; $7,000 renewal",
+      "plain": "Makes edibles, concentrates, topicals and other products. The board approves each product first.",
+      "annual_fee": "$5,000, new or renewal (plus $600 renewal application fee)",
       "application_fee": "$1,000",
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-505",
+        "ak-306-525",
+        "ak-306-100"
       ]
     },
     {
@@ -66,43 +73,49 @@
       "name": "Marijuana concentrate manufacturing facility",
       "category": "manufacturing",
       "plain": "Makes concentrates only.",
-      "annual_fee": "$1,000 new; $2,000 renewal",
+      "annual_fee": "$1,000, new or renewal (plus $600 renewal application fee)",
       "application_fee": "$1,000",
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-515",
+        "ak-306-100"
       ]
     },
     {
       "id": "testing-facility",
       "name": "Marijuana testing facility",
       "category": "testing",
-      "plain": "Tests marijuana and products before sale.",
-      "annual_fee": "$1,000 new; $5,000 renewal",
+      "plain": "Independent lab. Its owners and workers may not have an interest in any other type of marijuana license.",
+      "annual_fee": "$1,000, new or renewal (plus $600 renewal application fee)",
       "application_fee": "$1,000",
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-605",
+        "ak-306-610",
+        "ak-306-100"
       ]
     },
     {
       "id": "onsite-consumption",
       "name": "Onsite consumption endorsement",
       "category": "retail",
-      "plain": "Lets a retail store run an area where customers can use marijuana bought there. Edibles sold for onsite use are capped at 25 mg THC per person per day.",
-      "annual_fee": "$2,000",
-      "application_fee": null,
+      "plain": "Lets a store run an area where customers use marijuana bought there. Edibles only in a shared building; any method in a freestanding store.",
+      "annual_fee": "$2,000 (plus $600 renewal application fee)",
+      "application_fee": "$1,000",
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-370",
+        "ak-306-100"
       ]
     },
     {
       "id": "handler-permit",
       "name": "Marijuana handler permit",
       "category": "all",
-      "plain": "Every licensee, employee and agent on the premises needs a handler permit before working there.",
-      "annual_fee": "$50 renewal",
+      "plain": "A personal card for every licensee, employee and agent. Good for three years from the date of the course certificate.",
+      "annual_fee": "$50 to renew, every three years",
       "application_fee": "$50",
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-700",
+        "ak-306-100",
+        "ak-amco-handler"
       ]
     }
   ],
@@ -113,40 +126,170 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Every new license, conversion or transfer starts with a $1,000 application fee plus the annual license fee. Licenses renew every year, with a $600 renewal application fee.",
+      "plain": "There are four kinds of license: grower, product maker, store and lab. A new license costs $1,000 to apply plus the yearly license fee. Every license runs on the same clock: renewals are due June 30, and a license that is not renewed expires at midnight on August 31.",
       "qa": [
         {
           "q": "Is there a small-grower license?",
           "a": "yes",
-          "detail": "The limited cultivation license covers fewer than 500 square feet under cultivation. License fee $1,000 new, $1,400 to renew.",
-          "citation": "3 AAC 306.400(a)(2); 3 AAC 306.100(d)",
+          "detail": "The limited cultivation license covers fewer than 500 square feet under cultivation. The license fee is $1,000 a year, new or renewed.",
+          "citation": "3 AAC 306.400(a)(2); 3 AAC 306.100(d)(2)",
           "source_ids": [
-            "ak-3aac-306-400",
-            "ak-3aac-306"
+            "ak-306-400",
+            "ak-306-100"
           ]
         },
         {
           "q": "Do I renew every year?",
           "a": "yes",
-          "detail": "Renewal application fee is $600, plus a $1,000 late fee if filed late.",
-          "citation": "3 AAC 306.100(b)",
+          "detail": "File the renewal and pay by June 30. The renewal application fee is $600 plus the license fee. AMCO sends a notice by May 1, but you must file even if it never arrives.",
+          "citation": "3 AAC 306.035(a); 3 AAC 306.100(b)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-035",
+            "ak-306-100"
+          ]
+        },
+        {
+          "q": "Can I renew late?",
+          "a": "yes",
+          "detail": "Between July 1 and August 31 with a $1,000 late fee. After midnight on August 31 the license is expired.",
+          "citation": "3 AAC 306.035(e), (g); 3 AAC 306.100(b)",
+          "source_ids": [
+            "ak-306-035",
+            "ak-306-100"
+          ]
+        },
+        {
+          "q": "Can I get an expired license back?",
+          "a": "depends",
+          "detail": "Apply for reinstatement by September 30 of the same year. The fee equals 100% of the renewal license fee, on top of the renewal fees. You can only be reinstated once in five years, and the board can say no.",
+          "citation": "3 AAC 306.035(i)-(j); 3 AAC 306.080(c); 3 AAC 306.100(b)",
+          "source_ids": [
+            "ak-306-035",
+            "ak-306-080",
+            "ak-306-100"
+          ]
+        },
+        {
+          "q": "Did renewal fees go down?",
+          "a": "yes",
+          "detail": "Since May 29, 2025 a renewal costs the same as a new license: $5,000 for stores, standard growers and standard makers, and $1,000 for limited growers, concentrate makers and labs.",
+          "citation": "3 AAC 306.100(d)",
+          "source_ids": [
+            "ak-306-100",
+            "ak-amco-regs",
+            "ak-amco-aac-pdf"
           ]
         },
         {
           "q": "Do I need a written operating plan?",
           "a": "yes",
-          "detail": "The plan covers security, inventory tracking, employee qualification and training, waste disposal, transportation and delivery, and signage and advertising.",
-          "citation": "3 AAC 306.020(c)",
+          "detail": "It covers security, inventory tracking, employee qualification and training, waste disposal, transportation and delivery, and signage and advertising. Each license type adds more items.",
+          "citation": "3 AAC 306.020(c); 3 AAC 306.315(1)(B); 3 AAC 306.420(2); 3 AAC 306.520(1)(C); 3 AAC 306.615(1)(B)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-020",
+            "ak-306-315",
+            "ak-306-420",
+            "ak-306-520",
+            "ak-306-615",
+            "ak-amco-forms"
+          ]
+        },
+        {
+          "q": "Do I have to follow the plan the board approved?",
+          "a": "yes",
+          "detail": "The business must run the way the approved plan says. A change needs approval and a $250 fee.",
+          "citation": "3 AAC 306.703; 3 AAC 306.100(c)",
+          "source_ids": [
+            "ak-306-703",
+            "ak-306-100"
+          ]
+        },
+        {
+          "q": "Does every owner have to live in Alaska?",
+          "a": "yes",
+          "detail": "Every owner, partner, member, officer, director and shareholder must be a resident. That means eligible for the most recent Permanent Fund dividend. A renewing owner with a good, temporary reason can ask for an exception.",
+          "citation": "3 AAC 306.015(b), (f)(2); 3 AAC 306.035(h)",
+          "source_ids": [
+            "ak-306-015",
+            "ak-306-035",
+            "ak-amco-faq"
+          ]
+        },
+        {
+          "q": "Can someone who is not on the license share the profits?",
+          "a": "no",
+          "detail": "No one but the licensees may have a direct or indirect financial interest. Percentage rent and consulting fees for allowed services do not count as an interest.",
+          "citation": "3 AAC 306.015(a), (f)(1)",
+          "source_ids": [
+            "ak-306-015"
+          ]
+        },
+        {
+          "q": "Can a past felony block me?",
+          "a": "yes",
+          "detail": "No license if less than five years have passed since a felony conviction, or if the person is on probation or parole for it. Some misdemeanors in the last two or five years also count.",
+          "citation": "AS 17.38.200(i); 3 AAC 306.010(d)",
+          "source_ids": [
+            "ak-as-17-38-200",
+            "ak-306-010"
+          ]
+        },
+        {
+          "q": "Can one owner hold grow, maker and store licenses?",
+          "a": "yes",
+          "detail": "The operations stay in separate rooms with secure doors unless the board approves shared space. A lab can never be mixed with the others.",
+          "citation": "3 AAC 306.305(c); 3 AAC 306.405(b); 3 AAC 306.505(b); 3 AAC 306.610(b)",
+          "source_ids": [
+            "ak-306-305",
+            "ak-306-405",
+            "ak-306-505",
+            "ak-306-610"
+          ]
+        },
+        {
+          "q": "Is there a statewide cap on licenses?",
+          "a": "no",
+          "detail": "AMCO says the state sets no cap. Local governments may limit the number.",
+          "citation": "AS 17.38.210(b)",
+          "source_ids": [
+            "ak-as-17-38-210",
+            "ak-amco-faq"
+          ]
+        },
+        {
+          "q": "Do I have to advertise my application?",
+          "a": "yes",
+          "detail": "Post the notice for 10 days at the site and one other public spot, run a newspaper ad once a week for three weeks (or radio twice a week for three weeks), and send copies to the local government and community council. All of it must fall within the 90 days before you submit.",
+          "citation": "3 AAC 306.025(b)-(c)",
+          "source_ids": [
+            "ak-306-025"
           ]
         }
       ],
       "source_ids": [
-        "ak-3aac-306",
-        "ak-3aac-306-400"
+        "ak-306-400",
+        "ak-306-100",
+        "ak-306-035",
+        "ak-306-080",
+        "ak-amco-regs",
+        "ak-amco-aac-pdf",
+        "ak-306-020",
+        "ak-306-315",
+        "ak-306-420",
+        "ak-306-520",
+        "ak-306-615",
+        "ak-amco-forms",
+        "ak-306-703",
+        "ak-306-015",
+        "ak-amco-faq",
+        "ak-as-17-38-200",
+        "ak-306-010",
+        "ak-306-305",
+        "ak-306-405",
+        "ak-306-505",
+        "ak-306-610",
+        "ak-as-17-38-210",
+        "ak-306-025"
       ]
     },
     {
@@ -155,94 +298,253 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Local governments can prohibit marijuana sales, specific license types or onsite consumption, and can protest a license application.",
+      "plain": "Cities and boroughs can ban marijuana businesses, limit how many there are, and set hours and zoning. They can also protest your license, every year if they want to.",
       "qa": [
         {
           "q": "Can my borough or city ban marijuana businesses?",
           "a": "yes",
-          "detail": "By majority vote or ordinance, covering sales, certain license types or onsite consumption.",
-          "citation": "3 AAC 306.200",
+          "detail": "By a vote of the people or an ordinance. The ban can cover all sales, certain license types or onsite consumption.",
+          "citation": "3 AAC 306.200(a); AS 17.38.210(a)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-200",
+            "ak-as-17-38-210"
           ]
         },
         {
-          "q": "Can the local government object to my application?",
+          "q": "If a ban passes, do existing licenses end?",
           "a": "yes",
-          "detail": "It may protest within 60 days. Protests can be conditional, and the board can add the recommended conditions to your license.",
-          "citation": "3 AAC 306.060",
+          "detail": "They are void 90 days after the vote is certified, or 90 days after an ordinance takes effect.",
+          "citation": "3 AAC 306.250",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-250"
+          ]
+        },
+        {
+          "q": "Can the local government object to my application or renewal?",
+          "a": "yes",
+          "detail": "It has 60 days after AMCO sends notice. The board denies the application unless the protest is arbitrary, capricious and unreasonable. A protest can also be conditional.",
+          "citation": "3 AAC 306.060(a)",
+          "source_ids": [
+            "ak-306-060"
+          ]
+        },
+        {
+          "q": "Is there a distance rule?",
+          "a": "yes",
+          "detail": "500 feet from school grounds, youth and recreation centers, churches and correctional facilities, measured along the shortest walking route. AMCO says no local variance is available.",
+          "citation": "3 AAC 306.010(a)",
+          "source_ids": [
+            "ak-306-010",
+            "ak-amco-faq"
           ]
         }
       ],
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-200",
+        "ak-as-17-38-210",
+        "ak-306-250",
+        "ak-306-060",
+        "ak-306-010",
+        "ak-amco-faq"
       ]
     },
     {
       "id": "track-trace",
-      "title": "Inventory tracking system",
+      "title": "Inventory tracking (Metrc)",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail",
         "testing"
       ],
-      "plain": "Licensees use the marijuana inventory tracking system required by 3 AAC 306.730. Stores enter batch information as soon as a delivery arrives and reject product without a valid transport manifest.",
+      "plain": "Every license uses a tracking system that shares data with the state's system, Metrc. Marijuana is tracked from seed or cutting to sale or disposal. Product that is not in the system can be seized or put on hold.",
       "qa": [
+        {
+          "q": "Does Alaska use Metrc?",
+          "a": "yes",
+          "detail": "The rule requires a system that can share data with the board's system. AMCO's system is Metrc.",
+          "citation": "3 AAC 306.730(a)",
+          "source_ids": [
+            "ak-306-730",
+            "ak-amco-faq"
+          ]
+        },
+        {
+          "q": "Does every plant need its own number?",
+          "a": "depends",
+          "detail": "Each mature or flowering plant and each package gets a tracking number. Immature plants are tracked by plant batch. Mature means over 18 inches tall.",
+          "citation": "3 AAC 306.435(a)(2)-(3); 3 AAC 306.990(a)(4), (a)(6)",
+          "source_ids": [
+            "ak-306-435",
+            "ak-306-990"
+          ]
+        },
         {
           "q": "Do I enter deliveries right away?",
           "a": "yes",
-          "detail": "Retail stores enter batch information immediately on delivery.",
-          "citation": "3 AAC 306.330",
+          "detail": "Stores and makers enter the batch or lot information immediately when a delivery arrives.",
+          "citation": "3 AAC 306.330(b); 3 AAC 306.540(b)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-330",
+            "ak-306-540"
           ]
         },
         {
           "q": "Can I accept product without a manifest?",
           "a": "no",
-          "detail": "Stores must reject product that lacks a valid transport manifest.",
-          "citation": "3 AAC 306.330",
+          "detail": "Refuse any delivery that comes without a valid transport manifest from the sender's tracking system.",
+          "citation": "3 AAC 306.330(b); 3 AAC 306.540(b); 3 AAC 306.750(e)",
           "source_ids": [
-            "ak-3aac-306"
-          ]
-        },
-        {
-          "q": "Must my plan describe inventory tracking?",
-          "a": "yes",
-          "detail": "Inventory tracking is a required part of the operating plan.",
-          "citation": "3 AAC 306.020(c)(2)",
-          "source_ids": [
-            "ak-3aac-306"
+            "ak-306-330",
+            "ak-306-540",
+            "ak-306-750"
           ]
         }
       ],
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-730",
+        "ak-amco-faq",
+        "ak-306-435",
+        "ak-306-990",
+        "ak-306-330",
+        "ak-306-540",
+        "ak-306-750"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security, cameras and visitors",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Every site needs exterior lights, alarms on all outside doors and windows, commercial locks and cameras. Footage is kept at least 40 days. Areas with marijuana are restricted: 21 and older, badges on, visitors logged and escorted.",
+      "qa": [
+        {
+          "q": "Do I need written security procedures?",
+          "a": "yes",
+          "detail": "They must prevent diversion and loitering, describe any extra devices such as motion detectors or panic alarms, and say what staff do when an alarm calls the police.",
+          "citation": "3 AAC 306.715(c)",
+          "source_ids": [
+            "ak-306-715"
+          ]
+        },
+        {
+          "q": "Do I have to keep camera footage?",
+          "a": "yes",
+          "detail": "At least 40 days, with the date and time on the picture and in a format that cannot be changed. Keep it longer if you know, or should know, about an investigation it may help.",
+          "citation": "3 AAC 306.720(f)",
+          "source_ids": [
+            "ak-306-720"
+          ]
+        },
+        {
+          "q": "Do cameras have to cover the whole site?",
+          "a": "depends",
+          "detail": "They cover every restricted area and its entrances, both sides of every outside entrance out to 20 feet, every point of sale, and rooms where marijuana is grown, cured, made or destroyed.",
+          "citation": "3 AAC 306.720(a)-(c)",
+          "source_ids": [
+            "ak-306-720"
+          ]
+        },
+        {
+          "q": "Do I have to report a theft?",
+          "a": "yes",
+          "detail": "Tell AMCO as soon as you reasonably can, and within 24 hours, about a break-in or any sign of theft, diversion or unexplained loss of marijuana, products or money.",
+          "citation": "3 AAC 306.715(e)",
+          "source_ids": [
+            "ak-306-715"
+          ]
+        },
+        {
+          "q": "Does everyone wear a badge?",
+          "a": "yes",
+          "detail": "Workers show a badge the business issued, on them or close at hand, whenever they are on site. In restricted areas it must carry their photo. Visitors get a visitor badge.",
+          "citation": "3 AAC 306.715(a); 3 AAC 306.710(c)",
+          "source_ids": [
+            "ak-306-715",
+            "ak-306-710"
+          ]
+        },
+        {
+          "q": "Can visitors go into the grow or back room?",
+          "a": "yes",
+          "detail": "If they show ID proving they are 21, get a badge and stay with an escort. No more than five visitors for each worker supervising them. Log the name, date and time.",
+          "citation": "3 AAC 306.710(b)-(c); 3 AAC 306.755(a)(6)",
+          "source_ids": [
+            "ak-306-710",
+            "ak-306-755"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-306-715",
+        "ak-306-720",
+        "ak-306-710",
+        "ak-306-755"
       ]
     },
     {
       "id": "inventory-records",
-      "title": "Daily reconciliation",
+      "title": "Inventory counts and records",
       "applies_to": [
-        "retail"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Retail stores reconcile point-of-sale transactions with inventory every day at closing and account for any differences.",
+      "plain": "Stores and product makers square their books with the tracking system every day at closing. Everyone keeps business records for the current year and the three calendar years before it, with the last six months on site.",
       "qa": [
         {
-          "q": "How often must a store reconcile inventory?",
-          "a": "yes",
-          "detail": "Daily, at close of business, accounting for any variances.",
-          "citation": "3 AAC 306.330",
+          "q": "Do I have to reconcile inventory every day?",
+          "a": "depends",
+          "detail": "Stores and product makers must, at the close of business each day, and must explain any variance. The rule sets no daily count for growers, whose tracking records must account for all activity from seed or young plant on.",
+          "citation": "3 AAC 306.330(c)-(d); 3 AAC 306.540(c)-(d); 3 AAC 306.755(a)(8)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-330",
+            "ak-306-540",
+            "ak-306-755"
+          ]
+        },
+        {
+          "q": "Do I keep records for more than three years?",
+          "a": "yes",
+          "detail": "The current year plus the three calendar years before it. A record from January 2023 stays until the end of 2026.",
+          "citation": "3 AAC 306.755(a)(1)",
+          "source_ids": [
+            "ak-306-755"
+          ]
+        },
+        {
+          "q": "Can older records be stored elsewhere?",
+          "a": "yes",
+          "detail": "The last six months stay on the premises. Older ones can go off site, but you must hand them to AMCO within three business days of a request.",
+          "citation": "3 AAC 306.755(a)(1), (b)",
+          "source_ids": [
+            "ak-306-755"
+          ]
+        },
+        {
+          "q": "Do labs keep records longer?",
+          "a": "yes",
+          "detail": "The lab standard adopted into the rules calls for five years for paper and digital test records.",
+          "citation": "3 AAC 306.635(a)(3); 3 AAC 306.675",
+          "source_ids": [
+            "ak-306-635",
+            "ak-306-675",
+            "ak-lab-doc"
           ]
         }
       ],
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-330",
+        "ak-306-540",
+        "ak-306-755",
+        "ak-306-635",
+        "ak-306-675",
+        "ak-lab-doc"
       ]
     },
     {
@@ -254,173 +556,167 @@
         "retail",
         "testing"
       ],
-      "plain": "Marijuana and products cannot be sold or distributed until required lab testing is done and the label is on.",
+      "plain": "Nothing is sold until a licensed lab passes it. Growers test each harvest batch package of up to 10 pounds. Makers test each production lot. Required tests are potency, microbes and, for solvent-based concentrates, residual solvents.",
       "qa": [
         {
           "q": "Can I sell before testing is finished?",
           "a": "no",
-          "detail": "Required testing under 3 AAC 306.645 must be complete and the label affixed first.",
-          "citation": "3 AAC 306.340",
+          "detail": "Stores may not sell until testing is done and the label is on. Growers and makers may not sell or ship until they have the results in writing.",
+          "citation": "3 AAC 306.340; 3 AAC 306.455(a), (c); 3 AAC 306.550(a), (c)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-340",
+            "ak-306-455",
+            "ak-306-550"
+          ]
+        },
+        {
+          "q": "Does every package get sampled?",
+          "a": "yes",
+          "detail": "Growers divide a dried harvest batch into packages of no more than 10 pounds and sample each one: from 4 one-gram pieces for a 1-pound package up to 16 for a 10-pound package.",
+          "citation": "3 AAC 306.445(c); 3 AAC 306.455(b)(1)",
+          "source_ids": [
+            "ak-306-445",
+            "ak-306-455"
+          ]
+        },
+        {
+          "q": "If a batch fails, do I have to destroy it?",
+          "a": "depends",
+          "detail": "The package or lot is disposed of unless the board or director approves a retest or, for marijuana, use in carbon dioxide or solvent extraction. You pay for retests.",
+          "citation": "3 AAC 306.660(a)-(c)",
+          "source_ids": [
+            "ak-306-660",
+            "ak-amco-forms"
+          ]
+        },
+        {
+          "q": "Are pesticide and metals tests required on every batch?",
+          "a": "no",
+          "detail": "The rule lists required limits for microbes and solvents. Wholesale labels must say which other contaminants, such as pesticides, were not tested for, and the state can order random tests at the grower's cost.",
+          "citation": "3 AAC 306.645(b); 3 AAC 306.475(f)-(g); 3 AAC 306.465",
+          "source_ids": [
+            "ak-306-645",
+            "ak-306-475",
+            "ak-306-465"
+          ]
+        },
+        {
+          "q": "Must labs report a failure to the state?",
+          "a": "yes",
+          "detail": "To the director within 72 hours. Every required result goes into the tracking system within 24 hours after the test is done.",
+          "citation": "3 AAC 306.670(a)",
+          "source_ids": [
+            "ak-306-670"
+          ]
+        },
+        {
+          "q": "Does delta-8 count toward total THC on a lab report?",
+          "a": "no",
+          "detail": "AMCO told labs in January 2026 to report total THC as delta-9 THC plus 0.877 times THCA, and to leave out delta-8 and delta-10.",
+          "citation": "3 AAC 306.645(b)(1)(B); 3 AAC 306.990(b)(48)",
+          "source_ids": [
+            "ak-306-645",
+            "ak-306-990",
+            "ak-adv-thc"
           ]
         }
       ],
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-340",
+        "ak-306-455",
+        "ak-306-550",
+        "ak-306-445",
+        "ak-306-660",
+        "ak-amco-forms",
+        "ak-306-645",
+        "ak-306-475",
+        "ak-306-465",
+        "ak-306-670",
+        "ak-306-990",
+        "ak-adv-thc"
       ]
     },
     {
-      "id": "sales-limits",
-      "title": "Sales limits and ID",
+      "id": "packaging-labeling",
+      "title": "Packaging and labels",
       "applies_to": [
+        "cultivation",
+        "manufacturing",
         "retail"
       ],
-      "plain": "A store may not sell one person more than 1 ounce of usable marijuana, 7 grams of concentrate for inhalation, or 5,600 mg of THC in combined products in a day. Customers must show ID proving they are 21.",
+      "plain": "Final packages are child-resistant and resealable, and the bag is opaque when the customer walks out. Five warning statements go on every consumer package. Wholesale packages carry tracking labels and test results.",
       "qa": [
         {
-          "q": "What is the most one person can buy?",
+          "q": "Does packaging have to be child-resistant and opaque?",
           "a": "yes",
-          "detail": "Per day: 1 ounce of usable marijuana, 7 grams of concentrate for inhalation, or 5,600 mg THC combined.",
-          "citation": "3 AAC 306.355(a)",
+          "detail": "At the point of sale, product goes in a resealable package that is hard for a child under five to open. If that package is not opaque, it goes in an opaque one before the customer leaves.",
+          "citation": "3 AAC 306.345(a)(3)-(4)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-345"
           ]
         },
         {
-          "q": "Must I check ID?",
+          "q": "Is there a THC limit for edibles?",
           "a": "yes",
-          "detail": "ID is required to prevent sales to anyone under 21.",
-          "citation": "3 AAC 306.350",
+          "detail": "10 mg of THC a serving and 100 mg a package. Each serving must be marked on the product. For liquids, the package states the number and size of servings.",
+          "citation": "3 AAC 306.560; 3 AAC 306.565(b)(2)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-560",
+            "ak-306-565"
           ]
         },
         {
-          "q": "Can customers use edibles on site?",
+          "q": "Is the edible THC limit changing?",
           "a": "depends",
-          "detail": "Only with an onsite consumption endorsement, and edibles for onsite use are capped at 25 mg THC per person per day.",
-          "citation": "3 AAC 306.370(b)(2)",
+          "detail": "The board proposed measuring it as total THC. Comments closed October 20, 2026. The change is not on AMCO's list of adopted rules as of December 25, 2026.",
+          "citation": "3 AAC 306.560 (proposed)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-560",
+            "ak-notice-thc",
+            "ak-amco-regs"
           ]
         },
         {
-          "q": "Can I offer walk-up or drive-through window pickup?",
-          "a": "depends",
-          "detail": "The rules allow walk-up or drive-through window pickup under 3 AAC 306.380; the operating plan must show video coverage of the window.",
-          "citation": "3 AAC 306.380",
-          "source_ids": [
-            "ak-3aac-306"
-          ]
-        }
-      ],
-      "source_ids": [
-        "ak-3aac-306"
-      ]
-    },
-    {
-      "id": "employees",
-      "title": "Handler permits",
-      "applies_to": [
-        "all"
-      ],
-      "plain": "Every licensee, employee and agent on the premises needs a marijuana handler permit before being licensed or employed. Keep the card or a valid copy on site.",
-      "qa": [
-        {
-          "q": "Does every worker need a permit?",
-          "a": "yes",
-          "detail": "Each licensee, employee and agent present on the premises, obtained before licensing or employment.",
-          "citation": "3 AAC 306.320",
-          "source_ids": [
-            "ak-3aac-306"
-          ]
-        },
-        {
-          "q": "What does it cost?",
-          "a": "yes",
-          "detail": "$50 new and $50 to renew.",
-          "citation": "3 AAC 306.100(e)",
-          "source_ids": [
-            "ak-3aac-306"
-          ]
-        }
-      ],
-      "source_ids": [
-        "ak-3aac-306"
-      ]
-    },
-    {
-      "id": "taxes",
-      "title": "Marijuana tax",
-      "applies_to": [
-        "cultivation"
-      ],
-      "plain": "Alaska taxes marijuana by weight at the grower level: $50 per ounce, paid by the cultivator when selling to a store or manufacturer. There is no state excise tax on the retail sale itself.",
-      "qa": [
-        {
-          "q": "Who pays the state marijuana tax?",
-          "a": "yes",
-          "detail": "Licensed cultivators, when they sell or transfer to a retail store or product manufacturing facility.",
-          "citation": "AS 43.61.010",
-          "source_ids": [
-            "ak-task-force-2023",
-            "ak-hb91-2025"
-          ]
-        },
-        {
-          "q": "Is it a percentage of price?",
+          "q": "Can I make a gummy that looks like a known candy?",
           "a": "no",
-          "detail": "It is $50 per ounce, which the 2023 task force said comes to $800 a pound and 24% to 50% of wholesale value.",
-          "citation": "AS 43.61.010(a)",
+          "detail": "No product that closely resembles a familiar food or candy, and no candy-like, brightly colored or cartoon packaging.",
+          "citation": "3 AAC 306.510(a)(4), (c)",
           "source_ids": [
-            "ak-task-force-2023"
+            "ak-306-510"
           ]
         },
         {
-          "q": "Is there a bill to change it?",
+          "q": "Does each new product need approval?",
           "a": "yes",
-          "detail": "CSHB 91(STA), offered March 12, 2025, would cut the rate to $12.50 per ounce, add a 6% retail sales tax and move filing to retail stores.",
-          "citation": "HB 91, 34th Legislature",
+          "detail": "The board approves each product before it is made for sale. Each request costs $250.",
+          "citation": "3 AAC 306.525(a), (c); 3 AAC 306.100(c)",
           "source_ids": [
-            "ak-hb91-2025"
+            "ak-306-525",
+            "ak-306-100",
+            "ak-amco-forms"
+          ]
+        },
+        {
+          "q": "Can I add hemp-derived THC to a product?",
+          "a": "depends",
+          "detail": "Only hemp in the form the state endorsed for human use. AMCO says turning CBD into delta-8 or delta-9 THC breaks state law, and it will act against licensees who make or knowingly sell such products.",
+          "citation": "AMCO advisory, January 8, 2026",
+          "source_ids": [
+            "ak-adv-hemp"
           ]
         }
       ],
       "source_ids": [
-        "ak-task-force-2023",
-        "ak-hb91-2025"
-      ]
-    },
-    {
-      "id": "ownership-changes",
-      "title": "Transfers and changes",
-      "applies_to": [
-        "all"
-      ],
-      "plain": "A license transfer or conversion goes through the full $1,000 application. Other changes need a $250 change request.",
-      "qa": [
-        {
-          "q": "What does a license transfer cost?",
-          "a": "yes",
-          "detail": "$1,000 application fee, the same as a new license.",
-          "citation": "3 AAC 306.100(a)",
-          "source_ids": [
-            "ak-3aac-306"
-          ]
-        },
-        {
-          "q": "Is there a fee to change my license?",
-          "a": "yes",
-          "detail": "$250 per change request.",
-          "citation": "3 AAC 306.100(c)",
-          "source_ids": [
-            "ak-3aac-306"
-          ]
-        }
-      ],
-      "source_ids": [
-        "ak-3aac-306"
+        "ak-306-345",
+        "ak-306-560",
+        "ak-306-565",
+        "ak-notice-thc",
+        "ak-amco-regs",
+        "ak-306-510",
+        "ak-306-525",
+        "ak-306-100",
+        "ak-amco-forms",
+        "ak-adv-hemp"
       ]
     },
     {
@@ -429,29 +725,755 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Advertising rules are in 3 AAC 306.770. Amendments in October 2023 removed some sign restrictions and allowed local enforcement. Stores must post required consumer notices.",
+      "plain": "Every ad carries the business name and license number. Ads for marijuana or products also carry five warnings. Ads stay 1,000 feet from places for children and from treatment facilities, and off public property.",
       "qa": [
         {
-          "q": "Must I post consumer notices?",
+          "q": "Do ads need my license number?",
           "a": "yes",
-          "detail": "Required consumer notices are listed in 3 AAC 306.365.",
-          "citation": "3 AAC 306.365",
+          "detail": "The business name and license number go on every ad.",
+          "citation": "3 AAC 306.770(c)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-770"
           ]
         },
         {
-          "q": "Must my operating plan cover advertising?",
-          "a": "yes",
-          "detail": "Signage and advertising are part of the required operating plan.",
-          "citation": "3 AAC 306.020(c)",
+          "q": "Does every ad need the five warnings?",
+          "a": "depends",
+          "detail": "Ads for marijuana or products do. An ad with only your name, logo, business type, contact details, location and hours does not.",
+          "citation": "3 AAC 306.770(d), (g)",
           "source_ids": [
-            "ak-3aac-306"
+            "ak-306-770"
+          ]
+        },
+        {
+          "q": "Can I say marijuana helps with pain or sleep?",
+          "a": "no",
+          "detail": "Ads and logos may not claim curative or therapeutic effects, be false or misleading, or promote excessive use.",
+          "citation": "3 AAC 306.770(e)(1)-(3)",
+          "source_ids": [
+            "ak-306-770"
+          ]
+        },
+        {
+          "q": "Does my website need an age check?",
+          "a": "yes",
+          "detail": "Use suitable steps to make sure visitors to the page are 21 or older.",
+          "citation": "3 AAC 306.770(h)",
+          "source_ids": [
+            "ak-306-770"
+          ]
+        },
+        {
+          "q": "Can I sponsor an event?",
+          "a": "yes",
+          "detail": "If no more than 30% of the crowd is reasonably expected to be under 21. Trade shows, charity events, sports and concerts are listed. Other events need board approval first.",
+          "citation": "3 AAC 306.770(j)",
+          "source_ids": [
+            "ak-306-770"
+          ]
+        },
+        {
+          "q": "Can I show products at a trade show?",
+          "a": "yes",
+          "detail": "Growers may bring one plant. Growers and stores may bring up to one ounce of each strain. Makers and stores may bring one sample package of each product. Track it out and back, and sell or give away nothing.",
+          "citation": "3 AAC 306.760",
+          "source_ids": [
+            "ak-306-760"
           ]
         }
       ],
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-770",
+        "ak-306-760"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Marijuana waste",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Waste is ground up and mixed so it cannot be used before it leaves the site. Both the waste and where it went are recorded in the tracking system.",
+      "qa": [
+        {
+          "q": "Do I have to destroy waste before it leaves?",
+          "a": "yes",
+          "detail": "Grind plant waste and mix it with at least an equal amount of other material. Any other method needs board approval first.",
+          "citation": "3 AAC 306.740(b), (d)",
+          "source_ids": [
+            "ak-306-740"
+          ]
+        },
+        {
+          "q": "Can I compost it or send it to the landfill?",
+          "a": "yes",
+          "detail": "Mix it with food waste, yard waste or vegetable oil for compost or a digester. Mixed with paper, cardboard or plastic, it can go to a permitted landfill or incinerator. Get any local approval that applies.",
+          "citation": "3 AAC 306.740(d)",
+          "source_ids": [
+            "ak-306-740"
+          ]
+        },
+        {
+          "q": "Do I have to notify AMCO before destroying waste?",
+          "a": "no",
+          "detail": "The waste rule sets no advance notice and no holding period. Destruction happens on camera.",
+          "citation": "3 AAC 306.740; 3 AAC 306.720(c)",
+          "source_ids": [
+            "ak-306-740",
+            "ak-306-720"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-306-740",
+        "ak-306-720"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Growing, odor and safety",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "plain": "Grows must be out of public view and may not smell from outside unless the local government allows it. The state does not approve pesticides for cannabis, but it publishes a list of products that meet its criteria.",
+      "qa": [
+        {
+          "q": "Can I grow outdoors?",
+          "a": "yes",
+          "detail": "Where the local government allows it, behind a sight-blocking wall or fence at least six feet high. Indoor grows need a secure, enclosed building or rigid greenhouse.",
+          "citation": "3 AAC 306.430(b)",
+          "source_ids": [
+            "ak-306-430"
+          ]
+        },
+        {
+          "q": "Does odor matter?",
+          "a": "yes",
+          "detail": "The public may not be able to smell the grow from outside unless a local approval allows it. Odor control is part of the grower's operating plan.",
+          "citation": "3 AAC 306.430(c)(2); 3 AAC 306.420(2)(F)",
+          "source_ids": [
+            "ak-306-430",
+            "ak-306-420"
+          ]
+        },
+        {
+          "q": "Is there an approved pesticide list?",
+          "a": "depends",
+          "detail": "The Department of Environmental Conservation lists products that meet its criteria, updated October 2026. It does not endorse them. Follow every label direction.",
+          "citation": "DEC Pesticide Control Program",
+          "source_ids": [
+            "ak-dec-cannabis",
+            "ak-dec-list"
+          ]
+        },
+        {
+          "q": "Can a grower add terpenes to flower?",
+          "a": "no",
+          "detail": "Growers may not treat marijuana with anything that changes its color, look, weight or smell. AMCO says that includes terpenes.",
+          "citation": "3 AAC 306.405(c)(3); 3 AAC 306.410(2)",
+          "source_ids": [
+            "ak-306-405",
+            "ak-306-410",
+            "ak-adv-terpenes"
+          ]
+        },
+        {
+          "q": "Can I bring in new genetics?",
+          "a": "yes",
+          "detail": "With the director's written approval on form MJ-27: up to 20 clones or cuttings, or seeds, from a person 21 or older, without payment. You can also buy from another licensed grower.",
+          "citation": "3 AAC 306.405(a)(10), (c)(5)",
+          "source_ids": [
+            "ak-306-405",
+            "ak-amco-forms"
+          ]
+        },
+        {
+          "q": "Do extraction rooms need written plans?",
+          "a": "yes",
+          "detail": "Before making concentrate for sale, write standard operating procedures, good manufacturing practices, a safety plan and a training plan for each person doing extraction.",
+          "citation": "3 AAC 306.555(a)",
+          "source_ids": [
+            "ak-306-555"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-306-430",
+        "ak-306-420",
+        "ak-dec-cannabis",
+        "ak-dec-list",
+        "ak-306-405",
+        "ak-306-410",
+        "ak-adv-terpenes",
+        "ak-amco-forms",
+        "ak-306-555"
+      ]
+    },
+    {
+      "id": "employees",
+      "title": "Workers and handler permits",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Everyone who works at a marijuana business gets a handler permit before starting. The permit is good for three years. The card, or a copy on file, must be on site whenever the person is.",
+      "qa": [
+        {
+          "q": "Does every worker need a permit?",
+          "a": "yes",
+          "detail": "Every licensee and employee, and any agent who is required or allowed to be on the premises, before being licensed or hired.",
+          "citation": "3 AAC 306.700(a); 3 AAC 306.320; 3 AAC 306.425; 3 AAC 306.530(a); 3 AAC 306.622",
+          "source_ids": [
+            "ak-306-700",
+            "ak-306-320",
+            "ak-306-425",
+            "ak-306-530",
+            "ak-306-622"
+          ]
+        },
+        {
+          "q": "Does the permit cost money?",
+          "a": "yes",
+          "detail": "$50 new, $50 to renew, $50 to replace, plus the course and a background check. AMCO wants the check dated within 30 days of the application.",
+          "citation": "3 AAC 306.100(e)",
+          "source_ids": [
+            "ak-306-100",
+            "ak-amco-handler"
+          ]
+        },
+        {
+          "q": "Does it last three years?",
+          "a": "yes",
+          "detail": "Three years from the date on the course certificate, not from the day the card is printed. Renewing means taking a course and passing the test again.",
+          "citation": "3 AAC 306.700(c)",
+          "source_ids": [
+            "ak-306-700"
+          ]
+        },
+        {
+          "q": "Can someone with a felony get one?",
+          "a": "depends",
+          "detail": "Not within five years of an Alaska felony conviction, or while on probation or parole for it. Some drug misdemeanors in the last two years also block it.",
+          "citation": "3 AAC 306.700(f)",
+          "source_ids": [
+            "ak-306-700"
+          ]
+        },
+        {
+          "q": "Can I hire someone under 21?",
+          "a": "no",
+          "detail": "People under 21 may not enter restricted areas or stores.",
+          "citation": "3 AAC 306.710(c); 3 AAC 306.325(a); AS 17.38.070",
+          "source_ids": [
+            "ak-306-710",
+            "ak-306-325",
+            "ak-as-17-38-070"
+          ]
+        },
+        {
+          "q": "Do edible makers need a food card too?",
+          "a": "yes",
+          "detail": "Anyone who handles marijuana at a product maker needs a food worker card and keeps it on them. The state card is good for three years.",
+          "citation": "3 AAC 306.530(b)",
+          "source_ids": [
+            "ak-306-530",
+            "ak-dec-food-card"
+          ]
+        },
+        {
+          "q": "Can staff use marijuana at work?",
+          "a": "no",
+          "detail": "Not on a grower's premises or within 20 feet of its buildings or outdoor grow, not at a product maker or lab, and not during a shift at a store with a consumption area.",
+          "citation": "3 AAC 306.405(c)(2); 3 AAC 306.510(a)(3); 3 AAC 306.610(b)(3); 3 AAC 306.370(d)(1)",
+          "source_ids": [
+            "ak-306-405",
+            "ak-306-510",
+            "ak-306-610",
+            "ak-306-370"
+          ]
+        },
+        {
+          "q": "Can I be punished for what an employee does?",
+          "a": "yes",
+          "detail": "The board can treat it as your act if you failed to supervise or train the person, hired carelessly, or were there and did not stop it.",
+          "citation": "3 AAC 306.811",
+          "source_ids": [
+            "ak-306-811"
+          ]
+        },
+        {
+          "q": "Can I have a no-marijuana policy for my staff?",
+          "a": "yes",
+          "detail": "State law does not require any employer to allow marijuana use or possession at work.",
+          "citation": "AS 17.38.220(a)",
+          "source_ids": [
+            "ak-as-17-38-220"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-306-700",
+        "ak-306-320",
+        "ak-306-425",
+        "ak-306-530",
+        "ak-306-622",
+        "ak-306-100",
+        "ak-amco-handler",
+        "ak-306-710",
+        "ak-306-325",
+        "ak-as-17-38-070",
+        "ak-dec-food-card",
+        "ak-306-405",
+        "ak-306-510",
+        "ak-306-610",
+        "ak-306-370",
+        "ak-306-811",
+        "ak-as-17-38-220"
+      ]
+    },
+    {
+      "id": "sales-limits",
+      "title": "Selling to customers",
+      "applies_to": [
+        "retail"
+      ],
+      "plain": "Stores check ID on every sale, keep to the daily limits and close from 5 to 8 a.m. The board has been working on higher limits and longer hours, but the rules below are the ones in force on December 25, 2026.",
+      "qa": [
+        {
+          "q": "Is there a daily limit per customer?",
+          "a": "yes",
+          "detail": "One ounce of usable marijuana, 7 grams of concentrate for inhalation, or 5,600 mg of THC in combined sales. Product sold for onsite use counts.",
+          "citation": "3 AAC 306.355",
+          "source_ids": [
+            "ak-306-355"
+          ]
+        },
+        {
+          "q": "Are the limits going up?",
+          "a": "depends",
+          "detail": "Staff drafts from November 9, 2026 would allow 14 grams of concentrate and more THC. A draft must still go through legal review, public comment and adoption.",
+          "citation": "3 AAC 306.355 (draft)",
+          "source_ids": [
+            "ak-306-355",
+            "ak-mcb-limits",
+            "ak-mcb-tracking"
+          ]
+        },
+        {
+          "q": "Must I check ID on every sale?",
+          "a": "yes",
+          "detail": "Refuse anyone who does not show valid photo ID proving they are 21: a passport, a U.S. or Canadian license or ID card, a card from an agency that issues licenses, or a qualifying tribal ID.",
+          "citation": "3 AAC 306.350",
+          "source_ids": [
+            "ak-306-350"
+          ]
+        },
+        {
+          "q": "Can I take an Alaska Mobile ID?",
+          "a": "yes",
+          "detail": "AMCO accepts the Alaska DMV Mobile ID, but the customer must also carry the physical card and you may ask to see it. You do not have to accept the mobile version.",
+          "citation": "3 AAC 306.350(b)(3)",
+          "source_ids": [
+            "ak-306-350",
+            "ak-adv-mid"
+          ]
+        },
+        {
+          "q": "Can I stay open all night?",
+          "a": "no",
+          "detail": "No business and no customers inside from 5 a.m. to 8 a.m. Local rules may be stricter. A draft to end the closure has not been adopted.",
+          "citation": "3 AAC 306.310(b)(1)",
+          "source_ids": [
+            "ak-306-310",
+            "ak-story-hours"
+          ]
+        },
+        {
+          "q": "Can a parent bring a child into the store?",
+          "a": "no",
+          "detail": "No one under 21 may enter. The one exception is a worker's own child up to 18 months old, for breastfeeding.",
+          "citation": "3 AAC 306.325(a); 3 AAC 306.712",
+          "source_ids": [
+            "ak-306-325",
+            "ak-306-712"
+          ]
+        },
+        {
+          "q": "Do I have to record customer names?",
+          "a": "no",
+          "detail": "State law says a store may not be required to record personal information about customers.",
+          "citation": "AS 17.38.190(b)",
+          "source_ids": [
+            "ak-as-17-38-190"
+          ]
+        },
+        {
+          "q": "Can I offer walk-up or drive-through pickup?",
+          "a": "yes",
+          "detail": "After the board approves the plan. Check ID at the window, record every sale on video, and show no product there. Everyone in the car must be 21, except the customer's own child, grandchild or ward age seven or younger in a car seat.",
+          "citation": "3 AAC 306.380",
+          "source_ids": [
+            "ak-306-380",
+            "ak-amco-forms"
+          ]
+        },
+        {
+          "q": "Can customers use marijuana at my store?",
+          "a": "depends",
+          "detail": "Only with an onsite consumption endorsement. Daily onsite limits are 1 gram of flower, 25 mg of THC in edibles, or a vape with up to 0.3 grams of concentrate.",
+          "citation": "3 AAC 306.370(b)",
+          "source_ids": [
+            "ak-306-370"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-306-355",
+        "ak-mcb-limits",
+        "ak-mcb-tracking",
+        "ak-306-350",
+        "ak-adv-mid",
+        "ak-306-310",
+        "ak-story-hours",
+        "ak-306-325",
+        "ak-306-712",
+        "ak-as-17-38-190",
+        "ak-306-380",
+        "ak-amco-forms",
+        "ak-306-370"
+      ]
+    },
+    {
+      "id": "delivery-transport",
+      "title": "Delivery and transport",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Home delivery is not allowed. Between licensed businesses, a permitted worker carries sealed product in a locked compartment with a printed manifest and goes straight there.",
+      "qa": [
+        {
+          "q": "Can a store deliver to homes?",
+          "a": "no",
+          "detail": "AMCO says delivery to consumers is not permitted under the law or the rules. Online and phone orders are paid for and picked up in person at an approved window.",
+          "citation": "3 AAC 306.990(a)(2); 3 AAC 306.380(d)",
+          "source_ids": [
+            "ak-306-990",
+            "ak-306-380",
+            "ak-amco-faq"
+          ]
+        },
+        {
+          "q": "Does the manifest have to be printed?",
+          "a": "yes",
+          "detail": "On the board's form, and it stays with the product. The tracking system records the type, amount, weight, transporter, departure time, expected delivery, and the vehicle's make, model and plate.",
+          "citation": "3 AAC 306.750(c)",
+          "source_ids": [
+            "ak-306-750"
+          ]
+        },
+        {
+          "q": "Can the driver stop on the way?",
+          "a": "depends",
+          "detail": "Yes for other licensed businesses, fuel, basic maintenance, rest and food, and to deposit money or pay excise tax near the route. No other unnecessary stops.",
+          "citation": "3 AAC 306.750(d)",
+          "source_ids": [
+            "ak-306-750"
+          ]
+        },
+        {
+          "q": "Can I ship it as unaccompanied freight?",
+          "a": "no",
+          "detail": "AMCO says a person with a handler permit must physically go with it.",
+          "citation": "3 AAC 306.750(a)-(b)",
+          "source_ids": [
+            "ak-306-750",
+            "ak-amco-faq"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-306-990",
+        "ak-306-380",
+        "ak-amco-faq",
+        "ak-306-750"
+      ]
+    },
+    {
+      "id": "taxes",
+      "title": "Marijuana tax",
+      "applies_to": [
+        "cultivation"
+      ],
+      "plain": "Alaska taxes marijuana by weight when it leaves the grower. Mature bud is $50 an ounce. Growers file and pay every month. There is no state excise tax on the retail sale.",
+      "qa": [
+        {
+          "q": "Does the grower pay the state marijuana tax?",
+          "a": "yes",
+          "detail": "On every sale or transfer to a store or product maker, including transfers to your own store or kitchen.",
+          "citation": "AS 43.61.010(a); 15 AAC 61.100(b)-(c)",
+          "source_ids": [
+            "ak-as-43-61-010",
+            "ak-15aac61-100"
+          ]
+        },
+        {
+          "q": "Is it $50 an ounce for everything?",
+          "a": "no",
+          "detail": "Mature bud is $50 an ounce. Immature or abnormal bud is $25. The rest of the plant is $15. Clones are $1 each. A mix is taxed at the highest rate in it.",
+          "citation": "15 AAC 61.100(a), (d)",
+          "source_ids": [
+            "ak-15aac61-100"
+          ]
+        },
+        {
+          "q": "Do I file every month?",
+          "a": "yes",
+          "detail": "File online and pay by the last day of the month for the month before. File a separate return for each location.",
+          "citation": "AS 43.61.020; 15 AAC 61.010; 3 AAC 306.480",
+          "source_ids": [
+            "ak-as-43-61-020",
+            "ak-15aac61-010",
+            "ak-306-480"
+          ]
+        },
+        {
+          "q": "Do free samples get taxed?",
+          "a": "yes",
+          "detail": "Samples given to a store or maker are taxed. Product sent to a testing lab is exempt.",
+          "citation": "3 AAC 306.480; 15 AAC 61.110",
+          "source_ids": [
+            "ak-306-480",
+            "ak-15aac61-110"
+          ]
+        },
+        {
+          "q": "Can unpaid tax cost me my license?",
+          "a": "yes",
+          "detail": "The Department of Revenue reports it to the board, which will not renew a license while tax is delinquent. Paying late in the process adds fees of $200 to $10,000 after a local protest.",
+          "citation": "15 AAC 61.020; 3 AAC 306.080(b)(3); 3 AAC 306.100(g)",
+          "source_ids": [
+            "ak-15aac61-020",
+            "ak-306-080",
+            "ak-306-100"
+          ]
+        },
+        {
+          "q": "Did the 2026 bill to change the tax pass?",
+          "a": "no",
+          "detail": "HB 91 would have cut the tax to $12.50 an ounce, then replaced it with a 6% retail sales tax in 2028. Its last step was the House Rules Committee on April 8, 2026.",
+          "citation": "HB 91, 34th Legislature",
+          "source_ids": [
+            "ak-hb91-status",
+            "ak-hb91-fin"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-as-43-61-010",
+        "ak-15aac61-100",
+        "ak-as-43-61-020",
+        "ak-15aac61-010",
+        "ak-306-480",
+        "ak-15aac61-110",
+        "ak-15aac61-020",
+        "ak-306-080",
+        "ak-306-100",
+        "ak-hb91-status",
+        "ak-hb91-fin"
+      ]
+    },
+    {
+      "id": "inspections-recalls",
+      "title": "Inspections, holds and penalties",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "AMCO can inspect the premises, product, records and computers at a reasonable time. A notice of violation has a 10-day clock. A hold or seizure has a 15-day clock.",
+      "qa": [
+        {
+          "q": "Do I have a deadline to hand over records?",
+          "a": "yes",
+          "detail": "Records kept on site are due on request, and records kept elsewhere within three business days. The enforcement rule separately sets an outside limit of 10 business days.",
+          "citation": "3 AAC 306.755(b); 3 AAC 306.801(b)(2)",
+          "source_ids": [
+            "ak-306-755",
+            "ak-306-801"
+          ]
+        },
+        {
+          "q": "Can I fight a notice of violation?",
+          "a": "yes",
+          "detail": "Send a written response to the director within 10 days after you get it. Ask for an informal conference or appeal to the board.",
+          "citation": "3 AAC 306.809(c)-(e)",
+          "source_ids": [
+            "ak-306-809"
+          ]
+        },
+        {
+          "q": "Can AMCO freeze my product?",
+          "a": "yes",
+          "detail": "For untracked, mislabeled or unsafe product, an unrenewed license, or signs of diversion. You have 15 days after the notice to ask for a conference or hearing.",
+          "citation": "3 AAC 306.830(a), (e)",
+          "source_ids": [
+            "ak-306-830"
+          ]
+        },
+        {
+          "q": "Can I sell product that is on hold?",
+          "a": "no",
+          "detail": "Keep it apart in a secured, restricted area. No sale, move or transfer without the director's written consent. Held plants still get care.",
+          "citation": "3 AAC 306.830(c), (i)",
+          "source_ids": [
+            "ak-306-830"
+          ]
+        },
+        {
+          "q": "Do the rules require a recall plan?",
+          "a": "no",
+          "detail": "3 AAC 306 has no recall procedure or recall notice deadline. A short written plan still helps you pull a failed or held lot fast.",
+          "citation": "3 AAC 306.830; 3 AAC 306.735(c)",
+          "source_ids": [
+            "ak-306-830",
+            "ak-306-735"
+          ]
+        },
+        {
+          "q": "Can fines reach $50,000?",
+          "a": "yes",
+          "detail": "For serious violations: up to $10,000 for the first, $30,000 for the second and $50,000 for the third, or three times the money gained if that is more. The fine schedule lists $1,000, $2,000 and $4,500 for selling untested product.",
+          "citation": "3 AAC 306.840(b)",
+          "source_ids": [
+            "ak-306-840",
+            "ak-fines"
+          ]
+        },
+        {
+          "q": "Does asking for an informal conference pause my deadline to file a defense?",
+          "a": "yes",
+          "detail": "From January 20, 2027, asking for an informal conference under 3 AAC 306.844 pauses the time to file a notice of defense after an accusation.",
+          "citation": "3 AAC 306.816(c), as amended",
+          "source_ids": [
+            "ak-306-816",
+            "ak-306-816-2027"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-306-755",
+        "ak-306-801",
+        "ak-306-809",
+        "ak-306-830",
+        "ak-306-735",
+        "ak-306-840",
+        "ak-fines",
+        "ak-306-816",
+        "ak-306-816-2027"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Ownership, moves and changes",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Get approval before ownership or location changes, not after. AMCO warned in January 2026 that moving shares or membership interests before approval is a violation.",
+      "qa": [
+        {
+          "q": "Can I sell part of the business first and tell AMCO later?",
+          "a": "no",
+          "detail": "Any change in owners, percentages, officers or directors needs an approved application first.",
+          "citation": "3 AAC 306.040; 3 AAC 306.045(a)",
+          "source_ids": [
+            "ak-306-040",
+            "ak-306-045",
+            "ak-adv-transfer"
+          ]
+        },
+        {
+          "q": "Is a small ownership change cheaper than a transfer?",
+          "a": "yes",
+          "detail": "An ownership change costs $250 for one license or $500 for two or more. If controlling interest moves, file a full transfer for $1,000.",
+          "citation": "3 AAC 306.040(b); 3 AAC 306.100(a), (i)",
+          "source_ids": [
+            "ak-306-040",
+            "ak-306-100"
+          ]
+        },
+        {
+          "q": "Can I move my license to a new address?",
+          "a": "yes",
+          "detail": "With the board's written consent, a new application, public notice and the $1,000 fee.",
+          "citation": "3 AAC 306.046; 3 AAC 306.100(a)",
+          "source_ids": [
+            "ak-306-046",
+            "ak-306-100"
+          ]
+        },
+        {
+          "q": "If a sole owner dies, does the store close?",
+          "a": "yes",
+          "detail": "It stops until the director lets the court-appointed representative reopen. That person must file a transfer application within 90 days, and the board can add 90 more.",
+          "citation": "3 AAC 306.920",
+          "source_ids": [
+            "ak-306-920"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-306-040",
+        "ak-306-045",
+        "ak-adv-transfer",
+        "ak-306-100",
+        "ak-306-046",
+        "ak-306-920"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking and money",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "No state rule covers bank accounts. Federal guidance from December 2026 says what banks look at. Selling shares to investors can trigger securities law.",
+      "qa": [
+        {
+          "q": "Can a bank serve an adult-use marijuana business?",
+          "a": "depends",
+          "detail": "It is the bank's choice. Adult-use sales are still illegal under federal law. FinCEN's December 10, 2026 guidance tells banks to look at your license, its status and its scope.",
+          "citation": "FinCEN FIN-2026-G001",
+          "source_ids": [
+            "fincen-2026"
+          ]
+        },
+        {
+          "q": "Can I advertise for investors?",
+          "a": "depends",
+          "detail": "AMCO says almost never before you meet securities law. Call the Division of Banking and Securities at (907) 269-8140 first.",
+          "citation": "AMCO FAQs",
+          "source_ids": [
+            "ak-amco-faq"
+          ]
+        },
+        {
+          "q": "Does AMCO email invoices from other addresses?",
+          "a": "no",
+          "detail": "AMCO warned of fake payment emails in May 2026. Real ones come only from an address ending in @alaska.gov.",
+          "citation": "AMCO advisory, May 26, 2026",
+          "source_ids": [
+            "ak-adv-fraud"
+          ]
+        }
+      ],
+      "source_ids": [
+        "fincen-2026",
+        "ak-amco-faq",
+        "ak-adv-fraud"
       ]
     }
   ],
@@ -460,80 +1482,285 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "citation": "3 AAC 306.715 and 3 AAC 306.720 (also the operating plan, 3 AAC 306.020(c))",
+      "citation": "3 AAC 306.715; 3 AAC 306.720; 3 AAC 306.710; 3 AAC 306.020(c)(1)",
       "must_include": [
-        "Written policies to prevent diversion and loitering",
-        "Describe extra devices (motion detectors, pressure switches, duress, panic or hold-up alarms) and staff response to an alarm call to police",
-        "Alarms on all exterior doors and windows, outdoor lighting, commercial-grade locks on exterior entries",
-        "Establishment ID badges worn or visible on the premises",
-        "Cameras on restricted access areas, exterior entrances (inside and out, 20 feet) and point-of-sale areas",
-        "Keep footage at least 40 days, date/time stamped, unalterable; longer if an investigation is pending",
-        "Report unauthorized access, theft, diversion or unexplained loss of product or money within 24 hours"
+        "Written policies and procedures that prevent diversion and loitering",
+        "What extra devices you use (motion detectors, pressure switches, duress, panic or hold-up alarms)",
+        "What each person does when an alarm tells police about a break-in",
+        "Exterior lighting, an alarm on all exterior doors and windows, and commercial-grade, non-residential locks on every exterior entry",
+        "Cameras on restricted areas and their entrances, both sides of every exterior entrance out to 20 feet, each point of sale, and rooms where marijuana is grown, cured, made or destroyed",
+        "Footage kept at least 40 days, showing date and time, in a format that cannot be altered; longer when an investigation may need it",
+        "Recorder and footage locked up, open only to the licensee, authorized staff and law enforcement",
+        "Notice to AMCO within 24 hours of unauthorized access or signs of theft, diversion or unexplained loss of product or money",
+        "Current contact details for the alarm and camera vendors, and a current premises diagram"
       ],
       "source_ids": [
-        "ak-3aac-306-715",
-        "ak-3aac-306-720"
+        "ak-306-715",
+        "ak-306-720",
+        "ak-306-710",
+        "ak-306-020",
+        "ak-306-755"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.715(c)(1), (e); 3 AAC 306.735(c); 3 AAC 306.830(a)(6)",
+      "must_include": [
+        "Steps that keep marijuana from leaving the legal system or reaching anyone under 21",
+        "All product logged in the tracking system; untracked product can be seized or put on hold",
+        "Variances looked into and explained; signs of diversion reported to AMCO within 24 hours",
+        "Growers: no plants, seeds or product from outside sources except another licensed grower or an approved new strain",
+        "Expired, spoiled or badly stored product never goes back on the market"
+      ],
+      "source_ids": [
+        "ak-306-715",
+        "ak-306-735",
+        "ak-306-830",
+        "ak-306-405"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.710; 3 AAC 306.755(a)(6); 3 AAC 306.325; 3 AAC 306.712",
+      "must_include": [
+        "Sign at each entrance to a restricted area: 'Restricted access area. Visitors must be escorted.'",
+        "No one under 21 in a restricted area",
+        "Visitor shows ID proving age 21, gets a visitor badge and is escorted the whole time",
+        "No more than five visitors for each worker supervising them",
+        "Log with each visitor's name and the date and time of entry",
+        "Stores: sign at every entry, at least 12 by 12 inches with half-inch letters: 'No one under 21 years of age allowed.'",
+        "Any breastfeeding area for a worker's child (up to 18 months) kept away from marijuana"
+      ],
+      "source_ids": [
+        "ak-306-710",
+        "ak-306-755",
+        "ak-306-325",
+        "ak-306-712"
       ]
     },
     {
       "policy": "inventory",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "citation": "3 AAC 306.730, 3 AAC 306.330 and 3 AAC 306.755",
+      "citation": "3 AAC 306.730; 3 AAC 306.330; 3 AAC 306.435; 3 AAC 306.540; 3 AAC 306.655; 3 AAC 306.745; 3 AAC 306.020(c)(2)",
       "must_include": [
-        "Track all marijuana from seed or cutting to sale, transfer or disposal",
-        "Weigh incoming marijuana on a registered scale (3 AAC 306.745)",
-        "Retail: record batch or lot ID immediately on delivery; refuse deliveries without a valid manifest",
-        "Retail: reconcile every sale and on-hand inventory against the tracking system at close of each business day",
-        "Explain any difference between amounts received and amounts sold, transferred or destroyed",
-        "Keep business and financial records for the current year plus 3 prior years; last 6 months on site; off-site records produced within 3 business days"
+        "All marijuana tracked from seed or cutting to sale, transfer or disposal",
+        "Incoming marijuana weighed on a registered scale; registration and inspection reports on file",
+        "Stores and makers: received batches and lots entered in the tracking system immediately",
+        "Stores and makers: every transaction reconciled with the tracking system at the close of business each day",
+        "Stores and makers: any variance between what came in and what was sold, transferred or disposed of explained",
+        "Growers: live plants, trimmings and dried product counted for the first and last day of each month for the tax return",
+        "Labs: samples tracked from arrival to use, destruction or disposal"
       ],
       "source_ids": [
-        "ak-3aac-306-730",
-        "ak-amco-3aac-306-330",
-        "ak-3aac-306-755"
+        "ak-306-730",
+        "ak-306-330",
+        "ak-306-435",
+        "ak-306-540",
+        "ak-306-655",
+        "ak-306-745",
+        "ak-306-020",
+        "ak-15aac61-900"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.730; 3 AAC 306.435; 3 AAC 306.750(c), (e); 3 AAC 306.740(c); 3 AAC 306.670(a)",
+      "must_include": [
+        "A tracking system that shares data with the state's system (Metrc)",
+        "Growers: a number for each mature or flowering plant and each package (10 pounds at most); a batch name or number for immature plants",
+        "Growers: harvest batches created in Metrc within 72 hours",
+        "Manifests made in the system, with product type, amount, weight, transporter, times, and the vehicle make, model and plate",
+        "Receipts, samples, trade show items, waste and the final destination of waste recorded",
+        "Labs: required test results entered within 24 hours after the test is done",
+        "Limits on who can create and accept manifests (AMCO best practice)"
+      ],
+      "source_ids": [
+        "ak-306-730",
+        "ak-306-435",
+        "ak-306-750",
+        "ak-306-740",
+        "ak-306-670",
+        "ak-amco-metrc-2023"
       ]
     },
     {
       "policy": "employee-training",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "citation": "3 AAC 306.700; 3 AAC 306.020(c)",
+      "citation": "3 AAC 306.700; 3 AAC 306.020(c)(3); 3 AAC 306.530(b); 3 AAC 306.555(a); 3 AAC 306.811",
       "must_include": [
-        "Handler permit before starting work for anyone who sells, grows, manufactures, tests, transports or checks ID",
-        "Board-approved course, passing written test and completion certificate",
-        "Permit valid three years from the certificate date; renewal needs the course and test again",
-        "Carry the permit card or keep a valid copy on file at the premises",
-        "Operating plan describes employee qualifications and training"
+        "Handler permit before the first day of work for every licensee and employee, and for agents allowed on site",
+        "Permit renewed before three years from the course certificate date, with a new course and test",
+        "Permit card carried, or a valid copy on file, at all times on the premises",
+        "Current list of licensees, employees and agents with full names and permit numbers",
+        "Training on AS 17.38 and 3 AAC 306, since poor training or supervision can count against the license",
+        "Makers: food worker card for everyone who handles marijuana, carried on site",
+        "Concentrate makers: a written training plan for each person doing extraction"
       ],
       "source_ids": [
-        "ak-3aac-306-700",
-        "ak-3aac-306"
+        "ak-306-700",
+        "ak-306-020",
+        "ak-306-530",
+        "ak-306-555",
+        "ak-306-811",
+        "ak-306-755",
+        "ak-dec-food-card"
       ]
     },
     {
-      "policy": "waste",
+      "policy": "sales-id",
       "required": "required",
       "applies_to": [
-        "all"
+        "retail"
       ],
-      "citation": "3 AAC 306.740 (also the operating plan, 3 AAC 306.020(c))",
+      "citation": "3 AAC 306.350; 3 AAC 306.355; 3 AAC 306.310; 3 AAC 306.365; 3 AAC 306.370; 3 AAC 306.380",
       "must_include": [
-        "Make marijuana waste unusable before it leaves the premises: plant waste, failed or unfit product, expired product, lab sample waste",
-        "Grind and mix plant waste with at least an equal amount of other material; any other method needs board approval first",
-        "Compostable mix (food, yard waste, vegetable oil) may go to compost or a digester; non-compostable mix to a permitted landfill or incinerator, with local approval",
-        "Record the waste in the inventory tracking system and the final destination of waste made unusable",
-        "Handle all solid and liquid waste, including wastewater, under federal, state and local law"
+        "Valid photo ID proving age 21 on every sale, including window orders",
+        "Accepted: unexpired passport; license, permit or ID card from a U.S. state, territory, D.C. or a Canadian province; ID from an agency that issues licenses; federally recognized tribal ID with photo, signature, birth date and security features",
+        "Daily limit per person: 1 ounce of usable marijuana, 7 grams of concentrate for inhalation, 5,600 mg of THC in combined sales, with onsite sales counted",
+        "No sale to anyone under the influence; intoxicated people may not enter or stay",
+        "No business and no customers inside from 5 a.m. to 8 a.m.; no alcohol; nothing sold past its expiration date",
+        "The four consumer notices posted, at least 11 by 14 inches with half-inch letters",
+        "Window sales: approved plan, ID checked by hand, each ID check and full sale on video, no product on display",
+        "Onsite consumption with indoor smoking: a separate, filtered ventilation system that removes visible smoke and odor at the property line",
+        "Onsite consumption: patrons watched at all times for overconsumption, a smoke-free place for staff, free dosage and safety information for each product, and left-behind marijuana destroyed"
       ],
       "source_ids": [
-        "ak-3aac-306-740",
-        "ak-3aac-306"
+        "ak-306-350",
+        "ak-306-355",
+        "ak-306-310",
+        "ak-306-365",
+        "ak-306-370",
+        "ak-306-380"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "3 AAC 306.345; 3 AAC 306.470; 3 AAC 306.475; 3 AAC 306.565; 3 AAC 306.570; 3 AAC 306.510(a)(4)",
+      "must_include": [
+        "Stores: resealable, child-resistant package at the point of sale, and an opaque package before the customer leaves",
+        "Stores: label with store name or logo, license number and estimated total THC",
+        "All five warnings, word for word, on consumer packages: intoxicating and habit forming; impairs driving; health risks; adults 21 and older only; not for pregnant or breastfeeding women",
+        "Growers: consumer packages up to 1 ounce, wholesale packages up to 10 pounds, each with a tracking label",
+        "Growers: label with name, license number, tracking number, net weight and every pesticide, fungicide and herbicide used",
+        "Makers: label with name, license number, production lot number and net weight",
+        "Shipping container sealed and tamper-evident, with test results and a statement of any listed contaminant not tested for",
+        "Edibles: each serving marked on the product; liquids state the number and size of servings",
+        "No images aimed at people under 21, nothing that looks like a known candy or food brand, and never the word organic"
+      ],
+      "source_ids": [
+        "ak-306-345",
+        "ak-306-470",
+        "ak-306-475",
+        "ak-306-565",
+        "ak-306-570",
+        "ak-306-510"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.770; 3 AAC 306.020(c)(6); 3 AAC 306.755(a)(4)",
+      "must_include": [
+        "Business name and license number on every ad",
+        "Five warnings on every ad for marijuana or products, easy to see in print and easy to hear in audio",
+        "Nothing false or misleading; no excessive use; no health claims; nothing that appeals to people under 21",
+        "No ads within 1,000 feet of child-centered places or of substance abuse or treatment facilities, or on public property",
+        "Age 21 check on the website; phone ads only through an app the adult installed, with an easy opt-out",
+        "Event sponsorship only if no more than 30% of the crowd is expected to be under 21",
+        "No consumption games or contests, and no giveaways that would especially appeal to children",
+        "Signs follow local size, number and placement rules",
+        "Advertising and marketing records kept with the business records"
+      ],
+      "source_ids": [
+        "ak-306-770",
+        "ak-306-020",
+        "ak-306-755"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.455; 3 AAC 306.550; 3 AAC 306.645; 3 AAC 306.660; 3 AAC 306.630; 3 AAC 306.640; 3 AAC 306.650; 3 AAC 306.670; 3 AAC 306.420(2)(G)",
+      "must_include": [
+        "Growers: a sample from each harvest batch package of up to 10 pounds, in the size the rule's table sets (4 to 16 one-gram pieces)",
+        "Makers: a random sample from each production lot",
+        "One named person collects samples and signs a statement; a copy stays with the business records",
+        "The package or lot held apart in a secure, cool, dry place until written results arrive",
+        "What happens after a failure: disposal, a request to retest, or a request to use marijuana for extraction",
+        "Edibles: 10 mg a serving, 100 mg a package, with THC spread evenly (within 20% of target)",
+        "Labs: written procedure manual for each test, signed and dated by the scientific director and open to all staff",
+        "Labs: a scientific director with the science degree and lab experience the rule sets",
+        "Labs: chain of custody from intake to disposal, with everyone who handles a sample named",
+        "Labs: yearly proficiency test, yearly review of procedures and quality control, and accurate final reports"
+      ],
+      "source_ids": [
+        "ak-306-455",
+        "ak-306-550",
+        "ak-306-645",
+        "ak-306-660",
+        "ak-306-630",
+        "ak-306-640",
+        "ak-306-650",
+        "ak-306-670",
+        "ak-306-420",
+        "ak-306-560",
+        "ak-lab-doc"
       ]
     },
     {
@@ -545,145 +1772,807 @@
         "retail",
         "testing"
       ],
-      "citation": "3 AAC 306.750 (also the operating plan, 3 AAC 306.020(c))",
+      "citation": "3 AAC 306.750; 3 AAC 306.020(c)(5); 3 AAC 306.470(d); 3 AAC 306.565(e)",
       "must_include": [
-        "Only a licensee, agent or employee with a handler permit transports, and only between licensed establishments on allowed routes",
-        "Originator records the transfer in the tracking system: product type, amount, weight, transporter, departure and expected delivery time, vehicle make, model and plate",
-        "Printed board-form manifest stays with the product at all times",
-        "Sealed package inside a locked, secure compartment; the sealed package is not opened in transit",
-        "Travel directly; stops only at licensed establishments or for fuel, maintenance, rest, meals, bank deposits or excise tax payments near the route",
-        "Receiver weighs and records what arrives and refuses any shipment without a manifest; keep shipping and receiving records"
+        "Only a licensee, agent or employee with a handler permit transports",
+        "The transfer recorded in the tracking system before leaving: type, amount, weight, transporter, departure and expected delivery times, and vehicle make, model and plate",
+        "Printed manifest on the board's form with the product at all times, and a copy to the receiver",
+        "Sealed package in a locked, secure compartment; the sealed package is never opened on the way",
+        "Direct travel, with stops only for other licensees, fuel, basic maintenance, rest, food, and nearby bank or tax payments",
+        "Receiver weighs and records what arrives, and refuses anything without a manifest",
+        "Shipping and receiving records kept with the business records"
       ],
       "source_ids": [
-        "ak-3aac-306-750",
-        "ak-3aac-306"
+        "ak-306-750",
+        "ak-306-020",
+        "ak-306-470",
+        "ak-306-565"
       ]
     },
     {
-      "policy": "advertising",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "3 AAC 306.770 (also the operating plan, 3 AAC 306.020(c))",
-      "must_include": [
-        "Business name and license number on every ad",
-        "Five required warnings on product ads (intoxication/addiction, impairment and driving, health risks, adults 21+ only, pregnancy)",
-        "No false claims, excessive-use promotion, curative claims, under-21 people or child-appealing objects or characters",
-        "Ads are not allowed within 1,000 feet of child-centered or treatment facilities, or on public property",
-        "Age 21 check on websites; mobile marketing only through an opt-in app with easy opt-out",
-        "Event sponsorship only if no more than 30% of the audience is expected to be under 21",
-        "No consumption games or competitions; signs follow local size and placement rules"
-      ],
-      "source_ids": [
-        "ak-3aac-306-770"
-      ]
-    },
-    {
-      "policy": "track-trace",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "3 AAC 306.730; AMCO Metrc policy advisory (effective Sept. 22, 2023)",
-      "must_include": [
-        "Use a tracking system that shares data with the board's system (Metrc, per AMCO)",
-        "Create harvest batches in Metrc within 72 hours",
-        "Transfer manifests show departure time and vehicle make, model and license number",
-        "Transport directly between establishments; stops only at other licensed establishments",
-        "Limit who can create and accept manifests (AMCO best practice, not a rule)"
-      ],
-      "source_ids": [
-        "ak-3aac-306-730",
-        "ak-amco-metrc-2023"
-      ]
-    },
-    {
-      "policy": "sales-id",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "3 AAC 306.350; 3 AAC 306.355; 3 AAC 306.700(a)",
-      "must_include": [
-        "Refuse any sale, including walk-up or drive-through window orders, without valid photo ID showing age 21 or older",
-        "Accepted IDs: unexpired passport; U.S. state, territory, DC or Canadian driver's license, permit or ID card; agency-issued ID; qualifying tribal ID with photo, signature, birth date and security features",
-        "Daily limit per person: 1 oz usable marijuana, 7 g concentrate for inhalation, 5,600 mg THC combined",
-        "On-site consumption sales count toward the daily limit",
-        "Anyone who checks customer or visitor ID must hold a marijuana handler permit"
-      ],
-      "source_ids": [
-        "ak-amco-3aac-306-330",
-        "ak-3aac-306-700"
-      ]
-    },
-    {
-      "policy": "packaging-labeling",
+      "policy": "waste",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "citation": "3 AAC 306.345; 3 AAC 306.565; 3 AAC 306.570",
+      "citation": "3 AAC 306.740; 3 AAC 306.020(c)(4); 3 AAC 306.420(2)(E); 3 AAC 306.520(1)(F)",
       "must_include": [
-        "Resealable, child-resistant packaging at point of sale; opaque packaging before the customer leaves",
-        "Retail label: store name or logo, license number, estimated THC",
-        "Five retail warnings: intoxication and addiction, impairment and no driving, health risks, 21+ and keep from children, no use while pregnant or breastfeeding",
-        "Product label: manufacturer name and license number, production lot number, net weight, and '21 and older, keep out of reach of children'",
-        "Inventory tracking label on every packaged product; sealed, tamper-evident shipping containers with test results on the label",
-        "Edibles: no images aimed at under-21s; servings marked; liquids state number and size of servings",
-        "Products may not be labeled organic; testing lab name and results disclosed with each lot sold"
+        "What counts as waste: plant waste, lab sample waste, expired products and anything unfit for sale",
+        "Waste made unusable before it leaves: ground and mixed with at least an equal amount of other material",
+        "Any other method approved by the board first",
+        "Compostable mix to compost or a digester; other mix to a permitted landfill or incinerator, with local approval where it applies",
+        "Waste and its final destination recorded in the tracking system",
+        "Destruction done on camera",
+        "Solid and liquid waste, including wastewater, handled under federal, state and local law"
       ],
       "source_ids": [
-        "ak-amco-3aac-306-330",
-        "ak-3aac-306-565",
-        "ak-3aac-306-570"
+        "ak-306-740",
+        "ak-306-020",
+        "ak-306-420",
+        "ak-306-520",
+        "ak-306-720"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.755; 3 AAC 306.675; 3 AAC 306.801(b)(2)",
+      "must_include": [
+        "Business records for the current year and the three calendar years before it",
+        "The last six months on the licensed premises",
+        "Off-site records to AMCO within three business days of a request",
+        "What is kept: sales and financial records, employee list, security vendor contacts, advertising, premises diagram, visitor log, tax records, inventory tracking and transport records",
+        "Labs: test results, quality control, procedures, chain of custody, proficiency tests, raw data and reports, for five years under the adopted lab standard",
+        "Backups, since lost data is no excuse"
+      ],
+      "source_ids": [
+        "ak-306-755",
+        "ak-306-675",
+        "ak-306-801",
+        "ak-lab-doc"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.735; 3 AAC 306.440; 3 AAC 306.535(c); 3 AAC 306.545",
+      "must_include": [
+        "Sick workers and people with open sores kept away from marijuana",
+        "Clean toilets and handwashing stations with running water; hands washed before work, after the toilet and whenever dirty",
+        "Floors, walls, ceilings, fixtures and equipment clean and in good repair, with enough light",
+        "Trash and waste removed so it does not draw pests or cause odor; screens or other pest protection",
+        "Cleaners, sanitizers and pesticides labeled and stored safely away from product",
+        "Product stored so bacteria and mold do not grow",
+        "Growers: clean work clothes and protective gear as needed",
+        "Makers: storage with moisture and temperature control and pest protection; Alaska Food Code and local kitchen rules where they apply"
+      ],
+      "source_ids": [
+        "ak-306-735",
+        "ak-306-440",
+        "ak-306-535",
+        "ak-306-545"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "3 AAC 306.430(b)-(c); 3 AAC 306.420(2)(F)",
+      "must_include": [
+        "Odor control described in the operating plan",
+        "No odor the public can smell from outside, unless a local approval allows it",
+        "Marijuana kept out of public view, with a sight-blocking wall or fence at least six feet high around any outdoor grow"
+      ],
+      "source_ids": [
+        "ak-306-430",
+        "ak-306-420"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "3 AAC 306.420(2)(B)-(C); 3 AAC 306.475(b), (d)(4), (f)-(g); 3 AAC 306.465; 3 AAC 306.735(b)(9)",
+      "must_include": [
+        "Growing medium, fertilizers, chemicals, gases and delivery systems listed in the operating plan",
+        "Pesticides applied only as the label directs, from products that meet the state's cannabis criteria",
+        "A record of every pesticide, fungicide, herbicide, fertilizer and soil amendment used on each batch, ready for the label and the written disclosure",
+        "Labels that say which contaminants were not tested for",
+        "Safe chemical storage, and cooperation with random state sampling at your cost"
+      ],
+      "source_ids": [
+        "ak-306-420",
+        "ak-306-475",
+        "ak-306-465",
+        "ak-306-735",
+        "ak-dec-cannabis",
+        "ak-dec-list"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "3 AAC 306.420(2)(D); 3 AAC 306.740(a)",
+      "must_include": [
+        "Irrigation and wastewater systems described in the operating plan",
+        "Wastewater from growing and processing handled under federal, state and local law"
+      ],
+      "source_ids": [
+        "ak-306-420",
+        "ak-306-740"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.555(a)-(c); 3 AAC 306.735(c)-(d); 3 AAC 306.670(d)",
+      "must_include": [
+        "Concentrate makers: written safety plan, standard operating procedures and good manufacturing practices before making anything for sale",
+        "Concentrate makers: closed-loop system certified by an engineer and approved by the local fire code official, with ventilation and ignition control",
+        "After a fire, flood or equipment failure: no product exposed to extreme heat, humidity, smoke or fumes goes back on the market",
+        "If age or storage history is unknown, salvage only after a lab test, an inspection of the site and a tracking record",
+        "Labs: written notice to the director within 24 hours of a serious equipment failure, with a plan for retesting or destruction"
+      ],
+      "source_ids": [
+        "ak-306-555",
+        "ak-306-735",
+        "ak-306-670"
       ]
     },
     {
       "policy": "recall",
       "required": "expected",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "3 AAC 306.830(c), (k), (l)",
+      "citation": "3 AAC 306.830(c), (i), (k), (l); 3 AAC 306.660(a); 3 AAC 306.735(c)",
       "must_include": [
-        "When the state places an administrative hold, keep the product separate from the public in a secured, restricted-access area",
+        "A way to find every package from a batch or lot in the tracking system and tell the stores that have it",
+        "Failed, held or unsafe product kept apart from the public in a secured, restricted area",
         "No sale, move or transfer of held product without the director's written consent",
-        "Keep caring for held plants but do not transfer or sell them",
-        "Held or seized product is left out of physical inventory until the hold ends",
-        "Destroy ordered product by burning, crushing or mixing under 3 AAC 306.740"
+        "Held plants cared for but not sold or transferred",
+        "Held or seized product left out of physical inventory until released",
+        "Destruction by burning, crushing or mixing when the board orders it"
       ],
       "source_ids": [
-        "ak-3aac-306-830"
+        "ak-306-830",
+        "ak-306-660",
+        "ak-306-735"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.040; 3 AAC 306.045; 3 AAC 306.035; 3 AAC 306.705(c); 3 AAC 306.850",
+      "must_include": [
+        "No change in owners, percentages, officers, directors, members or managers before approval",
+        "Full transfer application when controlling interest moves (50% or more, or actual control)",
+        "Fingerprints and Alaska residency for each new owner",
+        "Approval and $250 fee before a change to the business name, premises diagram or operating plan, or a new product",
+        "A calendar with the June 30 renewal, August 31 expiration and September 30 reinstatement dates",
+        "A working email address on file with AMCO at all times",
+        "License surrendered within 10 days after losing or leaving the premises"
+      ],
+      "source_ids": [
+        "ak-306-040",
+        "ak-306-045",
+        "ak-306-035",
+        "ak-306-705",
+        "ak-306-850",
+        "ak-306-100",
+        "ak-adv-transfer"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "3 AAC 306.460; 3 AAC 306.505(a)(8); 3 AAC 306.557; 3 AAC 306.605(c); 3 AAC 306.015(a)",
+      "must_include": [
+        "Growers: free samples to a store or maker capped at 1 ounce per business per month, only to negotiate a sale",
+        "Growers: smell jars of 3.5 grams or less with a mesh screen",
+        "Stores: samples never sold; returned to the grower or destroyed and recorded",
+        "Makers: samples of approved products to stores only to negotiate a sale",
+        "Employee quality control samples: growers no more than 1 ounce in total in 30 days; makers no more than one day's customer limit in 30 days; tested, tracked, labeled, logged on the board's form and not used on site",
+        "Labs: no ownership or financial interest in any other marijuana business, and the reverse",
+        "No profit share or hidden interest for anyone not on the license"
+      ],
+      "source_ids": [
+        "ak-306-460",
+        "ak-306-505",
+        "ak-306-557",
+        "ak-306-605",
+        "ak-306-015",
+        "ak-306-355"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "FinCEN FIN-2026-G001; 3 AAC 306.755(a)(1), (a)(7); 3 AAC 306.750(d)(4)",
+      "must_include": [
+        "Current license, its status and scope ready for the bank",
+        "Up-to-date ownership and business information for the bank",
+        "Books that account for every transaction, plus all tax records",
+        "Bank stops made while transporting product kept close to the route"
+      ],
+      "source_ids": [
+        "ak-306-755",
+        "ak-306-750",
+        "fincen-2026"
       ]
     }
   ],
+  "operating_rules": {
+    "retention": {
+      "value": "The current year plus the three calendar years before it, with the last six months kept on the licensed premises. Labs keep test, quality control and custody records five years under the adopted lab standard.",
+      "short": "the current year plus the 3 calendar years before it",
+      "citation": "3 AAC 306.755(a)(1); 3 AAC 306.635(a)(3); 3 AAC 306.675",
+      "source_ids": [
+        "ak-306-755",
+        "ak-306-675",
+        "ak-lab-doc"
+      ]
+    },
+    "camera_days": {
+      "value": "40 days, longer when a criminal, civil or administrative investigation may need the footage",
+      "short": "40 days",
+      "citation": "3 AAC 306.720(f)",
+      "source_ids": [
+        "ak-306-720"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "security",
+          "diversion-prevention"
+        ],
+        "text": "Tell AMCO within 24 hours of any unauthorized access, or any sign of theft, diversion or unexplained loss of marijuana, products or money.",
+        "citation": "3 AAC 306.715(e)",
+        "source_ids": [
+          "ak-306-715"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Keep camera footage at least 40 days. Do not erase it if you know, or should know, about an investigation it may help.",
+        "citation": "3 AAC 306.720(f)",
+        "source_ids": [
+          "ak-306-720"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Cameras must show anyone within 20 feet of each entrance, on both the inside and the outside.",
+        "citation": "3 AAC 306.720(b)",
+        "source_ids": [
+          "ak-306-720"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access"
+        ],
+        "text": "No more than five visitors for each worker supervising them. Log each visitor's name and the date and time of entry.",
+        "citation": "3 AAC 306.710(b); 3 AAC 306.755(a)(6)",
+        "source_ids": [
+          "ak-306-710",
+          "ak-306-755"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Stores and makers enter each delivery in the tracking system immediately.",
+        "citation": "3 AAC 306.330(b); 3 AAC 306.540(b)",
+        "source_ids": [
+          "ak-306-330",
+          "ak-306-540"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Stores and makers reconcile every transaction with the tracking system at the close of business each day and account for any variance.",
+        "citation": "3 AAC 306.330(c)-(d); 3 AAC 306.540(c)-(d)",
+        "source_ids": [
+          "ak-306-330",
+          "ak-306-540"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Growers create harvest batches in Metrc within 72 hours.",
+        "citation": "AMCO Metrc advisory (effective September 22, 2023)",
+        "source_ids": [
+          "ak-amco-metrc-2023"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "packaging-labeling"
+        ],
+        "text": "No harvest or wholesale package may weigh more than 10 pounds.",
+        "citation": "3 AAC 306.435(a)(2); 3 AAC 306.445(c); 3 AAC 306.470(a); 3 AAC 306.565(c)",
+        "source_ids": [
+          "ak-306-435",
+          "ak-306-445",
+          "ak-306-470",
+          "ak-306-565"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "record-retention"
+        ],
+        "text": "Growers count live plants, trimmings and dried product for the first and last day of every month.",
+        "citation": "15 AAC 61.900(a)",
+        "source_ids": [
+          "ak-15aac61-900"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Growers file the marijuana tax return and pay by the last day of each month for the month before, with one return per location.",
+        "citation": "AS 43.61.020(b); 15 AAC 61.010",
+        "source_ids": [
+          "ak-as-43-61-020",
+          "ak-15aac61-010"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Keep the last six months of records on site. Give off-site records to AMCO within three business days of a request.",
+        "citation": "3 AAC 306.755(a)(1), (b)",
+        "source_ids": [
+          "ak-306-755"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Give inspectors access to business records no later than 10 business days after a request. The shorter times in 3 AAC 306.755 still apply to required records.",
+        "citation": "3 AAC 306.801(b)(2); 3 AAC 306.755(b)",
+        "source_ids": [
+          "ak-306-801",
+          "ak-306-755"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "quality-testing"
+        ],
+        "text": "Labs keep paper and digital test records five years.",
+        "citation": "3 AAC 306.635(a)(3)",
+        "source_ids": [
+          "ak-306-635",
+          "ak-lab-doc"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Everyone gets a handler permit before being licensed or starting work.",
+        "citation": "3 AAC 306.700(a)",
+        "source_ids": [
+          "ak-306-700"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "A handler permit runs three years from the date on the course certificate. Renewing takes a new course and test.",
+        "citation": "3 AAC 306.700(c)",
+        "source_ids": [
+          "ak-306-700"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "The background check in a handler permit application must be dated within 30 days of the application.",
+        "citation": "AMCO handler permit page",
+        "source_ids": [
+          "ak-amco-handler"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "sanitation"
+        ],
+        "text": "Makers: workers who handle marijuana carry a food worker card. The state food code gives 30 days from hire to get one, and it lasts three years.",
+        "citation": "3 AAC 306.530(b)",
+        "source_ids": [
+          "ak-306-530",
+          "ak-dec-food-card"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Daily limit per person: 1 ounce of usable marijuana, 7 grams of concentrate for inhalation, 5,600 mg of THC in combined sales.",
+        "citation": "3 AAC 306.355",
+        "source_ids": [
+          "ak-306-355"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Stores are closed to customers and business from 5 a.m. to 8 a.m. every day.",
+        "citation": "3 AAC 306.310(b)(1)",
+        "source_ids": [
+          "ak-306-310"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Onsite consumption, per person per day: 1 gram of flower, 25 mg of THC in edibles, or a vape with no more than 0.3 grams of concentrate.",
+        "citation": "3 AAC 306.370(b)",
+        "source_ids": [
+          "ak-306-370"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "security"
+        ],
+        "text": "Window sales: video must show each ID check and the complete sale, and is kept like other footage.",
+        "citation": "3 AAC 306.380(g)-(h)",
+        "source_ids": [
+          "ak-306-380"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Growers sample every harvest batch package: 4 one-gram pieces for 1 or 2 pounds, 5 for 3, 6 for 4, 8 for 5, 10 for 6, 11 for 7, 13 for 8, 14 for 9 and 16 for 10 pounds.",
+        "citation": "3 AAC 306.455(b)(1)",
+        "source_ids": [
+          "ak-306-455"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Hold the package or lot apart in a secure, cool, dry place until the lab reports in writing.",
+        "citation": "3 AAC 306.455(c); 3 AAC 306.550(c)",
+        "source_ids": [
+          "ak-306-455",
+          "ak-306-550"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "track-trace"
+        ],
+        "text": "Labs enter each required result in the tracking system within 24 hours after the test is done.",
+        "citation": "3 AAC 306.670(a)",
+        "source_ids": [
+          "ak-306-670",
+          "ak-lab-doc"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs send the director the final report within 72 hours after finding results over the allowed level.",
+        "citation": "3 AAC 306.670(a)(2)",
+        "source_ids": [
+          "ak-306-670"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "emergency"
+        ],
+        "text": "Labs tell the director in writing within 24 hours after a major equipment failure that stops required testing.",
+        "citation": "3 AAC 306.670(d)",
+        "source_ids": [
+          "ak-306-670"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs send a revised procedure to the board within 10 days after the scientific director approves it, and do not use it until it is approved.",
+        "citation": "3 AAC 306.640(b)",
+        "source_ids": [
+          "ak-306-640"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs run a proficiency test, review procedures and evaluate quality control at least once a year.",
+        "citation": "3 AAC 306.635(a)(3)",
+        "source_ids": [
+          "ak-306-635",
+          "ak-lab-doc"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling",
+          "quality-testing"
+        ],
+        "text": "The potency range on a shipping label covers every test from the last three months: of that strain for growers, of that production lot for makers.",
+        "citation": "3 AAC 306.475(e)(1); 3 AAC 306.570(d)(1)",
+        "source_ids": [
+          "ak-306-475",
+          "ak-306-570"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Edibles: no more than 10 mg of THC a serving and 100 mg a package. A 10-serving package fails above 120 mg.",
+        "citation": "3 AAC 306.560; 3 AAC 306.645(b)(1)(C)",
+        "source_ids": [
+          "ak-306-560",
+          "ak-306-645"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Grind plant waste and mix it with at least an equal amount of other material before it leaves. The rule sets no holding period.",
+        "citation": "3 AAC 306.740(b), (d)",
+        "source_ids": [
+          "ak-306-740"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Go straight to the receiver. The printed manifest stays with the product at all times.",
+        "citation": "3 AAC 306.750(c)-(d)",
+        "source_ids": [
+          "ak-306-750"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "No ads within 1,000 feet of child-centered places or treatment facilities.",
+        "citation": "3 AAC 306.770(f)",
+        "source_ids": [
+          "ak-306-770"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Sponsor an event only if no more than 30% of the crowd is expected to be under 21.",
+        "citation": "3 AAC 306.770(j)",
+        "source_ids": [
+          "ak-306-770"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts"
+        ],
+        "text": "Growers: no more than 1 ounce of free marijuana to any one store or maker per month.",
+        "citation": "3 AAC 306.460(b)(2)",
+        "source_ids": [
+          "ak-306-460"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts",
+          "diversion-prevention"
+        ],
+        "text": "Employee quality control samples may not add up to more than 1 ounce in 30 days at a grower, or more than one day's customer limit in 30 days at a maker.",
+        "citation": "3 AAC 306.460(d)(1); 3 AAC 306.557(1); 3 AAC 306.355",
+        "source_ids": [
+          "ak-306-460",
+          "ak-306-557",
+          "ak-306-355"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Renew by June 30. Late renewals cost $1,000 more. The license expires at midnight on August 31. The last day to ask for reinstatement is September 30.",
+        "citation": "3 AAC 306.035(a), (e), (g), (i); 3 AAC 306.100(b)",
+        "source_ids": [
+          "ak-306-035",
+          "ak-306-100"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Get approval before any ownership change. The fee is $250 for one license and $500 for two or more. A transfer of controlling interest costs $1,000.",
+        "citation": "3 AAC 306.040; 3 AAC 306.045; 3 AAC 306.100(a), (i)",
+        "source_ids": [
+          "ak-306-040",
+          "ak-306-045",
+          "ak-306-100",
+          "ak-adv-transfer"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "At renewal, owners give new fingerprints every five years.",
+        "citation": "AS 17.38.200(a)",
+        "source_ids": [
+          "ak-as-17-38-200"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "security"
+        ],
+        "text": "Get the director's written approval before changing the floor plan or size of the premises.",
+        "citation": "3 AAC 306.705(c)",
+        "source_ids": [
+          "ak-306-705"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Surrender the license within 10 days after losing or leaving the premises.",
+        "citation": "3 AAC 306.850",
+        "source_ids": [
+          "ak-306-850"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "After a sole owner dies, the approved representative files a transfer application within 90 days.",
+        "citation": "3 AAC 306.920(b)",
+        "source_ids": [
+          "ak-306-920"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Answer a notice of violation in writing within 10 days after you get it.",
+        "citation": "3 AAC 306.809(c)",
+        "source_ids": [
+          "ak-306-809"
+        ]
+      },
+      {
+        "policies": [
+          "recall",
+          "all"
+        ],
+        "text": "After a hold or seizure, ask for a conference or hearing within 15 days of the notice.",
+        "citation": "3 AAC 306.830(e)",
+        "source_ids": [
+          "ak-306-830"
+        ]
+      }
+    ]
+  },
   "pain_points": [
     {
       "id": "weight-tax",
-      "title": "$50-per-ounce tax paid by growers",
+      "title": "Weight tax paid by growers",
       "who": "Cultivators, especially small ones",
-      "problem": "Cultivators pay $50 per ounce when they sell to stores or manufacturers. The state's 2023 recreational marijuana task force said this is $800 per pound, equal to 24% to 50% of value, that Alaska is the only state that taxes marijuana solely by weight, and that $2.6 million in tax delinquency had built up while cultivators left the industry.",
-      "elsewhere": "Arizona taxes adult-use sales at 16% of the retail price and Montana at 20%, collected at the point of sale.",
+      "problem": "Growers pay $50 an ounce on mature bud, $25 on immature or abnormal bud and $15 on the rest of the plant, no matter what the product sells for. The state's 2023 task force said that comes to $800 a pound and 24% to 50% of the value sold, that Alaska is the only state that taxes marijuana only by weight, and that $2.6 million in unpaid tax had built up.",
+      "elsewhere": "Arizona taxes adult-use sales at 16% of the retail price and Montana at 20%.",
       "reform_ideas": [
         {
-          "idea": "Cut the weight tax to $12.50 per ounce and add a 6% retail sales tax collected by stores",
-          "example": "Alaska CSHB 91(STA), 34th Legislature, offered March 12, 2025",
+          "idea": "Cut the weight tax to $12.50 an ounce first, then replace it with a 6% retail sales tax that stores collect",
+          "example": "Alaska CSHB 91(FIN), April 8, 2026. It stopped in the House Rules Committee, so a new bill is needed in the next Legislature.",
           "source_ids": [
-            "ak-hb91-2025"
+            "ak-hb91-fin",
+            "ak-hb91-status"
           ]
         },
         {
-          "idea": "Replace the weight tax with a 3% statewide retail sales tax",
-          "example": "Alaska Advisory Task Force on Recreational Marijuana, Stage Two recommendation (March 2023)",
+          "idea": "Cut the weight tax to 25% of the current rate, then move to a 3% retail sales tax",
+          "example": "Alaska Advisory Task Force on Recreational Marijuana (March 2023), Stage One and Stage Two",
           "source_ids": [
             "ak-task-force-2023"
           ]
         }
       ],
       "source_ids": [
+        "ak-15aac61-100",
+        "ak-as-43-61-010",
         "ak-task-force-2023",
         "az-ars-42-5452",
         "mt-mca-15-64-102"
@@ -693,28 +2582,71 @@
       "id": "annual-renewal",
       "title": "Licenses renew every year",
       "who": "Limited cultivators and other small licensees",
-      "problem": "Licenses renew every year. A limited cultivator pays a $600 renewal application fee plus a $1,400 renewal license fee, and a late renewal adds $1,000.",
-      "elsewhere": null,
+      "problem": "Every license renews every year. A limited grower pays $1,600 a year to renew: a $600 application fee plus the $1,000 license fee. Missing June 30 adds $1,000, and missing August 31 ends the license.",
+      "elsewhere": "Alaska's own alcohol licenses run for two years.",
       "reform_ideas": [
         {
-          "idea": "Move to two-year licenses",
-          "example": "Alaska CSHB 91(STA) (2025) and the 2023 task force both propose biennial terms",
+          "idea": "Move marijuana licenses to two-year terms",
+          "example": "CSHB 91(FIN) (2026) and the 2023 task force both proposed it",
           "source_ids": [
-            "ak-hb91-2025",
+            "ak-hb91-fin",
             "ak-task-force-2023"
           ]
         }
       ],
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-035",
+        "ak-306-100",
+        "ak-305-045"
+      ]
+    },
+    {
+      "id": "no-delivery",
+      "title": "No home delivery",
+      "who": "Stores and customers who live far from one",
+      "problem": "AMCO says delivering marijuana to consumers is not permitted under the statute or the rules, and it offers no delivery license. Online and phone orders must be picked up in person by the buyer.",
+      "elsewhere": "Oregon lets stores deliver to homes with written state approval, with up to $10,000 of product in a vehicle.",
+      "reform_ideas": [
+        {
+          "idea": "Let licensed stores deliver to adults at home",
+          "example": "Oregon, OAR 845-025-2880",
+          "source_ids": [
+            "or-oar-845-025-2880"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-amco-faq",
+        "ak-306-380",
+        "or-oar-845-025-2880"
+      ]
+    },
+    {
+      "id": "purchase-limits",
+      "title": "Daily limits on concentrates and edibles",
+      "who": "Stores and customers",
+      "problem": "A customer can buy no more than 7 grams of concentrate for inhalation and 5,600 mg of THC in combined sales a day. In a store with a consumption area, onsite use is capped at 1 gram of flower or 25 mg of THC in edibles.",
+      "elsewhere": null,
+      "reform_ideas": [
+        {
+          "idea": "Double the limits to 14 grams of concentrate and 11,200 mg of THC, and drop the separate onsite limits",
+          "example": "Marijuana Control Board staff draft, Version 1, November 9, 2026",
+          "source_ids": [
+            "ak-mcb-limits"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ak-306-355",
+        "ak-306-370"
       ]
     },
     {
       "id": "high-wholesale-price",
       "title": "High wholesale prices",
       "who": "Growers, stores and customers",
-      "problem": "The 2023 task force reported Alaska wholesale prices of $1,800 to $2,500 per pound, compared with a continental U.S. average of $961 and an Oregon average of $699 in June 2022.",
-      "elsewhere": "Oregon averaged $699 per pound in June 2022, per the same report.",
+      "problem": "The 2023 task force reported Alaska wholesale prices of $1,800 to $2,500 a pound, against an average of $961 in the lower 48.",
+      "elsewhere": "Oregon averaged $699 a pound in June 2022, per the same report.",
       "reform_ideas": [],
       "source_ids": [
         "ak-task-force-2023"
@@ -723,100 +2655,1167 @@
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "$1,000 for a limited cultivation license (under 500 sq ft); $1,400 to renew",
+      "display": "$1,000 a year for a limited cultivation license (under 500 sq ft), new or renewed",
       "usd": 1000,
       "source_ids": [
-        "ak-3aac-306",
-        "ak-3aac-306-400"
+        "ak-306-100",
+        "ak-306-400"
       ]
     },
     "application_fee": {
-      "display": "$1,000 for any new license, conversion or transfer; $600 to renew",
+      "display": "$1,000 for a new license, conversion or transfer; $600 to renew",
       "usd": 1000,
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-100"
       ]
     },
     "retail_excise_tax": {
-      "display": "No state excise tax on retail sales; the state tax is $50 per ounce paid by cultivators",
+      "display": "No state excise tax on retail sales; growers pay a weight tax instead",
       "pct": null,
       "source_ids": [
-        "ak-task-force-2023",
-        "ak-hb91-2025"
+        "ak-as-43-61-010",
+        "ak-15aac61-100"
       ]
     },
     "other_cannabis_taxes": {
-      "display": "$50 per ounce cultivation tax on sales from growers to stores and manufacturers (AS 43.61.010)",
+      "display": "Paid by growers: $50 an ounce on mature bud, $25 on immature or abnormal bud, $15 on the rest of the plant, $1 per clone",
       "source_ids": [
-        "ak-task-force-2023",
-        "ak-hb91-2025"
+        "ak-15aac61-100",
+        "ak-as-43-61-010"
       ]
     },
-    "track_trace_system": null,
+    "track_trace_system": {
+      "display": "Metrc",
+      "source_ids": [
+        "ak-306-730",
+        "ak-amco-faq"
+      ]
+    },
     "small_or_craft_cultivation_license": {
       "display": "Yes: limited cultivation, fewer than 500 sq ft",
       "yes": true,
       "source_ids": [
-        "ak-3aac-306-400"
+        "ak-306-400"
       ]
     },
     "microbusiness_license": {
-      "display": "No microbusiness license in the fee schedule",
+      "display": "No microbusiness license, but one owner can hold grow, maker and store licenses",
       "yes": false,
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-005",
+        "ak-306-305"
       ]
     },
-    "license_cap": null,
+    "license_cap": {
+      "display": "No statewide cap; local governments may set one",
+      "yes": false,
+      "source_ids": [
+        "ak-as-17-38-210",
+        "ak-amco-faq"
+      ]
+    },
     "local_opt_out": {
-      "display": "Yes: local governments may prohibit sales, license types or onsite consumption, and may protest applications",
+      "display": "Yes: local governments may ban sales, license types or onsite consumption, and may protest applications",
       "yes": true,
       "source_ids": [
-        "ak-3aac-306"
+        "ak-306-200",
+        "ak-306-060"
       ]
     },
-    "delivery_allowed": null,
-    "social_equity_program": null,
-    "direct_to_consumer_from_farm": null
+    "delivery_allowed": {
+      "display": "No home delivery; walk-up and drive-through pickup windows allowed",
+      "yes": false,
+      "source_ids": [
+        "ak-306-380",
+        "ak-amco-faq"
+      ]
+    },
+    "social_equity_program": {
+      "display": "None in the marijuana statute or license rules",
+      "yes": false,
+      "source_ids": [
+        "ak-as-17-38-200",
+        "ak-306-015"
+      ]
+    },
+    "direct_to_consumer_from_farm": {
+      "display": "No: growers sell only to licensed stores, makers and other growers",
+      "yes": false,
+      "source_ids": [
+        "ak-306-405"
+      ]
+    }
   },
   "legislature": {
     "find_legislator_url": "https://akleg.gov/faq.php",
     "legislature_url": "https://akleg.gov/",
     "committees": [
       {
-        "name": "House State Affairs (offered CSHB 91, March 12, 2025); House Finance (referral)",
-        "url": "https://www.akleg.gov/pdf/34/Bills/HB0091B.pdf"
+        "name": "House State Affairs, House Finance and House Rules (HB 91, 2025-2026)",
+        "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB91"
       }
     ],
     "source_ids": [
       "ak-leg-faq",
-      "ak-hb91-2025"
+      "ak-hb91-status"
     ]
   },
   "sources": [
     {
+      "id": "ak-306-005",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.005, License required",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.005",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-010",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.010, License restrictions",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.010",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-015",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.015, License conditions",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.015",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-020",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.020, Application for new license",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.020",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-025",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.025, Application procedure",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.025",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-035",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.035, Application for renewal of license; reinstatement",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.035",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-040",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.040, Ownership change",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.040",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-045",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.045, Application for transfer of a license to another person",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.045",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-046",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.046, Transfer of a license to another location",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.046",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-060",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.060, Protest by local government",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.060",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-080",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.080, Denial of license or endorsement application",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.080",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-100",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.100, Fees; refund",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.100",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-200",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.200, Local options",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.200",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-250",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.250, Effect on licenses of restriction on sale",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.250",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-305",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.305, Retail marijuana store privileges",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.305",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-310",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.310, Acts prohibited at retail marijuana store",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.310",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-315",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.315, Application for retail marijuana store license",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.315",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-320",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.320, Marijuana handler permit required (stores)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.320",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-325",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.325, Access restricted at retail marijuana store",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.325",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-330",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.330, Marijuana inventory tracking system (stores)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.330",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-340",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.340, Testing required for marijuana and marijuana products",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.340",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-345",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.345, Packaging and labeling (stores)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.345",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-350",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.350, Identification requirement to prevent sale to person under 21",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.350",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-355",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.355, Limit on quantity sold",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.355",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-365",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.365, Required consumer notices for retail marijuana stores",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.365",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-370",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.370, Onsite consumption endorsement",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.370",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-380",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.380, Walk-up or drive-through exterior window pick-up",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.380",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-400",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.400, Marijuana cultivation facility license required",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.400",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-405",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.405, Standard marijuana cultivation facility: privileges and prohibited acts",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.405",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-410",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.410, Limited marijuana cultivation facility",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.410",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-420",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.420, Application for marijuana cultivation facility license",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.420",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-425",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.425, Marijuana handler permit required (growers)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.425",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-430",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.430, Restricted access area (growers)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.430",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-435",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.435, Marijuana inventory tracking system (growers)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.435",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-440",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.440, Health and safety requirements (growers)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.440",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-445",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.445, Standards for cultivation and preparation",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.445",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-455",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.455, Required laboratory testing (growers)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.455",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-460",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.460, Samples",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.460",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-465",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.465, Random sampling",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.465",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-470",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.470, Packaging of marijuana",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.470",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-475",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.475, Labeling of marijuana",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.475",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-480",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.480, Marijuana tax to be paid",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.480",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-505",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.505, Marijuana product manufacturing facility privileges",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.505",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-510",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.510, Acts prohibited at marijuana product manufacturing facility",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.510",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-515",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.515, Marijuana concentrate manufacturing facility license",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.515",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-520",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.520, Application for marijuana product manufacturing facility license",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.520",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-525",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.525, Approval of concentrates and marijuana products",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.525",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-530",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.530, Marijuana handler permit and food safety worker training",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.530",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-535",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.535, Restricted access and storage areas (makers)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.535",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-540",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.540, Marijuana inventory tracking system (makers)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.540",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-545",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.545, Health and safety standards (makers)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.545",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-550",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.550, Required laboratory testing (makers)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.550",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-555",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.555, Production of marijuana concentrate",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.555",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-557",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.557, Quality control sampling",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.557",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-560",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.560, Potency limits per serving and transaction for edible marijuana products",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.560",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-565",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.565, Packaging of marijuana products",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.565",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-570",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.570, Labeling of marijuana products",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.570",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-605",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.605, Marijuana testing facility license required",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.605",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-610",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.610, Marijuana testing facilities: privileges and prohibitions",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.610",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-615",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.615, Application for marijuana testing facility license",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.615",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-622",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.622, Marijuana handler permit required (labs)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.622",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-630",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.630, Scientific director",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.630",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-635",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.635, Testing methodologies",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.635",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-640",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.640, Standard operating procedure manual",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.640",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-645",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.645, Laboratory testing of marijuana and marijuana products",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.645",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-650",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.650, Chain of custody",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.650",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-655",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.655, Marijuana inventory tracking system (labs)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.655",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-660",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.660, Failed materials; retests",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.660",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-670",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.670, Reporting; verification",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.670",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-675",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.675, Records retention",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.675",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-700",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.700, Marijuana handler permit",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.700",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-703",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.703, Operations",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.703",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-705",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.705, Licensed premises; alteration",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.705",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-710",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.710, Restricted access areas",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.710",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-712",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.712, Breastfeeding on licensed premises",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.712",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-715",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.715, Security alarm systems and lock standards",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.715",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-720",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.720, Video surveillance",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.720",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-730",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.730, Marijuana inventory tracking system",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.730",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-735",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.735, Health and safety standards",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.735",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-740",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.740, Waste disposal",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.740",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-745",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.745, Standardized scales",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.745",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-750",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.750, Transportation",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.750",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-755",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.755, Business records",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.755",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-760",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.760, Trade shows",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.760",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-770",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.770, Signs, merchandise, advertisements, and promotions",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.770",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-801",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.801, Powers and duties",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.801",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-809",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.809, Notice of violation",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.809",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-811",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.811, Suspension or revocation based on the act of an employee",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.811",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-816",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.816, Accusation",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.816",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-830",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.830, Seizure of or administrative hold on marijuana or marijuana products",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.830",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-840",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.840, Civil fines",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.840",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-850",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.850, Surrender or destruction of license",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.850",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-920",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.920, Death of licensee",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.920",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-990",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 306.990, Definitions",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.306.990",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-as-17-38-070",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Statutes 2025)",
+      "title": "AS 17.38.070, Lawful operation of marijuana-related facilities",
+      "url": "https://www.akleg.gov/basis/statutes.asp#17.38.070",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-as-17-38-190",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Statutes 2025)",
+      "title": "AS 17.38.190, Rulemaking",
+      "url": "https://www.akleg.gov/basis/statutes.asp#17.38.190",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-as-17-38-200",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Statutes 2025)",
+      "title": "AS 17.38.200, Marijuana establishment registrations",
+      "url": "https://www.akleg.gov/basis/statutes.asp#17.38.200",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-as-17-38-210",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Statutes 2025)",
+      "title": "AS 17.38.210, Local control",
+      "url": "https://www.akleg.gov/basis/statutes.asp#17.38.210",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-as-17-38-220",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Statutes 2025)",
+      "title": "AS 17.38.220, Employers, driving, minors, and control of property",
+      "url": "https://www.akleg.gov/basis/statutes.asp#17.38.220",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-as-43-61-010",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Statutes 2025)",
+      "title": "AS 43.61.010, Marijuana tax",
+      "url": "https://www.akleg.gov/basis/statutes.asp#43.61.010",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-as-43-61-020",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Statutes 2025)",
+      "title": "AS 43.61.020, Monthly statement and payments",
+      "url": "https://www.akleg.gov/basis/statutes.asp#43.61.020",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-15aac61-010",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "15 AAC 61.010, Returns",
+      "url": "https://www.akleg.gov/basis/aac.asp#15.61.010",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-15aac61-020",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "15 AAC 61.020, License revocation and suspension",
+      "url": "https://www.akleg.gov/basis/aac.asp#15.61.020",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-15aac61-100",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "15 AAC 61.100, Marijuana tax",
+      "url": "https://www.akleg.gov/basis/aac.asp#15.61.100",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-15aac61-110",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "15 AAC 61.110, Exemptions",
+      "url": "https://www.akleg.gov/basis/aac.asp#15.61.110",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-15aac61-900",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "15 AAC 61.900, Record keeping",
+      "url": "https://www.akleg.gov/basis/aac.asp#15.61.900",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-305-045",
+      "kind": "statute",
+      "publisher": "Alaska State Legislature (Alaska Administrative Code)",
+      "title": "3 AAC 305.045, Application for license and endorsement (alcohol licenses)",
+      "url": "https://www.akleg.gov/basis/aac.asp#3.305.045",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-amco-regs",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Marijuana Statutes and Regulations (current list of adopted rules)",
+      "url": "https://www.commerce.alaska.gov/web/amco/MarijuanaRegulations",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-amco-aac-pdf",
+      "kind": "statute",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "3 AAC 306, Marijuana Regulations (effective 5/29/2025), office copy",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/3%20AAC%20306%20-%20Marijuana%20Regulations%20(Effective%205.29.2025).pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-306-816-2027",
+      "kind": "statute",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "3 AAC 306.816(c), Notice of Defense amendment (filed December 21, 2026; effective January 20, 2027)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/MCB/StatutesAndRegulations/3_AAC_306.816_Notice_of_Defense_eff._1.20.2027.pdf?ver=EHHvMN1fIW-TbGU9lA1GHg%3d%3d",
+      "retrieved_on": "2026-12-25"
+    },
+    {
       "id": "ak-amco-faq",
       "kind": "regulator",
-      "publisher": "Alaska Alcohol & Marijuana Control Office",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
       "title": "Marijuana FAQs",
       "url": "https://www.commerce.alaska.gov/web/amco/MarijuanaFAQs",
-      "retrieved_on": "2026-11-15"
+      "retrieved_on": "2026-12-24"
     },
     {
-      "id": "ak-3aac-306",
-      "kind": "statute",
-      "publisher": "Alaska Alcohol & Marijuana Control Office",
-      "title": "3 AAC 306, Marijuana Regulations (effective 4/25/2025; office copy, not an official copy)",
-      "url": "https://commerce.alaska.gov/web/Portals/9/pub/MCB/StatutesAndRegulations/3 AAC 306 - Marijuana Regulations Effective 4.25.2025.pdf",
-      "retrieved_on": "2026-12-17"
+      "id": "ak-amco-handler",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Marijuana Handler Permit",
+      "url": "https://www.commerce.alaska.gov/web/amco/MarijuanaHandlerPermit",
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "ak-3aac-306-400",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (copy of the Alaska Administrative Code)",
-      "title": "3 AAC 306.400, Marijuana cultivation facilities: license types",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.400",
-      "retrieved_on": "2026-09-21"
+      "id": "ak-amco-forms",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Marijuana License Application (forms MJ-00 to MJ-31)",
+      "url": "https://www.commerce.alaska.gov/web/amco/MarijuanaLicenseApplication",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "ak-amco-metrc-2023",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Metrc Policy Changes Advisory (effective September 22, 2023)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/HomePage/MetrcPolicyChangesAdvisory09082023.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-adv-hemp",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Advisory: Marijuana Products with Hemp-Derived THC (January 8, 2026)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/BoardGuidance/MCB%20Advisories/Marijuana%20Products%20with%20Hemp-Derived%20THC%20%20-%20182026.pdf?ver=09iS7nV7i_dW9A27o72opQ%3d%3d",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "id": "ak-adv-thc",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Advisory: Laboratory Reporting Requirements for total THC (January 8, 2026)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/BoardGuidance/MCB%20Advisories/Laboratory%20Reporting%20Requirements%20for%20total%20THC%20-%20182026.pdf?ver=kr8ARIvsC9g7FyHL3EYkvg%3d%3d",
+      "retrieved_on": "2026-11-07"
+    },
+    {
+      "id": "ak-adv-mid",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Advisory: DMV Mobile ID as Proof of Age Verification (January 8, 2026)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/BoardGuidance/MCB%20Advisories/DMV%20Mobile%20ID%20as%20Proof%20of%20Age%20Verification%20-%20182026.pdf?ver=aA-Nk7FQQiJpDo0ZC_5HiA%3d%3d",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-adv-transfer",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Advisory: Marijuana License Transfers (January 8, 2026)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/BoardGuidance/MCB%20Advisories/Marijuana%20License%20Transfers%20-%20182026.pdf?ver=JJ2FksN0H12pVnAjbpCW2g%3d%3d",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-adv-terpenes",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Advisory: Treatment of Marijuana with Terpenes by Marijuana Cultivation Facilities (April 16, 2025)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/BoardGuidance/Treatment%20of%20Marijuana%20with%20Terpenes%20by%20Marijuana%20Cultivation%20Facilities.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-adv-fraud",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Advisory: Fraudulent Payment E-Mails (May 26, 2026)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/MCB/StatutesAndRegulations/BoardGuidance/MCB%20Advisories/AMCO_2026.05.26._AMCO_Advisory_Notice_Fraudulent_Payment_E-Mails.pdf?ver=StcxPUMizBu4PazrB2shbQ%3d%3d",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-lab-doc",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Cannabis Testing Laboratory Compliance Document (September 30, 2019), adopted by reference in 3 AAC 306.635(a)(3)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/CannabisTesting.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-fines",
+      "kind": "regulator",
+      "publisher": "Alaska Alcohol and Marijuana Control Office",
+      "title": "Marijuana Control Board Fine Schedule (March 23, 2021), adopted by reference in 3 AAC 306.840(a)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/Marijuana%20Fine%20Schedule%203.23.21.pdf",
+      "retrieved_on": "2026-10-20"
+    },
+    {
+      "id": "ak-notice-thc",
+      "kind": "government",
+      "publisher": "Alaska Online Public Notice System",
+      "title": "Notice of proposed changes for total THC in product manufacturing, 3 AAC 306.560 (September 16, 2026)",
+      "url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=225170",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ak-mcb-tracking",
+      "kind": "regulator",
+      "publisher": "Alaska Marijuana Control Board",
+      "title": "Open Regulations Tracking Sheet (November 18-19, 2026 meeting, Tab 38)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/MCB/Minutes/2026/11.18-11.19/TAB%2038%20-%20MCB%20Open%20Regulations%20Tracking%20Sheet.pdf?ver=HseXL-4I64FTXKJb25kukA%3d%3d",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-mcb-limits",
+      "kind": "regulator",
+      "publisher": "Alaska Marijuana Control Board",
+      "title": "Limit on Quantity Sold, staff memo and drafts (November 9, 2026, Tab 42)",
+      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/MCB/Minutes/2026/11.18-11.19/TAB%2042%20-%20Regulation%20Limit%20On%20Quantity%20Sold.pdf?ver=YK8i3cQQqvTGFUbbmquvMg%3d%3d",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-story-hours",
+      "kind": "news",
+      "publisher": "The Alaska Story",
+      "title": "Alaska proposal could open the door to 24-hour marijuana sales (December 6, 2026)",
+      "url": "https://thealaskastory.com/alaska-proposal-could-open-the-door-to-24-hour-marijuana-sales/",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ak-dec-cannabis",
+      "kind": "government",
+      "publisher": "Alaska Department of Environmental Conservation",
+      "title": "Pesticides and Cannabis",
+      "url": "https://dec.alaska.gov/eh/pest/cannabis",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-dec-list",
+      "kind": "government",
+      "publisher": "Alaska Department of Environmental Conservation",
+      "title": "Pesticides that Meet the Criteria to be Used on Cannabis Crops (October 2026)",
+      "url": "https://dec.alaska.gov/media/xnzhit1j/cannabis-pesticides.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-dec-food-card",
+      "kind": "government",
+      "publisher": "Alaska Department of Environmental Conservation",
+      "title": "Food Worker Card",
+      "url": "https://dec.alaska.gov/eh/fss/food-worker-card",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ak-hb91-status",
+      "kind": "government",
+      "publisher": "Alaska State Legislature",
+      "title": "HB 91, 34th Legislature, bill history",
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB91",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ak-hb91-fin",
+      "kind": "government",
+      "publisher": "Alaska State Legislature",
+      "title": "CSHB 91(FIN), 34th Legislature, full text (April 8, 2026)",
+      "url": "https://www.akleg.gov/basis/Bill/Text/34?Hsid=HB0091C",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fincen-2026",
+      "kind": "government",
+      "publisher": "Financial Crimes Enforcement Network",
+      "title": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+      "url": "https://www.fincen.gov/sites/default/files/100/FinCEN-Guidance-FIN-2026-G001.pdf",
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "ak-task-force-2023",
@@ -825,14 +3824,6 @@
       "title": "Advisory Task Force on Recreational Marijuana, Final Report (March 20, 2023)",
       "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/MCB/MJTaskForce/Advisory Task Force on Recreational Marijuana Report.FInal.3.20.2023.pdf",
       "retrieved_on": "2026-11-14"
-    },
-    {
-      "id": "ak-hb91-2025",
-      "kind": "government",
-      "publisher": "Alaska State Legislature",
-      "title": "CSHB 91(STA), 34th Legislature, marijuana tax and registration (offered March 12, 2025)",
-      "url": "https://www.akleg.gov/pdf/34/Bills/HB0091B.pdf",
-      "retrieved_on": "2026-12-18"
     },
     {
       "id": "ak-leg-faq",
@@ -848,7 +3839,7 @@
       "publisher": "Arizona State Legislature",
       "title": "A.R.S. § 42-5452, Levy and rate of tax",
       "url": "https://www.azleg.gov/ars/42/05452.htm",
-      "retrieved_on": "2026-11-28"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "mt-mca-15-64-102",
@@ -859,210 +3850,39 @@
       "retrieved_on": "2026-12-18"
     },
     {
-      "id": "ak-3aac-306-715",
+      "id": "or-oar-845-025-2880",
       "kind": "statute",
-      "publisher": "Alaska Marijuana Control Board (via Cornell LII)",
-      "title": "3 AAC 306.715, Security alarm systems and lock standards",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.715",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-720",
-      "kind": "statute",
-      "publisher": "Alaska Marijuana Control Board (via Cornell LII)",
-      "title": "3 AAC 306.720, Video surveillance",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.720",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-730",
-      "kind": "statute",
-      "publisher": "Alaska Marijuana Control Board (via Cornell LII)",
-      "title": "3 AAC 306.730, Marijuana inventory tracking system",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.730",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-755",
-      "kind": "statute",
-      "publisher": "Alaska Marijuana Control Board (via Cornell LII)",
-      "title": "3 AAC 306.755, Business records",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.755",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-770",
-      "kind": "statute",
-      "publisher": "Alaska Marijuana Control Board (via Justia Regulations, current through May 30, 2025)",
-      "title": "3 AAC 306.770, Signs, merchandise, advertisements, and promotions",
-      "url": "https://regulations.justia.com/states/alaska/title-3/part-19/chapter-306/article-7/section-3-aac-306-770",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-amco-metrc-2023",
-      "kind": "regulator",
-      "publisher": "Alcohol and Marijuana Control Office",
-      "title": "Metrc Policy Changes Advisory (effective Sept. 22, 2023)",
-      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/HomePage/MetrcPolicyChangesAdvisory09082023.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-700",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Alaska Administrative Code)",
-      "title": "3 AAC 306.700, Marijuana handler permit (am. 8/21/2019)",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.700",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-565",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Alaska Administrative Code)",
-      "title": "3 AAC 306.565, Packaging of marijuana products (am. 12/31/2023)",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.565",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-570",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Alaska Administrative Code)",
-      "title": "3 AAC 306.570, Labeling of marijuana products",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.570",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-830",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Alaska Administrative Code)",
-      "title": "3 AAC 306.830, Seizure of or administrative hold on marijuana or marijuana products (am. 7/23/2023)",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.830",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-740",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Alaska Administrative Code)",
-      "title": "3 AAC 306.740, Waste disposal (am. 10/16/2022)",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.740",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-3aac-306-750",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Alaska Administrative Code)",
-      "title": "3 AAC 306.750, Transportation of marijuana or marijuana product (am. 1/5/2024)",
-      "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-306.750",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ak-amco-3aac-306-330",
-      "kind": "statute",
-      "publisher": "Alaska Alcohol and Marijuana Control Office (Marijuana Control Board), 3 AAC 306 compilation effective 5/29/2025",
-      "title": "3 AAC 306.330, Marijuana inventory tracking system (retail stores) (am. 1/5/2024)",
-      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/3%20AAC%20306%20-%20Marijuana%20Regulations%20(Effective%205.29.2025).pdf",
-      "retrieved_on": "2026-12-21"
+      "publisher": "Cornell Legal Information Institute (Oregon Administrative Rules)",
+      "title": "OAR 845-025-2880, Delivery of marijuana items by retailer",
+      "url": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-845-025-2880",
+      "retrieved_on": "2026-10-06"
     }
   ],
   "attempts": [
     {
-      "url": "https://www.akleg.gov/basis/statutes.asp#43.61.010",
-      "on": "2026-12-18",
-      "result": "Page no longer used; statute text not shown"
+      "url": "https://www.akleg.gov/PDF/34/Bills/HB0091C.PDF",
+      "on": "2026-12-25",
+      "result": "The site does not allow the fetch tool to read this PDF. Read the same bill text on the Legislature's bill page instead."
     },
     {
-      "url": "https://www.law.cornell.edu/regulations/alaska/title-3/part-19/chapter-306",
-      "on": "2026-12-18",
-      "result": "Fetch service rate limit; not read"
+      "url": "http://notice.alaska.gov/225170",
+      "on": "2026-12-25",
+      "result": "Short link could not be read. Read the notice at its full address instead."
     },
     {
-      "url": "https://commerce.alaska.gov/web/Portals/9/pub/MCB/StatutesAndRegulations/3 AAC 306 - Marijuana Regulations Effective 4.25.2025.pdf",
-      "on": "2026-12-21",
-      "result": "loaded, but the reader returned text only through 3 AAC 306.380; Article 7 (306.700-.770) could not be read from the official PDF"
-    },
-    {
-      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/MCB/StatutesAndRegulations/3%20AAC%20306%20%20-%20Marijuana%20Regulations%20(Effective%2012.08.2024).pdf",
-      "on": "2026-12-21",
-      "result": "failed at site (client error); superseded version anyway"
-    },
-    {
-      "url": "https://commerce.alaska.gov/web/Portals/9/pub/MCB/StatutesAndRegulations/3%20AAC%20306%20-%20Marijuana%20Regulations%20Effective%204.25.2025.pdf",
-      "on": "2026-12-21",
-      "result": "opened, superseded 4/25/2025 compilation; not used"
-    },
-    {
-      "url": "https://www.commerce.alaska.gov/web/Portals/9/pub/Archive26/MCB/StatutesAndRegulations/3%20AAC%20306%20-%20Marijuana%20Regulations%20(Effective%205.29.2025).pdf",
-      "on": "2026-12-21",
-      "result": "opened; fetch tool reads only the first ~120,000 characters (through 3 AAC 306.380). Sections 306.400, 306.565, 306.570, 306.700-306.770 and 306.830 lie past that point and could not be read"
-    },
-    {
-      "url": "https://www.akleg.gov/basis/aac.asp",
-      "on": "2026-12-21",
-      "result": "host not reachable from this session (network policy 403)"
-    },
-    {
-      "url": "https://www.akleg.gov/basis/aac.asp#3.306.400",
-      "on": "2026-12-21",
-      "result": "WebFetch: page says it is no longer used; shows only 3 AAC 38.010, not 306.400"
-    },
-    {
-      "url": "https://www.commerce.alaska.gov/web/amco/MarijuanaRegulations.aspx",
-      "on": "2026-12-21",
-      "result": "curl refused by proxy (403, host not allowed)"
-    },
-    {
-      "url": "https://commerce.alaska.gov/web/Portals/9/pub/MCB/StatutesAndRegulations/3 AAC 306 - Marijuana Regulations Effective 4.25.2025.pdf",
-      "on": "2026-12-21",
-      "result": "AMCO office copy read through 3 AAC 306.380 (about 120,000 characters); Article 7 (306.700-306.760: handler permits, security, video, business records) is past the cut and was not read."
-    },
-    {
-      "url": "https://www.akleg.gov/basis/aac.asp#3.306.755",
-      "on": "2026-12-21",
-      "result": "Legacy page; did not show 3 AAC 306 text."
+      "url": "https://www.akleg.gov/basis/get_documents.asp?session=34&docid=1328",
+      "on": "2026-12-25",
+      "result": "failed at site (client error)"
     }
   ],
   "gaps": [
-    "Current text of AS 43.61.010 not read; the $50-per-ounce rate is taken from the 2023 task force report and the March 2025 text of CSHB 91, which describes it as the current rate. Whether HB 91 or another bill passed was not established.",
-    "Name of the state inventory tracking system (3 AAC 306.730) not confirmed from a source read today.",
-    "Video retention, waste rendering rules (3 AAC 306.740), packaging and labeling (3 AAC 306.345, .470, .475), testing failure rules (3 AAC 306.645, .660) and advertising rules (3 AAC 306.770) not reviewed.",
-    "Delivery to consumers, statewide license cap and social equity program not established (comparison values left null).",
-    "The legislature's address lookup is a 'Who Represents Me' box on akleg.gov pages; no standalone lookup URL was confirmed.",
-    "Handler permit age and course requirements (3 AAC 306.700, .701) not read.",
-    "No anything-of-value or inducement rule between licensees found in 3 AAC 306 as read (306.310, 306.770). 306.310 only limits to whom a retail store may give marijuana (no one under 21 or intoxicated; labeled, within limits).",
-    "The official PDF index says 2023 amendments changed promotions in 306.310(b) and removed coupon/giveaway restrictions in 306.770(k); the Justia and LII copies read today show no coupon language, consistent with that, but the official text of Article 7 was not read.",
-    "The Metrc name comes from the AMCO advisory; the rule text names no vendor. No rule deadline for recording sales or transfers in Metrc was found beyond the 72-hour harvest batch advisory.",
-    "LII copies are LII's stored text; their currency date was not shown.",
-    "Alaska rules read today set no licensee recall procedure or recall notice duty; the recall entry rests on the administrative hold rule (3 AAC 306.830) and is 'expected'",
-    "3 AAC 306.750 does not address accidents, theft or loss during transport; the existing security entry covers 24-hour reporting of theft or diversion (3 AAC 306.715/720)",
-    "No universal symbol requirement found in 3 AAC 306.345, .565 or .570; flower labeling rules 3 AAC 306.470 and .475 were not read",
-    "Handler permit course hours are not set in 3 AAC 306.700",
-    "Cornell's copy of 3 AAC 306.570 shows only the 2016 history line; any later amendment was not checked against the AMCO office copy (ak-3aac-306)",
-    "Business record retention (3 AAC 306.755) and video retention (3 AAC 306.720) were not read in an official text today: the AMCO PDF is cut before Article 7 and the only per-section copies found are Cornell and Justia (leads only). retention and camera_days left out.",
-    "Theft and diversion reporting deadline (3 AAC 306.715/.720), handler permit training and renewal (3 AAC 306.700) and waste, transport and recall notice duties not confirmed in official text today.",
-    "Handler permit duties (3 AAC 306.320 for retail, 306.700 generally): only the section title of 306.320 was seen; its text and 306.700 were not read today."
-  ],
-  "operating_rules": {
-    "points": [
-      {
-        "policies": [
-          "inventory",
-          "track-trace"
-        ],
-        "text": "Retail stores: enter identifying information for marijuana received into the inventory tracking system immediately, and reconcile transactions at the close of business each day.",
-        "citation": "3 AAC 306.330(b), (c)",
-        "source_ids": [
-          "ak-3aac-306"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "A change of ownership is reported to the Board on its form, with fingerprints for each new owner; the ownership-change application fee is $250 for one license and $500 for two or more.",
-        "citation": "3 AAC 306.040; 3 AAC 306.100(i)",
-        "source_ids": [
-          "ak-3aac-306"
-        ]
-      }
-    ]
-  }
+    "Read in full today: 3 AAC 306.010 to 306.995 on the Legislature's site. That site and AMCO's PDF are both labeled as unofficial copies.",
+    "Decisions from the November 18-19, 2026 board meeting could not be confirmed. No minutes were found. The rules here are the ones on AMCO's adopted list on December 25, 2026.",
+    "The total THC change for edibles (3 AAC 306.560) closed for comment October 20, 2026. No final adoption was found.",
+    "No rule on customer complaints, adverse events or recall notices was found in 3 AAC 306. The recall policy is marked expected, not required.",
+    "Municipal rules on hours, zoning, odor and local tax were not reviewed.",
+    "Fees for state scale registration (17 AAC 90.920) were not read.",
+    "Several one-section amounts in the 2021 fine schedule could not be read clearly, so only the untested-product fines are quoted.",
+    "The legislature's address lookup is a 'Who Represents Me' box on akleg.gov pages. No separate lookup page was found."
+  ]
 }
