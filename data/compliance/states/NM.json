@@ -2,16 +2,16 @@
   "state": "NM",
   "name": "New Mexico",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Cannabis Control Division (CCD) of the New Mexico Regulation and Licensing Department licenses cannabis businesses under the Cannabis Regulation Act (NMSA 1978, Chapter 26, Article 2C) and 16.8 NMAC. There is no cap on licenses, and small operators can choose a $1,000-a-year producer microbusiness (up to 200 mature plants) or a $2,500 integrated microbusiness that can grow, make and sell its own products from one store. The heavier lifts are detailed operating rules, a biennial independent CPA audit, water-rights paperwork for growers, and a new state seed-to-sale system that replaced BioTrack in September 2026.",
+  "as_of": "2026-12-25",
+  "summary": "The Cannabis Control Division (CCD) of the New Mexico Regulation and Licensing Department licenses cannabis businesses under the Cannabis Regulation Act and Title 16, Chapter 8 of the state rules. There is no cap on licenses, and a small grower can start with a $1,000-a-year producer microbusiness (up to 200 mature plants) or a $2,500 integrated microbusiness that grows, makes and sells its own products. The daily work is stock reconciled in the state system by 11:59 p.m., cameras kept running, and testing before every sale. New since mid-2025: state embargo and recall powers, a new tracking system, wider pesticide testing and a 14% excise tax.",
   "regulator": {
     "name": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
-    "url": "https://www.rld.nm.gov/cannabis/cannabis-in-new-mexico/",
-    "rules_url": "https://www.srca.nm.gov/parts/title16/16.008.0002.html",
-    "contact_url": "https://www.rld.nm.gov/cannabis/cannabis-in-new-mexico/",
+    "url": "https://www.rld.nm.gov/cannabis/",
+    "rules_url": "https://www.rld.nm.gov/cannabis/laws-rules-regulations/",
+    "contact_url": "https://www.rld.nm.gov/cannabis/about/contact-us/",
     "source_ids": [
       "nm-rld-cannabis",
-      "nm-nmac-16-8-2"
+      "nm-rld-rules"
     ]
   },
   "license_types": [
@@ -19,9 +19,9 @@
       "id": "producer-microbusiness",
       "name": "Cannabis producer microbusiness",
       "category": "cultivation",
-      "plain": "Grow at one licensed premises with no more than 200 mature plants at a time. No per-plant fees.",
+      "plain": "Grow at one licensed premises with no more than 200 mature plants at a time. No per-plant fee.",
       "annual_fee": "$1,000",
-      "application_fee": "No separate application fee; the annual fee is paid with the application",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
       "source_ids": [
         "nm-nmac-16-8-11",
         "nm-nmsa-26-2c"
@@ -31,9 +31,9 @@
       "id": "integrated-microbusiness",
       "name": "Integrated cannabis microbusiness",
       "category": "microbusiness",
-      "plain": "Grow at one premises (up to 200 mature plants), manufacture at one premises, sell and transport only your own products, run one retail store and do courier delivery.",
+      "plain": "Grow at one premises (up to 200 mature plants), make products at one premises, sell and move only your own products, run one retail store, and courier.",
       "annual_fee": "$2,500",
-      "application_fee": "No separate application fee; the annual fee is paid with the application",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
       "source_ids": [
         "nm-nmac-16-8-11",
         "nm-nmsa-26-2c"
@@ -43,21 +43,21 @@
       "id": "producer",
       "name": "Cannabis producer",
       "category": "cultivation",
-      "plain": "Commercial cultivation. Mature plant counts are set by license level and can be raised at renewal and once more a year in steps of 500 mature plants.",
-      "annual_fee": "$2,500, plus $1,000 per additional premises and $5.00 per mature plant ($2.50 for medical-only plants)",
-      "application_fee": "No separate application fee",
+      "plain": "Commercial growing. Level 1 is 201 to 2,000 mature plants, Level 2 is 2,001 to 6,000, Level 3 is 6,001 to 12,000 and Level 4 is 12,001 to 16,000. No one may grow more than 20,000 at once.",
+      "annual_fee": "$2,500, plus $1,000 for each additional premises and $5.00 per mature plant ($2.50 for medical plants)",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
       "source_ids": [
         "nm-nmac-16-8-11",
-        "nm-nmsa-26-2c"
+        "nm-nmac-16-8-8"
       ]
     },
     {
       "id": "manufacturer",
-      "name": "Cannabis manufacturer",
+      "name": "Cannabis manufacturer, Class I to IV",
       "category": "manufacturing",
-      "plain": "Makes extracts and products. Applicants choose a manufacturer class (Class I to IV).",
-      "annual_fee": "$2,500, plus $1,000 per additional premises",
-      "application_fee": "No separate application fee",
+      "plain": "Class I packages and labels. Class II also makes edibles, topicals and other infused products without extracting. Class III also extracts with mechanical methods or nonvolatile solvents. Class IV also extracts with volatile solvents or supercritical CO2.",
+      "annual_fee": "$2,500, plus $1,000 for each additional premises",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
       "source_ids": [
         "nm-nmac-16-8-11",
         "nm-nmac-16-8-2"
@@ -67,56 +67,74 @@
       "id": "retailer",
       "name": "Cannabis retailer",
       "category": "retail",
-      "plain": "Sells to adults 21 and older and may offer courier delivery.",
-      "annual_fee": "$2,500, plus $1,000 per additional premises",
-      "application_fee": "No separate application fee",
+      "plain": "Sells to adults 21 and older and to registered medical patients 18 and older. May courier to customers.",
+      "annual_fee": "$2,500, plus $1,000 for each additional premises",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
       "source_ids": [
         "nm-nmac-16-8-11",
-        "nm-nmsa-26-2c"
+        "nm-nmsa-26-2c",
+        "nm-cornell-2-40"
       ]
     },
     {
       "id": "courier",
       "name": "Cannabis courier",
       "category": "delivery",
-      "plain": "Delivers cannabis products to customers.",
-      "annual_fee": "$250, plus $100 per additional premises",
-      "application_fee": "No separate application fee",
+      "plain": "Carries orders from a licensed retailer to the customer. Works for the retailer or under a delivery agreement.",
+      "annual_fee": "$250, plus $100 for each additional premises",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
       "source_ids": [
-        "nm-nmac-16-8-11"
+        "nm-nmac-16-8-11",
+        "nm-cornell-2-41"
       ]
     },
     {
       "id": "vertically-integrated",
       "name": "Vertically integrated cannabis establishment",
       "category": "all",
-      "plain": "Can grow, manufacture, sell and deliver under one license.",
-      "annual_fee": "$7,500, plus $1,000 per additional premises and per-plant fees; total fees capped at $125,000",
-      "application_fee": "No separate application fee",
+      "plain": "Can grow, make, sell and courier under one license. Each activity needs division approval, and the rules for each activity apply.",
+      "annual_fee": "$7,500, plus $1,000 for each additional premises and plant fees. Total capped at $125,000",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
       "source_ids": [
-        "nm-nmac-16-8-11"
+        "nm-nmac-16-8-11",
+        "nm-nmac-16-8-2"
       ]
     },
     {
       "id": "testing-laboratory",
       "name": "Cannabis testing laboratory",
       "category": "testing",
-      "plain": "Tests cannabis for safety and potency.",
-      "annual_fee": "$2,500, plus $1,000 per additional premises",
-      "application_fee": "No separate application fee",
+      "plain": "Tests cannabis for safety and potency. Owners may not hold an interest in another cannabis establishment, other than a research laboratory.",
+      "annual_fee": "$2,500, plus $1,000 for each additional premises",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
       "source_ids": [
-        "nm-nmac-16-8-11"
+        "nm-nmac-16-8-11",
+        "nm-reg-2022-01"
       ]
     },
     {
       "id": "consumption-area",
-      "name": "Cannabis consumption area",
+      "name": "Cannabis consumption area, Type I or Type II",
       "category": "retail",
-      "plain": "A licensed place where adults may use cannabis on site.",
+      "plain": "A place where adults may use cannabis on site. Type I allows everything except smoking, vaping and other inhaling. Type II allows all forms.",
       "annual_fee": "$2,500",
-      "application_fee": "No separate application fee",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
       "source_ids": [
-        "nm-nmac-16-8-11"
+        "nm-nmac-16-8-11",
+        "nm-reg-2022-06"
+      ]
+    },
+    {
+      "id": "research-laboratory",
+      "name": "Cannabis research laboratory",
+      "category": "testing",
+      "plain": "Researches cannabis. Its rules require written research protocols and training within 30 days. None were licensed as of October 1, 2026.",
+      "annual_fee": "$2,500, plus $1,000 for each additional premises",
+      "application_fee": "No separate application fee. The annual fee is due with the application",
+      "source_ids": [
+        "nm-nmac-16-8-11",
+        "nm-justia-2-61",
+        "nm-erdpc-2026-10"
       ]
     }
   ],
@@ -127,21 +145,41 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Licenses last 12 months. The division decides within 90 days of a complete application. There is no statewide cap on the number of licenses.",
+      "plain": "A license lasts 12 months. The division decides within 90 days of a complete application. There is no statewide cap on licenses.",
       "qa": [
         {
-          "q": "How long is a license good for?",
-          "a": "yes",
-          "detail": "12 months. File the renewal online between 60 and 30 days before it expires.",
-          "citation": "16.8.2.14 NMAC",
+          "q": "Does a license last more than a year?",
+          "a": "no",
+          "detail": "It lasts 12 months from approval.",
+          "citation": "16.8.2.14(A) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
+          "q": "Can I renew the week my license expires?",
+          "a": "no",
+          "detail": "File the renewal and pay the fee online no earlier than 60 days and no later than 30 days before it expires.",
+          "citation": "16.8.2.14(C) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-2",
+            "nm-ccd-26-04"
+          ]
+        },
+        {
+          "q": "Can I keep selling while a late renewal is pending?",
+          "a": "no",
+          "detail": "If the renewal is not submitted and approved before the license expires, you must stop selling, moving, making and testing cannabis. If it expires before you submit, you file a new application, and stock tied to the old tracking account may not transfer.",
+          "citation": "16.8.2.14(C) NMAC; CCD Bulletin 26-04",
+          "source_ids": [
+            "nm-nmac-16-8-2",
+            "nm-ccd-26-04"
+          ]
+        },
+        {
           "q": "Is there a cap on licenses?",
           "a": "no",
-          "detail": "The Act sets no cap and bars limits on how many premises a licensee may operate. New applicants can be paused only during a medical supply shortage.",
+          "detail": "The Act sets no general cap, and it bars limits on how many premises a licensee may run. New licenses can be paused only during a medical supply shortage.",
           "citation": "NMSA 1978, § 26-2C-6(I), (L)",
           "source_ids": [
             "nm-nmsa-26-2c"
@@ -150,17 +188,57 @@
         {
           "q": "Must every owner and worker be 21?",
           "a": "yes",
-          "detail": "Applicants, controlling persons and all commercial employees must be at least 21.",
+          "detail": "Applicants, controlling persons and all employees must be at least 21.",
           "citation": "16.8.2.8(C) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "Do growers have to show water rights?",
+          "q": "Does an old marijuana conviction block me?",
+          "a": "no",
+          "detail": "A completed cannabis conviction cannot be the only reason for a denial. Felony fraud and hiring minors for drug crimes are different and can block a license.",
+          "citation": "NMSA 1978, § 26-2C-7(D)-(F)",
+          "source_ids": [
+            "nm-nmsa-26-2c"
+          ]
+        },
+        {
+          "q": "Can I sell alcohol with a cannabis license?",
+          "a": "no",
+          "detail": "Cannabis licensees may not sell alcohol. Manufacturers, retailers, couriers and consumption areas also certify that they hold no liquor license.",
+          "citation": "16.8.2.8(F), 16.8.2.30(A)(19), 16.8.2.42(A)(15), 16.8.2.49(D) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-2",
+            "nm-justia-2-42",
+            "nm-reg-2022-06"
+          ]
+        },
+        {
+          "q": "Do edible makers need a second permit?",
           "a": "yes",
-          "detail": "A producer application includes documentation of water rights and an energy and water reduction plan.",
-          "citation": "16.8.2.22 NMAC",
+          "detail": "Get a food permit from the state Environment Department, the City of Albuquerque or Bernalillo County before you make edibles. The state permit fee starts at $200.",
+          "citation": "16.8.6.8(G)-(I) NMAC; NMED Cannabis Edibles Program and FAQ",
+          "source_ids": [
+            "nm-nmac-16-8-6",
+            "nm-nmed-edibles",
+            "nm-nmed-edible-faq"
+          ]
+        },
+        {
+          "q": "Do I need a hemp permit to add CBD to my products?",
+          "a": "yes",
+          "detail": "Buying, storing or using hemp extract such as CBD isolate takes a hemp warehouse permit from the Environment Department.",
+          "citation": "20.10.2 NMAC; CCD Bulletin 26-05 (May 29, 2026)",
+          "source_ids": [
+            "nm-ccd-26-05"
+          ]
+        },
+        {
+          "q": "Can I add caffeine or vitamin E acetate?",
+          "a": "no",
+          "detail": "No nicotine, caffeine or other addictive additive, except natural caffeine in coffee, tea or chocolate. Inhaled products may not contain vitamin E acetate, MCT, polyethylene glycol or polypropylene glycol.",
+          "citation": "16.8.2.29(E) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
@@ -168,7 +246,10 @@
       ],
       "source_ids": [
         "nm-nmac-16-8-2",
-        "nm-nmsa-26-2c"
+        "nm-nmsa-26-2c",
+        "nm-nmac-16-8-6",
+        "nm-nmed-edibles",
+        "nm-ccd-26-05"
       ]
     },
     {
@@ -177,13 +258,13 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Local governments can set time, place and manner rules, including density limits and hours, but cannot completely ban licensees.",
+      "plain": "Cities and counties can set time, place and manner rules, including density limits and hours. They cannot completely ban licensees.",
       "qa": [
         {
           "q": "Can my town ban cannabis businesses?",
           "a": "no",
-          "detail": "A locality may not completely prohibit the operation of a licensee.",
-          "citation": "NMSA 1978, § 26-2C-12(B)(2)",
+          "detail": "A locality may not completely prohibit a licensee from operating.",
+          "citation": "NMSA 1978, § 26-2C-12(B)",
           "source_ids": [
             "nm-nmsa-26-2c"
           ]
@@ -200,70 +281,85 @@
         {
           "q": "Can a town make me stay 1,000 feet from a school?",
           "a": "no",
-          "detail": "A locality cannot require more than 300 feet from a school or daycare that existed when the license was issued.",
-          "citation": "NMSA 1978, § 26-2C-12(B)(4)",
+          "detail": "The most it can require is 300 feet from a school or daycare that existed when you were licensed.",
+          "citation": "NMSA 1978, § 26-2C-12(A)(2), (B)(4)",
           "source_ids": [
             "nm-nmsa-26-2c"
+          ]
+        },
+        {
+          "q": "Does the state handle odor complaints about my grow?",
+          "a": "no",
+          "detail": "The division says it does not deal with odor. Your city or county does, so check the local code before you build.",
+          "citation": "CCD Compliance FAQs",
+          "source_ids": [
+            "nm-ccd-faq"
           ]
         }
       ],
       "source_ids": [
-        "nm-nmsa-26-2c"
+        "nm-nmsa-26-2c",
+        "nm-ccd-faq"
       ]
     },
     {
       "id": "track-trace",
       "title": "Track and trace (NMS2S)",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail",
-        "delivery",
-        "testing",
-        "microbusiness"
+        "all"
       ],
-      "plain": "Every licensee must use the state-approved track-and-trace system. Since September 2026 that is the New Mexico Seed-to-Sale System (NMS2S), which replaced BioTrack and is free to licensees.",
+      "plain": "Every licensee uses the state system. Since September 2026 that is NMS2S, which replaced BioTrack and is free. All stock is reconciled in the system every day by 11:59 p.m.",
       "qa": [
         {
           "q": "Do I have to use the state system?",
           "a": "yes",
-          "detail": "Licensees must use division-approved track-and-trace equipment, software and services.",
-          "citation": "16.8.2.8(J) NMAC",
+          "detail": "Turn on your account before you use the license, and record every activity in it.",
+          "citation": "16.8.2.8(J), 16.8.7.9, 16.8.7.10 NMAC",
           "source_ids": [
             "nm-nmac-16-8-2",
-            "nm-rld-nms2s"
+            "nm-nmac-16-8-7"
           ]
         },
         {
-          "q": "Does the state system cost money?",
-          "a": "no",
-          "detail": "The division says NMS2S is free for all cannabis licensees.",
-          "citation": "CCD, Track-and-Trace Transition",
-          "source_ids": [
-            "nm-rld-nms2s"
-          ]
-        },
-        {
-          "q": "Do I need a manifest before moving product?",
+          "q": "Do I have to reconcile every day?",
           "a": "yes",
-          "detail": "Generate and send the shipping manifest in the system before transport. It cannot be changed after the vehicle leaves.",
-          "citation": "16.8.2.13(B), (C), (G) NMAC",
+          "detail": "Reconcile all product on site and in transit each day by 11:59 p.m., and sync any outside software before you close the session.",
+          "citation": "16.8.7.10 NMAC",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-nmac-16-8-7"
           ]
         },
         {
-          "q": "Did my BioTrack login carry over?",
-          "a": "no",
-          "detail": "Existing BioTrack user accounts did not transfer automatically. BioTrack closed to retailers on September 4, 2026.",
-          "citation": "CCD, Track-and-Trace Transition",
+          "q": "Does every plant need its own tag?",
+          "a": "yes",
+          "detail": "Each immature plant and each mature plant gets a tag. On a mature plant it goes on the main stem at the base and stays until harvest or destruction.",
+          "citation": "16.8.7.8 NMAC",
           "source_ids": [
-            "nm-rld-nms2s"
+            "nm-nmac-16-8-7"
+          ]
+        },
+        {
+          "q": "I bought clones. Can I leave the seller's tags on?",
+          "a": "no",
+          "detail": "Replace them with your own tags within three calendar days.",
+          "citation": "16.8.7.8 NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-7"
+          ]
+        },
+        {
+          "q": "Can I ship product while the system is down for me?",
+          "a": "no",
+          "detail": "Tell the division at once and keep full records. Do not send or receive transfers until access is back and everything is entered.",
+          "citation": "16.8.7.11 NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-7"
           ]
         }
       ],
       "source_ids": [
         "nm-nmac-16-8-2",
+        "nm-nmac-16-8-7",
         "nm-rld-nms2s"
       ]
     },
@@ -271,27 +367,42 @@
       "id": "security",
       "title": "Security, alarms and cameras",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail",
-        "microbusiness"
+        "all"
       ],
-      "plain": "Cameras must record at 1280 x 720 or better and keep footage 30 days (12 months for theft or incidents). Alarms must alert staff within 5 minutes and be inspected monthly.",
+      "plain": "Every license type needs a monitored alarm, cameras, locks and limited-access areas. Video is kept 30 days, or 12 months after a theft or incident.",
       "qa": [
         {
-          "q": "How long do I keep video?",
+          "q": "Is 30 days of video enough?",
           "a": "yes",
-          "detail": "30 days normally; 12 months for footage of a theft or security incident. Provide copies within 48 hours of a request.",
-          "citation": "16.8.2.10(F) NMAC",
+          "detail": "30 days is the minimum. Keep recordings of a theft or security incident 12 months.",
+          "citation": "16.8.2.10(F)(3) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "What camera quality is required?",
-          "a": "yes",
-          "detail": "At least 1280 x 720 pixels and 15 frames per second, recording around the clock or on motion.",
+          "q": "Will any camera do?",
+          "a": "no",
+          "detail": "At least 1280 x 720 pixels and 15 frames per second, in a fixed spot, recording around the clock or on motion, with the right date and time.",
           "citation": "16.8.2.10(D), (F) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-2"
+          ]
+        },
+        {
+          "q": "Do I need a camera at the register?",
+          "a": "yes",
+          "detail": "Cover every point of sale, entrances and exits, limited-access areas, the video storage area, and every place cannabis is grown, weighed, stored, loaded or moved.",
+          "citation": "16.8.2.10(E) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-2"
+          ]
+        },
+        {
+          "q": "Can I stay open if the cameras go down?",
+          "a": "no",
+          "detail": "Report the failure to the division immediately and stop operations as soon as it is safe, until the system works again.",
+          "citation": "16.8.2.10(G) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
@@ -299,17 +410,26 @@
         {
           "q": "Must I report an alarm outage?",
           "a": "depends",
-          "detail": "If an outage is expected to last more than 8 hours, notify the division within 48 hours of finding it.",
+          "detail": "If it is expected to last more than eight hours, tell the division within 48 hours of finding it and put other security in place.",
           "citation": "16.8.2.10(B) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "Do I need a vault?",
-          "a": "no",
-          "detail": "A vault is optional for non-growing cannabis and cash.",
-          "citation": "16.8.2.10(P) NMAC",
+          "q": "Does an outdoor grow need a fence?",
+          "a": "yes",
+          "detail": "Outdoor areas and greenhouses need a perimeter fence, warning signs at least 12 by 12 inches, and cover that hides plants from outside.",
+          "citation": "16.8.2.10(N) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-2"
+          ]
+        },
+        {
+          "q": "Must I report a break-in where nothing was taken?",
+          "a": "yes",
+          "detail": "Written notice is due within 24 hours for any theft, attempted theft, robbery, assault, break-in or security breach. Secure the site before you reopen.",
+          "citation": "16.8.2.8(M) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
@@ -321,47 +441,70 @@
     },
     {
       "id": "inventory-records",
-      "title": "Records and reports",
+      "title": "Inventory, records and reports",
       "applies_to": [
         "all"
       ],
-      "plain": "Keep alarm records 12 months, limited-access logs 90 days, wastage records 2 years and training records 5 years. Most licensees also file annual reports and get a CPA audit every two years.",
+      "plain": "The rules set a separate period for each kind of record. Lab results and waste records are kept 2 years. Grower training records are kept 5. Sales and delivery records are kept at least 12 months.",
       "qa": [
+        {
+          "q": "Is one count a year enough for a store?",
+          "a": "no",
+          "detail": "Retailers match physical stock to records at least once every calendar month, on top of the daily reconciliation in the state system.",
+          "citation": "16.8.2.40(K), 16.8.7.10 NMAC",
+          "source_ids": [
+            "nm-reg-2021-12",
+            "nm-cornell-2-40",
+            "nm-nmac-16-8-7"
+          ]
+        },
         {
           "q": "Do I need an outside audit?",
           "a": "yes",
-          "detail": "Biennial audits by an independent CPA are required.",
+          "detail": "Send the division an audit by an independent CPA every two years, at your cost. After two timely clean audits, the division may stretch it to three years in writing.",
           "citation": "16.8.2.20(G) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
+          "q": "Has the audit rule been dropped?",
+          "a": "no",
+          "detail": "The division proposed dropping it in April and September 2025. The current rule still has it.",
+          "citation": "16.8.2.20(G) NMAC; CCD notice, September 3, 2025",
+          "source_ids": [
+            "nm-nmac-16-8-2",
+            "nm-ccd-nprm-2025"
+          ]
+        },
+        {
           "q": "Do I file an annual report?",
           "a": "depends",
-          "detail": "Annual reports are required for producers, manufacturers, testing labs and retailers.",
+          "detail": "Yes for producers, manufacturers, retailers and testing labs. Growers and makers report water and energy use, demographics, equity plan progress and test reports. Retailers report demographics and equity progress. Labs report failures, calibrations, audits and proficiency tests.",
           "citation": "16.8.2.20(H)-(K) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "How long do I keep visitor and access logs?",
+          "q": "Do I have to keep old versions of my procedures?",
           "a": "yes",
-          "detail": "90 days, or 12 months after an incident. Produce them within 48 hours of a request.",
-          "citation": "16.8.2.10(J) NMAC",
+          "detail": "Growers and makers keep every current and prior version at each premises. Changing a procedure needs no notice to the division.",
+          "citation": "16.8.2.23(B), 16.8.2.31(B) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         }
       ],
       "source_ids": [
-        "nm-nmac-16-8-2"
+        "nm-nmac-16-8-2",
+        "nm-cornell-2-40",
+        "nm-reg-2021-12"
       ]
     },
     {
       "id": "testing",
-      "title": "Testing and complaints",
+      "title": "Testing and failed batches",
       "applies_to": [
         "cultivation",
         "manufacturing",
@@ -369,105 +512,281 @@
         "microbusiness",
         "testing"
       ],
-      "plain": "Licensees pay for required testing. The division may pull samples and set random testing schedules. Producer and manufacturer procedures must cover sampling, chain of custody and destroying failed batches.",
+      "plain": "Every batch passes potency, visual, microbiological and pesticide tests before sale. Solvent testing applies to volatile-solvent, oral and topical products. The test table changed on August 31, 2026.",
       "qa": [
         {
-          "q": "Can the state pull samples from me?",
-          "a": "yes",
-          "detail": "The division may sample products and set randomized testing schedules. The licensee bears testing costs.",
-          "citation": "16.8.2.16(A), (D) NMAC",
+          "q": "Can I sell before the lab report is back?",
+          "a": "no",
+          "detail": "Every required test must be done, and the store must confirm the certificate from a licensed lab.",
+          "citation": "16.8.7.15(A) NMAC",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-nmac-16-8-7"
           ]
         },
         {
-          "q": "Do I need a written testing procedure?",
+          "q": "Do concentrates need a pesticide test?",
           "a": "yes",
-          "detail": "Producers and manufacturers need procedures for sampling, chain of custody to the lab, protecting samples and destroying noncompliant batches.",
-          "citation": "16.8.2.26(A), 16.8.2.33(A) NMAC",
+          "detail": "Since August 31, 2026, pesticide testing covers every product type in the table, including concentrates. The old exception is gone.",
+          "citation": "16.8.7.15, Table 1 and Subsection E NMAC",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-reg-2026-16-8-7"
           ]
         },
         {
-          "q": "Will I hear about complaints against me?",
-          "a": "yes",
-          "detail": "Verified complaints are emailed to the licensee within 5 business days.",
-          "citation": "16.8.2.16(B)(6) NMAC",
+          "q": "Must I test again after I buy a tested batch?",
+          "a": "no",
+          "detail": "Not if it passed and comes with a certificate from a licensed lab issued in the previous 90 days. A product that changes form needs its own finished-product test.",
+          "citation": "16.8.7.15(E) NMAC; CCD, Track-and-Trace Transition",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-nmac-16-8-7",
+            "nm-rld-nms2s"
+          ]
+        },
+        {
+          "q": "Can I collect my own samples?",
+          "a": "no",
+          "detail": "The lab is responsible for collecting samples, using trained lab staff or qualified contractors.",
+          "citation": "16.8.7.15(C) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-7"
+          ]
+        },
+        {
+          "q": "Can I retest a failed batch?",
+          "a": "yes",
+          "detail": "Ask the same lab or another one. If the repeat test is within limits, the batch may be sold, transferred or made into something else.",
+          "citation": "16.8.7.15(M) NMAC",
+          "source_ids": [
+            "nm-reg-2026-16-8-7"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that failed for mold or bacteria?",
+          "a": "depends",
+          "detail": "Dried cannabis and concentrates may go through volatile-solvent extraction. Any other product that fails the microbiological test must be destroyed.",
+          "citation": "16.8.7.15(N)(1), (4), (O) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-7"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that failed for pesticides?",
+          "a": "no",
+          "detail": "The rule lists no fix. Destroy it and tell the division within 24 hours.",
+          "citation": "16.8.7.15(N), (O) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-7",
+            "nm-reg-2026-16-8-7"
+          ]
+        },
+        {
+          "q": "Are products tested for heavy metals?",
+          "a": "no",
+          "detail": "Heavy metals are not in the product test table. Growers test instead: in-ground soil every year and non-municipal water every quarter.",
+          "citation": "16.8.7.15, Table 1, and 16.8.7.17 NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-7"
+          ]
+        },
+        {
+          "q": "Can a lab owner also own a store?",
+          "a": "no",
+          "detail": "Anyone with an interest in another cannabis establishment, other than a research laboratory, may not hold an interest in a testing lab.",
+          "citation": "16.8.2.43(D) NMAC",
+          "source_ids": [
+            "nm-reg-2022-01"
+          ]
+        },
+        {
+          "q": "Must a lab keep leftover samples?",
+          "a": "yes",
+          "detail": "At least 30 days if the sample had a prohibited pesticide, and at least 15 days for all others.",
+          "citation": "16.8.2.48(F) NMAC",
+          "source_ids": [
+            "nm-reg-2022-01",
+            "nm-justia-2-48"
+          ]
+        },
+        {
+          "q": "Must a lab prove its skills every year?",
+          "a": "yes",
+          "detail": "At renewal, show ISO/IEC 17025 scope, proficiency test passes from the past year, or a repeat of the first demonstration.",
+          "citation": "16.8.2.44(C) NMAC",
+          "source_ids": [
+            "nm-reg-2022-01"
           ]
         }
       ],
       "source_ids": [
-        "nm-nmac-16-8-2"
+        "nm-nmac-16-8-7",
+        "nm-reg-2026-16-8-7",
+        "nm-nmac-16-8-2",
+        "nm-reg-2022-01"
       ]
     },
     {
-      "id": "advertising",
-      "title": "Advertising",
+      "id": "packaging-labeling",
+      "title": "Packaging and labels",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
       ],
-      "plain": "The Act directs the division to restrict ads that reach people under 21, bar misleading health claims and keep billboards 300 feet from schools, daycares and churches.",
+      "plain": "Labels need the state logo, tested potency, warnings, ingredients and a tracking number. Products other than plain flower go in child-resistant packages. Edible and topical containers must be compostable and recyclable, or made from recycled material.",
       "qa": [
         {
-          "q": "Can I put a billboard near a church?",
+          "q": "Does flower need child-resistant packaging?",
           "a": "no",
-          "detail": "Billboards and similar displays are barred within 300 feet of a school, daycare or church.",
-          "citation": "NMSA 1978, § 26-2C-20",
+          "detail": "Flower-only products need a resealable container. Other containers must be child-resistant, and multi-serving ones must stay that way after opening.",
+          "citation": "16.8.3.12(A)(3), (4) NMAC; NMSA 1978, § 26-2C-17(B)",
           "source_ids": [
+            "nm-nmac-16-8-3",
             "nm-nmsa-26-2c"
           ]
         },
         {
-          "q": "Can my ads use cartoon characters?",
+          "q": "Can an adult-use edible have more than 10 mg per serving?",
           "a": "no",
-          "detail": "No cartoon characters, no people who appear under 21 using cannabis, and no imitation of other brands.",
-          "citation": "NMSA 1978, § 26-2C-20",
+          "detail": "10 mg THC per serving and 100 mg per container. Edibles labeled for medical use only may have 50 mg per serving.",
+          "citation": "16.8.3.12(A)(6), (7) NMAC",
           "source_ids": [
-            "nm-nmsa-26-2c"
+            "nm-nmac-16-8-3"
+          ]
+        },
+        {
+          "q": "Can I use any plastic container for edibles?",
+          "a": "no",
+          "detail": "Edible and topical containers must be compostable and recyclable, or made from recycled materials.",
+          "citation": "16.8.3.12(A)(5) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-3"
+          ]
+        },
+        {
+          "q": "Can I put most of the label behind a QR code?",
+          "a": "depends",
+          "detail": "A static QR code may carry the information panel, with nothing in between. The front panel stays on the package.",
+          "citation": "16.8.3.9(K)-(N) NMAC; CCD QR Code Requirements",
+          "source_ids": [
+            "nm-nmac-16-8-3",
+            "nm-ccd-qr-2026"
+          ]
+        },
+        {
+          "q": "Can I call a product candy?",
+          "a": "no",
+          "detail": "No words tied to minors, such as \"candy\" or \"candies\". On a label, a strain name is the one exception.",
+          "citation": "16.8.3.9(I), 16.8.3.12(A)(13) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-3"
+          ]
+        },
+        {
+          "q": "Must the customer leave with an opaque bag?",
+          "a": "yes",
+          "detail": "All finished products go into an opaque exit package before they leave the store.",
+          "citation": "16.8.3.13 NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-3"
+          ]
+        }
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-3",
+        "nm-ccd-qr-2026",
+        "nm-ccd-faq"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising and events",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Ads must name the licensee, carry a responsibility line and five warnings, and run only where at least 70% of the audience is 21 or older.",
+      "qa": [
+        {
+          "q": "Can I put a billboard near a church?",
+          "a": "no",
+          "detail": "No billboards, posters or handbills within 300 feet of a school, daycare or church, or that can be seen from one within that distance.",
+          "citation": "16.8.3.8(B)(4) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-3"
+          ]
+        },
+        {
+          "q": "Can my ads show someone smoking?",
+          "a": "no",
+          "detail": "Ads may not show actual use of cannabis. Images commonly used to market to minors, including celebrities, are also barred.",
+          "citation": "16.8.3.8(B)(5), (9) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-3"
           ]
         },
         {
           "q": "Can I run digital ads?",
           "a": "depends",
-          "detail": "Only where the audience is reasonably expected to be 21 or older; pop-up and mass transit ads are restricted.",
-          "citation": "NMSA 1978, § 26-2C-20",
+          "detail": "Yes, where reliable data shows at least 70% of the audience is 21 or older. Pop-up ads are barred unless adults asked for them.",
+          "citation": "16.8.3.8(A)(2), (B)(1) NMAC",
           "source_ids": [
-            "nm-nmsa-26-2c"
+            "nm-nmac-16-8-3"
+          ]
+        },
+        {
+          "q": "Do ads need warnings?",
+          "a": "yes",
+          "detail": "\"Please Consume Responsibly\" on the face of the ad, plus five warnings in type at least 10% as large as the largest type.",
+          "citation": "16.8.3.8(A)(3) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-3"
+          ]
+        },
+        {
+          "q": "Can I host a family day at my store?",
+          "a": "no",
+          "detail": "The division bans family or kid-friendly events on licensed premises, including bouncy houses, face painting and games.",
+          "citation": "16.8.3.8(B), 16.8.2.40(B) NMAC; CCD Bulletin 25-09",
+          "source_ids": [
+            "nm-ccd-25-09"
+          ]
+        },
+        {
+          "q": "Can I sell at a festival?",
+          "a": "no",
+          "detail": "Not unless the event takes place at a properly licensed cannabis establishment.",
+          "citation": "CCD Bulletin 25-09",
+          "source_ids": [
+            "nm-ccd-25-09"
           ]
         }
       ],
       "source_ids": [
-        "nm-nmsa-26-2c"
+        "nm-nmac-16-8-3",
+        "nm-ccd-25-09"
       ]
     },
     {
       "id": "waste",
       "title": "Waste and destruction",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail",
-        "microbusiness",
-        "testing"
+        "all"
       ],
-      "plain": "Cannabis waste is held 72 hours, then ground and mixed so it is at least half non-cannabis material, and reported within 5 business days.",
+      "plain": "Hold cannabis waste 72 hours, grind and mix it so it is at least half other material, record it in NMS2S, and notify the division within five business days.",
       "qa": [
         {
-          "q": "Do I have to wait before destroying waste?",
-          "a": "yes",
-          "detail": "Hold it 72 hours in a secured area with batch paperwork attached.",
+          "q": "Can I destroy waste the same day?",
+          "a": "no",
+          "detail": "Hold it in a secured area at least 72 hours, with the batch number, plant number and weight attached. Do not touch it in that time unless the division tells you to.",
           "citation": "16.8.2.15(C) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "How do I make it unusable?",
-          "a": "yes",
-          "detail": "Grind and mix it so the result is at least 50% non-cannabis material by volume.",
+          "q": "Can I throw whole plants in the dumpster?",
+          "a": "no",
+          "detail": "Grind and mix them with other material such as soil or compost until the mix is at least 50% non-cannabis by volume.",
           "citation": "16.8.2.15(A) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
@@ -476,15 +795,25 @@
         {
           "q": "Do I record waste on video?",
           "a": "yes",
-          "detail": "Keep wastage video 120 days and electronic wastage records 2 years. Report wastage within 5 business days.",
-          "citation": "16.8.2.15(D), (E) NMAC",
+          "detail": "Keep the video at least 120 days and the electronic waste record at least two years after disposal.",
+          "citation": "16.8.2.15(D) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
+          ]
+        },
+        {
+          "q": "Do display samples and returns count as waste?",
+          "a": "yes",
+          "detail": "Opened display product, returns and product left behind in the store may not be sold. Destroy them under the waste rule.",
+          "citation": "16.8.2.40(F)(3), (I) NMAC",
+          "source_ids": [
+            "nm-cornell-2-40"
           ]
         }
       ],
       "source_ids": [
-        "nm-nmac-16-8-2"
+        "nm-nmac-16-8-2",
+        "nm-cornell-2-40"
       ]
     },
     {
@@ -492,169 +821,233 @@
       "title": "Pesticides, water and energy",
       "applies_to": [
         "cultivation",
+        "manufacturing",
         "microbusiness"
       ],
-      "plain": "Growers file a cultivation plan, a lighting diagram for indoor or mixed-light grows, a pest management plan listing every pesticide, and an energy and water reduction plan.",
+      "plain": "Growers keep a cultivation plan, a pest management plan and proof of water rights. In-ground soil is tested every year and private water every quarter.",
       "qa": [
         {
           "q": "Do I need a pest management plan?",
           "a": "yes",
-          "detail": "It lists every pesticide and active ingredient you use.",
-          "citation": "16.8.2.27(D), 16.8.2.28 NMAC",
+          "detail": "List the product name and active ingredients of every pesticide used at any growth stage.",
+          "citation": "16.8.2.27(D) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "Do I need an energy and water plan?",
-          "a": "yes",
-          "detail": "Producer applications include an energy and water reduction plan and water rights documentation.",
-          "citation": "16.8.2.22 NMAC",
+          "q": "Can I use any garden pesticide?",
+          "a": "no",
+          "detail": "Follow the New Mexico Pesticide Control Act. The Department of Agriculture keeps a list of products registered for cannabis and updated it effective August 1, 2025.",
+          "citation": "16.8.2.28 NMAC; CCD Bulletin 25-16",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-nmac-16-8-2",
+            "nm-ccd-25-16"
           ]
         },
         {
-          "q": "Do indoor grows need a lighting diagram?",
+          "q": "Do I have to prove water rights?",
           "a": "yes",
-          "detail": "Required for indoor and mixed-light cultivation.",
-          "citation": "16.8.2.27(C) NMAC",
+          "detail": "Growers and manufacturers show provider approval or State Engineer documents. The division checks growers again every year.",
+          "citation": "16.8.2.22(A)(5), 16.8.2.30(A)(5) NMAC; CCD Bulletin 26-04",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-nmac-16-8-2",
+            "nm-ccd-26-04"
+          ]
+        },
+        {
+          "q": "Must I test my well water?",
+          "a": "yes",
+          "detail": "Growers on a non-municipal source keep quarterly tests for arsenic, cadmium, lead and mercury at or below the limits.",
+          "citation": "16.8.7.17(B) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-7"
+          ]
+        },
+        {
+          "q": "Must I test my soil?",
+          "a": "depends",
+          "detail": "Yes, at least once a year, if you grow directly in the ground. If a metal is over the limit, fix the soil before you plant more.",
+          "citation": "16.8.7.17(C) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-7"
           ]
         }
       ],
       "source_ids": [
-        "nm-nmac-16-8-2"
+        "nm-nmac-16-8-2",
+        "nm-nmac-16-8-7",
+        "nm-ccd-25-16"
       ]
     },
     {
       "id": "employees",
-      "title": "Workers and badges",
+      "title": "Workers, badges and training",
       "applies_to": [
         "all"
       ],
-      "plain": "Workers must be 21, wear a photo badge and be trained on the company's written policies. Anyone who handles unpackaged processed product needs a New Mexico food handler card.",
+      "plain": "Workers must be 21 and wear a photo badge. Makers, stores, labs and consumption areas train new staff within 30 days and refresh every year.",
       "qa": [
         {
           "q": "Do employees wear badges?",
           "a": "yes",
-          "detail": "Badges carry a photo at least 1 inch wide and 1.5 inches tall.",
+          "detail": "Laminated or plastic-coated, with business name, license number, first name, employee number and a color photo at least 1 inch wide and 1.5 inches high.",
           "citation": "16.8.2.10(K) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "Do some workers need a food handler card?",
-          "a": "yes",
-          "detail": "Employees who handle processed cannabis or unpackaged processed products.",
+          "q": "Can a new hire wait two months for training?",
+          "a": "no",
+          "detail": "Manufacturers, retailers, consumption areas and testing labs train within 30 days of the first day. Staff learn a process before they do it alone.",
+          "citation": "16.8.2.33(B), 16.8.2.39(B), 16.8.2.47(B), 16.8.2.53(B) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-2",
+            "nm-justia-2-39",
+            "nm-reg-2021-12",
+            "nm-reg-2022-01",
+            "nm-reg-2022-06"
+          ]
+        },
+        {
+          "q": "Do growers need a food handler card?",
+          "a": "depends",
+          "detail": "Yes for workers who handle processed cannabis or unpackaged processed products.",
           "citation": "16.8.2.27(F)(5)(c) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "How long do I keep training records?",
+          "q": "Do workers who make or package products need a food course?",
           "a": "yes",
-          "detail": "Producers: 5 years for current staff and 6 months after someone leaves. Manufacturers: 2 years for current staff and at least 6 months after.",
-          "citation": "16.8.2.26(B), 16.8.2.33(D) NMAC",
+          "detail": "They finish an ANSI-accredited food handler course before that work starts. Store staff who handle edibles need it too.",
+          "citation": "16.8.2.33(B)(3), 16.8.2.39(B)(3) NMAC",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-rld-16-8-2-pdf",
+            "nm-justia-2-39"
           ]
         },
         {
-          "q": "Must I use armed guards?",
+          "q": "Can I throw out training records after a year?",
           "a": "no",
-          "detail": "Guards are optional. Contract guards must be licensed under the Private Investigations Act.",
-          "citation": "16.8.2.10(O) NMAC",
+          "detail": "Growers and consumption areas keep them 5 years. Manufacturers, retailers and labs keep them 2 years. Everyone keeps them at least 6 months after a worker leaves.",
+          "citation": "16.8.2.26(B), 16.8.2.33(D), 16.8.2.39(D), 16.8.2.47(C), 16.8.2.53(D) NMAC",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-nmac-16-8-2",
+            "nm-rld-16-8-2-pdf",
+            "nm-reg-2021-12",
+            "nm-reg-2022-01",
+            "nm-reg-2022-06"
+          ]
+        },
+        {
+          "q": "Do budtenders need a server permit?",
+          "a": "depends",
+          "detail": "The permit is for people who offer, sell or serve cannabis in a consumption area. They get it within 30 days of hire, and it lasts three years.",
+          "citation": "NMSA 1978, §§ 26-2C-2(N), 26-2C-11; 16.8.10.8(A) NMAC",
+          "source_ids": [
+            "nm-nmsa-26-2c",
+            "nm-nmac-16-8-10"
           ]
         }
       ],
       "source_ids": [
-        "nm-nmac-16-8-2"
+        "nm-nmac-16-8-2",
+        "nm-justia-2-39",
+        "nm-reg-2022-01",
+        "nm-reg-2022-06"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Purchase limits",
+      "title": "Sales, ID and purchase limits",
       "applies_to": [
         "retail",
         "microbusiness",
         "delivery"
       ],
-      "plain": "An adult may buy up to 2 ounces of cannabis, 16 grams of extract or 800 mg of edibles per purchase.",
+      "plain": "An adult may buy 2 ounces of cannabis, 16 grams of extract, 800 mg of edibles and 6 immature plants per sale. Medical patients follow Health Department limits.",
       "qa": [
         {
-          "q": "What is the most one adult can buy at once?",
-          "a": "yes",
-          "detail": "2 ounces of cannabis, 16 grams of extract or 800 mg of edible cannabis per purchase.",
-          "citation": "NMSA 1978, § 26-2C-3(B)(4)(a)",
-          "source_ids": [
-            "nm-nmsa-26-2c"
-          ]
-        },
-        {
-          "q": "Can I sell alcohol in the store?",
+          "q": "Can I sell an adult 3 ounces at once?",
           "a": "no",
-          "detail": "Licensees may not sell alcoholic beverages.",
-          "citation": "16.8.2.8(F) NMAC",
+          "detail": "The limit per sale is 2 ounces of cannabis, 16 grams of extract, 800 mg of edible cannabis and 6 immature plants.",
+          "citation": "16.8.2.40(H)(1) NMAC",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-cornell-2-40",
+            "nm-reg-2021-12"
           ]
         },
         {
-          "q": "Can customers use cannabis on site?",
-          "a": "depends",
-          "detail": "Only in a division-approved consumption area.",
-          "citation": "16.8.2.8(D) NMAC",
+          "q": "Is there a limit for medical patients?",
+          "a": "yes",
+          "detail": "425 units in any three-month period, about 15 ounces. A unit is 1 gram of flower or 200 mg of THC in a product.",
+          "citation": "7.34.3.9 NMAC",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-nmac-7-34-3",
+            "nm-doh-units"
+          ]
+        },
+        {
+          "q": "Can an 18-year-old patient shop alone?",
+          "a": "yes",
+          "detail": "With a valid medical registry card. Anyone under 18 may not enter, and a caregiver buys for them.",
+          "citation": "16.8.2.40(B), (E) NMAC; CCD Bulletin 25-15",
+          "source_ids": [
+            "nm-ccd-25-15",
+            "nm-cornell-2-40"
+          ]
+        },
+        {
+          "q": "Can I give away a free pre-roll?",
+          "a": "no",
+          "detail": "No free cannabis to anyone. The one exception is a registered patient who has trouble getting product, with every condition met.",
+          "citation": "16.8.2.40(J) NMAC",
+          "source_ids": [
+            "nm-cornell-2-40",
+            "nm-reg-2021-12"
+          ]
+        },
+        {
+          "q": "Can I sell clones?",
+          "a": "yes",
+          "detail": "You also need a nursery license from the New Mexico Department of Agriculture.",
+          "citation": "CCD Compliance FAQs",
+          "source_ids": [
+            "nm-ccd-faq"
+          ]
+        },
+        {
+          "q": "Can I sell flower deli-style?",
+          "a": "depends",
+          "detail": "Only where a retail and a Class I manufacturing license share the premises. All packaging, label and sanitation rules still apply.",
+          "citation": "16.8.1.7 NMAC, \"deli-style sales\"",
+          "source_ids": [
+            "nm-nmac-16-8-1"
           ]
         }
       ],
       "source_ids": [
-        "nm-nmsa-26-2c",
-        "nm-nmac-16-8-2"
+        "nm-cornell-2-40",
+        "nm-reg-2021-12",
+        "nm-ccd-25-15"
       ]
     },
     {
       "id": "delivery-transport",
       "title": "Delivery and transport",
       "applies_to": [
-        "retail",
-        "delivery",
-        "microbusiness",
-        "cultivation",
-        "manufacturing"
+        "all"
       ],
-      "plain": "Retailers, vertically integrated licensees and integrated microbusinesses may deliver. Transport needs a manifest, a chain-of-custody form and a locked, hidden container in an alarmed vehicle.",
+      "plain": "Moving product between licensees takes a manifest, a chain-of-custody form and a locked load in an alarmed vehicle. Couriers have their own rules for deliveries to customers.",
       "qa": [
         {
-          "q": "Can a microbusiness deliver to customers?",
-          "a": "depends",
-          "detail": "An integrated microbusiness can; a producer microbusiness cannot.",
-          "citation": "NMSA 1978, §§ 26-2C-2, 26-2C-15(A)",
-          "source_ids": [
-            "nm-nmsa-26-2c"
-          ]
-        },
-        {
-          "q": "Does the vehicle need an alarm?",
+          "q": "Do I need a manifest before moving product?",
           "a": "yes",
-          "detail": "Vehicles must be registered with the MVD and have an alarm. Product is locked in a container that is not visible from outside.",
-          "citation": "16.8.2.13 NMAC",
-          "source_ids": [
-            "nm-nmac-16-8-2"
-          ]
-        },
-        {
-          "q": "Can I leave the vehicle parked at home?",
-          "a": "no",
-          "detail": "Vehicles carrying cannabis may not be left unattended in residential areas.",
-          "citation": "16.8.2.13 NMAC",
+          "detail": "Make it in NMS2S and send it to the division and the receiver before the trip. It may not be changed after the vehicle leaves.",
+          "citation": "16.8.2.13(B), (C), (G) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
@@ -662,16 +1055,56 @@
         {
           "q": "Can I accept a shipment that doesn't match the manifest?",
           "a": "no",
-          "detail": "Shipments that do not match the manifest may not be accepted.",
+          "detail": "Refuse items that are not listed and amounts above or below the manifest. Small weight changes from curing are fine.",
           "citation": "16.8.2.13(E) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
+        },
+        {
+          "q": "Can a microbusiness deliver to customers?",
+          "a": "depends",
+          "detail": "An integrated microbusiness can. A producer microbusiness cannot.",
+          "citation": "NMSA 1978, §§ 26-2C-2(J), (GG), 26-2C-15(A)",
+          "source_ids": [
+            "nm-nmsa-26-2c"
+          ]
+        },
+        {
+          "q": "Can a courier carry $15,000 of product?",
+          "a": "no",
+          "detail": "$10,000 in retail value is the most a courier vehicle may hold, and every item must belong to an order.",
+          "citation": "16.8.2.41(F) NMAC",
+          "source_ids": [
+            "nm-reg-2021-12",
+            "nm-cornell-2-41"
+          ]
+        },
+        {
+          "q": "Can a courier leave an order at the door?",
+          "a": "no",
+          "detail": "Hand it to the verified buyer, check the photo ID and get a signature. Undelivered orders go back to the store within 24 hours.",
+          "citation": "16.8.2.41(D)(5)-(7) NMAC",
+          "source_ids": [
+            "nm-cornell-2-41",
+            "nm-reg-2021-12"
+          ]
+        },
+        {
+          "q": "Can I ship to another state?",
+          "a": "no",
+          "detail": "The division says federal rescheduling does not allow interstate transport. The state has not decided when or how the Act's import and export section applies.",
+          "citation": "CCD Bulletin 26-07; NMSA 1978, §§ 26-2C-37, 26-2C-38",
+          "source_ids": [
+            "nm-ccd-26-07",
+            "nm-nmsa-26-2c"
+          ]
         }
       ],
       "source_ids": [
-        "nm-nmsa-26-2c",
-        "nm-nmac-16-8-2"
+        "nm-nmac-16-8-2",
+        "nm-cornell-2-41",
+        "nm-nmsa-26-2c"
       ]
     },
     {
@@ -679,152 +1112,302 @@
       "title": "Taxes",
       "applies_to": [
         "retail",
-        "microbusiness"
+        "microbusiness",
+        "delivery"
       ],
-      "plain": "Adult-use retail sales pay the cannabis excise tax, which rose to 13% on July 1, 2025 and goes up every year until it reaches 18% in July 2030. Retailers also pay gross receipts tax. Medical sales are exempt from the excise tax.",
+      "plain": "Adult-use sales pay a 14% cannabis excise tax from July 1, 2026 to June 30, 2027. The rate rises one point each July until it reaches 18% in 2030. Gross receipts tax is added.",
       "qa": [
         {
-          "q": "Is there a cannabis excise tax?",
-          "a": "yes",
-          "detail": "12% until July 1, 2025, then 13%, rising every year until 18% in July 2030. Filed monthly on Form TRD-41415 by the 25th.",
-          "citation": "NM Taxation and Revenue Department, FYI-260 and June 4, 2025 notice",
+          "q": "Is the excise tax still 13%?",
+          "a": "no",
+          "detail": "It went to 14% on July 1, 2026. It will be 15% in July 2027, 16% in 2028, 17% in 2029 and 18% in 2030.",
+          "citation": "New Mexico Taxation and Revenue Department, Cannabis Excise Tax",
           "source_ids": [
-            "nm-trd-fyi260",
-            "nm-trd-2025-changes"
+            "nm-trd-excise"
+          ]
+        },
+        {
+          "q": "Do I file every month?",
+          "a": "yes",
+          "detail": "Returns are due by the 25th of the next month, online through the Taxpayer Access Point. You need a cannabis tax account on top of your gross receipts account.",
+          "citation": "New Mexico Taxation and Revenue Department, Cannabis Excise Tax",
+          "source_ids": [
+            "nm-trd-excise"
+          ]
+        },
+        {
+          "q": "Can I pay the tax in cash?",
+          "a": "depends",
+          "detail": "Payment is electronic by default. Cash or a paper check needs an approved waiver first.",
+          "citation": "New Mexico Taxation and Revenue Department, Cannabis Excise Tax",
+          "source_ids": [
+            "nm-trd-excise"
           ]
         },
         {
           "q": "Do medical sales pay the excise tax?",
           "a": "no",
-          "detail": "Sales to qualified patients and caregivers with a registry card are exempt, and can be deducted from gross receipts tax.",
-          "citation": "NM TRD FYI-260",
+          "detail": "They also have a gross receipts tax deduction under section 7-9-73.2, reported separately since July 1, 2025.",
+          "citation": "New Mexico Taxation and Revenue Department, Cannabis Excise Tax",
           "source_ids": [
-            "nm-trd-fyi260"
+            "nm-trd-excise"
           ]
         },
         {
           "q": "Do I also owe gross receipts tax?",
           "a": "yes",
-          "detail": "On total receipts, at the rate for your location. The excise tax itself is left out of the GRT base since July 1, 2023.",
+          "detail": "At the rate for your location. The excise tax has been left out of the base since July 1, 2023.",
           "citation": "NM TRD FYI-260",
           "source_ids": [
             "nm-trd-fyi260"
           ]
+        },
+        {
+          "q": "Can unpaid taxes block my renewal?",
+          "a": "yes",
+          "detail": "Renewal needs word from the tax department that you are not delinquent and have no unfiled returns.",
+          "citation": "NMSA 1978, § 26-2C-6(F)",
+          "source_ids": [
+            "nm-nmsa-26-2c"
+          ]
         }
       ],
       "source_ids": [
+        "nm-trd-excise",
         "nm-trd-fyi260",
-        "nm-trd-2025-changes"
+        "nm-nmsa-26-2c"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections and recalls",
+      "title": "Inspections, recalls and penalties",
       "applies_to": [
         "all"
       ],
-      "plain": "The division inspects during business hours and must get timely access to premises and records. Recalls follow your written recall procedure and are reported within 24 hours.",
+      "plain": "The division tries to inspect every site at least once a year, with or without notice. Since July 1, 2025 it can also embargo products and order recalls.",
       "qa": [
         {
-          "q": "Can inspectors visit my premises during business hours?",
+          "q": "Can inspectors come without notice?",
           "a": "yes",
-          "detail": "The division may do on-site assessments during normal business hours. From January 1 to September 30, 2026 it inspected 2,676 locations.",
-          "citation": "16.8.2.20(A) NMAC; RLD update to ERDPC, Oct. 20, 2026",
+          "detail": "The law allows announced and unannounced inspections. You cannot schedule one.",
+          "citation": "HB 10 (2025), § 3(A); CCD Compliance FAQs",
           "source_ids": [
-            "nm-nmac-16-8-2",
-            "nm-erdpc-2026-10"
+            "nm-hb10-2025",
+            "nm-ccd-faq"
           ]
         },
         {
           "q": "Must I report a recall?",
           "a": "yes",
-          "detail": "Notify the division within 24 hours of starting a recall.",
+          "detail": "Tell the division within 24 hours of starting one.",
           "citation": "16.8.2.11(D) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "Must I report a theft?",
-          "a": "yes",
-          "detail": "Written notice within 24 hours.",
-          "citation": "16.8.2.8(M) NMAC",
+          "q": "Can I move product under an embargo tag?",
+          "a": "no",
+          "detail": "Selling, moving or getting rid of embargoed or recalled product on purpose is a fourth-degree felony.",
+          "citation": "HB 10 (2025), § 3(F), (M)",
           "source_ids": [
-            "nm-nmac-16-8-2"
+            "nm-hb10-2025"
+          ]
+        },
+        {
+          "q": "Can I fight an embargo or recall?",
+          "a": "yes",
+          "detail": "Ask for a hearing within 10 calendar days of the embargo, seizure or recall.",
+          "citation": "HB 10 (2025), § 3(I)",
+          "source_ids": [
+            "nm-hb10-2025"
+          ]
+        },
+        {
+          "q": "Are fines set by a schedule?",
+          "a": "yes",
+          "detail": "$1,000 to $2,000 for a first offense in 12 months, $2,000 to $3,000 for a second, and $10,000 plus revocation for three or more, or for any sale to a minor.",
+          "citation": "16.8.12.13(A) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-12"
           ]
         }
       ],
       "source_ids": [
         "nm-nmac-16-8-2",
-        "nm-erdpc-2026-10"
+        "nm-hb10-2025",
+        "nm-ccd-faq",
+        "nm-nmac-16-8-12"
       ]
     },
     {
       "id": "ownership-changes",
-      "title": "Ownership and premises changes",
+      "title": "Ownership, premises and closing",
       "applies_to": [
         "all"
       ],
-      "plain": "New members or controlling persons need an amended application and background check before taking on duties. Changes to name, water source, plant count or premises need approval first.",
+      "plain": "New owners need approval first. So do name changes, plant count changes, moves and major building work. Closing takes 30 days of notice.",
       "qa": [
         {
           "q": "Can a new partner start before approval?",
           "a": "no",
-          "detail": "New members must be approved, after criminal history screening, before taking on duties.",
+          "detail": "New members are screened and approved before they take on duties.",
           "citation": "16.8.2.9(B) NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "Do I need approval to remodel?",
+          "q": "Is a 10% investor a controlling person?",
           "a": "yes",
-          "detail": "Get written approval before physical changes; the division responds within 10 days. Changes forced by law are reported within 24 hours.",
+          "detail": "Anyone who controls 10% or more of a financial or voting interest counts, and so does any officer or board member. Banks and licensed lenders do not.",
+          "citation": "NMSA 1978, § 26-2C-2(U)",
+          "source_ids": [
+            "nm-nmsa-26-2c"
+          ]
+        },
+        {
+          "q": "Do I need approval to add plants?",
+          "a": "yes",
+          "detail": "Growers file an amended application to raise or lower the count. Increases come in steps of 500, up to eight steps at a time, at renewal and once more each year.",
+          "citation": "16.8.2.23(A), 16.8.8.9(C), (D) NMAC",
+          "source_ids": [
+            "nm-nmac-16-8-2",
+            "nm-nmac-16-8-8"
+          ]
+        },
+        {
+          "q": "Do growers need approval to remodel?",
+          "a": "yes",
+          "detail": "Get written approval before work that needs a building, electrical, plumbing or similar permit. The division answers within 10 days.",
           "citation": "16.8.2.25 NMAC",
           "source_ids": [
             "nm-nmac-16-8-2"
           ]
         },
         {
-          "q": "What if I close?",
-          "a": "yes",
-          "detail": "Tell the division at least 30 days ahead and post public notice at least 14 days ahead.",
-          "citation": "16.8.2.8(V) NMAC",
+          "q": "Can I just close the doors?",
+          "a": "no",
+          "detail": "Tell the division at least 30 days ahead and post a public notice at least 14 days ahead. Sell, transfer or destroy all product before you file the closing amendment in NM-PLUS. That filing has no fee.",
+          "citation": "16.8.2.8(V) NMAC; CCD Bulletin 25-14",
           "source_ids": [
-            "nm-nmac-16-8-2"
-          ]
-        },
-        {
-          "q": "How much is an amendment?",
-          "a": "yes",
-          "detail": "$75 per amendment.",
-          "citation": "16.8.11.10 NMAC",
-          "source_ids": [
-            "nm-nmac-16-8-11"
+            "nm-nmac-16-8-2",
+            "nm-ccd-25-14"
           ]
         }
       ],
       "source_ids": [
         "nm-nmac-16-8-2",
-        "nm-nmac-16-8-11"
+        "nm-nmac-16-8-8",
+        "nm-nmac-16-8-11",
+        "nm-ccd-25-14"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking and federal status",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Federal guidance for banks changed on December 10, 2026. New Mexico says its own rules have not changed because of federal rescheduling.",
+      "qa": [
+        {
+          "q": "Does the federal government have current guidance for banks?",
+          "a": "yes",
+          "detail": "FinCEN replaced its 2014 memo on December 10, 2026. Banks look at your state license and what it allows. Being a marijuana business is not, by itself, a reason for a suspicious activity report.",
+          "citation": "FinCEN FIN-2026-G001",
+          "source_ids": [
+            "us-fincen-2026"
+          ]
+        },
+        {
+          "q": "Did federal rescheduling change New Mexico's rules?",
+          "a": "no",
+          "detail": "Licensing, packaging, testing and transport rules stay as they were. Some medical licensees may have federal registration to consider.",
+          "citation": "CCD Bulletin 26-07 (June 16, 2026)",
+          "source_ids": [
+            "nm-ccd-26-07"
+          ]
+        },
+        {
+          "q": "Can a contract be thrown out because cannabis is federally illegal?",
+          "a": "no",
+          "detail": "New Mexico law says contracts tied to a license are enforceable.",
+          "citation": "NMSA 1978, § 26-2C-21",
+          "source_ids": [
+            "nm-nmsa-26-2c"
+          ]
+        }
+      ],
+      "source_ids": [
+        "us-fincen-2026",
+        "nm-ccd-26-07",
+        "nm-nmsa-26-2c"
       ]
     }
   ],
   "policies": [
     {
-      "policy": "recall",
+      "policy": "security",
       "required": "required",
       "applies_to": [
         "all"
       ],
-      "citation": "16.8.2.11 NMAC",
+      "citation": "16.8.2.10; 16.8.2.8(M) NMAC",
       "must_include": [
-        "When a recall is started",
-        "Who is responsible",
-        "How customers and other establishments are notified",
-        "Return or destruction instructions",
-        "Collecting and wasting recalled product",
-        "Notice to the division within 24 hours"
+        "Alarm on perimeter doors and windows, monitored around the clock, that alerts staff, and police if needed, within 5 minutes. It must sound out loud and be able to be turned off remotely",
+        "Written description of the alarm, its control location, a map of security zones, and the names of the alarm and monitoring companies",
+        "Monthly alarm inspection, with service records kept at least 12 months",
+        "Alarm out for more than 8 hours: tell the division within 48 hours of finding it and put other security in place, which may mean closing",
+        "Fixed cameras at 1280 x 720 or better and 15 frames per second over every point of sale, entrance, exit, limited-access area, video storage area, and place cannabis is grown, weighed, stored, prepared, loaded or moved",
+        "Video kept 30 days, and 12 months for a theft or incident. Copies go to the division within 48 hours of a request",
+        "Camera failure: report it immediately and stop operations as soon as it is safe, until the system works",
+        "Commercial-grade locks, lit entries visible for 20 feet, and lockable doors and windows",
+        "Outdoor areas and greenhouses: perimeter fence, 12 by 12 inch signs, and cover that hides plants from outside",
+        "Theft, attempted theft, robbery, assault, break-in or breach: written notice to the division within 24 hours with quantities, police report and video. Secure the site before reopening",
+        "Shared premises: each licensee has live access to video and answers for violations",
+        "Optional: a vault for product and cash, and guards. Contract guards must be licensed"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.40(C), (D), (F); 16.8.2.54(C), (D), (F) NMAC",
+      "must_include": [
+        "At least one employee in the retail area whenever a customer is there",
+        "Sales only in the retail area and only during the hours you reported to the division",
+        "After closing: commercial-grade, nonresidential locks and the alarm armed whenever no one is there",
+        "Only employees and people with business there, such as vendors, may enter after hours",
+        "Display product stays in containers customers can't open without staff. Staff stay with the customer during an inspection",
+        "Consumption areas: at least one employee present, use not visible from outside, and use only during reported hours"
+      ],
+      "source_ids": [
+        "nm-cornell-2-40",
+        "nm-reg-2022-06"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "16.8.2.10(J), (K) NMAC",
+      "must_include": [
+        "Who may enter limited-access areas: employees, authorized vendors and contractors, division staff, police, fire and medical crews, and volunteers you allow",
+        "Daily sign-in log for everyone who is not an employee",
+        "Logs kept 90 days, or 12 months after a theft or incident, and given to the division within 48 hours of a request",
+        "Visitor badges handed out, worn and returned",
+        "Employee badges worn at all times in limited-access areas: business name, license number, first name, employee number and color photo at least 1 by 1.5 inches",
+        "Sign at least 12 by 12 inches with 1 inch letters: \"Do Not Enter - Limited Access Area - Access Limited to Authorized Personnel Only\"",
+        "Doors kept locked when not in use, unless a building or fire code says otherwise"
       ],
       "source_ids": [
         "nm-nmac-16-8-2"
@@ -836,169 +1419,59 @@
       "applies_to": [
         "all"
       ],
-      "citation": "16.8.2.8(J), 16.8.2.12, 16.8.2.13 and 16.8.2.15 NMAC",
+      "citation": "16.8.7.8 to 16.8.7.14; 16.8.2.8(J) NMAC",
       "must_include": [
-        "Use the division's system: NMS2S (free; replaced BioTrack September 4, 2026), including courier deliveries",
-        "Generate the manifest in the system and send it to the division and receiver before transport",
-        "Email the manifest promptly if the system can't be reached",
-        "Chain-of-custody record: origin, transfer date and time, quantities, batch numbers, receiver's dated signature",
-        "Record wastage in the system (batch, weight, plant number, disposal site, dates) and report within 5 business days",
-        "Mark product sale-ready only after it passes testing"
+        "An active NMS2S account before you use the license, and at least one trained system administrator",
+        "All stock on site and in transit reconciled every day by 11:59 p.m., with outside software synced before the session closes",
+        "Users trained before they get access, a current user list for each premises, no shared logins, and access cut off when someone leaves",
+        "Every change recorded: harvest and production batches, plant locations, transfers, theft, sales, waste, test results, and the reason for each weight or count change",
+        "Lost access: tell the division immediately, log when it started, why, and when it ended, keep full records, and make no transfers until everything is entered",
+        "Compliance notices from the system watched, and not dismissed until the problem is fixed",
+        "Scales registered and calibrated under Department of Agriculture rules",
+        "Your current license number on manifests, certificates and labels"
       ],
       "source_ids": [
+        "nm-nmac-16-8-7",
         "nm-nmac-16-8-2",
-        "nm-srca-16-8-2",
-        "nm-rld-nms2s"
+        "nm-ccd-25-17"
       ]
     },
     {
-      "policy": "security",
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "16.8.7.8, 16.8.7.14 NMAC",
+      "must_include": [
+        "One tag for each immature plant. Keep them together and fully apart from mature plants",
+        "One tag for each mature plant, on the main stem at the base, visible and clean, until harvest or destruction",
+        "Plants from another licensee: swap in your own tags within three calendar days",
+        "The room or outdoor spot of every plant recorded"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-7"
+      ]
+    },
+    {
+      "policy": "inventory",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail",
-        "microbusiness"
+        "testing"
       ],
-      "citation": "16.8.2.10 NMAC; 16.8.2.8(M) NMAC; 16.8.2.26 and 16.8.2.39(A)(2) NMAC",
+      "citation": "16.8.7.10, 16.8.7.14; 16.8.2.15(D) NMAC",
       "must_include": [
-        "Monitored alarm alerting staff, and police if needed, within 5 minutes; written description of the system and monitoring company",
-        "Monthly alarm inspection; outage over 8 hours reported to the division within 48 hours with backup security",
-        "Cameras at least 1280x720 and 15 fps covering grow, storage, loading, limited-access areas, entrances and every point of sale",
-        "Keep video 30 days, 12 months after a theft or incident; copies to the division within 48 hours",
-        "Camera outage reported immediately; stop operations until restored",
-        "Daily visitor log for limited-access areas, kept 90 days; 12-by-12-inch signs; employee and visitor badges",
-        "Vault for cannabis and cash not in use",
-        "Theft, robbery or breach reported to the division in writing within 24 hours"
+        "Physical stock and in-transit product reconciled with the state system every day by 11:59 p.m.",
+        "A reason recorded for each weight or count change and each destruction",
+        "Product awaiting test results kept apart and labeled \"AWAITING TEST RESULTS. DO NOT TRANSFER.\"",
+        "Wasted product deducted from inventory",
+        "Theft reported to the division in writing within 24 hours"
       ],
       "source_ids": [
-        "nm-nmac-16-8-2",
-        "nm-srca-16-8-2"
-      ]
-    },
-    {
-      "policy": "employee-training",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "16.8.2.26 and 16.8.2.33 NMAC",
-      "must_include": [
-        "Manufacturers: division-approved initial training within 30 days of hire (health and safety, emergencies, security, records)",
-        "Training on process SOPs, quality control, hazards, equipment and emergency shutdown before working alone",
-        "ANSI-accredited food handler course before handling, packaging or testing products",
-        "Annual refresher; records of names, duties, topics, dates and signed acknowledgments",
-        "Producers: training documentation and signed topic statements for each employee",
-        "Keep records 5 years (producers) or 2 years (manufacturers), and 6 months after separation"
-      ],
-      "source_ids": [
-        "nm-nmac-16-8-2"
-      ]
-    },
-    {
-      "policy": "quality-testing",
-      "required": "required",
-      "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "microbusiness"
-      ],
-      "citation": "16.8.2.26(A) and 16.8.2.33(A) NMAC",
-      "must_include": [
-        "Sampling",
-        "Chain of custody to the lab or another establishment",
-        "Protecting samples from degradation or diversion",
-        "Destroying noncompliant batches"
-      ],
-      "source_ids": [
-        "nm-nmac-16-8-2"
-      ]
-    },
-    {
-      "policy": "pesticide-ipm",
-      "required": "required",
-      "applies_to": [
-        "cultivation",
-        "microbusiness"
-      ],
-      "citation": "16.8.2.27(D) and 16.8.2.28 NMAC",
-      "must_include": [
-        "Every pesticide used and its active ingredients",
-        "Where pesticides are stored (shown in the cultivation plan)"
-      ],
-      "source_ids": [
-        "nm-nmac-16-8-2"
-      ]
-    },
-    {
-      "policy": "waste",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "16.8.2.15, 16.8.2.15(A), (C), (D), (E) and 16.8.2.27(E) NMAC",
-      "must_include": [
-        "72-hour hold in a secured, designated holding area with the batch number, plant number and weight attached to each batch; no handling, moving or destroying it during the hold unless the Division instructs",
-        "Grind and mix waste with other material so the mixture is at least 50% non-cannabis material by volume",
-        "Render waste unusable and unrecognizable before it leaves the premises; never put wasted cannabis into a product for human consumption",
-        "Wastage only during ordinary business hours, on video kept at least 120 days and available to the Division",
-        "Electronic waste record with batch number, weight, plant number, receiving solid waste facility, dates of wastage and disposal and any test results, kept 2 years",
-        "Deduct waste from inventory and notify the Division within 5 business days of each wastage",
-        "Following hazardous waste laws"
-      ],
-      "source_ids": [
-        "nm-nmac-16-8-2"
-      ]
-    },
-    {
-      "policy": "water-environment",
-      "required": "required",
-      "applies_to": [
-        "cultivation",
-        "microbusiness"
-      ],
-      "citation": "16.8.2.22 NMAC",
-      "must_include": [
-        "Water rights documentation",
-        "Energy and water reduction plan"
-      ],
-      "source_ids": [
-        "nm-nmac-16-8-2"
-      ]
-    },
-    {
-      "policy": "transport",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "16.8.2.13 NMAC",
-      "must_include": [
-        "Only licensees, designated employees or contractors transport",
-        "Locked container secured inside an MVD-registered, alarmed vehicle",
-        "No unattended stops in residential areas; no alcohol",
-        "Driver carries ID, manifest and chain-of-custody form",
-        "Refusing shipments that don't match the manifest"
-      ],
-      "source_ids": [
-        "nm-nmac-16-8-2"
-      ]
-    },
-    {
-      "policy": "record-retention",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "16.8.2.10, 16.8.2.15, 16.8.2.20 and 16.8.2.26 NMAC",
-      "must_include": [
-        "Video 30 days; incident video 12 months",
-        "Alarm records 12 months; access logs 90 days",
-        "Wastage records 2 years; wastage video 120 days",
-        "Financial records in a division-approved format; biennial CPA audit",
-        "Current and prior versions of SOPs kept at each premises"
-      ],
-      "source_ids": [
+        "nm-nmac-16-8-7",
         "nm-nmac-16-8-2"
       ]
     },
@@ -1009,19 +1482,215 @@
         "retail",
         "microbusiness"
       ],
-      "citation": "16.8.2.40(K), (L), (M) NMAC; 16.8.2.15(D) NMAC",
+      "citation": "16.8.2.40(K), (L), (M); 16.8.7.10; 16.8.2.8(M) NMAC",
       "must_include": [
-        "Reconcile physical inventory to records at least once every calendar month",
-        "Keep reconciliation results and give them to the division on request",
-        "Report evidence of theft, diversion or loss to the division",
-        "Record every sale: employee first name and number, date and time, items, quantities, prices and excise tax",
-        "Keep retailer sales records at least 12 months",
-        "Record transfers to another retailer in inventory records and the track-and-trace system",
-        "Deduct wasted cannabis from inventory"
+        "Physical stock matched to your records at least once every calendar month, with the results kept for the division",
+        "State system reconciled every day by 11:59 p.m.",
+        "Evidence of theft, diversion or loss reported to the division in writing within 24 hours",
+        "Every sale recorded: employee first name and number, date and time, items, amounts, prices, total and excise tax",
+        "Retail records kept at least 12 months",
+        "Transfers to another retailer recorded in inventory and in the state system by both stores",
+        "Expired product pulled before sale"
       ],
       "source_ids": [
-        "nm-srca-16-8-2",
+        "nm-cornell-2-40",
+        "nm-reg-2021-12",
+        "nm-nmac-16-8-7",
         "nm-nmac-16-8-2"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "16.8.2.15 NMAC",
+      "must_include": [
+        "Hold waste at least 72 hours in a secured, marked area with batch number, plant number and weight attached. No handling in that time unless the division tells you to",
+        "Grind it and mix it with other material until the mix is at least 50% non-cannabis by volume",
+        "Unusable and unrecognizable before it leaves the premises, and never used in a product for people",
+        "Done only during ordinary business hours and on video. Video kept at least 120 days",
+        "Record in NMS2S: batch number, weight, plant number, solid waste facility, dates of wastage and disposal, and test results. Kept at least two years after disposal",
+        "Division notified within five business days, and the waste deducted from inventory",
+        "Hazardous waste laws followed"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "16.8.2.11 NMAC; HB 10 (2025), § 3",
+      "must_include": [
+        "What starts a recall, including contamination and wrong labels",
+        "Who is responsible",
+        "How you tell customers, including through the news media where it fits",
+        "How you tell the businesses that supplied or received the product",
+        "How product is returned or destroyed, and how you collect it and waste it",
+        "Division notified within 24 hours of starting a recall",
+        "State embargo or recall: do not sell, move or destroy tagged product. A hearing request is due within 10 calendar days"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-hb10-2025"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.26(A)(1); 16.8.7.15 NMAC",
+      "must_include": [
+        "Potency, visual, microbiological and pesticide tests on flower and trim before packaging, transfer or sale",
+        "Batches of one strain, no more than 15 pounds",
+        "Lab staff or qualified contractors take the samples, with access to the whole batch",
+        "Chain of custody for every sample and transfer, with samples protected from damage, tampering and diversion",
+        "Batch held in a secure container with the tracking number, lab name, sampling date and \"AWAITING TEST RESULTS. DO NOT TRANSFER.\" in capitals of at least 12 points",
+        "A repeat test at the same lab or another lab is allowed",
+        "Failed microbiological or mold test: dried cannabis or concentrate may go through volatile-solvent extraction. Any other product that fails the microbiological test is destroyed",
+        "Failed solvent test: remove the solvent with heat, vacuum or both. Homogeneity problems: any approved process. Soil or rocks: remove them",
+        "Failed pesticide test: destroy the batch",
+        "All fixes done within 120 days of the failed test, and the batch passes every test it failed. Solvent-fixed batches also pass a solvent test",
+        "Batch that can't be fixed or fails again: destroy it under the waste rule and tell the division within 24 hours",
+        "Lab results kept at least two years"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-nmac-16-8-7",
+        "nm-nmac-16-8-1"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.33(A)(1); 16.8.7.15; 16.8.6.12 NMAC",
+      "must_include": [
+        "Potency, visual, microbiological and pesticide tests on every finished product, concentrates included, since August 31, 2026",
+        "Solvent test too for volatile-solvent products, oral products, tinctures and topicals",
+        "New finished-product test when a tested input changes form",
+        "Tested input bought from another licensee: accept a passing certificate issued in the previous 90 days",
+        "Lab with no ownership or financial interest in your facility",
+        "Chain of custody for samples and transfers, with protection from damage, tampering and diversion",
+        "Untested or failed product kept apart. Held batches marked \"AWAITING TEST RESULTS. DO NOT TRANSFER.\"",
+        "Failed microbiological or mold test: dried cannabis or concentrate may go through volatile-solvent extraction. Any other product that fails the microbiological test is destroyed",
+        "Failed solvent test: remove the solvent with heat, vacuum or both. Homogeneity problems: any approved process. Soil or rocks: remove them",
+        "Failed pesticide test: destroy the batch",
+        "All fixes done within 120 days of the failed test, and the batch passes every test it failed. Solvent-fixed batches also pass a solvent test",
+        "Batch that can't be fixed or fails again: destroy it under the waste rule and tell the division within 24 hours",
+        "Lab results kept at least two years"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-nmac-16-8-7",
+        "nm-reg-2026-16-8-7",
+        "nm-nmac-16-8-6",
+        "nm-rld-nms2s"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "16.8.7.15(A)(3), (L); 16.8.2.40(G) NMAC",
+      "must_include": [
+        "Certificate of analysis from a licensed lab checked for every batch before it goes on sale",
+        "No product offered unless every required test is done and passed",
+        "No product past its expiration or sell-by date",
+        "Only product from licensed or otherwise authorized sources",
+        "Lab results given to a customer who asks"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-7",
+        "nm-cornell-2-40"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "16.8.2.47(A); 16.8.2.48; 16.8.2.44(B), (C); 16.8.7.16(C) NMAC",
+      "must_include": [
+        "Sample collection: tools, gloves, access to the whole batch, number of increments by batch size, and random selection through its length, width and depth",
+        "At least 10 increments of 0.5 gram for dried cannabis up to 5 pounds, plus 5 for each pound or part of a pound above that. Other products: 10 increments up to 2 pounds, then 5 per pound",
+        "Single-use, tamper-evident sample containers labeled with license number, batch number, date, collector and tests",
+        "Chain of custody, storage and transport that protect samples from light, heat and humidity. Refrigerated samples at 40 degrees F or colder",
+        "A written method for each test and matrix: preparation, reagents, setup, calculation, specificity, and limits of detection and quantitation",
+        "Quality assurance, equipment cleaning and calibration schedules, and labels and expiration dates for reagents and standards",
+        "Results reviewed by a supervisor before release. Data entries in ink, with every change dated, signed and explained",
+        "Certificate content: dates, sample type, batch number, collector, method, results, reviewer, lab contact, and a line that results apply only to the sample received",
+        "Leftover samples kept at least 30 days if a prohibited pesticide was found and 15 days for all others",
+        "Yearly proof of skill at renewal: ISO/IEC 17025 scope, proficiency tests from the past year, or a repeat of the first demonstration",
+        "Report to the division when heavy metals, mold toxins or unregistered pesticides turn up at the reporting levels"
+      ],
+      "source_ids": [
+        "nm-reg-2022-01",
+        "nm-justia-2-48",
+        "nm-nmac-16-8-7"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "16.8.3.9, 16.8.3.10, 16.8.3.12 NMAC; NMSA 1978, § 26-2C-17(B)",
+      "must_include": [
+        "Child-resistant containers, and resealable ones that stay child-resistant for multi-serving products. Flower-only products need a resealable container",
+        "Certificates on file that containers meet 16 C.F.R. 1700.15 and 1700.20",
+        "Edible and topical containers that are compostable and recyclable, or made from recycled materials",
+        "Adult-use edibles: 10 mg THC per serving and 100 mg per container. Medical-only edibles: 50 mg per serving, labeled for medical use only",
+        "Solid multi-serving edibles scored so servings come apart easily, with the logo on each. Multi-serving liquids use one cap that measures and is child-resistant",
+        "Front panel: product name, net quantity in U.S. and metric units, lab-tested potency, division logo at least 1/2 by 1/2 inch, and the bold warnings",
+        "Information panel or static QR code: maker and license number, pesticides, manufacture date, ingredients, allergens, nutrition, FDA statement, poison center number, expiration date, tracking number, solvents and processing chemicals",
+        "Potency within 15% of the label. Type at least 1/16 inch. English on every label",
+        "No health claims, ads, or words such as \"candy\", and nothing that appeals to children",
+        "Seeds and clones: name, parent plant potency, logo, pesticides used and the 21+ warning"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-3",
+        "nm-nmsa-26-2c"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "16.8.3.13; 16.8.2.40(G); 16.8.3.9 to 16.8.3.12; 16.8.1.7 NMAC",
+      "must_include": [
+        "Receiving check: logo, warnings, potency, license number, tracking number and expiration date on each label",
+        "No sale of anything that breaks the packaging or label rules",
+        "Every finished product goes into an opaque exit package before it leaves the store",
+        "Expiration dates never changed or covered with a later date",
+        "Deli-style flower: only with a Class I manufacturing license on the same premises, following all label, packaging and sanitation rules",
+        "Consumption areas: a written potency statement with each unpackaged item, and a measuring tool for multi-serving edibles that measures 10 mg or less"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-3",
+        "nm-cornell-2-40",
+        "nm-nmac-16-8-1"
       ]
     },
     {
@@ -1032,17 +1701,19 @@
       ],
       "citation": "16.8.3.8 NMAC; NMSA 1978, § 26-2C-20",
       "must_include": [
-        "Name every licensee responsible for the ad",
-        "Print and digital ads only where at least 70% of the audience is expected to be 21+; give the data to the division on request",
-        "'Please Consume Responsibly' plus five warnings (21+ only, keep from children, FDA disclaimer, no driving, long-term and pregnancy risks) at least 10% of largest type",
-        "No radio, TV, broadcast, pop-up or mass-transit ads unless the audience is 21+ subscribers or opted in",
+        "Every licensee responsible for the ad named on it",
+        "Print and digital ads only where at least 70% of the audience is expected to be 21 or older. Keep the data ready for the division",
+        "\"Please Consume Responsibly\" on the face of the ad, plus the five warnings (21 and older, keep from children, FDA statement, no driving, long-term and pregnancy risks) in type at least 10% of the largest type",
+        "No radio, TV, other broadcast, pop-up or mass transit ads, unless the audience is adult subscribers or adults who asked for them",
         "No billboards, posters or handbills within 300 feet of a school, daycare or church",
-        "No false or unproven health claims, youth-appealing images or celebrities, over-consumption, or depicted consumption",
-        "Branding (name, logo) must not appeal to children"
+        "No false claims, unproven health claims, copied brands, celebrity images or actual use shown, and nothing that pushes overuse or targets minors",
+        "Branding with no cartoons or child-friendly designs",
+        "No family or kid-friendly events on licensed premises, and no sales or displays at events held off licensed premises"
       ],
       "source_ids": [
         "nm-nmac-16-8-3",
-        "nm-nmsa-26-2c"
+        "nm-nmsa-26-2c",
+        "nm-ccd-25-09"
       ]
     },
     {
@@ -1054,13 +1725,134 @@
       ],
       "citation": "16.8.2.40(J) NMAC",
       "must_include": [
-        "No free cannabis or cannabis products to anyone, by the retailer, staff or anyone on premises",
-        "Only exception: medical patients or caregivers with a valid registry card",
-        "Free medical product must meet all product rules and count toward the patient's adequate supply",
-        "Record each free transfer in inventory records and the track-and-trace system"
+        "No free cannabis from the retailer, staff, vendors or anyone else on the premises",
+        "One exception: registered patients, caregivers and reciprocal participants who have trouble getting product",
+        "Free medical product meets all product rules, is already in your tracking inventory, and counts toward the patient's supply limit",
+        "Each free transfer recorded in inventory and in the state system"
       ],
       "source_ids": [
-        "nm-srca-16-8-2"
+        "nm-reg-2021-12",
+        "nm-cornell-2-40"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.26(A), (B); 16.8.2.27(F)(5) NMAC",
+      "must_include": [
+        "Employee policies that cover: following state and federal law; emergencies, including robbery and serious accidents; alcohol and drug-free workplace; safety and security; occupational health and safety; crime prevention; confidentiality, including HIPAA where it applies",
+        "Health and safety training materials, and training on safety controls",
+        "A signed statement from each employee listing topics, presenters' names and titles, and the date, time and place",
+        "Food handler card for workers who handle processed cannabis or unpackaged processed products",
+        "Training records kept five years for current staff and at least six months after they leave"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.33 NMAC",
+      "must_include": [
+        "Employee policies that cover: following state and federal law; emergencies, including robbery and serious accidents; alcohol and drug-free workplace; safety and security; occupational health and safety; crime prevention; confidentiality, including HIPAA where it applies",
+        "Division-approved training for everyone on site within 30 days of hire: safety materials, hazards, solvents and chemicals, safety controls, emergencies, security and records",
+        "Before working alone on any process: the procedure, quality control, hazards, equipment, safe work practices, cleaning and emergency shutdown",
+        "ANSI-accredited food handler course before a worker handles, moves, makes, extracts, tests or packages products",
+        "Refresher training every year",
+        "Records of names, duties, topics, dates and signatures, kept two years for current staff and at least six months after they leave"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-rld-16-8-2-pdf"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.39 NMAC",
+      "must_include": [
+        "Employee policies that cover: following state and federal law; emergencies, including robbery and serious accidents; alcohol and drug-free workplace; safety and security; occupational health and safety; crime prevention; confidentiality, including HIPAA where it applies",
+        "Division-approved training for everyone on site within 30 days of hire: hazards, security and records",
+        "Before any retail work: the procedures, safe work practices, cleaning and emergency shutdown",
+        "ANSI-accredited food handler course for staff who handle edibles",
+        "Refresher training every year",
+        "Records of names, duties, topics, dates and signatures, kept two years for current staff and at least six months after they leave"
+      ],
+      "source_ids": [
+        "nm-justia-2-39",
+        "nm-reg-2021-12"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "16.8.2.53, 16.8.2.54; 16.8.10.8(A) NMAC",
+      "must_include": [
+        "For licensed consumption areas only",
+        "Server permit within 30 days of hire for everyone who offers, sells or serves cannabis there. It lasts three years",
+        "Training within 30 days of hire on safety, security and records, and a refresher every year",
+        "Food handler course for staff who handle unpackaged edibles",
+        "Training records kept five years for current staff and at least six months after they leave"
+      ],
+      "source_ids": [
+        "nm-reg-2022-06",
+        "nm-nmac-16-8-10"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "16.8.2.47(A)(11), (B), (C) NMAC",
+      "must_include": [
+        "Employee policies that cover: following state and federal law; emergencies, including robbery and serious accidents; alcohol and drug-free workplace; safety and security; occupational health and safety; crime prevention; confidentiality, including HIPAA where it applies",
+        "Division-approved training for everyone on site within 30 days of hire: safety, hazards, hazard communication, security, records and track and trace",
+        "Before collecting samples alone: procedures, sterile collection, chain of custody, scales and transport",
+        "Before testing alone: procedures, quality control, chain of custody, equipment, safe practices, cleaning and emergency shutdown",
+        "Refresher training every year",
+        "Records of names, duties, topics, dates and signatures, kept two years for current staff and at least six months after they leave"
+      ],
+      "source_ids": [
+        "nm-reg-2022-01"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "16.8.2.12, 16.8.2.13 NMAC",
+      "must_include": [
+        "Only the licensee or its own employees or contractors move product between licensees",
+        "Manifest made in NMS2S and sent to the division and the receiver before the trip. Never changed after the vehicle leaves",
+        "Chain-of-custody form: origin, date and time, size, boxes and pieces, batch and tracking numbers, and the receiver's dated signature. For samples, also container, method, collector and tests",
+        "Load checked against the manifest at the start. Items that are not listed, and wrong amounts, are refused",
+        "Product locked in a box, container or cage, out of sight, in a vehicle with an alarm and New Mexico MVD registration",
+        "Direct route between licensees. Stops only for rest, fuel or repairs. No loaded vehicle left alone in a residential area. No alcohol on board. No opened packages",
+        "Driver carries badge, license, registration, insurance, manifest and chain-of-custody form",
+        "System down: write the manifest outside the system and email it promptly to the division and the receiver"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2"
       ]
     },
     {
@@ -1068,24 +1860,261 @@
       "required": "required",
       "applies_to": [
         "retail",
-        "delivery",
         "microbusiness"
       ],
-      "citation": "16.8.2.40(B), (C), (E), (H) NMAC",
+      "citation": "16.8.2.40(A) to (E), (H), (I); CCD Bulletin 25-15; 7.34.3.9 NMAC",
       "must_include": [
-        "Adult-use sales only to people 21+, after inspecting a valid ID",
-        "Medical sales to people 18+ with a valid patient, caregiver or reciprocal registry card, confirming age, identity and status",
-        "Accept a government photo ID with name and birth date, a military ID, or a U.S. or foreign passport",
-        "Per sale: 2 oz cannabis, 16 g extract, 800 mg edible cannabis, 6 immature plants",
-        "Adult-use and medical limits can't be combined to go over the limits",
-        "Courier orders: authenticate ID and card before the order through a division-approved electronic method"
+        "Age, identity and any registry card checked before entry and again before the sale",
+        "Adult-use customers are 21 or older. Medical customers are 18 or older with a valid patient, caregiver or reciprocal card",
+        "No one under 18 enters. A caregiver buys for a minor patient",
+        "Accepted ID: government ID with name, birth date and photo, military ID, or U.S. or foreign passport",
+        "Limits per adult sale: 2 oz cannabis, 16 g extract, 800 mg edible cannabis and 6 immature plants",
+        "Medical limit: 425 units in any three months, tracked apart from adult-use limits. The two are never combined",
+        "Returns accepted only for your own sales, never resold, and destroyed under the waste rule"
       ],
       "source_ids": [
-        "nm-srca-16-8-2"
+        "nm-cornell-2-40",
+        "nm-reg-2021-12",
+        "nm-ccd-25-15",
+        "nm-nmac-7-34-3"
       ]
     },
     {
-      "policy": "packaging-labeling",
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "16.8.2.54, 16.8.2.55 NMAC",
+      "must_include": [
+        "For licensed consumption areas only",
+        "ID checked before entry: 21 or older, or 18 or older with a registry card",
+        "Registered patients may bring their own product in resealable packaging with proof of purchase",
+        "Sign at least 12 by 12 inches: use only in marked areas out of public view, no alcohol, right to refuse entry or service, and no driving while impaired",
+        "Smoking and vaping only at Type II sites, in a designated smoking area or standalone building, with no smoke drifting into other indoor spaces"
+      ],
+      "source_ids": [
+        "nm-reg-2022-06"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "delivery",
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.41; 16.8.2.40(N); 16.8.2.42(A)(6) NMAC",
+      "must_include": [
+        "Delivery plan: pickup, delivery, chain of custody, security and how payment is taken",
+        "Orders only from the retailer you work for or have a delivery agreement with. Tell the division in writing of a new or changed agreement before the first delivery under it",
+        "Retailer confirms the buyer's ID and any registry card before the order, by an electronic method the division has approved",
+        "At the door: photo ID that matches the order, buyer's signature, and product placed in the buyer's hands. No drop-offs",
+        "No package held more than 24 hours. Undelivered orders go back to the store in that time",
+        "No more than $10,000 in retail value in a vehicle, all tied to orders. No more than 2 oz cannabis, 16 g extract or 800 mg edibles per adult",
+        "Product locked and tamper-resistant until handed over. No logos or signs on the vehicle. Shelf-stable products only",
+        "Local delivery hours followed, and delivery only to the address the retailer gives",
+        "Every delivery tracked in NMS2S. Delivery records kept at least 12 months"
+      ],
+      "source_ids": [
+        "nm-cornell-2-41",
+        "nm-reg-2021-12",
+        "nm-cornell-2-40",
+        "nm-justia-2-42",
+        "nm-rld-nms2s"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.39(A)(2)(g); 16.8.2.41(E); 7.34.3.18 NMAC",
+      "must_include": [
+        "Written staff policy on confidentiality laws, including HIPAA",
+        "Couriers use contact details only to set the place and time of a delivery",
+        "No sharing of names or contact details of patients, caregivers or reciprocal participants for anything else"
+      ],
+      "source_ids": [
+        "nm-justia-2-39",
+        "nm-cornell-2-41",
+        "nm-nmac-7-34-3"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.27(D), 16.8.2.28; 16.8.2.27(B)(4), (F)(13); 16.8.7.15(D)(1), Table 5 NMAC",
+      "must_include": [
+        "Product name and active ingredients of every pesticide used at any growth stage",
+        "Only products allowed under the New Mexico Pesticide Control Act. Check the Department of Agriculture's cannabis list, updated effective August 1, 2025",
+        "Storage area shown on the cultivation plan, and chemicals kept away from cannabis",
+        "Cannabis treated against the rules is destroyed",
+        "Pesticide names passed on for the product label",
+        "Integrated pest management is encouraged"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-nmac-16-8-7",
+        "nm-ccd-25-16",
+        "nm-nmac-16-8-3"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.27(F) NMAC",
+      "must_include": [
+        "Equipment used only for cannabis and kept clean",
+        "No cross-contamination from chemicals, waste or sick workers. Anyone ill or with an open sore stays off product contact work",
+        "Handwashing stations with running water at a suitable temperature, supplies and drying",
+        "Clean habits: gloves for processed product, and hands washed before work, when soiled, and around glove changes",
+        "Surfaces and tools cleaned as often as needed with EPA-registered sanitizers, used as the label says",
+        "Trash handled to limit odor and pests, water damage fixed promptly, and no exposed insulation",
+        "Good lighting, and chemicals stored safely"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "16.8.6.9 to 16.8.6.11 NMAC",
+      "must_include": [
+        "Makers of edibles and topicals",
+        "A person in charge on site during all hours of operation",
+        "Written steps, kept on site, for cleaning up vomit or diarrhea",
+        "2017 FDA Food Code rules on worker health, hygiene, cleaning and sanitizing",
+        "Good manufacturing practice under 21 C.F.R. part 117: plant and grounds, sanitary operations, equipment, and processes and controls",
+        "An employee illness covered by the rule reported to the division immediately",
+        "Safe water source and lawful sewage disposal. Facilities not on public water keep the latest sample report on file",
+        "Ingredients from approved sources, protected from allergens and contamination in transit",
+        "Off-site records brought back within 24 hours"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-6"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "16.8.2.48(E), (G), (H) NMAC",
+      "must_include": [
+        "Clean, orderly lab with enough room for operations, samples and records",
+        "Equipment inspected, cleaned, maintained and calibrated on a written schedule, with steps for a failure and a named person in charge",
+        "Samples kept apart and protected from light, heat, humidity and contamination",
+        "Old or spoiled reagents destroyed properly"
+      ],
+      "source_ids": [
+        "nm-justia-2-48",
+        "nm-reg-2022-01"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.26(A)(2)(b), 16.8.2.33(A)(2)(b), 16.8.2.39(A)(2)(b), 16.8.2.47(A)(11)(b), 16.8.2.8(M), 16.8.2.17 NMAC",
+      "must_include": [
+        "Written steps for a robbery, a serious accident and other incidents",
+        "Written notice to the division within 24 hours of a robbery, assault, theft or break-in, and the site secured before reopening",
+        "Fire safety: exits, emergency lights, extinguishers, alarms, sprinklers and clear aisles",
+        "Makers, stores and labs: training on emergency shutdown before anyone works alone"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-justia-2-39",
+        "nm-reg-2022-01"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "16.8.6.14; 16.8.2.34(B) to (D) NMAC",
+      "must_include": [
+        "Edibles and topicals: stop at once for a fire, flood, long power or water loss, sewage backup, chemical misuse, apparent illness outbreak or gross insanitary conditions, and tell the division",
+        "Do not restart until the state approves it. Areas not affected may keep running",
+        "Working through a long power or water loss takes a written emergency plan approved by the Environment Department",
+        "Extraction: safety data sheets on site, equipment used as the maker designed it, and a list of trained operators posted at the extraction area",
+        "Volatile solvents: closed-loop system approved by the local fire code official, hydrocarbon solvents at least 99.5% pure, and no ignition sources nearby"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-6",
+        "nm-rld-16-8-2-pdf"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.22(A)(5), (6); 16.8.2.23(D)(3); 16.8.2.27(A)(2); 16.8.7.17 NMAC",
+      "must_include": [
+        "Proof of the right to use enough water: provider documents, or State Engineer documents. Checked every year",
+        "Plan to cut water and energy use, or a certification that it is not feasible, with estimated use",
+        "Water and energy use for the past 12 months logged for the annual report",
+        "Approval before you change the water source or raise water use by 10% or more",
+        "In-ground soil tested at least once a year for arsenic, cadmium, lead and mercury. Over the limit: fix the soil before planting more",
+        "Non-municipal water tested every quarter for the same metals",
+        "Records of all growing media bought"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-nmac-16-8-7",
+        "nm-ccd-26-04"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "16.8.2.30(A)(5); 16.8.2.31(D)(3); 16.8.2.20(I); 16.8.2.34(A)(2) NMAC",
+      "must_include": [
+        "Proof of the right to use the water you need, kept in good standing",
+        "Water and energy use for the past 12 months logged for the annual report",
+        "Approval before a material change in the water source or a 10% rise in water use"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-rld-16-8-2-pdf"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
       "required": "required",
       "applies_to": [
         "cultivation",
@@ -1093,76 +2122,318 @@
         "retail",
         "microbusiness"
       ],
-      "citation": "16.8.3.9, 16.8.3.12, 16.8.3.13 NMAC",
+      "citation": "16.8.2.26(A)(1)(f), 16.8.2.33(A)(1)(d), 16.8.2.39(A)(1)(e); 16.8.2.8(E) NMAC",
       "must_include": [
-        "Child-resistant packaging; multi-serving products in resealable, continually child-resistant containers (flower-only: resealable)",
-        "Keep certificates showing compliance with 16 C.F.R. 1700.15 and 1700.20",
-        "Edibles: 10 mg THC per serving and 100 mg per container (adult-use); 50 mg per serving for patients",
-        "Division cannabis logo at least 1/2 inch by 1/2 inch; scored single servings each marked with it",
-        "Bold warning: adults 21+ only, keep out of reach of children; no driving; edibles can take 2+ hours",
-        "Label: identity, net quantity, lab potency within 15%, license, pesticides, ingredients, allergens, expiration, track-and-trace ID, poison center number",
-        "Minimum 1/16-inch type; no health claims or words like 'candy'",
-        "Opaque exit package before leaving the retailer"
+        "Steps that prevent tampering, contamination and diversion in storage and transport, samples included",
+        "Crime prevention training for staff",
+        "No sale, delivery or transport to anyone who may not lawfully receive it",
+        "Every movement recorded in NMS2S and reconciled daily",
+        "Evidence of theft or diversion reported to the division in writing within 24 hours"
       ],
       "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-justia-2-39",
+        "nm-nmac-16-8-7"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "16.8.2.48(E), (F), (K) NMAC",
+      "must_include": [
+        "Locked cabinets or vaults for samples, reference standards and waste, open only to authorized staff",
+        "Leftover samples returned, sent to a state lab, used for quality control with written notice, or destroyed under the waste rule",
+        "Electronic data protected from unauthorized change"
+      ],
+      "source_ids": [
+        "nm-justia-2-48"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.10, 16.8.2.15(D), 16.8.2.20, 16.8.2.23(B), 16.8.2.26(B); 16.8.7.15(L), 16.8.7.17 NMAC",
+      "must_include": [
+        "Video 30 days, and 12 months after a theft or incident",
+        "Alarm service records 12 months. Access logs 90 days, or 12 months after an incident",
+        "Waste records two years after disposal, and waste video 120 days",
+        "Training records five years for current staff and six months after they leave",
+        "Lab results two years",
+        "Growing media, soil test and water test records ready for inspection",
+        "Every current and prior version of your procedures at each premises",
+        "Independent CPA audit every two years, and the annual report the division asks for"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-nmac-16-8-7"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "16.8.2.10, 16.8.2.15(D), 16.8.2.20, 16.8.2.31(B), 16.8.2.33(D); 16.8.3.12(A)(12); 16.8.7.15(L) NMAC",
+      "must_include": [
+        "Video 30 days, and 12 months after a theft or incident",
+        "Alarm service records 12 months. Access logs 90 days, or 12 months after an incident",
+        "Waste records two years after disposal, and waste video 120 days",
+        "Training records two years for current staff and six months after they leave",
+        "Lab results two years",
+        "Child-resistant package certificates and safety data sheets",
+        "Every current and prior version of your procedures at each premises",
+        "Independent CPA audit every two years, and the annual report the division asks for"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-rld-16-8-2-pdf",
         "nm-nmac-16-8-3",
-        "nm-srca-16-8-3"
+        "nm-nmac-16-8-7"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "16.8.2.10, 16.8.2.15(D), 16.8.2.20(F), (G), (K), 16.8.2.37(B), 16.8.2.39(D), 16.8.2.40(K), (L), 16.8.2.53(D) NMAC",
+      "must_include": [
+        "Video 30 days, and 12 months after a theft or incident",
+        "Alarm service records 12 months. Access logs 90 days, or 12 months after an incident",
+        "Waste records two years after disposal, and waste video 120 days",
+        "Sales and other retail records at least 12 months",
+        "Monthly inventory results ready for the division",
+        "Training records two years for current staff and six months after they leave (consumption areas: five years)",
+        "Current procedures at each premises",
+        "Division told where sales records are kept, and told promptly if they move",
+        "Independent CPA audit every two years, and the annual report the division asks for"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-justia-2-37",
+        "nm-reg-2021-12",
+        "nm-cornell-2-40",
+        "nm-reg-2022-06"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "delivery"
+      ],
+      "citation": "16.8.2.10, 16.8.2.15(D), 16.8.2.20(G), 16.8.2.41(G), (H), 16.8.2.42(A)(5) NMAC",
+      "must_include": [
+        "Video 30 days, and 12 months after a theft or incident",
+        "Alarm service records 12 months. Access logs 90 days, or 12 months after an incident",
+        "Waste records two years after disposal, and waste video 120 days",
+        "Delivery records at least 12 months: ID certification, products, date and time",
+        "Accessory sales records, which NMS2S does not track",
+        "Vehicle registration and insurance for each vehicle",
+        "Independent CPA audit every two years"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-cornell-2-41",
+        "nm-reg-2021-12",
+        "nm-justia-2-42"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "16.8.2.10, 16.8.2.15(D), 16.8.2.20(G), (J), 16.8.2.47(C), (D), 16.8.2.48(K) NMAC",
+      "must_include": [
+        "Video 30 days, and 12 months after a theft or incident",
+        "Alarm service records 12 months. Access logs 90 days, or 12 months after an incident",
+        "Waste records two years after disposal, and waste video 120 days",
+        "Test results, raw data, protocols and certificates two years",
+        "Equipment manuals and inspection, calibration and repair records on site",
+        "Certificates for reference standards, and safety data sheets",
+        "Training records two years for current staff and six months after they leave",
+        "One named person in charge of records",
+        "Independent CPA audit every two years, and the annual report the division asks for"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-reg-2022-01",
+        "nm-justia-2-48"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "16.8.2.16(B); 16.8.2.11(B)(1) NMAC",
+      "must_include": [
+        "Log each complaint with product, batch number, date and what happened",
+        "Check whether it points to mold, contamination or a wrong label that calls for a recall",
+        "Watch the email address on file. The division emails verified complaints to you within 5 business days",
+        "Give inspectors access and samples when they ask"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "FinCEN FIN-2026-G001; 16.8.2.20(B), (F), (G) NMAC",
+      "must_include": [
+        "State license, its status and what it allows, ready for the bank",
+        "Plain description of the business, with medical and adult-use sales shown apart",
+        "Sales records, point-of-sale reports and the CPA audit on file",
+        "Excise and gross receipts tax returns filed and paid on time"
+      ],
+      "source_ids": [
+        "us-fincen-2026",
+        "nm-nmac-16-8-2",
+        "nm-trd-excise"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "16.8.2.8(N), (S), (V); 16.8.2.9(B), (E); 16.8.2.23, 16.8.2.31, 16.8.2.37 NMAC",
+      "must_include": [
+        "Approval before you add or remove a controlling person, change the business name, move, resize the premises, or add or drop an activity",
+        "Growers also get approval before a change in plant count or water source. Manufacturers also get it before a change in extraction type or equipment",
+        "Who counts as a controlling person: 10% or more of a financial or voting interest, and every officer or board member",
+        "Background check and approval before a new owner takes on duties",
+        "Facts that could disqualify an owner reported in writing within seven days",
+        "New mailing or email address reported in writing within 10 days",
+        "Closing: division told at least 30 days ahead, public notice posted at least 14 days ahead, and product cleared before the closing amendment"
+      ],
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-justia-2-37",
+        "nm-nmsa-26-2c",
+        "nm-ccd-25-14"
       ]
     }
   ],
   "pain_points": [
     {
-      "id": "track-trace-switch",
-      "title": "Mid-year switch to a new seed-to-sale system",
-      "who": "All licensees, especially small shops without IT staff",
-      "problem": "BioTrack shut off for transfers on August 25, 2026 and for retailers on September 4, 2026, when everything moved to the new NMS2S system. BioTrack user accounts did not carry over, some functions work differently, and the division posted guidance for mature plants not showing after migration. The new system is free.",
-      "elsewhere": null,
-      "reform_ideas": [],
+      "id": "rising-excise-tax",
+      "title": "The excise tax goes up every July",
+      "who": "Retailers and integrated microbusinesses",
+      "problem": "Adult-use sales paid 12% until July 2025 and 13% the next year. The rate is 14% now and climbs a point a year to 18% in July 2030, with gross receipts tax on top.",
+      "elsewhere": "Michigan charges 10% on retail sales, Missouri 6% on adult-use sales and Ohio 10%.",
+      "reform_ideas": [
+        {
+          "idea": "Freeze the excise rate instead of raising it each year",
+          "example": "SB 89 (2025) would have kept it at 12%. It died in committee. State analysts put the cost at about $13.4 million a year to the general fund and $6.6 million to local governments once fully phased in.",
+          "source_ids": [
+            "nm-sb89-2025",
+            "nm-sb89-fir"
+          ]
+        }
+      ],
       "source_ids": [
-        "nm-rld-nms2s"
+        "nm-trd-excise",
+        "x-mi-tax",
+        "x-mo-const",
+        "x-oh-3796"
       ]
     },
     {
       "id": "cpa-audit",
-      "title": "Biennial CPA audit applies to every licensee",
+      "title": "Every licensee needs a CPA audit every two years",
       "who": "Producer microbusinesses and other small licensees",
-      "problem": "The rules require a biennial audit by an independent CPA, plus annual reports for producers, manufacturers, labs and retailers. The rule text reviewed does not scale the audit to business size, while the producer microbusiness license itself costs $1,000 a year.",
-      "elsewhere": null,
-      "reform_ideas": [],
+      "problem": "The rule requires an independent CPA audit every two years at the licensee's cost. It is not scaled to size, so a grower paying $1,000 a year for a license has the same duty as a chain.",
+      "elsewhere": "Hawaii asks its medical dispensaries for a CPA audit every year.",
+      "reform_ideas": [
+        {
+          "idea": "Drop the audit, or limit it to larger licensees",
+          "example": "The division proposed removing the biennial audit in 2025. Its hearing was September 3, 2025. The amendments adopted in August 2026 covered other parts, and the audit is still in the rule.",
+          "source_ids": [
+            "nm-ccd-nprm-2025",
+            "nm-nmac-16-8-2",
+            "nm-reg-2026-16-8-7"
+          ]
+        }
+      ],
       "source_ids": [
         "nm-nmac-16-8-2",
-        "nm-nmac-16-8-11"
-      ]
-    },
-    {
-      "id": "water-rights",
-      "title": "Growers must prove water rights",
-      "who": "Small and rural growers",
-      "problem": "A producer application must include water rights documentation and an energy and water reduction plan, and changing the water source needs an amended license first (amendments cost $75 each).",
-      "elsewhere": null,
-      "reform_ideas": [],
-      "source_ids": [
-        "nm-nmac-16-8-2",
-        "nm-nmac-16-8-11"
+        "nm-nmac-16-8-11",
+        "x-hi-audit"
       ]
     },
     {
       "id": "microbusiness-plant-cap",
-      "title": "Microbusinesses are capped at 200 mature plants",
+      "title": "Microbusinesses stop at 200 mature plants",
       "who": "Producer and integrated microbusinesses",
-      "problem": "Microbusinesses pay $1,000 or $2,500 and no per-plant fees, but may hold no more than 200 mature plants. Growing past that means switching to a producer license at $2,500 plus $5.00 per mature plant, with plant increases in steps of 500. A microbusiness that uses arrangements to get around its limits loses the lower fee.",
+      "problem": "Microbusinesses pay $1,000 or $2,500 and no plant fee, but may hold no more than 200 mature plants. The next step up is a producer license at $2,500 plus $5.00 per mature plant.",
+      "elsewhere": "New Mexico's small tier is larger than Michigan's Class A license (up to 100 plants) and smaller than Missouri's microbusiness wholesale license (up to 250 flowering plants).",
+      "reform_ideas": [
+        {
+          "idea": "Raise the microbusiness plant cap",
+          "example": "Missouri allows its microbusiness wholesale licensees up to 250 flowering plants.",
+          "source_ids": [
+            "x-mo-const"
+          ]
+        }
+      ],
+      "source_ids": [
+        "nm-nmsa-26-2c",
+        "nm-nmac-16-8-11",
+        "x-mi-class-a",
+        "x-mo-const"
+      ]
+    },
+    {
+      "id": "water-rights",
+      "title": "Growers must prove water rights every year",
+      "who": "Small and rural growers",
+      "problem": "Growers show provider approval or State Engineer documents, and permits under sections 72-12-1 to 72-12-1.3 of the water law, such as household wells, do not count. The division checks again each year. Changing the source or using 10% more water takes an approved amendment first, at $75.",
       "elsewhere": null,
       "reform_ideas": [],
       "source_ids": [
-        "nm-nmsa-26-2c",
+        "nm-nmac-16-8-2",
+        "nm-ccd-26-04",
         "nm-nmac-16-8-11"
       ]
     },
     {
+      "id": "two-permits-edibles",
+      "title": "Edible makers answer to two agencies",
+      "who": "Edible manufacturers and integrated microbusinesses",
+      "problem": "An edible maker needs a manufacturer license and a food permit from the Environment Department, Albuquerque or Bernalillo County. State plan review costs $400 to $1,400 by size, the first permit costs $200, and since October 1, 2026 a re-inspection costs $500 and a late renewal $175. Using CBD or other hemp extract takes a third permit.",
+      "elsewhere": null,
+      "reform_ideas": [],
+      "source_ids": [
+        "nm-nmed-edibles",
+        "nm-nmed-edible-faq",
+        "nm-nmed-final-rule",
+        "nm-ccd-26-05"
+      ]
+    },
+    {
       "id": "crowded-market",
-      "title": "A large, uncapped market",
+      "title": "A large market with no cap",
       "who": "New and small retailers and growers",
-      "problem": "As of October 1, 2026 the state counted 948 principal licenses on 1,354 premises, including 171 retailers, 142 producers and 80 micro producers. Self-reported sales from April 2022 through August 2026 were about $2.4 billion. The division also destroyed 24,815 pounds of cannabis and embargoed 11,173 plants in enforcement actions.",
+      "problem": "On October 1, 2026 the state counted 948 principal licenses at 1,354 premises, including 171 retailers, 142 producers, 80 producer microbusinesses and 174 integrated microbusinesses. Sales from April 2022 through August 2026 were about $2.4 billion.",
       "elsewhere": null,
       "reform_ideas": [],
       "source_ids": [
@@ -1183,20 +2454,21 @@
       "display": "No separate application fee; the annual license fee is paid with the application",
       "usd": 0,
       "source_ids": [
+        "nm-nmac-16-8-2",
         "nm-nmac-16-8-11"
       ]
     },
     "retail_excise_tax": {
-      "display": "13% from July 1, 2025, rising every year to 18% in July 2030",
-      "pct": null,
+      "display": "14% from July 1, 2026 to June 30, 2027, rising 1 point a year to 18% in July 2030",
+      "pct": 14,
       "source_ids": [
-        "nm-trd-2025-changes",
-        "nm-trd-fyi260"
+        "nm-trd-excise"
       ]
     },
     "other_cannabis_taxes": {
-      "display": "Gross receipts tax at the local rate; medical sales exempt from excise and deductible from GRT; per-plant license fees of $5.00 ($2.50 medical-only)",
+      "display": "Gross receipts tax at the local rate; medical sales exempt from excise and deductible from gross receipts; yearly plant fees of $5.00 ($2.50 medical)",
       "source_ids": [
+        "nm-trd-excise",
         "nm-trd-fyi260",
         "nm-nmac-16-8-11"
       ]
@@ -1238,18 +2510,19 @@
       ]
     },
     "delivery_allowed": {
-      "display": "Yes: retailers, vertically integrated licensees and integrated microbusinesses; 8 courier licenses as of Oct. 1, 2026",
+      "display": "Yes: licensed couriers, retailers, vertically integrated licensees and integrated microbusinesses",
       "yes": true,
       "source_ids": [
         "nm-nmsa-26-2c",
+        "nm-cornell-2-41",
         "nm-erdpc-2026-10"
       ]
     },
     "social_equity_program": {
-      "display": "No separate social equity license; the Act requires procedures to promote participation by communities hurt by cannabis arrests, rural residents and small farmers",
+      "display": "No separate social equity license; the rules set a goal that at least half of applicants, licensees and workers come from communities hurt by cannabis enforcement and rural or disadvantaged farm areas",
       "yes": false,
       "source_ids": [
-        "nm-nmsa-26-2c"
+        "nm-nmac-16-8-1"
       ]
     },
     "direct_to_consumer_from_farm": {
@@ -1265,47 +2538,225 @@
     "legislature_url": "https://www.nmlegis.gov/",
     "committees": [
       {
-        "name": "Economic and Rural Development and Policy Committee (interim; received the Cannabis Control Division update on Oct. 20, 2026)",
+        "name": "House Commerce and Economic Development, House Judiciary and Senate Judiciary (heard or received the 2025 cannabis licensing bill, HB 112)",
+        "url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legtype=B&legno=112&year=25"
+      },
+      {
+        "name": "Senate Tax, Business and Transportation, and Senate Finance (assigned the 2025 cannabis tax bill, SB 89)",
+        "url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=89&year=25"
+      },
+      {
+        "name": "Economic and Rural Development and Policy Committee (interim; heard the Cannabis Control Division update on October 20, 2026)",
         "url": "https://www.nmlegis.gov/(X(1)S(clyqhsozl0q5zkwszqpk2wfz))/handouts/ERDPC%20102026%20Item%205%20Regulation%20and%20Licensing%20Department%20-%20Cannabis%20Update.pdf"
       }
     ],
     "source_ids": [
       "nm-leg-find",
+      "nm-hb112-2025",
+      "nm-sb89-2025",
       "nm-erdpc-2026-10"
     ]
   },
   "sources": [
     {
-      "id": "nm-rld-cannabis",
-      "kind": "regulator",
-      "publisher": "New Mexico Regulation and Licensing Department",
-      "title": "Cannabis in New Mexico",
-      "url": "https://www.rld.nm.gov/cannabis/cannabis-in-new-mexico/",
-      "retrieved_on": "2026-11-15"
+      "id": "nm-nmac-16-8-1",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.1 NMAC, General Provisions (amended August 31, 2026)",
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/60350860-9a54-4394-91de-8b7344a9cdb7/16.008.0001.html",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nm-nmac-16-8-2",
       "kind": "statute",
       "publisher": "New Mexico State Records Center and Archives",
-      "title": "16.8.2 NMAC, Licensing and Operational Requirements for Cannabis Establishments",
-      "url": "https://www.srca.nm.gov/parts/title16/16.008.0002.html",
-      "retrieved_on": "2026-12-21"
+      "title": "16.8.2 NMAC, Licensing and Operational Requirements for Cannabis Establishments (current official text, linked from the division's rules page; read through 16.8.2.33(B)(3))",
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/c3bd9d93-f1da-48e0-8b39-d3c428b9a248/16.008.0002.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-nmac-16-8-3",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.3 NMAC, Packaging, Labeling, Advertising, Marketing and Commercial Display (current official text)",
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/2491e63f-f466-4a39-b505-b54c8829e0b8/16.008.0003.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-nmac-16-8-6",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.6 NMAC, Health and Safety, Food and Product Safety, Environmental Impacts and Natural Resources",
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/70403292-1037-4e47-83a4-8ccc24ccd164/16.008.0006.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-nmac-16-8-7",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.7 NMAC, Quality Control, Inspection and Testing of Cannabis Products (with the August 31, 2026 amendment)",
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/18e60bdc-04c2-4bc4-89d4-8c59de9e8542/16.008.0007.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-reg-2026-16-8-7",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.7.15 NMAC amendment, New Mexico Register, Vol. XXXVII, Issue 16 (August 25, 2026), effective August 31, 2026",
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/3319696e-7f19-403a-9f74-9d225ce42ec7/16.8.7amend.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-nmac-16-8-8",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.8 NMAC, Cannabis Plant Limits and Process to Address Shortage of Cannabis Supply",
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/ae0db624-96a0-458f-87d6-5f9cc33b7db0/16.008.0008.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-nmac-16-8-10",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.10 NMAC, Cannabis Servers Licensing and Training Program",
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/fbc63a1f-8d6d-4edd-b7eb-71aa7fe6a05f/16.008.0010.html",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nm-nmac-16-8-11",
       "kind": "statute",
       "publisher": "New Mexico State Records Center and Archives",
       "title": "16.8.11 NMAC, Fees",
-      "url": "https://www.srca.nm.gov/parts/title16/16.008.0011.html",
-      "retrieved_on": "2026-12-18"
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/59814a08-cad1-4a4c-ba95-e6c274186121/16.008.0011.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-nmac-16-8-12",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.12 NMAC, License Denial, Suspension or Revocation (penalty schedule)",
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/1cea2a67-42a3-45ba-8171-023cf494bdd7/16.008.0012.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-rld-16-8-2-pdf",
+      "kind": "statute",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "16.8.2 NMAC, full-part PDF posted by the department (August 2023). Used for 16.8.2.33(B)(3) to (D), 16.8.2.34 and 16.8.2.35, which later amendments did not touch",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2023/08/LICENSING_AND_OPERATIONAL_REQUIREMENTS_FOR_CANNABIS_ESTABLISHMENTS_16.008.0002.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-reg-2021-12",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.2 NMAC amendment, New Mexico Register, Vol. XXXII, Issue 24 (December 28, 2021): retail and courier rules, 16.8.2.39 to 16.8.2.41",
+      "url": "https://srca.nm.gov/nmac/nmregister/xxxii/16.8.2amend_xxxii24.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-reg-2022-01",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.2 NMAC amendment, New Mexico Register, Vol. XXXIII, Issue 1 (January 11, 2022): testing laboratory rules, 16.8.2.43 to 16.8.2.48",
+      "url": "https://srca.nm.gov/nmac/nmregister/xxxiii/16.8.2%20amend_xxxiii01.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-reg-2022-06",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "16.8.2 NMAC amendment, New Mexico Register, Vol. XXXIII, Issue 11 (June 7, 2022): consumption area rules, 16.8.2.49 to 16.8.2.55",
+      "url": "https://www.srca.nm.gov/nmac/nmregister/xxxiii/16.8.2amend_xxxiii11.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-cornell-2-40",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "16.8.2.40 NMAC, Minimum Standards for Retail of Cannabis Products",
+      "url": "https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-16.8.2.40",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-cornell-2-41",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "16.8.2.41 NMAC, Cannabis Courier Licensure; General Provisions",
+      "url": "https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-16.8.2.41",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-justia-2-37",
+      "kind": "compilation",
+      "publisher": "Justia",
+      "title": "16.8.2.37 NMAC, Amended Cannabis Retailer License (Justia copy, current through September 24, 2024)",
+      "url": "https://regulations.justia.com/states/new-mexico/title-16/chapter-8/part-2/section-16-8-2-37",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-justia-2-39",
+      "kind": "compilation",
+      "publisher": "Justia",
+      "title": "16.8.2.39 NMAC, Cannabis Retailer Policies and Procedures (Justia copy, current through September 24, 2024)",
+      "url": "https://regulations.justia.com/states/new-mexico/title-16/chapter-8/part-2/section-16-8-2-39",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-justia-2-42",
+      "kind": "compilation",
+      "publisher": "Justia",
+      "title": "16.8.2.42 NMAC, Application Requirements for Cannabis Courier License (Justia copy, current through September 24, 2024)",
+      "url": "https://regulations.justia.com/states/new-mexico/title-16/chapter-8/part-2/section-16-8-2-42",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-justia-2-48",
+      "kind": "compilation",
+      "publisher": "Justia",
+      "title": "16.8.2.48 NMAC, Minimum Standards for the Testing of Cannabis Products (Justia copy, current through September 24, 2024)",
+      "url": "https://regulations.justia.com/states/new-mexico/title-16/chapter-8/part-2/section-16-8-2-48",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-justia-2-61",
+      "kind": "compilation",
+      "publisher": "Justia",
+      "title": "16.8.2.61 NMAC, Cannabis Research Laboratory Policies and Procedures (Justia copy, current through September 24, 2024)",
+      "url": "https://regulations.justia.com/states/new-mexico/title-16/chapter-8/part-2/section-16-8-2-61",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nm-nmsa-26-2c",
       "kind": "statute",
       "publisher": "New Mexico Regulation and Licensing Department",
-      "title": "NMSA 1978, Chapter 26, Article 2C, Cannabis Regulation Act (copy posted by the department, August 2023)",
+      "title": "Cannabis Regulation Act, NMSA 1978, Chapter 26, Article 2C (copy posted by the department, August 2023)",
       "url": "https://www.rld.nm.gov/wp-content/uploads/2023/08/ARTICLE-2C-Cannabis-Regulation-_-Chapter-26-Drugs-and-Cosmetics.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-hb10-2025",
+      "kind": "statute",
+      "publisher": "New Mexico Legislature",
+      "title": "House Bill 10 (2025 Regular Session), final version: enforcement, embargo, recall and seizure, effective July 1, 2025",
+      "url": "https://nmlegis.gov/Sessions/25%20Regular/final/HB0010.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-rld-cannabis",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department",
+      "title": "Cannabis Control Division home page",
+      "url": "https://www.rld.nm.gov/cannabis/",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "nm-rld-rules",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Laws, Rules and Regulations (links to the current text of each part)",
+      "url": "https://www.rld.nm.gov/cannabis/laws-rules-regulations/",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nm-rld-nms2s",
@@ -1313,7 +2764,143 @@
       "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
       "title": "Track-and-Trace Transition (NMS2S)",
       "url": "https://www.rld.nm.gov/cannabis/nms2s/",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "nm-ccd-faq",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "CCD Compliance FAQs",
+      "url": "https://www.rld.nm.gov/cannabis/compliance/ccd-compliance-faqs/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-qr-2026",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "QR Code Requirements (labeling summary, posted July 2026)",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2026/07/QR-Code-Requirements_.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-25-09",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Industry Bulletin 25-09, Summertime Events and Compliance Reminders (July 16, 2025)",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2025/07/25-09-Summertime-Events-and-Compliance-Reminders.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-25-14",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Industry Bulletin 25-14, Closing a Licensed Cannabis Establishment (September 29, 2025)",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2025/09/25-14-Closing-Cannabis-Establishment.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-25-15",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Industry Bulletin 25-15, Medical patients 18 and older at retail (October 6, 2025)",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2025/10/25-15.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-25-16",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Industry Bulletin 25-16, Registered pesticides (October 20, 2025)",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2025/10/25-16.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-25-17",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Industry Bulletin 25-17, Current license number (October 21, 2025)",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2025/10/25-17-Current-license-number.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-26-04",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Industry Bulletin 26-04, Annual license renewal and water verification (May 28, 2026)",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2026/05/26-04-Annual-License-Renewal-Reminders-Water-Verif.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-26-05",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Industry Bulletin 26-05, Notice on behalf of NMED: hemp warehouse permits (May 29, 2026)",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2026/05/26-05-Notice-on-behalf-of-NMED.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-26-07",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Industry Bulletin 26-07, Updates on federal rescheduling of cannabis (June 16, 2026)",
+      "url": "https://www.rld.nm.gov/wp-content/uploads/2026/06/26-07-Updates-on-Federal-Rescheduling-of-Cannabis.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-ccd-nprm-2025",
+      "kind": "regulator",
+      "publisher": "New Mexico Regulation and Licensing Department, Cannabis Control Division",
+      "title": "Notice of Rule Hearing and Proposed Rulemaking, September 3, 2025 (would have dropped the biennial audit)",
+      "url": "https://www.rld.nm.gov/2025/07/29/ccd-notice-of-proposed-rulemaking-september-3-2025/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-nmed-edibles",
+      "kind": "regulator",
+      "publisher": "New Mexico Environment Department",
+      "title": "Cannabis Edibles Program",
+      "url": "https://www.env.nm.gov/cannabis-hemp/cannabis-edibles/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-nmed-final-rule",
+      "kind": "regulator",
+      "publisher": "New Mexico Environment Department",
+      "title": "Cannabis Final Rule: 7.6.2 NMAC amendments, effective October 1, 2026",
+      "url": "https://www.env.nm.gov/cannabis-hemp/cannabis-final-rule/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-nmed-edible-faq",
+      "kind": "regulator",
+      "publisher": "New Mexico Environment Department",
+      "title": "Cannabis Edible Frequently Asked Questions",
+      "url": "https://www.env.nm.gov/cannabis-hemp/cannabis-edible-frequently-asked-questions/",
+      "retrieved_on": "2026-11-16"
+    },
+    {
+      "id": "nm-nmac-7-34-3",
+      "kind": "statute",
+      "publisher": "New Mexico State Records Center and Archives",
+      "title": "7.34.3 NMAC, medical cannabis registry rules: adequate supply, reciprocal participants, confidentiality",
+      "url": "https://www.srca.nm.gov/parts/title07/07.034.0003.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-doh-units",
+      "kind": "regulator",
+      "publisher": "New Mexico Department of Health",
+      "title": "Your Guide to Medical Cannabis Unit Limits",
+      "url": "https://www.nmhealth.org/publication/view/guide/9384/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-trd-excise",
+      "kind": "government",
+      "publisher": "New Mexico Taxation and Revenue Department",
+      "title": "Cannabis Excise Tax",
+      "url": "https://www.tax.newmexico.gov/businesses/cannabis-excise-tax/",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nm-trd-fyi260",
@@ -1324,20 +2911,12 @@
       "retrieved_on": "2026-12-18"
     },
     {
-      "id": "nm-trd-2025-changes",
-      "kind": "government",
-      "publisher": "New Mexico Taxation and Revenue Department",
-      "title": "New tax and fee changes beginning July 1 (June 4, 2025)",
-      "url": "https://www.tax.newmexico.gov/wp-content/uploads/2025/06/2025.06.04_New-tax-and-fee-changes-beginning-July-1.pdf",
-      "retrieved_on": "2026-12-18"
-    },
-    {
       "id": "nm-erdpc-2026-10",
       "kind": "government",
-      "publisher": "New Mexico Regulation and Licensing Department (handout to the Legislature's Economic and Rural Development and Policy Committee)",
+      "publisher": "New Mexico Regulation and Licensing Department (handout to the Economic and Rural Development and Policy Committee)",
       "title": "Cannabis Update, October 20, 2026",
       "url": "https://www.nmlegis.gov/(X(1)S(clyqhsozl0q5zkwszqpk2wfz))/handouts/ERDPC%20102026%20Item%205%20Regulation%20and%20Licensing%20Department%20-%20Cannabis%20Update.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nm-leg-find",
@@ -1348,28 +2927,76 @@
       "retrieved_on": "2026-12-18"
     },
     {
-      "id": "nm-nmac-16-8-3",
+      "id": "nm-hb112-2025",
+      "kind": "government",
+      "publisher": "New Mexico Legislature",
+      "title": "HB 112 (2025), Cannabis Licensure Changes, bill history",
+      "url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legtype=B&legno=112&year=25",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-sb89-2025",
+      "kind": "government",
+      "publisher": "New Mexico Legislature",
+      "title": "SB 89 (2025), Remove Cannabis Tax Incremental Increases, bill history",
+      "url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=89&year=25",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nm-sb89-fir",
+      "kind": "government",
+      "publisher": "New Mexico Legislative Finance Committee",
+      "title": "SB 89 (2025), Fiscal Impact Report",
+      "url": "https://www.nmlegis.gov/Sessions/25%20Regular/firs/SB0089.PDF",
+      "retrieved_on": "2026-11-21"
+    },
+    {
+      "id": "us-fincen-2026",
+      "kind": "government",
+      "publisher": "Financial Crimes Enforcement Network",
+      "title": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+      "url": "https://www.fincen.gov/sites/default/files/100/FinCEN-Guidance-FIN-2026-G001.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "x-mi-tax",
       "kind": "statute",
-      "publisher": "New Mexico State Records Center and Archives",
-      "title": "16.8.3 NMAC, Packaging, Labeling, Advertising, Marketing and Commercial Display (incl. 16.8.3.8 Advertising and Marketing)",
-      "url": "https://www.srca.nm.gov/parts/title16/16.008.0003.html",
+      "publisher": "Michigan Legislature",
+      "title": "MCL 333.27963, excise tax (MRTMA section 13)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-333-27963",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "x-mi-class-a",
+      "kind": "statute",
+      "publisher": "Michigan Legislature, Joint Committee on Administrative Rules",
+      "title": "Marihuana Licensees, R 420.101 to R 420.112a, final rule, rule set 2020-120 LR",
+      "url": "http://legislature.mi.gov/publications/jcar/JCAR%20Files/Rule%20Documents%20by%20Department%20and%20Rule%20Number/Department%20of%20Licensing%20and%20Regulatory%20Affairs/2020-120%20LR/FinalRule_StrikeBold_Version.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "x-mo-const",
+      "kind": "statute",
+      "publisher": "Missouri Revisor of Statutes",
+      "title": "Missouri Constitution, Article XIV, Section 2 (marijuana legalization, regulation and taxation)",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=XIV+++2&constit=y",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "x-oh-3796",
+      "kind": "statute",
+      "publisher": "Ohio Legislative Service Commission",
+      "title": "Ohio Revised Code chapter 3796, medical and adult-use marijuana (as amended by S.B. 56, effective March 20, 2026)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/chapter-3796",
       "retrieved_on": "2026-12-21"
     },
     {
-      "id": "nm-srca-16-8-2",
+      "id": "x-hi-audit",
       "kind": "statute",
-      "publisher": "New Mexico State Records and Archives Center (official NMAC)",
-      "title": "16.8.2 NMAC, Licensing and Operational Requirements for Cannabis Establishments (full part)",
-      "url": "https://srca.nm.gov/parts/title16/16.008.0002.html",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "nm-srca-16-8-3",
-      "kind": "statute",
-      "publisher": "New Mexico State Records and Archives Center (official NMAC)",
-      "title": "16.8.3 NMAC, Cannabis Packaging, Labeling, Advertising, Marketing and Commercial Display (full part)",
-      "url": "https://srca.nm.gov/parts/title16/16.008.0003.html",
-      "retrieved_on": "2026-12-21"
+      "publisher": "Hawaii Department of Health",
+      "title": "HAR chapter 11-850, Medical Cannabis Dispensaries, Ramseyer format, effective Nov. 17, 2025 (read through § 11-850-77(c))",
+      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf",
+      "retrieved_on": "2026-12-22"
     }
   ],
   "attempts": [
@@ -1379,50 +3006,49 @@
       "result": "Not read: research tool request limit reached"
     },
     {
-      "url": "https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-16.8.2.10",
-      "on": "2026-12-21",
-      "result": "rate limited (fetch service cap)"
+      "url": "https://www.srca.nm.gov/parts/title16/16.008.0002.pdf",
+      "on": "2026-12-25",
+      "result": "Failed at the site (client error). The web version of the same part was read instead."
     },
     {
-      "url": "https://www.srca.nm.gov/parts/title16/16.008.0002.html",
-      "on": "2026-12-21",
-      "result": "direct HTTPS from this sandbox refused by network policy (proxy 403); page read through the web-fetch tool instead, which reported a stored copy with no retrieval timestamp"
-    },
-    {
-      "url": "https://www.srca.nm.gov/parts/title16/16.008.0002.html",
-      "on": "2026-12-21",
-      "result": "Read in two passes (0-100,000 and 100,000-120,000 characters); page text reported as 120,000 characters, so any text past that point was not read."
-    },
-    {
-      "url": "https://www.srca.nm.gov/parts/title16/16.008.0002.html",
-      "on": "2026-12-21",
-      "result": "Read; WebFetch served a stored copy (retrieval date not shown) and read characters 0-100000 of 120000. 16.8.2.8, 9, 10(F)(3), 15, 22 heading, 23 and 27(E) were in the read part. Freshness of the stored copy against today's official text is not confirmed."
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/c3bd9d93-f1da-48e0-8b39-d3c428b9a248/16.008.0002.html",
+      "on": "2026-12-25",
+      "result": "Read through 16.8.2.33(B)(3). The fetch tool stops at 120,000 characters, so later sections were read in the New Mexico Register, the department PDF, Justia and Cornell."
     }
   ],
   "gaps": [
-    "Current cannabis excise tax step for July 2026 to June 2027 not confirmed from a primary source; TRD says 13% from July 1, 2025, rising every year to 18% in July 2030.",
-    "Mature plant limits by license level (16.8.8 NMAC) not reviewed.",
-    "Packaging and labeling rules (16.8.7 NMAC or successor) and the division's advertising rules not reviewed; advertising Q&A is from the statute.",
-    "Inventory count frequency not found in the 16.8.2 NMAC text reviewed; retail sections of 16.8.2 beyond 16.8.2.34 not read.",
-    "Copy of the Cannabis Regulation Act used is the department's August 2023 posting; later amendments not checked.",
-    "Standing committees that hear cannabis bills during session not confirmed.",
-    "Integrated microbusiness and vertically integrated license counts in the October 2026 handout were not clearly laid out.",
-    "No anything-of-value, inducement, rebate or tied-house rule between licensees found in 16.8.2 NMAC, 16.8.3 NMAC or NMSA 26-2C (first 100,000 characters) as read; only the retail free-product ban.",
-    "No inventory count or reconciliation frequency found for producers or manufacturers; the monthly reconciliation rule read is the retail rule 16.8.2.40(K).",
-    "No rule found setting how fast sales or harvests must be entered in NMS2S; the NMS2S page gives only the 2026 migration dates.",
-    "The srca.nm.gov copy of 16.8.2 NMAC was truncated at 16.8.2.34; retail sections (16.8.2.35 onward) were read on Justia (current through Sept. 24, 2024) and Cornell LII, which may lag the official text.",
-    "16.8.3 NMAC has no rule on giveaways, coupons, discounts, events or ad record retention as read.",
-    "Medical purchase limits are set by Department of Health medical cannabis rules (16.8.2.40(H)(2)); not read",
-    "No rule requires logging ID checks or written refusal criteria",
-    "Tamper-evident packaging is not addressed in 16.8.3",
-    "No general business-record retention period was found in 16.8.2 NMAC as read; retention key left out. Sales records must be kept (16.8.2.20(F)) but no period is stated.",
-    "No deadline was found for reporting diversion, adverse events, failed tests or manager changes.",
-    "Manufacturer training-record retention reads two years in the later part of the page (16.8.2.33(D)) versus five years for producers (16.8.2.26(B)); both as read, not reconciled."
+    "The official online copy of 16.8.2 NMAC could be read only through 16.8.2.33(B)(3). Retail, courier, lab and consumption area rules were read in the New Mexico Register filings that adopted them and in Justia (current through September 24, 2024) and Cornell copies. Register indexes for 2026, issues 1 to 18, list no later change to Part 2.",
+    "2025 Register indexes and 2026 issues 19 to 24 were not read one by one. The division's rules page, last changed December 14, 2026, links the texts used here.",
+    "The Cannabis Regulation Act was read in the department's August 2023 copy, plus House Bill 10 of 2025. Sections after 26-2C-38 were not read.",
+    "No single record period for every business record is stated in the rules read. Sales records at growers and manufacturers have no stated period.",
+    "No reporting deadline was found for a customer illness or adverse reaction, or for evidence of diversion other than theft.",
+    "The rules read have no rule on discounts, coupons, loyalty programs or gifts between licensees. Only free cannabis at retail is banned.",
+    "After the August 31, 2026 amendment, the test table no longer lists a homogeneity test, but the remediation rule still mentions one.",
+    "Yearly renewal fees for the Environment Department food permit, and Albuquerque and Bernalillo County permit fees, were not found.",
+    "The full list of topical and edible cleaning rules sits in the 2017 FDA Food Code and 21 C.F.R. part 117, which the state adopts by reference. They were not read here.",
+    "Research laboratory rules were read only in part, and no research laboratory was licensed as of October 1, 2026.",
+    "The division's inspection checklists are sent by email on request (CCD.Compliance@rld.nm.gov) and were not read.",
+    "Excise tax exclusion from the gross receipts base comes from a July 2023 state publication; a newer edition was not read.",
+    "Bills filed for the 2027 session were not found."
   ],
   "operating_rules": {
+    "retention": {
+      "value": "No single period for every record. Two years for waste records (after disposal), lab results, and training records at manufacturers, retailers and labs. Five years for training records at growers and consumption areas. At least 12 months for retail sales and delivery records, alarm service records and incident video. 90 days for access logs",
+      "short": "2 years (grower and consumption area training records: 5 years)",
+      "citation": "16.8.2.10(C), (J), 16.8.2.15(D), 16.8.2.26(B), 16.8.2.33(D), 16.8.2.39(D), 16.8.2.40(L)(4), 16.8.2.41(H), 16.8.2.47(C), (D), 16.8.2.48(K), 16.8.2.53(D); 16.8.7.15(L) NMAC",
+      "source_ids": [
+        "nm-nmac-16-8-2",
+        "nm-rld-16-8-2-pdf",
+        "nm-reg-2021-12",
+        "nm-reg-2022-01",
+        "nm-reg-2022-06",
+        "nm-nmac-16-8-7"
+      ]
+    },
     "camera_days": {
-      "value": "30 days (12 months for recordings of theft or security incidents)",
-      "citation": "16.8.2.10(F)(3) NMAC",
+      "value": "30 days (12 months for recordings of theft or security incidents). Video of waste destruction: 120 days",
+      "short": "30 days",
+      "citation": "16.8.2.10(F)(3), 16.8.2.15(D) NMAC",
       "source_ids": [
         "nm-nmac-16-8-2"
       ]
@@ -1431,9 +3057,11 @@
       {
         "policies": [
           "security",
-          "inventory"
+          "inventory",
+          "diversion-prevention",
+          "emergency"
         ],
-        "text": "Give the Division written notice of any theft, attempted theft, break-in or security incident no later than 24 hours after you first become aware of it.",
+        "text": "Send the division written notice of any theft, attempted theft, robbery, assault, break-in or security breach no later than 24 hours after you first know of it.",
         "citation": "16.8.2.8(M) NMAC",
         "source_ids": [
           "nm-nmac-16-8-2"
@@ -1443,8 +3071,8 @@
         "policies": [
           "security"
         ],
-        "text": "Report a video surveillance system failure to the Division immediately. If the alarm system fails for more than eight hours, notify the Division within 48 hours of discovering the failure.",
-        "citation": "16.8.2.10(B), (G) NMAC",
+        "text": "Keep video at least 30 days. Keep recordings of a theft or security incident 12 months. Give the division copies within 48 hours of a request.",
+        "citation": "16.8.2.10(F)(3), (5) NMAC",
         "source_ids": [
           "nm-nmac-16-8-2"
         ]
@@ -1453,18 +3081,114 @@
         "policies": [
           "security"
         ],
-        "text": "Keep alarm maintenance, inspection and upgrade records for at least 12 months, and limited-access area logs for at least 90 days (12 months if a theft or security incident occurs).",
-        "citation": "16.8.2.10(C), (J)(3) NMAC",
+        "text": "Report a camera system failure to the division immediately, and stop operations as soon as it is safe until it works again.",
+        "citation": "16.8.2.10(G) NMAC",
         "source_ids": [
           "nm-nmac-16-8-2"
         ]
       },
       {
         "policies": [
-          "recall"
+          "security"
         ],
-        "text": "Notify the Division of any recall within 24 hours of starting the recall.",
-        "citation": "16.8.2.11(D) NMAC",
+        "text": "Alarm failure expected to last more than eight hours: tell the division within 48 hours of finding it and put other security in place.",
+        "citation": "16.8.2.10(B) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "The alarm must alert staff, and police if needed, within 5 minutes. Inspect it every month. Keep service records at least 12 months.",
+        "citation": "16.8.2.10(A) to (C) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "security"
+        ],
+        "text": "Log everyone who is not an employee in limited-access areas, every day. Keep logs 90 days, or 12 months after an incident. Produce them within 48 hours of a request.",
+        "citation": "16.8.2.10(J)(2), (3) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "inventory"
+        ],
+        "text": "Reconcile all product on site and in transit in the state system every day by 11:59 p.m.",
+        "citation": "16.8.7.10 NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-7"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Replace the sending licensee's tags on immature plants with your own within three calendar days.",
+        "citation": "16.8.7.8 NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-7"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "If you lose access to the system, tell the division immediately, keep full records, and make no transfers until access is back and all entries are made.",
+        "citation": "16.8.7.11 NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-7"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Retailers: match physical inventory to records at least once every calendar month and keep the results.",
+        "citation": "16.8.2.40(K) NMAC",
+        "source_ids": [
+          "nm-reg-2021-12",
+          "nm-cornell-2-40"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "sales-id",
+          "record-retention"
+        ],
+        "text": "Retailers: keep sales records and other retail records at least 12 months.",
+        "citation": "16.8.2.40(L)(4) NMAC",
+        "source_ids": [
+          "nm-reg-2021-12",
+          "nm-cornell-2-40"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Hold waste at least 72 hours before destroying it. Mix it to at least 50% non-cannabis by volume.",
+        "citation": "16.8.2.15(A), (C) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Tell the division of each wastage within five business days.",
+        "citation": "16.8.2.15(E) NMAC",
         "source_ids": [
           "nm-nmac-16-8-2"
         ]
@@ -1474,18 +3198,104 @@
           "waste",
           "record-retention"
         ],
-        "text": "Keep the electronic waste record for at least two years after disposal, and video of waste destruction for at least 120 days. Report wastage to the Division within five business days.",
-        "citation": "16.8.2.15(D), (E) NMAC",
+        "text": "Keep waste records at least two years after disposal, and video of the destruction at least 120 days.",
+        "citation": "16.8.2.15(D) NMAC",
         "source_ids": [
           "nm-nmac-16-8-2"
         ]
       },
       {
         "policies": [
-          "all"
+          "recall"
         ],
-        "text": "Keep a copy of all current and prior operating policies and procedures at each licensed premises. Changes to standard operating procedures do not need Division notice, but changes to controlling persons and other amended-license items need Division approval before you make them.",
-        "citation": "16.8.2.23(A)(5), (B) NMAC",
+        "text": "Tell the division within 24 hours of starting a recall.",
+        "citation": "16.8.2.11(D) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "To fight a state embargo, seizure or recall, ask for a hearing within 10 calendar days of the day it was carried out.",
+        "citation": "HB 10 (2025), § 3(I)",
+        "source_ids": [
+          "nm-hb10-2025"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Finish any fix of a failed batch within 120 days of the failed test. The batch must then pass every test it failed.",
+        "citation": "16.8.7.15(N) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-7"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "Destroy a batch that fails and can't be fixed, or fails again after the fix, and tell the division within 24 hours.",
+        "citation": "16.8.7.15(O) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-7"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "A passing certificate lets the next licensee skip a retest only if it was issued in the previous 90 days.",
+        "citation": "16.8.7.15(E) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-7"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Keep lab results at least two years.",
+        "citation": "16.8.7.15(L); 16.8.2.47(D)(1), 16.8.2.48(K)(1) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-7",
+          "nm-reg-2022-01"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: keep leftover samples at least 30 days if a prohibited pesticide was found, and at least 15 days otherwise.",
+        "citation": "16.8.2.48(F)(1) NMAC",
+        "source_ids": [
+          "nm-reg-2022-01",
+          "nm-justia-2-48"
+        ]
+      },
+      {
+        "policies": [
+          "water-environment",
+          "pesticide-ipm"
+        ],
+        "text": "Growers who plant in the ground: test the soil for four heavy metals at least once a year. Growers on non-municipal water: test it every quarter.",
+        "citation": "16.8.7.17(B), (C) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-7"
+        ]
+      },
+      {
+        "policies": [
+          "water-environment",
+          "ownership-reporting"
+        ],
+        "text": "Growers and manufacturers: get division approval before a change in the water source or a 10% rise in water use.",
+        "citation": "16.8.2.23(A)(2), (D)(3), 16.8.2.31(A)(3), (D)(3) NMAC",
         "source_ids": [
           "nm-nmac-16-8-2"
         ]
@@ -1494,41 +3304,193 @@
         "policies": [
           "employee-training"
         ],
-        "text": "Producers must keep standard policies and procedures on the licensed premises and a training record for each employee (topics, presenters, date, time, place, employee signatures). Keep training records five years for current employees and at least six months after an employee leaves.",
-        "citation": "16.8.2.26(A), (B) NMAC",
+        "text": "Manufacturers, retailers, consumption areas and labs: train everyone within 30 days of the start of employment, and again every year.",
+        "citation": "16.8.2.33(B), (C), 16.8.2.39(B), (C), 16.8.2.47(B), (C), 16.8.2.53(B), (C) NMAC",
         "source_ids": [
-          "nm-nmac-16-8-2"
+          "nm-nmac-16-8-2",
+          "nm-rld-16-8-2-pdf",
+          "nm-justia-2-39",
+          "nm-reg-2021-12",
+          "nm-reg-2022-01",
+          "nm-reg-2022-06"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "record-retention"
+        ],
+        "text": "Growers and consumption areas: keep training records five years for current staff. Manufacturers, retailers and labs: two years. Everyone: at least six months after a worker leaves.",
+        "citation": "16.8.2.26(B), 16.8.2.33(D), 16.8.2.39(D), 16.8.2.47(C)(3), 16.8.2.53(D) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2",
+          "nm-rld-16-8-2-pdf",
+          "nm-reg-2021-12",
+          "nm-reg-2022-01",
+          "nm-reg-2022-06"
         ]
       },
       {
         "policies": [
           "employee-training"
         ],
-        "text": "Manufacturers must train personnel within 30 days of the start of employment, give all personnel annual refresher training, and keep employee-signed statements that they received and understood the policies and procedures.",
-        "citation": "16.8.2.33(A), (B)(1), (C)(1) NMAC",
+        "text": "Consumption areas: each server gets a permit within 30 days of employment and trains again every three years.",
+        "citation": "16.8.10.8(A) NMAC; NMSA 1978, § 26-2C-11",
+        "source_ids": [
+          "nm-nmac-16-8-10",
+          "nm-nmsa-26-2c"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "track-trace"
+        ],
+        "text": "Send the manifest to the division and the receiver before the trip starts. Never change it after the vehicle leaves.",
+        "citation": "16.8.2.13(C), (G) NMAC",
         "source_ids": [
           "nm-nmac-16-8-2"
         ]
       },
       {
         "policies": [
-          "all"
+          "delivery"
         ],
-        "text": "Tell the Division in writing within 10 days of any change to your mailing or email address, within seven days of any change in disqualifying facts, and at least 30 days before closing; post public notice of the closure at every premises open to the public at least 14 days before.",
-        "citation": "16.8.2.8(S), (V); 16.8.2.9(E) NMAC",
+        "text": "Couriers: hold an order no more than 24 hours. Return undelivered product to the store in that time.",
+        "citation": "16.8.2.41(D)(7) NMAC",
+        "source_ids": [
+          "nm-reg-2021-12",
+          "nm-cornell-2-41"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Couriers: no more than $10,000 in retail value in a vehicle at one time. Keep delivery records at least 12 months.",
+        "citation": "16.8.2.41(F), (H) NMAC",
+        "source_ids": [
+          "nm-reg-2021-12",
+          "nm-cornell-2-41"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Per adult sale: 2 oz cannabis, 16 g extract, 800 mg edible cannabis and 6 immature plants. Medical patients: 425 units in any three-month period.",
+        "citation": "16.8.2.40(H)(1); 7.34.3.9 NMAC",
+        "source_ids": [
+          "nm-reg-2021-12",
+          "nm-cornell-2-40",
+          "nm-nmac-7-34-3"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Edibles: 10 mg THC per serving and 100 mg per container for adult use, and 50 mg per serving for medical use. Label potency within 15% of the lab result.",
+        "citation": "16.8.3.12(A)(6), (7); 16.8.3.9(H) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-3"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Ads run only where at least 70% of the audience is expected to be 21 or older. Give the audience data to the division immediately on request.",
+        "citation": "16.8.3.8(A)(2) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-3"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report facts that could disqualify an owner in writing within seven days. Report a new mailing or email address in writing within 10 days.",
+        "citation": "16.8.2.9(E), 16.8.2.8(S) NMAC",
         "source_ids": [
           "nm-nmac-16-8-2"
         ]
       },
       {
         "policies": [
-          "security",
-          "transport"
+          "ownership-reporting"
         ],
-        "text": "The licensee is held responsible for any violation of the security system rules, and the transporting licensee is responsible for any discrepancy between the manifest and the product.",
-        "citation": "16.8.2.10(H)(5); 16.8.2.13(F) NMAC",
+        "text": "Get approval before a new controlling person takes on duties. The division has 90 days to act on a complete amended application, and the fee is $75.",
+        "citation": "16.8.2.9(B), 16.8.2.23(C), 16.8.2.31(C), 16.8.2.37(C), 16.8.11.10(A) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2",
+          "nm-justia-2-37",
+          "nm-nmac-16-8-11"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Growers: if a federal or state authority makes you change the premises, tell the division within 24 hours.",
+        "citation": "16.8.2.25(E) NMAC",
         "source_ids": [
           "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Closing: tell the division at least 30 days before, and post a public notice at least 14 days before.",
+        "citation": "16.8.2.8(V) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2",
+          "nm-ccd-25-14"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "record-retention"
+        ],
+        "text": "Renew no earlier than 60 days and no later than 30 days before the license expires.",
+        "citation": "16.8.2.14(C) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2",
+          "nm-ccd-26-04"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "bank-aml"
+        ],
+        "text": "Send the division a biennial audit by an independent CPA. After two timely clean audits the division may allow three years in writing.",
+        "citation": "16.8.2.20(G) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-2"
+        ]
+      },
+      {
+        "policies": [
+          "sanitation"
+        ],
+        "text": "Makers of edibles and topicals: bring off-site records back within 24 hours of a request, and report covered employee illness immediately.",
+        "citation": "16.8.6.9(G)(1), 16.8.6.10(B)(2) NMAC",
+        "source_ids": [
+          "nm-nmac-16-8-6"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml",
+          "sales-id"
+        ],
+        "text": "File and pay the excise tax by the 25th of the month after the sale. The rate is 14% from July 1, 2026 to June 30, 2027.",
+        "citation": "New Mexico Taxation and Revenue Department, Cannabis Excise Tax",
+        "source_ids": [
+          "nm-trd-excise"
         ]
       }
     ]

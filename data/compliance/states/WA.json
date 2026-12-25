@@ -2,8 +2,8 @@
   "state": "WA",
   "name": "Washington",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Washington State Liquor and Cannabis Board (LCB) licenses cannabis producers, processors and retailers under chapter 69.50 RCW and chapter 314-55 WAC. Growers are licensed in three canopy tiers, but every tier pays the same $1,781 yearly fee, and the producer application window is closed except for social equity applicants. Retail buyers pay a 37% cannabis excise tax on top of regular sales tax, and every licensee reports to the state's CCRS system by uploading files each week.",
+  "as_of": "2026-12-25",
+  "summary": "The Washington State Liquor and Cannabis Board (LCB) licenses cannabis producers, processors, retailers and transporters under chapter 69.50 RCW and chapter 314-55 WAC. Growers are licensed in three canopy tiers, but every tier pays the same $1,781 yearly fee, up from $1,381 in 2026. The LCB is not taking general applications for new producer, processor or retail licenses. Retail buyers pay a 37% cannabis excise tax on top of regular sales tax, and licensees report to the state's CCRS system by uploading files each week that something changed.",
   "regulator": {
     "name": "Washington State Liquor and Cannabis Board (LCB)",
     "url": "https://lcb.wa.gov/",
@@ -18,12 +18,12 @@
       "id": "producer-tier-1",
       "name": "Cannabis producer, Tier 1",
       "category": "cultivation",
-      "plain": "Grow cannabis for wholesale sale to processors and other producers. Plant canopy under 4,000 square feet. An entity can hold interests in no more than three producer licenses. The application window is closed; the LCB may reopen it.",
+      "plain": "Grow cannabis for wholesale sale to processors and other producers. Plant canopy under 4,000 square feet. An entity can hold interests in no more than three producer licenses. The LCB is not taking new applications; it may reopen the window.",
       "annual_fee": "$1,781",
       "application_fee": "$250 plus fingerprint fees",
       "source_ids": [
         "wa-wac-314-55-075",
-        "wa-rcw-69-50-325"
+        "wa-lcb-liq1387"
       ]
     },
     {
@@ -35,7 +35,7 @@
       "application_fee": "$250 plus fingerprint fees",
       "source_ids": [
         "wa-wac-314-55-075",
-        "wa-rcw-69-50-325"
+        "wa-lcb-liq1387"
       ]
     },
     {
@@ -47,42 +47,93 @@
       "application_fee": "$250 plus fingerprint fees",
       "source_ids": [
         "wa-wac-314-55-075",
-        "wa-rcw-69-50-325"
+        "wa-lcb-liq1387"
       ]
     },
     {
       "id": "processor",
       "name": "Cannabis processor",
       "category": "manufacturing",
-      "plain": "Process, package and label concentrates, useable cannabis and infused products, and sell them wholesale to processors and retailers.",
+      "plain": "Process, dry, cure, package and label cannabis, concentrates and infused products, and sell them wholesale to processors and retailers. An owner group may hold no more than three. Making edibles also takes a cannabis-infused edible endorsement from the state Department of Agriculture (WSDA). The LCB is not taking new applications.",
       "annual_fee": "$1,781",
-      "application_fee": "$250",
+      "application_fee": "$250 plus fingerprint fees",
       "source_ids": [
-        "wa-rcw-69-50-325"
+        "wa-wac-314-55-077",
+        "wa-lcb-liq1387"
       ]
     },
     {
       "id": "retailer",
       "name": "Cannabis retailer",
       "category": "retail",
-      "plain": "Sell cannabis, concentrates, infused products and paraphernalia to adults 21 and older at a store. One person and everyone with a financial interest may hold no more than five retail licenses combined.",
+      "plain": "Sell cannabis, concentrates, infused products, paraphernalia and lockable storage boxes to adults 21 and older at a store. One owner group may hold no more than five retail licenses. A medical endorsement has no fee. The LCB is not taking new applications outside social equity.",
       "annual_fee": "$1,781",
-      "application_fee": "$250",
+      "application_fee": "$250 plus fingerprint fees",
       "source_ids": [
+        "wa-wac-314-55-079",
         "wa-rcw-69-50-325",
-        "wa-rcw-69-50-357"
+        "wa-lcb-liq1387"
       ]
     },
     {
       "id": "social-equity",
       "name": "Social equity license (retail, producer/processor, processor)",
       "category": "all",
-      "plain": "Licenses set aside for applicants who own at least 51% and meet two of four tests (for example, a past cannabis arrest or lower household income). The rule sends the top 52 scorers to retail, top 10 to producer plus processor, and top 100 to processor only.",
+      "plain": "Licenses set aside for applicants at least 51% owned by people who each meet two of four tests (for example, a cannabis arrest or conviction, or household income below the state median). The rule sends the top 52 scorers to retail, the top 10 to producer plus processor, and the top 100 to processor only. Registration windows stay open 30 days once the LCB announces them.",
       "annual_fee": "$1,781 (one-time reimbursement of one renewal fee available with a social equity plan)",
       "application_fee": "$250",
       "source_ids": [
         "wa-wac-314-55-570",
         "wa-rcw-69-50-325"
+      ]
+    },
+    {
+      "id": "transportation",
+      "name": "Cannabis transportation license",
+      "category": "distribution",
+      "plain": "Move cannabis between licensed businesses inside Washington. You need a common carrier permit from the Utilities and Transportation Commission (UTC) for the company and every vehicle, and $1,000,000 of liability insurance.",
+      "annual_fee": "$1,300",
+      "application_fee": "$250",
+      "source_ids": [
+        "wa-wac-314-55-310",
+        "wa-lcb-liq1387"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Cannabis research license",
+      "category": "all",
+      "plain": "Produce, process and possess cannabis for limited research. An outside reviewer checks the project and bills you for the review. Everyone doing the research must be 21 or older.",
+      "annual_fee": "$1,300",
+      "application_fee": "$250 plus the reviewer's fees",
+      "source_ids": [
+        "wa-wac-314-55-073",
+        "wa-lcb-liq1387"
+      ]
+    },
+    {
+      "id": "certified-lab",
+      "name": "Certified cannabis testing laboratory",
+      "category": "testing",
+      "plain": "Test cannabis for licensees. A lab needs WSDA accreditation first, then LCB certification, which lasts one year. Producers and processors may not own a financial interest in a lab.",
+      "annual_fee": "WSDA: $7,200 for an on-site audit or $2,100 for an off-site surveillance audit",
+      "application_fee": "WSDA: $3,200",
+      "source_ids": [
+        "wa-wac-314-55-0995",
+        "wa-wac-16-310"
+      ]
+    },
+    {
+      "id": "patient-cooperative",
+      "name": "Patient cooperative registration",
+      "category": "cultivation",
+      "plain": "Up to four patients or designated providers with recognition cards grow together at one member's home. It must be registered with the LCB, sit more than one mile from any cannabis store, and may not sell or give cannabis to anyone outside the group.",
+      "annual_fee": "No fee",
+      "application_fee": "No fee",
+      "source_ids": [
+        "wa-wac-314-55-410",
+        "wa-wac-314-55-415",
+        "wa-lcb-liq1387"
       ]
     }
   ],
@@ -93,52 +144,108 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "distribution"
       ],
-      "plain": "Washington has three main licenses: producer, processor and retailer. Each location needs its own license for each activity. Growers pick a canopy tier, but the yearly fee is the same for every tier.",
+      "plain": "Washington has three main licenses: producer, processor and retailer, plus a transportation license. Each location needs its own license for each activity. Growers have a canopy tier, but the yearly fee is the same for every tier.",
       "qa": [
         {
-          "q": "Can I get a new producer license right now?",
+          "q": "Can I get a new producer, processor or retail license right now?",
           "a": "no",
-          "detail": "The producer application window is closed. The LCB may reopen it. Social equity applicants have their own windows.",
-          "citation": "WAC 314-55-075; WAC 314-55-570",
+          "detail": "The LCB lists all three as not accepting new applications. Social equity applicants have their own windows. People also buy existing businesses, with LCB approval.",
+          "citation": "LIQ 1387; WAC 314-55-075(4), 077(2), 570",
           "source_ids": [
+            "wa-lcb-liq1387",
             "wa-wac-314-55-075",
+            "wa-wac-314-55-077",
             "wa-wac-314-55-570"
           ]
         },
         {
           "q": "Does a smaller grow pay a smaller license fee?",
           "a": "no",
-          "detail": "Every producer, processor and retailer pays a $250 application fee and a $1,781 yearly fee, whatever the canopy size.",
-          "citation": "RCW 69.50.325; WAC 314-55-075",
+          "detail": "Every producer, processor and retailer pays $1,781 a year, whatever the canopy size. A 2026 law raised it from $1,381, and it applies to renewals too.",
+          "citation": "RCW 69.50.325; WAC 314-55-075(3); EHB 2681 (Ch. 262, Laws of 2026)",
           "source_ids": [
-            "wa-rcw-69-50-325",
-            "wa-wac-314-55-075"
+            "wa-ehb2681-sl",
+            "wa-wac-314-55-075",
+            "wa-lcb-fee-notice"
           ]
         },
         {
           "q": "Can I hold more than three producer licenses?",
           "a": "no",
-          "detail": "An entity or its principals may hold an interest in no more than three producer licenses.",
-          "citation": "WAC 314-55-075",
+          "detail": "An owner group may hold an interest in no more than three producer licenses. The same cap of three applies to processor licenses.",
+          "citation": "WAC 314-55-075(5), 077(3)",
           "source_ids": [
-            "wa-wac-314-55-075"
+            "wa-wac-314-55-075",
+            "wa-wac-314-55-077"
+          ]
+        },
+        {
+          "q": "Can one owner group hold more than five stores?",
+          "a": "no",
+          "detail": "Five is the limit. Since January 1, 2026, management and other agreements that create a financial interest across more than five stores are barred too, even unpaid ones and ones signed earlier. LCB rules on disclosing these agreements were proposed on November 4, 2026 and not yet adopted as of December 21.",
+          "citation": "RCW 69.50.325(3)(b); ESSB 5403 (Ch. 250, Laws of 2025); WSR 26-22-116 (proposed)",
+          "source_ids": [
+            "wa-essb5403-sl",
+            "wa-lcb-5403-cr102",
+            "wa-lcb-current-rules"
+          ]
+        },
+        {
+          "q": "Can a grower or processor own part of a store?",
+          "a": "no",
+          "detail": "Producers and processors may not have a direct or indirect financial interest in a retailer.",
+          "citation": "RCW 69.50.328",
+          "source_ids": [
+            "wa-rcw-69-50-328"
+          ]
+        },
+        {
+          "q": "Do I need approval to change my floor plan or operating plan?",
+          "a": "yes",
+          "detail": "You file an operating plan with a to-scale floor or site plan on the LCB's template. Get LCB approval before you change either one. The alteration request has no fee.",
+          "citation": "WAC 314-55-020(1)(f); LIQ 1387",
+          "source_ids": [
+            "wa-wac-314-55-020",
+            "wa-lcb-liq1387"
+          ]
+        },
+        {
+          "q": "Do I need liability insurance?",
+          "a": "yes",
+          "detail": "At least $1,000,000 in commercial general or umbrella liability coverage, from an insurer rated A, Class VII or better, naming the state as an additional insured. Losing coverage can cost you the license.",
+          "citation": "WAC 314-55-082",
+          "source_ids": [
+            "wa-wac-314-55-082"
           ]
         },
         {
           "q": "Can the LCB shrink my canopy if I do not use it?",
           "a": "yes",
-          "detail": "If you use less than 50% of your licensed space for canopy by the end of the first year, the LCB may lower your tier. It may also cut all growers by the same percentage if statewide production goes over the maximum.",
-          "citation": "WAC 314-55-075",
+          "detail": "If you use less than 50% of your licensed canopy by the end of the first year, the LCB may lower your tier. It may also cut growers if statewide production goes over the maximum.",
+          "citation": "WAC 314-55-075(7)-(8)",
           "source_ids": [
             "wa-wac-314-55-075"
+          ]
+        },
+        {
+          "q": "Can I lose a retail license for not opening?",
+          "a": "yes",
+          "detail": "The statute allows 24 months from issue to be fully operational and open. The LCB's rule, which still says 12 months, defines that as open three days a week, five hours a day, for 12 weeks in a row, with sales reported and taxes paid.",
+          "citation": "RCW 69.50.325(3)(c); WAC 314-55-055(1)",
+          "source_ids": [
+            "wa-ehb2681-sl",
+            "wa-wac-314-55-055"
           ]
         }
       ],
       "source_ids": [
         "wa-wac-314-55-075",
-        "wa-rcw-69-50-325"
+        "wa-wac-314-55-077",
+        "wa-wac-314-55-079",
+        "wa-wac-314-55-310"
       ]
     },
     {
@@ -147,30 +254,48 @@
       "applies_to": [
         "all"
       ],
-      "plain": "A state license does not override a local ban. A 2014 Attorney General opinion and a 2018 Court of Appeals opinion found that cities, towns and counties may ban or restrict licensed cannabis businesses.",
+      "plain": "A state license does not override a local ban. A 2014 Attorney General opinion and a 2018 Court of Appeals opinion found that cities, towns and counties may ban or restrict licensed cannabis businesses. State distance rules also apply.",
       "qa": [
         {
           "q": "Can my city or county ban cannabis businesses?",
           "a": "yes",
-          "detail": "State law has been read not to preempt local bans, so some cities, towns and counties ban or restrict licensed businesses.",
-          "citation": "House Bill Report HB 1650 (2024), background",
+          "detail": "State law has been read not to block local bans, so some cities, towns and counties ban or restrict licensed businesses.",
+          "citation": "House Bill Analysis, HB 1650 (2024), background",
           "source_ids": [
             "wa-hba-1650-2024"
           ]
         },
         {
+          "q": "Is there a state distance rule for my location?",
+          "a": "yes",
+          "detail": "No licensed site within 1,000 feet of a school, playground, recreation center, child care center, public park, transit center, library or all-ages arcade. Local law can cut that to as little as 100 feet for stores, but not for schools or playgrounds.",
+          "citation": "RCW 69.50.331(8)",
+          "source_ids": [
+            "wa-rcw-69-50-331"
+          ]
+        },
+        {
           "q": "Will I lose a retail license because a local ban kept me from opening?",
           "a": "no",
-          "detail": "A retail license must be forfeited if the store is not open within 24 months, but not when a local ban, moratorium, zoning or permit rule kept it from opening.",
-          "citation": "RCW 69.50.325",
+          "detail": "The forfeiture rule does not apply when a local ban, moratorium, zoning or permit rule kept the store from opening.",
+          "citation": "WAC 314-55-055(2)",
           "source_ids": [
-            "wa-rcw-69-50-325"
+            "wa-wac-314-55-055"
+          ]
+        },
+        {
+          "q": "Do I need an air permit for odor?",
+          "a": "depends",
+          "detail": "Growers and processors fall under regional clean air agencies. In King, Kitsap, Pierce and Snohomish counties you must get an Order of Approval from the Puget Sound Clean Air Agency.",
+          "citation": "LCB, Air Quality and Odor Controls Requirements",
+          "source_ids": [
+            "wa-lcb-air"
           ]
         }
       ],
       "source_ids": [
         "wa-hba-1650-2024",
-        "wa-rcw-69-50-325"
+        "wa-rcw-69-50-331"
       ]
     },
     {
@@ -182,21 +307,21 @@
         "retail",
         "testing"
       ],
-      "plain": "Every licensee and certified lab reports to the LCB's Cannabis Central Reporting System (CCRS). You upload CSV files with your inventory, plants, sales and transfers. CCRS does not create tag numbers for you; you make your own and physically tag the product.",
+      "plain": "Licensees and certified labs report to the LCB's Cannabis Central Reporting System (CCRS). You upload CSV files with your inventory, plants, sales and transfers. CCRS does not create tag numbers for you; you make your own and physically tag the product.",
       "qa": [
         {
           "q": "Do I have to tag every plant?",
           "a": "depends",
-          "detail": "Plants 8 inches or more in height or width must be tagged and tracked one by one. Lots, batches, seeds, clone lots and waste carry the unique ID you report.",
-          "citation": "WAC 314-55-083(4)",
+          "detail": "Plants 8 inches or more in height or width must be tagged and tracked one by one. Seeds, tissue, clone lots, products and waste must also carry the unique ID you report.",
+          "citation": "WAC 314-55-083(4)(f), (h)",
           "source_ids": [
             "wa-wac-314-55-083"
           ]
         },
         {
-          "q": "How often do I report to CCRS?",
+          "q": "Do I have to report to CCRS every week?",
           "a": "depends",
-          "detail": "Weekly, by Sunday for the week before (Sunday to Saturday), but only when something changed. You may report more often.",
+          "detail": "Report by the Sunday after each Sunday-to-Saturday week in which something changed. No report is needed for a week with no change. You may report more often.",
           "citation": "LCB CCRS FAQ; LCB Policy Statement PS21-10",
           "source_ids": [
             "wa-lcb-ccrs-faq",
@@ -206,19 +331,29 @@
         {
           "q": "Does CCRS have an API my software can connect to?",
           "a": "no",
-          "detail": "The LCB says there is no API. You upload CSV files yourself or assign an integrator in CCRS. Files should be 1 GB or smaller.",
+          "detail": "You upload CSV files yourself or assign an integrator from the LCB's approved list. Files should be 1 GB or smaller.",
           "citation": "LCB CCRS FAQ",
           "source_ids": [
             "wa-lcb-ccrs-faq"
           ]
         },
         {
-          "q": "Do I pay for the tracking?",
+          "q": "If my software company misses a report, am I still responsible?",
           "a": "yes",
-          "detail": "The rule says you track product through the system the LCB names, at your own cost (for example, staff time or integrator software).",
-          "citation": "WAC 314-55-083(4)",
+          "detail": "The licensee stays responsible for reporting. Upload errors go to the integrator, so ask yours to forward every one.",
+          "citation": "LCB CCRS FAQ",
           "source_ids": [
-            "wa-wac-314-55-083"
+            "wa-lcb-ccrs-faq"
+          ]
+        },
+        {
+          "q": "Must I record a theft?",
+          "a": "yes",
+          "detail": "Record any theft of cannabis, seedlings, clones, plants, trim, extracts or products in the tracking system, and keep theft records five years.",
+          "citation": "WAC 314-55-083(4)(e), 087(1)(p)",
+          "source_ids": [
+            "wa-wac-314-55-083",
+            "wa-wac-314-55-087"
           ]
         }
       ],
@@ -232,14 +367,17 @@
       "id": "security",
       "title": "Alarms, cameras and badges",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Every licensed site needs an alarm on all outside doors and windows, and cameras on every area where cannabis is grown, moved, processed, stored, destroyed or sold. Video must be kept 45 days.",
+      "plain": "Every licensed site needs an alarm on all outside entry points and windows, and cameras on every area where cannabis is grown, moved, processed, stored, destroyed or sold. Video must be kept 45 days. Labs follow separate WSDA security rules.",
       "qa": [
         {
-          "q": "How long do I keep camera footage?",
+          "q": "Must I keep camera footage for 45 days?",
           "a": "yes",
-          "detail": "At least 45 days, on a recording device secured against tampering or theft.",
+          "detail": "At least 45 days, on your own recording device, locked up against tampering or theft. Copy it for the LCB or police on request.",
           "citation": "WAC 314-55-083(3)",
           "source_ids": [
             "wa-wac-314-55-083"
@@ -248,58 +386,79 @@
         {
           "q": "Is there a minimum camera quality?",
           "a": "yes",
-          "detail": "At least 640 x 470 pixels, fixed cameras, recording 24 hours a day at 10 frames per second or more, with time stamps.",
+          "detail": "At least 640 x 470 pixels, fixed cameras, recording 24 hours a day at 10 frames per second or more, with accurate date and time stamps.",
           "citation": "WAC 314-55-083(3)",
           "source_ids": [
             "wa-wac-314-55-083"
           ]
         },
         {
-          "q": "Do outdoor grows need cameras outside the fence?",
+          "q": "Does an outdoor grow need a fence?",
           "a": "yes",
-          "detail": "Cameras must cover 20 feet around the outside of the required outdoor grow fence and gates.",
-          "citation": "WAC 314-55-083(3)",
+          "detail": "A sight-obscuring wall or fence at least 8 feet high, at least 20 feet from any other licensed outdoor grow. Cameras must also cover 20 feet outside the fence and gates.",
+          "citation": "WAC 314-55-075(1)(b), 083(3)(c)",
           "source_ids": [
+            "wa-wac-314-55-075",
             "wa-wac-314-55-083"
           ]
         },
         {
           "q": "Do employees and visitors need badges?",
           "a": "yes",
-          "detail": "Employees wear a badge with the trade name, full legal name and photo. Visitors other than retail customers wear a badge you issue and sign a visitor log kept 3 years.",
-          "citation": "WAC 314-55-083(1)-(2)",
+          "detail": "Employees wear a badge you issue at all times, with the trade name and their full legal name and photo. Visitors other than retail customers wear a badge too and are logged. Keep the log 3 years.",
+          "citation": "WAC 314-55-083(1)",
           "source_ids": [
             "wa-wac-314-55-083"
+          ]
+        },
+        {
+          "q": "Do I have to call the LCB when an alarm or camera fails?",
+          "a": "no",
+          "detail": "The chapter 314-55 sections we read set no notice deadline. But letting the camera system or the alarm lapse is a $1,250 fine on a first violation, so fix it fast and write down what you did.",
+          "citation": "WAC 314-55-522, 523",
+          "source_ids": [
+            "wa-wac-314-55-522",
+            "wa-wac-314-55-523"
+          ]
+        },
+        {
+          "q": "Do labs have their own security rules?",
+          "a": "yes",
+          "detail": "Labs control and document access during and after working hours, escort and log visitors, and keep samples in a limited-access secured area.",
+          "citation": "WAC 16-309-110",
+          "source_ids": [
+            "wa-wac-16-309"
           ]
         }
       ],
       "source_ids": [
-        "wa-wac-314-55-083"
+        "wa-wac-314-55-083",
+        "wa-wac-16-309"
       ]
     },
     {
       "id": "inventory-records",
-      "title": "Records you must keep",
+      "title": "Records and inventory",
       "applies_to": [
         "all"
       ],
-      "plain": "Most business records must be kept on the licensed premises for five years and shown to the LCB on request. That includes sales, inventory, tests, transport, employee training and daily pesticide logs.",
+      "plain": "Most business records must be kept on the licensed premises for five years and shown to the LCB on request. That includes sales, inventory, tests, transport, employee training and daily pesticide logs. There are caps on how much product you may hold.",
       "qa": [
         {
-          "q": "How long do I keep records?",
+          "q": "Do I have to keep records for five years?",
           "a": "yes",
-          "detail": "Five years, on the licensed premises. Transport records and visitor logs have their own three-year minimum.",
-          "citation": "WAC 314-55-087(1); WAC 314-55-085(4); WAC 314-55-083(2)",
+          "detail": "Five years, on the licensed premises. The LCB's tax guide tells retailers to plan on six: the current year plus the five before it. Visitor logs have a three-year minimum.",
+          "citation": "WAC 314-55-087(1), 083(1)(c); LCB Cannabis Tax Reporting Guide",
           "source_ids": [
             "wa-wac-314-55-087",
-            "wa-wac-314-55-085",
-            "wa-wac-314-55-083"
+            "wa-wac-314-55-083",
+            "wa-lcb-tax-guide"
           ]
         },
         {
           "q": "Can I keep records in a point-of-sale system?",
           "a": "yes",
-          "detail": "Yes, if it prints legible records, keeps an audit trail that traces each transaction both ways, and has a written description of its procedures and controls.",
+          "detail": "Yes, if it prints legible records, keeps an audit trail that traces each transaction both ways, and you have a full written description of its applications, procedures and controls.",
           "citation": "WAC 314-55-087(2)",
           "source_ids": [
             "wa-wac-314-55-087"
@@ -308,10 +467,31 @@
         {
           "q": "Do I record pesticide use the same day?",
           "a": "yes",
-          "detail": "Daily pesticide application records must be made on the same day the application is made.",
+          "detail": "Log each application the day you make it: who, date, product name, concentration and total amount per plant.",
           "citation": "WAC 314-55-087(1)(f)",
           "source_ids": [
             "wa-wac-314-55-087"
+          ]
+        },
+        {
+          "q": "Is there a limit on how much product I can hold?",
+          "a": "yes",
+          "detail": "Stores: four months of average inventory. Outdoor and greenhouse growers: one and one-quarter years of harvest. Indoor growers: six months of yearly harvest. Processors: six months of average useable cannabis and of average total production.",
+          "citation": "WAC 314-55-075(9), 077(13), 079(10)",
+          "source_ids": [
+            "wa-wac-314-55-075",
+            "wa-wac-314-55-077",
+            "wa-wac-314-55-079"
+          ]
+        },
+        {
+          "q": "Does the rule set how often to count inventory?",
+          "a": "no",
+          "detail": "It requires a complete, up-to-date inventory but no count schedule. For stores, missing stock you cannot document is treated as sold and taxed at 37%, so count often.",
+          "citation": "WAC 314-55-083(4)(g), 089(4)(c)",
+          "source_ids": [
+            "wa-wac-314-55-083",
+            "wa-wac-314-55-089"
           ]
         }
       ],
@@ -327,13 +507,31 @@
         "manufacturing",
         "testing"
       ],
-      "plain": "Producers and processors must test with an LCB-certified lab for water activity, potency, foreign matter, microbes, mycotoxins, pesticides and residual solvents before sale. Some failures can be fixed and retested; pesticide and heavy-metal failures cannot.",
+      "plain": "Producers and processors must use an LCB-certified lab. Flower is tested for water activity, cannabinoids, foreign matter, microbes, mycotoxins and pesticides. Extracts are tested for residual solvents where solvents are used. Some failures can be fixed and retested. Pesticide and heavy-metal failures must be destroyed.",
       "qa": [
+        {
+          "q": "Can I sell product before test results are in?",
+          "a": "no",
+          "detail": "Hold it until the required tests are reported and passed. You may move untested flower or trim for extraction, and move product between your own locations under one UBI number.",
+          "citation": "WAC 314-55-102(2)(c), (5)",
+          "source_ids": [
+            "wa-wac-314-55-102"
+          ]
+        },
         {
           "q": "Can I fix a lot that failed for mold or microbes?",
           "a": "yes",
-          "detail": "You may remediate the whole quantity the sample came from, disclose the method, and retest before sale. Pesticide failures cannot be remediated.",
-          "citation": "WAC 314-55-102",
+          "detail": "You may treat the whole lot and test it again before sale. The treatment may not add anything toxic. You must disclose the method to buyers, and to consumers who ask.",
+          "citation": "WAC 314-55-102(6)(c)",
+          "source_ids": [
+            "wa-wac-314-55-102"
+          ]
+        },
+        {
+          "q": "Can I turn a failed lot into extract?",
+          "a": "depends",
+          "detail": "Yes with LCB approval, if the extract then passes every required test. No if the lot failed for pesticides or heavy metals; that must be destroyed right away.",
+          "citation": "WAC 314-55-102(6)(a)",
           "source_ids": [
             "wa-wac-314-55-102"
           ]
@@ -341,8 +539,8 @@
         {
           "q": "Is a retest automatic?",
           "a": "no",
-          "detail": "You must ask; the LCB decides case by case and you pay for the retest. If you do not remediate after a first failure, you cannot just retest.",
-          "citation": "WAC 314-55-102; WAC 314-55-108(6)",
+          "detail": "You must ask. The LCB decides case by case and you pay. If you do not fix or reprocess the lot after a first failure, it cannot be retested.",
+          "citation": "WAC 314-55-102(6)(b)-(c), 108(6)",
           "source_ids": [
             "wa-wac-314-55-102",
             "wa-wac-314-55-108"
@@ -352,7 +550,7 @@
           "q": "Does a test result expire?",
           "a": "yes",
           "detail": "A certificate of analysis expires 12 months after issue if the product has not gone to a retail location.",
-          "citation": "WAC 314-55-102",
+          "citation": "WAC 314-55-102(9)",
           "source_ids": [
             "wa-wac-314-55-102"
           ]
@@ -360,10 +558,19 @@
         {
           "q": "Is heavy-metal testing required?",
           "a": "depends",
-          "detail": "Required for Department of Health compliant product; optional for other product, but the limits (arsenic 2.0, cadmium 0.82, lead 1.2, mercury 0.40 ug/g) still apply.",
-          "citation": "WAC 314-55-102",
+          "detail": "Required for Department of Health (DOH) compliant product and optional for other product, but the limits (arsenic 2.0, cadmium 0.82, lead 1.2, mercury 0.40 ug/g) apply to all of it.",
+          "citation": "WAC 314-55-102(3)(g)",
           "source_ids": [
             "wa-wac-314-55-102"
+          ]
+        },
+        {
+          "q": "Must labs report results within 24 hours?",
+          "a": "yes",
+          "detail": "Labs enter every required result in the tracking system within 24 hours of finishing the test.",
+          "citation": "WAC 314-55-0995(3)(h)",
+          "source_ids": [
+            "wa-wac-314-55-0995"
           ]
         }
       ],
@@ -379,22 +586,40 @@
         "manufacturing",
         "retail"
       ],
-      "plain": "Labels must show the licensee name and UBI number, lot number, net weight, total THC and CBD, and set warnings. Edibles and concentrates need child-resistant packaging. Designs may not appeal to people under 21.",
+      "plain": "Labels must show the business name and UBI number, lot number, net weight, total THC and CBD, and set warnings. Edibles and concentrates need child-resistant packaging. Designs may not appeal to people under 21.",
       "qa": [
         {
           "q": "Does flower need child-resistant packaging?",
           "a": "no",
-          "detail": "This section requires child-resistant packaging (or heat-sealed plastic at least 2 mil thick) for concentrates and edibles, not for useable cannabis or topicals.",
-          "citation": "WAC 314-55-105",
+          "detail": "The rule requires child-resistant packaging, or heat-sealed plastic at least 2 mil thick with no easy-open tab, for concentrates and edibles. Flower, cannabis mix and topicals need packaging that protects them from contamination.",
+          "citation": "WAC 314-55-105(2)-(7)",
           "source_ids": [
             "wa-wac-314-55-105"
           ]
         },
         {
+          "q": "Do edible labels and packages need state approval first?",
+          "a": "yes",
+          "detail": "Get the LCB's approval of the label and package before you offer an edible to a store. Get WSDA's approval of the recipe before that.",
+          "citation": "WAC 314-55-077(6)",
+          "source_ids": [
+            "wa-wac-314-55-077"
+          ]
+        },
+        {
+          "q": "Do I need the cannabis symbol on every package?",
+          "a": "yes",
+          "detail": "The universal symbol goes on the front of every retail package, at least 3/4 inch by 3/4 inch. Edibles also carry the Not for Kids symbol, at least 3/4 inch high by 1/2 inch wide.",
+          "citation": "WAC 314-55-106",
+          "source_ids": [
+            "wa-wac-314-55-106"
+          ]
+        },
+        {
           "q": "Must labels list pesticides used?",
           "a": "yes",
-          "detail": "Producers and processors provide a statement of all pesticides applied through a link, web address or QR code on the label.",
-          "citation": "WAC 314-55-105",
+          "detail": "Put a link, web address or QR code on the label that leads to a list of all pesticides applied and, for concentrates, everything added.",
+          "citation": "WAC 314-55-105(9)",
           "source_ids": [
             "wa-wac-314-55-105"
           ]
@@ -402,15 +627,34 @@
         {
           "q": "Can I use cartoons on packaging?",
           "a": "no",
-          "detail": "Labels may not be especially appealing to people under 21, including cartoons and cartoon-style fonts.",
-          "citation": "WAC 314-55-105",
+          "detail": "Labels may not be especially appealing to people under 21, including cartoons. A label may not show anyone under 21 using cannabis.",
+          "citation": "WAC 314-55-105(1)-(7)",
           "source_ids": [
             "wa-wac-314-55-105"
+          ]
+        },
+        {
+          "q": "Can I infuse any food I like?",
+          "a": "no",
+          "detail": "No food that needs refrigeration, freezing or hot holding. Also barred: dairy products, dried or cured meats, canned goods, most juices and pies with egg.",
+          "citation": "WAC 314-55-077(10)-(11)",
+          "source_ids": [
+            "wa-wac-314-55-077"
+          ]
+        },
+        {
+          "q": "Do vape makers disclose every ingredient?",
+          "a": "yes",
+          "detail": "List every substance in concentrates for inhalation on the LCB's form, update it whenever the product changes, and keep the list at the facility.",
+          "citation": "WAC 314-55-1055",
+          "source_ids": [
+            "wa-wac-314-55-1055"
           ]
         }
       ],
       "source_ids": [
-        "wa-wac-314-55-105"
+        "wa-wac-314-55-105",
+        "wa-wac-314-55-106"
       ]
     },
     {
@@ -419,40 +663,59 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Ads may not be false, appeal to youth, or show anyone under 21 using cannabis. Most ads must carry four health warnings and a 21+ notice. Stores get up to four outdoor signs.",
+      "plain": "Ads may not be false, claim medical benefits, appeal to youth or target people from other states. Most ads carry four health warnings and a 21+ notice. New sign rules took effect July 4, 2026: stores get up to four outdoor signs plus two trade name signs.",
       "qa": [
         {
           "q": "Can I advertise near a school?",
           "a": "no",
-          "detail": "Ads may not appear within 1,000 feet of school grounds, playgrounds, child care centers, parks, libraries and similar places. A local ordinance may shorten this distance.",
+          "detail": "No ads within 1,000 feet of school grounds, playgrounds, child care centers, parks, libraries and similar places. A local ordinance may shorten this distance. Ads are also barred on transit vehicles, bus stops, taxi stands, train stations and airports.",
           "citation": "WAC 314-55-155(2)(b)",
           "source_ids": [
             "wa-wac-314-55-155"
           ]
         },
         {
-          "q": "How many signs can a store put up?",
-          "a": "depends",
-          "detail": "Up to four signs of up to 1,600 square inches each on the main entrance side or in a window, plus billboards and up to two trade name signs sized by local rules.",
+          "q": "Can a store have more than four signs?",
+          "a": "yes",
+          "detail": "Four signs of up to 1,600 square inches each on the main entrance side or in a window there, plus billboards and up to two trade name signs sized by local rules.",
           "citation": "WAC 314-55-155(3)-(4)",
           "source_ids": [
             "wa-wac-314-55-155"
           ]
         },
         {
+          "q": "Can a sign show a cannabis leaf or product?",
+          "a": "no",
+          "detail": "No plant or product pictures on outdoor signs, billboards or trade name signs. Logos and artwork that do not show cannabis are fine.",
+          "citation": "WAC 314-55-155(3)(a), (4)(b)",
+          "source_ids": [
+            "wa-wsr-26-12-082",
+            "wa-wac-314-55-155"
+          ]
+        },
+        {
           "q": "Can I hand out free branded items?",
           "a": "no",
-          "detail": "Giveaways are banned except small items like matches worth less than $1.",
+          "detail": "The one exception is a small paraphernalia item, like matches, worth less than $1. It may carry only the store's own branding and may not depend on a purchase.",
           "citation": "WAC 314-55-155(5)",
           "source_ids": [
             "wa-wac-314-55-155"
           ]
         },
         {
-          "q": "Can I advertise on buses or at bus stops?",
-          "a": "no",
-          "detail": "Ads are not allowed on or in public transit vehicles, bus stops, taxi stands, train stations or airports.",
-          "citation": "WAC 314-55-155(2)(b)",
+          "q": "Can I offer coupons?",
+          "a": "yes",
+          "detail": "Yes, as long as the price does not drop below what the store paid for the product.",
+          "citation": "WAC 314-55-155(5)(g)",
+          "source_ids": [
+            "wa-wac-314-55-155"
+          ]
+        },
+        {
+          "q": "Do ads need warnings?",
+          "a": "yes",
+          "detail": "Except on outdoor signs, use all four warnings in type at least 10% as large as the biggest type in the ad.",
+          "citation": "WAC 314-55-155(7)",
           "source_ids": [
             "wa-wac-314-55-155"
           ]
@@ -466,15 +729,18 @@
       "id": "waste",
       "title": "Cannabis waste",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Waste that will not be sold must be ground and mixed so it is at least 50% non-cannabis waste by volume before it leaves your site. Waste with solvents must be checked under hazardous waste rules.",
+      "plain": "Cannabis waste must be ground and mixed so it is at least 50% non-cannabis waste by volume before it leaves your site. Waste with solvents must be checked under dangerous waste rules.",
       "qa": [
         {
           "q": "Do I have to mix waste before disposal?",
           "a": "yes",
-          "detail": "Grind it and mix it so the mix is at least 50% non-cannabis waste by volume (food or yard waste, paper, cardboard, plastic). Other methods need LCB approval.",
-          "citation": "WAC 314-55-097(4)",
+          "detail": "Grind it and mix it so at least half the volume is something else, such as food or yard waste, paper, cardboard or plastic. Other methods need LCB approval.",
+          "citation": "WAC 314-55-097(4)(a)",
           "source_ids": [
             "wa-wac-314-55-097"
           ]
@@ -482,17 +748,28 @@
         {
           "q": "Can I compost waste on my farm?",
           "a": "yes",
-          "detail": "Rendered-unusable waste may be managed on site under chapter 173-350 WAC, or taken to a permitted compost, digester, landfill or incinerator.",
-          "citation": "WAC 314-55-097",
+          "detail": "Waste made unusable may be managed on site under chapter 173-350 WAC, or taken to a permitted compost site, digester, landfill or incinerator. The LCB says burning cannabis and its plant waste is not allowed.",
+          "citation": "WAC 314-55-097(4)(b), (8); LCB, Air Quality and Odor Controls Requirements",
           "source_ids": [
-            "wa-wac-314-55-097"
+            "wa-wac-314-55-097",
+            "wa-lcb-air"
+          ]
+        },
+        {
+          "q": "Is extraction waste dangerous waste?",
+          "a": "depends",
+          "detail": "You must check it. Solvent waste, lab waste, failed extract and trim used for extract all need an evaluation. Concentrated cannabis waste at 10% THC or more is a state-only dangerous waste.",
+          "citation": "WAC 314-55-097(3); Department of Ecology",
+          "source_ids": [
+            "wa-wac-314-55-097",
+            "wa-ecology-cannabis"
           ]
         },
         {
           "q": "Can I sell low-THC plant waste?",
           "a": "depends",
-          "detail": "Solid waste at 0.3% THC or less that is not hazardous may be sold after reporting to WSDA and the LCB. It may not leave Washington.",
-          "citation": "WAC 314-55-097(5)-(6)",
+          "detail": "Solid waste at 0.3% THC or less that is not hazardous may be sold. Notify the LCB before the sale is complete, and report sales to non-licensees to WSDA. It may not leave Washington.",
+          "citation": "WAC 314-55-097(1), (5)-(6)",
           "source_ids": [
             "wa-wac-314-55-097"
           ]
@@ -504,17 +781,28 @@
     },
     {
       "id": "pesticides-environment",
-      "title": "Pesticides",
+      "title": "Pesticides and the environment",
       "applies_to": [
-        "cultivation"
+        "cultivation",
+        "manufacturing"
       ],
-      "plain": "Only WSDA-registered pesticides allowed under the LCB rules may be used. A lot that tests above an action level fails and must be destroyed.",
+      "plain": "Only WSDA-registered pesticides and fertilizers may be used. A lot that tests above an action level fails and must be destroyed.",
       "qa": [
+        {
+          "q": "Can I use any pesticide sold for farms?",
+          "a": "no",
+          "detail": "Only products WSDA registers under chapter 15.58 RCW and allows for cannabis, used as the label says. DDVP (Dichlorvos) and plant growth regulators not allowed on food crops are banned, and nothing banned may be stored on site. Any pesticide not on the LCB's table has a 0.1 ppm limit.",
+          "citation": "WAC 314-55-084(1)-(3), 108(1), (3)",
+          "source_ids": [
+            "wa-wac-314-55-084",
+            "wa-wac-314-55-108"
+          ]
+        },
         {
           "q": "Can I remediate a pesticide failure?",
           "a": "no",
-          "detail": "The whole lot or batch must be disposed of under the waste rule and the disposal recorded.",
-          "citation": "WAC 314-55-108(5); WAC 314-55-102",
+          "detail": "Dispose of the entire lot or batch under the waste rule and record it.",
+          "citation": "WAC 314-55-108(5), 102(6)(c)",
           "source_ids": [
             "wa-wac-314-55-108",
             "wa-wac-314-55-102"
@@ -523,23 +811,24 @@
         {
           "q": "Can I be cited even if the test passed?",
           "a": "yes",
-          "detail": "If a disallowed pesticide shows up below the action level, you may still face a violation if it was applied.",
+          "detail": "If a disallowed pesticide shows up below the action level, you may still face a violation if you applied it.",
           "citation": "WAC 314-55-108(5)",
           "source_ids": [
             "wa-wac-314-55-108"
           ]
         },
         {
-          "q": "Is there a default limit for unlisted pesticides?",
-          "a": "yes",
-          "detail": "0.1 ppm for any pesticide not in the table or not allowed.",
-          "citation": "WAC 314-55-108(3)",
+          "q": "Do I need a water right to irrigate?",
+          "a": "depends",
+          "detail": "You may need a permit for any surface water, or for more than 5,000 gallons a day of groundwater. Smaller groundwater use may be exempt.",
+          "citation": "Department of Ecology, Guidance for cannabis businesses",
           "source_ids": [
-            "wa-wac-314-55-108"
+            "wa-ecology-cannabis"
           ]
         }
       ],
       "source_ids": [
+        "wa-wac-314-55-084",
         "wa-wac-314-55-108"
       ]
     },
@@ -547,42 +836,75 @@
       "id": "employees",
       "title": "Employees",
       "applies_to": [
-        "retail",
         "all"
       ],
-      "plain": "Retail stores may not hire anyone under 21. Staff must be trained to spot people under 21. Anyone driving or riding with cannabis must be 21 or older.",
+      "plain": "Everyone who works at a licensed cannabis business must be at least 21. Stores must train every employee on the rules and on spotting people under 21. Extraction crews and lab staff have their own training rules.",
       "qa": [
         {
-          "q": "Can I hire an 18-year-old at a store?",
+          "q": "Can I hire an 18-year-old at a store, farm or processor?",
           "a": "no",
-          "detail": "Retailers may not employ anyone under 21.",
-          "citation": "RCW 69.50.357",
+          "detail": "All licensees and employees at every licensed site must be 21 or older. For a store, each violation is a $1,000 fine. Drivers and anyone riding with a shipment must be 21 too.",
+          "citation": "WAC 314-55-015(2), 085(5)(b); RCW 69.50.331(6), 69.50.357(2), (6)",
           "source_ids": [
+            "wa-wac-314-55-015",
+            "wa-wac-314-55-085",
+            "wa-rcw-69-50-331",
             "wa-rcw-69-50-357"
           ]
         },
         {
-          "q": "Do retail staff need ID training?",
+          "q": "Can a contractor bring an 18-year-old helper?",
+          "a": "depends",
+          "detail": "Yes on producer and processor sites since July 19, 2025, if the helper works for a licensed plumbing or electrical contractor or a registered contractor and stays with a supervisor who is 21 or older. Record it in your visitor log.",
+          "citation": "WAC 314-55-015(4)",
+          "source_ids": [
+            "wa-wac-314-55-015",
+            "wa-lcb-minors-2025",
+            "wa-lcb-recent-rules"
+          ]
+        },
+        {
+          "q": "Can my own kids be at the farm?",
+          "a": "depends",
+          "detail": "Licensees' children and grandchildren under 16 may be on producer or processor premises while the licensee is there. Keep them out of areas with cannabis unless the licensee directly supervises them.",
+          "citation": "WAC 314-55-015(3)",
+          "source_ids": [
+            "wa-wac-314-55-015",
+            "wa-lcb-minors-2025"
+          ]
+        },
+        {
+          "q": "Do retail staff need training?",
           "a": "yes",
-          "detail": "Employees must be trained on identifying people under 21; medically endorsed stores also train on recognition cards.",
-          "citation": "RCW 69.50.357",
+          "detail": "Train all employees on LCB rules and on identifying people under 21. Stores with a medical endorsement also train on authorizations and recognition cards.",
+          "citation": "RCW 69.50.357(3)",
           "source_ids": [
             "wa-rcw-69-50-357"
           ]
         },
         {
-          "q": "Can a 20-year-old drive a transport run?",
-          "a": "no",
-          "detail": "Drivers and anyone riding in the vehicle must be 21 or older.",
-          "citation": "WAC 314-55-085(5)(b)",
+          "q": "Do extraction workers need training?",
+          "a": "yes",
+          "detail": "Before you make extracts for sale you need written operating procedures, good manufacturing practices and a training plan. Anyone using solvents or gases must be fully trained and have the safety data sheets.",
+          "citation": "WAC 314-55-104(12)",
           "source_ids": [
-            "wa-wac-314-55-085"
+            "wa-wac-314-55-104"
+          ]
+        },
+        {
+          "q": "Can I pay staff in product or let them sample at work?",
+          "a": "no",
+          "detail": "Samples may not be pay, an incentive or a reward, and no one may consume cannabis on the licensed premises.",
+          "citation": "WAC 314-55-096(1)(i), 110(4)(e)",
+          "source_ids": [
+            "wa-wac-314-55-096",
+            "wa-wac-314-55-110"
           ]
         }
       ],
       "source_ids": [
-        "wa-rcw-69-50-357",
-        "wa-wac-314-55-085"
+        "wa-wac-314-55-015",
+        "wa-rcw-69-50-357"
       ]
     },
     {
@@ -591,31 +913,59 @@
       "applies_to": [
         "retail"
       ],
-      "plain": "Per transaction, an adult 21+ may buy up to 1 ounce of flower, 16 ounces of solid edibles, 72 ounces of liquid edibles and 7 grams of concentrate. No one under 21 may enter (with a medical exception).",
+      "plain": "Per transaction, an adult 21+ may buy up to 1 ounce of flower, 16 ounces of solid edibles, 72 ounces of liquid edibles and 7 grams of concentrate. Registered patients at endorsed stores may buy three times as much. Stores may sell from 8 a.m. to midnight.",
       "qa": [
         {
-          "q": "What is the flower limit per sale?",
+          "q": "Is one ounce of flower the limit per sale?",
           "a": "yes",
-          "detail": "One ounce of useable cannabis per transaction for adults 21+.",
-          "citation": "WAC 314-55-095(1)(d)",
+          "detail": "One ounce of useable cannabis per transaction for adults 21+. The other caps: 16 ounces of solid edibles, 7 grams of concentrate (no unit over 1 gram), 10 units of other infused products, and 72 ounces of liquid. Liquids in units of 4 mg THC or less are capped at 200 mg THC instead.",
+          "citation": "WAC 314-55-095(1)(d)(i)",
           "source_ids": [
             "wa-wac-314-55-095"
           ]
         },
         {
-          "q": "Is there a concentrate limit?",
+          "q": "Is an edible limited to 10 mg per serving?",
           "a": "yes",
-          "detail": "Seven grams per transaction, and a single concentrate unit may not exceed one gram.",
-          "citation": "WAC 314-55-095",
+          "detail": "10 mg of delta-9 THC per serving and 100 mg per package.",
+          "citation": "WAC 314-55-095(1)(a)-(b)",
           "source_ids": [
             "wa-wac-314-55-095"
+          ]
+        },
+        {
+          "q": "Can registered patients buy more?",
+          "a": "yes",
+          "detail": "With a recognition card, at a medically endorsed store: 3 ounces of flower, 48 ounces of solid edibles, 216 ounces of liquid and 21 grams of concentrate.",
+          "citation": "WAC 314-55-095(2)(d)",
+          "source_ids": [
+            "wa-wac-314-55-095"
+          ]
+        },
+        {
+          "q": "Can I accept an expired ID?",
+          "a": "no",
+          "detail": "No expired document proves age. Accept a state or Canadian provincial license or ID card, US military ID, passport or passport card, Global Entry, NEXUS or Permanent Resident card, Coast Guard merchant mariner ID, or a qualifying Washington tribal card.",
+          "citation": "WAC 314-55-150",
+          "source_ids": [
+            "wa-wac-314-55-150"
+          ]
+        },
+        {
+          "q": "Can a store sell after midnight?",
+          "a": "no",
+          "detail": "Sales are allowed from 8 a.m. to 12 a.m. A first violation is a $500 fine.",
+          "citation": "WAC 314-55-147, 524",
+          "source_ids": [
+            "wa-wac-314-55-147",
+            "wa-wac-314-55-524"
           ]
         },
         {
           "q": "Can customers consume on site?",
           "a": "no",
-          "detail": "No one may open or consume cannabis on retail premises.",
-          "citation": "RCW 69.50.357",
+          "detail": "No one may open or consume cannabis in the store.",
+          "citation": "RCW 69.50.357(4)",
           "source_ids": [
             "wa-rcw-69-50-357"
           ]
@@ -623,16 +973,27 @@
         {
           "q": "Must I post a high-THC health notice?",
           "a": "yes",
-          "detail": "Stores post a point-of-sale notice about high-THC health risks matching the Department of Health notice.",
-          "citation": "RCW 69.50.357",
+          "detail": "Post the Department of Health's high-THC notice at the point of sale. Stores also post the under-21, pregnancy, public use, firearms and license postings.",
+          "citation": "RCW 69.50.357(5); WAC 314-55-086",
           "source_ids": [
-            "wa-rcw-69-50-357"
+            "wa-rcw-69-50-357",
+            "wa-wac-314-55-086"
+          ]
+        },
+        {
+          "q": "Can I take back a product a customer opened?",
+          "a": "yes",
+          "detail": "You may, if it comes back in the original packaging with the lot, batch or inventory ID fully legible.",
+          "citation": "WAC 314-55-079(12)",
+          "source_ids": [
+            "wa-wac-314-55-079"
           ]
         }
       ],
       "source_ids": [
         "wa-wac-314-55-095",
-        "wa-rcw-69-50-357"
+        "wa-rcw-69-50-357",
+        "wa-wac-314-55-147"
       ]
     },
     {
@@ -642,24 +1003,26 @@
         "cultivation",
         "manufacturing",
         "retail",
-        "testing"
+        "testing",
+        "distribution"
       ],
-      "plain": "Only licensees, their employees, transportation licensees or certified labs may move cannabis. You notify the LCB in CCRS before moving it and carry a CCRS-generated manifest. The LCB's 2018 report to the Legislature said home delivery is illegal for licensees.",
+      "plain": "Only licensees, their employees, transportation licensees or certified labs may move cannabis. You notify the LCB in CCRS and carry a CCRS-generated manifest. Internet sales and delivery to customers are prohibited.",
       "qa": [
         {
           "q": "Do I need a manifest?",
           "a": "yes",
-          "detail": "A printed manifest must stay with the product. The only accepted manifests are PDFs CCRS creates from your Manifest.CSV upload.",
-          "citation": "WAC 314-55-085(3); LCB CCRS FAQ",
+          "detail": "A printed manifest must stay with the product. The only accepted manifests are PDFs that CCRS creates from your Manifest.CSV upload. Moving product without one is a fine starting at $1,250.",
+          "citation": "WAC 314-55-085(3), 521; LCB CCRS FAQ",
           "source_ids": [
             "wa-wac-314-55-085",
-            "wa-lcb-ccrs-faq"
+            "wa-lcb-ccrs-faq",
+            "wa-wac-314-55-521"
           ]
         },
         {
           "q": "Can I stop for lunch on a transport run?",
           "a": "no",
-          "detail": "The vehicle travels directly from shipper to receiver, with no unnecessary stops except other receiving facilities.",
+          "detail": "Drive directly from shipper to receiver, with no unnecessary stops except at other places receiving product.",
           "citation": "WAC 314-55-085(5)(f)",
           "source_ids": [
             "wa-wac-314-55-085"
@@ -668,119 +1031,237 @@
         {
           "q": "Can I haul clones in a pickup bed?",
           "a": "no",
-          "detail": "Live plants go in a fully enclosed, windowless, locked trailer or a secured windowless area of a van or box truck.",
+          "detail": "Live plants go in a fully enclosed, windowless, locked trailer or a secured windowless area of a van or box truck. Never in a pickup bed, SUV or car.",
           "citation": "WAC 314-55-085(5)(g)",
           "source_ids": [
             "wa-wac-314-55-085"
           ]
         },
         {
+          "q": "Does a transportation licensee have a delivery deadline?",
+          "a": "yes",
+          "detail": "Deliver the product or return it to the shipper within 48 hours of pickup.",
+          "citation": "WAC 314-55-310(5)(e)",
+          "source_ids": [
+            "wa-wac-314-55-310"
+          ]
+        },
+        {
+          "q": "Can I take product across the state line?",
+          "a": "no",
+          "detail": "Moving cannabis outside Washington can cancel your license on the first violation.",
+          "citation": "WAC 314-55-520",
+          "source_ids": [
+            "wa-wac-314-55-520"
+          ]
+        },
+        {
           "q": "Can a store deliver to customers' homes?",
           "a": "no",
-          "detail": "The LCB's 2018 report says home delivery remains illegal for licensees. A 2026 bill (HB 2504) restates that mail or shipment to consumers is not allowed.",
-          "citation": "LCB, Home Delivery of Medical Marijuana (2018); HB 2504 (2026)",
+          "detail": "Internet sales and delivery of product to customers are prohibited.",
+          "citation": "WAC 314-55-079(5)",
           "source_ids": [
-            "wa-lcb-delivery-report",
-            "wa-hb2504-2026"
+            "wa-wac-314-55-079"
           ]
         }
       ],
       "source_ids": [
         "wa-wac-314-55-085",
-        "wa-lcb-delivery-report"
+        "wa-wac-314-55-310",
+        "wa-wac-314-55-079"
       ]
     },
     {
       "id": "taxes",
       "title": "Cannabis taxes",
       "applies_to": [
+        "cultivation",
+        "manufacturing",
         "retail"
       ],
-      "plain": "Buyers pay a 37% cannabis excise tax on the selling price, collected by the store. Regular state and local sales tax applies on top. Stores file a monthly report even with no sales.",
+      "plain": "Buyers pay a 37% cannabis excise tax on the selling price, collected by the store. Regular state and local sales tax applies on top. Stores file a monthly report even with no sales. Growers, processors and stores also owe state business tax.",
       "qa": [
         {
-          "q": "Is the excise tax included in the shelf price?",
+          "q": "Is the excise tax part of the price sales tax is figured on?",
           "a": "no",
-          "detail": "It is separate from and in addition to sales tax, and it is not part of the price sales tax is figured on.",
+          "detail": "The 37% tax is separate from and in addition to sales tax, and must show separately on the receipt.",
           "citation": "RCW 69.50.535(1)(a)",
           "source_ids": [
             "wa-rcw-69-50-535"
           ]
         },
         {
-          "q": "When is the monthly report due?",
+          "q": "Is the monthly report due on the 20th?",
           "a": "yes",
-          "detail": "Form LIQ1295 and payment are due by the 20th of the next month. Late payment carries a 2% penalty.",
-          "citation": "LCB Cannabis Tax Reporting Guide",
+          "detail": "Send Form LIQ1295 and payment by the 20th of the next month, one report per license, even for a month with no sales. A late balance grows by 2% per month.",
+          "citation": "WAC 314-55-089(1), 092(1); LCB Cannabis Tax Reporting Guide",
           "source_ids": [
+            "wa-wac-314-55-089",
+            "wa-wac-314-55-092",
             "wa-lcb-tax-guide"
           ]
         },
         {
-          "q": "Do I file in a month with no sales?",
-          "a": "yes",
-          "detail": "Retailers file every month, even with no sales.",
-          "citation": "LCB Cannabis Tax Reporting Guide",
-          "source_ids": [
-            "wa-lcb-tax-guide"
-          ]
-        },
-        {
-          "q": "Are medical patients exempt from the excise tax?",
+          "q": "Can I pay the excise tax in cash?",
           "a": "depends",
-          "detail": "Until June 30, 2029, sales at medically endorsed stores to patients or designated providers with a recognition card are exempt.",
-          "citation": "RCW 69.50.535(2)",
+          "detail": "Only with an approved waiver. Cash without one can bring a 10% penalty. Otherwise pay by check, cashier's check, money order or electronic payment.",
+          "citation": "WAC 314-55-089(5)-(8)",
           "source_ids": [
-            "wa-rcw-69-50-535"
+            "wa-wac-314-55-089"
+          ]
+        },
+        {
+          "q": "Do registered patients skip the excise tax?",
+          "a": "depends",
+          "detail": "Until June 30, 2029, sales of DOH-compliant product at medically endorsed stores to people with a recognition card are exempt. Keep the card's ID number and dates, the product ID, the price and the sale date for five years.",
+          "citation": "RCW 69.50.535(2); WAC 314-55-090",
+          "source_ids": [
+            "wa-rcw-69-50-535",
+            "wa-wac-314-55-090"
+          ]
+        },
+        {
+          "q": "Do registered patients skip sales tax too?",
+          "a": "yes",
+          "detail": "Sales of compliant product to recognition card holders at endorsed stores are exempt from retail sales tax. Ordinary sales are not exempt, even for medical use.",
+          "citation": "Department of Revenue, Cannabis retailers with medical endorsement",
+          "source_ids": [
+            "wa-dor-medical",
+            "wa-dor-retailers"
+          ]
+        },
+        {
+          "q": "Is there a business tax change in 2027?",
+          "a": "yes",
+          "detail": "State business and occupation (B&O) tax goes to 0.5% on January 1, 2027, from 0.471% for retailing and 0.484% for wholesaling.",
+          "citation": "Department of Revenue special notice",
+          "source_ids": [
+            "wa-dor-bo-2027"
+          ]
+        },
+        {
+          "q": "Do growers get the farmer tax breaks?",
+          "a": "no",
+          "detail": "Cannabis is not an agricultural product for state tax. Growers pay wholesaling B&O tax, and sales or use tax on supplies such as lights, fertilizer and clones. Keep buyers' reseller permits five years.",
+          "citation": "Department of Revenue, Cannabis producers",
+          "source_ids": [
+            "wa-dor-producers"
+          ]
+        },
+        {
+          "q": "Do producers and processors file a separate monthly report?",
+          "a": "depends",
+          "detail": "They must report production, sales, purchases and losses every month, but keeping CCRS completely up to date meets the requirement.",
+          "citation": "WAC 314-55-089(2)-(3)",
+          "source_ids": [
+            "wa-wac-314-55-089"
           ]
         }
       ],
       "source_ids": [
         "wa-rcw-69-50-535",
+        "wa-wac-314-55-089",
         "wa-lcb-tax-guide"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections and recalls",
+      "title": "Inspections, penalties and recalls",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "distribution"
       ],
-      "plain": "LCB officers may inspect your records and your transport vehicles, which count as part of your licensed premises. Lots that fail pesticide or heavy-metal limits may be recalled.",
+      "plain": "LCB officers may inspect your premises, records and transport vehicles at all times. Every licensee needs a recall plan. Violations fall into six categories, and most penalties grow with repeats inside two years.",
       "qa": [
         {
-          "q": "Can officers inspect my vehicle on the road?",
-          "a": "yes",
-          "detail": "Transport vehicles are an extension of the licensed premises and may be inspected at any licensed location or en route.",
-          "citation": "WAC 314-55-085(6)",
+          "q": "Can I make an officer come back later?",
+          "a": "no",
+          "detail": "Licensed premises, vehicles, records and products must be open to an LCB officer at all times. Blocking entry is a 10-day suspension or $7,500 on a first violation.",
+          "citation": "WAC 314-55-185, 521",
           "source_ids": [
-            "wa-wac-314-55-085"
+            "wa-wac-314-55-185",
+            "wa-wac-314-55-521"
           ]
         },
         {
-          "q": "Must records be ready for an LCB visit?",
+          "q": "Do I need a written recall plan?",
           "a": "yes",
-          "detail": "Records are kept on premises and made available for inspection on request.",
-          "citation": "WAC 314-55-087(1)",
+          "detail": "Every licensee must have one. It names a recall coordinator and covers finding, isolating, retrieving and destroying product, and how you will tell licensees and the public.",
+          "citation": "WAC 314-55-225(3)(d)",
           "source_ids": [
-            "wa-wac-314-55-087"
+            "wa-wac-314-55-225"
           ]
         },
         {
-          "q": "Can a failed lot be recalled?",
+          "q": "Do I tell the LCB right away when I start a recall?",
           "a": "yes",
-          "detail": "Lots failing pesticide limits may be recalled; products over heavy-metal limits are subject to recall and destruction.",
-          "citation": "WAC 314-55-108(2); WAC 314-55-102",
+          "detail": "Notify your local LCB enforcement officer immediately. Do not destroy anything before that. Report progress at least once a week.",
+          "citation": "WAC 314-55-225(3)(b), (e)-(f)",
           "source_ids": [
-            "wa-wac-314-55-108",
-            "wa-wac-314-55-102"
+            "wa-wac-314-55-225"
+          ]
+        },
+        {
+          "q": "Do I report pulling a product for a looks or packaging problem?",
+          "a": "yes",
+          "detail": "Tell your LCB officer within 48 hours of starting the withdrawal.",
+          "citation": "WAC 314-55-225(2)(b)",
+          "source_ids": [
+            "wa-wac-314-55-225"
+          ]
+        },
+        {
+          "q": "Can one violation cancel my license?",
+          "a": "depends",
+          "detail": "Only a Category I violation, such as buying from or selling to an unlicensed source, diversion, or taking cannabis out of state.",
+          "citation": "WAC 314-55-520",
+          "source_ids": [
+            "wa-wac-314-55-520"
+          ]
+        },
+        {
+          "q": "Do I have only 20 days to answer a violation notice?",
+          "a": "yes",
+          "detail": "Within 20 calendar days of receiving it, accept the penalty, ask for a settlement conference or ask for a hearing. After that the penalty can take effect.",
+          "citation": "WAC 314-55-5055(1)-(2)",
+          "source_ids": [
+            "wa-wac-314-55-5055"
+          ]
+        },
+        {
+          "q": "Can good written policies lower a penalty?",
+          "a": "yes",
+          "detail": "The LCB may lower or waive a fine for mitigating factors, and business policies that reduce public health and safety risk are one example.",
+          "citation": "WAC 314-55-509(3)(a)",
+          "source_ids": [
+            "wa-wac-314-55-509"
+          ]
+        },
+        {
+          "q": "Is a sale to someone under 21 a suspension?",
+          "a": "yes",
+          "detail": "First violation: 5-day suspension or $1,250. Second in two years: 10 days or $7,500. Third: 30 days.",
+          "citation": "WAC 314-55-521",
+          "source_ids": [
+            "wa-wac-314-55-521"
+          ]
+        },
+        {
+          "q": "Can I ask the LCB for a compliance visit before I get in trouble?",
+          "a": "yes",
+          "detail": "The LCB runs a voluntary consultation and education program. You may ask for one visit a year. The LCB schedules and completes it within 45 days of your request.",
+          "citation": "WAC 314-55-013",
+          "source_ids": [
+            "wa-wac-314-55-full"
           ]
         }
       ],
       "source_ids": [
-        "wa-wac-314-55-085",
-        "wa-wac-314-55-087",
-        "wa-wac-314-55-108"
+        "wa-wac-314-55-185",
+        "wa-wac-314-55-225",
+        "wa-wac-314-55-509"
       ]
     },
     {
@@ -789,39 +1270,125 @@
       "applies_to": [
         "all"
       ],
-      "plain": "You need LCB approval before changing owners or taking money from a new financier. Corporate and LLC changes cost $75; changes to a sole proprietorship or partnership need a new application.",
+      "plain": "You need LCB approval before changing owners, moving, or taking money from a new financier. Corporate and LLC changes cost $75. Changes to a sole proprietorship or partnership need a new application.",
       "qa": [
         {
           "q": "Do I need approval before adding an investor?",
           "a": "yes",
-          "detail": "Adding a true party of interest or accepting funds from a new or previously approved financier needs prior board approval ($75 for an added financier).",
-          "citation": "WAC 314-55-120",
+          "detail": "Get board approval before you add an owner or accept money from a new or previously approved financier. The fee is $75 for a corporation, LLC or added financier. Also tell the board when an owner's marital status changes.",
+          "citation": "WAC 314-55-120(1)-(2), 035(5)",
           "source_ids": [
-            "wa-wac-314-55-120"
+            "wa-wac-314-55-120",
+            "wa-wac-314-55-035"
           ]
         },
         {
-          "q": "Can a social equity license be sold in year one?",
+          "q": "Can a lender take a share of my revenue?",
           "a": "no",
-          "detail": "Social equity licenses cannot be transferred in the first year; in years one to five they may go only to other social equity qualifiers.",
+          "detail": "A financier may not get ownership, control or a share of revenue unless the LCB approves them as an owner. Anyone with a right to revenue or profit counts as a true party of interest.",
+          "citation": "WAC 314-55-035(1), (7)(b)",
+          "source_ids": [
+            "wa-wac-314-55-035"
+          ]
+        },
+        {
+          "q": "Can I sell a social equity license in year one?",
+          "a": "no",
+          "detail": "No transfer in the first year. In years one to five it may go only to another qualified social equity applicant.",
           "citation": "WAC 314-55-570",
           "source_ids": [
             "wa-wac-314-55-570"
           ]
         },
         {
-          "q": "Must I report a marriage or divorce of an owner?",
-          "a": "yes",
-          "detail": "Licensees must notify the board of changes in the marital status of any true party of interest.",
-          "citation": "WAC 314-55-120(2)",
+          "q": "Can I move and tell the LCB afterward?",
+          "a": "no",
+          "detail": "Board approval comes before any change of address. The change application costs $75.",
+          "citation": "WAC 314-55-125; LIQ 1387",
           "source_ids": [
-            "wa-wac-314-55-120"
+            "wa-wac-314-55-125",
+            "wa-lcb-liq1387"
+          ]
+        },
+        {
+          "q": "Do I tell the LCB if I close for a month?",
+          "a": "yes",
+          "detail": "Give written notice before stopping business for more than 30 days or closing for good. If you get an eviction notice, write to the LCB immediately.",
+          "citation": "WAC 314-55-135",
+          "source_ids": [
+            "wa-wac-314-55-135"
+          ]
+        },
+        {
+          "q": "Can small farms form a marketing co-op?",
+          "a": "yes",
+          "detail": "Since June 11, 2026, licensed producers may process, handle and market together. One co-op may represent no more than three producer licenses. LCB rules on filing co-op agreements were still proposed in December 2026.",
+          "citation": "EHB 1941 (Ch. 218, Laws of 2026)",
+          "source_ids": [
+            "wa-ehb1941-sl",
+            "wa-hbr-1941-final",
+            "wa-lcb-1941-cr102"
           ]
         }
       ],
       "source_ids": [
         "wa-wac-314-55-120",
-        "wa-wac-314-55-570"
+        "wa-wac-314-55-125",
+        "wa-wac-314-55-035"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Payments between businesses",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Wholesale cannabis is cash on delivery. Checks, cards and bank transfers are allowed under set steps and deadlines. Anything slower counts as credit, which is banned.",
+      "qa": [
+        {
+          "q": "Can I buy from a grower or processor on credit?",
+          "a": "no",
+          "detail": "Pay at or before delivery, or use one of the listed non-cash methods on time. A first credit sale is a 5-day suspension or $2,500.",
+          "citation": "WAC 314-55-115, 523",
+          "source_ids": [
+            "wa-wac-314-55-115",
+            "wa-wac-314-55-523"
+          ]
+        },
+        {
+          "q": "Can I pay by check or bank transfer?",
+          "a": "yes",
+          "detail": "Start the payment by the first business day after delivery and complete it within five business days. A bank transfer also needs a written agreement signed first.",
+          "citation": "WAC 314-55-115(1), (3)",
+          "source_ids": [
+            "wa-wac-314-55-115"
+          ]
+        },
+        {
+          "q": "If a payment bounces, can deliveries continue?",
+          "a": "no",
+          "detail": "The buyer must pay in full by 3 p.m. on the first business day after getting the bounced payment notice. No deliveries to that buyer until then.",
+          "citation": "WAC 314-55-115(6)",
+          "source_ids": [
+            "wa-wac-314-55-115"
+          ]
+        },
+        {
+          "q": "Can a processor give a store a discount, loan or free product?",
+          "a": "no",
+          "detail": "No gifts, discounts, loans, premiums, rebates, free product or services, apart from trade samples and branded items worth $30 or less. Both sides are equally responsible.",
+          "citation": "WAC 314-55-018(2), (5); RCW 69.50.585",
+          "source_ids": [
+            "wa-wac-314-55-018",
+            "wa-rcw-69-50-585"
+          ]
+        }
+      ],
+      "source_ids": [
+        "wa-wac-314-55-115",
+        "wa-wac-314-55-117"
       ]
     }
   ],
@@ -832,16 +1399,16 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail",
-        "testing"
+        "retail"
       ],
-      "citation": "WAC 314-55-083(4); LCB PS21-10",
+      "citation": "WAC 314-55-083(4); LCB PS21-10; LCB CCRS FAQ",
       "must_include": [
         "How you create unique IDs (CCRS does not assign them)",
-        "Tagging plants 8 inches or taller and every lot, batch, clone lot and waste",
-        "Weekly CSV upload by Sunday when anything changed",
-        "Recording harvest, destruction, transfers and theft",
-        "Who uploads and who checks error reports"
+        "Tagging every plant 8 inches or more in height or width, and every lot, batch, clone lot, product and waste item",
+        "CSV upload by the Sunday after any week in which something changed",
+        "Recording harvest, destruction, transfers, theft, lab samples, trade samples and quality samples",
+        "Point-of-sale and excise tax records, including medical exemptions (retail)",
+        "Who uploads, who checks error reports, and how the integrator forwards errors to you"
       ],
       "source_ids": [
         "wa-wac-314-55-083",
@@ -850,75 +1417,259 @@
       ]
     },
     {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "WAC 314-55-0995(3)(h), 102(2)-(3)",
+      "must_include": [
+        "Record that you received each sample from the producer or processor",
+        "Report every required test result in the state tracking system within 24 hours of completion",
+        "Tell the LCB within 24 hours of a delay or problem reporting results (examiner@lcb.wa.gov)",
+        "Verify and record destruction of unused sample material",
+        "Record samples referred to another lab on a chain-of-custody manifest"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-0995",
+        "wa-wac-314-55-102",
+        "wa-lcb-ccrs-faq"
+      ]
+    },
+    {
       "policy": "visitor-access",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "WAC 314-55-083(1)-(2)",
+      "citation": "WAC 314-55-083(1), 015(3)-(4)",
       "must_include": [
-        "Employee badge with trade name, full legal name and photo",
-        "Visitor badges for non-customer visitors",
+        "Employee badge with trade name, full legal name and photo, displayed at all times",
+        "Visitor badge for every non-employee except retail customers",
         "Visitor log: full name, badge number, arrival and departure times, purpose",
-        "Keep visitor logs 3 years on premises"
+        "Contractor workers aged 18 to 20 (producers and processors): log that they are under 21 and the contractor's business name; a supervisor 21 or older stays with them",
+        "Licensees' children and grandchildren under 16 (producers and processors): licensee on site the whole time, out of cannabis areas unless directly supervised",
+        "Keep the log 3 years on the premises and show it on request",
+        "Everyone on site shows ID to an LCB officer on request"
       ],
       "source_ids": [
-        "wa-wac-314-55-083"
+        "wa-wac-314-55-083",
+        "wa-wac-314-55-015",
+        "wa-lcb-minors-2025"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "WAC 16-309-110",
+      "must_include": [
+        "Control and document access to operating areas during and after working hours",
+        "Escort visitors who have no routine duties in secured areas, and record their entry and exit",
+        "Only assigned staff go unescorted in the limited-access area"
+      ],
+      "source_ids": [
+        "wa-wac-16-309"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "WAC 314-55-083, 075(1)(b), 079(8)",
+      "must_include": [
+        "Alarm on all perimeter entry points and perimeter windows",
+        "Fixed cameras clearly identifying people and activity in every controlled area: where cannabis or cannabis waste is grown, moved, processed, stored or destroyed; all point-of-sale areas; 20 feet outside outdoor-grow fencing and gates (gates lit in low light); and the room holding the recorder. Indoor entrances and exits recorded from inside and outside.",
+        "640 x 470 minimum resolution, 10 frames per second, 24 hours",
+        "45-day footage retention and a tamper-secure recorder",
+        "IP-compatible system; images show accurate date and time (NIST time); footage copied and given to the LCB or law enforcement on request",
+        "Visitor badges for every non-employee visitor (retail customers excepted) and a visitor log kept 3 years on premises",
+        "Employee badges show the licensee's trade name, the person's full legal name and photo; staff keep state ID to verify it, and everyone on site, transport staff included, shows ID to an LCB officer on request",
+        "Record any theft of cannabis, plants, extracts or products in the traceability system (CCRS)",
+        "Outdoor growers: sight-obscuring wall or fence at least 8 feet high",
+        "Retailers: product stored behind a counter or other barrier"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-083",
+        "wa-wac-314-55-075",
+        "wa-wac-314-55-079"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "WAC 16-309-110",
+      "must_include": [
+        "Controlled and documented access to operating areas at all hours",
+        "Samples kept in a limited-access, secured area",
+        "Samples leave a secured area only with an authorized person, to another secured location",
+        "Physical custody of samples stays with the lab; storage is not handed to an outside provider",
+        "Original paper records kept in a secure room; records backed up against loss",
+        "Check that outside service providers have their own procedures in place"
+      ],
+      "source_ids": [
+        "wa-wac-16-309"
       ]
     },
     {
       "policy": "security",
       "required": "expected",
       "applies_to": [
-        "all"
+        "distribution"
       ],
-      "citation": "WAC 314-55-083(1), (3), (4)(e)",
+      "citation": "WAC 314-55-310(5)-(6)",
       "must_include": [
-        "Alarm on all perimeter doors and windows",
-        "Fixed cameras clearly identifying people and activity in every controlled area: where cannabis or cannabis waste is grown, moved, processed, stored or destroyed; all point-of-sale areas; 20 feet outside outdoor-grow fencing and gates (gates lit in low light); and the room holding the recorder. Indoor entrances and exits recorded from inside and outside.",
-        "640 x 470 minimum resolution, 10 frames per second, 24 hours",
-        "45-day footage retention and a tamper-secure recorder",
-        "IP-compatible system; images show accurate date and time (NIST time); footage copied and given to the LCB or law enforcement on request",
-        "Visitor badges for every non-employee visitor (retail customers excepted) and a visitor log (name, badge number, arrival, departure, purpose) kept 3 years on premises and copied for the LCB on request",
-        "Employee badges show the licensee's trade name, the person's full legal name and photo; staff keep state ID to verify it, and everyone on site, transport staff included, shows ID to an LCB officer on request",
-        "Record any theft of usable cannabis in the traceability system (CCRS)"
+        "Locked, secure storage compartment fixed to the inside of the vehicle",
+        "Sealed packages that are never opened during transport",
+        "Product delivered or returned to the shipper within 48 hours of pickup",
+        "Vehicle open to LCB inspection at any time, including on the road"
       ],
       "source_ids": [
-        "wa-wac-314-55-083"
+        "wa-wac-314-55-310"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "WAC 314-55-083(4), 087(1)(i), (k), 075(9), 077(13), 079(10), 099",
+      "must_include": [
+        "Complete, up-to-date inventory of all cannabis, products, seeds, plant tissue, clones and waste",
+        "Physically tag each item with its unique identifier",
+        "Track plants 8 inches or more in height or width individually",
+        "Record harvests, destruction, transport, theft, lab samples and trade samples",
+        "Batch records that tie each extract or infused product to the lots, weights and solvents used",
+        "Stock limits: outdoor or greenhouse 1.25 years of harvest; indoor 6 months; processors 6 months; stores 4 months of average inventory",
+        "At least one scale on site that meets state weights and measures rules (producers and processors)",
+        "Document every shortage: undocumented retail shortages are taxed as sales"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-083",
+        "wa-wac-314-55-087",
+        "wa-wac-314-55-075",
+        "wa-wac-314-55-077",
+        "wa-wac-314-55-079",
+        "wa-wac-314-55-099",
+        "wa-wac-314-55-089"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "distribution"
+      ],
+      "citation": "WAC 314-55-520, 083(4), 110; RCW 69.50.328",
+      "must_include": [
+        "Buy only from, and sell only to, licensed Washington sources, and check the license each time",
+        "No cannabis moves outside Washington",
+        "Theft is recorded in the tracking system",
+        "Every shipment has a CCRS manifest and the receiver's count is compared with it",
+        "Test and trade samples, waste and returns are all accounted for",
+        "Staff know that unlicensed sales or purchases and diversion can cancel the license on a first violation"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-520",
+        "wa-wac-314-55-083",
+        "wa-wac-314-55-110",
+        "wa-rcw-69-50-328"
       ]
     },
     {
       "policy": "record-retention",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "WAC 314-55-087",
+      "citation": "WAC 314-55-087, 089(1)(e), 090(2)",
       "must_include": [
-        "Five-year retention on the licensed premises",
-        "The 19 record types the rule lists (sales, inventory, tests, transport, training, pesticides and more)",
-        "Written description of your point-of-sale or electronic system's procedures and controls",
-        "Audit trail that traces each transaction both ways"
+        "Five years on the licensed premises (the LCB's tax guide tells retailers to keep the current year plus five)",
+        "The 19 record types the rule lists: invoices, bank and tax records, contracts, employee records, pesticide and soil logs, production and batch records, transport, inventory, samples and test results, theft, patient donations, sales and tax exemptions",
+        "Written description of your point-of-sale or electronic system's applications, procedures and controls",
+        "Audit trail that traces each transaction both ways",
+        "Records ready for the LCB on request"
       ],
       "source_ids": [
-        "wa-wac-314-55-087"
+        "wa-wac-314-55-087",
+        "wa-wac-314-55-089",
+        "wa-wac-314-55-090",
+        "wa-lcb-tax-guide"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "WAC 16-309-030(5), 16-309-090(14), 16-309-110(8)-(12), 16-310-190(2)",
+      "must_include": [
+        "Raw data and testing information kept five years",
+        "Retired procedures kept five years",
+        "Original paper records in a secure room, with backups against loss",
+        "Record every retrieval, removal and disposal of records; destroy only after five years",
+        "A way to hold records longer when the accrediting authority or a legal matter requires it"
+      ],
+      "source_ids": [
+        "wa-wac-16-309",
+        "wa-wac-16-310"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "WAC 314-55-310(4)",
+      "must_include": [
+        "Records of every transport kept at least three years at the licensee's location, open to inspection"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-310"
       ]
     },
     {
       "policy": "waste",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
       "citation": "WAC 314-55-097",
       "must_include": [
-        "Hazardous waste check for solvent-contaminated waste",
-        "Grind and mix to at least 50% non-cannabis waste by volume",
-        "Final destination and disposal method recorded",
-        "WSDA and LCB reports before selling waste at 0.3% THC or less"
+        "Dangerous waste check for solvent waste, lab waste, failed extract and trim used for extract",
+        "Grind and mix to at least 50% non-cannabis waste by volume before it leaves the site",
+        "Approved mixing materials and approved destinations; no burning",
+        "Final destination and disposal method recorded; records kept five years",
+        "WSDA report and LCB notice before selling waste at 0.3% THC or less"
       ],
       "source_ids": [
-        "wa-wac-314-55-097"
+        "wa-wac-314-55-097",
+        "wa-lcb-air",
+        "wa-wac-314-55-087"
       ]
     },
     {
@@ -930,7 +1681,7 @@
         "retail",
         "testing"
       ],
-      "citation": "WAC 314-55-085; 314-55-087(1); 314-55-083(1)",
+      "citation": "WAC 314-55-085, 087(1)(j), 083(1)",
       "must_include": [
         "Upon transporting, report in CCRS the product type, amount or weight, transporter name, vehicle information, and departure and expected delivery times; the receiver reports the amount received",
         "Complete printed CCRS-generated transport manifest kept with the product at all times",
@@ -949,21 +1700,50 @@
       ]
     },
     {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "WAC 314-55-310",
+      "must_include": [
+        "Current UTC common carrier permits for the company and for every vehicle and trailer",
+        "Drivers hold a valid Washington license with the right endorsements",
+        "Complete printed manifest with the product at all times",
+        "Sealed packages, never opened during transport, in a locked compartment fixed inside the vehicle",
+        "Deliver or return to the shipper within 48 hours of pickup",
+        "$1,000,000 liability insurance",
+        "Transport records kept at least three years"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-310"
+      ]
+    },
+    {
       "policy": "sales-id",
       "required": "required",
       "applies_to": [
         "retail"
       ],
-      "citation": "RCW 69.50.357; WAC 314-55-095",
+      "citation": "RCW 69.50.357; WAC 314-55-095, 147, 150, 079, 086",
       "must_include": [
-        "No one under 21 on premises (medical exceptions)",
-        "Staff training on identifying people under 21",
-        "Per-transaction limits: 1 oz flower, 16 oz solid edibles, 72 oz liquid, 7 g concentrate",
-        "High-THC health notice posted at the point of sale"
+        "No one under 21 on the premises, except patients with recognition cards at endorsed stores (under 18 only with their designated provider)",
+        "Accept only the ID types in the rule, never expired, and treat every customer the same",
+        "Per-transaction limits: 1 oz flower, 16 oz solid edibles, 72 oz liquid (or 200 mg THC in units of 4 mg or less), 7 g concentrate, 10 units of other infused products",
+        "Higher patient limits only for people in the medical database, at endorsed stores",
+        "Sales only from 8 a.m. to midnight",
+        "No online sales and no delivery to customers",
+        "No sale below acquisition cost; no tie-in purchases",
+        "High-THC notice at the point of sale, plus the under-21, pregnancy, public use, firearms and license postings",
+        "No one opens or consumes product in the store"
       ],
       "source_ids": [
         "wa-rcw-69-50-357",
-        "wa-wac-314-55-095"
+        "wa-wac-314-55-095",
+        "wa-wac-314-55-147",
+        "wa-wac-314-55-150",
+        "wa-wac-314-55-079",
+        "wa-wac-314-55-086"
       ]
     },
     {
@@ -972,15 +1752,70 @@
       "applies_to": [
         "retail"
       ],
-      "citation": "RCW 69.50.357; WAC 314-55-087(1)(e)",
+      "citation": "RCW 69.50.357(3); WAC 314-55-080(3)(j), 087(1)(e)",
       "must_include": [
-        "Training on identifying people under 21",
-        "Recognition card training at medically endorsed stores",
+        "Training for all employees on LCB rules and on identifying people under 21",
+        "Endorsed stores: authorizations, recognition cards, database entry, and the THC and CBD content of products",
         "Training, payroll and hire-date records kept 5 years"
       ],
       "source_ids": [
         "wa-rcw-69-50-357",
+        "wa-wac-314-55-080",
         "wa-wac-314-55-087"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "WAC 314-55-104(12); WAC 246-70-080",
+      "must_include": [
+        "Extractors: written training plan in place before you make extracts for sale",
+        "Everyone using solvents or gases is fully trained and has the safety data sheets",
+        "DOH-compliant product: adopt and enforce policies that train staff on chapter 246-70 WAC",
+        "Training records kept 5 years"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-104",
+        "wa-wac-246-70",
+        "wa-wac-314-55-087"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "expected",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "WAC 246-70-080; WAC 314-55-087(1)(e), 015(2)",
+      "must_include": [
+        "Growers of DOH-compliant product must adopt and enforce policies that train staff on chapter 246-70 WAC",
+        "Same-day pesticide logging, tagging and waste steps",
+        "All workers 21 or older",
+        "Training, payroll and hire-date records kept 5 years"
+      ],
+      "source_ids": [
+        "wa-wac-246-70",
+        "wa-wac-314-55-087",
+        "wa-wac-314-55-015"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "WAC 16-309-040",
+      "must_include": [
+        "Documented training and retraining program for all staff, kept current",
+        "Each person trained and evaluated before testing samples and before reporting results",
+        "Records kept with personnel files"
+      ],
+      "source_ids": [
+        "wa-wac-16-309"
       ]
     },
     {
@@ -989,54 +1824,69 @@
       "applies_to": [
         "cultivation"
       ],
-      "citation": "WAC 314-55-087(1)(f)-(g); WAC 314-55-108",
+      "citation": "WAC 314-55-084, 087(1)(f)-(g), 108",
       "must_include": [
-        "Only WSDA-registered pesticides the LCB allows",
-        "Same-day pesticide application log",
+        "Only WSDA-registered pesticides allowed on cannabis, used as labeled",
+        "No DDVP, no plant growth regulators barred from food crops, none stored on site",
+        "Same-day log: who, date, product name, concentration and total amount per plant; outdoor field concentration and water used",
         "Records of soil amendments, fertilizers and crop aids",
-        "What to do when a lot fails: destroy and document"
+        "When a lot fails: dispose of the whole lot and record it",
+        "List of all pesticides applied, ready for the label link and for buyers"
       ],
       "source_ids": [
+        "wa-wac-314-55-084",
         "wa-wac-314-55-087",
         "wa-wac-314-55-108"
       ]
     },
     {
       "policy": "quality-testing",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing"
       ],
-      "citation": "WAC 314-55-102",
+      "citation": "WAC 314-55-101, 102, 0995(2)",
       "must_include": [
-        "Required tests and certified lab",
+        "Required tests by product type, done by an LCB-certified lab you have no financial interest in",
+        "Sample numbers by harvest weight, sanitary containers and the required sample label",
         "Hold product until passing results are reported",
-        "Remediation methods disclosed and whole lot remediated",
-        "Retest requests to the LCB; no retest without remediation",
-        "Immediate destruction for heavy-metal and pesticide failures"
+        "Remediation: whole lot, nothing toxic added, method disclosed, retest passed before sale",
+        "Extraction from a failed lot only with LCB approval",
+        "Retest requests go to the LCB and you pay",
+        "Destroy at once when a lot fails for heavy metals or pesticides",
+        "Retest unsold product when its certificate reaches 12 months"
       ],
       "source_ids": [
-        "wa-wac-314-55-102"
+        "wa-wac-314-55-101",
+        "wa-wac-314-55-102",
+        "wa-wac-314-55-0995"
       ]
     },
     {
-      "policy": "advertising",
-      "required": "expected",
+      "policy": "quality-testing",
+      "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "WAC 314-55-155",
+      "citation": "WAC 314-55-0995, 101(5), 102; WAC 16-309-090 to -120, 16-310-080 to -110",
       "must_include": [
-        "Internal check against false claims, overconsumption, youth appeal, therapeutic claims and out-of-state targeting",
-        "Ads are not allowed within 1,000 feet of schools, playgrounds, parks, libraries and similar sites, or on transit",
-        "Four required warnings at 10% of the largest type; 21+ notice on ads",
-        "Retail: up to four signs of 1,600 sq in each, plus billboards and two trade name signs",
-        "No giveaways or merchandise except under-$1 retailer-branded items sold at fair value",
-        "Coupons may not drop price below acquisition cost"
+        "Quality assurance manual approved by WSDA before the on-site audit",
+        "Complete, current procedures manual; the scientific director approves each section in writing",
+        "Inspect each package and manifest on arrival; reject mismatched or tampered samples",
+        "Document everyone who handles a sample; temperature-controlled storage if not tested within 7 days",
+        "At least two proficiency samples per parameter a year, no more than 7 months apart",
+        "Corrective action plan within 5 business days after a failed proficiency test",
+        "Fail any sample over a limit; never retest a sample for a field you already analyzed for another lab",
+        "LCB notice within 48 hours of any change in accreditation status",
+        "Name a scientific director"
       ],
       "source_ids": [
-        "wa-wac-314-55-155"
+        "wa-wac-314-55-0995",
+        "wa-wac-314-55-101",
+        "wa-wac-314-55-102",
+        "wa-wac-16-309",
+        "wa-wac-16-310"
       ]
     },
     {
@@ -1046,54 +1896,108 @@
         "cultivation",
         "manufacturing"
       ],
-      "citation": "WAC 314-55-105",
+      "citation": "WAC 314-55-105, 106, 077(6), 095, 1055",
       "must_include": [
-        "Child-resistant packaging meeting 16 CFR 1700, or heat-sealed plastic at least 2 mil thick with no easy-open feature",
+        "Child-resistant packaging, or heat-sealed plastic at least 2 mil thick with no easy-open feature, for concentrates and edibles",
         "Every label: trade name and 9-digit UBI, lot number matching the manifest, net weight or volume, total THC and total CBD",
-        "Edibles: serving size, servings, ingredients and major allergens; multi-serving liquids need a resealable cap and measuring device",
-        "Warnings by product type: habit forming, unlawful outside Washington, motor vehicle warning; edibles add the 2+ hour delayed-effect caution",
-        "Universal symbol on the label (design set in WAC 314-55-106)",
+        "Edibles: serving size, servings, ingredients and major allergens; no more than 10 mg THC a serving and 100 mg a package; multi-serving liquids need a resealable cap and measuring device",
+        "Edibles: WSDA recipe approval, then LCB approval of label and package, before offering to a store",
+        "Warnings by product type: habit forming, unlawful outside Washington, motor vehicle warning; edibles add the 2+ hour delayed-effect caution; flower and concentrates add the smoking warning",
+        "Universal symbol, at least 3/4 by 3/4 inch, on the front; Not for Kids symbol on edibles",
         "Link, web address or QR code to pesticides applied and concentrate additives",
+        "Ingredient list for inhaled concentrates on the LCB form, updated with every change",
         "No false, overconsumption, therapeutic or youth-appealing statements or images"
       ],
       "source_ids": [
-        "wa-wac-314-55-105"
+        "wa-wac-314-55-105",
+        "wa-wac-314-55-106",
+        "wa-wac-314-55-077",
+        "wa-wac-314-55-095",
+        "wa-wac-314-55-1055"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "expected",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "WAC 314-55-105(9)-(10), 079(12)",
+      "must_include": [
+        "Check that labels, symbols and lot numbers match the manifest when product arrives",
+        "Give customers the lab name and test results on request",
+        "Keep lot, batch or inventory IDs legible on anything returned"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-105",
+        "wa-wac-314-55-079"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "WAC 314-55-155",
+      "must_include": [
+        "Internal check against false claims, overconsumption, therapeutic claims, youth appeal, look-alike state logos and out-of-state targeting",
+        "No ads within 1,000 feet of schools, playgrounds, parks, libraries and similar sites, or on public transit vehicles and stops",
+        "Four required warnings at 10% of the largest type; 21+ notice on ads other than trade name signs",
+        "Retail: up to four signs of 1,600 sq in each on the main entrance side, plus billboards and two trade name signs; no plant or product pictures",
+        "No giveaways or merchandise, except incidental paraphernalia such as matches worth under $1, with only the store's branding and no purchase required",
+        "Coupons may not drop the price below acquisition cost",
+        "Free or donated medical product only for patients and providers at endorsed stores"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-155",
+        "wa-wsr-26-12-082"
       ]
     },
     {
       "policy": "ownership-reporting",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "distribution"
       ],
-      "citation": "WAC 314-55-120",
+      "citation": "WAC 314-55-120, 125, 130, 135, 140, 020(1)(f), 035",
       "must_include": [
-        "Prior approval before owner, officer, member or financier changes",
+        "Prior approval before owner, officer, member or financier changes, a move, or a change to the operating or floor plan",
         "Notice of marital status changes of any true party of interest",
-        "Documents needed to remove a party"
+        "Documents needed to remove a party: signed agreement, court order, or proof of notice with no objection within 90 days",
+        "Source of funds disclosed before money goes into the business",
+        "Written notice before closing for more than 30 days or for good, and at once on notice of eviction",
+        "A guardian, executor or trustee notifies the LCB if a licensee dies or is incapacitated"
       ],
       "source_ids": [
-        "wa-wac-314-55-120"
+        "wa-wac-314-55-120",
+        "wa-wac-314-55-125",
+        "wa-wac-314-55-130",
+        "wa-wac-314-55-135",
+        "wa-wac-314-55-140",
+        "wa-wac-314-55-020",
+        "wa-wac-314-55-035"
       ]
     },
     {
-      "policy": "inventory",
+      "policy": "ownership-reporting",
       "required": "required",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail"
+        "testing"
       ],
-      "citation": "WAC 314-55-083(4)",
+      "citation": "WAC 314-55-0995(2), (3)(f), (3)(i)",
       "must_include": [
-        "Keep a complete inventory of all cannabis, products, seeds, plant tissue, clones and waste",
-        "Physically tag each item with its traceability identifier",
-        "Track plants 8 inches tall or wide individually",
-        "Record harvests, destruction, transport, theft, lab samples and trade samples",
-        "Link each extract or infused product to its source lot"
+        "LCB notice within 48 hours of any change in WSDA accreditation status",
+        "Affidavit disclosing any financial interest in a producer or processor",
+        "Renewal documents sent 30 to 60 days before the one-year certification ends"
       ],
       "source_ids": [
-        "wa-wac-314-55-083"
+        "wa-wac-314-55-0995"
       ]
     },
     {
@@ -1108,10 +2012,12 @@
       "must_include": [
         "No money or value to another licensee: gifts, discounts, loans, premiums, rebates, free product, treats or services",
         "No tie-in sales or undue influence; all licensees involved are equally responsible",
-        "Branded promotional items to retailers and staff only, $30 or less, not passed to customers",
-        "Trade samples only on request, recorded in traceability, labeled TRADE SAMPLE - NOT FOR RESALE OR DONATION",
-        "Sample caps: 3.5 g flower, 1 g concentrate, 100 mg infused; 96 or 120 units per recipient per quarter",
-        "Retailers give samples only to paid employees (30 units per quarter); never to customers",
+        "Branded promotional items to retailers and staff only, $30 or less, not passed to customers and not aimed at youth",
+        "Trade samples only when the other licensee asked or agreed, recorded in traceability, on their own manifest, labeled TRADE SAMPLE - NOT FOR RESALE OR DONATION",
+        "Sample unit caps: 3.5 g flower, 1 g concentrate, 100 mg infused",
+        "Per calendar quarter: 96 flower units from a producer to a processor; 120 units from a processor to a retailer",
+        "A written policy on which owners and paid employees may use samples; never as pay or a reward",
+        "Retailers record each employee's samples by name, 30 units a quarter at most, and never give samples to customers",
         "Retailers may not require items or services as a condition of buying"
       ],
       "source_ids": [
@@ -1124,20 +2030,221 @@
       "policy": "recall",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "distribution"
       ],
-      "citation": "WAC 314-55-225",
+      "citation": "WAC 314-55-225(2)-(3)",
       "must_include": [
         "Named recall coordinator",
         "Steps to identify and isolate affected product",
-        "Steps to retrieve and destroy product, coordinated with the local LCB enforcement officer",
-        "Communications plan: notify receiving licensees and issue a press release or public notice if product reached consumers",
+        "Steps to retrieve and destroy product, coordinated with and overseen by the local LCB enforcement officer",
+        "Communications plan: notify every licensee that received the product and issue a press release or public notice if it reached stores or consumers",
         "Immediately notify the local LCB enforcement officer when you start a recall; do not destroy product before that",
         "Track amount affected and amount returned; report progress to the LCB at least weekly",
         "Non-risk market withdrawals (looks, packaging defects): notify the LCB officer within 48 hours"
       ],
       "source_ids": [
         "wa-wac-314-55-225"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "WAC 314-55-077(4), 104(12); WAC 16-131-090; WAC 246-70-070",
+      "must_include": [
+        "Edible facilities kept clean and sanitary under WSDA food rules",
+        "Enclosed edible processing room, separate from other licensed areas, with a current to-scale floor plan",
+        "Extraction: written operating procedures and good manufacturing practices before making extracts for sale",
+        "DOH-compliant product: hygiene, hand washing, waste, surfaces, lighting, pest control, water, toilets, and storage of toxic cleaners",
+        "Sick workers or workers with open sores kept away from product"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-077",
+        "wa-wac-314-55-104",
+        "wa-wac-16-131",
+        "wa-wac-246-70"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "expected",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "WAC 246-70-070(2)",
+      "must_include": [
+        "Required for growers of DOH-compliant product: adopt and enforce sanitation policies",
+        "Workers who are sick or have open sores kept out of operations that could contaminate product",
+        "Hand washing with running water, clean habits, no litter, cleanable floors, walls and ceilings",
+        "Protection against pests, safe water, clean toilets, and separate storage of toxic cleaners"
+      ],
+      "source_ids": [
+        "wa-wac-246-70"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "WAC 314-55-104(5)-(8), (12)",
+      "must_include": [
+        "Extractors: engineer-certified closed loop system with a serial number, on file with the LCB",
+        "Local fire code official approval of the equipment and the room",
+        "Safety data sheets within reach of everyone who uses solvents or gases",
+        "Solvents at least 99% pure; CO2 vessels rated to 600 psi",
+        "Written operating procedures"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-104"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "WAC 16-309-090",
+      "must_include": [
+        "Safety manual that follows OSHA laboratory guidance",
+        "Protective equipment and chemical spill steps, with staff competency documented",
+        "Access to medical care after an exposure, at no cost to the worker",
+        "Backups that protect records from loss"
+      ],
+      "source_ids": [
+        "wa-wac-16-309"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "retail"
+      ],
+      "citation": "WAC 314-55-135, 140, 083, 082",
+      "must_include": [
+        "Theft recorded in the tracking system",
+        "Written LCB notice before closing more than 30 days, and at once on notice of eviction",
+        "Proof of $1,000,000 liability insurance ready to show",
+        "Who steps in if an owner dies or is incapacitated"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-135",
+        "wa-wac-314-55-140",
+        "wa-wac-314-55-083",
+        "wa-wac-314-55-082"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "WAC 246-71-020, -040, -050, -100, -990; WAC 314-55-080, 090",
+      "must_include": [
+        "For stores with a medical endorsement",
+        "Only a certified consultant enters people in the database and prints cards; check photo ID for patients 18 and older",
+        "Do not keep or copy authorization forms or recognition cards",
+        "Do not put patient information in any other system without written permission, unless the law requires it",
+        "Use photos and patient information only for database entry and card replacement",
+        "Report lost or compromised database access within one business day, by phone and in writing",
+        "Tell the Department of Health and the database vendor in writing without delay when a person with access leaves",
+        "Collect and send in the $1 card fee"
+      ],
+      "source_ids": [
+        "wa-wac-246-71",
+        "wa-wac-314-55-080",
+        "wa-wac-314-55-090"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "expected",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "WAC 314-55-079(12), 105(10), 225",
+      "must_include": [
+        "Take back opened product only in the original package with a legible lot, batch or inventory ID",
+        "Give the lab name and test results on request",
+        "Safety problems go to the recall coordinator; the recall plan covers the notices to the LCB, licensees and the public"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-079",
+        "wa-wac-314-55-105",
+        "wa-wac-314-55-225"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "WAC 314-55-115, 117, 089(5)",
+      "must_include": [
+        "Pay at or before delivery, or start a check, card or bank transfer by the first business day after",
+        "Checks and transfers completed within five business days of delivery",
+        "Written agreement before any electronic funds transfer",
+        "Bounced payment: paid in full by 3 p.m. the next business day after notice; no deliveries until then",
+        "No credit between licensees",
+        "Payment service providers: licensed where required, no stake in a licensee, U.S. dollar prices, fee shown with a chance to cancel",
+        "Excise tax set aside: it is held in trust for the state"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-115",
+        "wa-wac-314-55-117",
+        "wa-wac-314-55-089",
+        "wa-rcw-69-50-535"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LCB, Air Quality and Odor Controls Requirements; Department of Ecology guidance",
+      "must_include": [
+        "Which clean air agency covers your county and what permit or registration it requires",
+        "King, Kitsap, Pierce and Snohomish: Order of Approval from the Puget Sound Clean Air Agency",
+        "Odor and volatile organic compounds kept from becoming an off-site nuisance",
+        "No burning of cannabis or plant waste"
+      ],
+      "source_ids": [
+        "wa-lcb-air",
+        "wa-ecology-cannabis"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "WAC 314-55-097(2)-(3); Department of Ecology guidance",
+      "must_include": [
+        "Water source and water right: permit for surface water or more than 5,000 gallons a day of groundwater",
+        "Where wastewater goes, and any pretreatment or discharge permit",
+        "Dangerous waste check for solvents and for concentrated cannabis waste at 10% THC or more",
+        "Storage of fertilizers, pesticides and solvents"
+      ],
+      "source_ids": [
+        "wa-wac-314-55-097",
+        "wa-ecology-cannabis"
       ]
     }
   ],
@@ -1146,14 +2253,15 @@
       "id": "excise-tax-stack",
       "title": "37% excise tax plus sales tax",
       "who": "Retailers, and growers who sell to them",
-      "problem": "Washington adds a 37% cannabis excise tax to the retail price, and regular state and local sales tax is charged on top of that. Stores must file monthly, even with no sales, and pay a 2% penalty if late.",
+      "problem": "Washington adds a 37% cannabis excise tax to the retail price, and the 6.5% state sales tax plus local sales tax is charged on the price too. Stores must file monthly, even with no sales, and a late balance grows by 2% a month.",
       "elsewhere": "Oregon's state retail tax is 17%, with up to 3% more in some cities and counties. Colorado charges a 15% retail marijuana sales tax plus a 15% excise tax on the grower's first transfer. Nevada charges 15% at first wholesale sale and 10% at retail.",
       "reform_ideas": [
         {
           "idea": "Replace the flat 37% with a tax per gram or per milligram of THC",
-          "example": "Washington HB 2433 (2025-26) proposed per-unit rates such as $2.75 per gram for small flower packages",
+          "example": "Washington HB 2433 (2026) proposed per-unit rates such as $2.75 per gram for flower packages under 7 grams. It got a first reading on January 13, 2026 and went no further",
           "source_ids": [
-            "wa-hb2433"
+            "wa-hb2433",
+            "wa-hb2433-history"
           ]
         },
         {
@@ -1167,6 +2275,8 @@
       "source_ids": [
         "wa-rcw-69-50-535",
         "wa-lcb-tax-guide",
+        "wa-wac-314-55-092",
+        "wa-tax-guide-2026",
         "or-dor-marijuana-tax",
         "co-dor-marijuana-sales-tax",
         "co-dor-marijuana-excise-tax",
@@ -1177,7 +2287,7 @@
       "id": "flat-fee-small-growers",
       "title": "Small growers pay the same fee as big ones",
       "who": "Tier 1 producers (under 4,000 sq ft)",
-      "problem": "A Tier 1 grow under 4,000 square feet pays the same $1,781 yearly fee as a Tier 3 grow of up to 30,000 square feet, and both pay the same tracking and camera costs.",
+      "problem": "A Tier 1 grow under 4,000 square feet pays the same $1,781 yearly fee as a Tier 3 grow of up to 30,000 square feet. A 2026 law raised the fee by $400 for all of them. The same camera, badge and tracking rules apply to every tier.",
       "elsewhere": "Oregon scales grower fees by size: Micro Tier I pays $1,000 a year and the largest tier pays $5,750.",
       "reform_ideas": [
         {
@@ -1189,8 +2299,9 @@
         }
       ],
       "source_ids": [
-        "wa-rcw-69-50-325",
+        "wa-ehb2681-sl",
         "wa-wac-314-55-075",
+        "wa-wac-314-55-083",
         "or-olcc-order-14-2024"
       ]
     },
@@ -1198,7 +2309,7 @@
       "id": "closed-market-consolidation",
       "title": "No new grow licenses and a consolidated supply chain",
       "who": "Small and social equity producers; people who want to start a farm",
-      "problem": "The producer application window is closed, each entity may hold up to three producer licenses, and growers can sell only wholesale to processors and other producers. In 2026 Senate testimony, witnesses described a limited number of licenses, overproduction and a consolidated supply chain, and said small producers compete in a highly consolidated market.",
+      "problem": "The LCB is not taking new producer applications, each owner group may hold up to three producer licenses, and growers can sell only wholesale to processors and other producers. In 2026 Senate testimony, witnesses described a limited number of licenses, overproduction and a consolidated supply chain.",
       "elsewhere": "Washington allowed producer cooperatives starting June 11, 2026 (HB 1941, up to three producer licenses per co-op), so small farms can process and market together. Witnesses said Washington already has 54 agricultural cooperatives in other crops.",
       "reform_ideas": [
         {
@@ -1212,14 +2323,15 @@
       "source_ids": [
         "wa-wac-314-55-075",
         "wa-sbr-1941-lc",
-        "wa-hbr-1941-final"
+        "wa-hbr-1941-final",
+        "wa-lcb-liq1387"
       ]
     },
     {
       "id": "ccrs-manual-uploads",
       "title": "Weekly file uploads with no API",
       "who": "Every licensee, most of all small farms without software staff",
-      "problem": "CCRS does not assign tag numbers, so you create your own. You upload CSV files weekly (by Sunday) whenever anything changed, fix error files, and generate manifests only through CCRS. The LCB says there is no API, so automatic syncing needs a paid integrator the licensee chooses.",
+      "problem": "CCRS does not assign tag numbers, so you create your own. You upload CSV files by the Sunday after any week when something changed, fix error files, and get manifests only through CCRS. The LCB says there is no API, so automatic syncing takes an outside integrator from the LCB's approved list.",
       "elsewhere": "Oregon and Colorado require licensees to buy plant tags from the state's tracking vendor and pay all tag and vendor fees; Colorado also requires a daily close-of-business inventory reconciliation.",
       "reform_ideas": [],
       "source_ids": [
@@ -1239,9 +2351,10 @@
       "reform_ideas": [
         {
           "idea": "Require a public vote before a local retail ban, and keep zoning with local governments",
-          "example": "Washington HB 1650 (2023-24) proposed bans only by ballot measure starting July 1, 2027",
+          "example": "Washington HB 1650 (2023-24) proposed bans only by ballot measure starting July 1, 2027. It stalled in House Appropriations in February 2024",
           "source_ids": [
-            "wa-hba-1650-2024"
+            "wa-hba-1650-2024",
+            "wa-hb1650-history"
           ]
         },
         {
@@ -1263,7 +2376,7 @@
       "display": "$1,781 a year for every tier, including Tier 1 (under 4,000 sq ft)",
       "usd": 1781,
       "source_ids": [
-        "wa-rcw-69-50-325",
+        "wa-ehb2681-sl",
         "wa-wac-314-55-075"
       ]
     },
@@ -1271,7 +2384,7 @@
       "display": "$250 plus fingerprint fees",
       "usd": 250,
       "source_ids": [
-        "wa-rcw-69-50-325",
+        "wa-ehb2681-sl",
         "wa-wac-314-55-075"
       ]
     },
@@ -1283,13 +2396,15 @@
       ]
     },
     "other_cannabis_taxes": {
-      "display": "Regular state and local sales tax on top of the excise tax; medical sales at endorsed stores exempt from excise until June 30, 2029",
+      "display": "6.5% state sales tax plus local sales tax on top of the excise tax; compliant medical product at endorsed stores exempt from excise until June 30, 2029; state B&O tax on every sale",
       "source_ids": [
-        "wa-rcw-69-50-535"
+        "wa-rcw-69-50-535",
+        "wa-tax-guide-2026",
+        "wa-dor-bo-2027"
       ]
     },
     "track_trace_system": {
-      "display": "CCRS (state system, weekly CSV uploads, no API)",
+      "display": "CCRS (state system, CSV uploads by Sunday for any week with changes, no API)",
       "source_ids": [
         "wa-lcb-ccrs-faq"
       ]
@@ -1309,11 +2424,13 @@
       ]
     },
     "license_cap": {
-      "display": "Yes: producer window closed; up to 3 producer and 5 retail licenses per owner group",
+      "display": "Yes: no general applications for producer, processor or retail licenses; up to 3 producer, 3 processor and 5 retail per owner group",
       "yes": true,
       "source_ids": [
+        "wa-lcb-liq1387",
         "wa-wac-314-55-075",
-        "wa-rcw-69-50-325"
+        "wa-wac-314-55-077",
+        "wa-wac-314-55-079"
       ]
     },
     "local_opt_out": {
@@ -1327,8 +2444,7 @@
       "display": "No home delivery to consumers",
       "yes": false,
       "source_ids": [
-        "wa-lcb-delivery-report",
-        "wa-hb2504-2026"
+        "wa-wac-314-55-079"
       ]
     },
     "social_equity_program": {
@@ -1390,7 +2506,7 @@
       "publisher": "Washington State Legislature",
       "title": "WAC 314-55-083, Security and traceability requirements",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-083",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-10-02"
     },
     {
       "id": "wa-wac-314-55-085",
@@ -1398,7 +2514,7 @@
       "publisher": "Washington State Legislature",
       "title": "WAC 314-55-085, Transportation of cannabis",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-085",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-wac-314-55-087",
@@ -1406,7 +2522,7 @@
       "publisher": "Washington State Legislature",
       "title": "WAC 314-55-087, Recordkeeping requirements",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-087",
-      "retrieved_on": "2026-09-22"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-wac-314-55-095",
@@ -1438,7 +2554,7 @@
       "publisher": "Washington State Legislature",
       "title": "WAC 314-55-105, Packaging and labeling",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-105",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-18"
     },
     {
       "id": "wa-wac-314-55-108",
@@ -1462,7 +2578,7 @@
       "publisher": "Washington State Legislature",
       "title": "WAC 314-55-155, Advertising requirements",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-155",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-10-01"
     },
     {
       "id": "wa-wac-314-55-570",
@@ -1470,7 +2586,7 @@
       "publisher": "Washington State Legislature",
       "title": "WAC 314-55-570, Social equity in cannabis program",
       "url": "https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2055%20%20CHAPTER/WAC%20314%20-%2055%20-570.htm",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-10-02"
     },
     {
       "id": "wa-rcw-69-50-325",
@@ -1502,7 +2618,7 @@
       "publisher": "Washington State Liquor and Cannabis Board",
       "title": "CCRS Frequently Asked Questions",
       "url": "https://lcb.wa.gov/ccrs/faq",
-      "retrieved_on": "2026-12-11"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-lcb-ps21-10",
@@ -1518,15 +2634,7 @@
       "publisher": "Washington State Liquor and Cannabis Board",
       "title": "Cannabis Tax Reporting Guide",
       "url": "https://lcb.wa.gov/node/6121",
-      "retrieved_on": "2026-11-17"
-    },
-    {
-      "id": "wa-lcb-delivery-report",
-      "kind": "regulator",
-      "publisher": "Washington State Liquor and Cannabis Board",
-      "title": "Home Delivery of Medical Marijuana, report to the Legislature (2018)",
-      "url": "https://lcb.wa.gov/sites/default/files/publications/Legislative%20Reports/WSLCB-Delivery%20Report%20Final.pdf",
-      "retrieved_on": "2026-10-28"
+      "retrieved_on": "2026-12-22"
     },
     {
       "id": "wa-hb2504-2026",
@@ -1542,7 +2650,7 @@
       "publisher": "Washington State Legislature",
       "title": "HB 2433 (2025-26), cannabis excise tax by unit (bill text)",
       "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2433.pdf",
-      "retrieved_on": "2026-11-17"
+      "retrieved_on": "2026-12-19"
     },
     {
       "id": "wa-hbr-1941-final",
@@ -1558,7 +2666,7 @@
       "publisher": "Washington State Legislature",
       "title": "Senate Bill Report, EHB 1941, Senate Labor & Commerce (testimony)",
       "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/1941.E%20SBR%20LC%20TA%2026.pdf",
-      "retrieved_on": "2026-09-23"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-hba-1650-2024",
@@ -1566,7 +2674,7 @@
       "publisher": "Washington State Legislature",
       "title": "House Bill Analysis, HB 1650 (2024), local cannabis retail bans",
       "url": "https://lawfilesext.leg.wa.gov/Biennium/2023-24/Htm/Bill%20Reports/House/1650%20HBA%20RSG%2024.htm",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-leg-district-finder",
@@ -1598,7 +2706,7 @@
       "publisher": "Oregon Department of Revenue",
       "title": "Marijuana tax for businesses",
       "url": "https://www.oregon.gov/dor/programs/businesses/pages/marijuana.aspx",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "co-dor-marijuana-sales-tax",
@@ -1606,7 +2714,7 @@
       "publisher": "Colorado Department of Revenue, Taxation Division",
       "title": "Marijuana Sales Tax",
       "url": "https://tax.colorado.gov/marijuana-sales-tax",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-23"
     },
     {
       "id": "co-dor-marijuana-excise-tax",
@@ -1614,7 +2722,7 @@
       "publisher": "Colorado Department of Revenue, Taxation Division",
       "title": "Marijuana Excise Tax",
       "url": "https://tax.colorado.gov/marijuana-excise-tax",
-      "retrieved_on": "2026-10-22"
+      "retrieved_on": "2026-12-22"
     },
     {
       "id": "nv-tax-cannabis",
@@ -1622,19 +2730,19 @@
       "publisher": "Nevada Department of Taxation",
       "title": "Cannabis Tax",
       "url": "https://tax.nv.gov/tax-types/cannabis-tax/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "or-oar-845-025-7520",
-      "kind": "statute",
+      "kind": "compilation",
       "publisher": "Cornell Law School Legal Information Institute (Oregon Administrative Rules text)",
       "title": "OAR 845-025-7520, Unique identification (UID) tags",
       "url": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-845-025-7520",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "co-ccr-3-805",
-      "kind": "statute",
+      "kind": "compilation",
       "publisher": "Cornell Law School Legal Information Institute (Code of Colorado Regulations text)",
       "title": "1 CCR 212-3, Rule 3-805, Inventory Tracking System",
       "url": "https://www.law.cornell.edu/regulations/colorado/1-CCR-212-3-3-805",
@@ -1646,7 +2754,7 @@
       "publisher": "Oregon Legislature",
       "title": "ORS chapter 475C (including 475C.950)",
       "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors475c.html",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-wac-314-55-018",
@@ -1654,7 +2762,7 @@
       "publisher": "Washington State Legislature (WAC)",
       "title": "WAC 314-55-018, Prohibited practices: money advances, undue influence, tie-in sales",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-018",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-wac-314-55-096",
@@ -1662,7 +2770,7 @@
       "publisher": "Washington State Legislature (WAC)",
       "title": "WAC 314-55-096, Trade samples",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-096",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-16"
     },
     {
       "id": "wa-rcw-69-50-585",
@@ -1670,7 +2778,7 @@
       "publisher": "Washington State Legislature (RCW)",
       "title": "RCW 69.50.585, Branded promotional items; nominal value; personal services",
       "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.585",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-wac-314-55-225",
@@ -1678,7 +2786,7 @@
       "publisher": "Washington State Legislature (code reviser)",
       "title": "WAC 314-55-225, Cannabis recalls",
       "url": "https://lawfilesext.leg.wa.gov/law/WACPDF/WAC%20314%20%20TITLE/WAC%20314%20-%2055%20%20CHAPTER/WAC%20314%20-%2055%20-225.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "or-olcc-order-14-2024",
@@ -1686,23 +2794,559 @@
       "publisher": "Oregon Liquor and Cannabis Commission (permanent administrative order filed with the Oregon Secretary of State)",
       "title": "Permanent Administrative Order OLCC 14-2024, amending OAR 845-025-1060 Fees and other rules (filed 12/20/2024, effective 3/31/2025)",
       "url": "https://oregon.gov/olcc/marijuana/Documents/Rules/2024-MJ-EFF033125.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-wac-314-55-110",
-      "kind": "regulator",
+      "kind": "statute",
       "publisher": "Washington State Legislature (Washington Administrative Code)",
       "title": "WAC 314-55-110, Licensee responsibilities",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-110",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "wa-wac-314-55-125",
-      "kind": "regulator",
+      "kind": "statute",
       "publisher": "Washington State Legislature (Washington Administrative Code)",
       "title": "WAC 314-55-125, Change of location",
       "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-125",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-015",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-015, General information about cannabis licenses",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-015",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-020",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-020, Cannabis license qualifications and application process",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-020",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "wa-wac-314-55-035",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-035, Qualifying for a cannabis license",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-035",
+      "retrieved_on": "2026-10-24"
+    },
+    {
+      "id": "wa-wac-314-55-055",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-055, Cannabis retailer license forfeiture",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-055",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-073",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-073, Cannabis research license",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-073",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-077",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-077, Cannabis processor license",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-077",
+      "retrieved_on": "2026-10-13"
+    },
+    {
+      "id": "wa-wac-314-55-079",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-079, Cannabis retailer license",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-079",
+      "retrieved_on": "2026-12-20"
+    },
+    {
+      "id": "wa-wac-314-55-080",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-080, Medical cannabis endorsement",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-080",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-082",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-082, Insurance requirements",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-082",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "wa-wac-314-55-084",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-084, Cannabis plant production",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-084",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "wa-wac-314-55-086",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-086, Mandatory signage",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-086",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-089",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-089, Tax and reporting requirements",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-089",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-090",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-090, Medical cannabis patient excise tax exemption",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-090",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-092",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-092, Failure to pay excise taxes and late payment",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-092",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-099",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-099, Standardized scales",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-099",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-0995",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-0995, Laboratory certification requirements",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-0995",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "wa-wac-314-55-101",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-101, Quality control sampling",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-101",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "wa-wac-314-55-104",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-104, Cannabis processor license extraction requirements",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-104",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "wa-wac-314-55-1055",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-1055, Ingredient disclosure",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-1055",
+      "retrieved_on": "2026-10-16"
+    },
+    {
+      "id": "wa-wac-314-55-106",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-106, Cannabis warning symbol requirement",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-106",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-115",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-115, Methods of payment",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-115",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-117",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-117, Use of payment services by retailers",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-117",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-130",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-130, Change of business name",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-130",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-135",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-135, Discontinue cannabis sales",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-135",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-140",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-140, Death or incapacity of a cannabis licensee",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-140",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-147",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-147, Retail sales hours",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-147",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-150",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-150, Forms of acceptable identification",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-150",
+      "retrieved_on": "2026-10-26"
+    },
+    {
+      "id": "wa-wac-314-55-185",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-185, LCB right to inspect",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-185",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-310",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-310, Transportation license",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-310",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-410",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-410, Cooperatives",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-410",
+      "retrieved_on": "2026-09-30"
+    },
+    {
+      "id": "wa-wac-314-55-415",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-415, Recordkeeping and reporting for cooperatives",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-415",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-5055",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-5055, Resolution options",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-5055",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-509",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-509, Penalty structure",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-509",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-520",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-520, Category I violations",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-520",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-314-55-521",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-521, Category II violations",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-521",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-522",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-522, Category III violations",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-522",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-523",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-523, Category IV violations",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-523",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-524",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "WAC 314-55-524, Category V violations",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-524",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-wac-314-55-full",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "Chapter 314-55 WAC (sections 005 through 035 read)",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55&full=true",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "wa-rcw-69-50-328",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "RCW 69.50.328, Producers and processors may not have an interest in a retailer",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.328",
+      "retrieved_on": "2026-10-02"
+    },
+    {
+      "id": "wa-rcw-69-50-331",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "RCW 69.50.331, Application for license",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-246-70",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "Chapter 246-70 WAC, Medical cannabis product compliance",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-70&full=true",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wac-246-71",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "Chapter 246-71 WAC, Medical cannabis authorization database",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-71&full=true",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "wa-wac-246-72",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "Chapter 246-72 WAC, Medical cannabis consultant certificate",
+      "url": "https://lawfilesext.leg.wa.gov/Law/WACPDF/WAC%20246%20%20TITLE/WAC%20246%20-%2072%20%20CHAPTER/WAC%20246%20-%2072%20%20COMBINEDCHAPTER.pdf",
+      "retrieved_on": "2026-11-16"
+    },
+    {
+      "id": "wa-wac-16-131",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "Chapter 16-131 WAC, Cannabis-infused edible processing",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=16-131&full=true",
+      "retrieved_on": "2026-09-28"
+    },
+    {
+      "id": "wa-wac-16-309",
+      "kind": "statute",
+      "publisher": "Washington State Department of Agriculture (Washington State Register)",
+      "title": "WSR 24-09-079, permanent rule creating chapter 16-309 WAC, Cannabis laboratory accreditation standards",
+      "url": "https://lawfilesext.leg.wa.gov/law/wsr/2024/09/24-09-079.htm",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "id": "wa-wac-16-310",
+      "kind": "statute",
+      "publisher": "Washington State Department of Agriculture (Washington State Register)",
+      "title": "WSR 24-13-102, permanent rule creating chapter 16-310 WAC, Accreditation of cannabis laboratories",
+      "url": "https://lawfilesext.leg.wa.gov/law/wsr/2024/13/24-13-102.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-wsr-26-12-082",
+      "kind": "statute",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "WSR 26-12-082, permanent rule amending WAC 314-55-155, Advertising",
+      "url": "https://lcb.wa.gov/sites/default/files/2026-06/WSR_26-12-082.pdf",
+      "retrieved_on": "2026-10-28"
+    },
+    {
+      "id": "wa-ehb2681-sl",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "EHB 2681, Chapter 262, Laws of 2026 (cannabis license fees; amends RCW 69.50.325)",
+      "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2681.SL.pdf?q=20260422133139",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-essb5403-sl",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "ESSB 5403, Chapter 250, Laws of 2025 (financial interest agreements; amends RCW 69.50.325)",
+      "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5403-S.SL.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-ehb1941-sl",
+      "kind": "statute",
+      "publisher": "Washington State Legislature",
+      "title": "EHB 1941, Chapter 218, Laws of 2026 (producer cooperatives)",
+      "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1941.SL.pdf",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "wa-hb2433-history",
+      "kind": "government",
+      "publisher": "Washington State Legislature",
+      "title": "HB 2433 (2025-26), bill summary and history",
+      "url": "https://app.leg.wa.gov/billsummary?BillNumber=2433&Year=2025",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-hb1650-history",
+      "kind": "government",
+      "publisher": "Washington State Legislature",
+      "title": "HB 1650 (2023-24), bill summary and history",
+      "url": "https://app.leg.wa.gov/billsummary?BillNumber=1650&Year=2023",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-tax-guide-2026",
+      "kind": "government",
+      "publisher": "Washington State Legislature, fiscal committees",
+      "title": "2026 Guide to Washington State Tax Structure",
+      "url": "https://fiscal.wa.gov/Revenue/2026GuideToWashingtonStateTaxStructure.pdf",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "wa-lcb-liq1387",
+      "kind": "regulator",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "LIQ 1387, Cannabis License Fee and Description Sheet",
+      "url": "https://lcb.wa.gov/sites/default/files/2026-06/LIQ-1387-Cannabis-License-Fee-and-Description-Sheet.pdf",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "wa-lcb-fee-notice",
+      "kind": "regulator",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "Cannabis License Fees Increase July 1, 2026 (notice)",
+      "url": "https://content.govdelivery.com/accounts/WALCB/bulletins/41b756e",
+      "retrieved_on": "2026-09-27"
+    },
+    {
+      "id": "wa-lcb-air",
+      "kind": "regulator",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "Air Quality and Odor Controls Requirements",
+      "url": "https://lcb.wa.gov/node/5952",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-lcb-minors-2025",
+      "kind": "regulator",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "CR-103 memo, Minors on non-retail cannabis premises (June 18, 2025)",
+      "url": "https://lcb.wa.gov/sites/default/files/2025-06/MinorsOnPremises_CR103_memo_final.pdf",
+      "retrieved_on": "2026-11-01"
+    },
+    {
+      "id": "wa-lcb-recent-rules",
+      "kind": "regulator",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "Recent rulemaking activity",
+      "url": "https://lcb.wa.gov/rules/recent-rulemaking-activity",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "wa-lcb-current-rules",
+      "kind": "regulator",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "Current rulemaking activity",
+      "url": "https://lcb.wa.gov/laws/current-rulemaking-activity",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "wa-lcb-1941-cr102",
+      "kind": "regulator",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "CR-102 memo, Cannabis producer cooperatives (proposed, November 4, 2026)",
+      "url": "https://lcb.wa.gov/sites/default/files/2026-11/CR102_Memo_producer_coop_1941.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-lcb-5403-cr102",
+      "kind": "regulator",
+      "publisher": "Washington State Liquor and Cannabis Board",
+      "title": "CR-102 memo, Financial interest agreements (proposed, November 4, 2026)",
+      "url": "https://lcb.wa.gov/sites/default/files/2026-11/ESSB5403%20CR102%20Memo_w_attachments.pdf",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "id": "wa-ecology-cannabis",
+      "kind": "government",
+      "publisher": "Washington State Department of Ecology",
+      "title": "Guidance for cannabis businesses",
+      "url": "https://ecology.wa.gov/regulations-permits/guidance-technical-assistance/guidance-for-cannabis-businesses",
+      "retrieved_on": "2026-10-27"
+    },
+    {
+      "id": "wa-dor-retailers",
+      "kind": "government",
+      "publisher": "Washington State Department of Revenue",
+      "title": "Cannabis retailers",
+      "url": "https://dor.wa.gov/taxes-rates/taxes-due-cannabis/cannabis-retailers",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "wa-dor-medical",
+      "kind": "government",
+      "publisher": "Washington State Department of Revenue",
+      "title": "Cannabis retailers with medical endorsement",
+      "url": "https://dor.wa.gov/taxes-rates/taxes-due-cannabis/cannabis-retailers-medical-endorsement",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-dor-producers",
+      "kind": "government",
+      "publisher": "Washington State Department of Revenue",
+      "title": "Cannabis producers",
+      "url": "https://dor.wa.gov/taxes-rates/taxes-due-cannabis/cannabis-producers",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "wa-dor-bo-2027",
+      "kind": "government",
+      "publisher": "Washington State Department of Revenue",
+      "title": "B&O tax rate increases to 0.5% for certain activities",
+      "url": "https://dor.wa.gov/forms-publications/publications-subject/special-notices/bo-tax-rate-increases-05-certain-activities-and-new-line-codes",
+      "retrieved_on": "2026-12-24"
     }
   ],
   "attempts": [
@@ -1712,67 +3356,48 @@
       "result": "blocked by this session's network proxy (curl); PDF copy on lawfilesext.leg.wa.gov read instead"
     },
     {
-      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-087",
-      "on": "2026-12-21",
-      "result": "opened (fetch tool served a stored copy dated 2026-09-22)"
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors475c.html",
+      "on": "2026-12-25",
+      "result": "opened, but the page is cut off before the text of ORS 475C.950; only the section title was read"
     },
     {
-      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-083",
-      "on": "2026-12-21",
-      "result": "opened (stored copy dated 2026-10-02)"
-    },
-    {
-      "url": "https://lawfilesext.leg.wa.gov/law/WACPDF/WAC%20314%20%20TITLE/WAC%20314%20-%2055%20%20CHAPTER/WAC%20314%20-%2055%20-225.pdf",
-      "on": "2026-12-21",
-      "result": "opened"
-    },
-    {
-      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-083",
-      "on": "2026-12-21",
-      "result": "WebFetch served stored copy dated 2026-10-02, not a live read today"
-    },
-    {
-      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-087",
-      "on": "2026-12-21",
-      "result": "stored copy dated 2026-09-22"
-    },
-    {
-      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=314-55-083",
-      "on": "2026-12-21",
-      "result": "stored copy dated 2026-10-02"
-    },
-    {
-      "url": "https://lcb.wa.gov/ccrs/faq",
-      "on": "2026-12-21",
-      "result": "stored copy dated 2026-12-20"
+      "url": "https://lcb.wa.gov/licensing/renew-your-license",
+      "on": "2026-12-25",
+      "result": "opened; covers liquor licenses only"
     }
   ],
   "gaps": [
-    "Several WAC and RCW pages were served from a stored copy; retrieved_on shows the date of that copy, not today.",
-    "The current state sales tax rate added on top of the 37% excise was not read from a Department of Revenue page.",
-    "No statewide count of local bans, and no count of Tier 1 versus Tier 2/3 licenses, was found on an official page.",
-    "Home delivery: the clearest LCB statement is its 2018 report; the current statute section that bars delivery was not read.",
-    "Status of HB 1650 (local bans by public vote) and HB 2433 (per-unit tax) after the 2026 session was not confirmed.",
-    "The recall rule (WAC 314-55-225), penalty schedule (WAC 314-55-520 and following) and any required written security or emergency plan were not read.",
-    "CCRS has no published state fee; the cost of third-party integrators is not on an official page.",
-    "WAC 314-55-083 sets no count or reconciliation frequency for inventory.",
-    "WAC 314-55-018 does not itself list credit or equipment; exceptions sit in WAC 314-55-096 and RCW 69.50.585.",
-    "WAC 314-55-087 (records) and the CCRS FAQ were not re-read today.",
-    "Waste, transport, sales-id and employee-training entries were not re-read today; left untouched.",
-    "WAC 314-55-106 (universal symbol design) not read.",
-    "Chapter 314-55 WAC sections read set no deadline to notify the LCB of theft, loss, a security breach or an alarm or camera outage; theft is recorded in the traceability system.",
-    "No WAC rule found requiring written SOPs to be signed, reviewed on a schedule or submitted, beyond the recall plan and the POS system description."
+    "Many WAC and RCW pages were served from a stored copy; retrieved_on shows the date of that copy. Chapter 314-55 WAC showed a last update of July 1, 2026, and the LCB's rulemaking pages of December 21, 2026 list no later cannabis rule adopted.",
+    "The chapter 314-55 WAC sections read set no deadline to tell the LCB about a theft, break-in, or alarm or camera outage, no inventory count schedule and no waste holding period.",
+    "The LCB's renewal page covers liquor licenses only. Renewal notice timing and late fees for cannabis licenses were not found.",
+    "RCW 69.50.325 sets a 24-month limit to open a store; WAC 314-55-055 still says 12 months. The statute is the later text.",
+    "The lab rules (chapters 16-309 and 16-310 WAC) were read in the permanent rule orders that created them in 2024. Later amendments, if any, were not checked, and the last 4,600 characters of WSR 24-09-079 were not read.",
+    "Whether the camera and alarm rule in WAC 314-55-083 applies in full to transportation licensees was not confirmed; WAC 314-55-310 lists their duties.",
+    "The WSDA fee for the cannabis-infused edible endorsement was not found.",
+    "The LCB fee sheet lists $1,781 as one figure for producers, processors and retailers; the $250 application fee comes from the statute and rules.",
+    "Local clean air agency fees, and permit rules outside King, Kitsap, Pierce and Snohomish counties, were not read.",
+    "No statewide count of local bans, and no count of Tier 1 versus Tier 2 and 3 licenses, was found on an official page.",
+    "CCRS has no published state fee; the cost of outside integrators is not on an official page. The CCRS FAQ does not say what to do in a system outage.",
+    "ORS 475C.950 was read by title only: Adoption of ordinances; referral to electors for approval.",
+    "Oregon tag and Colorado reconciliation rules were read on Cornell's copy of the state codes.",
+    "The LCB was still working on rules for heavy metals testing, certificate expiration, batch tracking, harvest dates, transportation and new product samples in December 2026."
   ],
   "operating_rules": {
     "retention": {
-      "value": "5 years, kept on the licensed premises",
-      "citation": "WAC 314-55-087(1)",
+      "value": "5 years, kept on the licensed premises. The LCB's tax guide tells retailers to keep the current year plus five. Visitor logs: 3 years. Transportation licensees: at least 3 years for transport records. Labs: 5 years",
+      "short": "5 years",
+      "citation": "WAC 314-55-087(1), 083(1)(c), 310(4); WAC 16-309-030(5)",
       "source_ids": [
-        "wa-wac-314-55-087"
+        "wa-wac-314-55-087",
+        "wa-wac-314-55-083",
+        "wa-wac-314-55-310",
+        "wa-lcb-tax-guide",
+        "wa-wac-16-309"
       ]
     },
     "camera_days": {
-      "value": "45 days, on the licensee's recording device",
+      "value": "45 days, on the licensee's own recording device",
+      "short": "45 days",
       "citation": "WAC 314-55-083(3)",
       "source_ids": [
         "wa-wac-314-55-083"
@@ -1781,22 +3406,60 @@
     "points": [
       {
         "policies": [
-          "recall"
+          "track-trace",
+          "inventory"
         ],
-        "text": "When you start a recall, immediately notify the local LCB enforcement officer; if affected product reached other licensees or consumers, immediately notify every licensee that received it and issue a press release or other public notice; do not destroy affected product until the LCB is notified and you have coordinated with the officer.",
-        "citation": "WAC 314-55-225(3)(b)(i)(A), (3)(d)",
+        "text": "Upload to CCRS by the Sunday after each Sunday-to-Saturday week in which anything changed. No report is needed for a week with no change.",
+        "citation": "LCB CCRS FAQ; LCB PS21-10",
         "source_ids": [
-          "wa-wac-314-55-225"
+          "wa-lcb-ccrs-faq",
+          "wa-lcb-ps21-10"
         ]
       },
       {
         "policies": [
-          "recall"
+          "track-trace",
+          "inventory"
         ],
-        "text": "Keep a written recall plan naming a staff recall coordinator and covering isolation, retrieval and destruction of product and a communications plan; during a recall, report the amount of affected product and the amount returned at least once a week unless the recall plan agreed with the LCB says otherwise.",
-        "citation": "WAC 314-55-225(3)(d), (3)(f)",
+        "text": "Tag and track every plant one by one once it is 8 inches or more in height or width.",
+        "citation": "WAC 314-55-083(4)(f)",
         "source_ids": [
-          "wa-wac-314-55-225"
+          "wa-wac-314-55-083"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "security",
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "Record any theft of cannabis, plants, trim, extracts or products in the tracking system, and keep theft records five years. The licensee pays all reporting costs.",
+        "citation": "WAC 314-55-083(4)(e), 087(1)(p)",
+        "source_ids": [
+          "wa-wac-314-55-083",
+          "wa-wac-314-55-087"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Record all controlled areas 24 hours a day at 10 frames per second or more. Keep video at least 45 days on your own locked recorder.",
+        "citation": "WAC 314-55-083(3)",
+        "source_ids": [
+          "wa-wac-314-55-083"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "security"
+        ],
+        "text": "Keep visitor logs three years on the licensed premises.",
+        "citation": "WAC 314-55-083(1)(c)",
+        "source_ids": [
+          "wa-wac-314-55-083"
         ]
       },
       {
@@ -1805,7 +3468,7 @@
           "visitor-access",
           "transport"
         ],
-        "text": "All licensees and employees on the premises, and while transporting cannabis, must hold and properly display an identification badge at all times.",
+        "text": "Licensees and employees wear their ID badge at all times, on the premises and while moving cannabis.",
         "citation": "WAC 314-55-083(1)",
         "source_ids": [
           "wa-wac-314-55-083"
@@ -1813,14 +3476,36 @@
       },
       {
         "policies": [
-          "track-trace",
-          "inventory",
-          "security"
+          "inventory"
         ],
-        "text": "Record any theft of usable cannabis in the LCB traceability system; the licensee bears all costs of the reporting requirements.",
-        "citation": "WAC 314-55-083(4), (4)(e)",
+        "text": "Stay within the stock limits: outdoor or greenhouse growers one and one-quarter years of harvest, indoor growers six months, processors six months of average inventory, stores four months of average inventory.",
+        "citation": "WAC 314-55-075(9), 077(13), 079(10)",
         "source_ids": [
-          "wa-wac-314-55-083"
+          "wa-wac-314-55-075",
+          "wa-wac-314-55-077",
+          "wa-wac-314-55-079"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "record-retention"
+        ],
+        "text": "Retail shortages you cannot document are treated as sales and charged the 37% excise tax.",
+        "citation": "WAC 314-55-089(4)(c)",
+        "source_ids": [
+          "wa-wac-314-55-089"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Send the retail tax report and payment by the 20th of each month for the month before, even with no sales. Late balances are charged 2% per month.",
+        "citation": "WAC 314-55-089(1), 092(1)",
+        "source_ids": [
+          "wa-wac-314-55-089",
+          "wa-wac-314-55-092"
         ]
       },
       {
@@ -1828,7 +3513,7 @@
           "record-retention",
           "track-trace"
         ],
-        "text": "Keep available a full description of the ADP or point-of-sale part of the accounting system: the applications used, the procedures for each and the controls that ensure accurate processing.",
+        "text": "Keep a full written description of your point-of-sale or data system: the applications, the procedures and the controls.",
         "citation": "WAC 314-55-087(2)(c)",
         "source_ids": [
           "wa-wac-314-55-087"
@@ -1836,33 +3521,376 @@
       },
       {
         "policies": [
+          "record-retention",
+          "sales-id",
+          "patient-privacy"
+        ],
+        "text": "For each tax-exempt patient sale, keep the date, patient ID number, card dates, product ID and price for five years. Without them the tax is owed.",
+        "citation": "WAC 314-55-090(2)-(3)",
+        "source_ids": [
+          "wa-wac-314-55-090"
+        ]
+      },
+      {
+        "policies": [
           "employee-training",
           "record-retention"
         ],
-        "text": "Employee records, including training, payroll and date of hire, are kept five years on the premises.",
-        "citation": "WAC 314-55-087(1), (1)(e)",
+        "text": "Keep employee records, including training, payroll and date of hire, five years on the premises.",
+        "citation": "WAC 314-55-087(1)(e)",
         "source_ids": [
           "wa-wac-314-55-087"
         ]
       },
       {
         "policies": [
-          "all"
+          "pesticide-ipm",
+          "record-retention"
         ],
-        "text": "The licensee is responsible for running the business in compliance with RCW 69.50, 69.51A, chapter 314-55 WAC and other state law, and must control the conduct of its employees, customers and visitors on the premises at all times, including barring consumption of cannabis there.",
-        "citation": "WAC 314-55-110(1), (3)-(4)",
+        "text": "Log each pesticide application on the same day it is made.",
+        "citation": "WAC 314-55-087(1)(f)",
         "source_ids": [
-          "wa-wac-314-55-110"
+          "wa-wac-314-55-087"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm"
+        ],
+        "text": "For DOH-compliant product, do not apply pyrethrins or piperonyl butoxide (PBO) less than seven days before harvest.",
+        "citation": "WAC 246-70-050(2)",
+        "source_ids": [
+          "wa-wac-246-70"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Hold product until all required tests are reported and passed.",
+        "citation": "WAC 314-55-102(2)(c), (5)",
+        "source_ids": [
+          "wa-wac-314-55-102"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "packaging-labeling"
+        ],
+        "text": "A certificate of analysis expires 12 calendar months after it is issued if the product has not reached a store.",
+        "citation": "WAC 314-55-102(9)",
+        "source_ids": [
+          "wa-wac-314-55-102"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "Destroy lots that fail for pesticides or heavy metals immediately. They may not be remediated or extracted.",
+        "citation": "WAC 314-55-102(6), 108(5)",
+        "source_ids": [
+          "wa-wac-314-55-102",
+          "wa-wac-314-55-108"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "track-trace"
+        ],
+        "text": "Labs report results in the tracking system within 24 hours of finishing each test.",
+        "citation": "WAC 314-55-0995(3)(h)",
+        "source_ids": [
+          "wa-wac-314-55-0995"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "ownership-reporting"
+        ],
+        "text": "Labs tell the LCB within 48 hours of any change in WSDA accreditation status, and send certification renewals 30 to 60 days before expiration.",
+        "citation": "WAC 314-55-0995(3)(f), (i)",
+        "source_ids": [
+          "wa-wac-314-55-0995"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs run at least two proficiency samples per parameter each year, no more than seven months apart, and set a corrective action plan within five business days of a failure.",
+        "citation": "WAC 16-310-110",
+        "source_ids": [
+          "wa-wac-16-310"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs move samples not tested within seven days of arrival to secure, temperature-controlled storage.",
+        "citation": "WAC 16-309-100(7)",
+        "source_ids": [
+          "wa-wac-16-309"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Grind waste and mix it to at least 50% non-cannabis material by volume before it leaves the premises.",
+        "citation": "WAC 314-55-097(4)(a)",
+        "source_ids": [
+          "wa-wac-314-55-097"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "When you start a recall, notify the local LCB enforcement officer and every licensee that received the product immediately. Issue a public notice if it reached stores or consumers. Destroy nothing until the officer is involved.",
+        "citation": "WAC 314-55-225(3)(b), (d)-(e)",
+        "source_ids": [
+          "wa-wac-314-55-225"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Report recall progress to the LCB at least once a week, with the amount affected and the amount returned, unless the plan agreed with the LCB says otherwise.",
+        "citation": "WAC 314-55-225(3)(f)",
+        "source_ids": [
+          "wa-wac-314-55-225"
+        ]
+      },
+      {
+        "policies": [
+          "recall",
+          "complaints"
+        ],
+        "text": "Notify the LCB officer within 48 hours of starting a market withdrawal for a reason that is not a safety risk.",
+        "citation": "WAC 314-55-225(2)(b)",
+        "source_ids": [
+          "wa-wac-314-55-225"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "track-trace"
+        ],
+        "text": "Report each shipment in CCRS with departure and expected delivery times. The printed CCRS manifest stays with the product at all times, so create it before the vehicle leaves. The receiver reports the amount received.",
+        "citation": "WAC 314-55-085(1)-(3)",
+        "source_ids": [
+          "wa-wac-314-55-085",
+          "wa-lcb-ccrs-faq"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Transportation licensees deliver or return product within 48 hours of pickup and keep transport records at least three years.",
+        "citation": "WAC 314-55-310(4), (5)(e)",
+        "source_ids": [
+          "wa-wac-314-55-310"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "record-retention"
+        ],
+        "text": "Producers, processors, retailers and labs keep transport records at least three years. For licensees, the five-year record rule also covers them.",
+        "citation": "WAC 314-55-085(4), 087(1)(j)",
+        "source_ids": [
+          "wa-wac-314-55-085",
+          "wa-wac-314-55-087"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Get WSDA approval of each edible recipe, then LCB approval of the label and package, before offering it to a store. A change of ingredients needs WSDA approval again.",
+        "citation": "WAC 314-55-077(6); WAC 16-131-050",
+        "source_ids": [
+          "wa-wac-314-55-077",
+          "wa-wac-16-131"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling",
+          "record-retention"
+        ],
+        "text": "Update the ingredient list for inhaled concentrates whenever the product changes.",
+        "citation": "WAC 314-55-1055(3)",
+        "source_ids": [
+          "wa-wac-314-55-1055"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts",
+          "track-trace"
+        ],
+        "text": "Trade samples per calendar quarter: 96 flower units from a producer to a processor, 120 units from a processor to a retailer, 30 units per retail employee.",
+        "citation": "WAC 314-55-096(1)(f), (j)(vi)",
+        "source_ids": [
+          "wa-wac-314-55-096"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts",
+          "quality-testing"
+        ],
+        "text": "In-house quality samples: up to 50 units per employee per calendar quarter, no more than 25 of them concentrate, recorded in the tracking system and never used on the premises.",
+        "citation": "WAC 314-55-096(3)",
+        "source_ids": [
+          "wa-wac-314-55-096"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml"
+        ],
+        "text": "Start non-cash wholesale payments by the first business day after delivery. Checks and bank transfers must be completed within five business days of delivery.",
+        "citation": "WAC 314-55-115(1)-(3)",
+        "source_ids": [
+          "wa-wac-314-55-115"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml"
+        ],
+        "text": "After a bounced payment, pay in full by 3 p.m. on the first business day after the notice. No deliveries until paid.",
+        "citation": "WAC 314-55-115(6)",
+        "source_ids": [
+          "wa-wac-314-55-115"
+        ]
+      },
+      {
+        "policies": [
+          "complaints",
+          "inventory"
+        ],
+        "text": "Processors and retailers fix a wrong delivery within eight days of the delivery date. Processors keep return records five years.",
+        "citation": "WAC 314-55-077(15)",
+        "source_ids": [
+          "wa-wac-314-55-077"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Sell only from 8 a.m. to midnight.",
+        "citation": "WAC 314-55-147",
+        "source_ids": [
+          "wa-wac-314-55-147"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Never accept an expired ID.",
+        "citation": "WAC 314-55-150(2)",
+        "source_ids": [
+          "wa-wac-314-55-150"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Outdoor ads for an event at an adult only facility go up no more than 14 days before the event.",
+        "citation": "WAC 314-55-155(3)(d)",
+        "source_ids": [
+          "wa-wac-314-55-155"
+        ]
+      },
+      {
+        "policies": [
+          "patient-privacy"
+        ],
+        "text": "Report lost or compromised medical database access by phone and in writing within one business day.",
+        "citation": "WAC 246-71-020(4), 246-71-050(3)",
+        "source_ids": [
+          "wa-wac-246-71"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "patient-privacy"
+        ],
+        "text": "Medical cannabis consultants renew their certificate every year on their birthday and complete 10 hours of continuing education each year.",
+        "citation": "WAC 246-72-080(1), 246-72-100(1)",
+        "source_ids": [
+          "wa-wac-246-72"
         ]
       },
       {
         "policies": [
           "ownership-reporting"
         ],
-        "text": "Get board approval of a change request application before any change of location.",
-        "citation": "WAC 314-55-125",
+        "text": "Get board approval before any change of owner, financier or location, and before changing the operating or floor plan.",
+        "citation": "WAC 314-55-120(1), 125(1), 020(1)(f)",
         "source_ids": [
-          "wa-wac-314-55-125"
+          "wa-wac-314-55-120",
+          "wa-wac-314-55-125",
+          "wa-wac-314-55-020"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "emergency"
+        ],
+        "text": "Give the LCB written notice before closing for more than 30 days or for good. Write immediately on notice of eviction.",
+        "citation": "WAC 314-55-135(1), (4)",
+        "source_ids": [
+          "wa-wac-314-55-135"
+        ]
+      },
+      {
+        "policies": [
+          "emergency",
+          "record-retention"
+        ],
+        "text": "Keep at least $1,000,000 of liability insurance in force, naming the state as additional insured, and show proof on request.",
+        "citation": "WAC 314-55-082",
+        "source_ids": [
+          "wa-wac-314-55-082"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Answer an administrative violation notice within 20 calendar days of receiving it.",
+        "citation": "WAC 314-55-5055(1)",
+        "source_ids": [
+          "wa-wac-314-55-5055"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Licensees control the conduct of employees, customers and visitors on the premises at all times. No one consumes cannabis there.",
+        "citation": "WAC 314-55-110(4)",
+        "source_ids": [
+          "wa-wac-314-55-110"
         ]
       }
     ]

@@ -2,8 +2,8 @@
   "state": "ND",
   "name": "North Dakota",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "The North Dakota Department of Health and Human Services (Medical Marijuana Division) registers and inspects the state's medical marijuana businesses, called compassion centers. State law caps the market at 2 manufacturing facilities and 8 dispensaries, picked through a competitive process, and annual certification fees rose to $110,000 for a manufacturing facility and $90,000 for a dispensary on November 1, 2026. There is no small-grower or microbusiness license, and the rules require a written operations manual, weekly inventory counts at first, and 90 days of video in the first year.",
+  "as_of": "2026-12-25",
+  "summary": "The North Dakota Department of Health and Human Services (Medical Marijuana Division) registers and inspects the state's medical marijuana businesses, called compassion centers. State law sets the market at 2 manufacturing facilities and 8 dispensaries, picked through a competitive process. A registration certificate lasts two years, and the certification fee for it rose to $110,000 for a manufacturing facility and $90,000 for a dispensary on November 1, 2026. There is no small-grower or microbusiness license. The rules require a written operations manual, weekly inventory counts at first, and 90 days of video in the first year.",
   "regulator": {
     "name": "North Dakota Department of Health and Human Services, Medical Marijuana Division",
     "url": "https://www.hhs.nd.gov/mm",
@@ -19,8 +19,8 @@
       "id": "manufacturing-facility",
       "name": "Manufacturing facility (compassion center)",
       "category": "cultivation",
-      "plain": "Grows marijuana and makes medical products, then sells them only to dispensaries. The law allows only 2 statewide. Each facility pays $5,000 more for every 500 plants above 1,000.",
-      "annual_fee": "$110,000 certification fee from November 1, 2026 (was $75,000 through October 31, 2026)",
+      "plain": "Grows marijuana, makes medical products, and sells them only to dispensaries. The law registers 2 statewide unless the department finds more are needed. A facility pays $5,000 more for every 500 plants above 1,000. It also posts a bond or other financial assurance of up to $1,000,000.",
+      "annual_fee": "$110,000 certification fee for a two-year certificate from November 1, 2026 (was $75,000 through October 31, 2026)",
       "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
         "nd-ndac-33-44-01",
@@ -31,30 +31,32 @@
       "id": "production-only",
       "name": "Production-only manufacturing facility",
       "category": "cultivation",
-      "plain": "A manufacturing facility that only grows and sells dried leaves and flowers to dispensaries. It counts toward the cap of 2 manufacturing facilities.",
-      "annual_fee": "$70,000 certification fee from November 1, 2026 (was $40,000)",
+      "plain": "A manufacturing facility that only grows and sells dried leaves and flowers to dispensaries.",
+      "annual_fee": "$70,000 certification fee for a two-year certificate from November 1, 2026 (was $40,000)",
       "application_fee": null,
       "source_ids": [
-        "nd-ndac-33-44-01"
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
       ]
     },
     {
       "id": "product-processor-only",
       "name": "Medical marijuana product processor-only facility",
       "category": "manufacturing",
-      "plain": "A manufacturing facility that only makes medical marijuana products (concentrates, edibles and similar) and sells them to dispensaries.",
-      "annual_fee": "$50,000 certification fee from November 1, 2026 (was $20,000)",
+      "plain": "A manufacturing facility limited to making medical marijuana products and selling them to dispensaries.",
+      "annual_fee": "$50,000 certification fee for a two-year certificate from November 1, 2026 (was $20,000)",
       "application_fee": null,
       "source_ids": [
-        "nd-ndac-33-44-01"
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
       ]
     },
     {
       "id": "dispensary",
       "name": "Dispensary (compassion center)",
       "category": "retail",
-      "plain": "Sells to registered patients and caregivers. The law allows only 8 statewide, at least 20 miles apart when one owner holds more than one, and no owner may hold more than 4.",
-      "annual_fee": "$90,000 certification fee from November 1, 2026 (was $60,000 through October 31, 2026)",
+      "plain": "Sells to registered patients and caregivers, and may deliver to them. The law registers 8 statewide unless the department finds more are needed. No owner may hold more than 4, or two within 20 miles of each other. It also posts a bond or other financial assurance of up to $100,000.",
+      "annual_fee": "$90,000 certification fee for a two-year certificate from November 1, 2026 (was $60,000 through October 31, 2026)",
       "application_fee": "$2,000 (nonrefundable)",
       "source_ids": [
         "nd-ndac-33-44-01",
@@ -62,12 +64,23 @@
       ]
     },
     {
+      "id": "laboratory",
+      "name": "Contract testing laboratory",
+      "category": "testing",
+      "plain": "Tests marijuana for the program under a state contract. The department picks the lab through state procurement and decides what accreditation it needs. There is no open license to apply for. Every lab agent needs a state card.",
+      "annual_fee": null,
+      "application_fee": "No fee for lab agent cards; the lab pays the criminal history check fees",
+      "source_ids": [
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
       "id": "agent-card",
       "name": "Compassion center agent registry card",
       "category": "all",
-      "plain": "Every owner, worker and volunteer at a compassion center needs a state card. Agents must be 21 or older and pass a criminal history check.",
-      "annual_fee": null,
-      "application_fee": "$200 per agent",
+      "plain": "Every officer, board member, manager, employee, volunteer and agent of a compassion center needs a state card. Agents must be 21 or older and pass a criminal history check. The statute says a card expires after one year, or when the center's certificate ends if that is sooner.",
+      "annual_fee": "$200 per agent for each renewal application",
+      "application_fee": "$200 per agent (nonrefundable)",
       "source_ids": [
         "nd-ndac-33-44-01",
         "nd-ndcc-19-24-1"
@@ -79,24 +92,27 @@
       "id": "licensing",
       "title": "Getting registered",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "The state only takes applications during an open application period and picks winners in a competitive process. The law allows 2 manufacturing facilities and 8 dispensaries in the whole state. Certificates must be renewed with a yearly certification fee.",
+      "plain": "The state only takes applications during an open application period and picks winners by score. The law provides for 2 manufacturing facilities and 8 dispensaries, with room for more only if the department finds patients need them. A certificate lasts two years.",
       "qa": [
         {
           "q": "Can I apply for a compassion center at any time?",
           "a": "no",
-          "detail": "The department opens an application period and chooses applicants through a competitive process set in its rules.",
-          "citation": "N.D. Cent. Code § 19-24.1-12(3)",
+          "detail": "The department announces an open application period, scores every complete application, and picks the highest scores.",
+          "citation": "N.D. Cent. Code § 19-24.1-12(3); N.D. Admin. Code § 33-44-01-06(1), (6)-(9)",
           "source_ids": [
-            "nd-ndcc-19-24-1"
+            "nd-ndcc-19-24-1",
+            "nd-ndac-33-44-01"
           ]
         },
         {
           "q": "Is there a limit on how many businesses the state allows?",
           "a": "yes",
-          "detail": "No more than 2 manufacturing facilities and 8 dispensaries statewide.",
-          "citation": "N.D. Cent. Code § 19-24.1-12(2)",
+          "detail": "2 manufacturing facilities and 8 dispensaries. The department may register more if patients and caregivers need better access.",
+          "citation": "N.D. Cent. Code § 19-24.1-12(2), (4)",
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
@@ -104,40 +120,83 @@
         {
           "q": "Can one owner hold several dispensaries?",
           "a": "depends",
-          "detail": "One owner may hold an interest in up to 4 dispensaries and 1 manufacturing facility, but not two dispensaries within 20 miles of each other.",
-          "citation": "N.D. Cent. Code § 19-24.1-13(3)",
+          "detail": "One owner may hold an interest in up to 4 dispensaries and 1 manufacturing facility, but not two dispensaries within 20 miles of each other. Each center must be its own legal entity.",
+          "citation": "N.D. Cent. Code § 19-24.1-13(3); N.D. Admin. Code § 33-44-01-06(4), (9)",
           "source_ids": [
+            "nd-ndcc-19-24-1",
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Is the certification fee due every year?",
+          "a": "no",
+          "detail": "The certificate expires two years after it is issued. The law charges a certification fee at registration and a renewal fee with each renewal. The department's 2026 report ties the fee to a two-year registration certificate.",
+          "citation": "N.D. Cent. Code §§ 19-24.1-15(1)(a), 19-24.1-16(1)-(2)",
+          "source_ids": [
+            "nd-ndcc-19-24-1",
+            "nd-arc-2026-rules"
+          ]
+        },
+        {
+          "q": "Did the certification fees go up in 2026?",
+          "a": "yes",
+          "detail": "From November 1, 2026 the fee is $110,000 for a manufacturing facility, $90,000 for a dispensary, $70,000 for production-only and $50,000 for processor-only.",
+          "citation": "N.D. Admin. Code § 33-44-01-07.3(2)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do I pay more if I grow more than 1,000 plants?",
+          "a": "yes",
+          "detail": "The rule adds $5,000 for every 500 plants above 1,000. The law makes it due when the plants are added and again at renewal.",
+          "citation": "N.D. Admin. Code § 33-44-01-07.4; N.D. Cent. Code § 19-24.1-24(1)",
+          "source_ids": [
+            "nd-ndac-33-44-01",
             "nd-ndcc-19-24-1"
           ]
         },
         {
-          "q": "Did the yearly fees change in 2026?",
+          "q": "Do I need a bond?",
           "a": "yes",
-          "detail": "From November 1, 2026 the certification fee is $110,000 for a manufacturing facility, $90,000 for a dispensary, $70,000 for production-only and $50,000 for processor-only.",
-          "citation": "N.D. Admin. Code § 33-44-01-07.3",
+          "detail": "A bond or other financial assurance is due before the certificate is issued. The department sets the amount, up to $100,000 for a dispensary and $1,000,000 for a manufacturing facility.",
+          "citation": "N.D. Cent. Code § 19-24.1-15(1)(b); N.D. Admin. Code § 33-44-01-06(10)",
           "source_ids": [
+            "nd-ndcc-19-24-1",
             "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can I send my renewal in the last month?",
+          "a": "no",
+          "detail": "File it at least 60 calendar days before the certificate expires to avoid suspension. The window opens 90 days before. The department decides within 60 days.",
+          "citation": "N.D. Cent. Code § 19-24.1-16(1)-(2)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
           ]
         }
       ],
       "source_ids": [
         "nd-ndcc-19-24-1",
-        "nd-ndac-33-44-01"
+        "nd-ndac-33-44-01",
+        "nd-arc-2026-rules"
       ]
     },
     {
       "id": "local-approval",
       "title": "Location and local zoning",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
       "plain": "Your site has to meet the city or county zoning rules where it sits. It also cannot be within 1,000 feet of an existing school's property line.",
       "qa": [
         {
           "q": "Does my site have to meet local zoning?",
           "a": "yes",
-          "detail": "The application must show the site complies with local zoning.",
-          "citation": "N.D. Cent. Code § 19-24.1-14(1)(d)",
+          "detail": "The application must include evidence that local officials approved the site's zoning compliance.",
+          "citation": "N.D. Cent. Code § 19-24.1-14(1)(d)(1)",
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
@@ -145,15 +204,35 @@
         {
           "q": "Can I open near a school?",
           "a": "no",
-          "detail": "Not within 1,000 feet of the property line of a school that was there first.",
-          "citation": "N.D. Cent. Code § 19-24.1-14(1)(d)",
+          "detail": "Not within 1,000 feet of the property line of a public or private school that was there first.",
+          "citation": "N.D. Cent. Code § 19-24.1-14(1)(d)(2)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Can I add another building?",
+          "a": "depends",
+          "detail": "Only within 500 feet of the original location, after a written request with the reason, proof of public safety, and a local official's proof of the 1,000-foot school distance. The department answers within 30 calendar days.",
+          "citation": "N.D. Admin. Code § 33-44-01-08(2); N.D. Cent. Code § 19-24.1-17(3)",
+          "source_ids": [
+            "nd-ndac-33-44-01",
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Can people see my grow from the street?",
+          "a": "no",
+          "detail": "Production happens in an enclosed, locked facility and must not be visible from the street or other public areas.",
+          "citation": "N.D. Cent. Code § 19-24.1-14(1)(e)",
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
         }
       ],
       "source_ids": [
-        "nd-ndcc-19-24-1"
+        "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01"
       ]
     },
     {
@@ -169,7 +248,7 @@
         {
           "q": "Do I need bar-code inventory tracking?",
           "a": "yes",
-          "detail": "Manufacturing facilities and dispensaries must use a bar-coding inventory control system with a secure link that sends data to the department.",
+          "detail": "The system tracks batch, strain and amounts. Manufacturing facilities also track sales to dispensaries. Dispensaries track sales to patients and caregivers.",
           "citation": "N.D. Cent. Code § 19-24.1-26(1)",
           "source_ids": [
             "nd-ndcc-19-24-1"
@@ -178,10 +257,20 @@
         {
           "q": "Does my own software have to connect to the state system?",
           "a": "yes",
-          "detail": "Compassion center systems must interface with the department's computer information system, which is also used to verify registry cards.",
-          "citation": "N.D. Admin. Code § 33-44-01-19",
+          "detail": "It must interface with the department's system, and you pay the cost. If the department finds the link inadequate, it may require you to use its system.",
+          "citation": "N.D. Admin. Code § 33-44-01-19(2)",
           "source_ids": [
             "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do I send sales data to the prescription drug monitoring program myself?",
+          "a": "no",
+          "detail": "The department sends the dispensing data. Your job is to send accurate sales data to the department's system.",
+          "citation": "N.D. Admin. Code § 33-44-01-33; N.D. Cent. Code § 19-24.1-26(1)(b)",
+          "source_ids": [
+            "nd-ndac-33-44-01",
+            "nd-ndcc-19-24-1"
           ]
         }
       ],
@@ -194,15 +283,17 @@
       "id": "security",
       "title": "Cameras, alarms and restricted areas",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
       "plain": "Cameras must record at all times and cover grow and processing rooms, doors, sales areas, garages and parking lots. A professionally monitored alarm is required. Restricted areas need electronic access control and a 'Do Not Enter' sign.",
       "qa": [
         {
-          "q": "How long do I keep camera video?",
+          "q": "Do I have to keep camera video for 90 days?",
           "a": "depends",
-          "detail": "At least 90 days in your first year. After that, at least 60 days once the department approves. Keep it longer if an investigation is pending.",
-          "citation": "N.D. Admin. Code § 33-44-01-17(3)",
+          "detail": "At least 90 calendar days in your first year. After that, at least 60 days if the department approves. Keep it longer once you get notice of a criminal, civil or administrative case.",
+          "citation": "N.D. Admin. Code § 33-44-01-17(3)(b), (d)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -210,8 +301,17 @@
         {
           "q": "Do cameras have to cover the parking lot?",
           "a": "yes",
-          "detail": "Coverage must include entries and exits, sales and display areas, garages, the surveillance room entrance and parking lots.",
-          "citation": "N.D. Admin. Code § 33-44-01-17",
+          "detail": "Coverage includes every production and processing phase, entries and exits, sales and display areas, garages, the door of the surveillance room, and parking lots.",
+          "citation": "N.D. Admin. Code § 33-44-01-17(1)(a)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can the state watch my cameras?",
+          "a": "yes",
+          "detail": "Recordings must be available for the department to view through a secure internet connection.",
+          "citation": "N.D. Admin. Code § 33-44-01-17(3)(a)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -219,17 +319,35 @@
         {
           "q": "Do I have to test the alarm?",
           "a": "yes",
-          "detail": "Test it every month and keep records. A qualified vendor must inspect it once a year.",
+          "detail": "Test the system and every device each month and keep a record. A qualified alarm vendor inspects it every year.",
           "citation": "N.D. Admin. Code § 33-44-01-18(4)-(5)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "Do I keep records of who entered restricted areas?",
+          "q": "Do I have to report a broken camera?",
           "a": "yes",
-          "detail": "Electronic access records with entry and exit times are kept for 3 years.",
+          "detail": "Give the department written notice within 24 hours of any failure of, or tampering with, security or surveillance equipment.",
+          "citation": "N.D. Admin. Code § 33-44-01-22(2)(b)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do I have to log visitors to restricted areas?",
+          "a": "yes",
+          "detail": "Log the date, time in, time out, name and reason for everyone who is not a compassion center agent. Keep the log at least 3 years.",
           "citation": "N.D. Admin. Code § 33-44-01-12(4)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can I bring a contractor into a restricted area?",
+          "a": "depends",
+          "detail": "Yes if a compassion center agent escorts the person and the agent has written authorization from the department.",
+          "citation": "N.D. Admin. Code § 33-44-01-12(3)(d)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -243,15 +361,17 @@
       "id": "inventory-records",
       "title": "Inventory counts and records",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
       "plain": "Take a full inventory before you open. Then count weekly for at least six months, and monthly once the department approves. Two people do each count, and one must be a supervisor or manager.",
       "qa": [
         {
-          "q": "How often do I count inventory?",
+          "q": "Do I have to count inventory every week?",
           "a": "depends",
-          "detail": "Weekly for at least the first six months, then monthly after the department approves.",
-          "citation": "N.D. Admin. Code § 33-44-01-20",
+          "detail": "Yes for at least the first six months. After that, monthly if the department approves.",
+          "citation": "N.D. Admin. Code § 33-44-01-20(1)(b)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -259,25 +379,35 @@
         {
           "q": "Can one person do the count alone?",
           "a": "no",
-          "detail": "Each count needs two people, one of them a supervisor or manager, and a signed record of the date, results and names.",
-          "citation": "N.D. Admin. Code § 33-44-01-20",
+          "detail": "Two people count, and one is a supervisor or manager. Both names, signatures and titles go on the record, with a statement that the count is accurate.",
+          "citation": "N.D. Admin. Code § 33-44-01-20(1)(c), (2)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "Is there a limit on how much a dispensary can hold?",
+          "q": "Do I have to report a count that does not match?",
           "a": "yes",
-          "detail": "A dispensary may not hold more than 3,500 ounces at any time.",
-          "citation": "N.D. Admin. Code § 33-44-01-08",
+          "detail": "Tell the department immediately and law enforcement within 72 hours.",
+          "citation": "N.D. Cent. Code § 19-24.1-26(3)",
           "source_ids": [
-            "nd-ndac-33-44-01"
+            "nd-ndcc-19-24-1"
           ]
         },
         {
-          "q": "How long do I keep sales and inventory records?",
+          "q": "Can a dispensary hold as much product as it wants?",
+          "a": "no",
+          "detail": "The limit is 3,500 ounces of usable marijuana at any time, in any form.",
+          "citation": "N.D. Admin. Code § 33-44-01-08(3); N.D. Cent. Code § 19-24.1-24(2)",
+          "source_ids": [
+            "nd-ndac-33-44-01",
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Do I keep sales and inventory records for 7 years?",
           "a": "yes",
-          "detail": "Financial, inventory and sales records are kept for 7 years.",
+          "detail": "Financial, inventory and sales records follow standard accounting principles and are kept 7 years. The department or its auditor may see them at any time.",
           "citation": "N.D. Cent. Code § 19-24.1-29",
           "source_ids": [
             "nd-ndcc-19-24-1"
@@ -294,24 +424,35 @@
       "title": "Lab testing and failed batches",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Every batch is tested by a lab the department picks before it goes to a dispensary. Tests cover pesticides, microbes and mycotoxins, heavy metals, moisture and potency, plus solvents for concentrates and products. A batch that fails for pesticides cannot be fixed.",
+      "plain": "Every batch is tested by a lab the department picks before it goes to a dispensary, and the manufacturing facility pays. A pesticide failure is final: the batch is destroyed. Other failures have a path to a fix and a new test.",
       "qa": [
         {
           "q": "Must every batch be tested before it goes to a dispensary?",
           "a": "yes",
-          "detail": "Testing by a department-selected lab is required before transfer.",
-          "citation": "N.D. Admin. Code § 33-44-01-40",
+          "detail": "A manufacturing facility may not transfer it, and a dispensary may not accept it, until it passes.",
+          "citation": "N.D. Admin. Code § 33-44-01-40(2)-(3)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "How big can a batch be?",
-          "a": "depends",
-          "detail": "Dried leaves and flowers: up to 10 pounds per batch. Medical products: up to 5,000 units of sale per batch.",
-          "citation": "N.D. Admin. Code § 33-44-01-45",
+          "q": "Can I pick my own lab?",
+          "a": "no",
+          "detail": "Compliance tests are done by a laboratory the department selected.",
+          "citation": "N.D. Admin. Code §§ 33-44-01-36, 33-44-01-40(1)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Is there a limit on batch size?",
+          "a": "yes",
+          "detail": "Dried leaves and flowers: 10 pounds. Medical products: 5,000 units of sale. Concentrate: one process lot, up to 14,000 grams since October 1, 2026.",
+          "citation": "N.D. Admin. Code §§ 33-44-01-01(19), 33-44-01-45(1)-(3)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -319,26 +460,80 @@
         {
           "q": "Can I ask for a retest after a failure?",
           "a": "yes",
-          "detail": "Ask for reanalysis within 7 calendar days. It must be finished within 30 days.",
-          "citation": "N.D. Admin. Code § 33-44-01-52",
+          "detail": "The department must get your written request within 7 calendar days of the date the lab sent the failure notice. The lab finishes within 30 days.",
+          "citation": "N.D. Admin. Code § 33-44-01-52(1)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "Can a pesticide failure be fixed (remediated)?",
+          "q": "Can a pesticide failure be fixed?",
           "a": "no",
-          "detail": "Pesticide failures cannot be remediated. Solvent, moisture and potency failures may be; microbial, mycotoxin and heavy metal fixes may need department approval. Failed remediated batches are destroyed.",
-          "citation": "N.D. Admin. Code § 33-44-01-52",
+          "detail": "It may not be remediated. The batch is destroyed, but only with written permission from the health department or the agriculture department.",
+          "citation": "N.D. Admin. Code § 33-44-01-52(3)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "What moisture level fails?",
+          "q": "Can a mold, microbe or mycotoxin failure be fixed?",
+          "a": "depends",
+          "detail": "Flower may be made into concentrate, and concentrate processed again, if the process sterilizes it or removes the toxin. A finished product needs written approval first. Test again. A second failure is destroyed.",
+          "citation": "N.D. Admin. Code § 33-44-01-52(4)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can a heavy metals failure be fixed?",
+          "a": "depends",
+          "detail": "Only with written department approval before you start. Test again. A second failure is destroyed.",
+          "citation": "N.D. Admin. Code § 33-44-01-52(5)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that fails for solvents or moisture?",
           "a": "yes",
-          "detail": "Water activity above 0.65 aw or moisture above 15% fails.",
+          "detail": "Purge solvents below the limit, or keep drying the flower or turn it into a tested concentrate or product. Test again after purging or drying.",
+          "citation": "N.D. Admin. Code § 33-44-01-52(6)-(7)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that fails for THC level?",
+          "a": "yes",
+          "detail": "It may be remediated to meet the legal limit and tested again. A failed pediatric batch may be sold as nonpediatric product without a new test if it is not processed further.",
+          "citation": "N.D. Admin. Code § 33-44-01-52(8)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Does flower at 16% moisture pass?",
+          "a": "no",
+          "detail": "Moisture above 15% or water activity above 0.65 fails.",
           "citation": "N.D. Admin. Code § 33-44-01-50",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do edibles need an evenness (homogeneity) test?",
+          "a": "yes",
+          "detail": "A product fails if THC or CBD varies by 15% or more either way. The rule requires this test for products meant to be eaten or swallowed.",
+          "citation": "N.D. Admin. Code § 33-44-01-51(5)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do I have to keep reserve samples?",
+          "a": "yes",
+          "detail": "Keep one for each harvest lot, packaged concentrate lot and product lot, in the same type of container, for at least 6 months after the expiration date.",
+          "citation": "N.D. Admin. Code § 33-44-01-55(6)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -352,15 +547,25 @@
       "id": "packaging-labeling",
       "title": "Packaging and labels",
       "applies_to": [
+        "cultivation",
         "manufacturing",
         "retail"
       ],
-      "plain": "Packages must be plain, opaque, tamper-evident and child-resistant. Labels list the batch, THC and CBD content, expiration date, the state symbol and warnings, in at least 8-point Arial or Calibri. Dispensaries add the patient's name and card number.",
+      "plain": "The manufacturing facility packages and labels everything before it reaches a dispensary, in packaging the department has approved. Packages are plain, opaque, tamper-evident and child-resistant. The dispensary adds the patient's label.",
       "qa": [
+        {
+          "q": "Does the department have to approve my packaging?",
+          "a": "yes",
+          "detail": "Containers must be plain, opaque, tamper-evident and child-resistant. Multi-use packages must reseal. Packaging may not look like a store product or appeal to minors.",
+          "citation": "N.D. Admin. Code § 33-44-01-25",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
         {
           "q": "Can I call a product 'organic'?",
           "a": "no",
-          "detail": "The word organic is not allowed on labels.",
+          "detail": "Labels may not contain the word organic.",
           "citation": "N.D. Admin. Code § 33-44-01-26(3)",
           "source_ids": [
             "nd-ndac-33-44-01"
@@ -369,8 +574,17 @@
         {
           "q": "Is there a minimum font size?",
           "a": "yes",
-          "detail": "At least 8-point Arial or Calibri.",
-          "citation": "N.D. Admin. Code § 33-44-01-26",
+          "detail": "8-point Arial or Calibri. If space is short, use a peel-back or accordion label, or drop to 6-point.",
+          "citation": "N.D. Admin. Code § 33-44-01-26(2)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Are label warnings required?",
+          "a": "yes",
+          "detail": "Four warnings go on every label: not FDA approved to treat, cure or prevent disease; for North Dakota registered patients only; keep out of reach of children; and illegal to drive under the influence.",
+          "citation": "N.D. Admin. Code § 33-44-01-26(1)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -378,28 +592,46 @@
         {
           "q": "Does the dispensary label need the patient's name?",
           "a": "yes",
-          "detail": "It must show the patient's name, registry card number, dispensary name and date dispensed.",
-          "citation": "N.D. Admin. Code § 33-44-01-27",
+          "detail": "Add the patient's name and registry card number, the dispensary name and the date dispensed.",
+          "citation": "N.D. Admin. Code § 33-44-01-27(2)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "Can edibles have cartoons or candy coating?",
+          "q": "Can edibles have cartoons or a sugar coating?",
           "a": "no",
-          "detail": "Edibles must be marked THC, have no sugar or candy coating, and packaging may not show cartoons or product images.",
+          "detail": "Edibles are marked THC. They may not be coated with sugar, candy or flavor, and the package may not show the product or cartoons.",
           "citation": "N.D. Admin. Code § 33-44-01-24.2",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "Is there a limit on edible strength?",
-          "a": "yes",
-          "detail": "Up to 5 mg THC per serving and 50 mg per package.",
-          "citation": "N.D. Cent. Code § 19-24.1-01(8)",
+          "q": "Can I make gummies in any shape?",
+          "a": "no",
+          "detail": "The law allows only soft or hard lozenges in a geometric square, up to 5 mg THC per serving and 50 mg per package.",
+          "citation": "N.D. Cent. Code § 19-24.1-01 (cannabinoid edible product)",
           "source_ids": [
             "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Do I need approval for each edible product?",
+          "a": "yes",
+          "detail": "A manufacturing facility needs approval before making it, and a dispensary before stocking, marketing or selling it. The department reviews form, making, packaging, label and marketing.",
+          "citation": "N.D. Cent. Code § 19-24.1-24.1(1)-(3)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Can I name a strain anything I like?",
+          "a": "no",
+          "detail": "No names tied to products for minors, marketed to minors, or false or misleading.",
+          "citation": "N.D. Admin. Code § 33-44-01-24",
+          "source_ids": [
+            "nd-ndac-33-44-01"
           ]
         }
       ],
@@ -412,14 +644,16 @@
       "id": "advertising",
       "title": "Names, logos and marketing",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Business names and logos cannot show marijuana, slang, strain names or medical symbols. Marketing cannot target minors. Any other marketing needs department approval first.",
+      "plain": "Business names and logos cannot show marijuana, slang, strain names or medical symbols. Marketing cannot be aimed at minors. Marketing beyond your name, logo and basic website needs department approval first.",
       "qa": [
         {
           "q": "Do I need approval before running an ad?",
           "a": "yes",
-          "detail": "Marketing not covered by the rule needs department approval; the department responds within 30 days.",
+          "detail": "Ask first for any marketing beyond your name, logo and the listed website items. The department approves or denies within 30 calendar days.",
           "citation": "N.D. Admin. Code § 33-44-01-23(5)",
           "source_ids": [
             "nd-ndac-33-44-01"
@@ -428,8 +662,26 @@
         {
           "q": "Can my logo show a cannabis leaf?",
           "a": "no",
-          "detail": "Names and logos may not include marijuana images, slang, strain names or symbols like those of medical associations.",
-          "citation": "N.D. Admin. Code § 33-44-01-23(1)-(2)",
+          "detail": "No images of marijuana or paraphernalia, slang, strain names, or symbols that look like those of medical associations.",
+          "citation": "N.D. Admin. Code § 33-44-01-23(1)(a), (2)(a)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can a dispensary post its menu and prices online?",
+          "a": "yes",
+          "detail": "A dispensary site may show name, contact details, hours, products offered, prices, and other items the department approves.",
+          "citation": "N.D. Admin. Code § 33-44-01-23(1)(b)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can a manufacturing facility list products and prices on its website?",
+          "a": "depends",
+          "detail": "The rule allows only its name, a phone number and other information the department approves.",
+          "citation": "N.D. Admin. Code § 33-44-01-23(2)(b)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -437,39 +689,61 @@
         {
           "q": "Can a dispensary give away free product?",
           "a": "no",
-          "detail": "Dispensaries sell only to registered patients and caregivers and may not give product away.",
+          "detail": "It may dispense only what a registered patient or caregiver has bought.",
           "citation": "N.D. Admin. Code § 33-44-01-23(3)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
+        },
+        {
+          "q": "Can a doctor who owns part of a center advertise in it or refer patients to it?",
+          "a": "no",
+          "detail": "A health care provider with a financial interest may not refer patients to the center, advertise in it, or issue written certifications. The fine is up to $1,000.",
+          "citation": "N.D. Cent. Code § 19-24.1-20(10)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
         }
       ],
       "source_ids": [
-        "nd-ndac-33-44-01"
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
       ]
     },
     {
       "id": "waste",
       "title": "Waste and patient returns",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "First decide whether the waste is hazardous under state law. Other waste is ground up and mixed so marijuana is less than half the mix, then taken to a permitted solid waste facility. Dispensaries may take back unused product from patients for free.",
+      "plain": "First decide whether the waste is hazardous under state law. Grind other waste and mix it so marijuana is less than half the mix, then send it to a permitted solid waste facility. Labs follow the same waste rules.",
       "qa": [
         {
-          "q": "How do I make waste unusable?",
-          "a": "yes",
-          "detail": "Grind it and mix it so the cannabis waste is under 50% of the mixture. Other methods need department approval.",
+          "q": "Can I throw plant waste in the dumpster as it is?",
+          "a": "no",
+          "detail": "Grind it and mix it with other ground material until marijuana waste is less than 50% by volume. Any other method needs department approval first.",
           "citation": "N.D. Admin. Code § 33-44-01-15(3)-(4)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "How long do I keep disposal records?",
+          "q": "Do I have to check whether waste is hazardous?",
           "a": "yes",
-          "detail": "Records of where the waste went are kept for 7 years.",
-          "citation": "N.D. Admin. Code § 33-44-01-15(5)",
+          "detail": "Each generator must test its waste against the state hazardous waste rules. Hazardous waste follows those rules instead.",
+          "citation": "N.D. Admin. Code § 33-44-01-15(2)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do I keep disposal records for 7 years?",
+          "a": "yes",
+          "detail": "Record the final destination of waste you made unusable and keep it 7 years. Labs do the same.",
+          "citation": "N.D. Admin. Code § 33-44-01-15(5)(b)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -477,8 +751,8 @@
         {
           "q": "Can a dispensary take back product from patients?",
           "a": "yes",
-          "detail": "Yes, at no charge, with a written record of patient name, registry ID, date, amount and type.",
-          "citation": "N.D. Admin. Code § 33-44-01-14",
+          "detail": "It may, at no charge. Record the patient's name and registry number, date, amount and type.",
+          "citation": "N.D. Admin. Code § 33-44-01-14(1)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -489,18 +763,71 @@
       ]
     },
     {
-      "id": "employees",
-      "title": "Agents and background checks",
+      "id": "pesticides-environment",
+      "title": "Pesticides, solvents and growing inputs",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing"
       ],
-      "plain": "Everyone working at a compassion center needs a state agent card. Agents must be at least 21, pass a criminal history check when they apply and every two years, and carry the card while transporting product.",
+      "plain": "Pesticides are banned in growing, processing and storage, except minimum-risk products the department approves in writing first. A pesticide finding goes to two state agencies at once.",
+      "qa": [
+        {
+          "q": "Can I spray pesticides on my plants?",
+          "a": "no",
+          "detail": "Only minimum-risk pesticides listed in state law are allowed, and only after written department approval.",
+          "citation": "N.D. Admin. Code § 33-44-01-09",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do I have to report a pesticide test result?",
+          "a": "yes",
+          "detail": "Report any pesticide finding immediately to the department and the agriculture commissioner. On their order, destroy the affected stock and certify the destruction to both.",
+          "citation": "N.D. Cent. Code § 19-24.1-23",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Can I use any extraction solvent?",
+          "a": "no",
+          "detail": "Solvents must be at least 99% pure or food-grade. A solvent not on the rule's list needs written department approval first.",
+          "citation": "N.D. Admin. Code § 33-44-01-49(3)-(4)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do product ingredients need paperwork?",
+          "a": "yes",
+          "detail": "Every ingredient needs a department-approved certificate of authenticity or similar document with an expiration date. Nonmarijuana ingredients in products that are swallowed must be food grade.",
+          "citation": "N.D. Admin. Code § 33-44-01-24.1",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        }
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
+      ]
+    },
+    {
+      "id": "employees",
+      "title": "Agents, cards and training",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Everyone working at a compassion center needs a state agent card before the job. Agents must be at least 21, pass a criminal history check when they apply and every two years, and get training.",
       "qa": [
         {
           "q": "Can I hire someone under 21?",
           "a": "no",
           "detail": "Compassion center agents must be at least 21.",
-          "citation": "N.D. Cent. Code § 19-24.1-18(2)",
+          "citation": "N.D. Cent. Code § 19-24.1-18",
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
@@ -508,28 +835,65 @@
         {
           "q": "Does a past conviction disqualify a worker?",
           "a": "depends",
-          "detail": "A felony, or a drug-related misdemeanor within 5 years before applying, bars the person.",
-          "citation": "N.D. Cent. Code § 19-24.1-18(3)(c)",
+          "detail": "Any felony does. So does a drug-related misdemeanor within the 5 years before the application.",
+          "citation": "N.D. Cent. Code § 19-24.1-18",
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
         },
         {
-          "q": "How much is an agent card?",
+          "q": "Is there a fee for an agent card?",
           "a": "yes",
-          "detail": "The application fee is $200. A first replacement card is free; later replacements are $25.",
-          "citation": "N.D. Admin. Code §§ 33-44-01-03.2, 33-44-01-03.3",
+          "detail": "$200 for each original and renewal application, not refundable. A first lost card is replaced free. Later ones cost $25.",
+          "citation": "N.D. Admin. Code §§ 33-44-01-03.2(3), 33-44-01-03.3",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "How long do I keep personnel records?",
-          "a": "yes",
-          "detail": "At least 3 years after the person leaves.",
-          "citation": "N.D. Cent. Code § 19-24.1-30(1)(a)",
+          "q": "Does an agent card last two years?",
+          "a": "no",
+          "detail": "The law says it expires one year after issue, or when the center's certificate ends if sooner. Send the renewal at least 45 calendar days before it expires.",
+          "citation": "N.D. Cent. Code § 19-24.1-18(10)",
           "source_ids": [
             "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Do I have to tell the state when an agent leaves?",
+          "a": "yes",
+          "detail": "Give written notice within 2 calendar days. The card is void right away.",
+          "citation": "N.D. Cent. Code § 19-24.1-18(9)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Does an agent have to report a lost card or a new address?",
+          "a": "yes",
+          "detail": "A lost card in writing within 24 hours of finding out. A name, address or eligibility change within 10 calendar days.",
+          "citation": "N.D. Cent. Code § 19-24.1-18",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Is staff training required?",
+          "a": "yes",
+          "detail": "Run an onsite training program or hire outside trainers. Cover ethics and patient confidentiality, medical marijuana developments, security, emergencies including robbery, the manual and recordkeeping. The law sets no number of hours.",
+          "citation": "N.D. Cent. Code § 19-24.1-27(2)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Can I shred a personnel file when someone quits?",
+          "a": "no",
+          "detail": "Keep it at least 3 years after the person leaves, and longer if a case is pending.",
+          "citation": "N.D. Cent. Code § 19-24.1-30(1)(a); N.D. Admin. Code § 33-44-01-21(2)",
+          "source_ids": [
+            "nd-ndcc-19-24-1",
+            "nd-ndac-33-44-01"
           ]
         }
       ],
@@ -544,12 +908,22 @@
       "applies_to": [
         "retail"
       ],
-      "plain": "Dispensaries sell only to registered patients and caregivers. A patient may buy 2.5 ounces of dried flower in 30 days, or 6 ounces with a provider's approval for an enhanced amount. Concentrates and products are capped at 6,000 mg THC in 30 days.",
+      "plain": "Dispensaries sell only to people with a valid North Dakota card. A patient may buy 2.5 ounces of dried flower in 30 days, or 6 ounces with a provider's approval for cancer. Concentrates and products are capped at 6,000 mg THC in 30 days.",
       "qa": [
         {
-          "q": "How much flower can a patient buy?",
+          "q": "Do I have to check the card before every sale?",
+          "a": "yes",
+          "detail": "Check the card in the state verification system before dispensing. Also verify it before anyone enters a display area.",
+          "citation": "N.D. Cent. Code § 19-24.1-21(4); N.D. Admin. Code § 33-44-01-13(3)",
+          "source_ids": [
+            "nd-ndcc-19-24-1",
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can a patient buy more than 2.5 ounces of flower in 30 days?",
           "a": "depends",
-          "detail": "2.5 ounces per 30 days, or 6 ounces for patients approved for the enhanced amount.",
+          "detail": "Only with a card that shows the enhanced amount, which a provider may authorize for cancer. The limit is then 6 ounces in 30 days.",
           "citation": "N.D. Cent. Code § 19-24.1-01(3)",
           "source_ids": [
             "nd-ndcc-19-24-1"
@@ -558,24 +932,82 @@
         {
           "q": "Is there a THC cap on concentrates and products?",
           "a": "yes",
-          "detail": "6,000 mg THC per 30 days, and no more than 310 mg of edible THC on hand at any time.",
-          "citation": "N.D. Cent. Code § 19-24.1-01(3)(c)",
+          "detail": "6,000 mg THC in 30 days. The law also bars buying more than 310 mg THC in edibles at any time. The department treats that as a daily limit.",
+          "citation": "N.D. Cent. Code § 19-24.1-01(3)(c); HHS summary of 2025 bills",
+          "source_ids": [
+            "nd-ndcc-19-24-1",
+            "nd-hhs-2025-bills"
+          ]
+        },
+        {
+          "q": "Do possession limits matter at the counter?",
+          "a": "yes",
+          "detail": "Do not dispense an amount you know would put the buyer over the limit: 3 ounces of flower (7.5 ounces with the enhanced amount) and 500 mg of edibles.",
+          "citation": "N.D. Cent. Code §§ 19-24.1-01(3), 19-24.1-21(4)(b)",
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
         },
         {
+          "q": "Can I sell directly to a minor patient?",
+          "a": "no",
+          "detail": "A minor here is anyone under 19. Sell only to the registered caregiver, and only pediatric product: CBD with no more than 6% THC.",
+          "citation": "N.D. Cent. Code §§ 19-24.1-01, 19-24.1-21(4)(a)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Can I sell to a visitor with another state's card?",
+          "a": "no",
+          "detail": "The visitor first gets a North Dakota nonresident card, which is valid for 60 days. The application fee is $40.",
+          "citation": "N.D. Cent. Code § 19-24.1-03.3; N.D. Admin. Code § 33-44-01-03.2(2)",
+          "source_ids": [
+            "nd-ndcc-19-24-1",
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
           "q": "Can concentrate containers be larger than 1 gram?",
           "a": "no",
-          "detail": "Concentrate containers hold at most 1 gram.",
-          "citation": "N.D. Cent. Code § 19-24.1-01(7)",
+          "detail": "Concentrate containers hold at most 1 gram, and solution containers at most 30 milliliters.",
+          "citation": "N.D. Cent. Code § 19-24.1-01",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Can I sell strong capsules or topicals?",
+          "a": "depends",
+          "detail": "Capsules and patches are capped at 50 mg THC per serving. Topicals are capped at 6% THC.",
+          "citation": "N.D. Cent. Code § 19-24.1-01",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Do I have to hand new patients anything?",
+          "a": "yes",
+          "detail": "Offer the department's document on state and federal law limits, plus information on product forms and side effects. Put the plan in your manual.",
+          "citation": "N.D. Admin. Code § 33-44-01-11(3)(c)",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can a dispensary sell pipes and vaporizers?",
+          "a": "yes",
+          "detail": "A dispensary may sell related supplies and educational material to cardholders.",
+          "citation": "N.D. Cent. Code §§ 19-24.1-13(2), 19-24.1-32(8)",
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
         }
       ],
       "source_ids": [
-        "nd-ndcc-19-24-1"
+        "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01",
+        "nd-hhs-2025-bills"
       ]
     },
     {
@@ -584,45 +1016,64 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "plain": "Product moves only on approved routes with a manifest from the state-approved system. Use an unmarked vehicle and a locked compartment. Two agents ride when moving product between centers, and one always stays with the vehicle.",
+      "plain": "Every trip runs on a manifest from a department-approved system. Use an unmarked vehicle and a locked compartment. Two agents ride when moving usable marijuana between centers. One agent may deliver to a patient.",
       "qa": [
         {
           "q": "Do I need a manifest for every trip?",
           "a": "yes",
-          "detail": "A department-approved manifest with chain-of-custody details travels with the vehicle and is shown to police on request. Keep manifests 7 years.",
+          "detail": "Fill in the approved form and send a copy to the receiver before you leave. Keep it in the vehicle and show it to police on request. Keep manifests at least 7 years.",
           "citation": "N.D. Admin. Code § 33-44-01-30(1)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "Can one agent transport alone between centers?",
+          "q": "Can one agent move product between two centers alone?",
           "a": "no",
-          "detail": "Two agents are required, and one must always stay with the vehicle.",
+          "detail": "Usable marijuana between centers takes at least two agents, and one stays with the vehicle whenever product is in it.",
           "citation": "N.D. Admin. Code § 33-44-01-30(3)(e)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "Can a loaded vehicle sit overnight?",
+          "q": "Can a dispensary deliver to patients?",
+          "a": "yes",
+          "detail": "The law and rules allow it. One agent may do it. The manifest, packaging, vehicle and direct-route rules apply, and the patient or caregiver signs for it.",
+          "citation": "N.D. Cent. Code § 19-24.1-13(2); N.D. Admin. Code §§ 33-44-01-29(2)(a), 33-44-01-30(1)(c), (3)(f)",
+          "source_ids": [
+            "nd-ndcc-19-24-1",
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can my van carry our logo?",
           "a": "no",
-          "detail": "Vehicles may not be left unattended overnight.",
-          "citation": "N.D. Admin. Code § 33-44-01-30(3)(i)",
+          "detail": "No markings that show the contents, and no compassion center or lab name or logo.",
+          "citation": "N.D. Admin. Code § 33-44-01-30(2)(c)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
         },
         {
-          "q": "Can a dispensary deliver to patients?",
+          "q": "Can the driver stop for fuel or food?",
           "a": "depends",
-          "detail": "The law lists delivering to patients or caregivers as a dispensary activity; the rules' transport conditions apply.",
-          "citation": "N.D. Cent. Code § 19-24.1-13(2)",
+          "detail": "Travel goes straight to the destination. Write every stop on the manifest with the reason, length, place and what agents did outside the vehicle.",
+          "citation": "N.D. Admin. Code § 33-44-01-30(3)(a)-(b)",
           "source_ids": [
-            "nd-ndcc-19-24-1",
             "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can a manufacturing facility deliver to patients?",
+          "a": "no",
+          "detail": "It may sell usable marijuana only to dispensaries.",
+          "citation": "N.D. Cent. Code §§ 19-24.1-13(1), 19-24.1-21(3)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
           ]
         }
       ],
@@ -635,9 +1086,11 @@
       "id": "taxes",
       "title": "Taxes",
       "applies_to": [
+        "cultivation",
+        "manufacturing",
         "retail"
       ],
-      "plain": "North Dakota has no special cannabis tax, but medical marijuana is not treated as a prescription drug. Dispensaries collect the regular 5% state sales tax plus any city or county sales tax.",
+      "plain": "North Dakota has no special cannabis tax, but medical marijuana is not treated as a prescription drug. Dispensaries collect the regular 5% state sales tax plus any city or county sales tax. Federal tax treatment changed in 2026.",
       "qa": [
         {
           "q": "Do I charge sales tax on medical marijuana?",
@@ -649,9 +1102,9 @@
           ]
         },
         {
-          "q": "What is the state sales tax rate?",
+          "q": "Is the state sales tax rate 5%?",
           "a": "yes",
-          "detail": "5% for most retail sales; cities and counties may add their own sales tax.",
+          "detail": "5% for most retail sales. Cities and counties may add their own sales tax.",
           "citation": "N.D. Office of State Tax Commissioner, Sales and use tax",
           "source_ids": [
             "nd-tax-sales"
@@ -665,25 +1118,47 @@
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
+        },
+        {
+          "q": "Can I deduct business expenses on my federal return?",
+          "a": "depends",
+          "detail": "The IRS ties relief from section 280E to state medical licensees that completed DEA registration. It covers the tax year that includes April 28, 2026. Earlier years are not affected.",
+          "citation": "IRS Notice 2027-6",
+          "source_ids": [
+            "us-irs-n-27-06"
+          ]
         }
       ],
       "source_ids": [
         "nd-tax-exemptions",
-        "nd-tax-sales"
+        "nd-tax-sales",
+        "nd-ndcc-19-24-1",
+        "us-irs-n-27-06"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections and recalls",
+      "title": "Inspections, recalls and reactions",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "The department inspects compassion centers and gives written results. Problems lead to a plan of correction, or to suspension or revocation. Every center must have voluntary and mandatory recall procedures.",
+      "plain": "The department inspects compassion centers at random and gives written results. Problems lead to a plan of correction, a fine, suspension or revocation. Every center needs a written recall procedure. The program's 2024 report lists medmarijuana@nd.gov and 701-328-1311.",
       "qa": [
         {
-          "q": "How fast must I send a plan of correction?",
+          "q": "Can the department show up without notice?",
           "a": "yes",
-          "detail": "Within 10 business days of the request, and finish the fixes within 30 calendar days after it is accepted.",
+          "detail": "It may inspect at random and review financial and dispensing records.",
+          "citation": "N.D. Cent. Code § 19-24.1-22(1)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Do I have to send a plan of correction within 10 business days?",
+          "a": "yes",
+          "detail": "The clock starts with the department's request. Finish the fixes within 30 calendar days after it accepts the plan, unless it sets another schedule.",
           "citation": "N.D. Admin. Code § 33-44-01-32",
           "source_ids": [
             "nd-ndac-33-44-01"
@@ -692,8 +1167,17 @@
         {
           "q": "Can the state take samples whenever it wants?",
           "a": "yes",
-          "detail": "The department may require sampling at any time, at the manufacturer's expense.",
+          "detail": "The department may require sampling of marijuana, product or waste at any time. The manufacturing facility pays for the tests.",
           "citation": "N.D. Admin. Code § 33-44-01-54",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do I need a written recall procedure?",
+          "a": "yes",
+          "detail": "Name the agents in charge, how patients, caregivers and other centers are told, and how to handle recalled product. A failed lab test is one of the listed triggers.",
+          "citation": "N.D. Admin. Code § 33-44-01-16(1)-(2)",
           "source_ids": [
             "nd-ndac-33-44-01"
           ]
@@ -701,30 +1185,71 @@
         {
           "q": "Do dispensaries need patient contact lists for recalls?",
           "a": "yes",
-          "detail": "Dispensaries must keep current contact lists so patients and caregivers can be notified.",
-          "citation": "N.D. Admin. Code § 33-44-01-16",
+          "detail": "Keep a list of registered patients and caregivers with current contact details so recall notices reach them.",
+          "citation": "N.D. Admin. Code § 33-44-01-16(3)",
           "source_ids": [
             "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Do I have to report a customer's bad reaction?",
+          "a": "yes",
+          "detail": "Compassion center agents report overdoses and adverse reactions on the department's electronic form. The rule sets no number of days, so report the same day.",
+          "citation": "N.D. Admin. Code § 33-44-01-35",
+          "source_ids": [
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can the department fine a center?",
+          "a": "yes",
+          "detail": "Up to $1,000 for each violation. Missing a required notice costs $150.",
+          "citation": "N.D. Cent. Code § 19-24.1-20(1), (6); N.D. Admin. Code § 33-44-01-03",
+          "source_ids": [
+            "nd-ndcc-19-24-1",
+            "nd-ndac-33-44-01"
+          ]
+        },
+        {
+          "q": "Can I appeal a suspension or revocation?",
+          "a": "yes",
+          "detail": "File in Burleigh County district court within 30 days of the notice. A suspension may not last more than 6 months.",
+          "citation": "N.D. Cent. Code § 19-24.1-19",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
           ]
         }
       ],
       "source_ids": [
-        "nd-ndac-33-44-01"
+        "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01",
+        "nd-hhs-fy2024"
       ]
     },
     {
       "id": "ownership-changes",
-      "title": "Ownership and location changes",
+      "title": "Ownership, location and structure changes",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Tell the department in writing at least 60 days before a change in ownership, a big corporate change or a move. Without prior approval, the certificate becomes void.",
+      "plain": "Give written notice at least 60 days before a change in ownership, a large corporate change or a move. Without prior approval, the certificate becomes void.",
       "qa": [
         {
-          "q": "Do I need approval before selling part of the company?",
+          "q": "Do I need approval before selling the company?",
           "a": "yes",
-          "detail": "Give written notice at least 60 days ahead; a change in ownership without prior approval voids the certificate.",
-          "citation": "N.D. Cent. Code § 19-24.1-17",
+          "detail": "Give written notice at least 60 calendar days ahead and get approval. A change in ownership without it voids the certificate.",
+          "citation": "N.D. Cent. Code § 19-24.1-17(1)-(2)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Does a 10% stock transfer count?",
+          "a": "yes",
+          "detail": "A substantial corporate change is 10% or more of the officers, directors or managing members, or 10% or more of the stock or ownership interest.",
+          "citation": "N.D. Cent. Code § 19-24.1-01 (substantial corporate change)",
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
@@ -732,8 +1257,26 @@
         {
           "q": "Can I move to a new building on my own?",
           "a": "no",
-          "detail": "A change in location without prior approval also voids the certificate.",
+          "detail": "A move without prior approval also voids the certificate.",
           "citation": "N.D. Cent. Code § 19-24.1-17(2)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Can a new manager start before getting a card?",
+          "a": "no",
+          "detail": "Officers, board members, managers and employees are all agents, and each must hold a valid registry card.",
+          "citation": "N.D. Cent. Code §§ 19-24.1-01, 19-24.1-30(2)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Do I have to keep records of my investors?",
+          "a": "yes",
+          "detail": "Keep the source of all funds used to open or run the center, with each investor's name, address and date of birth.",
+          "citation": "N.D. Cent. Code § 19-24.1-30(1)(b)",
           "source_ids": [
             "nd-ndcc-19-24-1"
           ]
@@ -741,6 +1284,78 @@
       ],
       "source_ids": [
         "nd-ndcc-19-24-1"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking, books and federal law",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Keep clean books and be ready to show a bank your state certificate and any DEA registration. Since April 28, 2026, marijuana under a state medical license is in federal Schedule III.",
+      "qa": [
+        {
+          "q": "Do I have to keep books under standard accounting rules?",
+          "a": "yes",
+          "detail": "Keep financial reports of income and expenses, and inventory, sales and financial records, under generally accepted accounting principles.",
+          "citation": "N.D. Cent. Code § 19-24.1-29",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        },
+        {
+          "q": "Will a bank ask about my DEA registration?",
+          "a": "yes",
+          "detail": "FinCEN tells banks to look at a customer's state licenses and federal registrations, and their status and scope.",
+          "citation": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+          "source_ids": [
+            "us-fincen-2026"
+          ]
+        },
+        {
+          "q": "Must a bank file a suspicious activity report just because I sell medical marijuana?",
+          "a": "no",
+          "detail": "Not if it reasonably decides, after due diligence, that federal and state law both authorize the activity.",
+          "citation": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+          "source_ids": [
+            "us-fincen-2026"
+          ]
+        },
+        {
+          "q": "Does my state certificate register me with the DEA?",
+          "a": "no",
+          "detail": "DEA registration is a separate application. Businesses that applied within 60 days of April 28, 2026 may keep operating under their state license while DEA decides. If the state license lapses, the DEA registration is suspended.",
+          "citation": "21 CFR 1301.13(k); 91 FR 22714 (April 28, 2026)",
+          "source_ids": [
+            "us-fr-2026-08176"
+          ]
+        },
+        {
+          "q": "Do DEA rules limit who I can buy from or sell to?",
+          "a": "depends",
+          "detail": "DEA says registrants and businesses that applied on time may trade medical marijuana only with each other. A federal court paused that rule on November 25, 2026 and lifted the pause on December 8, 2026. Check your trading partner's DEA status.",
+          "citation": "DEA Medical Marijuana Timely Applicant Information (October 30, 2026), as reported by Cannabis Business Times",
+          "source_ids": [
+            "cbt-dea-stay"
+          ]
+        },
+        {
+          "q": "Can a manufacturing facility make a dispensary buy only from it?",
+          "a": "no",
+          "detail": "No agreement may require a dispensary to limit its purchases to one manufacturing facility.",
+          "citation": "N.D. Cent. Code § 19-24.1-13(4)",
+          "source_ids": [
+            "nd-ndcc-19-24-1"
+          ]
+        }
+      ],
+      "source_ids": [
+        "nd-ndcc-19-24-1",
+        "us-fincen-2026",
+        "us-fr-2026-08176",
+        "cbt-dea-stay"
       ]
     }
   ],
@@ -749,16 +1364,23 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "N.D. Admin. Code §§ 33-44-01-11(1), 33-44-01-12, 33-44-01-17, 33-44-01-18, 33-44-01-22; N.D. Cent. Code § 19-24.1-25",
+      "citation": "N.D. Admin. Code §§ 33-44-01-11(1)(c)-(e), 33-44-01-12, 33-44-01-17, 33-44-01-18, 33-44-01-22; N.D. Cent. Code § 19-24.1-25",
       "must_include": [
-        "Safety and security plan: employee security policies, crime prevention, transport breach procedures",
-        "Professionally monitored intrusion and fire alarm that works in a power outage, tested monthly and inspected yearly by a vendor",
-        "Video on every production stage, entries and exits, sales areas, garages and parking, running at all times",
-        "Keep video 90 days in the first year, then 60 days with department approval; longer if an investigation is pending",
-        "Electronic access control logging staff entry and exit; non-agent visit records kept 3 years",
-        "Written notice to the department within 24 hours of a security breach, equipment tampering or power loss over 2 hours"
+        "Employee security policies, including the rule on unauthorized entry into restricted areas",
+        "Personal safety and crime prevention methods, and steps for a security breach, on site and in transport",
+        "Professionally monitored alarm for break-ins and fire on entrances, exits, rooms with outside windows or walls, roof hatches and skylights",
+        "Alarm and every device tested each month with a record kept, and inspected each year by a qualified alarm vendor",
+        "Cameras running at all times on every production and processing phase, entries and exits, sales and display areas, garages, the surveillance room door and parking lots",
+        "Pictures clear enough to identify people, in color, with a date and time stamp that does not block the view",
+        "Video open to the department through a secure internet connection, kept 90 days in the first year, then at least 60 days with department approval, and longer once a case is pending",
+        "Security equipment and recordings stored in a secure place. Recordings erased or destroyed when the retention period ends",
+        "Cameras, alarm and access system all keep working in a power outage",
+        "Records of alarm maintenance, tests, service, upgrades, alarms that needed a public safety response, and every breach",
+        "Call 911 in an emergency. Written notice to the department within 24 hours of each listed incident"
       ],
       "source_ids": [
         "nd-ndac-33-44-01",
@@ -766,35 +1388,154 @@
       ]
     },
     {
-      "policy": "emergency",
+      "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "N.D. Admin. Code § 33-44-01-11(1)",
+      "citation": "N.D. Admin. Code § 33-44-01-22",
       "must_include": [
-        "Disaster plan as part of the safety and security plan",
-        "Business continuity plan",
-        "Oversight and reporting structure"
+        "Call 911 in an emergency and contact law enforcement about criminal activity",
+        "Written notice to the department within 24 hours of a security breach, failed or tampered security or camera equipment, a power failure over 2 hours, embezzlement or fraud",
+        "The same 24-hour notice after any call to 911 or law enforcement, any incident in transport, any improper attempt to get marijuana, and any violation of the law or rules"
       ],
       "source_ids": [
         "nd-ndac-33-44-01"
       ]
     },
     {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Admin. Code §§ 33-44-01-12, 33-44-01-13",
+      "must_include": [
+        "Electronic access control on every restricted area: limits entry, tracks each person in and out, locks down in a threat, stores data, works in a power outage and can be run remotely",
+        "Sign on restricted areas: 'Do Not Enter - Restricted Access Area - Access Limited to Authorized Personnel Only'",
+        "Entry only for center agents, lab agents, department staff, and people escorted by department staff or by an agent who holds the department's written authorization",
+        "Log for everyone except center agents: date, time in, time out, name and reason, kept at least 3 years",
+        "Access data given to the department immediately when it asks",
+        "Police, fire and medical responders may enter in an emergency",
+        "Dispensary display area: check each cardholder's card before entry, keep product in locked cases, and keep it out of view from the street",
+        "Department signs on warnings, recalls and education posted in the display area or lobby"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Cent. Code §§ 19-24.1-14(2)(e), 19-24.1-19, 19-24.1-20, 19-24.1-25, 19-24.1-26; N.D. Admin. Code § 33-44-01-22(2)",
+      "must_include": [
+        "Safety, security and diversion prevention plan. The department scores it in the application",
+        "All product in an enclosed, locked facility with entry limited to authorized staff",
+        "Bar-code tracking of every batch, and two-person counts",
+        "Count that does not match: tell the department immediately and law enforcement within 72 hours",
+        "Written notice to the department within 24 hours of fraud, embezzlement, or an improper attempt to get marijuana",
+        "Manufacturing facilities sell only to dispensaries. Dispensaries sell only to registered patients and caregivers",
+        "Staff know the penalty: a transfer to an unauthorized person costs the card or certificate, and an intentional one is a class B felony"
+      ],
+      "source_ids": [
+        "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Admin. Code §§ 33-44-01-11(1)(a), (e), 33-44-01-22; N.D. Cent. Code § 19-24.1-27(2)(d)",
+      "must_include": [
+        "Disaster plan for fire, security breaches and other emergencies",
+        "Business continuity plan",
+        "Who is in charge: oversight, reporting and management structure",
+        "Response to robbery and violent accidents, taught to every agent",
+        "Call 911 first, then written notice to the department within 24 hours",
+        "Written notice within 24 hours of a power failure that lasts more than 2 hours"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
+      ]
+    },
+    {
       "policy": "inventory",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "N.D. Admin. Code §§ 33-44-01-11(1), 33-44-01-20; N.D. Cent. Code § 19-24.1-26(3)",
+      "citation": "N.D. Admin. Code §§ 33-44-01-08, 33-44-01-11(1)(f), 33-44-01-20; N.D. Cent. Code § 19-24.1-26",
       "must_include": [
         "Overview of inventory control in the operations manual",
-        "Initial inventory before opening (zero if no stock)",
-        "Weekly counts for at least 6 months, then monthly after department approval",
+        "Full inventory before opening, recorded as zero if there is no stock",
+        "Weekly counts for at least 6 months, then monthly if the department approves",
         "Two counters, one a supervisor or manager",
-        "Record date, detailed results, each counter's name, signature and title, and both attestations",
-        "Discrepancy: tell the department immediately and law enforcement within 72 hours"
+        "Record the date, detailed results, and both counters' names, signatures, titles and statement that the count is accurate",
+        "Count that does not match: tell the department immediately and law enforcement within 72 hours",
+        "Dispensaries: never more than 3,500 ounces of usable marijuana on hand",
+        "Manufacturing facilities: up to 50 research plants, counted in inventory and kept apart from production plants"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Cent. Code § 19-24.1-26(1); N.D. Admin. Code §§ 33-44-01-19, 33-44-01-30(1)(d)-(e), 33-44-01-45(4)-(5)",
+      "must_include": [
+        "Bar-code inventory system that tracks batch, strain and amounts",
+        "Manufacturing facilities track amounts sold to dispensaries. Dispensaries track amounts sold to patients and caregivers",
+        "Secure computer link that sends inventory and purchase data to the department's system, at the center's cost",
+        "Switch to the department's own system if it finds the link inadequate",
+        "Received product checked against the manifest and recorded as inventory",
+        "One batch number per batch, never reused, in the inventory system and on the label"
+      ],
+      "source_ids": [
+        "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Admin. Code §§ 33-44-01-11(1)(b), (4), 33-44-01-12(4), 33-44-01-15(5)(b), 33-44-01-21, 33-44-01-30(1)(f), 33-44-01-55(3); N.D. Cent. Code §§ 19-24.1-28, 19-24.1-29, 19-24.1-30",
+      "must_include": [
+        "Procedures for accurate recordkeeping",
+        "7 years: financial, inventory and sales records, transport manifests, and the final destination of waste",
+        "3 years: restricted area visitor logs and random sample test results",
+        "Personnel records at least 3 years after an agent leaves, and longer once a case is pending",
+        "Current bylaws or operating agreement: ownership or management structure, who sits on the board or manages, and how revenue is used",
+        "Source of funds and each investor's name, address and date of birth",
+        "Record of any board member or manager who was convicted, fined, censured, or lost a license while serving a business or nonprofit",
+        "Department and its audit firm get access to all books and records at any time",
+        "Operations manual kept current and followed. Written notice of any change goes to the department within 30 days"
       ],
       "source_ids": [
         "nd-ndac-33-44-01",
@@ -805,38 +1546,54 @@
       "policy": "record-retention",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "N.D. Admin. Code § 33-44-01-11(1), (4); N.D. Cent. Code §§ 19-24.1-29, 19-24.1-30",
+      "citation": "N.D. Admin. Code §§ 33-44-01-15(5)(b), 33-44-01-30(1)(f)",
       "must_include": [
-        "Recordkeeping policies",
-        "Financial, inventory and sales records kept 7 years",
-        "Personnel records kept at least 3 years after an agent leaves",
-        "Send the department written updates to the manual within 30 days of a change"
+        "Transport manifests kept at least 7 years and shown to the department on request",
+        "Final destination of waste made unusable, kept 7 years"
       ],
       "source_ids": [
-        "nd-ndac-33-44-01",
-        "nd-ndcc-19-24-1"
+        "nd-ndac-33-44-01"
       ]
     },
     {
       "policy": "employee-training",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "N.D. Cent. Code §§ 19-24.1-18, 19-24.1-27(2); N.D. Admin. Code §§ 33-44-01-11(1), 33-44-01-21(1)(c)",
+      "citation": "N.D. Cent. Code §§ 19-24.1-18, 19-24.1-27(2), 19-24.1-30; N.D. Admin. Code §§ 33-44-01-11(1)(g)-(h), 33-44-01-21",
       "must_include": [
-        "Onsite training or outside contractor training for every agent",
-        "Professional conduct, ethics and state and federal patient confidentiality laws",
-        "Developments in medical marijuana; safety and security measures; emergency procedures including robbery",
-        "The operating manual and recordkeeping requirements",
-        "Agents at least 21, hold a registry card, pass a criminal history check",
-        "Job descriptions, drug- and alcohol-free workplace policy, agent card process in the manual",
-        "Education and training records kept in each personnel file"
+        "Onsite training program, or a contract with outside trainers",
+        "Topics: conduct, ethics and patient confidentiality laws; developments in medical marijuana; security and safety measures; emergencies, including robbery and violent accidents; the operating manual and recordkeeping",
+        "Every agent is at least 21, holds a valid registry card and has passed the criminal history check, repeated every two years",
+        "Card renewal sent at least 45 calendar days before it expires",
+        "Written notice to the department within 2 calendar days after an agent leaves",
+        "Job description or contract for every employee and volunteer: duties, authority, qualifications and supervision",
+        "Alcohol-free and drug-free workplace policy",
+        "Personnel file: application, resume, job description, job changes, education and training, signed policies, warnings, reviews, termination, references and background checks"
       ],
       "source_ids": [
         "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "N.D. Admin. Code § 33-44-01-38",
+      "must_include": [
+        "Every lab agent registered with the department and holding a card before doing program work",
+        "Registration form, criminal history check documents and check fees sent for each agent",
+        "Cards collected and shredded when no longer valid or needed, with written notice to the department within 2 calendar days"
+      ],
+      "source_ids": [
         "nd-ndac-33-44-01"
       ]
     },
@@ -848,16 +1605,60 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "N.D. Admin. Code §§ 33-44-01-11(1), 33-44-01-30",
+      "citation": "N.D. Admin. Code §§ 33-44-01-11(1)(e), (j), 33-44-01-29, 33-44-01-30",
       "must_include": [
-        "Department-approved manifest sent to the receiver before the trip",
-        "Manifest: destination, container descriptions and count, load and acceptance times, everyone who had custody",
-        "Sender signs at departure; receiver checks contents, signs and returns a copy",
-        "Manifest rides in the vehicle and is shown to police on request; kept 7 years",
-        "Unmarked vehicle, locked compartment; two agents between centers, one always with the vehicle",
-        "No unattended overnight stops"
+        "Only the trips the rules allow for your type of business",
+        "Department-approved manifest filled in and a copy sent to the receiver before the trip",
+        "Manifest shows destination name and address, each container and the total, load and acceptance date and time, everyone who had custody, and handling instructions",
+        "An agent signs at departure and the receiver signs on receipt. The receiving agent checks type and quantity and returns the signed copy",
+        "Tamper-evident packages in a locked compartment fixed to the vehicle, not visible from outside",
+        "Vehicle with no markings, name or logo",
+        "Straight to the destination. Every stop written down with reason, length, place and what agents did",
+        "Two agents for usable marijuana between centers, one always with the vehicle. One agent may move waste between centers or to a waste facility, or deliver to a patient or caregiver",
+        "Agents carry registry cards and can reach the facility and 911",
+        "Emergency stop: call 911. Written notice to the department within 24 hours of any transport incident",
+        "Vehicle never left unattended overnight. Manifests kept at least 7 years"
       ],
       "source_ids": [
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "N.D. Admin. Code §§ 33-44-01-29(3), 33-44-01-30",
+      "must_include": [
+        "Trips only from a manufacturing facility or dispensary to the lab, from the lab to a manufacturing facility, or to a waste site",
+        "Department-approved manifest filled in, copied to the receiver before the trip, signed at both ends and kept at least 7 years",
+        "Tamper-evident packages in a locked compartment, in a vehicle with no lab name or logo",
+        "One lab agent may transport alone. The agent carries a registry card and can reach the lab and 911",
+        "Direct route, every stop written down, and no vehicle left unattended overnight"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "N.D. Cent. Code §§ 19-24.1-13(2), 19-24.1-21(4); N.D. Admin. Code §§ 33-44-01-11(3)(b), 33-44-01-29(2)(a)(3), 33-44-01-30",
+      "must_include": [
+        "Applies if the dispensary delivers. The manual's distribution plan says how cardholders get product",
+        "Card checked in the state verification system before the order is dispensed",
+        "Manifest filled in before the trip and signed by the patient or caregiver on receipt",
+        "One agent may deliver. The agent carries a registry card and can reach the dispensary and 911",
+        "Unmarked vehicle, locked compartment, sealed packages, direct route, stops written down",
+        "Minor patient's order goes only to the registered caregiver",
+        "No loaded vehicle left unattended overnight"
+      ],
+      "source_ids": [
+        "nd-ndcc-19-24-1",
         "nd-ndac-33-44-01"
       ]
     },
@@ -865,15 +1666,18 @@
       "policy": "recall",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "N.D. Admin. Code §§ 33-44-01-11(1), 33-44-01-16",
+      "citation": "N.D. Admin. Code §§ 33-44-01-11(1)(k), 33-44-01-16",
       "must_include": [
-        "Written voluntary and mandatory recall procedures",
-        "Triggers: defective product, failed lab test, likely serious health harm, or department order",
-        "Agents responsible for running a recall",
-        "How patients, caregivers and other centers are notified, and how recalled product is handled",
-        "Dispensaries keep a current contact list of patients and caregivers for recall notices"
+        "Written procedure for voluntary and mandatory recalls",
+        "Triggers: a defective or possibly defective product, a failed lab test, a reasonable chance of serious harm, or a department decision",
+        "Agents responsible for running a recall, by name or title",
+        "How patients, caregivers and other compassion centers are told",
+        "Instructions on what to do with the recalled product",
+        "Dispensaries: a current contact list of patients and caregivers for recall notices"
       ],
       "source_ids": [
         "nd-ndac-33-44-01"
@@ -886,121 +1690,20 @@
         "cultivation",
         "manufacturing"
       ],
-      "citation": "N.D. Admin. Code §§ 33-44-01-11(2), 33-44-01-52(9), 33-44-01-55",
+      "citation": "N.D. Admin. Code §§ 33-44-01-11(2)(a)-(b), (e), 33-44-01-40 to 33-44-01-46, 33-44-01-52, 33-44-01-55; N.D. Cent. Code § 19-24.1-23",
       "must_include": [
-        "Production, processing and testing procedures, including sampling",
-        "Quality control and quality assurance program",
-        "Written stability testing procedures",
-        "Written remediation procedures with every remediation documented",
-        "Types of products produced"
-      ],
-      "source_ids": [
-        "nd-ndac-33-44-01"
-      ]
-    },
-    {
-      "policy": "sanitation",
-      "required": "required",
-      "applies_to": [
-        "cultivation",
-        "manufacturing"
-      ],
-      "citation": "N.D. Admin. Code § 33-44-01-11(2)",
-      "must_include": [
-        "Cleanliness procedures for production and processing areas"
-      ],
-      "source_ids": [
-        "nd-ndac-33-44-01"
-      ]
-    },
-    {
-      "policy": "pesticide-ipm",
-      "required": "required",
-      "applies_to": [
-        "cultivation"
-      ],
-      "citation": "N.D. Admin. Code § 33-44-01-11(2)",
-      "must_include": [
-        "Pest infestation control procedures"
-      ],
-      "source_ids": [
-        "nd-ndac-33-44-01"
-      ]
-    },
-    {
-      "policy": "sales-id",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "N.D. Cent. Code §§ 19-24.1-01(3), 19-24.1-21(4); N.D. Admin. Code §§ 33-44-01-11(3), 33-44-01-13(3), 33-44-01-23(3)",
-      "must_include": [
-        "Verify the registry card before anyone enters a display area",
-        "Check the card in the state verification system before every sale",
-        "Sell only to the registered patient or caregiver; minors' product goes to the caregiver only",
-        "Limit: 2.5 oz flower per 30 days (6 oz with an enhanced card); 6,000 mg THC per 30 days in concentrates and products",
-        "Edible THC purchase capped at 310 mg; never dispense an amount that would put the patient over the limit",
-        "No free product; written safe dispensing procedures and patient outreach document"
-      ],
-      "source_ids": [
-        "nd-ndcc-19-24-1",
-        "nd-ndac-33-44-01"
-      ]
-    },
-    {
-      "policy": "waste",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "N.D. Admin. Code §§ 33-44-01-14, 33-44-01-15",
-      "must_include": [
-        "How to decide whether waste is hazardous",
-        "Grinding and mixing so cannabis is under 50% of the mix",
-        "Disposal at a permitted solid waste facility, records kept 7 years",
-        "Patient take-back records (dispensaries)"
-      ],
-      "source_ids": [
-        "nd-ndac-33-44-01"
-      ]
-    },
-    {
-      "policy": "track-trace",
-      "required": "required",
-      "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail"
-      ],
-      "citation": "N.D. Cent. Code § 19-24.1-26(1); N.D. Admin. Code §§ 33-44-01-19, 33-44-01-30(1)(e), 33-44-01-33",
-      "must_include": [
-        "Bar-code inventory system tracking batch, strain and amounts",
-        "Manufacturing facilities track amounts sold to dispensaries; dispensaries track amounts sold to patients and caregivers",
-        "Secure computer link sending inventory and purchase data to the department's system, at the center's cost",
-        "Department may require use of its own system if the interface falls short",
-        "Record received product as inventory on arrival",
-        "Send dispensing data to the prescription drug monitoring program"
-      ],
-      "source_ids": [
-        "nd-ndcc-19-24-1",
-        "nd-ndac-33-44-01"
-      ]
-    },
-    {
-      "policy": "advertising",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "N.D. Admin. Code § 33-44-01-23; N.D. Cent. Code §§ 19-24.1-20(10), 19-24.1-24.1",
-      "must_include": [
-        "Name and logo only on labels, signs, websites and patient materials",
-        "No marijuana or paraphernalia images, slang, strain names or look-alike medical symbols in names or logos",
-        "Dispensary website limited to name, contact, hours, products, prices and department-approved items",
-        "No marketing directed to minors",
-        "Any other marketing needs department approval first; department answers within 30 days",
-        "Edible products need department approval to market or sell",
-        "A health care provider with a financial interest in a center may not advertise in it"
+        "Detailed procedures for producing, processing and testing, including how samples are taken",
+        "Every batch tested by the department's lab, and none moved to a dispensary until it passes",
+        "Facts given to the lab before sampling: facility contact details, product type, batch, harvest lot and process lot numbers, batch weight or volume, unit of sale and tests ordered",
+        "Sampled batches secured from tampering and able to be found on request until tests are done",
+        "Written quality control and quality assurance program covering the active ingredient profile, inactive ingredients, contaminants and expiration dates",
+        "Written sampling procedures. Random sample results kept at least 3 years",
+        "Written stability testing procedures, with tests before the halfway point and at the end of the expiration period, or at least every 6 months if it is longer than a year",
+        "Reserve sample of each lot kept at least 6 months after expiration",
+        "Pesticide failure: no remediation, report immediately to the department and the agriculture commissioner, destroy only with written permission",
+        "Microbe, mycotoxin, metal, solvent, moisture and THC failures: the allowed fix for each, any written approval first, and a new test",
+        "Detailed written remediation procedures, with every remediation documented",
+        "Retest request to the department within 7 calendar days of the lab's failure notice"
       ],
       "source_ids": [
         "nd-ndac-33-44-01",
@@ -1008,16 +1711,64 @@
       ]
     },
     {
-      "policy": "vendor-gifts",
+      "policy": "quality-testing",
       "required": "required",
       "applies_to": [
         "retail"
       ],
-      "citation": "N.D. Admin. Code § 33-44-01-23(3); N.D. Cent. Code § 19-24.1-14(1)(k)",
+      "citation": "N.D. Admin. Code § 33-44-01-40(3); N.D. Cent. Code § 19-24.1-22(2)",
       "must_include": [
-        "No free usable marijuana to patients or caregivers",
-        "Dispense only what a registered patient or caregiver bought",
-        "Affordability plan for patients with limited means, described in the application (a pricing plan, not free product)"
+        "Accept no usable marijuana until it has passed compliance testing",
+        "Check the manifest and label against the batch before stocking",
+        "Give the state's lab access for random quality samples. The center pays"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "N.D. Admin. Code §§ 33-44-01-36, 33-44-01-39, 33-44-01-41 to 33-44-01-44, 33-44-01-47 to 33-44-01-53",
+      "must_include": [
+        "Accreditation the department requires, and readiness for random inspection",
+        "Order details from the manufacturing facility in hand before taking samples",
+        "Flower: pesticides, microbes and mycotoxins, heavy metals, water activity and moisture, and concentration",
+        "Concentrates and products: pesticides, microbes and mycotoxins, heavy metals, solvents and concentration",
+        "Aseptic technique for microbe samples",
+        "THC, THCA, CBD and CBDA reported on a dry-weight basis with the rule's total THC and total CBD formulas",
+        "Unexpected compounds reported to the manufacturing facility and the department",
+        "Reanalysis finished within 30 days of the request"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "N.D. Admin. Code §§ 33-44-01-11(1)(i), 33-44-01-24 to 33-44-01-26, 33-44-01-28; N.D. Cent. Code § 19-24.1-24.1(3)",
+      "must_include": [
+        "Department-approved packaging: plain, opaque, tamper-evident, child-resistant, and resealable if used more than once",
+        "Nothing that appeals to minors or looks like a product sold in stores",
+        "Every label: business name and registry certification number, container number, batch or process lot number, harvest or production date, total THC and CBD, activation time, expiration date and universal symbol",
+        "Flower adds strain name and net weight. Concentrates and products add product identity, serving details, extraction method and any solvent used. Products add ingredients in descending order",
+        "Pediatric symbol where the product qualifies",
+        "Warning: 'This product is not approved by the Food and Drug Administration to treat, cure, or prevent any disease.'",
+        "Warning: 'For use by North Dakota registered qualifying patients only.'",
+        "Warning: 'Keep out of reach of children.'",
+        "Warning: 'It is illegal to drive or to be in actual physical control of a motor vehicle while under the influence of marijuana.'",
+        "At least 8-point Arial or Calibri, or a peel-back label or 6-point type if space is short. Never the word 'organic'",
+        "Edibles: department approval first, marked 'THC', no sugar, candy or flavor coating, black Arial label text, resealable package that cannot be seen through, 5 mg THC per serving and 50 mg per package",
+        "No strain or brand name tied to minors, or false or misleading"
       ],
       "source_ids": [
         "nd-ndac-33-44-01",
@@ -1028,60 +1779,300 @@
       "policy": "packaging-labeling",
       "required": "required",
       "applies_to": [
-        "manufacturing",
         "retail"
       ],
-      "citation": "N.D. Admin. Code §§ 33-44-01-24.2, 33-44-01-25 to 33-44-01-28; N.D. Cent. Code § 19-24.1-24.1(3)",
+      "citation": "N.D. Admin. Code §§ 33-44-01-27, 33-44-01-28; N.D. Cent. Code § 19-24.1-24.1(2)",
       "must_include": [
-        "Plain, opaque, tamper-evident, child-resistant containers, approved by the department; resealable if multi-use",
-        "Manufacturer label: business name and registry number, container ID, batch or lot, THC and CBD, activation time, expiration, extraction method",
-        "Universal symbol on every label; pediatric symbol where it applies",
-        "Four consumer warnings, including 'For use by North Dakota registered qualifying patients only'",
-        "Text at least 8-point Arial or Calibri (6-point or peel-back label if space is short); never the word 'organic'",
-        "Dispensary label: patient name and registry card number, dispensary name, date dispensed",
-        "Edibles: marked 'THC', no candy coating, no cartoons; package resealable, child-resistant, not see-through, 50 mg THC max",
-        "Manufacturer label must stay on the package; altering it can cost the cardholder's card"
+        "Manufacturing facility label checked on arrival and left on the package",
+        "Dispensary label on everything dispensed: patient name, registry card number, dispensary name and date",
+        "At least 8-point Arial or Calibri, or a peel-back label or 6-point type if space is short",
+        "Edibles stocked, marketed or sold only after the dispensary has department approval",
+        "Tell cardholders not to change or remove labels. The department may suspend or revoke a card for it"
       ],
       "source_ids": [
         "nd-ndac-33-44-01",
         "nd-ndcc-19-24-1"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "N.D. Admin. Code §§ 33-44-01-11(2)(c)-(d), 33-44-01-24.1, 33-44-01-49(4)",
+      "must_include": [
+        "Procedures to keep manufacturing areas clean and orderly",
+        "Procedures for insects, rodents, birds and other vermin",
+        "Food-grade nonmarijuana ingredients in anything swallowed",
+        "Department-approved certificate of authenticity, with an expiration date, for every product ingredient",
+        "Extraction solvents at least 99% pure or food-grade"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "N.D. Admin. Code §§ 33-44-01-09, 33-44-01-10, 33-44-01-11(2)(d); N.D. Cent. Code § 19-24.1-23",
+      "must_include": [
+        "Written procedures for insects, rodents, birds and other vermin",
+        "No pesticides in growing, processing or storage, except minimum-risk products listed in state law",
+        "Written department approval before using any minimum-risk pesticide",
+        "Pesticide finding reported immediately to the department and the agriculture commissioner",
+        "Affected stock destroyed on their order, and the destruction certified to both"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "N.D. Cent. Code §§ 19-24.1-01(3), 19-24.1-21(4); N.D. Admin. Code §§ 33-44-01-11(3), 33-44-01-13(3), 33-44-01-23(3)",
+      "must_include": [
+        "Written procedures for safe dispensing, and a distribution plan",
+        "Card verified before anyone enters a display area",
+        "Card checked in the state verification system before every sale",
+        "Sell only to the registered patient or caregiver. For a patient under 19, sell only pediatric product, and only to the caregiver",
+        "30-day limits: 2.5 ounces of flower (6 ounces with an enhanced card) and 6,000 mg THC in concentrates and products",
+        "No more than 310 mg THC in edibles bought at any time",
+        "Refuse a sale you know would put the buyer over the possession limit: 3 ounces of flower (7.5 with an enhanced card) and 500 mg of edibles",
+        "Offer new patients the department's document on state and federal limits, and information on product forms and side effects",
+        "No free product"
+      ],
+      "source_ids": [
+        "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Admin. Code §§ 33-44-01-10, 33-44-01-14, 33-44-01-15",
+      "must_include": [
+        "Check whether each waste is hazardous under state rules",
+        "Grind and mix so marijuana waste is less than 50% of the mix by volume. Department approval before any other method",
+        "Send it to a permitted solid waste facility",
+        "Record of the final destination kept 7 years",
+        "Dispensary take-back, if offered: free, with the patient's name, registry number, date, amount and type written down",
+        "Returned product sent to a manufacturing facility: both sides record the amount and date",
+        "Pesticide-affected stock handled as the health department or agriculture department orders"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "N.D. Admin. Code § 33-44-01-15",
+      "must_include": [
+        "Check whether each waste is hazardous under state rules",
+        "Grind and mix leftover marijuana so it is less than 50% of the mix by volume, or use a method the department approved",
+        "Permitted solid waste facility, with a record of the final destination kept 7 years"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "N.D. Admin. Code § 33-44-01-23(2), (4), (5); N.D. Cent. Code § 19-24.1-24.1(3)(c)",
+      "must_include": [
+        "Name and logo only on labels, websites and informational material",
+        "No marijuana or paraphernalia images, slang, strain names or symbols like those of medical associations in the name or logo",
+        "Website limited to name, phone number and items the department approved",
+        "Nothing aimed at minors",
+        "Department approval before any other marketing. It answers within 30 calendar days",
+        "Edible marketing reviewed and approved with the product"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "N.D. Admin. Code § 33-44-01-23(1), (3)-(5); N.D. Cent. Code §§ 19-24.1-20(10), 19-24.1-24.1",
+      "must_include": [
+        "Name and logo only on labels, signs, websites and informational material for cardholders",
+        "No marijuana or paraphernalia images, slang, strain names or symbols like those of medical associations in the name or logo",
+        "Website limited to name, contact details, hours, products, prices and items the department approved",
+        "Nothing aimed at minors",
+        "Department approval before any other marketing. It answers within 30 calendar days",
+        "Edible marketing only after department approval",
+        "No ads in the center by a health care provider who has a financial interest in it"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Admin. Code § 33-44-01-23(3); N.D. Cent. Code §§ 19-24.1-13(4), 19-24.1-14(1)(k), 19-24.1-20(10)",
+      "must_include": [
+        "No free usable marijuana to patients or caregivers",
+        "No deal that makes a dispensary buy from only one manufacturing facility",
+        "No referrals, ads in the center or patient certifications by a health care provider with a financial interest in it",
+        "Help for patients with limited means runs through the affordability plan in the application, not free product"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "expected",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "N.D. Cent. Code §§ 19-24.1-27(2)(a), 19-24.1-31, 19-24.1-37; N.D. Admin. Code §§ 33-44-01-16(3), 33-44-01-27(2)",
+      "must_include": [
+        "Train every agent on state and federal patient confidentiality laws",
+        "Use the state verification system only to check cards",
+        "Protect patient details on labels, sales records, take-back records and the recall contact list",
+        "Send third parties who ask about a patient's status to the department. It confirms status only on the cardholder's written request"
+      ],
+      "source_ids": [
+        "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Admin. Code § 33-44-01-35",
+      "must_include": [
+        "Agents report every overdose or adverse reaction to the department on its electronic form",
+        "Write down the product, batch number and what the patient described, so a recall check can start",
+        "Tell patients and caregivers that they must report reactions too"
+      ],
+      "source_ids": [
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Cent. Code §§ 19-24.1-16, 19-24.1-17, 19-24.1-18(9), 19-24.1-30(1); N.D. Admin. Code § 33-44-01-08(2)",
+      "must_include": [
+        "Written notice at least 60 calendar days before a change in ownership, organizational structure or location, and approval before it happens",
+        "Test for a substantial corporate change: 10% or more of officers, directors, managers, stock or ownership interest",
+        "Written request before using an added structure, which must be within 500 feet of the original site",
+        "Renewal filed 60 to 90 days before the two-year certificate expires",
+        "Written notice within 2 calendar days after an agent leaves",
+        "Current records of owners, investors and sources of funds"
+      ],
+      "source_ids": [
+        "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "N.D. Cent. Code §§ 19-24.1-29, 19-24.1-30(1)(b); FinCEN guidance FIN-2026-G001",
+      "must_include": [
+        "Financial records under generally accepted accounting principles, kept 7 years",
+        "Source of all funds, with each investor's name, address and date of birth",
+        "State certificate and any DEA registration ready for the bank, with their status and scope",
+        "Prompt notice to the bank when a certificate, registration or owner changes",
+        "Fraud or embezzlement reported in writing to the department within 24 hours"
+      ],
+      "source_ids": [
+        "nd-ndcc-19-24-1",
+        "us-fincen-2026",
+        "nd-ndac-33-44-01"
       ]
     }
   ],
   "pain_points": [
     {
       "id": "certification-fees",
-      "title": "Yearly fees of $90,000 to $110,000 per business",
+      "title": "Certification fees of $90,000 to $110,000 per business",
       "who": "Manufacturing facilities and dispensaries",
-      "problem": "From November 1, 2026 the yearly certification fee is $110,000 for a manufacturing facility and $90,000 for a dispensary, up from $75,000 and $60,000. In fiscal year 2024 all 8 dispensaries together sold $22,424,000, about $2.8 million each on average, while the program collected $623,275 in fees and spent $930,257.",
+      "problem": "From November 1, 2026 the certification fee is $110,000 for a manufacturing facility and $90,000 for a dispensary, up from $75,000 and $60,000. The certificate lasts two years, so that works out to about $55,000 and $45,000 a year. In fiscal year 2024 all 8 dispensaries together sold $22,424,000, about $2.8 million each on average, while the program collected $623,275 in fees and spent $930,257.",
       "elsewhere": "South Dakota charges one $9,000 fee for an initial or renewal registration certificate, whatever the establishment type.",
       "reform_ideas": [
         {
-          "idea": "Set the yearly fee closer to what it costs the state to run the program, or scale it to sales",
+          "idea": "Set the fee closer to what it costs the state to run the program, or scale it to sales",
           "example": "South Dakota: $9,000 per establishment (ARSD 44:90:03:17)",
           "source_ids": [
             "sd-arsd-44-90-03-17"
           ]
         },
         {
-          "idea": "Lower the dispensary renewal fee",
-          "example": "North Dakota HB 1321 (2025) included a dispensary fee change; its sponsor described it as a 10% cut",
+          "idea": "Lower the dispensary fee",
+          "example": "North Dakota HB 1321 (2025) included a dispensary fee change that its sponsor described as a 10% cut. The House voted it down 37 to 53 on February 10, 2025",
           "source_ids": [
-            "nd-hb1321-2025"
+            "nd-hb1321-2025",
+            "nd-hb1321-actions"
           ]
         }
       ],
       "source_ids": [
         "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1",
         "nd-hhs-fy2024",
         "sd-arsd-44-90-03-17"
       ]
     },
     {
       "id": "statewide-cap",
-      "title": "Only 10 businesses allowed in the whole state",
+      "title": "Room for only 10 businesses in the whole state",
       "who": "New and small operators who want to enter the market; patients far from a dispensary",
-      "problem": "The law caps the market at 2 manufacturing facilities and 8 dispensaries, and there is no small-grower or microbusiness license. In fiscal year 2024, one company ran 4 of the 8 dispensaries and another ran 3 dispensaries plus one of the two manufacturing facilities.",
+      "problem": "The law registers 2 manufacturing facilities and 8 dispensaries unless the department finds more are needed. There is no small-grower or microbusiness license. In fiscal year 2024, one company ran 4 of the 8 dispensaries and another ran 3 dispensaries plus one of the two manufacturing facilities.",
       "elsewhere": "South Dakota has no statewide cap; cities and counties may set their own. Its May 12, 2026 list showed 29 cultivation, 14 manufacturing and 60 dispensary listings.",
       "reform_ideas": [
         {
@@ -1103,21 +2094,21 @@
       "id": "purchase-limits",
       "title": "Tight 30-day purchase limits",
       "who": "Patients and dispensaries",
-      "problem": "A patient may buy 2.5 ounces of flower and 6,000 mg THC of concentrates or products in 30 days. Dispensaries must track every sale against these limits.",
-      "elsewhere": "South Dakota's allowable amount is 3 ounces of cannabis.",
+      "problem": "A patient may buy 2.5 ounces of flower and 6,000 mg THC of concentrates or products in 30 days. Dispensaries must check every sale against these limits.",
+      "elsewhere": "South Dakota lets a dispensary sell a patient up to 3 ounces of cannabis in any 14-day period.",
       "reform_ideas": [
         {
-          "idea": "Raise the 30-day limit to 3 ounces of flower and 9,000 mg THC, and make cards last 2 years",
-          "example": "North Dakota HB 1321 (2025) proposed this; House Human Services voted 6-5 to pass it as amended and send it to Appropriations. The published law still shows 2.5 ounces.",
+          "idea": "Raise the 30-day limit to 3 ounces of flower and 9,000 mg THC",
+          "example": "North Dakota HB 1321 (2025) proposed this. The House voted it down 37 to 53 on February 10, 2025",
           "source_ids": [
             "nd-hb1321-2025",
-            "nd-ndcc-19-24-1"
+            "nd-hb1321-actions"
           ]
         }
       ],
       "source_ids": [
         "nd-ndcc-19-24-1",
-        "sd-sdcl-34-20g"
+        "sd-sdcl-34-20g-70"
       ]
     },
     {
@@ -1143,10 +2134,11 @@
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "$70,000 a year for a production-only manufacturing facility (from Nov. 1, 2026)",
-      "usd": 70000,
+      "display": "$70,000 per two-year certificate for a production-only facility, about $35,000 a year (from Nov. 1, 2026)",
+      "usd": 35000,
       "source_ids": [
-        "nd-ndac-33-44-01"
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
       ]
     },
     "application_fee": {
@@ -1180,10 +2172,11 @@
       ]
     },
     "small_or_craft_cultivation_license": {
-      "display": "No: the smallest grow option is production-only at $70,000 a year",
+      "display": "No: the smallest grow option is production-only at $70,000 per two-year certificate",
       "yes": false,
       "source_ids": [
-        "nd-ndac-33-44-01"
+        "nd-ndac-33-44-01",
+        "nd-ndcc-19-24-1"
       ]
     },
     "microbusiness_license": {
@@ -1194,7 +2187,7 @@
       ]
     },
     "license_cap": {
-      "display": "Yes: 2 manufacturing facilities and 8 dispensaries statewide",
+      "display": "Yes: 2 manufacturing facilities and 8 dispensaries, unless the department finds more are needed",
       "yes": true,
       "source_ids": [
         "nd-ndcc-19-24-1"
@@ -1208,10 +2201,11 @@
       ]
     },
     "delivery_allowed": {
-      "display": "Yes in law: delivering to patients or caregivers is a dispensary activity",
+      "display": "Yes: a dispensary may deliver to registered patients and caregivers",
       "yes": true,
       "source_ids": [
-        "nd-ndcc-19-24-1"
+        "nd-ndcc-19-24-1",
+        "nd-ndac-33-44-01"
       ]
     },
     "social_equity_program": {
@@ -1263,9 +2257,9 @@
       "id": "nd-ndac-33-44-01",
       "kind": "statute",
       "publisher": "North Dakota Legislative Branch",
-      "title": "N.D. Admin. Code ch. 33-44-01, Medical marijuana (fees through Oct. 31, 2026 and from Nov. 1, 2026)",
+      "title": "N.D. Admin. Code ch. 33-44-01, Medical marijuana (with amendments effective October 1, 2026)",
       "url": "https://ndlegis.gov/api/acdata/pdf/33-44-01.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nd-ndcc-19-24-1",
@@ -1273,7 +2267,7 @@
       "publisher": "North Dakota Legislative Branch",
       "title": "N.D. Cent. Code ch. 19-24.1, Medical marijuana",
       "url": "https://ndlegis.gov/cencode/t19c24-1.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "nd-hhs-mm",
@@ -1297,7 +2291,7 @@
       "publisher": "North Dakota Department of Health and Human Services",
       "title": "Medical Marijuana Program, Fiscal Year 2024 report (data as of June 30, 2024)",
       "url": "https://hhs.nd.gov/sites/www/files/documents/DOH%20Legacy/MM/Fiscal%20Year%202024.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nd-tax-exemptions",
@@ -1305,7 +2299,7 @@
       "publisher": "North Dakota Office of State Tax Commissioner",
       "title": "Sales and use tax guideline: Exemptions (content revised 8-2025)",
       "url": "https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/guideline-exemptions.pdf",
-      "retrieved_on": "2026-12-16"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nd-tax-sales",
@@ -1313,7 +2307,7 @@
       "publisher": "North Dakota Office of State Tax Commissioner",
       "title": "Sales and use tax",
       "url": "https://tax.nd.gov/sales-and-use-tax",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nd-leg-districts",
@@ -1364,14 +2358,6 @@
       "retrieved_on": "2026-12-18"
     },
     {
-      "id": "sd-sdcl-34-20g",
-      "kind": "statute",
-      "publisher": "South Dakota Legislature",
-      "title": "SDCL chapter 34-20G, Medical cannabis (§ 34-20G-1 allowable amount)",
-      "url": "https://sdlegislature.gov/api/Statutes/34-20G.html?all=true",
-      "retrieved_on": "2026-12-18"
-    },
-    {
       "id": "sd-sdcl-34-20g-58",
       "kind": "statute",
       "publisher": "South Dakota Legislature",
@@ -1386,6 +2372,70 @@
       "title": "Medical cannabis establishments list (content last updated May 12, 2026)",
       "url": "https://doh.sd.gov/programs/medical-cannabis/med-cannabis-establishments/establishments-list/",
       "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "nd-hhs-2025-bills",
+      "kind": "regulator",
+      "publisher": "North Dakota Department of Health and Human Services",
+      "title": "2025 Legislative Changes to the Medical Marijuana Program",
+      "url": "https://www.hhs.nd.gov/sites/default/files/documents/DOH%20Legacy/MM/Summary%20of%20Bills%20Passed%202025.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nd-arc-2026-rules",
+      "kind": "government",
+      "publisher": "North Dakota Legislative Branch, Administrative Rules Committee",
+      "title": "Department report on the 2026 amendments to N.D. Admin. Code ch. 33-44-01 (September 14, 2026)",
+      "url": "https://ndlegis.gov/sites/default/files/pdf/committees/69-2025/27.5189.02000presentation1045c.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "sd-sdcl-34-20g-70",
+      "kind": "statute",
+      "publisher": "South Dakota Legislature",
+      "title": "SDCL 34-20G-70, Dispensing limits",
+      "url": "https://sdlegislature.gov/api/Statutes/34-20G-70.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "nd-hb1321-actions",
+      "kind": "government",
+      "publisher": "North Dakota Legislative Branch",
+      "title": "HB 1321 (2025), bill actions",
+      "url": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1321.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "us-fr-2026-08176",
+      "kind": "government",
+      "publisher": "Drug Enforcement Administration, Federal Register",
+      "title": "Schedules of Controlled Substances: rescheduling of certain marijuana to Schedule III, 91 FR 22714, FR Doc. 2026-08176 (April 28, 2026)",
+      "url": "https://www.federalregister.gov/documents/2026/04/28/2026-08176/schedules-of-controlled-substances-rescheduling-of-food-and-drug-administration-approved-products",
+      "retrieved_on": "2026-10-27"
+    },
+    {
+      "id": "cbt-dea-stay",
+      "kind": "news",
+      "publisher": "Cannabis Business Times",
+      "title": "DEA's Schedule III Medical Cannabis Rules on Pause, Supply Chains Remain Intact (updated after December 8, 2026)",
+      "url": "https://www.cannabisbusinesstimes.com/cannabis-rescheduling/news/16579333/deas-schedule-iii-medical-cannabis-rules-on-pause-supply-chains-remain-intact",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "us-irs-n-27-06",
+      "kind": "government",
+      "publisher": "Internal Revenue Service",
+      "title": "Notice 2027-6, Section 280E transitional guidance",
+      "url": "https://www.irs.gov/pub/irs-drop/n-27-06.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "us-fincen-2026",
+      "kind": "government",
+      "publisher": "Financial Crimes Enforcement Network",
+      "title": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+      "url": "https://www.fincen.gov/sites/default/files/100/FinCEN-Guidance-FIN-2026-G001.pdf",
+      "retrieved_on": "2026-12-24"
     }
   ],
   "attempts": [
@@ -1395,52 +2445,66 @@
       "result": "Page text read was navigation only; the dispensary list was cut off and not reviewed"
     },
     {
-      "url": "https://ndlegis.gov/api/acdata/pdf/33-44-01.pdf",
-      "on": "2026-12-21",
-      "result": "Read (no truncation note)."
+      "url": "https://www.hhs.nd.gov/mm/user-guides-and-forms",
+      "on": "2026-12-25",
+      "result": "Only site navigation came through. The list of forms and guides was not reviewed"
+    },
+    {
+      "url": "https://www.hhs.nd.gov/mm",
+      "on": "2026-12-25",
+      "result": "Only site navigation came through"
     }
   ],
   "gaps": [
-    "The rules do not name the vendor of the state inventory system. News reports from 2018 say BioTrackTHC won the contract; not confirmed on a state page.",
+    "The rules do not name the vendor of the state inventory system.",
     "Application fees for the production-only and processor-only categories are not listed separately in § 33-44-01-07.2.",
-    "Whether cities or counties may ban compassion centers outright is not addressed in ch. 19-24.1; only zoning compliance and the 1,000-foot school buffer are stated.",
-    "No Medical Marijuana Division phone or email was found on the program pages read; only the department-wide contact page and number (701) 328-2310.",
-    "No security, inventory or testing figures (inspection counts, failure rates) were found for small-operator pain points; fiscal year 2025 and 2026 reports were not read.",
-    "Final outcome of HB 1321 (2025) was not read on the bill's history page; the published chapter 19-24.1 still shows the 2.5-ounce limit.",
-    "No anything-of-value, inducement or rebate rule between compassion centers found in N.D. Admin. Code ch. 33-44-01 or N.D. Cent. Code ch. 19-24.1 as read; only the dispensary free-product ban.",
-    "No rule on discounts, coupons or free samples found beyond § 33-44-01-23(3).",
-    "The state system's vendor is not named in the rules, and no deadline for entering data is set.",
-    "No camera resolution or frame rate is set in § 33-44-01-17.",
-    "Section 33-44-01-22 speaks of a 'breach of security' and does not use the words theft or loss.",
-    "Rules set no training hours, timing or refresher schedule for agents",
-    "The four label warnings beyond the patients-only line were not listed word for word",
-    "No written refusal criteria beyond card and limit checks",
-    "No retention period for financial, sales and inventory records found in N.D. Admin. Code ch. 33-44-01; the state file's 7-year lead for those records points to N.D. Cent. Code §§ 19-24.1-29 to 19-24.1-30, which was not re-read today.",
-    "No deadline found for reporting theft, loss or inventory discrepancies, recalls or adverse events, and no rule on changes of ownership or location.",
-    "No employee training frequency found in the administrative code; the statute (19-24.1-18, 19-24.1-27) was not re-read today."
+    "Whether cities or counties may ban compassion centers outright is not addressed in ch. 19-24.1. Only zoning compliance and the 1,000-foot school distance are stated.",
+    "The program's list of forms and guides could not be read.",
+    "The June 2026 rule package proposed § 33-44-01-13.1, a ban on using marijuana on dispensary premises. The published chapter does not contain it, and the department's final list of changes leaves it out. The same goes for a proposed change to the edible testing deviation limit in § 33-44-01-51.",
+    "The statute (§ 19-24.1-18) gives compassion center agent cards a one-year life. The rule (§ 33-44-01-05), as amended October 1, 2026, says registry cards last two years and does not name the card type. The guide follows the statute.",
+    "The rules set no deadline for entering data in the state system, sending a recall notice or reporting an adverse reaction, and no training hours.",
+    "The rules set no camera resolution or frame rate.",
+    "No odor control rule for compassion centers was found in the chapter or the statute.",
+    "The laboratory's state contract terms, accreditation standard and sample sizes are not in the rules.",
+    "The only business inducement rules found are the free-product ban, the ban on exclusive supply agreements and the limits on providers with a financial interest. No rule on discounts or coupons was found.",
+    "HHS says the 310 mg THC edible limit is a maximum daily purchase. The statute says a patient may not purchase more than 310 mg at any time."
   ],
   "operating_rules": {
     "retention": {
-      "value": "7 years (manifests and waste destination records); 3 years (access logs and random test results)",
-      "citation": "N.D. Admin. Code §§ 33-44-01-30(1)(f), 33-44-01-15(5)(b), 33-44-01-12(4), 33-44-01-55(3)",
+      "value": "7 years for financial, inventory and sales records, transport manifests and waste destination records. Shorter times: 3 years for restricted area visitor logs and random sample test results, and at least 3 years after an agent leaves for personnel records",
+      "citation": "N.D. Cent. Code §§ 19-24.1-29, 19-24.1-30(1)(a); N.D. Admin. Code §§ 33-44-01-12(4), 33-44-01-15(5)(b), 33-44-01-30(1)(f), 33-44-01-55(3)",
       "source_ids": [
+        "nd-ndcc-19-24-1",
         "nd-ndac-33-44-01"
-      ]
+      ],
+      "short": "7 years"
     },
     "camera_days": {
-      "value": "90 days in the first year of operation, then at least 60 days with department approval",
+      "value": "90 calendar days in the first year of operation, then at least 60 calendar days with department approval",
       "citation": "N.D. Admin. Code § 33-44-01-17(3)(b)",
       "source_ids": [
         "nd-ndac-33-44-01"
-      ]
+      ],
+      "short": "90 days"
     },
     "points": [
       {
         "policies": [
-          "security",
-          "emergency"
+          "all"
         ],
-        "text": "Give the department written notice within 24 hours of a security breach, tampering with security or surveillance equipment, a power failure lasting more than 2 hours, or embezzlement or fraud.",
+        "text": "Maintain and follow the operations manual at all times. Give the department written notice of any revision within 30 days of the change.",
+        "citation": "N.D. Admin. Code § 33-44-01-11(4)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency",
+          "diversion-prevention"
+        ],
+        "text": "Give the department written notice within 24 hours of a security breach, failed or tampered security or camera equipment, a power failure over 2 hours, embezzlement or fraud, any contact with 911 or law enforcement, an improper attempt to get marijuana, or any violation of the law or rules.",
         "citation": "N.D. Admin. Code § 33-44-01-22(2)",
         "source_ids": [
           "nd-ndac-33-44-01"
@@ -1448,10 +2512,11 @@
       },
       {
         "policies": [
-          "all"
+          "transport",
+          "delivery"
         ],
-        "text": "Maintain and follow the compassion center operations manual at all times, and give the department written notice of any revision within 30 days of the change.",
-        "citation": "N.D. Admin. Code § 33-44-01-11(1), (4)",
+        "text": "Give the department written notice within 24 hours of any incident while moving marijuana, usable marijuana or waste.",
+        "citation": "N.D. Admin. Code § 33-44-01-22(2)(f)",
         "source_ids": [
           "nd-ndac-33-44-01"
         ]
@@ -1460,18 +2525,178 @@
         "policies": [
           "security"
         ],
-        "text": "Keep video longer than the normal period once notified of a pending investigation or proceeding.",
-        "citation": "N.D. Admin. Code § 33-44-01-17(3)(d)",
+        "text": "Keep video 90 calendar days in the first year, then at least 60 with department approval. Keep it longer once notified of a pending criminal, civil or administrative proceeding.",
+        "citation": "N.D. Admin. Code § 33-44-01-17(3)(b), (d)",
         "source_ids": [
           "nd-ndac-33-44-01"
         ]
       },
       {
         "policies": [
-          "recall"
+          "security"
         ],
-        "text": "Establish a written recall procedure, and report adverse events to the department on its electronic form.",
-        "citation": "N.D. Admin. Code §§ 33-44-01-16, 33-44-01-35(1)",
+        "text": "Test the alarm system and every device monthly and keep a record of each test. Have a qualified alarm vendor inspect it every year.",
+        "citation": "N.D. Admin. Code § 33-44-01-18(4)-(5)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "record-retention"
+        ],
+        "text": "Keep the restricted area log for everyone who is not a center agent at least 3 years. Hand over access system data immediately when the department asks.",
+        "citation": "N.D. Admin. Code § 33-44-01-12(2)(b), (4)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Take a full inventory before opening. Count weekly for at least 6 months, then monthly if the department approves.",
+        "citation": "N.D. Admin. Code § 33-44-01-20(1)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace",
+          "diversion-prevention"
+        ],
+        "text": "If a count does not match, notify the department immediately and law enforcement within 72 hours.",
+        "citation": "N.D. Cent. Code § 19-24.1-26(3)",
+        "source_ids": [
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "A dispensary never holds more than 3,500 ounces of usable marijuana.",
+        "citation": "N.D. Admin. Code § 33-44-01-08(3)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "bank-aml"
+        ],
+        "text": "Keep financial, inventory and sales records 7 years under generally accepted accounting principles.",
+        "citation": "N.D. Cent. Code § 19-24.1-29",
+        "source_ids": [
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery",
+          "record-retention"
+        ],
+        "text": "Send the manifest copy to the receiver before the trip and keep manifests at least 7 years.",
+        "citation": "N.D. Admin. Code § 33-44-01-30(1)(b), (f)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "record-retention"
+        ],
+        "text": "Mix waste until marijuana is less than 50% by volume. Keep the record of its final destination 7 years.",
+        "citation": "N.D. Admin. Code § 33-44-01-15(4), (5)(b)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "record-retention"
+        ],
+        "text": "Keep each personnel file at least 3 years after the agent leaves, and longer once a proceeding is pending.",
+        "citation": "N.D. Cent. Code § 19-24.1-30(1)(a); N.D. Admin. Code § 33-44-01-21(2)",
+        "source_ids": [
+          "nd-ndac-33-44-01",
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "ownership-reporting"
+        ],
+        "text": "Notify the department in writing within 2 calendar days after an agent leaves a compassion center.",
+        "citation": "N.D. Cent. Code § 19-24.1-18(9)",
+        "source_ids": [
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Send an agent card renewal at least 45 calendar days before the card expires. Criminal history checks repeat every two years.",
+        "citation": "N.D. Cent. Code § 19-24.1-18",
+        "source_ids": [
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "An agent reports a lost card in writing within 24 hours, and a name, address or eligibility change within 10 calendar days.",
+        "citation": "N.D. Cent. Code § 19-24.1-18",
+        "source_ids": [
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "A lab notifies the department in writing within 2 calendar days after it destroys a lab agent card.",
+        "citation": "N.D. Admin. Code § 33-44-01-38(6)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Give written notice at least 60 calendar days before a change in ownership, structure or location, and wait for approval.",
+        "citation": "N.D. Cent. Code § 19-24.1-17(1)-(2)",
+        "source_ids": [
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "File the certificate renewal 60 to 90 calendar days before it expires. The certificate lasts two years.",
+        "citation": "N.D. Cent. Code § 19-24.1-16(1)",
+        "source_ids": [
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Ask in writing before using an added structure. The department decides within 30 calendar days.",
+        "citation": "N.D. Admin. Code § 33-44-01-08(2)",
         "source_ids": [
           "nd-ndac-33-44-01"
         ]
@@ -1480,18 +2705,123 @@
         "policies": [
           "quality-testing"
         ],
-        "text": "Manufacturing facilities develop and follow a written quality control and quality assurance program and keep random-sample test results at least 3 years.",
-        "citation": "N.D. Admin. Code § 33-44-01-55(1), (3)",
+        "text": "A manufacturing facility's written retest request must reach the department within 7 calendar days of the date the lab sent the failure notice. The lab finishes reanalysis within 30 days.",
+        "citation": "N.D. Admin. Code § 33-44-01-52(1)",
         "source_ids": [
           "nd-ndac-33-44-01"
         ]
       },
       {
         "policies": [
-          "employee-training"
+          "quality-testing"
         ],
-        "text": "Keep a job description or employment contract for every employee and volunteer that sets out duties, authority, qualifications and supervision.",
-        "citation": "N.D. Admin. Code § 33-44-01-11(1)(g)",
+        "text": "Harvest lots are cut within 72 hours. Concentrate and product lots are processed within 48 hours unless the department approves more time in writing. A concentrate lot is at most 14,000 grams.",
+        "citation": "N.D. Admin. Code § 33-44-01-01(11), (19)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Batches are at most 10 pounds of flower or 5,000 units of sale of a product. Batch numbers are never reused.",
+        "citation": "N.D. Admin. Code § 33-44-01-45",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Manufacturing facilities keep random sample test results at least 3 years, and reserve samples at least 6 months after the expiration date.",
+        "citation": "N.D. Admin. Code § 33-44-01-55(3), (6)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Expiration period of one year or less: test stability once before the halfway point and again at the end. Longer than one year: test at least every 6 months and at the end.",
+        "citation": "N.D. Admin. Code § 33-44-01-55(5)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm",
+          "quality-testing"
+        ],
+        "text": "Report any pesticide finding immediately to the department and the agriculture commissioner. Destroy the batch only with written permission.",
+        "citation": "N.D. Cent. Code § 19-24.1-23; N.D. Admin. Code § 33-44-01-52(3)",
+        "source_ids": [
+          "nd-ndac-33-44-01",
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm"
+        ],
+        "text": "Get written department approval before using any minimum-risk pesticide.",
+        "citation": "N.D. Admin. Code § 33-44-01-09",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Get department approval before any marketing beyond the listed name, logo and website items. The department answers within 30 calendar days.",
+        "citation": "N.D. Admin. Code § 33-44-01-23(5)",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "The rules set no number of hours for a recall notice. Start contacting everyone affected as soon as a trigger is found.",
+        "citation": "N.D. Admin. Code § 33-44-01-16",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "complaints",
+          "recall"
+        ],
+        "text": "Agents report every overdose or adverse reaction on the department's electronic form. The rule sets no number of days, so report the same day.",
+        "citation": "N.D. Admin. Code § 33-44-01-35",
+        "source_ids": [
+          "nd-ndac-33-44-01"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "delivery"
+        ],
+        "text": "Check the card in the state verification system before every sale. Limits per 30 days: 2.5 ounces of flower (6 with an enhanced card) and 6,000 mg THC in concentrates and products.",
+        "citation": "N.D. Cent. Code §§ 19-24.1-01(3), 19-24.1-21(4)",
+        "source_ids": [
+          "nd-ndcc-19-24-1"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "When an inspection leads to a request, send the plan of correction within 10 business days. Finish the fixes within 30 calendar days after it is accepted.",
+        "citation": "N.D. Admin. Code § 33-44-01-32",
         "source_ids": [
           "nd-ndac-33-44-01"
         ]

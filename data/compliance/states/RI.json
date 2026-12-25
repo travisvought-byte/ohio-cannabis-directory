@@ -2,8 +2,8 @@
   "state": "RI",
   "name": "Rhode Island",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Cannabis Control Commission licenses and regulates adult-use and medical cannabis businesses under the Rhode Island Cannabis Act and its 560-RICR-10 rules. Retail licenses are capped at 24 statewide (4 per zone) and new cultivator licenses are on hold, so most of the market is held by existing cultivators and compassion centers. The rules spell out detailed security, tracking, labeling and written-manual requirements.",
+  "as_of": "2026-12-25",
+  "summary": "The Cannabis Control Commission licenses and inspects stores, makers, growers and compassion centers. The Department of Health licenses testing labs. State law allows 24 retail licenses, 4 in each zone, and new grower licenses are on hold. A June 2026 law voided the earlier retail application round, and new applications closed November 23, 2026. The rules call for a full written operations manual on site, live camera access for the state and daily updates in Metrc.",
   "regulator": {
     "name": "Rhode Island Cannabis Control Commission",
     "url": "https://ccc.ri.gov/",
@@ -16,86 +16,139 @@
   "license_types": [
     {
       "id": "retail",
-      "name": "Cannabis Retail (adult use)",
+      "name": "Cannabis retail (adult use)",
       "category": "retail",
-      "plain": "Sells cannabis to adults 21 and older. Up to 24 retail licenses statewide, no more than 4 per geographic zone. The 2026 application window ran from August 7 to November 23, 2026.",
+      "plain": "Sells cannabis to adults 21 and older. State law allows 24 retail licenses, no more than 4 in each geographic zone, on top of the existing hybrid stores. Winners are picked by a public random drawing among qualified applicants. A June 2026 law threw out the earlier application round. The new application window ran from August 7 to November 23, 2026.",
       "annual_fee": "$30,000",
-      "application_fee": "$7,500 (non-refundable)",
+      "application_fee": "$7,500, not refundable",
       "source_ids": [
         "ri-ricr-560-10-10-1",
         "ri-gl-21-28-11-10-2",
+        "ri-gl-21-28-11-17-2",
         "ri-ccc-auapp"
       ]
     },
     {
       "id": "social-equity-retail",
-      "name": "Social Equity Retail",
+      "name": "Social equity retail",
       "category": "retail",
-      "plain": "A retail license reserved for certified social equity applicants, one per zone. You must be certified as a social equity applicant before you apply.",
-      "annual_fee": "First year waived for the first six licenses; renewals step up: year 2 $7,500, year 3 $15,000, year 4 $22,500, year 5 and later $30,000",
+      "plain": "One retail license in each zone is held for a certified social equity applicant. You must be certified first. You then have 12 months to finish the licensing steps and 6 months to start sales.",
+      "annual_fee": "$0 in year 1, $7,500 in year 2, $15,000 in year 3, $22,500 in year 4, then $30,000",
       "application_fee": "Waived for the first six licenses; $7,500 after that",
       "source_ids": [
         "ri-ricr-560-10-10-1",
+        "ri-ricr-560-10-10-1-pdf",
         "ri-gl-21-28-11-10-2"
       ]
     },
     {
       "id": "coop-retail",
-      "name": "Workers' Cooperative Cannabis Retail",
+      "name": "Workers' cooperative retail",
       "category": "retail",
-      "plain": "A retail license reserved for a workers' cooperative, one per zone.",
+      "plain": "One retail license in each zone is held for a workers' cooperative. The business must stay a workers' cooperative for as long as it holds the license.",
       "annual_fee": "$30,000",
-      "application_fee": "$7,500",
+      "application_fee": "$7,500, not refundable",
       "source_ids": [
         "ri-ricr-560-10-10-1",
+        "ri-ricr-560-10-10-1-pdf",
         "ri-gl-21-28-11-10-2"
       ]
     },
     {
-      "id": "manufacturer",
-      "name": "Cannabis Product Manufacturer",
-      "category": "manufacturing",
-      "plain": "Makes cannabis products such as edibles, extracts and topicals. The Commission may limit how many new licenses it issues. Must follow local zoning.",
-      "annual_fee": "$4,500",
-      "application_fee": "$2,000",
+      "id": "hybrid-retail",
+      "name": "Hybrid cannabis retailer",
+      "category": "retail",
+      "plain": "A compassion center with an added authorization to sell to adults 21 and older. It keeps its medical license and must protect patient service. It needs a labor peace agreement.",
+      "annual_fee": "$30,000 a year on top of the compassion center fee",
+      "application_fee": "No fee listed for the retail authorization",
       "source_ids": [
-        "ri-ricr-560-10-10-1"
-      ]
-    },
-    {
-      "id": "cultivator",
-      "name": "Cannabis Cultivator",
-      "category": "cultivation",
-      "plain": "Grows cannabis and sells only to other licensees. A moratorium bars new cultivator licenses until two years after the Commission's final rules; a new cultivator's canopy may not exceed 10,000 square feet. The Commission's 2024 report listed 65 licensed cultivators in classes from Micro (up to 2,500 sq ft) to D (15,001-20,000 sq ft).",
-      "annual_fee": "Per the Commission's 2024 report: Micro $5,000; Class A $20,000; Class B $35,000; Class C $50,000; Class D $80,000",
-      "application_fee": null,
-      "source_ids": [
-        "ri-gl-21-28-11-7",
-        "ri-ccc-moratorium-report-2024",
-        "ri-dbr-cultivators"
+        "ri-ricr-560-10-10-1-pdf"
       ]
     },
     {
       "id": "compassion-center",
-      "name": "Compassion Center (medical)",
+      "name": "Compassion center (medical)",
       "category": "retail",
-      "plain": "A medical cannabis dispensary that can also hold hybrid authority to sell to adults.",
-      "annual_fee": "$500,000 registration fee",
-      "application_fee": "$10,000 per application, per zone",
+      "plain": "Sells medical cannabis to registered patients, caregivers and authorized purchasers. It runs as a nonprofit unless it becomes a hybrid retailer and converts.",
+      "annual_fee": "$500,000",
+      "application_fee": "$10,000 for each application and each zone, not refundable",
       "source_ids": [
-        "ri-ricr-560-10-10-1"
+        "ri-ricr-560-10-10-1-pdf"
+      ]
+    },
+    {
+      "id": "manufacturer",
+      "name": "Cannabis product manufacturer",
+      "category": "manufacturing",
+      "plain": "Buys cannabis from licensed cultivators and makes edibles, extracts, topicals and other products. It may not grow, may not sell to the public, and works from one location.",
+      "annual_fee": "$4,500",
+      "application_fee": "$2,000, not refundable",
+      "source_ids": [
+        "ri-ricr-560-10-10-1",
+        "ri-ricr-560-10-10-1-pdf"
+      ]
+    },
+    {
+      "id": "cultivator-micro",
+      "name": "Cannabis cultivator, Micro license",
+      "category": "cultivation",
+      "plain": "Grows up to 2,500 square feet and sells only to other licensees. The same classes and fees cover medical, hybrid and adult-use growers. Hybrid and adult-use licenses go by canopy size; medical-only licenses go by facility size. New cultivator licenses are on hold.",
+      "annual_fee": "$4,500",
+      "application_fee": "$4,500 for a new adult-use license once the hold ends; $0 for an existing medical grower that becomes a hybrid",
+      "source_ids": [
+        "ri-ricr-560-10-10-1-pdf",
+        "ri-ccc-canopy",
+        "ri-gl-21-28-11-7"
+      ]
+    },
+    {
+      "id": "cultivator-a",
+      "name": "Cannabis cultivator, Class A",
+      "category": "cultivation",
+      "plain": "Grows up to 5,000 square feet and sells only to other licensees. New cultivator licenses are on hold.",
+      "annual_fee": "$10,000",
+      "application_fee": "$4,500 for a new adult-use license once the hold ends; $0 for an existing medical grower that becomes a hybrid",
+      "source_ids": [
+        "ri-ricr-560-10-10-1-pdf",
+        "ri-ccc-canopy",
+        "ri-gl-21-28-11-7"
+      ]
+    },
+    {
+      "id": "cultivator-b",
+      "name": "Cannabis cultivator, Class B",
+      "category": "cultivation",
+      "plain": "Grows 5,001 to 10,000 square feet and sells only to other licensees. A license issued after the hold ends may not go over 10,000 square feet of canopy.",
+      "annual_fee": "$20,000",
+      "application_fee": "$4,500 for a new adult-use license once the hold ends; $0 for an existing medical grower that becomes a hybrid",
+      "source_ids": [
+        "ri-ricr-560-10-10-1-pdf",
+        "ri-ccc-canopy",
+        "ri-gl-21-28-11-7"
+      ]
+    },
+    {
+      "id": "testing-lab",
+      "name": "Cannabis testing laboratory",
+      "category": "testing",
+      "plain": "Collects samples and runs the required tests. The Department of Health licenses labs under its own rule, and the Cannabis Control Commission can also enforce it. The license ends every December 31. Lab owners, workers and their close family may not own or work for a grower, maker or store.",
+      "annual_fee": null,
+      "application_fee": null,
+      "source_ids": [
+        "ri-ricr-216-60-05-6-pdf",
+        "ri-ricr-560-10-10-1-pdf",
+        "ri-gl-21-28-11-11"
       ]
     },
     {
       "id": "commercial-id-card",
       "name": "Commercial identification card (worker)",
       "category": "all",
-      "plain": "Every owner and worker at a licensed premises needs a valid commercial identification card. The licensee keeps a list of cardholders with issue, expiration and background-check dates.",
-      "annual_fee": "$100",
+      "plain": "Every owner, manager, worker, agent and volunteer on site needs one, and must be 21 or older. An owner who is on site fewer than 5 times a year is exempt.",
+      "annual_fee": "$100 for each application and each yearly renewal; $10 for a name change or a lost card",
       "application_fee": null,
       "source_ids": [
-        "ri-ricr-560-10-10-1",
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-1"
       ]
     }
   ],
@@ -106,49 +159,95 @@
       "applies_to": [
         "all"
       ],
-      "plain": "The Cannabis Control Commission licenses retailers, manufacturers, cultivators and compassion centers. Retail licenses are capped and handed out by geographic zone. Each applicant may seek only one retail license per zone.",
+      "plain": "The Cannabis Control Commission licenses stores, makers, growers and compassion centers. The Department of Health licenses labs. Every Commission license lasts one year. Stores are capped by zone, and new grower licenses are on hold.",
       "qa": [
         {
           "q": "Is there a cap on retail licenses?",
           "a": "yes",
-          "detail": "The Commission may grant 24 retail licenses, at most 4 per zone, with one per zone for a social equity applicant and one for a workers' cooperative.",
-          "citation": "R.I. Gen. Laws § 21-28.11-10.2",
+          "detail": "24 retail licenses, at most 4 in each zone. One in each zone goes to a social equity applicant and one to a workers' cooperative. Hybrid stores do not count toward the 24.",
+          "citation": "R.I. Gen. Laws § 21-28.11-10.2(a)",
           "source_ids": [
             "ri-gl-21-28-11-10-2"
           ]
         },
         {
-          "q": "Can I apply for a new cultivator license?",
+          "q": "Can I still apply for a retail license from the 2026 round?",
           "a": "no",
-          "detail": "A moratorium bars new cultivator licenses until two years after the Commission's final rules. The medical cultivator application period has been closed since July 1, 2019.",
-          "citation": "R.I. Gen. Laws § 21-28.11-7(a)",
+          "detail": "Applications had to be in by November 23, 2026. The Commission will announce any later window.",
+          "citation": "Commission notice, Adult-Use Retail License application; 560-RICR-10-10-1, § 1.4(B)(1)",
+          "source_ids": [
+            "ri-ccc-auapp",
+            "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Do applications from before June 10, 2026 still count?",
+          "a": "no",
+          "detail": "A 2026 law voided the earlier social equity certifications and retail applications. The Commission must refund the fees paid for the voided retail applications, and everyone has to apply again.",
+          "citation": "R.I. Gen. Laws § 21-28.11-17.2(a), (b)",
+          "source_ids": [
+            "ri-gl-21-28-11-17-2"
+          ]
+        },
+        {
+          "q": "Can I apply for a new grower license?",
+          "a": "no",
+          "detail": "No new cultivator licenses until two years after the Commission issued its first final rules. Those rules took effect May 1, 2025. Existing medical growers can still become hybrid growers.",
+          "citation": "R.I. Gen. Laws § 21-28.11-7(a), (b); 560-RICR-10-10-1, § 1.10.4(A)(1)",
           "source_ids": [
             "ri-gl-21-28-11-7",
-            "ri-dbr-cultivators"
+            "ri-ricr-560-10-10-1-pdf"
           ]
         },
         {
-          "q": "Is the retail application fee refundable?",
-          "a": "no",
-          "detail": "The $7,500 retail application fee is non-refundable.",
-          "citation": "560-RICR-10-10-1, § 1.4(E)(1)",
+          "q": "Does a small grower pay less?",
+          "a": "yes",
+          "detail": "A Micro license (up to 2,500 square feet) is $4,500 a year. Class A (up to 5,000) is $10,000. Class B (5,001 to 10,000) is $20,000.",
+          "citation": "560-RICR-10-10-1, §§ 1.10.1(B), 1.10.3(A), 1.14(A)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1-pdf",
+            "ri-ccc-canopy"
+          ]
+        },
+        {
+          "q": "Do I have a deadline to open after I am approved?",
+          "a": "yes",
+          "detail": "A standard or cooperative store has 9 months to finish licensing and 3 months after that to start sales. A social equity store has 12 months, then 6. A manufacturer has 9, then 6. Past those points you must show good cause.",
+          "citation": "560-RICR-10-10-1, §§ 1.4(I)(1)-(2), 1.5(I)(2)-(3), 1.6(I)(1)-(2), 1.7(H)(1)-(2)",
           "source_ids": [
             "ri-ricr-560-10-10-1"
           ]
         },
         {
-          "q": "Can I change owners whenever I want?",
-          "a": "no",
-          "detail": "You must ask the Commission for a variance at least 60 calendar days before an ownership change. Majority changes are generally not approved in the first year of operation.",
-          "citation": "560-RICR-10-10-1, § 1.3.3(A)(4)",
+          "q": "Does a store need a labor peace agreement?",
+          "a": "yes",
+          "detail": "Every store, hybrid retailer and compassion center must have one with a real labor organization and keep it going as a condition of the license.",
+          "citation": "R.I. Gen. Laws § 21-28.11-12.2; 560-RICR-10-10-1, § 1.4(I)(3)(b)(7)",
           "source_ids": [
+            "ri-gl-21-28-11-12-2",
             "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Do licenses renew every year?",
+          "a": "yes",
+          "detail": "The renewal must reach the Commission before the renewal date. A yearly inspection is part of it.",
+          "citation": "560-RICR-10-10-1, §§ 1.4(K), 1.7(J), 1.10.5(A), (E), (F)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1",
+            "ri-ricr-560-10-10-1-pdf"
           ]
         }
       ],
       "source_ids": [
+        "ri-gl-21-28-11-10-2",
+        "ri-ccc-auapp",
         "ri-ricr-560-10-10-1",
-        "ri-gl-21-28-11-10-2"
+        "ri-gl-21-28-11-17-2",
+        "ri-gl-21-28-11-7",
+        "ri-ricr-560-10-10-1-pdf",
+        "ri-ccc-canopy",
+        "ri-gl-21-28-11-12-2"
       ]
     },
     {
@@ -157,123 +256,174 @@
       "applies_to": [
         "all"
       ],
-      "plain": "You need a zoning compliance letter from your city or town. Towns that voted no in the local referendum get no retail license. Towns may set reasonable time, place and manner rules but may not ban cannabis transport.",
+      "plain": "You need a letter from your city or town that says the site meets zoning. A town that voted no gets no new cannabis licenses. Schools need a buffer.",
       "qa": [
         {
-          "q": "Do I need a letter from the town before I apply?",
+          "q": "Do I need a zoning letter from the town?",
           "a": "yes",
-          "detail": "Applicants must provide a zoning compliance letter from a municipal official.",
+          "detail": "A town zoning official must confirm in writing that the site complies and has all final zoning approvals.",
           "citation": "560-RICR-10-10-1, § 1.3.1(A)(5)(b)",
           "source_ids": [
             "ri-ricr-560-10-10-1"
           ]
         },
         {
-          "q": "Can a retail store open in a town that voted against cannabis stores?",
+          "q": "Can a store open in a town that voted no?",
           "a": "no",
-          "detail": "Retail licenses are not issued in any municipality that declined cannabis establishments by referendum.",
-          "citation": "560-RICR-10-10-1, § 1.3.4(D)",
+          "detail": "No retail application is accepted for a town that voted no. The town can only ask voters again after the General Assembly approves it by joint resolution.",
+          "citation": "560-RICR-10-10-1, § 1.3.4(D); R.I. Gen. Laws § 21-28.11-15(c), (e)",
           "source_ids": [
-            "ri-ricr-560-10-10-1"
+            "ri-ricr-560-10-10-1",
+            "ri-gl-21-28-11-15"
           ]
         },
         {
-          "q": "Can I locate next to a school?",
+          "q": "Can I open right next to a school?",
           "a": "no",
-          "detail": "Facilities must be at least 500 feet from a preexisting public or private school.",
+          "detail": "The site must be at least 500 feet from the property line of a school that was already there. The distance starts at your secured premises, parking and loading areas included.",
           "citation": "560-RICR-10-10-1, § 1.3.1(A)(5)(c)",
           "source_ids": [
             "ri-ricr-560-10-10-1"
           ]
         },
         {
-          "q": "Can a town stop licensed cannabis from being driven through it?",
-          "a": "no",
-          "detail": "Towns cannot prohibit cannabis transportation or make it unreasonable and impracticable.",
-          "citation": "R.I. Gen. Laws § 21-28.11-16(c)",
+          "q": "Is the school buffer bigger for a compassion center?",
+          "a": "yes",
+          "detail": "1,000 feet from the school property line.",
+          "citation": "560-RICR-10-10-1, § 1.8(F)(1)(d)(3)",
           "source_ids": [
-            "ri-gl-21-28-11-16"
+            "ri-ricr-560-10-10-1-pdf"
           ]
         }
       ],
       "source_ids": [
         "ri-ricr-560-10-10-1",
-        "ri-gl-21-28-11-16"
+        "ri-gl-21-28-11-15",
+        "ri-ricr-560-10-10-1-pdf"
       ]
     },
     {
       "id": "track-trace",
-      "title": "Seed-to-sale tracking",
+      "title": "Seed-to-sale tracking (Metrc)",
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "plain": "Licensees must use the state-approved seed-to-sale system. Every mature plant gets its own tag. Everything else, from seeds to waste, carries a unique identifier. Sales and acquisitions are logged in real time.",
+      "plain": "The state system is Metrc. The Commission updated its Metrc guide on November 1, 2026. Everything on site must have an active tag by the close of business each day, and sales post in real time.",
       "qa": [
         {
-          "q": "Do I have to tag every mature plant?",
+          "q": "Do I have to use Metrc?",
           "a": "yes",
-          "detail": "Each mature plant is tagged and tracked individually. Tags show license number, business name, unique ID, strain and creation date.",
-          "citation": "560-RICR-10-10-2, § 2.10",
+          "detail": "The rule requires the state-approved system, and the Commission guide names Metrc.",
+          "citation": "560-RICR-10-10-2, § 2.9(A); Commission Metrc guidance (Nov. 1, 2026)",
           "source_ids": [
+            "ri-ricr-560-10-10-2",
+            "ri-ccc-metrc-guidance"
+          ]
+        },
+        {
+          "q": "Do I have to tag every plant?",
+          "a": "depends",
+          "detail": "Every plant 8 inches or taller, or with visible buds, gets its own tag. Smaller plants are tracked as a batch with a count for each strain.",
+          "citation": "560-RICR-10-10-2, §§ 2.2(A)(3)(d)-(e), 2.10(C); Metrc guidance, plant tagging",
+          "source_ids": [
+            "ri-ricr-560-10-10-2",
+            "ri-ccc-metrc-guidance"
+          ]
+        },
+        {
+          "q": "Can I leave tagging or entries until tomorrow?",
+          "a": "no",
+          "detail": "By the close of business each day, all physical inventory must carry an active tag with the right amount in Metrc.",
+          "citation": "Metrc guidance, up-to-date tagging (amended Nov. 1, 2026), under 560-RICR-10-10-2, § 2.9(B)",
+          "source_ids": [
+            "ri-ccc-metrc-guidance",
             "ri-ricr-560-10-10-2"
           ]
         },
         {
           "q": "Do sales have to be entered in real time?",
           "a": "yes",
-          "detail": "Acquisitions, dispensing and sales are logged in real time.",
+          "detail": "So do all purchases and dispensing.",
           "citation": "560-RICR-10-10-2, § 2.14(B)(2)(a)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Do I need more than one person who can run the system?",
+          "q": "Is there a deadline to package a harvest?",
           "a": "yes",
-          "detail": "At least one owner and one compliance manager must be system administrators.",
-          "citation": "560-RICR-10-10-2, § 2.9",
+          "detail": "Dried flower and trim must be in packages, and the harvest finished in Metrc, within 60 days of the first harvest day. Material frozen at harvest is packaged right away.",
+          "citation": "Metrc guidance, harvest time frames",
           "source_ids": [
-            "ri-ricr-560-10-10-2"
+            "ri-ccc-metrc-guidance"
           ]
         },
         {
-          "q": "Can I move a tag from one plant to another?",
-          "a": "no",
-          "detail": "Tags cannot be transferred or reassigned except when attached to inventory being moved or sold.",
-          "citation": "560-RICR-10-10-2, § 2.10",
+          "q": "Do I need two people named to run the account?",
+          "a": "depends",
+          "detail": "The rule says at least one owner and one compliance manager. Metrc takes only one administrator, so the Commission has proposed changing the rule to name the owner. Its guide already says the owner is the administrator and hands duties to the compliance manager.",
+          "citation": "560-RICR-10-10-2, § 2.9(B)(1); Metrc guidance; proposed amendment (Nov. 13, 2026)",
           "source_ids": [
-            "ri-ricr-560-10-10-2"
+            "ri-ricr-560-10-10-2",
+            "ri-ccc-metrc-guidance",
+            "ri-ccc-nprm-2026-11"
+          ]
+        },
+        {
+          "q": "Can I bring in seeds, clones or terpenes from outside?",
+          "a": "depends",
+          "detail": "Only with Commission approval, one request at a time, in writing. Send the request at least 3 business days ahead. Clones are limited to 6 in a request and 4 requests a month.",
+          "citation": "560-RICR-10-10-2, § 2.10(D); Metrc guidance, external transfers",
+          "source_ids": [
+            "ri-ricr-560-10-10-2",
+            "ri-ccc-metrc-guidance"
+          ]
+        },
+        {
+          "q": "Can I be fined for untagged plants or product?",
+          "a": "yes",
+          "detail": "Up to $5,000 for each plant, ounce or unit, for each day.",
+          "citation": "560-RICR-10-05-1, § 1.18(C)",
+          "source_ids": [
+            "ri-ricr-560-10-05-1"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-ccc-metrc-guidance",
+        "ri-ccc-nprm-2026-11",
+        "ri-ricr-560-10-05-1"
       ]
     },
     {
       "id": "security",
       "title": "Security and cameras",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Cameras record around the clock and cover every cannabis area, entrance and exit. Video is kept at least 60 days. Alarms cover doors and windows and are tested at least every 30 days.",
+      "plain": "Cameras record around the clock and cover every area with cannabis, all doors, the registers and every Metrc computer. Keep video 60 days. Test the alarm at least every 30 days. Labs have their own security rule.",
       "qa": [
         {
           "q": "Do cameras have to record 24 hours a day?",
           "a": "yes",
-          "detail": "Cameras record 24/7 and must identify people within 20 feet of entry and exit points.",
-          "citation": "560-RICR-10-10-2, § 2.13",
+          "detail": "Motion cameras are allowed in some areas, but only if the Commission approves. The Commission must also have a live feed at all times.",
+          "citation": "560-RICR-10-10-2, § 2.13(D)(1)(g), (i), (E)(2)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "How long do I keep video?",
+          "q": "Is 60 days of video enough?",
           "a": "depends",
-          "detail": "At least 60 calendar days, and longer if an investigation is pending.",
-          "citation": "560-RICR-10-10-2, § 2.13",
+          "detail": "60 calendar days is the minimum. Do not erase video you know, or should know, may matter to an investigation, lawsuit or other case.",
+          "citation": "560-RICR-10-10-2, § 2.13(H)(1)(e)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -281,17 +431,26 @@
         {
           "q": "Does the camera system need a battery backup?",
           "a": "yes",
-          "detail": "At least 4 hours of battery backup, plus failure notifications.",
-          "citation": "560-RICR-10-10-2, § 2.13",
+          "detail": "At least 4 hours of recording, plus an automatic notice of any failure to your staff and to the Commission.",
+          "citation": "560-RICR-10-10-2, § 2.13(D)(1)(d)-(e)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Can security guards carry guns?",
+          "q": "Do I have to close if the alarm or cameras go down?",
           "a": "depends",
-          "detail": "Firearms are banned on premises except for licensed contract guards and on-duty law enforcement.",
-          "citation": "560-RICR-10-10-2, § 2.13",
+          "detail": "Yes, if the outage is expected to last more than 8 hours, unless the Commission approves other security or monitoring.",
+          "citation": "560-RICR-10-10-2, § 2.13(C)(5), (F)(2)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can my own staff carry guns?",
+          "a": "no",
+          "detail": "Only guards licensed by the Attorney General and hired under a written contract, and police on duty, may be armed. No guns in transport vehicles at all.",
+          "citation": "560-RICR-10-10-2, §§ 2.13(B)(2), 2.16(A)(5)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -299,29 +458,42 @@
         {
           "q": "Must visitors be escorted?",
           "a": "yes",
-          "detail": "Visitors without a commercial card are escorted at all times outside sales areas. The visitor log records name, ID copy on first visit, times, reason and escort, and is kept 24 months.",
+          "detail": "A cardholder stays with every visitor in areas with cannabis. Log the name, a copy of the ID on the first visit, start and end times, the reason and the escort. Keep logs 24 months.",
           "citation": "560-RICR-10-10-2, § 2.13(B)(4), (H)(1)(d)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
+        },
+        {
+          "q": "Can someone under 21 come inside?",
+          "a": "depends",
+          "detail": "Not into any room where cannabis is stored, made or sold. The exceptions are government staff on duty, and a registered patient under 21 at a hybrid retailer that is also a compassion center.",
+          "citation": "R.I. Gen. Laws § 21-28.11-27.1",
+          "source_ids": [
+            "ri-gl-21-28-11-27-1"
+          ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-gl-21-28-11-27-1"
       ]
     },
     {
       "id": "inventory-records",
-      "title": "Inventory and record keeping",
+      "title": "Inventory and records",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Records live in the tracking system and on site. Security and system records are kept 24 months; contracts, invoices, tax and corporate records 5 years. The last 6 months of transactions stay on site.",
+      "plain": "Keep business records 5 years and security records 24 months. The last 6 months of transactions stay on site. The rules set no routine count schedule, but they require records that match Metrc every day.",
       "qa": [
         {
           "q": "Do I keep business records for 5 years?",
           "a": "yes",
-          "detail": "Contracts, invoices, tax records, complaints and corporate records are kept 5 years.",
+          "detail": "That covers contracts, purchase orders, invoices, tax records, vendor contracts, complaints, pay records, financial statements and corporate records.",
           "citation": "560-RICR-10-10-2, § 2.14(D)(1)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
@@ -330,24 +502,62 @@
         {
           "q": "Can older records be stored off site?",
           "a": "yes",
-          "detail": "Records older than 6 months may be off site but must be produced within 24 hours of a request.",
+          "detail": "Records more than 6 months old may be off site. You must hand them to the Commission within 24 hours of a request.",
           "citation": "560-RICR-10-10-2, § 2.14(E)(1)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Can the Commission order daily full inventories?",
-          "a": "depends",
-          "detail": "If the tracking system is down, the Commission may require an initial full inventory, daily full inventories and a monthly review.",
-          "citation": "560-RICR-10-10-2, § 2.12",
+          "q": "Do inventory counts need a signed record?",
+          "a": "yes",
+          "detail": "Write the date, a summary of what you found, and the name, title and signature of the person who counted. Keep it 24 months.",
+          "citation": "560-RICR-10-10-2, § 2.13(H)(1)(a)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Does the rule set a weekly or monthly count?",
+          "a": "no",
+          "detail": "There is no fixed schedule while Metrc is running. If Metrc is down, the Commission may order a full count on day one, daily full counts and a monthly review. It can also order those at any other time.",
+          "citation": "560-RICR-10-10-2, § 2.12(B)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Do my scales have to be certified?",
+          "a": "yes",
+          "detail": "Have them certified and sealed every year through the Department of Labor and Training.",
+          "citation": "560-RICR-10-10-2, § 2.26(B)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2-pdf"
+          ]
+        },
+        {
+          "q": "Do sales between licensees need a written contract?",
+          "a": "yes",
+          "detail": "A signed contract or purchase order must give the date, product and amount, total and unit price, a fulfillment window of 30 days or less, and the payment date. With no date set, payment is due 30 days after delivery.",
+          "citation": "560-RICR-10-10-2, § 2.11(D)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Do labs keep records for 5 years?",
+          "a": "yes",
+          "detail": "Test results and the letters and emails about them stay at least 5 years, and at least 2 years after the lab closes.",
+          "citation": "216-RICR-60-05-6, § 6.10(B)",
+          "source_ids": [
+            "ri-ricr-216-60-05-6"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-2-pdf",
+        "ri-ricr-216-60-05-6"
       ]
     },
     {
@@ -356,67 +566,143 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
+        "retail",
         "testing"
       ],
-      "plain": "Samples go to a lab licensed by the Department of Health. Flower is tested for potency, microbes, water activity, pesticides and metals. Extracts add residual solvents. Product stays quarantined until the tracking system shows clearance.",
+      "plain": "A licensed lab collects the samples. Product stays in quarantine until Metrc shows it passed. A batch of flower can be no more than 15 pounds and one strain. A certificate of analysis is good for one year.",
       "qa": [
         {
-          "q": "Does flower need a pesticide and heavy-metal test?",
+          "q": "Does flower need pesticide, metal and mold tests?",
           "a": "yes",
-          "detail": "Finished plant material is tested for potency, microbiological contaminants, water activity, pesticides and metals.",
-          "citation": "216-RICR-60-05-6, § 6.7.1(G)",
+          "detail": "Flower is tested for potency, microbes, water activity, pesticides and metals.",
+          "citation": "216-RICR-60-05-6, § 6.7.1(G)(1)",
           "source_ids": [
             "ri-ricr-216-60-05-6"
           ]
         },
         {
-          "q": "Can I sell before results clear?",
+          "q": "Do extracts need a solvent test?",
+          "a": "depends",
+          "detail": "Yes when any solvent was used. All extracts and concentrates are tested for potency, pesticides and metals. Concentrates made without solvent on or after April 1, 2026 also need a passing microbe test.",
+          "citation": "216-RICR-60-05-6, §§ 6.7.1(G)(2), 6.21(H)(1)-(2); Bulletin 2025-2",
+          "source_ids": [
+            "ri-ricr-216-60-05-6-pdf",
+            "ri-ccc-bulletin-2025-2"
+          ]
+        },
+        {
+          "q": "Can I sell or give out samples before the batch passes?",
           "a": "no",
-          "detail": "Products cannot be released until the tracking system shows clearance.",
-          "citation": "216-RICR-60-05-6, § 6.17(G)",
+          "detail": "Everything is quarantined until it has passing results. That covers sales, trade samples and staff quality samples.",
+          "citation": "560-RICR-10-10-2, § 2.26(A)",
           "source_ids": [
-            "ri-ricr-216-60-05-6"
+            "ri-ricr-560-10-10-2-pdf"
           ]
         },
         {
-          "q": "Is a contaminated batch destroyed?",
+          "q": "Can a batch be bigger than 15 pounds?",
+          "a": "no",
+          "detail": "A flower batch for sampling is 15 pounds or less, one strain, from one harvest of 72 hours or less.",
+          "citation": "560-RICR-10-10-2, §§ 2.2(A)(3)(c), 2.26(C)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2-pdf"
+          ]
+        },
+        {
+          "q": "Does a test result expire?",
           "a": "yes",
-          "detail": "A contaminated batch is destroyed in a manner acceptable to the regulator.",
-          "citation": "216-RICR-60-05-6, § 6.16(A)(3); 560-RICR-10-10-2, § 2.25(C)",
+          "detail": "A certificate of analysis lasts one year. After that the product counts as untested and needs every required test again.",
+          "citation": "560-RICR-10-10-2, § 2.26(F)(2)-(3)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2-pdf"
+          ]
+        },
+        {
+          "q": "Can I retest a failed batch?",
+          "a": "yes",
+          "detail": "One time, at the same lab, with the batch unchanged. If there is not enough sample left, the lab must ask the Commission before it takes more.",
+          "citation": "560-RICR-10-10-2, § 2.26(H)(1); 216-RICR-60-05-6, § 6.23(B)(8)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2-pdf",
+            "ri-ricr-216-60-05-6-pdf"
+          ]
+        },
+        {
+          "q": "Can a failed batch be fixed and sold?",
+          "a": "depends",
+          "detail": "For microbes and leftover solvents, methods on the Commission list need no request. For pesticides and metals you need written permission first. A fixed batch must pass every required test again. If a retest is not granted or a fix is not approved, destroy the batch right away.",
+          "citation": "560-RICR-10-10-2, § 2.26(G)(5), (I); Commission approved remediation list; Metrc guidance, remediation",
+          "source_ids": [
+            "ri-ricr-560-10-10-2-pdf",
+            "ri-ccc-remediation",
+            "ri-ccc-metrc-guidance"
+          ]
+        },
+        {
+          "q": "Can edibles skip potency tests?",
+          "a": "depends",
+          "detail": "Only with approval for that one product. Send the Commission passing results from at least 4 batches made on different days over 4 to 8 weeks, within 10% of target. Approval lasts one year and needs results every quarter.",
+          "citation": "216-RICR-60-05-6, § 6.7.1(G)(4)(b); Metrc guidance, process validation (amended Nov. 1, 2026)",
           "source_ids": [
             "ri-ricr-216-60-05-6",
-            "ri-ricr-560-10-10-2"
+            "ri-ccc-metrc-guidance"
           ]
         },
         {
-          "q": "Can edibles skip potency testing?",
-          "a": "depends",
-          "detail": "Potency testing of infused products may be waived when batch-to-batch potency is consistently uniform.",
-          "citation": "216-RICR-60-05-6, § 6.7.1(G)(4)(b)",
+          "q": "Can the state pull my product for a random test?",
+          "a": "yes",
+          "detail": "Taking part is a license condition and you are not paid. You get at least 24 hours of notice, but not the product names. A random pull happens no more than once a year for each business, though the state may also sample specific batches.",
+          "citation": "560-RICR-10-10-2, § 2.28.1(B)-(D); Bulletin 2026-6",
           "source_ids": [
-            "ri-ricr-216-60-05-6"
+            "ri-ricr-560-10-10-2-pdf",
+            "ri-ccc-bulletin-2026-6"
+          ]
+        },
+        {
+          "q": "Is the longer pesticide list being enforced now?",
+          "a": "no",
+          "detail": "Bulletin 2026-4 adds 46 pesticides for flower harvested, and extracts made, on or after November 23, 2026. On November 20 the Commission delayed enforcement and said a new bulletin will give the date.",
+          "citation": "Commission Bulletin 2026-4 (amended Nov. 20, 2026)",
+          "source_ids": [
+            "ri-ccc-bulletin-2026-4"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-216-60-05-6"
+        "ri-ricr-216-60-05-6",
+        "ri-ricr-216-60-05-6-pdf",
+        "ri-ccc-bulletin-2025-2",
+        "ri-ricr-560-10-10-2-pdf",
+        "ri-ccc-remediation",
+        "ri-ccc-metrc-guidance",
+        "ri-ccc-bulletin-2026-6",
+        "ri-ccc-bulletin-2026-4"
       ]
     },
     {
       "id": "packaging-labeling",
       "title": "Packaging and labels",
       "applies_to": [
+        "cultivation",
         "manufacturing",
-        "retail",
-        "cultivation"
+        "retail"
       ],
-      "plain": "Packages must be child-resistant, tamper-evident and not neon. Edibles are capped at 10 mg THC per serving and 100 mg per package. Labels carry the universal symbol, cannabinoid amounts, poison control number and warnings in a bright yellow box.",
+      "plain": "Packages must be child-resistant and tamper-evident. Edibles stop at 10 mg of THC a serving and 100 mg a package. Labels carry the state symbol, the lab numbers, the poison control line and fixed warnings.",
       "qa": [
         {
-          "q": "Is the edible limit 10 mg per serving?",
+          "q": "Is the edible limit 10 mg a serving?",
           "a": "yes",
-          "detail": "Edibles: up to 10 mg total THC per serving and 100 mg per package. Tinctures up to 500 mg per package. Medical-only products are exempt.",
-          "citation": "560-RICR-10-10-2, § 2.6",
+          "detail": "10 mg a serving and 100 mg a package. Lab results may differ from the label by no more than 10%. Medical-only products are exempt from the limits.",
+          "citation": "560-RICR-10-10-2, §§ 2.6(F), 2.4.6(A)(3)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Do tinctures and topicals have their own limits?",
+          "a": "yes",
+          "detail": "Tinctures stop at 500 mg of THC a package. Topicals with more than one use stop at 100 mg a package.",
+          "citation": "560-RICR-10-10-2, § 2.6(H)-(I)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -424,8 +710,8 @@
         {
           "q": "Must packaging be child-resistant?",
           "a": "yes",
-          "detail": "Child-resistant under 16 C.F.R. Part 1700, tamper-evident and fully enclosing. Neon or fluorescent colors are banned.",
-          "citation": "560-RICR-10-10-2, § 2.6",
+          "detail": "It must also be tamper-evident, fully closed, able to reseal, and free of neon colors. A package with a single serving does not have to reseal.",
+          "citation": "560-RICR-10-10-2, § 2.6(D)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -433,39 +719,69 @@
         {
           "q": "Do warnings have a set format?",
           "a": "yes",
-          "detail": "Required warnings go in a bright yellow box, bold, at least size 8 type. The universal symbol is at least 1 inch square on the front.",
-          "citation": "560-RICR-10-10-2, § 2.7",
+          "detail": "Use the exact words in the rule, in bold, size 8 or larger, in a bright yellow box. The state symbol goes on the front, at least 1 inch by 1 inch, or one quarter inch on a vape cartridge.",
+          "citation": "560-RICR-10-10-2, §§ 2.7.2(E)(4), 2.7.6",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Must pesticides used be disclosed?",
+          "q": "Do I have to mark each edible piece?",
           "a": "yes",
-          "detail": "Non-organic pesticides, herbicides and fertilizers used must be disclosed on the label, an insert or by QR code.",
-          "citation": "560-RICR-10-10-2, § 2.7.2(G)(1)",
+          "detail": "Mark, stamp or individually wrap every serving with the state symbol, unless the Commission finds it is not practical. Chocolates, gummies, hard candy, baked goods and pressed pills are all treated as practical.",
+          "citation": "560-RICR-10-10-2, § 2.7.3",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can the label show Total Active Cannabinoids?",
+          "a": "no",
+          "detail": "The Commission does not allow TAC on a label. Show delta-9 THC, THCA, CBD, CBDA and delta-8 THC one by one, plus any other cannabinoid you advertise. Total potential THC and CBD may be added.",
+          "citation": "Commission cannabinoid profile guidance (Oct. 1, 2025)",
+          "source_ids": [
+            "ri-ccc-cannabinoid-label"
+          ]
+        },
+        {
+          "q": "Can the package say candy or show a cartoon?",
+          "a": "no",
+          "detail": "The word candy, cartoons, toys, animal characters, images of children, look-alike brands and health claims are all banned.",
+          "citation": "560-RICR-10-10-2, § 2.7.5",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Do new products need approval first?",
+          "a": "yes",
+          "detail": "The product must be on the Commission list of approved products, or be approved and added to it, before you sell it.",
+          "citation": "560-RICR-10-10-2, § 2.4.2(A)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-ccc-cannabinoid-label"
       ]
     },
     {
       "id": "advertising",
       "title": "Advertising",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Ads may run online, on air, in print and outdoors, but at least 85% of the audience must be 21 or older. Every ad shows the universal symbol, the license number and an age notice. No cartoons, health claims or ads within 500 feet of a school.",
+      "plain": "Ads can run online, on air, in print and outdoors. At least 85% of the audience must be 21 or older. Every ad carries the state symbol in color, your license number and an age line.",
       "qa": [
         {
           "q": "Can I advertise on billboards?",
           "a": "depends",
-          "detail": "Outdoor ads are allowed if the audience is at least 85% adults 21+ and the ad is not within 500 feet of a pre-existing K-12 school.",
-          "citation": "560-RICR-10-10-2, § 2.8",
+          "detail": "Yes, if at least 85% of the audience is 21 or older and the ad is not within 500 feet of a K-12 school that was already there.",
+          "citation": "560-RICR-10-10-2, § 2.8(B)(2)(d), (B)(4)(i), (C)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -473,17 +789,8 @@
         {
           "q": "Must ads carry my license number?",
           "a": "yes",
-          "detail": "Ads include the universal symbol in color, the license number and \"For Ages 21+ and medical cannabis patients.\"",
-          "citation": "560-RICR-10-10-2, § 2.8",
-          "source_ids": [
-            "ri-ricr-560-10-10-2"
-          ]
-        },
-        {
-          "q": "Can I say cannabis cures something?",
-          "a": "no",
-          "detail": "Curative claims are prohibited.",
-          "citation": "560-RICR-10-10-2, § 2.8",
+          "detail": "Along with the state symbol in color and the words \"For Ages 21+ and medical cannabis patients\".",
+          "citation": "560-RICR-10-10-2, § 2.8(B)(3)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -491,8 +798,17 @@
         {
           "q": "Must my website have an age gate?",
           "a": "yes",
-          "detail": "Cannabis websites must be accessible only to adults 21+.",
-          "citation": "560-RICR-10-10-2, § 2.8",
+          "detail": "Your website and online ads may be open only to people 21 or older.",
+          "citation": "560-RICR-10-10-2, § 2.8(B)(2)(a)(i)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can I show someone using cannabis?",
+          "a": "no",
+          "detail": "Ads may not show use or transfer, push heavy use, use neon colors, show children, make health claims or mix in alcohol or nicotine.",
+          "citation": "560-RICR-10-10-2, § 2.8(B)(4)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -506,33 +822,36 @@
       "id": "waste",
       "title": "Cannabis waste",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Cannabis waste is made unusable before it leaves. The standard method is grinding it with other waste so the mix is at least half non-cannabis. Waste is recorded in the tracking system.",
+      "plain": "Make waste unusable before it leaves. The listed method is to grind it with other waste until at least half is not cannabis. Record all of it.",
       "qa": [
         {
-          "q": "Must waste be at least 50% non-cannabis?",
+          "q": "Must the mix be at least half non-cannabis?",
           "a": "yes",
-          "detail": "Grinding with non-cannabis waste to at least 50% non-cannabis by volume is the listed method; others need Commission approval.",
-          "citation": "560-RICR-10-10-2, § 2.25(A)-(B)",
+          "detail": "At least 50% by volume. Any other method needs Commission approval before you use it.",
+          "citation": "560-RICR-10-10-2, § 2.25(B)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Can rendered waste go to a regular landfill?",
+          "q": "Can the mixed waste go to a landfill?",
+          "a": "yes",
+          "detail": "To a licensed solid waste facility in Rhode Island, or another way the Commission approves.",
+          "citation": "560-RICR-10-10-2, § 2.25(B)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can I destroy a failed batch the same way as trim?",
           "a": "depends",
-          "detail": "It may go to a licensed Rhode Island solid waste facility or another Commission-approved method.",
-          "citation": "560-RICR-10-10-2, § 2.25",
-          "source_ids": [
-            "ri-ricr-560-10-10-2"
-          ]
-        },
-        {
-          "q": "Do solvents and pesticide waste follow environmental rules?",
-          "a": "yes",
-          "detail": "Chemical, hazardous, pesticide and solvent waste is managed under DEM and other applicable laws.",
-          "citation": "560-RICR-10-10-2, § 2.22(E), (H)",
+          "detail": "Destroying whole plants, wet or usable cannabis, or a contaminated batch must be done in a way the Commission accepts. Check with it first.",
+          "citation": "560-RICR-10-10-2, § 2.25(C)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -544,84 +863,144 @@
     },
     {
       "id": "pesticides-environment",
-      "title": "Pesticides, odor and facility",
+      "title": "Pesticides and odor",
       "applies_to": [
         "cultivation",
         "manufacturing"
       ],
-      "plain": "Only EPA minimum-risk pesticides registered in Rhode Island may be used, and none after the vegetative stage. Pesticide applications are video recorded. An odor control plan must be approved by the Commission.",
+      "plain": "Only minimum-risk pesticides registered in Rhode Island are allowed, and never once plants flower. Your odor plan needs Commission approval.",
       "qa": [
         {
-          "q": "Can I spray after flowering starts?",
+          "q": "Can I spray once plants start to flower?",
           "a": "no",
-          "detail": "No pesticide application is allowed after the vegetative growth stage.",
+          "detail": "No pesticide after the vegetative stage. That stage ends when buds or flowers show, or when the plant gets less than 18 hours of light a day.",
           "citation": "560-RICR-10-10-2, § 2.24(C)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Do I record pesticide use?",
+          "q": "Can I use any EPA-registered pesticide?",
+          "a": "no",
+          "detail": "It must be a minimum-risk product under 40 C.F.R. 152.25(f), have food-safe ingredients, be labeled broadly enough to cover the plant, allow indoor use where that applies, and be registered in Rhode Island.",
+          "citation": "560-RICR-10-10-2, § 2.24(B)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Do I have to film pesticide use?",
           "a": "yes",
-          "detail": "Detailed usage records are required, including video recording during applications.",
+          "detail": "Record video during each application, and stop if the cameras fail. Keep detailed records of products and schedules.",
           "citation": "560-RICR-10-10-2, § 2.24(E)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Do I need an approved odor plan?",
+          "q": "Does the state have to approve my odor plan?",
           "a": "yes",
-          "detail": "An odor control and mitigation plan must be approved by the Commission.",
-          "citation": "560-RICR-10-10-2, § 2.23(C)",
+          "detail": "Growing, making and packaging areas need ventilation and filters that keep the smell from clearly changing the air outside. The plan must also deal with mold.",
+          "citation": "560-RICR-10-10-2, § 2.23(A), (C)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can I convert CBD into THC?",
+          "a": "no",
+          "detail": "Turning any non-psychoactive cannabinoid into a psychoactive one is banned.",
+          "citation": "560-RICR-10-10-2, § 2.19(C)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can I extract with butane or propane?",
+          "a": "depends",
+          "detail": "Manufacturers and compassion centers that grow may, after two approvals from the Commission. It must be a closed-loop system with solvents at least 99% pure. A cultivator license does not protect flammable gas extraction.",
+          "citation": "560-RICR-10-10-2, § 2.20(B)-(C); R.I. Gen. Laws § 21-28.11-7(i)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2",
+            "ri-gl-21-28-11-7"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-gl-21-28-11-7"
       ]
     },
     {
       "id": "employees",
       "title": "Workers and training",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Every worker needs a commercial identification card. Training happens at hire and every year after, covering security, the tracking system and emergencies. Each training is documented with a signed record.",
+      "plain": "Everyone on site needs a $100 state card and must be 21. Train at hire and every year. Keep a signed training record.",
       "qa": [
         {
           "q": "Does every worker need a state card?",
           "a": "yes",
-          "detail": "Staff must hold a valid commercial identification card ($100 a year).",
-          "citation": "560-RICR-10-10-1, § 1.3.5; 560-RICR-10-10-2, § 2.14(C)(2)",
+          "detail": "Owners, managers, workers, agents and volunteers on site all need one and must be 21 or older. It lasts one year. A new hire may start once the licensing portal shows the card was issued.",
+          "citation": "560-RICR-10-10-1, § 1.3.5(A), (C)(5), (D)(1)",
           "source_ids": [
-            "ri-ricr-560-10-10-1",
+            "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Do I have to report when someone leaves?",
+          "a": "yes",
+          "detail": "The business and the worker both tell the Commission, and the card goes back within 10 days.",
+          "citation": "560-RICR-10-10-1, § 1.3.5(F)(2)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Is yearly training required?",
+          "a": "yes",
+          "detail": "Train at the start and every year on security, Metrc for people who use it, and emergencies. Keep a signed record with the date, time, place, topics and trainers. Compassion centers and hybrid stores add patient privacy, medical updates and sales to out-of-state patients.",
+          "citation": "560-RICR-10-10-2, § 2.14(B)(3), (C)(1)(e)",
+          "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Is annual training required?",
-          "a": "yes",
-          "detail": "Training at initial appointment and every year after, on security, the tracking system and emergency response.",
-          "citation": "560-RICR-10-10-2, § 2.14(B)(3)",
+          "q": "Can staff use cannabis at work?",
+          "a": "no",
+          "detail": "No one may use cannabis on your premises, and that includes the parking lot. You also need a written alcohol and drug free workplace policy.",
+          "citation": "560-RICR-10-10-2, §§ 2.14(B)(7), 2.15",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Do I keep personnel records after someone leaves?",
-          "a": "yes",
-          "detail": "At least 1 year after separation.",
-          "citation": "560-RICR-10-10-2, § 2.13(H)",
+          "q": "Can I fire someone just for legal use off the clock?",
+          "a": "depends",
+          "detail": "Usually no. The law makes exceptions, such as union contracts, federal contracts, and a 24-hour rule before shifts in dangerous jobs. You may act when someone works impaired.",
+          "citation": "R.I. Gen. Laws § 21-28.11-29(d), (e)",
           "source_ids": [
-            "ri-ricr-560-10-10-2"
+            "ri-gl-21-28-11-29"
+          ]
+        },
+        {
+          "q": "Does a felony always block an owner?",
+          "a": "depends",
+          "detail": "Felonies and crimes of dishonesty are presumed to disqualify, but the Commission must weigh them under the Fair Chance Licensing Act. Report any new conviction in writing within 10 business days.",
+          "citation": "560-RICR-10-10-1, § 1.3.6(F)-(H)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-1",
+        "ri-ricr-560-10-10-2",
+        "ri-gl-21-28-11-29"
       ]
     },
     {
@@ -630,47 +1009,103 @@
       "applies_to": [
         "retail"
       ],
-      "plain": "Adults 21 and older may buy up to 1 ounce of flower or the equivalent per day. Out-of-state patients need their home-state card and matching government ID.",
+      "plain": "Adults 21 and older may buy up to 1 ounce of flower, or its equal, each day. Patients may buy up to 2.5 ounces every 15 days.",
       "qa": [
         {
-          "q": "Is there a daily purchase limit?",
+          "q": "Is there a daily limit for adults?",
           "a": "yes",
-          "detail": "1 ounce of flower or equivalent per day for adult-use customers.",
-          "citation": "560-RICR-10-10-2, § 2.11(E)(1)(a)",
+          "detail": "1 ounce of flower a day. That equals 8.44 grams of concentrate or 84 servings of 10 mg.",
+          "citation": "560-RICR-10-10-2, §§ 2.5(A), 2.11(E)(1)(a)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Can one retailer sell to another retailer?",
-          "a": "no",
-          "detail": "Sales between retailers are banned.",
-          "citation": "560-RICR-10-10-2, § 2.11(C)(1)",
+          "q": "Is there a limit for patients?",
+          "a": "yes",
+          "detail": "2.5 ounces, or its equal, in any 15 days. Check the state database before each sale.",
+          "citation": "R.I. Gen. Laws § 21-28.6-12(g)(1), (3)",
+          "source_ids": [
+            "ri-gl-21-28-6-12"
+          ]
+        },
+        {
+          "q": "Do I check ID for every sale?",
+          "a": "yes",
+          "detail": "Buyers show a valid government ID that proves they are 21. Patients, caregivers and authorized purchasers need a valid medical card.",
+          "citation": "560-RICR-10-10-2, §§ 2.11(E)(1)-(2), 2.14(B)(2)(b)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can I sell to an out-of-state patient?",
+          "a": "depends",
+          "detail": "Only compassion centers and hybrid stores may. The patient shows a valid home-state medical card and a government ID that matches the state and the name, and fills out an intake form. You also hand over a notice of Rhode Island rules.",
+          "citation": "560-RICR-10-10-2, § 2.11(E)(3)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can one store sell to another store?",
+          "a": "no",
+          "detail": "Stores buy only from licensed cultivators and manufacturers, under a written agreement.",
+          "citation": "560-RICR-10-10-2, § 2.11(C)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can a cannabis store sell hemp products that went over the new federal limit?",
+          "a": "no",
+          "detail": "Since December 11, 2026, a hemp product with more than 0.4 mg of total THC in the container may not be moved to a cannabis store and sold as cannabis.",
+          "citation": "Commission Bulletin 2026-7 (amended Dec. 7, 2026)",
+          "source_ids": [
+            "ri-ccc-bulletin-2026-7"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-gl-21-28-6-12",
+        "ri-ccc-bulletin-2026-7"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Delivery and transport",
+      "title": "Delivery, pickup and transport",
       "applies_to": [
-        "retail",
-        "distribution",
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Transport vehicles are unmarked, GPS-tracked and alarmed, with a locked compartment. Product is weighed and filmed before leaving and on arrival. Retailers may deliver with a Commission variance, 8 a.m. to 8 p.m., with no cash on delivery.",
+      "plain": "Stores can deliver and offer curbside pickup, but each needs a Commission variance. Vehicles are unmarked, tracked by GPS and alarmed. Product is weighed on camera at both ends.",
       "qa": [
         {
-          "q": "Can a retailer deliver?",
+          "q": "Can a store deliver to homes?",
           "a": "depends",
-          "detail": "Yes with a Commission variance, between 8:00 a.m. and 8:00 p.m., to the address on the manifest, with at most $7,500 of product in the vehicle.",
-          "citation": "560-RICR-10-10-2, § 2.17",
+          "detail": "Yes, with a Commission variance and an approved delivery plan. Deliver only to an address in Rhode Island.",
+          "citation": "560-RICR-10-10-2, § 2.17(A)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can I deliver until 11 p.m.?",
+          "a": "no",
+          "detail": "The rule in force says 8 a.m. to 8 p.m. On November 13, 2026 the Commission proposed 7 a.m. to 11 p.m. Comments closed December 13. Keep the current hours until the change is final.",
+          "citation": "560-RICR-10-10-2, § 2.17(B)(1); proposed amendment (Nov. 13, 2026)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2-pdf",
+            "ri-ccc-nprm-2026-11"
+          ]
+        },
+        {
+          "q": "Is there a limit on what a delivery car carries?",
+          "a": "yes",
+          "detail": "No more than $7,500 of product, and only orders placed before the car leaves.",
+          "citation": "560-RICR-10-10-2, § 2.17(B)(4)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -678,8 +1113,17 @@
         {
           "q": "Can the driver take cash at the door?",
           "a": "no",
-          "detail": "Payment is made in advance or electronically.",
-          "citation": "560-RICR-10-10-2, § 2.17",
+          "detail": "Customers pay ahead of time or electronically.",
+          "citation": "560-RICR-10-10-2, § 2.17(C)(2)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Can I offer curbside pickup?",
+          "a": "depends",
+          "detail": "Yes, with a variance. Use a set pickup area with cameras, check that everyone in the car qualifies, charge the same prices as inside and add no fee.",
+          "citation": "560-RICR-10-10-2, § 2.18(A)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
@@ -687,24 +1131,35 @@
         {
           "q": "Must a manifest travel with each shipment?",
           "a": "yes",
-          "detail": "A hard-copy manifest with license numbers, quantities, vehicle and cardholder details travels with the shipment.",
-          "citation": "560-RICR-10-10-2, § 2.16(B)",
+          "detail": "The driver carries one copy and another rides in the locked compartment with the product. Both licensees keep a copy.",
+          "citation": "560-RICR-10-10-2, § 2.16(B)(2), (C)(6)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Must discrepancies be reported?",
+          "q": "Do I have to weigh product on camera?",
           "a": "yes",
-          "detail": "Within 24 hours.",
-          "citation": "560-RICR-10-10-2, § 2.16",
+          "detail": "The shipper weighs and counts on video before it leaves. The receiver checks each item with the driver, initials each line, then weighs and counts again on video.",
+          "citation": "560-RICR-10-10-2, § 2.16(C)(9), (11)",
+          "source_ids": [
+            "ri-ricr-560-10-10-2"
+          ]
+        },
+        {
+          "q": "Must a short shipment be reported?",
+          "a": "yes",
+          "detail": "Report unusual differences to the Commission within 24 hours. A crash, theft or loss on the road is an emergency event: call police at once.",
+          "citation": "560-RICR-10-10-2, § 2.16(C)(13)-(14)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-2-pdf",
+        "ri-ccc-nprm-2026-11"
       ]
     },
     {
@@ -713,30 +1168,40 @@
       "applies_to": [
         "retail"
       ],
-      "plain": "Retailers collect a 10% state cannabis excise tax and a 3% local cannabis excise tax on the selling price, plus state sales tax. Returns are filed monthly by the 20th. Medical sales are exempt from both excise taxes but not sales tax.",
+      "plain": "Stores collect a 10% state cannabis tax and a 3% local cannabis tax on the selling price, plus the 7% sales tax. Returns are due by the 20th of each month.",
       "qa": [
         {
-          "q": "Is the state cannabis excise tax 10%?",
+          "q": "Is the state cannabis tax 10%?",
           "a": "yes",
-          "detail": "10% of the selling price, plus a 3% local cannabis excise tax.",
-          "citation": "R.I. Gen. Laws §§ 44-70-2, 44-70-3",
-          "source_ids": [
-            "ri-tax-cannabis"
-          ]
-        },
-        {
-          "q": "Are medical sales exempt from the excise taxes?",
-          "a": "yes",
-          "detail": "Medical sales are exempt from the state and local cannabis excise taxes but still pay sales tax.",
+          "detail": "10% of the selling price, plus 3% for the city or town.",
           "citation": "R.I. Gen. Laws chapter 44-70",
           "source_ids": [
             "ri-tax-cannabis"
           ]
         },
         {
-          "q": "Are returns filed monthly?",
+          "q": "Does sales tax apply too?",
           "a": "yes",
-          "detail": "Due on or before the 20th of each month, filed electronically.",
+          "detail": "7%, on both medical and adult-use sales. It is not charged on the cannabis taxes themselves.",
+          "citation": "R.I. Gen. Laws chapters 44-18 and 44-70",
+          "source_ids": [
+            "ri-tax-cannabis",
+            "ri-tax-sales"
+          ]
+        },
+        {
+          "q": "Do patients pay the cannabis taxes?",
+          "a": "no",
+          "detail": "Medical sales skip both cannabis taxes but still pay sales tax. Track them apart from adult-use sales.",
+          "citation": "R.I. Gen. Laws chapter 44-70",
+          "source_ids": [
+            "ri-tax-cannabis"
+          ]
+        },
+        {
+          "q": "Are returns monthly?",
+          "a": "yes",
+          "detail": "File online by the 20th for the month before.",
           "citation": "R.I. Gen. Laws chapter 44-70",
           "source_ids": [
             "ri-tax-cannabis"
@@ -744,78 +1209,196 @@
         }
       ],
       "source_ids": [
-        "ri-tax-cannabis"
+        "ri-tax-cannabis",
+        "ri-tax-sales"
       ]
     },
     {
       "id": "inspections-recalls",
       "title": "Inspections, incidents and recalls",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "The Commission gets live camera access and may see records and video on request. Thefts, fires and long camera or alarm outages go to police right away and to the Commission in writing within 24 hours. Your operations manual must cover recalls.",
+      "plain": "The Commission can inspect at reasonable times and see your books right away. Call police at once about theft, fire or a long outage, email the Commission next, and send a written report within 24 hours. You need a recall plan before you need a recall.",
       "qa": [
         {
-          "q": "Does the Commission get live video access?",
+          "q": "Do I have to show my books on the spot?",
           "a": "yes",
-          "detail": "Continuous live-feed access plus access to records, video and logs on request.",
-          "citation": "560-RICR-10-10-2",
+          "detail": "Books and records must be immediately available to review and copy. The Commission can hire an auditor at your cost.",
+          "citation": "560-RICR-10-05-1, § 1.4(A)(3)",
+          "source_ids": [
+            "ri-ricr-560-10-05-1"
+          ]
+        },
+        {
+          "q": "Must I report a theft or attempted break-in?",
+          "a": "yes",
+          "detail": "Call police at once, then email the Commission right after. Phone the Commission by the next business day, and send a written report within 24 hours. The same steps cover any fire, a real alarm, and an alarm or camera failure expected to last over 8 hours.",
+          "citation": "560-RICR-10-10-2, § 2.13(I)(2)-(4)",
           "source_ids": [
             "ri-ricr-560-10-10-2"
           ]
         },
         {
-          "q": "Must I report a camera outage?",
-          "a": "depends",
-          "detail": "Alarm or video failures lasting over 8 hours are reported to law enforcement immediately and in writing to the Commission within 24 hours.",
-          "citation": "560-RICR-10-10-2, § 2.13(I)",
+          "q": "Do I need a written recall plan?",
+          "a": "yes",
+          "detail": "It must cover recalls the state orders and recalls you start yourself. When the Commission or the Department of Health orders one, start it immediately and follow your approved plan.",
+          "citation": "560-RICR-10-10-2, §§ 2.14(B)(2)(e), (B)(4), 2.27(A)",
           "source_ids": [
-            "ri-ricr-560-10-10-2"
+            "ri-ricr-560-10-10-2-pdf"
           ]
         },
         {
-          "q": "Do I need a written recall policy?",
+          "q": "Can the state make me call back customers?",
           "a": "yes",
-          "detail": "The operations manual covers Commission-directed and voluntary recalls.",
-          "citation": "560-RICR-10-10-2, § 2.14(B)(2)(e), (B)(4)",
+          "detail": "It may require you to notify everyone who bought the product, hold it in quarantine at your cost and destroy it.",
+          "citation": "560-RICR-10-10-2, § 2.27(D)(3)-(5)",
           "source_ids": [
-            "ri-ricr-560-10-10-2"
+            "ri-ricr-560-10-10-2-pdf"
+          ]
+        },
+        {
+          "q": "Can fines add up by the day?",
+          "a": "yes",
+          "detail": "Up to $5,000 for each violation for each day. If the Commission finds an immediate threat to health or safety, up to $100,000 for each violation for each day.",
+          "citation": "560-RICR-10-05-1, § 1.18(C)",
+          "source_ids": [
+            "ri-ricr-560-10-05-1"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-05-1",
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-2-pdf"
       ]
     },
     {
       "id": "ownership-changes",
-      "title": "Ownership and contact changes",
+      "title": "Ownership and business changes",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Ownership changes need a variance at least 60 days ahead. Contact changes are reported within 10 days and out-of-state enforcement actions within 5 days. A material change without an approved variance voids the license.",
+      "plain": "Most changes need a variance, which means approval before the change. Ask at least 60 days ahead. A change made without one can void the license.",
       "qa": [
         {
-          "q": "Can an unapproved ownership change void my license?",
+          "q": "Do I need approval to sell part of the business?",
           "a": "yes",
-          "detail": "Material changes without a timely, approved variance make the application or license void.",
-          "citation": "560-RICR-10-10-1, § 1.3.3(A)(8)",
+          "detail": "Ask for a variance at least 60 calendar days before the change.",
+          "citation": "560-RICR-10-10-1, § 1.3.3(A)(4)(a)",
           "source_ids": [
             "ri-ricr-560-10-10-1"
           ]
         },
         {
-          "q": "Must I report a new phone or address?",
-          "a": "yes",
-          "detail": "Within 10 days.",
-          "citation": "560-RICR-10-10-1, § 1.3.3(A)(9)(a)",
+          "q": "Can I sell a majority share in the first year?",
+          "a": "no",
+          "detail": "The Commission will not approve that in the first year of licensed activity unless it finds a public health, safety, welfare or other reason.",
+          "citation": "560-RICR-10-10-1, § 1.3.3(A)(4)(a)",
           "source_ids": [
             "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Do floor plan, officer and manual changes count?",
+          "a": "yes",
+          "detail": "The 60-day variance covers board members, officers, mergers, management deals, location, floor plan, canopy, operations, security plans, the operations manual and business plans.",
+          "citation": "560-RICR-10-10-1, § 1.3.3(A)(4)(c)-(l)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Can I just close for a while?",
+          "a": "no",
+          "detail": "You need a variance for a temporary pause. If you stop without one, the license is void.",
+          "citation": "560-RICR-10-10-1, § 1.3.3(A)(4)(m)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Can I hold a license without working it?",
+          "a": "no",
+          "detail": "The Commission told every licensee to be running by December 31, 2026, or to have a variance. Growers must actually grow, process, package or make products. Stores must buy and sell. Holding packages in Metrc does not count.",
+          "citation": "Commission minimum operational activity guidance (Sept. 2, 2026); 560-RICR-10-10-1, § 1.3.3(A)(4)(m)",
+          "source_ids": [
+            "ri-ccc-min-activity",
+            "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Must I report a new phone, email or mailing address?",
+          "a": "yes",
+          "detail": "Within 10 days for the business. A cardholder has 10 business days.",
+          "citation": "560-RICR-10-10-1, §§ 1.3.3(A)(9)(a), 1.3.5(E)(1)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Can one person own shares in several licenses?",
+          "a": "depends",
+          "detail": "Yes as a minor investor. No one may be majority owner in more than one grower, maker, store or compassion center, or control more than one licensed business.",
+          "citation": "560-RICR-10-10-1, § 1.3.2(A)(2)(a)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Do labs report changes too?",
+          "a": "yes",
+          "detail": "To the Department of Health, 30 calendar days ahead for owners, the director, the quality officer, the location or the floor plan. Unexpected changes: within 72 hours.",
+          "citation": "216-RICR-60-05-6, § 6.7.2(A)",
+          "source_ids": [
+            "ri-ricr-216-60-05-6"
           ]
         }
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-1"
+        "ri-ricr-560-10-10-1",
+        "ri-ccc-min-activity",
+        "ri-ricr-216-60-05-6"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking and cash",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "State rules do not make you use a certain bank, but your license application needs a cash plan and a plan to open a secured deposit account before you start.",
+      "qa": [
+        {
+          "q": "Do I need a bank account plan?",
+          "a": "yes",
+          "detail": "The security and safety plan must show how you manage cash and electronic payments, and how you will get a secured deposit account before licensed activity starts.",
+          "citation": "560-RICR-10-10-1, § 1.3.1(A)(3)(d)-(e)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1"
+          ]
+        },
+        {
+          "q": "Can the Commission tell my bank about a violation?",
+          "a": "yes",
+          "detail": "For stores and compassion centers it has the right, but not the duty, to notify your bank of violations and enforcement.",
+          "citation": "560-RICR-10-10-1, §§ 1.4(J)(4), 1.8(J)(4)",
+          "source_ids": [
+            "ri-ricr-560-10-10-1",
+            "ri-ricr-560-10-10-1-pdf"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-1",
+        "ri-ricr-560-10-10-1-pdf"
       ]
     }
   ],
@@ -824,22 +1407,66 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "560-RICR-10-10-2, § 2.13(B)-(I)",
+      "citation": "560-RICR-10-10-2, § 2.13(B)-(F), (H); 560-RICR-10-10-1, § 1.3.1(A)(3)",
       "must_include": [
-        "24/7 continuous recording of all cannabis areas, their entrances and exits, point-of-sale areas, the security room, exterior entrances and exits (indoor and outdoor views), and seed-to-sale computers; cameras at entrances able to identify a person within 20 feet",
-        "Video kept at least 60 days; video system with 4-hour battery backup, date and time embedded in Eastern time, and tamper-proof archiving",
-        "Failure notice for any video interruption routed to designated staff and to the Commission",
-        "Recordings and recording equipment in a locked security room, itself on camera, with access limited to authorized staff",
-        "Alarm testing and maintenance with the monitoring company at least every 30 calendar days, never more than 30 days from the last test",
-        "Close the affected premises if an alarm or video failure will last more than 8 hours, unless the Commission approves alternative security",
-        "Visitors (anyone without a commercial card for these premises) are escorted at all times by a commercial card holder",
-        "Visitor log with name, copy of government ID, time in and out, reason and escort name, kept 24 months on site with a digital back-up",
-        "Security records (inventory counts, alarm and video maintenance and tests, emergency reports, visitor logs) kept on site with a digital back-up for 24 months; surveillance records kept on the premises",
-        "Outside perimeter lighting that meets the rule; retail premises well-lit at all times",
-        "Emergency plan training on crime prevention and personal safety",
-        "Firearms are not allowed except licensed contract guards under written contract and on-duty police"
+        "24/7 recording of every area where cannabis is grown, stored, weighed, packaged, processed, made or sold, plus registers, the security room, all exterior doors and every computer with tracking-system access",
+        "Cameras that clearly identify people and activity within 20 feet of every entrance and exit, from inside and outside, in any light",
+        "Video kept at least 60 calendar days, and longer when it may matter to an investigation or case",
+        "At least 4 hours of battery backup, date and time on the picture, recordings that cannot be altered, and a printer for still photos",
+        "Automatic notice of any camera failure to named staff and to the Commission, and a live feed the Commission can reach at all times",
+        "Recorders and video in a locked security room, with an on-site list of who may enter and a maintenance log",
+        "Commercial alarm on all outside doors and windows that alerts police to a break-in or to loss of backup power",
+        "Alarm inspection and test no more than 30 calendar days after the last one, with prompt repairs",
+        "Closing the site if the alarm or cameras will be down more than 8 hours, unless the Commission approves other protection",
+        "Commercial-grade locks on every door, cannabis in a locked area, and outside lighting (stores well lit at all times)",
+        "No guns except licensed guards under a written contract and police on duty",
+        "Camera map with camera numbers and directions, user list and operating instructions, open to key staff only",
+        "Security vendors, equipment list and operating procedures for the security system"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-1"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "216-RICR-60-05-6, § 6.15",
+      "must_include": [
+        "Safety and security precautions for the lab",
+        "Samples, standards, reagents, solvents, chemicals and data kept in restricted areas",
+        "Visitors, repair and maintenance workers sign in and are supervised in restricted areas",
+        "What staff do in a robbery, violence or an accident, reviewed every year",
+        "Laboratory safety manual that covers the federal OSHA rules for labs"
+      ],
+      "source_ids": [
+        "ri-ricr-216-60-05-6-pdf"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, § 2.13(G), (I)",
+      "must_include": [
+        "Steps to prevent and respond to theft, burglary and attempts, fire, natural disasters and other emergencies",
+        "Steps for a data breach or cyber threat to the tracking system",
+        "Staff training on crime prevention and personal safety",
+        "Phone call to police and first responders immediately when an emergency event is found, or as soon as a security incident is over",
+        "Email to the Commission right after that call, and a phone call no later than the next business day",
+        "Written report to the Commission within 24 hours with what happened, the cause, the fix, and the name, title and signature of the writer",
+        "The full list of emergency events: theft or attempt, any fire, disaster damage to cannabis, an alarm or video failure expected to last over 8 hours, a real alarm activation, and anything else that needs police or fire"
       ],
       "source_ids": [
         "ri-ricr-560-10-10-2"
@@ -849,29 +1476,210 @@
       "policy": "emergency",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "560-RICR-10-10-2, § 2.13(G), (I)",
+      "citation": "216-RICR-60-05-6, §§ 6.11(D)(3), 6.13(A)(6), 6.15(C)",
       "must_include": [
-        "Response to theft, fire and natural disasters",
-        "Cybersecurity and data breach procedures",
-        "Immediate notice to police; written report to the Commission within 24 hours with cause and corrective action"
+        "Emergency sampling and handling plan",
+        "Backup method, or a way to store samples, when automated equipment fails",
+        "Response to robbery, violence or accident, with a safety orientation and a yearly review for staff"
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-216-60-05-6-pdf"
       ]
     },
     {
-      "policy": "recall",
+      "policy": "visitor-access",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "560-RICR-10-10-2, § 2.14(B)(2)(e), (B)(4)",
+      "citation": "560-RICR-10-10-2, § 2.13(B)(4), (B)(6), (H)(1)(d)",
       "must_include": [
-        "Commission-directed recalls",
-        "Voluntary recalls",
-        "Quarantine and destruction of defective or contaminated product"
+        "Anyone without a card for this site who enters an area with cannabis is a visitor and is escorted at all times by a cardholder",
+        "Visitor log with name, copy of government ID on the first visit, start and end date and time, reason, and escort name",
+        "Logs kept on site with a digital backup for at least 24 months",
+        "Customers stay in the sales area unless they are signed in as visitors",
+        "Reasonable limits on how many customers are inside for the number of cardholders working",
+        "No one under 21 in rooms where cannabis is stored, made or sold, apart from the exceptions in the law"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-gl-21-28-11-27-1"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "216-RICR-60-05-6, § 6.15(E)",
+      "must_include": [
+        "Visitors, repair and maintenance workers sign in when they enter",
+        "Staff supervise them in restricted areas"
+      ],
+      "source_ids": [
+        "ri-ricr-216-60-05-6-pdf"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.9(B), 2.12, 2.13(H)(1)(a), 2.26(B)",
+      "must_include": [
+        "Full inventory in the tracking system by batch or lot, with plants, products and waste",
+        "Every item tagged by the close of business each day, with the right quantity",
+        "Every theft, weight or quantity change, product conversion and destruction entered",
+        "Count records with date, findings, and the name, title and signature of the person who counted, kept 24 months",
+        "If the tracking system is down or the Commission says so: full count, daily full counts and a monthly review",
+        "Scales and balances certified and sealed every year through the Department of Labor and Training",
+        "Empty weights written down for every storage container, in the unit the tracking system uses",
+        "Display-only cannabis kept secure, tracked and never sold",
+        "Medical Use Only products kept apart from all other products",
+        "Product storage plan"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-2-pdf",
+        "ri-ccc-metrc-guidance",
+        "ri-ccc-tare",
+        "ri-ricr-560-10-10-1"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.9, 2.10, 2.14(B)(2)(a), (B)(2)(c), (C)(3); Metrc guidance (Nov. 1, 2026)",
+      "must_include": [
+        "Named owner as administrator, a compliance manager, and a list of staff with access and permission levels",
+        "A tracking-system room for every space that grows, processes, packages, stores or sells cannabis, plus a quarantine room",
+        "Tags on every plant 8 inches or taller or with visible buds; smaller plants tracked as batches by strain",
+        "Tags on all other inventory with license number, business name, unique ID, strain, product name, type and quantity",
+        "Real-time logging of purchases, dispensing and sales, and all other entries by the close of business",
+        "Harvest packaged and finished within 60 days of the first harvest day",
+        "Tags never moved to another plant or package",
+        "Written request at least 3 business days ahead for seeds, clones, terpenes or cannabinoids from outside",
+        "Training on the system for everyone who uses it"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ccc-metrc-guidance"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "216-RICR-60-05-6, §§ 6.5, 6.9.3(E), 6.17(D); 560-RICR-10-10-2, § 2.26(F)(1)",
+      "must_include": [
+        "Use of the state tracking system for records and reports when the Department of Health directs",
+        "State tracking ID written down for every batch sampled",
+        "Final results uploaded within 2 business days, with a certificate of analysis to the licensee",
+        "Sample packages adjusted to zero and finished once testing and retesting are done",
+        "Training at hire and every year on the tracking system"
+      ],
+      "source_ids": [
+        "ri-ricr-216-60-05-6-pdf",
+        "ri-ricr-560-10-10-2-pdf",
+        "ri-ccc-metrc-guidance"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.13(H), 2.14(B)(5), (C)-(E), 2.20(D)(3)",
+      "must_include": [
+        "5 years: contracts, purchase orders (cancelled and replaced ones too), invoices, tax records, vendor and security contracts, complaints, management contracts, pay records, financial statements and corporate records",
+        "5 years: solvent extraction procedures, certificates of analysis and incident reports",
+        "24 months on site with digital backup: inventory records, alarm and video service records, emergency reports and visitor logs",
+        "60 days: surveillance video",
+        "At least 1 year after a person leaves: personnel records",
+        "Last 6 months of transaction records on site; older ones delivered within 24 hours of a request",
+        "Protection against loss of records and against cyber attack",
+        "Books and records ready for the Commission to review and copy immediately"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-05-1"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "216-RICR-60-05-6, §§ 6.10, 6.12(N), 6.21(A)(2)",
+      "must_include": [
+        "Test results and related letters and emails kept at least 5 years, and at least 2 years after closing",
+        "Raw data from proficiency tests kept at least 5 years",
+        "Standard preparation records and certificates of analysis for standards and reagents kept at least 5 years",
+        "Equipment, sample, calibration, chain-of-custody and quality control records, signed and easy to find"
+      ],
+      "source_ids": [
+        "ri-ricr-216-60-05-6",
+        "ri-ricr-216-60-05-6-pdf"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, § 2.14(B)(1), (B)(3), (B)(6)-(7), (C)(1)-(2)",
+      "must_include": [
+        "Training for every worker, agent and volunteer at the start and every year after",
+        "Topics: security measures, tracking-system use, emergency response, crime prevention and personal safety",
+        "Compassion centers and hybrid stores add patient privacy, medical cannabis updates and out-of-state patient sales",
+        "Customer service and complaint handling",
+        "Signed record from each person with date, time, place, topics, and names and titles of presenters",
+        "Written ethics and compliance policies",
+        "Written alcohol and drug free workplace policy",
+        "Organization chart and chain of command",
+        "State ID card issued before work starts, worn at all times, renewed every year, with a current list of cards and dates"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-1"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "cultivation"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.19(D), (F), (J), 2.20(B)(2)(c)",
+      "must_include": [
+        "For every manufacturer, and for a grower only if it also makes products",
+        "Training manual and hands-on instruction for each manufacturing process",
+        "Safety, sanitary and protective gear for each process",
+        "Only cardholders take part in manufacturing",
+        "Training on extraction equipment before anyone runs it"
       ],
       "source_ids": [
         "ri-ricr-560-10-10-2"
@@ -881,66 +1689,18 @@
       "policy": "employee-training",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "560-RICR-10-10-2, § 2.14(B)(3), (C)(1)(e)",
+      "citation": "216-RICR-60-05-6, §§ 6.9.3, 6.12(C), 6.15(C)",
       "must_include": [
-        "Training at hire and every year after",
-        "Security measures, tracking system use and emergency response",
-        "Signed record of date, time, place, topics and presenters"
+        "Job description with qualifications and duties for each position",
+        "Training at the start and every year on professional conduct, ethics, state cannabis law and the tracking system",
+        "First demonstration of skill for each method before an analyst runs routine samples",
+        "Safety orientation and yearly safety manual review",
+        "Records of background, orientation, training and performance reviews"
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
-      ]
-    },
-    {
-      "policy": "track-trace",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "560-RICR-10-10-2, §§ 2.9, 2.10, 2.12(A), 2.14(B)",
-      "must_include": [
-        "Use the state-approved seed-to-sale system when the Commission directs",
-        "At least one owner and one compliance manager as administrators; set staff access levels",
-        "Training on the seed-to-sale system",
-        "Unique tag for every mature plant; unique ID on all other inventory",
-        "Enter planting, plant phase changes, harvest and yield, transport, remediation and destruction",
-        "Enter samples, product conversions, lab results and retail and wholesale transactions",
-        "Log acquisitions and sales in real time"
-      ],
-      "source_ids": [
-        "ri-ricr-560-10-10-2"
-      ]
-    },
-    {
-      "policy": "record-retention",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "560-RICR-10-10-2, §§ 2.13(H), 2.14(D)-(E)",
-      "must_include": [
-        "Record-keeping protocols in the operations manual",
-        "Security and system records 24 months; business records 5 years",
-        "Last 6 months of transactions on site; older records produced within 24 hours"
-      ],
-      "source_ids": [
-        "ri-ricr-560-10-10-2"
-      ]
-    },
-    {
-      "policy": "complaints",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "560-RICR-10-10-2, § 2.14(B)",
-      "must_include": [
-        "Customer service and complaint handling"
-      ],
-      "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-216-60-05-6-pdf"
       ]
     },
     {
@@ -949,29 +1709,296 @@
       "applies_to": [
         "retail"
       ],
-      "citation": "560-RICR-10-10-2, §§ 2.11(E), 2.14(B)",
+      "citation": "560-RICR-10-10-2, §§ 2.4.1(D), 2.5, 2.11(E), 2.14(B)(2)(b)",
       "must_include": [
-        "Adult-use sales only to people 21+ with valid government-issued ID",
-        "1 ounce of flower or equivalent per person per day (equivalency table in § 2.5)",
-        "Sales and dispensing verification procedures",
-        "Out-of-state patient card plus matching ID"
+        "Adult sales only to people 21 or older who show a valid government ID",
+        "1 ounce of flower or its equal per adult per day (8.44 grams of concentrate or 84 servings of 10 mg)",
+        "Patient, caregiver and authorized purchaser sales only with a valid medical card, up to 2.5 ounces or its equal in 15 days, with a database check before each sale",
+        "How staff check that medical cards and IDs are real",
+        "Out-of-state patients (compassion centers and hybrid stores only): matching card and ID, approved intake form, tracked sales and a written notice of state rules",
+        "Medical and adult-use sales separated at the register",
+        "Only products on the approved list; Medical Use Only products never sold to adult-use customers",
+        "Curbside pickup, if you have the variance: set area, preorder total and pickup time, ID check for everyone in the car, same prices and no fee"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-gl-21-28-6-12"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, § 2.17; 560-RICR-10-10-1, § 1.3.3(A)(4)(k)",
+      "must_include": [
+        "Commission variance and approved home delivery plan before the first delivery",
+        "Deliveries only from 8 a.m. to 8 p.m. (a proposed change to 7 a.m. to 11 p.m. is not final)",
+        "Rhode Island addresses only, to a person 21 or older with ID or a registered patient or caregiver",
+        "Name on the order matches the government ID at the door",
+        "No cash at the door: paid ahead or electronically",
+        "No more than $7,500 of product in the vehicle, and only orders placed before it leaves",
+        "Approved unmarked vehicle with GPS, alarm and locked compartment, driven by a cardholder, with a manifest",
+        "Stops only at addresses on the manifest, with orders, payments and deliveries tracked",
+        "Same prices as the store; standard delivery fee allowed",
+        "Compassion centers and hybrid stores: patient delivery statewide at least once every 15 days, with a $10 fee cap for routine delivery to registered patients"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ccc-nprm-2026-11",
+        "ri-ricr-560-10-10-1"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, § 2.16",
+      "must_include": [
+        "Commission-approved vehicle: unmarked, GPS watched by the shipper, alarm, heat and air conditioning, locked compartment that is not just the trunk",
+        "No other goods and no guns in the vehicle",
+        "Manifest with departure and arrival date and time, both licensees and addresses, tracking IDs, products, quantities, vehicle, and driver names, card numbers and signatures",
+        "Manifest on the driver and in the locked compartment, with the contract or purchase order",
+        "Random times and routes, direct trips, only inside Rhode Island",
+        "Cardholder with the vehicle at all times; two vehicles travel together",
+        "Product weighed and counted on video before leaving and again on arrival, with each line initialed",
+        "Written account of any emergency stop",
+        "Unusual shortages reported to the Commission within 24 hours; crashes, diversion and losses handled as emergency events"
       ],
       "source_ids": [
         "ri-ricr-560-10-10-2"
       ]
     },
     {
-      "policy": "odor-control",
+      "policy": "transport",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "560-RICR-10-10-2, §§ 2.14(B)(9), 2.23(C)",
+      "citation": "216-RICR-60-05-6, § 6.18(O)-(S); 560-RICR-10-10-2, § 2.16(C)(15)",
       "must_include": [
-        "Odor control and mitigation plan approved by the Commission"
+        "Samples on ice in a clean locked carrier, inside a locked compartment",
+        "No stop for gas between the pickup site and the lab",
+        "Testing agent card carried during collection and transport",
+        "Chain-of-custody form finished just before the trip, with vehicle registration number and odometer readings"
+      ],
+      "source_ids": [
+        "ri-ricr-216-60-05-6-pdf",
+        "ri-ricr-560-10-10-2"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.4, 2.6, 2.7; 560-RICR-10-10-1, § 1.3.1(A)(4)(g)",
+      "must_include": [
+        "Child-resistant, tamper-evident, fully closed and resealable packages with no neon colors (single servings need not reseal)",
+        "Edibles: 10 mg of THC a serving and 100 mg a package; tinctures 500 mg a package; topicals 100 mg a package; edible lab results within 10% of the label",
+        "Maker name and license number, tracking ID, cannabinoid profile, harvest or batch date, poison control line (800) 222-1222, and net weight for smoked and vaped products",
+        "State symbol at least 1 inch by 1 inch on the front, one quarter inch on vape cartridges, and on each edible serving",
+        "Warnings in the exact words of the rule, bold, size 8 or larger, in a bright yellow box",
+        "Infused products: mg per serving and per package in bold underline, serving size, number of servings, ingredients, allergens and a nutrition panel for edibles",
+        "Pesticides and fertilizers used, solvents, and a passed-testing statement on the label, an insert or an approved QR code",
+        "No cartoons, toys, children, celebrities who appeal to minors, look-alike brands, health claims or the word candy",
+        "Total Active Cannabinoids (TAC) left off the label",
+        "Product approved by the Commission before it is sold; the store checks every package before sale"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ccc-cannabinoid-label",
+        "ri-ricr-560-10-10-1"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, § 2.8; 560-RICR-10-10-1, § 1.3.1(A)(4)(h)",
+      "must_include": [
+        "Written marketing and advertising plan in the operations manual",
+        "Audience check before each placement: at least 85% age 21 or older, with current data on file",
+        "State symbol in color, license number and \"For Ages 21+ and medical cannabis patients\" on every ad",
+        "Age gate on the website and online ads",
+        "No health claims, cartoons, neon, children, use on screen, heavy-use messages, alcohol or nicotine content, or impaired people",
+        "Nothing within 500 feet of a K-12 school that was already there",
+        "Notice to the Commission and a cease-and-desist letter when someone else misuses your brand"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-1"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.22(D)-(E), 2.25",
+      "must_include": [
+        "Waste stored, secured and handled under all state and federal rules",
+        "Plant waste ground and mixed so at least 50% by volume is not cannabis, and it no longer looks like cannabis; other methods approved first",
+        "Mixed waste taken to a licensed Rhode Island solid waste facility or another approved outlet",
+        "Whole plants, usable cannabis and contaminated batches destroyed only in a way the Commission accepts",
+        "Records that account for all waste, with trim and pruning waste from before harvest",
+        "Pickup often enough to keep out pests and contamination",
+        "Solvent, chemical and pesticide waste handled under Department of Environmental Management rules"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-2-pdf"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "216-RICR-60-05-6, § 6.16",
+      "must_include": [
+        "Cannabis waste made unusable, at least 50% non-cannabis by volume",
+        "Contaminated batches and usable cannabis destroyed in a way the regulator accepts",
+        "Medical waste and hazardous waste handled under the state rules for each",
+        "Tight, leakproof dumpsters that keep out animals"
+      ],
+      "source_ids": [
+        "ri-ricr-216-60-05-6-pdf"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.14(B)(2)(e), (B)(4), 2.27; 560-RICR-10-10-1, § 1.3.1(A)(4)(j)-(k)",
+      "must_include": [
+        "Recalls ordered by the Commission or the Department of Health, started immediately under your approved plan",
+        "Recalls you start yourself for defective or possibly defective products or devices",
+        "Reasons for recall: contaminants, failed or missing tests, wrong packaging or labels, unlicensed source, other health risks",
+        "How to find every buyer and licensee that got the product, and how to notify them if ordered",
+        "Quarantine of outdated, damaged, mislabeled or contaminated cannabis, away from everything else",
+        "Destruction of recalled product, logged in the tracking system",
+        "Growers: current recall and quarantine procedures sent with each yearly renewal"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-2-pdf",
+        "ri-ricr-560-10-10-1",
+        "ri-ricr-560-10-10-1-pdf"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, § 2.14(B)(2)(d), (D)(1)(f)",
+      "must_include": [
+        "Customer service training for staff that covers complaints",
+        "How complaints are taken, looked into and closed",
+        "Complaint records kept 5 years"
       ],
       "source_ids": [
         "ri-ricr-560-10-10-2"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, § 2.26; 216-RICR-60-05-6, § 6.17(C), (G)",
+      "must_include": [
+        "All product in quarantine until the tracking system shows it passed",
+        "Flower batches of 15 pounds or less, one strain; batch stored apart and marked as untested before sampling",
+        "Concentrates sampled only when fully mixed and no more processing is planned",
+        "Floor plan and product locations given to the lab before sampling",
+        "Failed batch kept apart and clearly marked",
+        "One retest at the same lab on an unchanged batch",
+        "Non-solvent concentrates made on or after April 1, 2026 pass a microbe test before a store sells them",
+        "Remediation: listed methods for microbes and solvents, written Commission permission for pesticides and metals, then a full new test",
+        "Immediate destruction when a retest is not granted or remediation is not approved, logged in the tracking system",
+        "Certificates of analysis tracked: product retested after one year",
+        "Samples handed over when the Commission runs its random quality checks"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2-pdf",
+        "ri-ricr-216-60-05-6",
+        "ri-ccc-remediation",
+        "ri-ccc-metrc-guidance",
+        "ri-ccc-bulletin-2025-2"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "cultivation"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.14(B)(8), 2.19, 2.20(D)",
+      "must_include": [
+        "For every manufacturer, and for a grower only if it also makes products",
+        "Commission approval of every manufacturing method, and fire marshal or fire department approval for heat or flammable materials",
+        "Step-by-step written procedures for each manufacturing process",
+        "Safety measures and quality checks for each product",
+        "No turning CBD or other non-psychoactive cannabinoids into psychoactive ones",
+        "Good lighting, non-porous work surfaces, walls and floors, and no eating or smoking in work areas",
+        "Solvent extraction (manufacturers and compassion centers that grow, after Commission approval): closed-loop system, solvents at least 99% pure with a certificate of analysis, and procedures for operation, storage, cleaning, incidents, waste and records",
+        "Extraction procedures and records kept 5 years"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "216-RICR-60-05-6, §§ 6.9.2(D)-(F), 6.11, 6.12, 6.13, 6.22, 6.23",
+      "must_include": [
+        "Quality assurance plan, reviewed by all staff every year, with the updated copy sent with the yearly renewal",
+        "Named quality assurance officer and yearly internal audits",
+        "Procedure manual at every work area, signed and dated by the director and the quality officer",
+        "Sampling plan, sample handling, calibration, data review, detection limits and corrective action",
+        "Yearly proficiency test for each analyte, sample type and method, with results to the Department of Health by October 31",
+        "Quality control samples with every batch of up to 20 samples",
+        "Results over a limit reported with a flag, to the tracking system and the licensee",
+        "One retest for a batch, with the first result kept",
+        "Results uploaded within 2 business days"
+      ],
+      "source_ids": [
+        "ri-ricr-216-60-05-6",
+        "ri-ricr-216-60-05-6-pdf",
+        "ri-ricr-560-10-10-2-pdf"
       ]
     },
     {
@@ -979,13 +2006,20 @@
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail"
       ],
-      "citation": "560-RICR-10-10-2, §§ 2.14(B), 2.22",
+      "citation": "560-RICR-10-10-2, §§ 2.14(B)(10), 2.22",
       "must_include": [
-        "Sanitation procedures",
+        "Hot and cold drinkable water, clean restrooms, and hand-washing sinks with soap and towels or air dryers",
+        "Non-porous, easy-to-clean floors, walls and ceilings where cannabis is grown, made or stored",
         "Cleaning and sanitation records",
-        "Waste removal schedules to limit contamination and pests"
+        "Hand washing before work and whenever hands get dirty",
+        "Workers with open sores or infections kept away until cleared",
+        "Pest screening, and no animals except service animals in retail and other non-production areas",
+        "Equipment kept in safe working order, and protective gear for each job",
+        "Cleaning chemicals labeled, stored and thrown out so they cannot touch cannabis",
+        "OSHA rules on toxic and flammable materials and air quality"
       ],
       "source_ids": [
         "ri-ricr-560-10-10-2"
@@ -999,144 +2033,78 @@
       ],
       "citation": "560-RICR-10-10-2, §§ 2.14(B)(11), 2.24",
       "must_include": [
-        "Only minimum-risk pesticides registered in Rhode Island",
-        "No application after the vegetative stage",
-        "Usage records and video recording during applications",
-        "Safe storage and disposal"
+        "Best practices to limit mold, mildew, pests, disease and pesticide contamination",
+        "Checklist for each product: minimum-risk under 40 C.F.R. 152.25(f), food-safe ingredients, broad plant label, indoor use allowed, current Rhode Island registration",
+        "Use only as the label says",
+        "No application once buds or flowers show or the plant gets less than 18 hours of light a day",
+        "Video of every application, stopped if the cameras fail",
+        "Detailed records of products and application schedules",
+        "Safe storage and disposal",
+        "List of nonorganic pesticides, herbicides and fertilizers ready for the label"
       ],
       "source_ids": [
         "ri-ricr-560-10-10-2"
       ]
     },
     {
-      "policy": "quality-testing",
+      "policy": "odor-control",
       "required": "required",
       "applies_to": [
-        "manufacturing"
-      ],
-      "citation": "560-RICR-10-10-2, §§ 2.14(B), 2.19(E), 2.20(D)",
-      "must_include": [
-        "Manufacturing protocols and quality assurance",
-        "Written SOPs for each manufacturing process",
-        "Extraction SOPs: operation, storage, cleaning, incidents, waste and records, kept 5 years"
-      ],
-      "source_ids": [
-        "ri-ricr-560-10-10-2"
-      ]
-    },
-    {
-      "policy": "transport",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "560-RICR-10-10-2, § 2.16",
-      "must_include": [
-        "Unmarked, GPS-monitored, alarmed vehicle with a locked compartment",
-        "Manifest with license numbers, quantities and cardholders",
-        "Randomized routes inside Rhode Island; never left unattended",
-        "Weigh and video before departure and on arrival; report discrepancies within 24 hours"
-      ],
-      "source_ids": [
-        "ri-ricr-560-10-10-2"
-      ]
-    },
-    {
-      "policy": "delivery",
-      "required": "required",
-      "applies_to": [
+        "cultivation",
+        "manufacturing",
         "retail"
       ],
-      "citation": "560-RICR-10-10-2, § 2.17",
+      "citation": "560-RICR-10-10-2, §§ 2.14(B)(9), 2.23; 560-RICR-10-10-1, § 1.3.1(A)(4)(l)",
       "must_include": [
-        "Delivery hours 8 a.m. to 8 p.m.",
-        "ID check: name on order matches ID; 21+ or registered patient",
-        "No cash on delivery; at most $7,500 of product per vehicle"
+        "Written odor control and mitigation plan approved by the Commission",
+        "Ventilation and filters in growing, manufacturing and packaging areas so the smell does not clearly change the outside air",
+        "How the system also controls mold",
+        "Permits and a town inspection for ventilation and plumbing work"
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
-      ]
-    },
-    {
-      "policy": "waste",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "560-RICR-10-10-2, § 2.25",
-      "must_include": [
-        "Render cannabis waste unusable (at least 50% non-cannabis by volume)",
-        "Record waste in the tracking system",
-        "Dispose at a licensed facility or approved method"
-      ],
-      "source_ids": [
-        "ri-ricr-560-10-10-2"
-      ]
-    },
-    {
-      "policy": "advertising",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "560-RICR-10-10-2, § 2.8",
-      "must_include": [
-        "85% adult audience check before placing ads",
-        "Universal symbol, license number and age notice on every ad",
-        "No cartoons, health claims or placement within 500 feet of a school"
-      ],
-      "source_ids": [
-        "ri-ricr-560-10-10-2"
-      ]
-    },
-    {
-      "policy": "patient-privacy",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "560-RICR-10-10-2, § 2.14(B)(3)",
-      "must_include": [
-        "Patient confidentiality training for compassion centers and hybrid retailers"
-      ],
-      "source_ids": [
-        "ri-ricr-560-10-10-2"
-      ]
-    },
-    {
-      "policy": "ownership-reporting",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "560-RICR-10-10-1, § 1.3.3",
-      "must_include": [
-        "Variance request at least 60 days before an ownership change",
-        "Report out-of-state enforcement within 5 days and contact changes within 10 days"
-      ],
-      "source_ids": [
+        "ri-ricr-560-10-10-2",
         "ri-ricr-560-10-10-1"
       ]
     },
     {
-      "policy": "inventory",
-      "required": "required",
+      "policy": "water-environment",
+      "required": "expected",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing"
       ],
-      "citation": "560-RICR-10-10-2, §§ 2.9(B), 2.12, 2.13(H)(1)(a), 2.14(B)(2)(a), 2.16(C)",
+      "citation": "560-RICR-10-10-2, §§ 2.22(E), (H), 2.25(F)",
       "must_include": [
-        "Complete inventory by lot or batch in the seed-to-sale system, including plants and waste",
-        "Log acquisitions, dispensing and sales in real time",
-        "Record thefts, quantity or weight adjustments and destructions",
-        "Count records with date, findings, and counter's name, signature and title, kept 24 months",
-        "If the system is down: full count on day one, daily full counts and a monthly review if the Commission says so",
-        "Weigh, count and video product before shipping and on receipt; reconcile by unique ID and manifest",
-        "Report unusual transfer discrepancies to the Commission within 24 hours",
-        "Display-only cannabis tracked in the system and never sold"
+        "Liquid, chemical, solvent and pesticide waste stored and handled under Department of Environmental Management rules",
+        "Toxic cleaners and chemicals labeled, stored and thrown out safely",
+        "Drinkable water supply and plumbing that meets the state code"
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-2-pdf"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.10(E)-(F), 2.13(B)(1), (B)(5); 560-RICR-10-10-1, § 1.3.1(A)(4)(m)",
+      "must_include": [
+        "Measures that stop theft and keep people without a card out of cannabis areas",
+        "Staff samples only from tested, final-form batches, logged in the tracking system to one named cardholder",
+        "No more than 1 ounce, or its equal, for each cardholder a month, quality and trade samples combined, and no more than 1 ounce a day for the whole business",
+        "Written sales agreements and transfers only to licensees the rules allow",
+        "Untracked plants or product found on site treated as a violation and reported inside the company at once",
+        "Community safety plan"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-05-1",
+        "ri-ricr-560-10-10-1"
       ]
     },
     {
@@ -1147,49 +2115,130 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "560-RICR-10-10-2, §§ 2.2(A)(35), 2.9(B)(12), 2.10(E)-(F), 2.11(D)-(E)",
+      "citation": "560-RICR-10-10-2, §§ 2.2(A)(35), 2.10(E)-(F), 2.11(D)-(E)",
       "must_include": [
-        "Trade samples from cultivators and manufacturers to retailers carry no price",
-        "Samples only to employees with an active commercial card, from batches that passed testing",
-        "Cap of 1 ounce (or equivalent) per cardholder per month and per establishment per day",
-        "Log quality-control and trade samples in the seed-to-sale system",
-        "Written contract or purchase order with price, unit price, fulfillment within 30 days and payment due date",
-        "No transfer or sale between licensees that the rules do not specifically allow"
+        "Trade samples go from a grower or maker to a store at no price, on their own manifest, for advertising and product education",
+        "Samples only from tested, final-form batches and only to workers with an active card",
+        "No more than 1 ounce, or its equal, for each cardholder a month and 1 ounce a day for the business",
+        "Every sample logged in the tracking system",
+        "Signed contract or purchase order for every sale or service, with total and unit price and a payment date",
+        "No transfer or service between licensees that the rules do not clearly allow"
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-ccc-metrc-guidance"
       ]
     },
     {
-      "policy": "packaging-labeling",
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "R.I. Gen. Laws § 21-28.11-11(b)(5)-(6)",
+      "must_include": [
+        "No pay or benefit from a tested business beyond reasonable testing fees set by contract",
+        "No owner, agent or close family member may own part of, or work for, a grower, maker or store"
+      ],
+      "source_ids": [
+        "ri-gl-21-28-11-11"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-2, §§ 2.11(E)(3)(d), 2.14(B)(3)(a)(4), (D)(2), 2.21; 560-RICR-10-10-1, § 1.8(F)(1)(c)",
+      "must_include": [
+        "Compassion centers and hybrid stores: patient, caregiver and purchaser records treated as confidential health information under state law and HIPAA",
+        "Training on patient confidentiality at the start and every year",
+        "Out-of-state patient records kept confidential",
+        "A question and answer sheet for each new patient on the limits of medical use, plus ways to take cannabis, safe use and side effects",
+        "Written description of patient outreach",
+        "A plan for steady patient supply"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-560-10-10-1-pdf"
+      ]
+    },
+    {
+      "policy": "bank-aml",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail"
       ],
-      "citation": "560-RICR-10-10-2, §§ 2.6, 2.7",
+      "citation": "560-RICR-10-10-1, § 1.3.1(A)(2)(d), (A)(3)(d)-(e)",
       "must_include": [
-        "Tamper-evident, child-resistant, resealable packages (single servings exempt from resealing); no fluorescent or neon colors",
-        "Non-CR containers only inside a CR exit package, with Commission approval",
-        "Edibles: 10 mg THC per serving and 100 mg per package; tinctures 500 mg; topicals 100 mg; 10% variance",
-        "Label: producer name and license, seed-to-sale ID, lab cannabinoid profile, harvest or batch date, net weight, poison control number",
-        "Universal symbol on the front, at least 1 x 1 inch; stamped on each edible serving where practicable",
-        "Warnings in size 8 bold in a bright yellow box: children, transport, driving, pregnancy, delayed effects",
-        "Infused products: mg per serving and package, serving size, servings, ingredients, allergens"
+        "How cash is managed and electronic payments are processed",
+        "Plan for a secured deposit bank account before licensed activity starts",
+        "Financial oversight and compliance plan",
+        "Source of all equity, debt and operating money, with documents"
       ],
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-1"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "560-RICR-10-10-1, §§ 1.3.1(A)(6), 1.3.2, 1.3.3, 1.3.5(E)-(F), 1.3.6(H)",
+      "must_include": [
+        "Variance request at least 60 calendar days before any change in owners, board, officers, structure, management deals, location, floor plan, canopy, operations, security plan, manual or business plan",
+        "No majority ownership change in the first year unless the Commission finds a reason",
+        "License or discipline changes in other states reported within 5 days",
+        "New business phone, email or mailing address reported within 10 days",
+        "Cards of people who leave returned, and the Commission told, within 10 days",
+        "New criminal convictions reported in writing within 10 business days",
+        "Commission variance before any pause in operations; without one the license is void",
+        "Named compliance officer",
+        "List of every owner, investor, lender and manager, updated at renewal",
+        "Social equity stores: notice of key person or ownership changes within 10 business days"
+      ],
+      "source_ids": [
+        "ri-ricr-560-10-10-1",
+        "ri-ricr-560-10-10-1-pdf",
+        "ri-ccc-min-activity"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "216-RICR-60-05-6, §§ 6.7.2, 6.9.2(B)(5), (C); R.I. Gen. Laws § 21-28.11-11(b)(4), (d)(4)",
+      "must_include": [
+        "Written notice to the Department of Health at least 30 calendar days before a change in owners, director, quality officer, management, location or floor plan",
+        "Unexpected changes reported within 72 hours with a waiver request",
+        "Renovation plan at least 60 calendar days before construction",
+        "Director change reported within 7 days; service or supervisor changes within 30 days",
+        "Other application details updated within 10 business days",
+        "Commission told within one business day when a lab agent leaves"
+      ],
+      "source_ids": [
+        "ri-ricr-216-60-05-6",
+        "ri-ricr-216-60-05-6-pdf",
+        "ri-gl-21-28-11-11"
       ]
     }
   ],
   "pain_points": [
     {
       "id": "cultivation-moratorium",
-      "title": "No new grow licenses while supply sits unsold",
+      "title": "No new grow licenses",
       "who": "People who want to start a small farm; existing small cultivators",
-      "problem": "State law bars new cultivator licenses until two years after the Commission's final rules, and the medical cultivator window has been closed since July 1, 2019. The Commission's May 2024 report counted 65 licensed cultivators, about 24% (97,500 sq ft) of licensed space unused, and 5.8 million grams of plant material on reserve by December 2023.",
-      "elsewhere": "Vermont keeps grow licenses open by tier: Outdoor Tier 1 (up to 1,000 sq ft or 125 plants) costs $750 a year, dropping to $375 on July 1, 2027. Delaware reserved 20 of its smallest cultivation licenses (up to 2,500 sq ft indoor) for microbusinesses with 10 or fewer employees, at $2,500 every two years before the 40% microbusiness rate.",
+      "problem": "State law bars new cultivator licenses until two years after the Commission issued its final rules, which took effect May 1, 2025. The Commission counted 55 cultivators in November 2026. Its May 2024 report counted 65, including 5 compassion centers that grow. That report found about 24% (97,500 square feet) of licensed space unused and 5.8 million grams of plant material on reserve in December 2023. A Micro license, once open, will cost $4,500 to apply for and $4,500 a year.",
+      "elsewhere": "Vermont has an outdoor Tier 1 license (up to 1,000 square feet or 125 plants) at $750 a year, dropping to $375 on July 1, 2027. Delaware set aside 20 of its smallest cultivation licenses for microbusinesses, at $1,000 every two years.",
       "reform_ideas": [
         {
           "idea": "Open a small, low-fee cultivation tier even while larger licenses stay limited",
@@ -1209,7 +2258,8 @@
       ],
       "source_ids": [
         "ri-gl-21-28-11-7",
-        "ri-dbr-cultivators",
+        "ri-ricr-560-10-10-1-pdf",
+        "ri-ccc-nprm-2026-11",
         "ri-ccc-moratorium-report-2024",
         "x-vt-fees",
         "x-vt-act176",
@@ -1220,7 +2270,7 @@
       "id": "retail-scarcity",
       "title": "Few retail licenses, high yearly fee",
       "who": "Small and local retail applicants",
-      "problem": "Rhode Island allows 24 retail licenses statewide, no more than 4 per zone. A standard retail license costs $7,500 to apply (non-refundable) and $30,000 a year. A 2026 House bill (H 8544) would void earlier retail application processes and refund fees, a sign the licensing process is still contested.",
+      "problem": "Rhode Island allows 24 retail licenses statewide, no more than 4 in each zone. A standard license costs $7,500 to apply, not refundable, and $30,000 a year. A law that took effect June 10, 2026 voided the earlier application round, so applicants had to start over and file by November 23, 2026.",
       "elsewhere": "Maryland offers a micro dispensary (delivery) license at $1,000 to apply and $10,000 for a 5-year term. Vermont's retail license is $10,000 a year, and Act 176 of 2026 sets no statewide cap.",
       "reform_ideas": [
         {
@@ -1235,7 +2285,8 @@
       "source_ids": [
         "ri-gl-21-28-11-10-2",
         "ri-ricr-560-10-10-1",
-        "ri-h8544-2026",
+        "ri-gl-21-28-11-17-2",
+        "ri-ccc-auapp",
         "x-md-fees",
         "x-md-micro-disp",
         "x-vt-fees",
@@ -1246,7 +2297,7 @@
       "id": "tax-stack",
       "title": "Three taxes on every adult-use sale",
       "who": "Retailers and their customers",
-      "problem": "Each adult-use sale carries a 10% state cannabis excise tax and a 3% local cannabis excise tax on the selling price, plus state sales tax, with monthly returns due by the 20th.",
+      "problem": "Each adult-use sale carries a 10% state cannabis tax and a 3% local cannabis tax on the selling price, plus the 7% sales tax. That adds up to 20%. Returns are due every month by the 20th.",
       "elsewhere": "Delaware charges one 15% retail marijuana tax. Maryland charges a 12% sales and use tax and bars counties from adding a cannabis tax. Vermont charges a 14% excise tax plus 6% sales tax.",
       "reform_ideas": [
         {
@@ -1260,6 +2311,7 @@
       ],
       "source_ids": [
         "ri-tax-cannabis",
+        "ri-tax-sales",
         "x-de-tax",
         "x-md-tax",
         "x-md-36-405",
@@ -1269,18 +2321,19 @@
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "$5,000 for the Micro class (up to 2,500 sq ft), per the Commission's 2024 report; no new cultivator licenses are being issued",
-      "usd": 5000,
+      "display": "$4,500 for a Micro license (up to 2,500 sq ft). No new grower licenses right now",
+      "usd": 4500,
       "source_ids": [
-        "ri-ccc-moratorium-report-2024",
+        "ri-ricr-560-10-10-1-pdf",
         "ri-gl-21-28-11-7"
       ]
     },
     "application_fee": {
-      "display": "$7,500 retail; $2,000 manufacturer; $10,000 compassion center",
+      "display": "$7,500 store; $2,000 manufacturer; $4,500 new grower once the hold ends; $10,000 compassion center",
       "usd": 7500,
       "source_ids": [
-        "ri-ricr-560-10-10-1"
+        "ri-ricr-560-10-10-1",
+        "ri-ricr-560-10-10-1-pdf"
       ]
     },
     "retail_excise_tax": {
@@ -1291,34 +2344,36 @@
       ]
     },
     "other_cannabis_taxes": {
-      "display": "3% local cannabis excise tax plus state sales tax",
+      "display": "3% local cannabis excise tax plus the 7% sales tax",
       "source_ids": [
-        "ri-tax-cannabis"
+        "ri-tax-cannabis",
+        "ri-tax-sales"
       ]
     },
     "track_trace_system": {
-      "display": "State-approved seed-to-sale system (the rule does not name the vendor)",
+      "display": "Metrc",
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ccc-metrc-guidance"
       ]
     },
     "small_or_craft_cultivation_license": {
-      "display": "A Micro cultivator class exists (up to 2,500 sq ft), but no new cultivator licenses are issued during the moratorium",
+      "display": "Yes: Micro license, up to 2,500 sq ft, but new grower licenses are on hold",
       "yes": true,
       "source_ids": [
-        "ri-ccc-moratorium-report-2024",
+        "ri-ricr-560-10-10-1-pdf",
         "ri-gl-21-28-11-7"
       ]
     },
     "microbusiness_license": {
-      "display": "No microbusiness license in the Commission's licensing rule",
+      "display": "No microbusiness license in the licensing rule",
       "yes": false,
       "source_ids": [
-        "ri-ricr-560-10-10-1"
+        "ri-ricr-560-10-10-1",
+        "ri-ricr-560-10-10-1-pdf"
       ]
     },
     "license_cap": {
-      "display": "Yes: 24 retail licenses, at most 4 per zone; moratorium on new cultivators",
+      "display": "Yes: 24 retail licenses, at most 4 per zone, plus hybrid stores; hold on new growers",
       "yes": true,
       "source_ids": [
         "ri-gl-21-28-11-10-2",
@@ -1326,21 +2381,23 @@
       ]
     },
     "local_opt_out": {
-      "display": "Yes: no retail license in towns that voted no by referendum",
+      "display": "Yes: no new cannabis licenses in towns that voted no",
       "yes": true,
       "source_ids": [
-        "ri-ricr-560-10-10-1"
+        "ri-ricr-560-10-10-1",
+        "ri-gl-21-28-11-15"
       ]
     },
     "delivery_allowed": {
-      "display": "Yes, by retailers with a Commission variance, 8 a.m. to 8 p.m., no cash on delivery",
+      "display": "Yes, by stores with a Commission variance, 8 a.m. to 8 p.m. A change to 7 a.m. to 11 p.m. is proposed",
       "yes": true,
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-ccc-nprm-2026-11"
       ]
     },
     "social_equity_program": {
-      "display": "Yes: one retail license per zone reserved for certified social equity applicants, with fee waivers for the first six",
+      "display": "Yes: one retail license per zone, with the application fee waived for the first six and no license fee in year 1",
       "yes": true,
       "source_ids": [
         "ri-gl-21-28-11-10-2",
@@ -1348,7 +2405,7 @@
       ]
     },
     "direct_to_consumer_from_farm": {
-      "display": "No: cultivators sell only to other licensees",
+      "display": "No: growers sell only to other licensees",
       "yes": false,
       "source_ids": [
         "ri-gl-21-28-11-7"
@@ -1360,8 +2417,8 @@
     "legislature_url": "https://www.rilegislature.gov/",
     "committees": [
       {
-        "name": "House Corporations (2026 cannabis licensing bill H 8544 was referred here)",
-        "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8544.htm"
+        "name": "House Corporations (the 2026 cannabis licensing bill H 8544 was sent here)",
+        "url": "https://webserver.rilegislature.gov/BillText/BillText26/HouseText26/H8544.pdf"
       }
     ],
     "source_ids": [
@@ -1385,23 +2442,55 @@
       "publisher": "Rhode Island Cannabis Control Commission",
       "title": "Adult-Use Retail License application information (updated August 20, 2026)",
       "url": "https://ccc.ri.gov/auapp",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "ri-ricr-560-10-10-1",
       "kind": "statute",
       "publisher": "Rhode Island Cannabis Control Commission (Secretary of State rules site)",
-      "title": "560-RICR-10-10-1, Cannabis Establishment Applications, Licensing and Renewals",
+      "title": "560-RICR-10-10-1, Cannabis Establishment Applications, Licensing and Renewals (effective May 1, 2025)",
       "url": "https://rules.sos.ri.gov/Regulations/part/560-10-10-1",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ri-ricr-560-10-10-1-pdf",
+      "kind": "statute",
+      "publisher": "Rhode Island Cannabis Control Commission (Secretary of State rules site)",
+      "title": "560-RICR-10-10-1, official final regulation PDF (effective May 1, 2025), all sections with the fee table in § 1.14",
+      "url": "https://risos-apa-production-public.s3.amazonaws.com/RICCC/REG_13246_20250411144204005.pdf",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ri-ricr-560-10-10-2",
       "kind": "statute",
       "publisher": "Rhode Island Cannabis Control Commission (Secretary of State rules site)",
-      "title": "560-RICR-10-10-2, Operational Requirements for Cannabis Establishments",
+      "title": "560-RICR-10-10-2, Operational Requirements for Cannabis Establishments (amendment effective March 17, 2026)",
       "url": "https://rules.sos.ri.gov/Regulations/part/560-10-10-2",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ri-ricr-560-10-10-2-pdf",
+      "kind": "statute",
+      "publisher": "Rhode Island Cannabis Control Commission (Secretary of State rules site)",
+      "title": "560-RICR-10-10-2, official final regulation PDF (amendment effective March 17, 2026), all sections through § 2.29",
+      "url": "https://risos-apa-production-public.s3.amazonaws.com/RICCC/REG_13434_20260225133648220.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-ccc-nprm-2026-11",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission (Secretary of State rules site)",
+      "title": "Public notice of proposed rulemaking, 560-RICR-10-10-2 (delivery hours and system administrator), November 13, 2026",
+      "url": "https://risos-apa-production-public.s3.amazonaws.com/RICCC/13615/PBN_13615_20261113103915676.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-ricr-560-10-05-1",
+      "kind": "statute",
+      "publisher": "Rhode Island Cannabis Control Commission (Secretary of State rules site)",
+      "title": "560-RICR-10-05-1, Administration, Procedures and Enforcement (effective May 1, 2025)",
+      "url": "https://rules.sos.ri.gov/Regulations/part/560-10-05-1",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ri-ricr-216-60-05-6",
@@ -1409,7 +2498,95 @@
       "publisher": "Rhode Island Department of Health (Secretary of State rules site)",
       "title": "216-RICR-60-05-6, Licensing Analytical Laboratories for Sampling and Testing Cannabis",
       "url": "https://rules.sos.ri.gov/regulations/part/216-60-05-6",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ri-ricr-216-60-05-6-pdf",
+      "kind": "statute",
+      "publisher": "Rhode Island Department of Health (Secretary of State rules site)",
+      "title": "216-RICR-60-05-6, official final regulation PDF (effective December 7, 2023), all sections with the limit tables",
+      "url": "https://risos-apa-production-public.s3.amazonaws.com/DOH/REG_13043_20231117155506257.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-ccc-metrc-guidance",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Metrc guidance (combined), effective November 1, 2026",
+      "url": "https://ccc.ri.gov/media/2951/download?language=en",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "id": "ri-ccc-remediation",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Approved remediation processes (May 1, 2025)",
+      "url": "https://ccc.ri.gov/media/1911/download?language=en",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-ccc-canopy",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Guidance: Transition from facility size to canopy size (February 23, 2026)",
+      "url": "https://ccc.ri.gov/media/2946/download?language=en",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-ccc-cannabinoid-label",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Cannabinoid Profile Testing and Labeling Guidance (October 1, 2025)",
+      "url": "https://ccc.ri.gov/media/2081/download?language=en",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-ccc-tare",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Guidance: Tare Weights for Storage Containers (September 2, 2026)",
+      "url": "https://ccc.ri.gov/media/3286/download?language=en",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-ccc-min-activity",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Guidance: Minimum Operational Activity (September 2, 2026)",
+      "url": "https://ccc.ri.gov/media/3281/download?language=en",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "ri-ccc-bulletin-2026-4",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Cannabis Office Bulletin 2026-4, Additional Pesticide Testing Enforcement (amended November 20, 2026)",
+      "url": "https://ccc.ri.gov/media/3441/download?language=en",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-ccc-bulletin-2026-7",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Cannabis Office Bulletin 2026-7, Federal Total THC Limit for All Hemp-Derived Products (amended December 7, 2026)",
+      "url": "https://ccc.ri.gov/media/3341/download?language=en",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ri-ccc-bulletin-2025-2",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Cannabis Office Bulletin 2025-2, Enforced Testing Requirements for Non-Solvent-Based Concentrates (October 1, 2025)",
+      "url": "https://ccc.ri.gov/media/2066/download?language=en",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-ccc-bulletin-2026-6",
+      "kind": "regulator",
+      "publisher": "Rhode Island Cannabis Control Commission",
+      "title": "Cannabis Office Bulletin 2026-6, Quality Assurance Testing Program Phase Two (September 4, 2026)",
+      "url": "https://ccc.ri.gov/media/3331/download?language=en",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ri-gl-21-28-11-7",
@@ -1417,23 +2594,71 @@
       "publisher": "Rhode Island General Assembly",
       "title": "R.I. Gen. Laws § 21-28.11-7, Licensed cannabis cultivators",
       "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.11/21-28.11-7.htm",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-23"
     },
     {
       "id": "ri-gl-21-28-11-10-2",
       "kind": "statute",
       "publisher": "Rhode Island General Assembly",
-      "title": "R.I. Gen. Laws § 21-28.11-10.2, Cannabis retail sales",
+      "title": "R.I. Gen. Laws § 21-28.11-10.2, Cannabis retail sales (amended June 10, 2026)",
       "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.11/21-28.11-10.2.htm",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "ri-gl-21-28-11-16",
+      "id": "ri-gl-21-28-11-11",
       "kind": "statute",
       "publisher": "Rhode Island General Assembly",
-      "title": "R.I. Gen. Laws § 21-28.11-16, Local control",
-      "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.11/21-28.11-16.htm",
-      "retrieved_on": "2026-12-18"
+      "title": "R.I. Gen. Laws § 21-28.11-11, Cannabis testing laboratories",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.11/21-28.11-11.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-gl-21-28-11-12-2",
+      "kind": "statute",
+      "publisher": "Rhode Island General Assembly",
+      "title": "R.I. Gen. Laws § 21-28.11-12.2, Labor peace agreement",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.11/21-28.11-12.2.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-gl-21-28-11-15",
+      "kind": "statute",
+      "publisher": "Rhode Island General Assembly",
+      "title": "R.I. Gen. Laws § 21-28.11-15, Municipal authority",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.11/21-28.11-15.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-gl-21-28-11-17-2",
+      "kind": "statute",
+      "publisher": "Rhode Island General Assembly",
+      "title": "R.I. Gen. Laws § 21-28.11-17.2, Nullification of prior application processes (P.L. 2026, chapters 64 and 65)",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.11/21-28.11-17.2.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-gl-21-28-11-27-1",
+      "kind": "statute",
+      "publisher": "Rhode Island General Assembly",
+      "title": "R.I. Gen. Laws § 21-28.11-27.1, No minors on the premises",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.11/21-28.11-27.1.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ri-gl-21-28-11-29",
+      "kind": "statute",
+      "publisher": "Rhode Island General Assembly",
+      "title": "R.I. Gen. Laws § 21-28.11-29, Prohibited activities (workplace rules)",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.11/21-28.11-29.htm",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ri-gl-21-28-6-12",
+      "kind": "statute",
+      "publisher": "Rhode Island General Assembly",
+      "title": "R.I. Gen. Laws § 21-28.6-12, Compassion centers",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28.6/21-28.6-12.htm",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ri-tax-cannabis",
@@ -1441,15 +2666,15 @@
       "publisher": "Rhode Island Division of Taxation",
       "title": "Adult-Use Cannabis Tax",
       "url": "https://tax.ri.gov/tax-sections/sales-excise-taxes/adult-use-cannabis-tax",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "ri-dbr-cultivators",
-      "kind": "regulator",
-      "publisher": "Rhode Island Office of Cannabis Regulation",
-      "title": "Cultivators (application period closed)",
-      "url": "https://dbr.ri.gov/office-cannabis-regulation/cultivators",
-      "retrieved_on": "2026-12-18"
+      "id": "ri-tax-sales",
+      "kind": "government",
+      "publisher": "Rhode Island Division of Taxation",
+      "title": "Sales and Use Tax",
+      "url": "https://tax.ri.gov/tax-sections/sales-excise-taxes/sales-use-tax",
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "ri-ccc-moratorium-report-2024",
@@ -1457,15 +2682,7 @@
       "publisher": "Rhode Island Cannabis Control Commission",
       "title": "Cultivation License Moratorium Report (May 2024; marked confidential and draft on the copy posted by the Commission)",
       "url": "https://ccc.ri.gov/sites/g/files/xkgbur991/files/2024-05/CCC%20Cultivation%20License%20Moratorium%20Report.pdf",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "ri-h8544-2026",
-      "kind": "government",
-      "publisher": "Rhode Island General Assembly",
-      "title": "2026 H 8544, Relating to Food and Drugs - The Rhode Island Cannabis Act (Rep. Slater; referred to House Corporations)",
-      "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8544.htm",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-10-30"
     },
     {
       "id": "ri-sos-vote",
@@ -1482,6 +2699,14 @@
       "title": "Getting started: how to find your legislators",
       "url": "https://rilegislature.gov/Pages/GettingStd.aspx",
       "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "ri-h8544-2026",
+      "kind": "government",
+      "publisher": "Rhode Island General Assembly",
+      "title": "2026 H 8544, Relating to Food and Drugs, The Rhode Island Cannabis Act (Rep. Slater; sent to House Corporations)",
+      "url": "https://webserver.rilegislature.gov/BillText/BillText26/HouseText26/H8544.pdf",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "x-de-code",
@@ -1556,53 +2781,33 @@
       "retrieved_on": "2026-12-18"
     }
   ],
-  "attempts": [
-    {
-      "url": "https://rules.sos.ri.gov/Regulations/part/560-10-10-2",
-      "on": "2026-12-21",
-      "result": "direct download refused by this session's network proxy (403); page read through the web fetch tool"
-    },
-    {
-      "url": "https://rules.sos.ri.gov/regulations/Part/560-10-10-2",
-      "on": "2026-12-21",
-      "result": "Read the first 100,000 of 120,000 characters (fetch tool served a stored copy dated Dec. 20, 2026); sections after that point not read."
-    },
-    {
-      "url": "https://rules.sos.ri.gov/Regulations/part/560-10-10-2",
-      "on": "2026-12-21",
-      "result": "Read; WebFetch read characters 0-100000 of 120000. § 2.13 and 2.14(B)-(D) were in the read part. The page notes proposed changes exist for this rule."
-    }
-  ],
+  "attempts": [],
   "gaps": [
-    "Cultivator application fee and the Commission's own current cultivator fee schedule: the licensing rule page was cut off after § 1.8 when read; cultivator class fees come from the Commission's 2024 moratorium report, a draft.",
-    "The seed-to-sale vendor is not named in the operational rule.",
-    "State sales tax rate is not stated on the Division of Taxation cannabis page; not recorded here.",
-    "Minimum employee age is not stated in the parts of the rules read.",
-    "The exact end date of the cultivator moratorium depends on when the Commission's rules became final; not confirmed from a primary source.",
-    "Number of towns that opted out by referendum not established.",
-    "No state banking rule found; banking topic left out.",
-    "The General Assembly's own site describes a legislator lookup but its link could not be read; the Secretary of State's Voter Information Center is used instead.",
-    "Senate committee handling cannabis not confirmed.",
-    "No anything-of-value, rebate or slotting-fee rule between licensees found in 560-RICR-10-10-2 as read; only trade-sample limits and the catch-all in § 2.11(E)(6)",
-    "No rule on free cannabis, giveaways, coupons or discounts to consumers found in 560-RICR-10-10-2 as read; RI General Laws ch. 21-28.11 not checked for one",
-    "Rule does not name the seed-to-sale vendor",
-    "No routine physical count frequency outside the system-outage fallback in § 2.12(B)",
-    "Only the first ~100,000 characters of Part 560-10-10-2 were read (through § 2.20); § 2.25 waste was not re-read today.",
-    "Effective date of the current Part version not shown in the text read.",
-    "Deadlines for change of ownership, key person, employee or location, recall, adverse event and failed test notices were not in the part of 560-RICR-10-10-2 read today (may be in 560-RICR-10-10-1 or later sections).",
-    "Security self-audit Dec. 21: the camera-retention extension \"longer if the licensee knows of a pending investigation or proceeding\" (§ 2.13(H)(1)(e)) was not in the text returned that day; 60 calendar days was confirmed. The rule page notes proposed changes to this part."
+    "The yearly and application fees for a testing lab are in a Department of Health fee schedule (216-RICR-10-05-2) that was not read.",
+    "The licensing rule gives two amounts for the hybrid cultivation application of a compassion center that grows: $3,500 in § 1.9(G)(2)(d) and $0 in the § 1.14 fee table.",
+    "The proposed change to delivery hours (7 a.m. to 11 p.m.) and to the tracking-system administrator closed for comment December 13, 2026. No final rule was found by December 25, 2026.",
+    "Bulletin 2026-4 on 46 more pesticides has no enforcement date yet.",
+    "The exact day the hold on new grower licenses ends was not found in an official notice. The law counts two years from the final issuance of the first rules, which were filed April 11, 2025 and took effect May 1, 2025.",
+    "No rule on free cannabis, coupons, discounts or rebates was found in 560-RICR-10-10-2, read in full.",
+    "The number of towns that voted no was not found.",
+    "The medical program rules in 560-RICR-10-15 (patients and caregivers) were not read.",
+    "The General Assembly page describes a legislator lookup, but its link could not be read. The Secretary of State voter site is used instead. The Senate committee that handles cannabis bills was not confirmed.",
+    "The 2024 cultivation report is marked draft on the copy the Commission posted."
   ],
   "operating_rules": {
     "retention": {
-      "value": "5 years for business records (contracts, invoices, tax records, complaints, vendor contracts); 24 months for security records; personnel records 1 year after the person leaves",
-      "citation": "560-RICR-10-10-2 §§ 2.13(H)(1), 2.14(C)(1), 2.14(D)(1)",
+      "value": "5 years for business records (contracts, invoices, tax records, complaints, vendor contracts, pay and corporate records); 24 months for security records, inventory counts and visitor logs; personnel records 1 year after the person leaves; labs keep test results 5 years",
+      "short": "5 years",
+      "citation": "560-RICR-10-10-2, §§ 2.13(H)(1), 2.14(C)(1), 2.14(D)(1); 216-RICR-60-05-6, § 6.10(B)",
       "source_ids": [
-        "ri-ricr-560-10-10-2"
+        "ri-ricr-560-10-10-2",
+        "ri-ricr-216-60-05-6"
       ]
     },
     "camera_days": {
-      "value": "60 calendar days (longer if the licensee knows or should know of a pending investigation or proceeding)",
-      "citation": "560-RICR-10-10-2 § 2.13(H)(1)(e)",
+      "value": "60 calendar days, and longer if you know or should know the video may matter to an investigation or case",
+      "short": "60 days",
+      "citation": "560-RICR-10-10-2, § 2.13(H)(1)(e)",
       "source_ids": [
         "ri-ricr-560-10-10-2"
       ]
@@ -1614,8 +2819,30 @@
           "emergency",
           "inventory"
         ],
-        "text": "For theft, burglary, fire, alarm or camera failure and other emergency events, call law enforcement immediately on discovery (or as soon as possible after a security incident ends) and give the required notice, then file a written follow-up report within 24 hours.",
-        "citation": "560-RICR-10-10-2 § 2.13(I)(2), (4)",
+        "text": "Call police and first responders immediately when you find a theft, burglary, attempt, fire, disaster damage to cannabis, a real alarm activation, or an alarm or camera failure expected to last over 8 hours. If a security incident is still going on, call as soon as it ends.",
+        "citation": "560-RICR-10-10-2, § 2.13(I)(2)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency"
+        ],
+        "text": "Email the Commission immediately after you notify police, and phone the Commission no later than the next business day.",
+        "citation": "560-RICR-10-10-2, § 2.13(I)(3)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency"
+        ],
+        "text": "Send the Commission a signed written report within 24 hours of each emergency event.",
+        "citation": "560-RICR-10-10-2, § 2.13(I)(4)",
         "source_ids": [
           "ri-ricr-560-10-10-2"
         ]
@@ -1623,10 +2850,10 @@
       {
         "policies": [
           "track-trace",
-          "security"
+          "emergency"
         ],
-        "text": "Email the Commission immediately on discovering a data breach or cybersecurity threat to the seed-to-sale system, and follow up by phone no later than the next business day.",
-        "citation": "560-RICR-10-10-2 § 2.13(I)(3)",
+        "text": "Email the Commission immediately when you find a data breach or cyber threat to the tracking system, and phone no later than the next business day.",
+        "citation": "560-RICR-10-10-2, § 2.13(I)(3)",
         "source_ids": [
           "ri-ricr-560-10-10-2"
         ]
@@ -1635,38 +2862,60 @@
         "policies": [
           "security"
         ],
-        "text": "If an alarm or video surveillance failure is expected to last more than eight hours, give notice and close the affected premises until it is restored, unless the Commission approves alternative security.",
-        "citation": "560-RICR-10-10-2 § 2.13(C)(5), (F)(2)",
+        "text": "Keep surveillance video at least 60 calendar days, and longer when it may matter to an investigation or case.",
+        "citation": "560-RICR-10-10-2, § 2.13(H)(1)(e)",
         "source_ids": [
           "ri-ricr-560-10-10-2"
         ]
       },
       {
         "policies": [
-          "transport"
+          "security"
         ],
-        "text": "Report unusual transport quantity discrepancies to the Commission within 24 hours; treat vehicle accidents, diversions or losses in transport as emergency events.",
-        "citation": "560-RICR-10-10-2 § 2.16(C)(13), (14)",
+        "text": "Inspect and test the alarm at each site no more than 30 calendar days after the last test.",
+        "citation": "560-RICR-10-10-2, § 2.13(C)(4)",
         "source_ids": [
           "ri-ricr-560-10-10-2"
         ]
       },
       {
         "policies": [
-          "all"
+          "security"
         ],
-        "text": "Keep an operations manual with standard operating procedures on the premises; manufacturers also need written SOPs for each manufacturing process, and every licensee must develop and maintain an emergency plan.",
-        "citation": "560-RICR-10-10-2 §§ 2.13(G)(1), 2.14(B), 2.19(E)",
+        "text": "Keep at least 4 hours of battery backup on the video system.",
+        "citation": "560-RICR-10-10-2, § 2.13(D)(1)(e)",
         "source_ids": [
           "ri-ricr-560-10-10-2"
         ]
       },
       {
         "policies": [
-          "employee-training"
+          "security"
         ],
-        "text": "Train staff at initial appointment and every year after, covering at least security measures, seed-to-sale system use and emergency response procedures.",
-        "citation": "560-RICR-10-10-2 § 2.14(B)(3)(a)",
+        "text": "Close the affected site if the alarm or video will be down more than 8 hours, unless the Commission approves other protection.",
+        "citation": "560-RICR-10-10-2, § 2.13(C)(5), (F)(2)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "record-retention"
+        ],
+        "text": "Keep visitor logs, inventory count records, alarm and video service records and emergency reports on site with digital backup for at least 24 months.",
+        "citation": "560-RICR-10-10-2, § 2.13(H)(1)(a)-(d)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "complaints"
+        ],
+        "text": "Keep contracts, invoices, tax records, complaints, pay records, financial statements and corporate records at least 5 years.",
+        "citation": "560-RICR-10-10-2, § 2.14(D)(1)",
         "source_ids": [
           "ri-ricr-560-10-10-2"
         ]
@@ -1675,31 +2924,324 @@
         "policies": [
           "record-retention"
         ],
-        "text": "Keep the last six months of transaction records on the premises; older records may be stored off-site but must reach the Commission within 24 hours of a request. Use due diligence and reasonable care to preserve all required records.",
-        "citation": "560-RICR-10-10-2 § 2.14(E)(1), (2)",
+        "text": "Keep the last 6 months of transaction records on site. Deliver older ones to the Commission within 24 hours of a request.",
+        "citation": "560-RICR-10-10-2, § 2.14(E)(1)",
         "source_ids": [
           "ri-ricr-560-10-10-2"
         ]
       },
       {
         "policies": [
-          "security",
+          "record-retention"
+        ],
+        "text": "Make books and records immediately available for the Commission to review and copy.",
+        "citation": "560-RICR-10-05-1, § 1.4(A)(3)",
+        "source_ids": [
+          "ri-ricr-560-10-05-1"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "employee-training"
+        ],
+        "text": "Keep each personnel record at least 1 year after the person leaves.",
+        "citation": "560-RICR-10-10-2, § 2.14(C)(1)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Train every worker, agent and volunteer when they start and every year after.",
+        "citation": "560-RICR-10-10-2, § 2.14(B)(3)(a)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Renew each worker card before it expires, one year after it was issued. Report a lost card within 10 business days.",
+        "citation": "560-RICR-10-10-1, § 1.3.5(D)(1), (D)(3), (E)(2)",
+        "source_ids": [
+          "ri-ricr-560-10-10-1"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "ownership-reporting"
+        ],
+        "text": "When a cardholder leaves, tell the Commission and return the card within 10 days.",
+        "citation": "560-RICR-10-10-1, § 1.3.5(F)(2)",
+        "source_ids": [
+          "ri-ricr-560-10-10-1"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "sales-id"
+        ],
+        "text": "Log every purchase, dispensing and sale in the tracking system in real time.",
+        "citation": "560-RICR-10-10-2, § 2.14(B)(2)(a)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "inventory"
+        ],
+        "text": "By the close of business each day, put an active tag on all physical inventory with the right quantity in Metrc.",
+        "citation": "Metrc guidance (Nov. 1, 2026), under 560-RICR-10-10-2, § 2.9(B)",
+        "source_ids": [
+          "ri-ccc-metrc-guidance",
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Cultivators: package dried flower and trim, and finish the harvest in Metrc, within 60 days of the first harvest day. Package frozen material immediately.",
+        "citation": "Metrc guidance, harvest time frames",
+        "source_ids": [
+          "ri-ccc-metrc-guidance"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Cultivators: ask for outside seeds, clones or other inventory at least 3 business days ahead. Clones: up to 6 a request and 4 requests a month.",
+        "citation": "Metrc guidance, external transfers, under 560-RICR-10-10-2, § 2.10(D)",
+        "source_ids": [
+          "ri-ccc-metrc-guidance",
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Have scales and balances certified and sealed every year.",
+        "citation": "560-RICR-10-10-2, § 2.26(B)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2-pdf"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "If Metrc is down, or the Commission directs it: full count on the date set, daily full counts and a monthly review.",
+        "citation": "560-RICR-10-10-2, § 2.12(B)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Report unusual shortages or overages in a shipment to the Commission within 24 hours.",
+        "citation": "560-RICR-10-10-2, § 2.16(C)(13)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "emergency"
+        ],
+        "text": "Treat a crash, diversion or loss on the road as an emergency event, with the same calls and 24-hour report.",
+        "citation": "560-RICR-10-10-2, § 2.16(C)(14)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Stores: deliver only from 8:00 a.m. to 8:00 p.m., with no more than $7,500 of product in the vehicle.",
+        "citation": "560-RICR-10-10-2, § 2.17(B)(1), (B)(4)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Compassion centers and hybrid stores: offer delivery to patients statewide at least once every 15 days.",
+        "citation": "560-RICR-10-10-2, § 2.17(B)(6)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Stores: sell no more than 1 ounce of flower, or its equal, to an adult each day. Compassion centers and hybrid stores: no more than 2.5 ounces to a patient in 15 days.",
+        "citation": "560-RICR-10-10-2, § 2.11(E)(1)(a); R.I. Gen. Laws § 21-28.6-12(g)(1)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2",
+          "ri-gl-21-28-6-12"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts",
+          "diversion-prevention"
+        ],
+        "text": "Samples: no more than 1 ounce, or its equal, for each cardholder a month (quality and trade samples combined) and 1 ounce a day for the business.",
+        "citation": "560-RICR-10-10-2, § 2.10(E)(2)-(4), (F)(2)-(3)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
           "vendor-gifts"
         ],
-        "text": "Armed security is allowed only through security guards licensed by the Rhode Island Attorney General under a written contract, or on-duty law enforcement; vendor contracts, including with approved testing providers, must be kept as business records.",
-        "citation": "560-RICR-10-10-2 §§ 2.13(B)(2), 2.14(D)(1)(d)",
+        "text": "Purchase orders: set a delivery window of 30 calendar days or less. With no payment date, payment is due 30 calendar days after delivery or pickup.",
+        "citation": "560-RICR-10-10-2, § 2.11(D)(1)(d)-(e)",
         "source_ids": [
           "ri-ricr-560-10-10-2"
         ]
       },
       {
         "policies": [
-          "security"
+          "quality-testing"
         ],
-        "text": "Visitors must be escorted at all times by a commercial card holder.",
-        "citation": "560-RICR-10-10-2 § 2.13(B)(4)",
+        "text": "Labs: upload final results and issue the certificate of analysis within 2 business days.",
+        "citation": "560-RICR-10-10-2, § 2.26(F)(1)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2-pdf"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "inventory"
+        ],
+        "text": "Send product back for all required tests when its certificate of analysis turns one year old.",
+        "citation": "560-RICR-10-10-2, § 2.26(F)(2)-(3)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2-pdf"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "Destroy a failed batch immediately if a retest is not granted or remediation is not approved. Retest only once.",
+        "citation": "560-RICR-10-10-2, § 2.26(G)(5), (H); 216-RICR-60-05-6, § 6.23(B)(8)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2-pdf",
+          "ri-ricr-216-60-05-6-pdf"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: report contamination to the Commission, the Department of Health and the Department of Environmental Management within 48 hours.",
+        "citation": "R.I. Gen. Laws § 21-28.11-11(b)(4)",
+        "source_ids": [
+          "ri-gl-21-28-11-11"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Start a recall ordered by the Commission or the Department of Health immediately.",
+        "citation": "560-RICR-10-10-2, § 2.27(A)(1)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2-pdf"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm"
+        ],
+        "text": "Cultivators: no pesticide once buds or flowers show, or once plants get less than 18 hours of light in 24 hours.",
+        "citation": "560-RICR-10-10-2, § 2.24(C)",
         "source_ids": [
           "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Place ads only where at least 85% of the audience is 21 or older, and at least 500 feet from a K-12 school that was already there.",
+        "citation": "560-RICR-10-10-2, § 2.8(B)(4)(i), (C)",
+        "source_ids": [
+          "ri-ricr-560-10-10-2"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Ask for a variance at least 60 calendar days before a change in owners, officers, management, location, floor plan, operations or plans.",
+        "citation": "560-RICR-10-10-1, § 1.3.3(A)(4)",
+        "source_ids": [
+          "ri-ricr-560-10-10-1"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report license or discipline changes in other places within 5 days, new contact details within 10 days, and new convictions within 10 business days.",
+        "citation": "560-RICR-10-10-1, §§ 1.3.3(A)(5), (A)(9)(a), 1.3.6(H)(1)",
+        "source_ids": [
+          "ri-ricr-560-10-10-1"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Keep the licensed business running from December 31, 2026 on, or hold a Commission variance to pause.",
+        "citation": "Commission minimum operational activity guidance (Sept. 2, 2026); 560-RICR-10-10-1, § 1.3.3(A)(4)(m)",
+        "source_ids": [
+          "ri-ccc-min-activity",
+          "ri-ricr-560-10-10-1"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Labs: give the Department of Health 30 calendar days of notice before listed changes, 72 hours after unexpected ones, and 60 calendar days before construction.",
+        "citation": "216-RICR-60-05-6, § 6.7.2(A), (E)",
+        "source_ids": [
+          "ri-ricr-216-60-05-6"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "record-retention"
+        ],
+        "text": "Answer a Commission complaint or request within 15 business days, or the time it sets.",
+        "citation": "560-RICR-10-05-1, § 1.5(B)(1)",
+        "source_ids": [
+          "ri-ricr-560-10-05-1"
         ]
       }
     ]

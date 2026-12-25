@@ -2,8 +2,8 @@
   "state": "VA",
   "name": "Virginia",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "As of December 2026 Virginia licenses only medical cannabis: pharmaceutical processors, their dispensing facilities and cultivation facilities, regulated by the Cannabis Control Authority under 3VAC10. 2026 legislation created an adult-use market; the CCA plans to adopt rules in January 2027, open microbusiness applications February 1, 2027 and start retail sales July 1, 2027, so this guide lists it as medical-only until then. Medical licenses are costly ($132,000 a year for a processor) and require a pharmacist on site.",
+  "as_of": "2026-12-25",
+  "summary": "Only medical cannabis businesses operate in Virginia today, under the Cannabis Control Authority (CCA) and 3VAC10. Adult use is law: it passed in the 2026 budget (HB 30), the CCA Board approved the rules on December 16, 2026, the first applications open February 1, 2027 and store sales start July 1, 2027. This guide covers the medical rules in force now and what the adult-use statute already requires. Medical permits cost six figures and need a pharmacist on site.",
   "regulator": {
     "name": "Virginia Cannabis Control Authority",
     "url": "https://cca.virginia.gov/",
@@ -19,78 +19,218 @@
       "id": "pharmaceutical-processor",
       "name": "Pharmaceutical processor (medical)",
       "category": "all",
-      "plain": "Grows, makes and dispenses medical cannabis under a pharmacist-in-charge who works at least 35 hours a week on site. This is the license that operates today.",
-      "annual_fee": "$165,000 initial permit; $132,000 annual renewal",
+      "plain": "Grows, makes, dispenses and delivers medical cannabis. One per health service area, five in all. Indoor canopy is capped at 70,000 sq ft in total. The pharmacist-in-charge works at least 35 hours a week. From June 1, 2027 the permit needs dual-use verification to stay valid.",
+      "annual_fee": "$165,000 first permit; $132,000 a year to renew",
       "application_fee": "$18,000",
       "source_ids": [
         "va-3vac10-20",
-        "va-3vac10-40"
+        "va-3vac10-40",
+        "va-code-16"
       ]
     },
     {
       "id": "dispensing-facility",
       "name": "Cannabis dispensing facility (medical)",
       "category": "retail",
-      "plain": "A medical dispensary tied to a processor. Must be open at least 35 hours a week, and the dispensing area may not open without a pharmacist on site.",
-      "annual_fee": "$80,000 initial permit; $64,000 annual renewal",
+      "plain": "A medical dispensary at least partly owned by a processor, in the same health service area, up to five per area. Open at least 35 hours a week, with a pharmacist on site.",
+      "annual_fee": "$80,000 first permit; $64,000 a year to renew",
       "application_fee": "$5,000",
       "source_ids": [
         "va-3vac10-20",
-        "va-3vac10-40"
+        "va-3vac10-30",
+        "va-3vac10-40",
+        "va-code-16"
       ]
     },
     {
       "id": "cultivation-facility-medical",
       "name": "Cannabis cultivation facility (medical)",
       "category": "cultivation",
-      "plain": "Grows medical cannabis for processors.",
-      "annual_fee": "$80,000 initial authorization; $64,000 annual renewal",
+      "plain": "One extra growing site per processor, in the same health service area. It may send cannabis only to its own processor.",
+      "annual_fee": "$80,000 first authorization; $64,000 a year to renew",
       "application_fee": "$5,000",
       "source_ids": [
-        "va-3vac10-20"
+        "va-3vac10-20",
+        "va-3vac10-30",
+        "va-3vac10-40"
       ]
     },
     {
-      "id": "registered-agent",
-      "name": "Registered agent",
-      "category": "all",
-      "plain": "Registration for agents in the medical program.",
-      "annual_fee": "$25 initial or renewal",
+      "id": "medical-testing-lab",
+      "name": "Medical cannabis testing lab",
+      "category": "testing",
+      "plain": "Tests for medical processors. It needs a controlled substances registration and ISO/IEC 17025 accreditation, or a pending application, and no owner with an interest in another cannabis business.",
+      "annual_fee": null,
       "application_fee": null,
       "source_ids": [
-        "va-3vac10-20"
+        "va-3vac10-60",
+        "va-code-16"
       ]
     },
     {
-      "id": "retail-cultivation-tiers",
-      "name": "Adult-use cultivation facility, Tiers I-V (coming 2027)",
+      "id": "dual-use",
+      "name": "Dual-use privileges for medical processors (from 2027)",
+      "category": "all",
+      "plain": "Lets a processor grow, process and sell for adult use as well as medical. Required by June 1, 2027 to keep the medical permit.",
+      "annual_fee": "One-time $10 million conversion fee, in one payment or over three years",
+      "application_fee": null,
+      "source_ids": [
+        "va-code-16",
+        "va-dls-aug",
+        "va-cca-licensing"
+      ]
+    },
+    {
+      "id": "cultivation-tier-1",
+      "name": "Adult-use cultivation, Tier I (from 2027)",
       "category": "cultivation",
-      "plain": "Created by 2026 legislation. Tier I up to 5,000 sq ft and Tier II up to 10,000 sq ft (indoor or outdoor); Tiers III-V up to 15,000, 25,000 and 35,000 sq ft indoor only. Fees not yet published on the CCA page.",
-      "annual_fee": null,
-      "application_fee": null,
+      "plain": "Up to 5,000 sq ft of canopy, indoor or outdoor. 15 licenses in the first round.",
+      "annual_fee": "$20,000 first year; $15,000 to renew",
+      "application_fee": "$3,000",
       "source_ids": [
-        "va-cca-licensing"
+        "va-code-8",
+        "va-vicente",
+        "va-cbt"
       ]
     },
     {
-      "id": "retail-microbusiness",
-      "name": "Adult-use microbusiness (coming 2027)",
+      "id": "cultivation-tier-2",
+      "name": "Adult-use cultivation, Tier II (from 2027)",
+      "category": "cultivation",
+      "plain": "Up to 10,000 sq ft of canopy, indoor or outdoor. 7 licenses in the first round.",
+      "annual_fee": "$25,000 first year; $20,000 to renew",
+      "application_fee": "$3,000",
+      "source_ids": [
+        "va-code-8",
+        "va-vicente",
+        "va-cbt"
+      ]
+    },
+    {
+      "id": "cultivation-tier-3",
+      "name": "Adult-use cultivation, Tier III (from 2027)",
+      "category": "cultivation",
+      "plain": "Up to 15,000 sq ft of canopy, indoor only. 5 licenses in the first round.",
+      "annual_fee": "$30,000 first year; $25,000 to renew",
+      "application_fee": "$5,500",
+      "source_ids": [
+        "va-code-8",
+        "va-vicente",
+        "va-cbt"
+      ]
+    },
+    {
+      "id": "cultivation-tier-4",
+      "name": "Adult-use cultivation, Tier IV (from 2027)",
+      "category": "cultivation",
+      "plain": "Up to 25,000 sq ft of canopy, indoor only. 3 licenses in the first round.",
+      "annual_fee": "$35,000 first year; $30,000 to renew",
+      "application_fee": "$7,500",
+      "source_ids": [
+        "va-code-8",
+        "va-vicente",
+        "va-cbt"
+      ]
+    },
+    {
+      "id": "cultivation-tier-5",
+      "name": "Adult-use cultivation, Tier V (from 2027)",
+      "category": "cultivation",
+      "plain": "Up to 35,000 sq ft of canopy, indoor only. 3 licenses in the first round.",
+      "annual_fee": "$50,000 first year; $45,000 to renew",
+      "application_fee": "$7,500",
+      "source_ids": [
+        "va-code-8",
+        "va-vicente",
+        "va-cbt"
+      ]
+    },
+    {
+      "id": "processing",
+      "name": "Adult-use processing facility (from 2027)",
+      "category": "manufacturing",
+      "plain": "Makes, packages and labels products and sells them to other licensees. No cap in the approved rules.",
+      "annual_fee": "$30,000 first year; $25,000 to renew",
+      "application_fee": "$5,000",
+      "source_ids": [
+        "va-code-8",
+        "va-vicente"
+      ]
+    },
+    {
+      "id": "retail-store",
+      "name": "Adult-use retail store (from 2027)",
+      "category": "retail",
+      "plain": "Sells to adults 21 and older, and may deliver in person. State law allows up to 350 stores of up to 2,500 sq ft. The first round is 163: 47 North, 54 Central, 31 East and 31 Southwest.",
+      "annual_fee": "$20,000 first year; $15,000 to renew",
+      "application_fee": "$4,000",
+      "source_ids": [
+        "va-code-8",
+        "va-code-6",
+        "va-vicente",
+        "va-cbt",
+        "va-dls-aug"
+      ]
+    },
+    {
+      "id": "microbusiness",
+      "name": "Adult-use microbusiness (from 2027)",
       "category": "microbusiness",
-      "plain": "Up to 5,000 sq ft indoor or 10,000 sq ft outdoor canopy, at no more than two Virginia locations within 20 miles of each other; may hold no other license. Applications for verified impact applicants begin February 1, 2027.",
-      "annual_fee": null,
-      "application_fee": null,
+      "plain": "Grows, processes and sells under one license, with up to 5,000 sq ft indoors or 10,000 sq ft outdoors, at up to two sites within 20 miles. No other license allowed. 15 in the first round. The first applications open February 1, 2027.",
+      "annual_fee": "$2,500 first year; $6,000 to renew",
+      "application_fee": "$1,000",
       "source_ids": [
-        "va-cca-licensing"
+        "va-code-8",
+        "va-cca-licensing",
+        "va-vicente",
+        "va-cbt"
       ]
     },
     {
-      "id": "retail-other",
-      "name": "Adult-use processing, retail store, testing, delivery operator, transporter (coming 2027)",
+      "id": "transporter",
+      "name": "Adult-use transporter (from 2027)",
+      "category": "distribution",
+      "plain": "Moves marijuana, products, plants and seeds between licensees.",
+      "annual_fee": "$2,500 first year; $5,000 to renew",
+      "application_fee": "$500",
+      "source_ids": [
+        "va-code-8",
+        "va-vicente"
+      ]
+    },
+    {
+      "id": "delivery-operator",
+      "name": "Adult-use delivery operator (from 2027)",
+      "category": "delivery",
+      "plain": "Picks up from stores and microbusinesses and delivers in person to customers.",
+      "annual_fee": "$2,500 first year; $5,000 to renew",
+      "application_fee": "$500",
+      "source_ids": [
+        "va-code-8",
+        "va-vicente"
+      ]
+    },
+    {
+      "id": "testing-facility",
+      "name": "Adult-use testing facility (from 2027)",
+      "category": "testing",
+      "plain": "Tests for licensees and for people with home-grown cannabis. Needs ISO/IEC 17025 accreditation and no interest in other marijuana licenses.",
+      "annual_fee": "$2,000 first year; $2,000 to renew",
+      "application_fee": "$1,000",
+      "source_ids": [
+        "va-code-8",
+        "va-vicente"
+      ]
+    },
+    {
+      "id": "hemp-conversion",
+      "name": "Cultivation or processing license for hemp businesses (from 2027)",
       "category": "all",
-      "plain": "Other license types listed by the CCA for the adult-use market. Testing labs need ISO/IEC 17025 accreditation. Retail sales are set to begin July 1, 2027.",
-      "annual_fee": null,
+      "plain": "Up to 10 cultivation and 10 processing licenses for qualifying hemp growers and processors. Applications open February 1, 2027.",
+      "annual_fee": "One-time $500,000 fee, in one payment or over three years",
       "application_fee": null,
       "source_ids": [
+        "va-dls-aug",
         "va-cca-licensing"
       ]
     }
@@ -98,17 +238,38 @@
   "topics": [
     {
       "id": "licensing",
-      "title": "Licenses: medical now, adult-use in 2027",
+      "title": "Licenses: medical today, adult use from 2027",
       "applies_to": [
         "all"
       ],
-      "plain": "Today only medical licensees operate: pharmaceutical processors, their dispensing facilities and cultivation facilities. 2026 legislation created an adult-use market; the CCA plans to adopt rules in January 2027, open microbusiness applications February 1, 2027, and start retail sales July 1, 2027.",
+      "plain": "Only medical businesses operate today: pharmaceutical processors, their dispensing facilities and their extra cultivation sites. The adult-use law is in the state budget, HB 30, enacted June 29, 2026. The Cannabis Control Authority (CCA) Board approved adult-use rules on December 16, 2026. They go to the Virginia Register in January and must be in effect by February 1, 2027. Retail sales start July 1, 2027.",
       "qa": [
         {
           "q": "Can I sell adult-use cannabis in Virginia now?",
           "a": "no",
-          "detail": "Retail sales are scheduled to begin July 1, 2027.",
-          "citation": "CCA retail licensing page",
+          "detail": "Retail sales begin July 1, 2027. A license issued before then lets you get ready, not sell to customers.",
+          "citation": "HB 30, 2026 Special Session I, ch. 1; CCA licensing page",
+          "source_ids": [
+            "va-cca-licensing",
+            "va-dls-aug"
+          ]
+        },
+        {
+          "q": "Is the adult-use market really law? I heard the bill was vetoed.",
+          "a": "yes",
+          "detail": "The Governor vetoed HB 642 and SB 542 on May 19, 2026. A compromise was then put in the budget, HB 30, enacted June 29, 2026. The licensing chapters are now in the Code of Virginia.",
+          "citation": "2026 Special Session I, ch. 1; Va. Code §§ 4.1-700 to 4.1-1010",
+          "source_ids": [
+            "va-dls-june",
+            "va-dls-aug",
+            "va-code-8"
+          ]
+        },
+        {
+          "q": "Can I apply for an adult-use license today?",
+          "a": "no",
+          "detail": "The first applications open February 1, 2027, for medical processors that convert, qualifying hemp businesses and some microbusinesses. The CCA has not announced the date for other licenses.",
+          "citation": "CCA licensing page",
           "source_ids": [
             "va-cca-licensing"
           ]
@@ -116,87 +277,223 @@
         {
           "q": "Is there a microbusiness license?",
           "a": "yes",
-          "detail": "For the adult-use market: up to 5,000 sq ft indoor or 10,000 sq ft outdoor, two locations within 20 miles, no other license.",
-          "citation": "CCA retail licensing page (Va. Code §§ 4.1-800 to 4.1-806)",
+          "detail": "One license can cover growing, processing and retail. The canopy limit is 5,000 sq ft indoors or 10,000 sq ft outdoors. You may not hold any other license.",
+          "citation": "Va. Code § 4.1-803(A)",
           "source_ids": [
-            "va-cca-licensing"
+            "va-code-8"
           ]
         },
         {
-          "q": "Are medical licenses expensive?",
+          "q": "Can a microbusiness have two locations?",
           "a": "yes",
-          "detail": "A pharmaceutical processor pays $18,000 to apply, $165,000 for the initial permit and $132,000 a year to renew.",
-          "citation": "3VAC10-20-30",
+          "detail": "Up to two, within 20 miles of each other, under the same license and owners. Each must be zoned and approved by its locality, and no activity may take place at both.",
+          "citation": "Va. Code § 4.1-803(B)",
+          "source_ids": [
+            "va-code-8"
+          ]
+        },
+        {
+          "q": "Is the number of adult-use licenses capped?",
+          "a": "yes",
+          "detail": "State law allows no more than 350 stores. The Board set first-round caps of 163 stores, 15 microbusinesses and 33 cultivation licenses, with no cap on processors, transporters, delivery operators or labs.",
+          "citation": "Va. Code § 4.1-606(C)(1); rules approved December 16, 2026",
+          "source_ids": [
+            "va-code-6",
+            "va-vicente",
+            "va-cbt"
+          ]
+        },
+        {
+          "q": "Is there a path for people harmed by past enforcement?",
+          "a": "yes",
+          "detail": "An impact license needs at least 51% ownership and control by people who meet a residency test and one impact test. Tests include a past marijuana conviction in the immediate family, veteran status or a Pell Grant.",
+          "citation": "Va. Code § 4.1-606(B)(13)-(14); CCA Emerging Business Support page",
+          "source_ids": [
+            "va-code-6",
+            "va-cca-impact"
+          ]
+        },
+        {
+          "q": "Is a labor peace agreement required?",
+          "a": "yes",
+          "detail": "Adult-use applicants file a statement signed by the business and a real labor organization. Renewals need a new one signed within 10 days of filing.",
+          "citation": "Va. Code § 4.1-1001",
+          "source_ids": [
+            "va-code-10"
+          ]
+        },
+        {
+          "q": "Can I own more than one adult-use license?",
+          "a": "yes",
+          "detail": "Up to five, not counting transporter licenses, and only one Tier V. A lab owner may not hold an interest in other marijuana licenses, and a microbusiness may hold no other license.",
+          "citation": "Va. Code §§ 4.1-806(F), 4.1-807(B)",
+          "source_ids": [
+            "va-code-8"
+          ]
+        },
+        {
+          "q": "Can a past conviction block an adult-use license?",
+          "a": "depends",
+          "detail": "A felony or crime of moral turpitude in the last seven years can. Marijuana felonies under § 18.2-248.1 do not count, and a past marijuana conviction alone cannot disqualify you.",
+          "citation": "Va. Code §§ 4.1-810(B)(1), 4.1-1000(J)",
+          "source_ids": [
+            "va-code-8",
+            "va-code-10"
+          ]
+        },
+        {
+          "q": "Can I leave a license unused?",
+          "a": "no",
+          "detail": "The Board must act against a license that is not operating within 12 months of issue. The approved rules set 180 days, with more time for good cause.",
+          "citation": "Va. Code § 4.1-902(3); rules approved December 16, 2026",
+          "source_ids": [
+            "va-code-9",
+            "va-cbt"
+          ]
+        },
+        {
+          "q": "Can anyone get a new medical processor permit?",
+          "a": "no",
+          "detail": "State law allows one processor permit in each of the five health service areas. All five exist. A new one opens only if the CCA posts a notice of open applications.",
+          "citation": "Va. Code § 4.1-1602(B); 3VAC10-30-100",
+          "source_ids": [
+            "va-code-16",
+            "va-3vac10-30",
+            "va-dls-aug"
+          ]
+        },
+        {
+          "q": "Must medical processors join the adult-use market?",
+          "a": "yes",
+          "detail": "From June 1, 2027 a medical permit is valid only if the CCA has verified dual-use privileges. That takes a one-time $10 million conversion fee, in one payment or over three years.",
+          "citation": "Va. Code §§ 4.1-1602(A), 4.1-1602.1; HB 30",
+          "source_ids": [
+            "va-code-16",
+            "va-dls-aug"
+          ]
+        },
+        {
+          "q": "Is there a license path for hemp growers and processors?",
+          "a": "yes",
+          "detail": "Up to 10 cultivation and 10 processing licenses go to qualifying hemp businesses. The one-time fee is $500,000, in one payment or over three years.",
+          "citation": "HB 30, 2026 Special Session I",
+          "source_ids": [
+            "va-dls-aug"
+          ]
+        },
+        {
+          "q": "Are medical permits expensive?",
+          "a": "yes",
+          "detail": "A processor pays $18,000 to apply, $165,000 for the first permit and $132,000 a year to renew. A dispensing or cultivation site pays $5,000, $80,000 and $64,000.",
+          "citation": "3VAC10-20-30 to 3VAC10-20-50",
           "source_ids": [
             "va-3vac10-20"
-          ]
-        },
-        {
-          "q": "Is there a social equity path?",
-          "a": "yes",
-          "detail": "Impact license verification; the Board may set aside licenses for impact licensees and run their lottery first.",
-          "citation": "CCA retail licensing page",
-          "source_ids": [
-            "va-cca-licensing"
           ]
         }
       ],
       "source_ids": [
         "va-cca-licensing",
-        "va-3vac10-20"
+        "va-dls-aug",
+        "va-code-8",
+        "va-code-16",
+        "va-3vac10-20",
+        "va-vicente"
       ]
     },
     {
       "id": "local-approval",
-      "title": "Local input",
+      "title": "Local rules, zoning and distance",
       "applies_to": [
         "all"
       ],
-      "plain": "For adult-use licenses, the local governing body has 30 days to object to a proposed license, and businesses must meet local zoning and land use rules.",
+      "plain": "Cities and counties cannot ban licensed marijuana businesses. They keep control over zoning, land use, business licenses and hours of sale, and they get 30 days to object to a license.",
       "qa": [
         {
-          "q": "Can my locality object to a license?",
-          "a": "yes",
-          "detail": "The local governing body has 30 days to submit objections.",
-          "citation": "CCA retail licensing page",
+          "q": "Can my city or county ban marijuana businesses?",
+          "a": "no",
+          "detail": "Localities may not regulate or prohibit marijuana activity except where state law lets them.",
+          "citation": "Va. Code § 4.1-629(A)",
           "source_ids": [
-            "va-cca-licensing"
+            "va-code-6"
           ]
         },
         {
-          "q": "Must I meet local zoning?",
+          "q": "Can my locality object to my license?",
           "a": "yes",
-          "detail": "Businesses must comply with local zoning and land use laws.",
-          "citation": "CCA retail licensing page",
+          "detail": "The CCA notifies the local governing body, which has 30 days to object.",
+          "citation": "Va. Code § 4.1-1000(G)",
           "source_ids": [
-            "va-cca-licensing"
+            "va-code-10"
+          ]
+        },
+        {
+          "q": "Is there a distance rule for stores?",
+          "a": "yes",
+          "detail": "A store or microbusiness may not be within 1,000 feet of a hospital, school or child day program. The approved rules add colleges and other stores or microbusinesses.",
+          "citation": "Va. Code § 4.1-810(B)(3)(c); rules approved December 16, 2026",
+          "source_ids": [
+            "va-code-8",
+            "va-cbt"
+          ]
+        },
+        {
+          "q": "Is there a distance rule for medical sites?",
+          "a": "yes",
+          "detail": "A dispensing or cultivation site may not be within 1,000 feet of a school or daycare. No permit is issued for a private home.",
+          "citation": "3VAC10-30-140 B, E; 3VAC10-30-160 B, E",
+          "source_ids": [
+            "va-3vac10-30"
           ]
         }
       ],
       "source_ids": [
-        "va-cca-licensing"
+        "va-code-6",
+        "va-code-8",
+        "va-code-10"
       ]
     },
     {
       "id": "track-trace",
-      "title": "Electronic tracking",
+      "title": "Seed-to-sale tracking (Metrc)",
       "applies_to": [
         "all"
       ],
-      "plain": "Medical facilities use an electronic tracking system prescribed by the CCA, with a unique identifier assigned at seed acquisition or propagation.",
+      "plain": "Medical processors must use the CCA tracking system, which Metrc runs. Every adult-use license will also have to track product under state law.",
       "qa": [
         {
-          "q": "Is every plant tracked from seed?",
+          "q": "Is every medical plant tracked from the start?",
           "a": "yes",
-          "detail": "A unique identifier is assigned at seed acquisition or propagation.",
-          "citation": "3VAC10-40-40",
+          "detail": "A unique identifier is assigned when seed is acquired or the plant is propagated. It follows the cannabis until transfer, sale or disposal.",
+          "citation": "3VAC10-40-40 B-C",
           "source_ids": [
             "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Is the system Metrc?",
+          "a": "yes",
+          "detail": "The CCA says Metrc operates it and that licensed medical processors must use it.",
+          "citation": "CCA news, September 16, 2025",
+          "source_ids": [
+            "va-cca-metrc"
+          ]
+        },
+        {
+          "q": "Will adult-use licensees have to track too?",
+          "a": "yes",
+          "detail": "Growers, processors, stores, microbusinesses, transporters, delivery operators and labs each track product from the moment they receive it until it leaves them or is destroyed.",
+          "citation": "Va. Code §§ 4.1-611, 4.1-800(B), 4.1-801(C), 4.1-802(B)(6), 4.1-803(C), 4.1-804(C), 4.1-805(B), 4.1-806(E)",
+          "source_ids": [
+            "va-code-6",
+            "va-code-8"
           ]
         }
       ],
       "source_ids": [
-        "va-3vac10-40"
+        "va-3vac10-40",
+        "va-code-6",
+        "va-code-8",
+        "va-cca-metrc"
       ]
     },
     {
@@ -205,47 +502,75 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Product is kept in a locked safe or vault, and only essential staff have keys. Alarms are monitored with backup power and panic buttons. Cameras cover all product areas and entrances; video is kept at least 30 days. Equipment is tested every six months.",
+      "plain": "Medical sites keep product in an approved safe or vault, limit keys, run a monitored alarm with backup power and record video that is kept at least 30 days. Adult-use sites must meet the security standards the Board sets.",
       "qa": [
         {
           "q": "Must video be kept 30 days?",
           "a": "yes",
-          "detail": "At least 30 days, available immediately to the board on request.",
+          "detail": "At least 30 days, ready for the Board right away on request. Keep an unaltered copy longer if an investigation or case is open.",
           "citation": "3VAC10-40-140 G(4)",
           "source_ids": [
-            "va-3vac10-40-140"
+            "va-3vac10-40"
           ]
         },
         {
           "q": "Must cameras alert me when they fail?",
           "a": "yes",
-          "detail": "Failure notification within five minutes by phone, email or text.",
+          "detail": "The system must send a notice within five minutes by phone, email or text.",
           "citation": "3VAC10-40-140 G(2)(a)",
           "source_ids": [
-            "va-3vac10-40-140"
-          ]
-        },
-        {
-          "q": "Must I test security equipment?",
-          "a": "yes",
-          "detail": "At least every six months.",
-          "citation": "3VAC10-40-140 H",
-          "source_ids": [
-            "va-3vac10-40-140"
+            "va-3vac10-40"
           ]
         },
         {
           "q": "Do I need panic alarms?",
           "a": "yes",
-          "detail": "Duress, panic and automatic voice dialer alarms.",
+          "detail": "Processors and dispensing facilities need a duress alarm, a panic alarm and an automatic voice dialer.",
           "citation": "3VAC10-40-140 E(4)",
           "source_ids": [
-            "va-3vac10-40-140"
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Must I test security equipment?",
+          "a": "yes",
+          "detail": "Processors and dispensing facilities test at least every six months.",
+          "citation": "3VAC10-40-140 H",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Can any employee hold vault keys?",
+          "a": "no",
+          "detail": "Dispensing area keys and codes go only to pharmacists who work there. Growing and production keys go to the responsible party and the people they authorize.",
+          "citation": "3VAC10-40-140 C(5)-(6)",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Must I report an alarm failure?",
+          "a": "yes",
+          "detail": "Tell the Board by the next business day if it is expected to last more than eight hours. Send a written notice with your fixes within 10 business days.",
+          "citation": "3VAC10-40-150 C-D",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Will adult-use applicants file a security plan?",
+          "a": "yes",
+          "detail": "Applicants with preliminary approval submit security plan details before the final license.",
+          "citation": "CCA licensing page, application steps",
+          "source_ids": [
+            "va-cca-licensing"
           ]
         }
       ],
       "source_ids": [
-        "va-3vac10-40-140"
+        "va-3vac10-40",
+        "va-code-8"
       ]
     },
     {
@@ -254,29 +579,429 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Processors count inventory weekly; dispensaries keep a perpetual inventory reconciled at least monthly; everyone does an annual inventory. Inventory, lab and dispensing records are kept three years.",
+      "plain": "Medical processors and cultivation sites count every week. Dispensing facilities keep a running count and reconcile it at least once a month. Everyone does a full count once a year. Most records are kept three years.",
       "qa": [
         {
           "q": "Is a weekly count required?",
           "a": "depends",
-          "detail": "Processors and cultivation facilities: weekly. Dispensing facilities: perpetual inventory reconciled at least monthly.",
+          "detail": "Yes for processors and cultivation facilities. Dispensing facilities keep a perpetual inventory and reconcile it at least monthly, with a written reason for any difference.",
           "citation": "3VAC10-40-60 D-F",
           "source_ids": [
             "va-3vac10-40"
           ]
         },
         {
-          "q": "How long do I keep records?",
+          "q": "Is a yearly inventory required?",
+          "a": "yes",
+          "detail": "No more than one year after the last one.",
+          "citation": "3VAC10-40-60 H",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Do I keep most medical records three years?",
+          "a": "yes",
+          "detail": "That covers inventory, lab results, dispensing, wholesale, destruction and error reviews. Copies of patient certifications are kept two years, GPS records 90 days and video 30 days.",
+          "citation": "3VAC10-40-50 C-D; 3VAC10-40-60 J; 3VAC10-40-200 B; 3VAC10-40-265 I; 3VAC10-50-80; 3VAC10-50-90 E; 3VAC10-50-110 E",
+          "source_ids": [
+            "va-3vac10-40",
+            "va-3vac10-50"
+          ]
+        },
+        {
+          "q": "Must a shortage be reported?",
+          "a": "yes",
+          "detail": "Call police and the Board as soon as you know of theft, loss, diversion or an inventory discrepancy. Send a signed statement within 24 hours.",
+          "citation": "3VAC10-40-150 A-B",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Will adult-use stores keep daily sales records?",
+          "a": "yes",
+          "detail": "Stores and microbusinesses keep a daily account of quantity and price, plus purchase records and invoices. Customer names are not required by the statute.",
+          "citation": "Va. Code § 4.1-703(B)",
+          "source_ids": [
+            "va-code-7"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-3vac10-40",
+        "va-3vac10-50",
+        "va-code-7"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing",
+        "microbusiness"
+      ],
+      "plain": "An independent Virginia lab tests every medical batch before sale. State law now applies the same core testing section to medical and adult-use products.",
+      "qa": [
+        {
+          "q": "Can I sell before the certificate of analysis arrives?",
+          "a": "no",
+          "detail": "Hold the whole batch in a secure, cool, dry place until testing is done and the certificate is in hand.",
+          "citation": "3VAC10-60-20 D-E",
+          "source_ids": [
+            "va-3vac10-60"
+          ]
+        },
+        {
+          "q": "Can I use a lab I own part of?",
+          "a": "no",
+          "detail": "No one with an interest in the lab may have a financial interest in another cannabis business.",
+          "citation": "3VAC10-60-20 A(1); Va. Code § 4.1-806(F)",
+          "source_ids": [
+            "va-3vac10-60",
+            "va-code-8"
+          ]
+        },
+        {
+          "q": "Can a failed batch be fixed?",
           "a": "depends",
-          "detail": "Three years for inventory, lab and dispensing records; 30 days for video; 90 days for GPS transport records.",
-          "citation": "3VAC10-40-200 B; 3VAC10-40-265 I",
+          "detail": "Yes for microbes, mycotoxins, heavy metals, and solvents in oil or water activity and moisture in flower. It must then pass a full retest. A pesticide failure cannot be fixed.",
+          "citation": "3VAC10-60-30",
+          "source_ids": [
+            "va-3vac10-60"
+          ]
+        },
+        {
+          "q": "Must a failed batch be destroyed?",
+          "a": "depends",
+          "detail": "Quarantine and document it right away, then destroy it unless remediation brings it into compliance.",
+          "citation": "Va. Code §§ 4.1-1404(D), (F), 4.1-1602(D)",
+          "source_ids": [
+            "va-code-14",
+            "va-code-16"
+          ]
+        },
+        {
+          "q": "Is the Board told about a failed test?",
+          "a": "yes",
+          "detail": "State law sets seven days after the test is finished. A medical lab also files the failing result when it sends it to the processor.",
+          "citation": "Va. Code § 4.1-1404(D); 3VAC10-60-20 J",
+          "source_ids": [
+            "va-code-14",
+            "va-3vac10-60"
+          ]
+        },
+        {
+          "q": "Are there set limits for heavy metals?",
+          "a": "yes",
+          "detail": "Medical products must be under 10 ppm arsenic, 4.1 ppm cadmium, 10 ppm lead and 2 ppm mercury.",
+          "citation": "3VAC10-60-20 G(3), H(3)",
+          "source_ids": [
+            "va-3vac10-60"
+          ]
+        },
+        {
+          "q": "Must my lab be ISO 17025 accredited?",
+          "a": "yes",
+          "detail": "A medical lab may start while its application is pending, but must be accredited within two years. An adult-use lab license requires accreditation.",
+          "citation": "3VAC10-60-20 A(4); Va. Code § 4.1-806(D)",
+          "source_ids": [
+            "va-3vac10-60",
+            "va-code-8"
+          ]
+        },
+        {
+          "q": "Can a product be dated for longer than 12 months?",
+          "a": "depends",
+          "detail": "Only with stability testing on opened and unopened product. The 12 months run from the date the product registration was approved.",
+          "citation": "3VAC10-60-20 I; 3VAC10-70-20 B(3)(h)",
+          "source_ids": [
+            "va-3vac10-60",
+            "va-3vac10-70"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-3vac10-60",
+        "va-code-14",
+        "va-code-16"
+      ]
+    },
+    {
+      "id": "packaging-labeling",
+      "title": "Packaging, labels and product registration",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "plain": "Packages must be child-resistant, tamper-evident and opaque, with the universal symbol. Since July 1, 2026 the state label law covers medical products too. The rules approved in December 2026 move to plain, single-color packaging.",
+      "qa": [
+        {
+          "q": "Must every layer carry the universal symbol?",
+          "a": "yes",
+          "detail": "Each container and each layer of medical packaging. On a vape cartridge it is at least 1/4 inch by 1/4 inch.",
+          "citation": "3VAC10-70-20 A, E",
+          "source_ids": [
+            "va-3vac10-70"
+          ]
+        },
+        {
+          "q": "Must packages be child-resistant?",
+          "a": "yes",
+          "detail": "Meet 16 CFR 1700 and keep the certificate that proves it. A medical patient may ask in writing for a different container.",
+          "citation": "3VAC10-70-55 A(1); 3VAC10-40-20 A",
+          "source_ids": [
+            "va-3vac10-70",
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Can packaging look like candy or snacks?",
+          "a": "no",
+          "detail": "It may not resemble candy, snack, baked good or drink packaging, or be designed to appeal to anyone under 21.",
+          "citation": "3VAC10-70-55 B",
+          "source_ids": [
+            "va-3vac10-70"
+          ]
+        },
+        {
+          "q": "Does the label need a QR code?",
+          "a": "yes",
+          "detail": "A QR code, or another method the Board sets, must link to the certificate of analysis with total THC.",
+          "citation": "Va. Code § 4.1-1405(A)(9)",
+          "source_ids": [
+            "va-code-14"
+          ]
+        },
+        {
+          "q": "Is there a THC limit for medical products?",
+          "a": "yes",
+          "detail": "No more than 10 mg of total THC per dispensed dose, with an exception tied to product registration.",
+          "citation": "Va. Code § 4.1-1602(C)",
+          "source_ids": [
+            "va-code-16"
+          ]
+        },
+        {
+          "q": "Is there a THC limit for adult-use edibles?",
+          "a": "yes",
+          "detail": "The statute allows up to 10 mg per serving and 100 mg per package. The approved rules go lower, to 5 mg per serving and 100 mg per package.",
+          "citation": "Va. Code § 4.1-1406(A)(6); rules approved December 16, 2026",
+          "source_ids": [
+            "va-code-14",
+            "va-outlaw"
+          ]
+        },
+        {
+          "q": "Must I register each product?",
+          "a": "yes",
+          "detail": "Register before sale, with lab results, name, package and label. Medical processors pay $50 per product.",
+          "citation": "Va. Code §§ 4.1-1407, 4.1-1603.2; 3VAC10-50-70; 3VAC10-20-30 B(10)",
+          "source_ids": [
+            "va-code-14",
+            "va-code-16",
+            "va-3vac10-50",
+            "va-3vac10-20"
+          ]
+        },
+        {
+          "q": "Is medical packaging about to change?",
+          "a": "yes",
+          "detail": "The approved rules require one uniform color and smooth packages for medical and adult-use products. Medical processors have until May 1, 2027.",
+          "citation": "Rules approved December 16, 2026",
+          "source_ids": [
+            "va-outlaw"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-3vac10-70",
+        "va-code-14",
+        "va-code-16",
+        "va-outlaw"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Medical ads must say the products are for patients only. Adult-use ads must say they are for adults 21 and older. Billboards, sporting events, coupons and giveaways are out.",
+      "qa": [
+        {
+          "q": "Can I use a billboard?",
+          "a": "no",
+          "detail": "Medical and adult-use businesses may not advertise on billboards or at sporting events.",
+          "citation": "3VAC10-40-170 E; Va. Code § 4.1-1401(C)(5)",
+          "source_ids": [
+            "va-3vac10-40",
+            "va-code-14"
+          ]
+        },
+        {
+          "q": "Can I offer coupons or free product?",
+          "a": "no",
+          "detail": "Medical ads may not include coupons, giveaways, or gifts. Merchandise may show only your name and contact information.",
+          "citation": "3VAC10-40-170 B(2), G",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Do I need to check the audience?",
+          "a": "yes",
+          "detail": "Medical: at least 85% expected to be 18 or older. Adult-use broadcast ads: the statute says at least 71.6% expected to be 21 or older.",
+          "citation": "3VAC10-40-170 A; Va. Code § 4.1-1401(C)(1)",
+          "source_ids": [
+            "va-3vac10-40",
+            "va-code-14"
+          ]
+        },
+        {
+          "q": "Is there a distance rule for outdoor ads?",
+          "a": "yes",
+          "detail": "500 linear feet along the same side of the road. Medical: schools, daycares, playgrounds and treatment centers. Adult use adds places of worship, colleges and homes.",
+          "citation": "3VAC10-40-170 C; Va. Code § 4.1-1402(A)",
+          "source_ids": [
+            "va-3vac10-40",
+            "va-code-14"
+          ]
+        },
+        {
+          "q": "Does my website need an age screen?",
+          "a": "yes",
+          "detail": "Medical sites and social media verify that visitors are 18 or older. Adult-use direct messages go only to people who first confirm they are 21.",
+          "citation": "3VAC10-40-190 C; Va. Code § 4.1-1401(B)(4)",
+          "source_ids": [
+            "va-3vac10-40",
+            "va-code-14"
+          ]
+        },
+        {
+          "q": "Must ads be approved first?",
+          "a": "no",
+          "detail": "The medical rules and the adult-use statute do not require pre-approval. Delivery is different: do not advertise it until the CCA approves your delivery plan in writing.",
+          "citation": "3VAC10-40-160 to 3VAC10-40-190; 3VAC10-40-235 C",
+          "source_ids": [
+            "va-3vac10-40",
+            "va-code-14"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-3vac10-40",
+        "va-code-14",
+        "va-code-16"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Waste and disposal",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Medical waste is weighed, ground, mixed until nobody can recognize it, and destroyed on camera with a signed record.",
+      "qa": [
+        {
+          "q": "Must green waste be mixed?",
+          "a": "yes",
+          "detail": "Weigh it, grind it and mix it with at least 51% non-cannabis waste.",
+          "citation": "3VAC10-50-110 A",
+          "source_ids": [
+            "va-3vac10-50"
+          ]
+        },
+        {
+          "q": "Must destruction be on video?",
+          "a": "yes",
+          "detail": "Record the date, time, method, material and quantity, with signatures of everyone involved. Keep the record three years.",
+          "citation": "3VAC10-50-110 B, E",
+          "source_ids": [
+            "va-3vac10-50"
+          ]
+        },
+        {
+          "q": "Can I compost it?",
+          "a": "yes",
+          "detail": "Incineration, inert composting or another approved method. Inert composted waste may be sold or given out.",
+          "citation": "3VAC10-50-110 C-D",
+          "source_ids": [
+            "va-3vac10-50"
+          ]
+        },
+        {
+          "q": "Must damaged product be kept apart?",
+          "a": "yes",
+          "detail": "Outdated, damaged, misbranded or breached product goes in a separate quarantine area until it is destroyed.",
+          "citation": "3VAC10-40-210 A(2)",
           "source_ids": [
             "va-3vac10-40"
           ]
         }
       ],
       "source_ids": [
-        "va-3vac10-40"
+        "va-3vac10-50",
+        "va-3vac10-40",
+        "va-code-14"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Pesticides, solvents and growing rules",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness"
+      ],
+      "plain": "Medical growers may not use pesticide chemicals unless the Board allows it for a catastrophic pest outbreak. Making oil with flammable solvents needs engineered equipment and written procedures.",
+      "qa": [
+        {
+          "q": "Can I spray pesticides on medical plants?",
+          "a": "no",
+          "detail": "Only if the Board authorizes it for a catastrophic infestation.",
+          "citation": "3VAC10-50-50 A",
+          "source_ids": [
+            "va-3vac10-50"
+          ]
+        },
+        {
+          "q": "Can I grow medical cannabis outdoors?",
+          "a": "no",
+          "detail": "Medical growing is indoors. A secure greenhouse counts. Total canopy per processor is capped at 70,000 sq ft.",
+          "citation": "Va. Code § 4.1-1602(J)",
+          "source_ids": [
+            "va-code-16"
+          ]
+        },
+        {
+          "q": "Can I grow adult-use cannabis outdoors?",
+          "a": "yes",
+          "detail": "Tiers I and II and microbusinesses may. Only one outdoor license is allowed per parcel.",
+          "citation": "Va. Code §§ 4.1-800(A), (D), 4.1-803(A)",
+          "source_ids": [
+            "va-code-8"
+          ]
+        },
+        {
+          "q": "Can I extract with butane or propane?",
+          "a": "yes",
+          "detail": "Medical processors may, in a certified closed-loop system with written procedures, a training plan and an expert report on storage, wiring, gas monitoring, fire suppression and exhaust.",
+          "citation": "3VAC10-50-60 B-C, H",
+          "source_ids": [
+            "va-3vac10-50"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-3vac10-50",
+        "va-code-8",
+        "va-code-16"
       ]
     },
     {
@@ -285,22 +1010,59 @@
       "applies_to": [
         "all"
       ],
-      "plain": "A pharmacist must be on site for the dispensing area to open, with no more than six pharmacy technicians per pharmacist. All employees train before starting and at least annually, with signed training records. Staff wear name tags.",
+      "plain": "Medical staff train before they start and at least once a year. Felony, drug screening and background rules are strict. Adult-use businesses may not employ anyone under 21.",
       "qa": [
         {
-          "q": "Can the dispensary open without a pharmacist?",
-          "a": "no",
-          "detail": "The dispensing area may not open unless a pharmacist is on the premises and supervising.",
-          "citation": "3VAC10-40-30 D",
+          "q": "Is there a minimum age for workers?",
+          "a": "yes",
+          "detail": "18 at medical sites. 21 at adult-use businesses, and that covers volunteers.",
+          "citation": "3VAC10-30-90 I; Va. Code § 4.1-1200(A)(7)",
           "source_ids": [
-            "va-3vac10-40"
+            "va-3vac10-30",
+            "va-code-12"
           ]
         },
         {
           "q": "Is training required before starting work?",
           "a": "yes",
-          "detail": "Security, emergency response, conduct and confidentiality, and medical cannabis developments; then at least annually.",
-          "citation": "3VAC10-40-100",
+          "detail": "Medical: security and diversion, emergencies, conduct and patient privacy, and news in medical cannabis. Repeat training at least every year.",
+          "citation": "3VAC10-40-100 A-B",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Are background checks required?",
+          "a": "yes",
+          "detail": "Processors keep proof of a criminal check on every employee that shows federal and state convictions.",
+          "citation": "Va. Code § 4.1-1602(H)",
+          "source_ids": [
+            "va-code-16"
+          ]
+        },
+        {
+          "q": "Can I hire someone with a felony?",
+          "a": "depends",
+          "detail": "Medical: no if the felony was in the last five years.",
+          "citation": "Va. Code § 4.1-1602(K)",
+          "source_ids": [
+            "va-code-16"
+          ]
+        },
+        {
+          "q": "Do I need a drug screening policy?",
+          "a": "yes",
+          "detail": "Medical processors and dispensing facilities need policies for screening before hire and for regular random screening.",
+          "citation": "Va. Code § 4.1-1602(L)",
+          "source_ids": [
+            "va-code-16"
+          ]
+        },
+        {
+          "q": "Can the medical dispensary open without a pharmacist?",
+          "a": "no",
+          "detail": "The dispensing area stays closed and the product stays in a vault only the pharmacist can open.",
+          "citation": "3VAC10-40-30 D",
           "source_ids": [
             "va-3vac10-40"
           ]
@@ -308,53 +1070,205 @@
         {
           "q": "Is there a staffing ratio?",
           "a": "yes",
-          "detail": "No more than six pharmacy technicians per pharmacist.",
+          "detail": "No more than six pharmacy technicians for each pharmacist on duty.",
           "citation": "3VAC10-40-110 A",
           "source_ids": [
             "va-3vac10-40"
           ]
-        }
-      ],
-      "source_ids": [
-        "va-3vac10-40"
-      ]
-    },
-    {
-      "id": "sales-limits",
-      "title": "Adult-use purchase limits (from July 1, 2027)",
-      "applies_to": [
-        "retail"
-      ],
-      "plain": "When retail sales begin, the per-transaction limit is two ounces of marijuana, eight grams of concentrate or 800 mg THC in edibles.",
-      "qa": [
+        },
         {
-          "q": "Will there be a per-transaction limit?",
+          "q": "Must I replace a pharmacist-in-charge quickly?",
           "a": "yes",
-          "detail": "2 oz marijuana, 8 g concentrate or 800 mg THC in edibles.",
-          "citation": "CCA retail licensing page",
+          "detail": "Within 14 days after they leave. Ask for more time before the deadline. The CCA may add up to 14 days.",
+          "citation": "3VAC10-40-130 F; 3VAC10-40-120 G",
           "source_ids": [
-            "va-cca-licensing"
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Can adult-use staff use product at work?",
+          "a": "no",
+          "detail": "Not on the premises, except quality sampling the rules allow, and not on duty in a sales job. The civil penalty is up to $500.",
+          "citation": "Va. Code § 4.1-1201(A), (C)",
+          "source_ids": [
+            "va-code-12"
+          ]
+        },
+        {
+          "q": "Can I fire a worker for being a medical patient?",
+          "a": "no",
+          "detail": "Not for lawful use of cannabis oil under a certification. You may still act on impairment at work and ban possession during work hours.",
+          "citation": "Va. Code § 40.1-27.4",
+          "source_ids": [
+            "va-code-40-1"
           ]
         }
       ],
       "source_ids": [
-        "va-cca-licensing"
+        "va-3vac10-30",
+        "va-3vac10-40",
+        "va-code-12",
+        "va-code-16"
+      ]
+    },
+    {
+      "id": "sales-limits",
+      "title": "Selling to patients and customers",
+      "applies_to": [
+        "retail",
+        "delivery",
+        "microbusiness"
+      ],
+      "plain": "Medical sales need a valid certification, photo ID and a pharmacist. From July 1, 2027 stores may sell to anyone 21 or older with acceptable ID.",
+      "qa": [
+        {
+          "q": "Does a medical patient need a state card?",
+          "a": "no",
+          "detail": "Patient registration is voluntary. A written certification and photo ID are needed. A registered agent who picks up for a patient must be registered.",
+          "citation": "3VAC10-30-50 A; Va. Code § 4.1-1603(A)",
+          "source_ids": [
+            "va-3vac10-30",
+            "va-code-16"
+          ]
+        },
+        {
+          "q": "Is there a medical purchase limit?",
+          "a": "yes",
+          "detail": "No more than a 90-day supply in any 90 days, and no more than four ounces of flower in any 30 days. Count what the patient already received.",
+          "citation": "Va. Code § 4.1-1603(A); 3VAC10-50-80 B",
+          "source_ids": [
+            "va-code-16",
+            "va-3vac10-50"
+          ]
+        },
+        {
+          "q": "Must I check the certification before the first sale?",
+          "a": "yes",
+          "detail": "Look at photo ID, verify the certification and last dispensing date in the Prescription Monitoring Program, and offer a talk with the pharmacist.",
+          "citation": "3VAC10-50-80 A(1)",
+          "source_ids": [
+            "va-3vac10-50"
+          ]
+        },
+        {
+          "q": "Do certifications expire?",
+          "a": "yes",
+          "detail": "One year after they are issued, or sooner if the practitioner says so.",
+          "citation": "Va. Code § 4.1-1601(B)",
+          "source_ids": [
+            "va-code-16"
+          ]
+        },
+        {
+          "q": "Must I review a dispensing error?",
+          "a": "yes",
+          "detail": "A pharmacist starts a review within two business days. Keep the record three years.",
+          "citation": "3VAC10-50-90 D-E",
+          "source_ids": [
+            "va-3vac10-50"
+          ]
+        },
+        {
+          "q": "Will there be an adult-use purchase limit?",
+          "a": "yes",
+          "detail": "Per person, per sale: 2 ounces of marijuana, 8 grams of concentrate or 800 mg of THC in edibles.",
+          "citation": "Va. Code § 4.1-802(B)(3); CCA licensing page",
+          "source_ids": [
+            "va-code-8",
+            "va-cca-licensing"
+          ]
+        },
+        {
+          "q": "Must adult-use stores check ID?",
+          "a": "yes",
+          "detail": "From July 1, 2027. Selling to someone under 21 without asking for acceptable ID is a crime. A student ID does not count.",
+          "citation": "Va. Code § 4.1-1104(A)-(B)",
+          "source_ids": [
+            "va-code-11"
+          ]
+        },
+        {
+          "q": "Can stores use a drive-through or vending machine?",
+          "a": "no",
+          "detail": "Adult-use sales are face to face, or through in-person delivery.",
+          "citation": "Va. Code § 4.1-802(B)(2)",
+          "source_ids": [
+            "va-code-8"
+          ]
+        },
+        {
+          "q": "Does a store need a state decal?",
+          "a": "yes",
+          "detail": "A Board decal must show outside and inside any place that sells marijuana. The penalty is $10,000 for each day it is missing.",
+          "citation": "Va. Code § 4.1-1207",
+          "source_ids": [
+            "va-code-12"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-3vac10-50",
+        "va-code-16",
+        "va-code-8",
+        "va-code-11"
       ]
     },
     {
       "id": "delivery-transport",
       "title": "Delivery and transport",
       "applies_to": [
+        "cultivation",
+        "manufacturing",
         "retail",
-        "delivery"
+        "delivery",
+        "distribution",
+        "microbusiness"
       ],
-      "plain": "Medical delivery needs CCA approval, goes only to Virginia residences between 6 a.m. and midnight, and the driver checks photo ID and registration. Transport manifests go to the receiver at least 24 hours ahead. Stops over two hours are reported.",
+      "plain": "Medical delivery needs CCA approval first. Current medical delivery and transport rules took effect March 9, 2026. A later 2026 law lets delivery go to homes, temporary residences and businesses. Adult-use delivery starts with retail sales in 2027 and must be made in person.",
       "qa": [
         {
           "q": "Can I deliver medical cannabis?",
           "a": "depends",
-          "detail": "Only after written CCA approval, to residences in Virginia, 6 a.m. to midnight.",
-          "citation": "3VAC10-40-235, -275",
+          "detail": "Only after the CCA approves your drivers, vehicles and equipment in writing. Do not advertise delivery before that.",
+          "citation": "3VAC10-40-235 A-C",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Can I deliver to a hotel or workplace?",
+          "a": "yes",
+          "detail": "State law now allows delivery to any residence, including a temporary one, or a business. The older rule text limits delivery to residences, and the newer statute controls.",
+          "citation": "Va. Code § 4.1-1603(A); 3VAC10-40-275 D",
+          "source_ids": [
+            "va-code-16",
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Are any places off limits for delivery?",
+          "a": "yes",
+          "detail": "Military bases, child day centers, schools, correctional facilities, the State Capitol, port terminals and public gathering places.",
+          "citation": "Va. Code §§ 4.1-1603(A), 4.1-802(B)(2), 4.1-805(A)",
+          "source_ids": [
+            "va-code-16",
+            "va-code-8"
+          ]
+        },
+        {
+          "q": "Are there delivery hours?",
+          "a": "yes",
+          "detail": "Medical delivery is allowed from 6 a.m. to midnight.",
+          "citation": "3VAC10-40-275 E",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Must I check ID at the door?",
+          "a": "yes",
+          "detail": "Check government photo ID, match the person to the order and confirm the registration number. If in doubt, call the facility and bring the product back.",
+          "citation": "3VAC10-40-275 B-C",
           "source_ids": [
             "va-3vac10-40"
           ]
@@ -362,16 +1276,25 @@
         {
           "q": "Must I send the manifest ahead?",
           "a": "yes",
-          "detail": "At least 24 hours before transport.",
-          "citation": "3VAC10-40-255 A",
+          "detail": "For moves between medical sites, at least 24 hours before transport.",
+          "citation": "3VAC10-40-255 A(2)",
           "source_ids": [
             "va-3vac10-40"
           ]
         },
         {
-          "q": "Must I report theft in transit?",
+          "q": "Can the vehicle show my logo?",
+          "a": "no",
+          "detail": "Nothing on the outside may suggest it carries cannabis, and that includes a brand or company name.",
+          "citation": "3VAC10-40-245 B",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Must I report a crash or theft?",
           "a": "yes",
-          "detail": "Within 24 hours of discovery.",
+          "detail": "Tell the CCA and local police within 24 hours of finding out.",
           "citation": "3VAC10-40-265 L",
           "source_ids": [
             "va-3vac10-40"
@@ -379,69 +1302,207 @@
         }
       ],
       "source_ids": [
-        "va-3vac10-40"
+        "va-3vac10-40",
+        "va-code-16",
+        "va-code-8",
+        "va-code-12",
+        "va-register-2026-03"
       ]
     },
     {
-      "id": "waste",
-      "title": "Waste",
+      "id": "taxes",
+      "title": "Taxes",
       "applies_to": [
         "all"
       ],
-      "plain": "Outdated, damaged or adulterated product is segregated and destroyed with written documentation of how it was disposed of. Unauthorized destruction is reported immediately.",
+      "plain": "Adult-use sales will carry a state excise tax, a local excise tax and the regular sales tax. Medical sales are exempt from the excise taxes.",
       "qa": [
         {
-          "q": "Must I document destruction?",
+          "q": "Is there a state cannabis tax?",
           "a": "yes",
-          "detail": "Written documentation of disposition and the disposal method.",
-          "citation": "3VAC10-40-210 E(3); 3VAC10-40-60 G",
+          "detail": "6% of retail adult-use sales from July 1, 2027. It rises to 8% on July 1, 2029. Regular sales tax is added on top.",
+          "citation": "Va. Code § 4.1-1004(A)",
+          "source_ids": [
+            "va-code-10",
+            "va-tax-26-82"
+          ]
+        },
+        {
+          "q": "Is there a local cannabis tax?",
+          "a": "yes",
+          "detail": "Each locality sets a tax from 1% to 3.5%. It stays in place at least three years.",
+          "citation": "Va. Code § 4.1-1004(B)",
+          "source_ids": [
+            "va-code-10"
+          ]
+        },
+        {
+          "q": "Do medical patients pay the excise tax?",
+          "a": "no",
+          "detail": "Medical cannabis, hemp and sales between licensees are exempt.",
+          "citation": "Va. Code § 4.1-1004(A)",
+          "source_ids": [
+            "va-code-10"
+          ]
+        },
+        {
+          "q": "Do I file every month?",
+          "a": "yes",
+          "detail": "Returns and payment are due by the 10th of each month.",
+          "citation": "Va. Code § 4.1-1005(B)",
+          "source_ids": [
+            "va-code-10"
+          ]
+        },
+        {
+          "q": "Can I deduct normal business expenses in Virginia?",
+          "a": "yes",
+          "detail": "Licensed businesses may deduct them on Virginia returns even when federal law does not allow it, for tax years starting January 1, 2026 or later.",
+          "citation": "Virginia Tax, Legislative Summary 26-82 (HB 30)",
+          "source_ids": [
+            "va-tax-26-82"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-code-10",
+        "va-tax-26-82"
+      ]
+    },
+    {
+      "id": "inspections-recalls",
+      "title": "Inspections, recalls and penalties",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "CCA agents may enter licensed premises, look at records and inspect delivery vehicles without notice. Medical sites need a written recall process.",
+      "qa": [
+        {
+          "q": "Do I need a written recall process?",
+          "a": "yes",
+          "detail": "It covers recalls ordered by the CCA and voluntary ones, for products you sent or received wholesale.",
+          "citation": "3VAC10-40-210 E(1); 3VAC10-40-50 F",
           "source_ids": [
             "va-3vac10-40"
           ]
         },
         {
-          "q": "Must unauthorized destruction be reported?",
-          "a": "yes",
-          "detail": "Immediately.",
-          "citation": "3VAC10-40-150 A(2)",
-          "source_ids": [
-            "va-3vac10-40"
-          ]
-        }
-      ],
-      "source_ids": [
-        "va-3vac10-40"
-      ]
-    },
-    {
-      "id": "inspections-recalls",
-      "title": "Inspections and recalls",
-      "applies_to": [
-        "all"
-      ],
-      "plain": "Facilities keep a process for mandatory and voluntary recalls. The CCA may inspect transport vehicles at any time without notice.",
-      "qa": [
-        {
-          "q": "Do I need a recall process?",
-          "a": "yes",
-          "detail": "For mandatory and voluntary recalls.",
+          "q": "Does the medical rule set a deadline for a recall notice?",
+          "a": "no",
+          "detail": "The recall sections give no number of hours or days. Put your own short deadline in the written policy.",
           "citation": "3VAC10-40-50 F; 3VAC10-40-210 E(1)",
           "source_ids": [
             "va-3vac10-40"
           ]
         },
         {
-          "q": "Can vehicles be inspected without notice?",
+          "q": "Can agents inspect any time?",
           "a": "yes",
-          "detail": "At any time without prior notice.",
-          "citation": "3VAC10-40-245 E",
+          "detail": "Board agents and police may enter any area of a medical site on official duty. Medical vehicles may be inspected at any time without notice.",
+          "citation": "3VAC10-40-30 M; 3VAC10-40-245 E",
           "source_ids": [
             "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Can the CCA shut me down without a hearing?",
+          "a": "yes",
+          "detail": "Only to prevent a substantial danger to public health or safety. A hearing must follow within a reasonable time.",
+          "citation": "Va. Code §§ 4.1-901(A), 4.1-1605(A)",
+          "source_ids": [
+            "va-code-9",
+            "va-code-16"
           ]
         }
       ],
       "source_ids": [
-        "va-3vac10-40"
+        "va-3vac10-40",
+        "va-code-7",
+        "va-code-9",
+        "va-code-16"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Ownership, location and staff changes",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Medical sites give notice before a sale or closing. Adult-use licenses cannot change hands without written Board approval.",
+      "qa": [
+        {
+          "q": "Must I tell the Board before selling a medical business?",
+          "a": "yes",
+          "detail": "At least 14 days before. A new owner with 5% or more is fingerprinted and has a criminal history check.",
+          "citation": "3VAC10-40-220 E",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Must I give notice before closing?",
+          "a": "yes",
+          "detail": "At least 30 days before. Tell the Board, write to patients and post a sign. Say where the product and records will go.",
+          "citation": "3VAC10-40-220 A-B",
+          "source_ids": [
+            "va-3vac10-40"
+          ]
+        },
+        {
+          "q": "Can I sell an adult-use license?",
+          "a": "depends",
+          "detail": "Only with the Board's written approval first. A change without it is void and is grounds to suspend or revoke.",
+          "citation": "Va. Code § 4.1-702(B)",
+          "source_ids": [
+            "va-code-7"
+          ]
+        },
+        {
+          "q": "Do remodels need approval?",
+          "a": "yes",
+          "detail": "Medical sites file an application and fee for a new location, structural change or security change. The fee is $5,000 when an inspection is needed.",
+          "citation": "3VAC10-30-180 C; 3VAC10-20-30 to 3VAC10-20-50",
+          "source_ids": [
+            "va-3vac10-30",
+            "va-3vac10-20"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-3vac10-30",
+        "va-3vac10-40",
+        "va-code-7"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "A 2026 state law protects banks and credit unions that serve licensed marijuana businesses, if they check that the business is licensed and follows the rules.",
+      "qa": [
+        {
+          "q": "Can a Virginia bank serve my licensed business?",
+          "a": "yes",
+          "detail": "State law allows it and shields the bank from state penalties for it. Federal law still applies.",
+          "citation": "Va. Code § 6.2-108(B)-(C)",
+          "source_ids": [
+            "va-code-6-2-108"
+          ]
+        },
+        {
+          "q": "Will the bank ask for compliance papers?",
+          "a": "yes",
+          "detail": "The protection applies only if the bank did reasonable checks that you are licensed and follow Virginia law. Have your license, ownership list and policies ready.",
+          "citation": "Va. Code § 6.2-108(I)",
+          "source_ids": [
+            "va-code-6-2-108"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-code-6-2-108"
       ]
     }
   ],
@@ -450,54 +1511,244 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "3VAC10-40-140 C, E, G, H; 3VAC10-40-150 A-E; 3VAC10-40-100 A, C; 3VAC10-40-210 E",
+      "citation": "3VAC10-40-140; 3VAC10-40-150; 3VAC10-40-210 C, E-H",
       "must_include": [
-        "Product in an approved safe or vault, locked except while product is removed or replaced; safe and vault keys or codes limited to pharmacists (dispensing areas) and the responsible party and those they authorize (cultivation and production)",
-        "Monitored alarm with auxiliary power and a backup that works in a power outage; duress alarm, panic alarm and automatic voice dialer",
-        "Cameras on product areas and entrances; 30-day retention; automatic camera failure alert to the facility within five minutes by phone, email or text",
-        "Test all security equipment at least every six months",
-        "Notify law enforcement and the Board immediately of theft, diversion or loss, then give the Board a signed written statement within 24 hours with an accurate inventory and confirmation that police were told",
-        "Notify the Board by the next business day of an alarm failure expected to last more than eight hours, and give written notice with corrective measures within 10 business days",
-        "Notify the Board immediately when an employee is convicted of a felony",
-        "Train every employee before they start work; training records show name, dates, topics and supervisor, signed by the trainee and the pharmacist-in-charge or responsible party"
-      ],
-      "source_ids": [
-        "va-3vac10-40-140",
-        "va-3vac10-40",
-        "va-3vac10-40-150",
-        "va-3vac10-40-100"
-      ]
-    },
-    {
-      "policy": "inventory",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "3VAC10-40-60",
-      "must_include": [
-        "Initial, weekly (processors) or monthly reconciled (dispensaries), and annual inventories",
-        "Controls to detect diversion, theft or loss",
-        "Records kept 3 years on premises"
+        "Medical sites: plants, seeds, extracts and products in a secure area open only to the fewest employees needed; cut plants, extracts and products in an approved safe or vault, locked except while stock is moved",
+        "Medical sites: dispensing area keys and codes only for pharmacists who work there; growing and production keys only for the responsible party and people they authorize; no keys left in locks",
+        "Processors and dispensing facilities: monitored alarm over the whole site with backup power, a signal when the phone line fails, a duress alarm, a panic alarm and an automatic voice dialer, set whenever the site is closed",
+        "Medical sites: cameras on safes, vaults, sales areas, production and storage areas and every entry and exit, angled so a person can be identified",
+        "Medical sites: failure alert within five minutes by phone, email or text; date and time stamp; still photos; recording during a power outage",
+        "Medical sites: 24-hour recordings kept at least 30 days and ready for the Board on request; an unaltered copy kept until any open case closes",
+        "Processors and dispensing facilities: security equipment tested at least every six months, in a locked room used for nothing else",
+        "Medical sites: a current list of people allowed in the surveillance area, and a well-lit outside perimeter",
+        "Processors and cultivation facilities: work left unfinished at the end of the day locked in its area, tank, vessel or bin",
+        "Medical sites: tell police and the Board at once about theft, diversion, loss or changed records, then send a signed statement within 24 hours",
+        "Medical sites: tell the Board by the next business day about a breach, an alarm call-out or an alarm failure expected to last more than eight hours, then in writing within 10 business days"
       ],
       "source_ids": [
         "va-3vac10-40"
       ]
     },
     {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution",
+        "delivery",
+        "testing"
+      ],
+      "citation": "Va. Code §§ 4.1-800(C), (E), 4.1-801(B), 4.1-802(F), 4.1-803(C), 4.1-804(B), 4.1-806(G), 4.1-810(B)(3); CCA application steps",
+      "must_include": [
+        "Adult use: a security plan ready to send after preliminary approval, before the final license",
+        "Adult use: growing, processing, storage, testing and sales areas that meet the Board's security standards, checked against the rules once they are published in January 2027",
+        "Adult-use greenhouses that count as indoor: a privacy fence at least eight feet tall and monitored entry and exit",
+        "Adult-use stores and microbusinesses: sales areas built and lit so officers can see into them"
+      ],
+      "source_ids": [
+        "va-code-8",
+        "va-cca-licensing"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "3VAC10-40-60 B; 3VAC10-40-140 A-D, J; 3VAC10-40-210 F-H; Va. Code § 4.1-1602(F), (H), (K), (L)",
+      "must_include": [
+        "Medical sites: ongoing controls that find diversion, theft or loss quickly",
+        "Processors: no more plants or product on hand than normal, efficient operation needs. Dispensing facilities: the same limit on product",
+        "Product returned to secure storage after each use, sale or at the end of the day",
+        "Processors: proof of a criminal background check for every employee",
+        "Processors and dispensing facilities: no employee or agent with a felony in the last five years",
+        "Processors and dispensing facilities: a drug screening policy, before hire and at random during employment",
+        "Pharmacist-in-charge and responsible party named as the people in charge of preventing diversion in their areas"
+      ],
+      "source_ids": [
+        "va-3vac10-40",
+        "va-code-16"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution",
+        "delivery",
+        "testing"
+      ],
+      "citation": "Va. Code §§ 4.1-1200, 4.1-1202, 4.1-1203",
+      "must_include": [
+        "Adult use: no unauthorized marijuana kept on the premises",
+        "Adult-use stores: buy only from licensed cultivation and processing facilities",
+        "Adult use: transfers only by your own employees, where your license allows it, or by a licensed transporter",
+        "Adult use: no worker or volunteer under 21"
+      ],
+      "source_ids": [
+        "va-code-12"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "3VAC10-40-60",
+      "must_include": [
+        "Medical sites: full count on opening day, written down even if nothing is on hand",
+        "Processors and cultivation facilities: a count every week",
+        "Dispensing facilities: a perpetual inventory reconciled at least monthly, with a written reason for any difference",
+        "Medical sites: a full yearly inventory no more than one year after the last",
+        "Each count records the date, a summary of findings, and the name, signature and title of the person who counted; the responsible party oversees growing and production counts and the pharmacist-in-charge oversees dispensing counts",
+        "Sales and disposal records with the date, names and addresses, product, quantity and disposal method",
+        "Inventory records kept on site for three years; receipts for any sample or record an agency takes also kept three years"
+      ],
+      "source_ids": [
+        "va-3vac10-40"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution",
+        "delivery",
+        "testing"
+      ],
+      "citation": "Va. Code § 4.1-703(A)-(C)",
+      "must_include": [
+        "Adult use: complete, separate records of all marijuana grown, bought, processed, sold, tested or shipped",
+        "Adult-use stores and microbusinesses: purchases, prices paid, names and addresses of sellers, and all invoices",
+        "Adult-use stores and microbusinesses: a daily sales account with quantity and total price",
+        "Adult-use labs: names and addresses of everyone who submits product for testing"
+      ],
+      "source_ids": [
+        "va-code-7"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "3VAC10-40-40; 3VAC10-30-130 A(3)",
+      "must_include": [
+        "Processors: the CCA tracking system (Metrc) in place before the permit is issued",
+        "A unique identifier given at seed purchase or plant propagation",
+        "Records of all cannabis through growing and processing until it is transferred, distributed or disposed of",
+        "Named users, same-day entries and a check against the weekly count (the rule sets no entry deadline, so set one in your policy)"
+      ],
+      "source_ids": [
+        "va-3vac10-40",
+        "va-3vac10-30",
+        "va-cca-metrc"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution",
+        "delivery",
+        "testing"
+      ],
+      "citation": "Va. Code §§ 4.1-611, 4.1-800(B), 4.1-801(C), 4.1-802(B)(6), 4.1-803(C), 4.1-804(C), 4.1-805(B), 4.1-806(E)",
+      "must_include": [
+        "Adult-use growers: track from seed or immature plant until product is moved, transferred or destroyed",
+        "Adult-use processors: track from delivery by the transporter through processing to transfer or destruction",
+        "Adult-use stores: track from receipt until sale, transfer, testing or destruction",
+        "Adult-use microbusinesses: follow the tracking duties of every activity they carry out",
+        "Transporters, delivery operators and labs: track from receipt until transfer, delivery to the customer, disposal or destruction"
+      ],
+      "source_ids": [
+        "va-code-6",
+        "va-code-8"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "3VAC10-50-110; 3VAC10-40-210 A(2), E(3); 3VAC10-40-60 G; 3VAC10-40-150 A-B",
+      "must_include": [
+        "Processors and dispensing facilities: promptly dispose of unwanted, excess, adulterated, misbranded or spoiled green waste, extracts and products",
+        "Green waste weighed, ground and mixed with at least 51% non-cannabis waste until it cannot be recognized",
+        "Incineration, inert composting or another approved method",
+        "Destruction under video, with a separate record each time: date, time, method, name and quantity of material, and signatures of those involved",
+        "Records kept three years",
+        "Outdated, damaged, misbranded or breached product held in a separate quarantine area until destroyed",
+        "Unauthorized destruction reported to police and the Board at once, with a signed statement within 24 hours"
+      ],
+      "source_ids": [
+        "va-3vac10-50",
+        "va-3vac10-40"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "3VAC10-50-60; 3VAC10-50-120",
+      "must_include": [
+        "Processors using flammable solvents: written operating procedures, good manufacturing practices and a training plan before first use, covering safe handling, machine operation, cleaning, incident reports and waste",
+        "A commercially made closed-loop recovery system with a serial number and a licensed engineer's signed and stamped certification",
+        "An independent industrial hygienist or engineer report on maximum storage, electrical equipment, gas monitoring, fire suppression and exhaust; recertify after a material change",
+        "Safety data sheets on site, protective equipment, an eye-wash station, and only trained operators",
+        "Only approved solvents: ethanol, ethyl acetate, ethyl ether, heptane, hexane, pentane, 2-propanol, butane and propane",
+        "Hazardous waste handled, stored and labeled as hazardous, or tested to show it is below the federal limits"
+      ],
+      "source_ids": [
+        "va-3vac10-50"
+      ]
+    },
+    {
       "policy": "recall",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "3VAC10-40-210 E(1); 3VAC10-40-50 C-F; 3VAC10-50-50 G",
+      "citation": "3VAC10-40-210 E(1), E(3); 3VAC10-40-50 C-F; 3VAC10-50-50 G",
       "must_include": [
-        "Written process for recalls of products distributed or received wholesale",
-        "Cover Authority-directed recalls and voluntary removal or replacement of defective products or packaging",
-        "Distribution records with batch, lot, testing and expiration dates, kept 3 years",
-        "Quarantine recalled or adulterated product until destroyed"
+        "Medical sites: a written process for recalls ordered by the CCA and voluntary recalls of products sent or received wholesale",
+        "Wholesale records that let you find every unit: date, names and addresses, quantity, batch and lot, and expiration date, kept three years",
+        "Recalled and adulterated product segregated and destroyed, with written documentation",
+        "Your own deadline for telling the CCA, other facilities and patients (the rule sets none)"
       ],
       "source_ids": [
         "va-3vac10-40",
@@ -508,35 +1759,19 @@
       "policy": "emergency",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "3VAC10-40-210 E; 3VAC10-40-20 H",
+      "citation": "3VAC10-40-210 E(2); 3VAC10-40-20 H; 3VAC10-40-30 K(4); 3VAC10-40-220 C-D",
       "must_include": [
-        "Emergency and crisis handling",
-        "Notifying patients when the dispensing area closes temporarily"
+        "Medical sites: written plans for strikes, fires, floods, natural disasters and other emergencies",
+        "Dispensing area closed during normal hours: tell patients when you will reopen",
+        "Any growing, production or dispensing area closed for more than two business days: tell the Board immediately",
+        "Emergency visitors: written notice to the Board as soon as practicable",
+        "Closing because of fire, disaster, death, seizure, eviction or bankruptcy: tell the Board and the public as soon as possible"
       ],
       "source_ids": [
-        "va-3vac10-40"
-      ]
-    },
-    {
-      "policy": "waste",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "3VAC10-50-110; 3VAC10-40-210 A, E(3); 3VAC10-40-60 G; 3VAC10-40-150",
-      "must_include": [
-        "Promptly dispose of excess, obsolete, adulterated, misbranded or deteriorated cannabis and green waste",
-        "Weigh and grind green waste and mix with at least 51% non-cannabis waste until unrecognizable",
-        "Incineration, inert composting or other destruction; composted green waste may be sold",
-        "Destroy under video surveillance, signed by those doing it",
-        "Separate record each time: date, time, method, product and quantity; keep 3 years",
-        "Quarantine and segregate product awaiting destruction",
-        "Report unauthorized destruction to police and the Authority right away, signed statement within 24 hours"
-      ],
-      "source_ids": [
-        "va-3vac10-50",
         "va-3vac10-40"
       ]
     },
@@ -544,28 +1779,64 @@
       "policy": "employee-training",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "3VAC10-40-100; 3VAC10-40-20 I",
+      "citation": "3VAC10-40-100; 3VAC10-40-20 F, I; 3VAC10-40-110; 3VAC10-30-90 I",
       "must_include": [
-        "Training before work and annually",
-        "Signed training records",
-        "Alcohol-, drug- and smoke-free workplace policy"
+        "Medical sites: training before the first shift on security and diversion, emergencies, professional conduct, patient confidentiality, and developments in medical cannabis",
+        "Refresher training at least once a year",
+        "Training record with the trainee's name, dates, topics and supervisor, signed by the trainee and the pharmacist-in-charge or responsible party; reviewed and signed by a new one after a change",
+        "A written alcohol-free, drug-free and smoke-free workplace policy",
+        "Workers 18 or older, with name tags that show their position",
+        "No more than six pharmacy technicians per pharmacist on duty; technicians do not counsel patients"
       ],
       "source_ids": [
-        "va-3vac10-40"
+        "va-3vac10-40",
+        "va-3vac10-30"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution",
+        "delivery",
+        "testing"
+      ],
+      "citation": "Va. Code §§ 4.1-1200(A)(7), 4.1-1201, 4.1-802(E), 4.1-803(C)",
+      "must_include": [
+        "Adult use: proof that every worker and volunteer is 21 or older",
+        "Adult use: no use of marijuana on the premises, except quality sampling the rules allow, and none on duty in a sales job",
+        "Adult use: no giving away product",
+        "Adult-use stores and microbusinesses: Board-approved training on discussing marijuana risks with customers"
+      ],
+      "source_ids": [
+        "va-code-12",
+        "va-code-8"
       ]
     },
     {
       "policy": "visitor-access",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "3VAC10-40-30 K",
+      "citation": "3VAC10-40-30 G-M; 3VAC10-40-20 C",
       "must_include": [
-        "Visitor badges and constant escort",
-        "Visitor log with date, time and purpose"
+        "Medical sites: only employees, patients, parents, guardians, registered agents and companions on site, unless the Board approves others in writing",
+        "Approved visitors escorted and watched at all times, with a visible badge returned on the way out",
+        "Visitor log with date, time in and out, and purpose",
+        "Processors: security, cleaning and other contractors may enter without Board approval and should be handled as visitors",
+        "Lab staff may enter processors and cultivation facilities to take samples",
+        "Board agents, police and other officials on duty may enter any area"
       ],
       "source_ids": [
         "va-3vac10-40"
@@ -575,17 +1846,46 @@
       "policy": "transport",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "3VAC10-40-255, -265, -285",
+      "citation": "3VAC10-40-235; 3VAC10-40-245; 3VAC10-40-255; 3VAC10-40-265; 3VAC10-40-285",
       "must_include": [
-        "Manifest sent 24 hours ahead",
-        "Daily system test before first departure",
-        "Report stops over 2 hours and incidents within 24 hours",
-        "GPS records kept 90 days"
+        "Medical sites: CCA written approval before any transport, with a list of drivers, licenses, vehicles, storage and equipment; notice when a driver or vehicle is added or removed",
+        "Unmarked, registered and insured vehicles with climate control, a hidden locked compartment, GPS that stays on, two-way communication and an audible alarm",
+        "Manifest on the CCA form, sent securely to the receiving site at least 24 hours before transport, with a copy in the vehicle",
+        "Security, communication and GPS test before the first trip each day, with a signed record; no trip if anything fails",
+        "Confidential route schedule made within 24 hours of the trip and given to the driver just before leaving; contact at each arrival and departure; no unscheduled stops",
+        "Driver stays with the vehicle, or locks it only for a delivery, a meal on a trip over three hours, required rest, fuel or an emergency",
+        "GPS records kept at least 90 days",
+        "No storage in the vehicle after hours or for more than 24 hours, unless it is in an enclosed, secure part of the facility",
+        "Report a crash, theft, diversion, loss or adulteration to the CCA and local police within 24 hours of finding out",
+        "Processors: report any traffic stop, breakdown, collision or unscheduled stop over two hours to the CCA within 24 hours"
       ],
       "source_ids": [
         "va-3vac10-40"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution"
+      ],
+      "citation": "Va. Code §§ 4.1-804, 4.1-1203",
+      "must_include": [
+        "Adult use: moves between licensed sites made only by an employee of a licensee authorized to transfer, or by a licensed transporter",
+        "Transporters: product tracked from receipt until it is transferred or disposed of",
+        "Transporters: storage areas that meet the Board's sanitary and security standards"
+      ],
+      "source_ids": [
+        "va-code-8",
+        "va-code-12"
       ]
     },
     {
@@ -594,14 +1894,40 @@
       "applies_to": [
         "retail"
       ],
-      "citation": "3VAC10-40-235, -275",
+      "citation": "3VAC10-40-235; 3VAC10-40-255 B; 3VAC10-40-275; Va. Code § 4.1-1603(A), (E)",
       "must_include": [
-        "Written CCA approval before delivery",
-        "Residences in Virginia only, 6 a.m. to midnight",
-        "Photo ID and registration check"
+        "Medical: CCA written approval before you offer, advertise or start delivery",
+        "Collect the patient's name, birth date, address, email and phone, and the same basics for a parent, guardian or agent",
+        "Delivery manifest on the CCA form, with the recipient's name and day and month of birth",
+        "In-person handoff only, at a residence (temporary ones count) or business in Virginia, from 6 a.m. to midnight",
+        "Never to military bases, child day centers, schools, correctional facilities, the State Capitol, port terminals or public gathering places",
+        "Check government photo ID, match the person to the order and confirm the registration number",
+        "If anything is in doubt, call the facility at once and return the product after the last scheduled stop"
       ],
       "source_ids": [
-        "va-3vac10-40"
+        "va-3vac10-40",
+        "va-code-16"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery",
+        "microbusiness"
+      ],
+      "citation": "Va. Code §§ 4.1-802(B)(2), 4.1-805, 4.1-1104",
+      "must_include": [
+        "Adult use, from July 1, 2027: in-person delivery only, to an adult 21 or older with acceptable ID",
+        "Only to a residence or business; never to military bases, child day centers, schools, correctional facilities, the State Capitol, hospitals or public gathering places",
+        "Delivery operators: pick up only from stores and microbusinesses, and track every order until handoff or return",
+        "No orders from third-party internet platforms"
+      ],
+      "source_ids": [
+        "va-code-8",
+        "va-code-11",
+        "va-cca-licensing"
       ]
     },
     {
@@ -611,87 +1937,282 @@
         "cultivation",
         "manufacturing"
       ],
-      "citation": "3VAC10-40-210 C, F-G",
+      "citation": "3VAC10-60-20; 3VAC10-60-30; Va. Code §§ 4.1-1404, 4.1-1602(D)",
       "must_include": [
-        "Cultivation and production best practices",
-        "Restricted movement between compartments and color-coded ID cards",
-        "Chain of custody; locking unfinished production",
-        "First-in, first-out stock rotation"
+        "Medical: an independent Virginia lab with ISO/IEC 17025 accreditation or a pending application, and a controlled substances registration",
+        "Oil: microbes, mycotoxins, heavy metals, residual solvents, pesticides, active ingredients and terpenes; sample of at least 0.5% of units",
+        "Flower: microbes, mycotoxins, heavy metals, pesticides, water activity, moisture, active ingredients and terpenes; sample taken from many points in the batch",
+        "Whole batch held apart in a secure, cool, dry place until the certificate of analysis arrives",
+        "Failures for microbes, mycotoxins, heavy metals, solvents, water activity or moisture may be remediated, then fully retested",
+        "Pesticide failures may not be remediated or made into oil",
+        "Failed product quarantined and documented at once, and destroyed unless remediation brings it into compliance; Board notified within seven days of the finished test",
+        "Lab results given on request to patients, parents, guardians, agents, practitioners and the Board"
       ],
       "source_ids": [
-        "va-3vac10-40"
+        "va-3vac10-60",
+        "va-code-14",
+        "va-code-16"
       ]
     },
     {
-      "policy": "patient-privacy",
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "Va. Code § 4.1-1404",
+      "must_include": [
+        "Adult use: no sale until a licensed lab has tested the product in its final form for solvents (not required for flower), heavy metals, microbes, mycotoxins, pesticides and active ingredients",
+        "Adult use: records of the product, the lab and the results",
+        "Adult use: failed product destroyed unless remediation brings it into compliance",
+        "Adult use: samples handed over when a state-approved lab asks for random testing"
+      ],
+      "source_ids": [
+        "va-code-14"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "3VAC10-60-20; Va. Code §§ 4.1-806, 4.1-1404(D)",
+      "must_include": [
+        "Medical labs: no owner with a financial interest in another cannabis business",
+        "Medical labs: a supervisor with a master's degree and two years of lab work, or a bachelor's degree and four years, in chemical or biological sciences",
+        "Medical labs: controlled substances registration, ISO/IEC 17025 accreditation within two years of applying, and proof for each method sent to the Board within five business days",
+        "Medical labs: Board told within 24 hours if accreditation is lost, and all cannabis work stopped",
+        "Medical labs: a transport protocol; mixed or uneven samples rejected; samples returned or destroyed after testing",
+        "Medical labs: an electronic copy of every failing result filed with the Board when it goes to the processor",
+        "Failed product quarantined and documented, and the Board notified within seven days of finishing the test",
+        "Adult-use labs: ISO/IEC 17025 accreditation kept current, product tracked from receipt to destruction, and no interest in other marijuana licenses"
+      ],
+      "source_ids": [
+        "va-3vac10-60",
+        "va-code-8",
+        "va-code-14"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "3VAC10-40-210 A-C; 3VAC10-70-20 B(2)",
+      "must_include": [
+        "Medical sites: good lighting, ventilation, sanitation, space and equipment",
+        "Premises clean, orderly and free from pests",
+        "Areas separated by function, with limits on movement between them",
+        "Processors and cultivation facilities: different colored employee ID cards for each area, and a written chain of custody",
+        "Processors: processing, packaging and labeling under the FDA dietary supplement rules, 21 CFR Part 111"
+      ],
+      "source_ids": [
+        "va-3vac10-40",
+        "va-3vac10-70"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution",
+        "testing"
+      ],
+      "citation": "Va. Code §§ 4.1-800(E), 4.1-801(B), 4.1-802(F), 4.1-803(C), 4.1-804(B), 4.1-806(G), 4.1-1406(A)",
+      "must_include": [
+        "Adult use: growing, processing, storage, testing and sales areas that meet the Board's sanitary standards",
+        "Adult-use edible makers: a state food inspection and compliance with the food law in chapter 51 of Title 3.2"
+      ],
+      "source_ids": [
+        "va-code-8",
+        "va-code-14"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "3VAC10-50-50 A, D; 3VAC10-40-210 A(4); 3VAC10-60-30 B, D",
+      "must_include": [
+        "Medical growers: no pesticide chemicals unless the Board authorizes them for a catastrophic infestation",
+        "Premises kept free from pests",
+        "A plan for asking the Board before any treatment, because plants grown against the rules are adulterated and a pesticide failure cannot be fixed"
+      ],
+      "source_ids": [
+        "va-3vac10-50",
+        "va-3vac10-40",
+        "va-3vac10-60"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "3VAC10-70-20; 3VAC10-70-30; 3VAC10-70-55; 3VAC10-50-70; Va. Code §§ 4.1-1602(O), 4.1-1603.1, 4.1-1603.2",
+      "must_include": [
+        "Medical: universal symbol on every container and layer; on vape cartridges at least 1/4 inch by 1/4 inch",
+        "Child-resistant under 16 CFR 1700 with the certificate on file, tamper-resistant and fully opaque",
+        "No packaging that looks like candy, snacks, baked goods or drinks, or appeals to anyone under 21",
+        "Batch label: processor name and address, registered product name, purpose and directions, approved warnings, serial number, testing and packaging dates, expiration date, quantity, THC, THC-A, CBD, CBDA, terpenes and pass or fail results",
+        "Total THC and CBD in milligrams per package and serving for edibles and topicals, and as a percentage for inhaled products; labels also posted on the processor's website",
+        "Expiration no later than 12 months after product registration approval, unless stability testing supports more",
+        "Bulk wholesale: tamper-evident container, both processors' names and addresses, weight, type, serial number, packaging and harvest dates, and \"Not Packaged for Final Sale\"",
+        "Every product registered with the Board before it is dispensed",
+        "A plan to move to the uniform packaging in the new rules by May 1, 2027"
+      ],
+      "source_ids": [
+        "va-3vac10-70",
+        "va-3vac10-50",
+        "va-code-16",
+        "va-outlaw"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
       "required": "required",
       "applies_to": [
         "retail"
       ],
-      "citation": "3VAC10-40-100 A",
+      "citation": "3VAC10-70-45; 3VAC10-40-20 A; 3VAC10-70-55",
       "must_include": [
-        "Confidentiality training"
+        "Medical dispensing label: dispensing serial number, product name, strength and production serial number, date, quantity, patient, practitioner, directions, pharmacist, facility name, address and phone, cautions, expiration date and storage advice",
+        "THC, THC-A, CBD, CBDA, terpenes, pass rating and expiration may be left off when they show clearly on the batch label",
+        "Only a pharmacist, or a technician the pharmacist directly supervises, may change or remove a label",
+        "Child-resistant, secure, light-resistant container unless the patient asks for another in writing"
       ],
       "source_ids": [
+        "va-3vac10-70",
         "va-3vac10-40"
       ]
     },
     {
-      "policy": "track-trace",
+      "policy": "packaging-labeling",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
       ],
-      "citation": "3VAC10-40-40",
+      "citation": "Va. Code §§ 4.1-1405, 4.1-1406, 4.1-1407",
       "must_include": [
-        "Use the electronic tracking system the CCA prescribes",
-        "Unique identifier assigned at seed acquisition or plant propagation",
-        "Track all cannabis through cultivation and processing until transfer",
-        "Record dispensing to patients, parents, guardians or registered agents, or disposal under 3VAC10-50-110"
+        "Adult use: child-resistant, tamper-evident, resealable and opaque packages",
+        "Adult use: product type, grower and processor, net weight, ingredients, allergens, servings, THC and CBD, directions, expiration date, bold warning, universal symbol and QR code, in English at 1/16 inch or larger",
+        "Adult-use edibles: even mixing, a stamped or embossed symbol, and no more than 5 mg THC per serving and 100 mg per package under the approved rules",
+        "Adult use: no shapes or pictures of people, animals, vehicles or fruit, and nothing that appeals to anyone under 21",
+        "Adult-use growers, processors and microbusinesses: every product registered with the Board; changes beyond 15% potency or small label edits need a request"
       ],
       "source_ids": [
-        "va-3vac10-40",
-        "va-cca-annual-2025"
+        "va-code-14",
+        "va-outlaw"
       ]
     },
     {
       "policy": "advertising",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "3VAC10-40-160 to 3VAC10-40-190",
+      "citation": "3VAC10-40-160 to 3VAC10-40-190; Va. Code § 4.1-1603.3",
       "must_include": [
-        "No false or misleading claims, excessive-use promotion or appeal to people under 21",
-        "Ads only where at least 85% of the audience is reasonably expected to be 18 or older",
-        "TV and radio limited by school hours as worded in 3VAC10-40-170 A(ii)",
-        "No billboards, sporting events, transit ads, or outdoor ads within 500 feet of schools, daycares, playgrounds or treatment facilities",
-        "No product images visible from public places; on-site signs may not show cannabis",
-        "No coupons, giveaways, free or donated cannabis, or merchandise beyond name and contact info",
-        "Ads name the facility and say products are for patients only; claims need clinical support with risks",
-        "Age screen (18+) on websites and social media; no pop-up ads"
+        "Medical: name the facility and say products are for patients only",
+        "No false or misleading claims, no push to overuse, nothing that shows or appeals to people under 21, no state seals",
+        "Proof on file that at least 85% of the audience is expected to be 18 or older; TV and radio only during regular school hours",
+        "No billboards, sporting events, transit ads, pop-up ads or outdoor ads within 500 feet of schools, daycares, playgrounds or treatment centers",
+        "No coupons, giveaways or gifts; merchandise shows only the facility name and contact information",
+        "No product images that can be seen from public places, and no cannabis images on signs",
+        "Benefit and safety claims backed by clinical evidence, with side effects or risks",
+        "An 18+ age screen on websites and social media",
+        "No delivery ads before the CCA approves delivery in writing"
       ],
       "source_ids": [
         "va-3vac10-40",
-        "va-3vac10-40-170"
+        "va-code-16"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution",
+        "delivery",
+        "testing"
+      ],
+      "citation": "Va. Code §§ 4.1-1401, 4.1-1402",
+      "must_include": [
+        "Adult use: name the business and print \"For use by adults 21 years of age and older.\"",
+        "Adult use: broadcast ads only where the audience is mostly 21 or older (71.6% in the statute); no pop-up ads",
+        "Adult use: age confirmation before direct messages",
+        "Adult use: no billboards or sporting events, no mention of intoxicating effects, no one consuming, no one under 21, no cartoons",
+        "Adult use: outdoor signs at least 500 feet from places of worship, schools, colleges, playgrounds, treatment centers and homes on the same side of the road",
+        "Adult use: store signs with no marijuana images"
+      ],
+      "source_ids": [
+        "va-code-14"
       ]
     },
     {
       "policy": "vendor-gifts",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "3VAC10-40-30 A(4), A(6), B(3), C(3); 3VAC10-40-170 B(2), G",
+      "citation": "3VAC10-40-30 A(4)-(6), B(3), C(3); 3VAC10-40-170 B(2), G; 3VAC10-50-100; Va. Code § 4.1-1601(A), (D)",
       "must_include": [
-        "Processors may not give anything of value, directly or indirectly, to a practitioner",
-        "No cannabis product samples from processors, dispensing facilities or cultivation facilities",
-        "No coupons, free cannabis giveaways or promotional gifts in advertising",
-        "Branded merchandise limited to items showing only the facility name and contact information"
+        "Processors: nothing of value to a practitioner, directly or indirectly, and no endorsing a practitioner; product information and educational material are fine",
+        "No product samples; inert demonstration samples with no active cannabinoids may be shown in person only, and never sold or given out",
+        "No coupons, free cannabis or promotional gifts",
+        "Merchandise limited to the facility name and contact information"
       ],
       "source_ids": [
         "va-3vac10-40",
-        "va-3vac10-40-170"
+        "va-3vac10-50",
+        "va-code-16"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution",
+        "delivery",
+        "testing"
+      ],
+      "citation": "Va. Code §§ 4.1-1201(B)-(C), 4.1-802(B)(5), 4.1-1204",
+      "must_include": [
+        "Adult use: no owner, agent or employee gives away marijuana or products; the civil penalty is up to $500 and a second violation costs the license or the job",
+        "Adult use: no gifts, loans or sales of advertising materials that the law or rules prohibit"
+      ],
+      "source_ids": [
+        "va-code-12",
+        "va-code-8"
       ]
     },
     {
@@ -700,51 +2221,564 @@
       "applies_to": [
         "retail"
       ],
-      "citation": "3VAC10-50-80; 3VAC10-40-20 B-D; 3VAC10-40-275",
+      "citation": "3VAC10-50-80; 3VAC10-40-20 B-D; Va. Code §§ 4.1-1601(E), 4.1-1603(A)",
       "must_include": [
-        "Only a pharmacist dispenses (a supervised technician may assist) to the patient, parent, guardian or registered agent on the certification",
-        "First dispensing: view current photo ID and verify the written certification and last dispensing in the Prescription Monitoring Program",
-        "Later dispensings: confirm the certification has not expired and view photo ID and current registration",
-        "Offer a pharmacist consultation on safe use, storage and disposal",
-        "No more than a 90-day supply in any 90 days from one facility; botanical cannabis no more than 4 ounces per 30 days",
-        "Keep certification copies 2 years and dispensing records 3 years; document accuracy check and patient self-assessment",
-        "Pharmacist may refuse when the product may harm the patient or public",
-        "Delivery: check government photo ID and registration number; return product if in doubt"
+        "Medical: only a pharmacist dispenses, with help from a supervised technician, to the patient, parent, guardian or registered agent on the certification",
+        "First visit: photo ID, certification and last dispensing date checked in the Prescription Monitoring Program, and a pharmacist consultation offered",
+        "Later visits: certification not expired, photo ID, and current registration where the person holds one; agents must be registered",
+        "No more than a 90-day supply in 90 days and four ounces of flower in 30 days, counting what other facilities dispensed",
+        "Pharmacist checks and documents product accuracy and the patient's own report of effects",
+        "Certification copy kept two years and sent to the CCA; new certifications sent every month; dispensing records kept three years",
+        "Pharmacist may refuse a sale that could harm the patient or the public"
       ],
       "source_ids": [
         "va-3vac10-50",
+        "va-3vac10-40",
+        "va-code-16"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery",
+        "microbusiness"
+      ],
+      "citation": "Va. Code §§ 4.1-802(B)-(D), 4.1-803(C), 4.1-1104, 4.1-1207",
+      "must_include": [
+        "Adult use, from July 1, 2027: no sale to anyone under 21; ask for acceptable ID, and do not accept a student ID",
+        "No sale to anyone who is visibly intoxicated or buying for someone under 21",
+        "Per sale limit: 2 ounces of marijuana, 8 grams of concentrate or 800 mg of THC in edibles",
+        "No vending machines, drive-through sales or third-party internet platforms",
+        "Stores: human trafficking hotline notice and Board-approved risk information on display, and the Board decal inside and outside"
+      ],
+      "source_ids": [
+        "va-code-8",
+        "va-code-11",
+        "va-code-12",
+        "va-cca-licensing"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "manufacturing"
+      ],
+      "citation": "3VAC10-40-20 D; 3VAC10-40-100 A; 3VAC10-40-200 A; 3VAC10-40-265 F, I; Va. Code § 4.1-1601(H)",
+      "must_include": [
+        "Medical: confidentiality training for every employee before work",
+        "Only staff with signed confidentiality agreements verify a visitor's registration",
+        "Record systems that protect patient information, block unauthorized changes and can rebuild lost data",
+        "Confidential delivery schedules, and GPS vendors that follow patient privacy law",
+        "Lost or altered patient records reported to police and the Board at once, with a signed statement within 24 hours"
+      ],
+      "source_ids": [
+        "va-3vac10-40",
+        "va-code-16"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "manufacturing"
+      ],
+      "citation": "3VAC10-50-90",
+      "must_include": [
+        "Processors and dispensing facilities: a written quality assurance program that finds, records and prevents dispensing errors, given to every employee",
+        "Errors reported right away to the pharmacist on duty",
+        "The certifying practitioner and the patient told about the error, how to fix it and how to reduce harm",
+        "A pharmacist review started within two business days of discovery",
+        "Review record with date, names and titles, facts, contacts made, findings and changes, kept three years by date"
+      ],
+      "source_ids": [
+        "va-3vac10-50"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "3VAC10-40-50 C-D, G; 3VAC10-40-60 I-K; 3VAC10-40-200; 3VAC10-40-265 I; 3VAC10-50-50 F; 3VAC10-50-80; 3VAC10-50-90 E; 3VAC10-50-110 E",
+      "must_include": [
+        "Medical, three years: inventory, lab results, dispensing, wholesale, hemp extract purchases, destruction, error reviews and agency receipts",
+        "Medical, two years: copies of patient certifications",
+        "Medical, 90 days: GPS records. 30 days: video, longer if a case is open",
+        "Electronic records that cannot be erased or changed without a trace and can be rebuilt after a failure",
+        "Records on the premises and ready for the Board"
+      ],
+      "source_ids": [
+        "va-3vac10-40",
+        "va-3vac10-50"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "distribution",
+        "delivery",
+        "testing"
+      ],
+      "citation": "Va. Code §§ 4.1-703, 4.1-1205",
+      "must_include": [
+        "Adult use: complete, separate records for every activity, kept for the time the new Board rules set",
+        "Adult use: electronic records may be stored off site if they can be opened at the licensed premises",
+        "Adult-use stores and microbusinesses: records ready from 9 a.m. to 5 p.m. or during public hours, and within 24 hours at other times",
+        "Adult use: refusing an inspection or failing to keep records is a crime and can end the license"
+      ],
+      "source_ids": [
+        "va-code-7",
+        "va-code-12"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "3VAC10-30-180; 3VAC10-40-120 E-G; 3VAC10-40-130 D-F; 3VAC10-40-220",
+      "must_include": [
+        "Medical: notice at least 14 days before an ownership change, with fingerprints and a criminal check for a new owner of 5% or more",
+        "Notice at least 30 days before closing, letters to patients, a posted sign and a plan for product and records",
+        "Immediate notice when the responsible party leaves; the pharmacist-in-charge returns the permit at once; a replacement named within 14 days",
+        "Notice of planned absences over 30 days, and of unplanned absences over 15 days with no return date",
+        "Application and fee before a name change, new location, structural change or security system change; no product moved until a Board agent approves",
+        "Dispensing records for the last two years handed to the new owner on the transfer date"
+      ],
+      "source_ids": [
+        "va-3vac10-30",
         "va-3vac10-40"
       ]
     },
     {
-      "policy": "packaging-labeling",
+      "policy": "ownership-reporting",
       "required": "required",
       "applies_to": [
+        "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "microbusiness",
+        "distribution",
+        "delivery",
+        "testing"
       ],
-      "citation": "3VAC10-70-20, -30, -45, -55; 3VAC10-40-20 A",
+      "citation": "Va. Code §§ 4.1-702, 4.1-1000(L), 4.1-1001",
       "must_include": [
-        "Universal symbol on every container and packaging layer; vape cartridges at least 1/4 inch square",
-        "Child-resistant (16 CFR 1700), tamper-resistant and fully opaque packaging; keep a compliance certificate",
-        "No packaging that resembles candy, snacks or drinks or appeals to anyone under 21",
-        "Batch label: processor, registered product name, use instructions, approved child and safety warnings, serial number, testing, packaging and expiration dates, cannabinoid and terpene profile, pass rating",
-        "Pharmacist dispensing label: serial numbers, product and strength, date, quantity, patient, practitioner, directions, pharmacist, cautions, expiration, storage",
-        "Wholesale bulk: tamper-evident, both processors' names, weight, serial number, 'Not Packaged for Final Sale'",
-        "No 'organic' claim unless it meets 7 CFR Part 205"
+        "Adult use: written Board approval before any sale, transfer or change of ownership or control",
+        "Adult use: separate license for each place of business, posted where the public can see it",
+        "Impact licensees: no sale of a controlling interest of more than 49% for five years",
+        "Adult use: current records, with changes reported to the Board",
+        "Adult use: labor peace agreement kept in force, and a new signed statement within 10 days of each renewal filing"
       ],
       "source_ids": [
-        "va-3vac10-70",
-        "va-3vac10-40"
+        "va-code-7",
+        "va-code-10"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Va. Code §§ 6.2-108(I), 4.1-703(B), 4.1-1005, 4.1-1206",
+      "must_include": [
+        "A bank file with your license, owners, policies and inspection results, because state protection for the bank depends on its own checks",
+        "Adult-use stores and microbusinesses: a daily account of quantity sold and total price",
+        "Adult use: excise tax held in trust and paid with a return by the 10th of each month"
+      ],
+      "source_ids": [
+        "va-code-6-2-108",
+        "va-code-7",
+        "va-code-10",
+        "va-code-12"
       ]
     }
   ],
+  "operating_rules": {
+    "retention": {
+      "value": "3 years for medical inventory, lab, dispensing, wholesale, destruction and error review records. Shorter periods: 2 years for copies of patient certifications, 90 days for GPS records. The adult-use statute leaves the period to the new Board rules",
+      "short": "3 years",
+      "citation": "3VAC10-40-50 C-D; 3VAC10-40-60 J; 3VAC10-40-200 B; 3VAC10-40-265 I; 3VAC10-50-80; 3VAC10-50-90 E; 3VAC10-50-110 E; Va. Code § 4.1-703",
+      "source_ids": [
+        "va-3vac10-40",
+        "va-3vac10-50",
+        "va-code-7"
+      ]
+    },
+    "camera_days": {
+      "value": "30 days at medical sites. Keep an unaltered copy until any open investigation or case closes",
+      "short": "30 days",
+      "citation": "3VAC10-40-140 G(4)",
+      "source_ids": [
+        "va-3vac10-40"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "security",
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "Medical: tell police and the Board immediately about diversion, theft, loss, an inventory discrepancy, unauthorized destruction, or lost or altered records. Send the Board a signed statement with an accurate inventory within 24 hours of discovery.",
+        "citation": "3VAC10-40-150 A-B",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency"
+        ],
+        "text": "Medical: tell the Board by the next business day about an alarm or event that needed a public safety response, a security breach, or an alarm failure expected to last more than eight hours. Send written notice with corrective measures within 10 business days.",
+        "citation": "3VAC10-40-150 C-D",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Medical: cameras send a failure alert within five minutes. Keep 24-hour recordings at least 30 days, longer if a case is open.",
+        "citation": "3VAC10-40-140 G(2)(a), G(4)",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Medical processors and dispensing facilities: test security equipment at least every six months.",
+        "citation": "3VAC10-40-140 H",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Medical: processors and cultivation facilities count every week. Dispensing facilities reconcile at least monthly. Every site does a full count on opening and again within one year of the last yearly count.",
+        "citation": "3VAC10-40-60 A, D-F, H",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "diversion-prevention"
+        ],
+        "text": "Medical: no employee or agent with a felony conviction in the last five years.",
+        "citation": "Va. Code § 4.1-1602(K)",
+        "source_ids": [
+          "va-code-16"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "diversion-prevention"
+        ],
+        "text": "Medical processors and dispensing facilities: tell the Board immediately when an employee is convicted of a felony.",
+        "citation": "3VAC10-40-150 E",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Medical: tell the Board immediately if you know or reasonably suspect that a practitioner broke the certification or conflict-of-interest rules.",
+        "citation": "3VAC10-40-150 F; 3VAC10-30-30; 3VAC10-30-40",
+        "source_ids": [
+          "va-3vac10-40",
+          "va-3vac10-30"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "patient-privacy",
+          "security",
+          "emergency"
+        ],
+        "text": "Medical: finish training before the first day of work and repeat it at least once a year.",
+        "citation": "3VAC10-40-100 A-B",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Medical: workers are 18 or older. Adult use: workers and volunteers are 21 or older.",
+        "citation": "3VAC10-30-90 I; Va. Code § 4.1-1200(A)(7)",
+        "source_ids": [
+          "va-3vac10-30",
+          "va-code-12"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "employee-training"
+        ],
+        "text": "Medical: name a new pharmacist-in-charge or responsible party within 14 days after one leaves. Ask for an extension before the deadline. The CCA may add up to 14 days.",
+        "citation": "3VAC10-40-120 G; 3VAC10-40-130 F",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Medical: a pharmacist-in-charge or responsible party who is away more than 30 days in a row loses the role. Tell the Board immediately about an unplanned absence over 15 days with no known return within the next 15.",
+        "citation": "3VAC10-40-120 F; 3VAC10-40-130 E",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Medical: tell the Board at least 14 days before an ownership change and at least 30 days before closing.",
+        "citation": "3VAC10-40-220 A, E",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "emergency"
+        ],
+        "text": "Medical processors and dispensing facilities: tell the Board immediately if a growing, production or dispensing area will be closed more than two business days.",
+        "citation": "3VAC10-40-20 H",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Medical processors and dispensing facilities: stay open for sales at least 35 hours a week unless the Board allows less.",
+        "citation": "3VAC10-40-20 G",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Medical: send the manifest to the receiving site at least 24 hours before transport. Test vehicle security, communications and GPS before the first trip of each day.",
+        "citation": "3VAC10-40-255 A(2); 3VAC10-40-265 C",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery"
+        ],
+        "text": "Medical: report a vehicle accident, theft, diversion, loss or adulteration to the CCA and local police within 24 hours of discovery. Processors also report any traffic stop, breakdown, collision or unscheduled stop over two hours to the CCA within 24 hours.",
+        "citation": "3VAC10-40-265 L; 3VAC10-40-285 A",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery"
+        ],
+        "text": "Medical: product may not stay in a vehicle after facility hours or for more than 24 hours, unless the vehicle is in an enclosed, secure part of the facility. Keep GPS records at least 90 days.",
+        "citation": "3VAC10-40-265 I, K",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Medical: deliver only between 6 a.m. and midnight, after written CCA approval.",
+        "citation": "3VAC10-40-235 C; 3VAC10-40-275 E",
+        "source_ids": [
+          "va-3vac10-40"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Medical: no more than a 90-day supply in any 90 days and four ounces of flower in any 30 days. Certifications expire after one year or sooner.",
+        "citation": "Va. Code §§ 4.1-1601(B), 4.1-1603(A)",
+        "source_ids": [
+          "va-code-16"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "record-retention"
+        ],
+        "text": "Medical: send new certifications to the CCA every month and keep copies two years.",
+        "citation": "Va. Code §§ 4.1-1601(E), 4.1-1603(A); 3VAC10-50-80 A(2)",
+        "source_ids": [
+          "va-code-16",
+          "va-3vac10-50"
+        ]
+      },
+      {
+        "policies": [
+          "complaints"
+        ],
+        "text": "Medical: start a pharmacist review of a dispensing error no later than two business days after it is found. Keep reviews three years.",
+        "citation": "3VAC10-50-90 D(3), E",
+        "source_ids": [
+          "va-3vac10-50"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "The Board is notified of a failed test within seven days after the test is finished. The product is quarantined at once and destroyed unless it can be brought into compliance.",
+        "citation": "Va. Code §§ 4.1-1404(D), 4.1-1602(D)",
+        "source_ids": [
+          "va-code-14",
+          "va-code-16"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Medical labs: tell the Board within 24 hours of losing accreditation and stop work. Send proof of accreditation for each method within five business days. Reach accreditation within two years of applying.",
+        "citation": "3VAC10-60-20 A(4)",
+        "source_ids": [
+          "va-3vac10-60"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "packaging-labeling"
+        ],
+        "text": "Medical: a product expires no later than 12 months after its registration is approved, unless stability testing of opened and unopened product supports longer.",
+        "citation": "3VAC10-60-20 I; 3VAC10-70-20 B(3)(h)",
+        "source_ids": [
+          "va-3vac10-60",
+          "va-3vac10-70"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Medical processors: move to the uniform packaging in the new rules by May 1, 2027.",
+        "citation": "Rules approved December 16, 2026",
+        "source_ids": [
+          "va-outlaw"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Medical: mix ground green waste with at least 51% non-cannabis waste, destroy it on video and keep the signed record three years.",
+        "citation": "3VAC10-50-110",
+        "source_ids": [
+          "va-3vac10-50"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Medical processors: get dual-use verification before June 1, 2027. After that date the medical permit is not valid without it.",
+        "citation": "Va. Code § 4.1-1602(A)",
+        "source_ids": [
+          "va-code-16"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Adult-use applicants: answer a deficiency notice within 10 calendar days. Finish the site file within 18 months of preliminary approval.",
+        "citation": "Va. Code § 4.1-1000(C)-(D), (F)",
+        "source_ids": [
+          "va-code-10"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Adult use: be operating within 180 days of the license under the approved rules, or show good cause. State law requires action against a license not in use after 12 months.",
+        "citation": "Va. Code § 4.1-902(3); rules approved December 16, 2026",
+        "source_ids": [
+          "va-code-9",
+          "va-cbt"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml",
+          "record-retention"
+        ],
+        "text": "Adult use: file the excise tax return and pay by the 10th of each month. File a final return within 15 days of closing or selling.",
+        "citation": "Va. Code § 4.1-1005(B), (E)",
+        "source_ids": [
+          "va-code-10"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Adult-use stores and microbusinesses: give records to a Board agent within 24 hours when asked outside normal hours.",
+        "citation": "Va. Code § 4.1-703(D)",
+        "source_ids": [
+          "va-code-7"
+        ]
+      }
+    ]
+  },
   "pain_points": [
     {
       "id": "medical-fees",
       "title": "Six-figure medical permit fees",
-      "who": "Anyone seeking a medical license",
-      "problem": "A pharmaceutical processor pays $18,000 to apply, $165,000 for its first permit and $132,000 a year after; a dispensing or cultivation facility pays $5,000, then $80,000 and $64,000 a year.",
+      "who": "Medical processors and dispensaries",
+      "problem": "A processor pays $18,000 to apply, $165,000 for its first permit and $132,000 a year after. A dispensing or cultivation site pays $5,000, then $80,000 and $64,000 a year.",
       "elsewhere": "Maryland charges $50,000 for a 5-year standard grower license and $25,000 for a 5-year standard dispensary license. DC charges a medical retailer $16,000 a year.",
       "reform_ideas": [
         {
@@ -758,107 +2792,192 @@
       "source_ids": [
         "va-3vac10-20",
         "x-md-fees",
-        "x-dc-fees"
+        "x-dc-abca-fees"
       ]
     },
     {
       "id": "pharmacist-rule",
       "title": "Pharmacist must be on site to sell",
       "who": "Medical dispensaries",
-      "problem": "The dispensing area may not open without a pharmacist on site, the pharmacist-in-charge must work at least 35 hours a week, and facilities must be open at least 35 hours a week.",
-      "elsewhere": null,
-      "reform_ideas": [],
+      "problem": "The dispensing area may not open without a pharmacist on site. Dispensaries must be open at least 35 hours a week, and one pharmacist may oversee only six technicians.",
+      "elsewhere": "Connecticut lets trained staff hand over medical orders while a pharmacist is available remotely. Pennsylvania allows a physician or pharmacist to be available in person or by live video or phone.",
+      "reform_ideas": [
+        {
+          "idea": "Allow a pharmacist to be available remotely instead of on site",
+          "example": "Connecticut Public Act 26-8; Pennsylvania 35 P.S. § 10231.801(b)",
+          "source_ids": [
+            "x-ct-med-sales",
+            "x-ct-pa-26-8-sum",
+            "x-pa-mma"
+          ]
+        }
+      ],
       "source_ids": [
-        "va-3vac10-40"
+        "va-3vac10-40",
+        "x-ct-med-sales",
+        "x-pa-mma"
       ]
     },
     {
-      "id": "adult-use-wait",
-      "title": "Adult-use market not open until mid-2027",
-      "who": "Would-be small growers and retailers",
-      "problem": "Possession is legal, but retail sales are not scheduled to begin until July 1, 2027. Microbusiness applications for verified impact applicants open February 1, 2027; fees had not been posted on the CCA licensing page.",
-      "elsewhere": "Delaware's adult-use law created a microbusiness category for cultivation and manufacturing (10 or fewer employees, up to 2,500 sq ft) with a $3,000 application fee, and reserved 20 small cultivation licenses for microbusinesses.",
-      "reform_ideas": [],
+      "id": "small-grower-cost",
+      "title": "What a small adult-use grower will pay",
+      "who": "Would-be small growers",
+      "problem": "Under the approved rules a Tier I grower with up to 5,000 sq ft pays $3,000 to apply, $20,000 for the first year and $15,000 a year after. A microbusiness pays $1,000, $2,500 and $6,000, but only 15 are planned in the first round.",
+      "elsewhere": "Maryland charges a micro grower $1,000 to apply and $10,000 for five years. Delaware charges an open Tier 1 grower $5,000 to apply and $2,500 every two years.",
+      "reform_ideas": [
+        {
+          "idea": "Set a lower Tier I fee, or issue more microbusiness licenses early. State law allows up to 100 in the first group",
+          "example": "Maryland micro license fees, COMAR 14.17.21.02",
+          "source_ids": [
+            "x-md-fees",
+            "va-dls-aug"
+          ]
+        }
+      ],
       "source_ids": [
-        "va-cca-licensing",
-        "x-de-code"
+        "va-vicente",
+        "va-cbt",
+        "x-md-fees",
+        "x-de-omc-cost"
+      ]
+    },
+    {
+      "id": "local-hours",
+      "title": "Local limits on store hours",
+      "who": "Future stores and microbusinesses",
+      "problem": "A locality can set hours of sale by ordinance, and the statute sets no minimum number of hours or days.",
+      "elsewhere": null,
+      "reform_ideas": [
+        {
+          "idea": "Protect at least eight hours in a row, seven days a week",
+          "example": "Proposal before the Joint Commission on the retail cannabis market, November 16, 2026",
+          "source_ids": [
+            "va-dls-proposals"
+          ]
+        }
+      ],
+      "source_ids": [
+        "va-code-6",
+        "va-dls-proposals"
       ]
     }
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "Medical cultivation facility: $64,000 annual renewal ($80,000 initial). Adult-use tier fees not yet published",
+      "display": "$64,000 a year for a medical cultivation site today. From 2027: microbusiness $2,500, then $6,000; Tier I grower $20,000, then $15,000",
       "usd": 64000,
       "source_ids": [
         "va-3vac10-20",
-        "va-cca-licensing"
+        "va-vicente"
       ]
     },
     "application_fee": {
-      "display": "$5,000 dispensing or cultivation facility; $18,000 pharmaceutical processor (medical)",
+      "display": "$5,000 medical dispensary or cultivation site; $18,000 medical processor. From 2027: $500 to $7,500 by license type",
       "usd": 5000,
       "source_ids": [
-        "va-3vac10-20"
+        "va-3vac10-20",
+        "va-vicente"
       ]
     },
-    "retail_excise_tax": null,
-    "other_cannabis_taxes": null,
-    "track_trace_system": {
-      "display": "Electronic tracking system prescribed by the CCA (vendor not named in the rule)",
+    "retail_excise_tax": {
+      "display": "6% on adult-use sales from July 1, 2027; 8% from July 1, 2029. Medical sales are exempt",
+      "pct": 6,
       "source_ids": [
-        "va-3vac10-40"
+        "va-code-10",
+        "va-tax-26-82"
+      ]
+    },
+    "other_cannabis_taxes": {
+      "display": "Local cannabis tax of 1% to 3.5% in every locality, plus regular sales tax, once adult-use sales start",
+      "source_ids": [
+        "va-code-10"
+      ]
+    },
+    "track_trace_system": {
+      "display": "Metrc",
+      "source_ids": [
+        "va-cca-metrc"
       ]
     },
     "small_or_craft_cultivation_license": {
-      "display": "Coming: adult-use Tier I cultivation (up to 5,000 sq ft) and microbusiness, from 2027",
+      "display": "Yes, from 2027: Tier I (up to 5,000 sq ft) and microbusiness",
       "yes": true,
       "source_ids": [
-        "va-cca-licensing"
+        "va-code-8"
       ]
     },
     "microbusiness_license": {
-      "display": "Yes, in the adult-use market from 2027 (applications begin February 1, 2027)",
+      "display": "Yes, from 2027: first applications open February 1, 2027",
       "yes": true,
       "source_ids": [
+        "va-code-8",
         "va-cca-licensing"
       ]
     },
-    "license_cap": null,
-    "local_opt_out": {
-      "display": "Localities may object within 30 days and enforce zoning; an opt-out was not described on the CCA page",
+    "license_cap": {
+      "display": "Yes: five medical processors; no more than 350 adult-use stores by law, 163 in the first round",
+      "yes": true,
       "source_ids": [
-        "va-cca-licensing"
+        "va-code-16",
+        "va-code-6",
+        "va-vicente"
+      ]
+    },
+    "local_opt_out": {
+      "display": "No. Localities may not ban licensed businesses but control zoning and hours of sale",
+      "yes": false,
+      "source_ids": [
+        "va-code-6"
       ]
     },
     "delivery_allowed": {
-      "display": "Medical delivery with CCA approval; adult-use delivery operator license listed for 2027",
+      "display": "Yes: medical delivery now with CCA approval; adult-use delivery from July 1, 2027",
       "yes": true,
       "source_ids": [
         "va-3vac10-40",
-        "va-cca-licensing"
+        "va-code-16",
+        "va-code-8"
       ]
     },
     "social_equity_program": {
-      "display": "Yes: impact licenses with possible set-asides and a separate lottery",
+      "display": "Yes: impact licenses with a separate lottery first, fee help and loans",
       "yes": true,
       "source_ids": [
-        "va-cca-licensing"
+        "va-code-10",
+        "va-cca-impact"
       ]
     },
     "direct_to_consumer_from_farm": {
-      "display": "No: cultivation facilities supply processors; dispensing requires a pharmacist",
-      "yes": false,
+      "display": "Yes, for microbusinesses from July 1, 2027. Other growers sell only to licensees",
+      "yes": true,
       "source_ids": [
-        "va-3vac10-40"
+        "va-code-8",
+        "va-cca-licensing"
       ]
     }
   },
   "legislature": {
     "find_legislator_url": "https://whosmy.virginiageneralassembly.gov/",
     "legislature_url": "https://virginiageneralassembly.gov/",
-    "committees": [],
+    "committees": [
+      {
+        "name": "House General Laws",
+        "url": "https://house.vga.virginia.gov/committees/H11"
+      },
+      {
+        "name": "Senate Rehabilitation and Social Services",
+        "url": "https://lis.virginia.gov/session-details/20271/committee-information/S09/committee-details"
+      },
+      {
+        "name": "Joint Commission to Oversee the Transition of the Commonwealth into a Retail Cannabis Market",
+        "url": "https://dls.virginia.gov/interim_studies_CannabisRetail.html"
+      }
+    ],
     "source_ids": [
-      "va-whosmy"
+      "va-whosmy",
+      "va-dls-aug",
+      "va-house-gl",
+      "va-senate-rss"
     ]
   },
   "sources": [
@@ -868,15 +2987,15 @@
       "publisher": "Virginia Cannabis Control Authority",
       "title": "Virginia Cannabis Control Authority home page (news and contact)",
       "url": "https://cca.virginia.gov/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "va-cca-licensing",
       "kind": "regulator",
       "publisher": "Virginia Cannabis Control Authority",
-      "title": "Retail market licensing (license types, impact licenses, timeline)",
+      "title": "Adult-use retail marijuana licensing (license types, timeline, application steps)",
       "url": "https://cca.virginia.gov/business/licensing",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "va-cca-laws",
@@ -884,7 +3003,23 @@
       "publisher": "Virginia Cannabis Control Authority",
       "title": "Laws and regulations",
       "url": "https://cca.virginia.gov/laws",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "va-cca-impact",
+      "kind": "regulator",
+      "publisher": "Virginia Cannabis Control Authority",
+      "title": "Emerging Business Support (impact license verification)",
+      "url": "https://cca.virginia.gov/business/emergingbusiness",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "va-cca-metrc",
+      "kind": "regulator",
+      "publisher": "Virginia Cannabis Control Authority",
+      "title": "New Seed-to-Sale System Reveals Medical Cannabis Trends in First Two Months (September 16, 2025)",
+      "url": "https://cca.virginia.gov/news/new-seed-to-sale-system-reveals-medical-cannabis-trends-in-first-two-months",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "va-3vac10-20",
@@ -892,7 +3027,15 @@
       "publisher": "Virginia General Assembly (Virginia Administrative Code)",
       "title": "3VAC10-20, Medical Cannabis Program Fees (full chapter)",
       "url": "https://law.lis.virginia.gov/admincodefull/title3/agency10/chapter20",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-10-21"
+    },
+    {
+      "id": "va-3vac10-30",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Virginia Administrative Code)",
+      "title": "3VAC10-30, Applications, Licenses, Permits, and Registrations (full chapter)",
+      "url": "https://law.lis.virginia.gov/admincodefull/title3/agency10/chapter30/",
+      "retrieved_on": "2026-10-01"
     },
     {
       "id": "va-3vac10-40",
@@ -900,15 +3043,183 @@
       "publisher": "Virginia General Assembly (Virginia Administrative Code)",
       "title": "3VAC10-40, Regulated Operations (full chapter)",
       "url": "https://law.lis.virginia.gov/admincodefull/title3/agency10/chapter40",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "va-3vac10-40-140",
+      "id": "va-3vac10-50",
       "kind": "statute",
       "publisher": "Virginia General Assembly (Virginia Administrative Code)",
-      "title": "3VAC10-40-140, Security requirements",
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section140/",
-      "retrieved_on": "2026-12-18"
+      "title": "3VAC10-50, Cannabis Products (production, solvents, dispensing, errors, disposal)",
+      "url": "https://law.lis.virginia.gov/admincodefull/title3/agency10/chapter50",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "va-3vac10-60",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Virginia Administrative Code)",
+      "title": "3VAC10-60, Product Testing (labs, sampling, limits, remediation)",
+      "url": "https://law.lis.virginia.gov/admincodefull/title3/agency10/chapter60",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "va-3vac10-70",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Virginia Administrative Code)",
+      "title": "3VAC10-70, Labeling and Packaging",
+      "url": "https://law.lis.virginia.gov/admincodefull/title3/agency10/chapter70",
+      "retrieved_on": "2026-11-02"
+    },
+    {
+      "id": "va-register-2026-03",
+      "kind": "government",
+      "publisher": "Virginia Register of Regulations",
+      "title": "Volume 42, Issue 15, March 9, 2026: final medical cannabis rules on marketing, delivery, transport, dispensing and labels",
+      "url": "https://register.dls.virginia.gov/details.aspx?id=12238",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "va-code-6",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "Title 4.1, chapter 6, Virginia Cannabis Control Authority (§§ 4.1-600 to 4.1-630)",
+      "url": "https://law.lis.virginia.gov/vacodefull/title4.1/chapter6/",
+      "retrieved_on": "2026-10-31"
+    },
+    {
+      "id": "va-code-7",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "Title 4.1, chapter 7, licenses, records and inspections (§§ 4.1-700 to 4.1-703)",
+      "url": "https://law.lis.virginia.gov/vacodefull/title4.1/chapter7/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "va-code-8",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "Title 4.1, chapter 8, license types and limits (§§ 4.1-800 to 4.1-811)",
+      "url": "https://law.lis.virginia.gov/vacodefull/title4.1/chapter8/",
+      "retrieved_on": "2026-11-02"
+    },
+    {
+      "id": "va-code-9",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "Title 4.1, chapter 9, suspension, revocation and penalties (§§ 4.1-900 to 4.1-904)",
+      "url": "https://law.lis.virginia.gov/vacodefull/title4.1/chapter9/",
+      "retrieved_on": "2026-09-29"
+    },
+    {
+      "id": "va-code-10",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "Title 4.1, chapter 10, applications, labor peace, fees and taxes (§§ 4.1-1000 to 4.1-1010)",
+      "url": "https://law.lis.virginia.gov/vacodefull/title4.1/chapter10/",
+      "retrieved_on": "2026-10-31"
+    },
+    {
+      "id": "va-code-11",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "Title 4.1, chapter 11, possession, sales and consumption (§§ 4.1-1100 and following)",
+      "url": "https://law.lis.virginia.gov/vacodefull/title4.1/chapter11/",
+      "retrieved_on": "2026-11-03"
+    },
+    {
+      "id": "va-code-12",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "Title 4.1, chapter 12, prohibited practices by licensees (§§ 4.1-1200 to 4.1-1207)",
+      "url": "https://law.lis.virginia.gov/vacodefull/title4.1/chapter12/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "va-code-14",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "Title 4.1, chapter 14, advertising, testing, labels and product registration (§§ 4.1-1400 to 4.1-1407)",
+      "url": "https://law.lis.virginia.gov/vacodefull/title4.1/chapter14/",
+      "retrieved_on": "2026-11-02"
+    },
+    {
+      "id": "va-code-16",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "Title 4.1, chapter 16, Medical Cannabis Program (§§ 4.1-1600 to 4.1-1606)",
+      "url": "https://law.lis.virginia.gov/vacodefull/title4.1/chapter16/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "va-code-6-2-108",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "§ 6.2-108, Financial services for licensed marijuana establishments",
+      "url": "https://law.lis.virginia.gov/vacode/title6.2/chapter1/section6.2-108/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "va-code-40-1",
+      "kind": "statute",
+      "publisher": "Virginia General Assembly (Code of Virginia)",
+      "title": "§ 40.1-27.4, Employee medicinal use of cannabis oil",
+      "url": "https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-27.4/",
+      "retrieved_on": "2026-11-04"
+    },
+    {
+      "id": "va-tax-26-82",
+      "kind": "government",
+      "publisher": "Virginia Department of Taxation",
+      "title": "Legislative Summary 26-82 (HB 30: marijuana taxes and licensee deductions)",
+      "url": "https://www.tax.virginia.gov/laws-rules-decisions/legislative-summaries/26-82",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "va-dls-aug",
+      "kind": "government",
+      "publisher": "Virginia Division of Legislative Services",
+      "title": "Cannabis in the Commonwealth (Joint Commission briefing on HB 30, August 17, 2026)",
+      "url": "https://dls.virginia.gov/groups/cannabisretail/081726_cannabis.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "va-dls-june",
+      "kind": "government",
+      "publisher": "Virginia Division of Legislative Services",
+      "title": "Setting the Stage for the 2026 Interim (vetoes and new laws, June 2, 2026)",
+      "url": "https://dls.virginia.gov/groups/cannabisretail/2026%20interim%20presentation.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "va-dls-proposals",
+      "kind": "government",
+      "publisher": "Virginia Division of Legislative Services",
+      "title": "2027 legislative proposals (Joint Commission, November 16, 2026)",
+      "url": "https://dls.virginia.gov/groups/cannabisretail/dls%20presentation%20legislative%20proposals%20111626.pdf",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "va-vicente",
+      "kind": "news",
+      "publisher": "Vicente LLP",
+      "title": "Virginia Adopts Final Adult-Use Cannabis Regulations: How Many Licenses and When Can You Apply?",
+      "url": "https://vicentellp.com/insights/virginia-final-cannabis-regulations-license-caps-fees/",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "va-cbt",
+      "kind": "news",
+      "publisher": "Cannabis Business Times",
+      "title": "Virginia Cannabis Regulators Adopt Rules for Adult-Use Market With 163-Dispensary Cap (December 17, 2026)",
+      "url": "https://www.cannabisbusinesstimes.com/us-states/virginia/news/16582169/virginia-cannabis-regulators-adopt-rules-for-adultuse-market-with-163dispensary-cap",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "va-outlaw",
+      "kind": "news",
+      "publisher": "Outlaw Report",
+      "title": "Virginia CCA Board Approves Adult-Use Regulations Ahead of Feb. 1 Deadline",
+      "url": "https://outlawreport.com/virginia-cca-approves-adult-use-cannabis-regulations-2027/",
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "va-whosmy",
@@ -919,20 +3230,20 @@
       "retrieved_on": "2026-12-18"
     },
     {
-      "id": "x-dc-fees",
-      "kind": "regulator",
-      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
-      "title": "DC Medical Cannabis Patient and Facility Fee Schedule",
-      "url": "https://abca.dc.gov/page/medical-cannabis-patient-and-facility-fee-schedule",
-      "retrieved_on": "2026-12-18"
+      "id": "va-house-gl",
+      "kind": "government",
+      "publisher": "Virginia House of Delegates",
+      "title": "General Laws Committee",
+      "url": "https://house.vga.virginia.gov/committees/H11/agendas/5576",
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "x-de-code",
-      "kind": "statute",
-      "publisher": "Delaware General Assembly",
-      "title": "Delaware Code, Title 4, chapter 13, subchapter III",
-      "url": "https://delcode.delaware.gov/title4/c013/sc03/",
-      "retrieved_on": "2026-12-18"
+      "id": "va-senate-rss",
+      "kind": "government",
+      "publisher": "Senate of Virginia",
+      "title": "Senate committees",
+      "url": "https://apps.senate.virginia.gov/Senator/Committees.php",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "x-md-fees",
@@ -940,272 +3251,81 @@
       "publisher": "Maryland Cannabis Administration",
       "title": "COMAR 14.17.21.02, Fees",
       "url": "https://regs.maryland.gov/us/md/exec/comar/14.17.21.02",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "va-3vac10-40-170",
-      "kind": "statute",
-      "publisher": "Virginia Cannabis Control Authority (Virginia Administrative Code)",
-      "title": "3VAC10-40-170, Prohibited practices (advertising)",
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section170/",
-      "retrieved_on": "2026-12-21"
+      "id": "x-dc-abca-fees",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Medical Cannabis Business License and Patient Fee Schedule",
+      "url": "https://abca.dc.gov/page/medical-cannabis-business-license-and-patient-fee-schedule",
+      "retrieved_on": "2026-12-23"
     },
     {
-      "id": "va-cca-annual-2025",
+      "id": "x-de-omc-cost",
+      "kind": "regulator",
+      "publisher": "Delaware Office of the Marijuana Commissioner",
+      "title": "Licensing Cost (application and license fees by type and size tier)",
+      "url": "https://omc.delaware.gov/adult-use/licensing-process/licensing-cost/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "x-ct-pa-26-8-sum",
       "kind": "government",
-      "publisher": "Virginia Cannabis Control Authority",
-      "title": "2025 Annual Report (FY July 1, 2024 - June 30, 2025)",
-      "url": "https://rga.lis.virginia.gov/Published/2026/RD29/PDF",
-      "retrieved_on": "2026-12-21"
+      "publisher": "Connecticut General Assembly, Office of Legislative Research",
+      "title": "Public Act 26-8 summary: Cannabis, hemp and infused beverage regulation",
+      "url": "https://www.cga.ct.gov/2026/SUM/PDF/2026SUM00008-R02HB-05350-SUM.PDF",
+      "retrieved_on": "2026-12-23"
     },
     {
-      "id": "va-3vac10-50",
-      "kind": "statute",
-      "publisher": "Virginia General Assembly (Virginia Administrative Code)",
-      "title": "3VAC10-50, Cannabis Products (dispensing, disposal)",
-      "url": "https://law.lis.virginia.gov/admincodefull/title3/agency10/chapter50",
-      "retrieved_on": "2026-12-21"
+      "id": "x-ct-med-sales",
+      "kind": "regulator",
+      "publisher": "Connecticut Department of Consumer Protection",
+      "title": "Guidance: Medical Cannabis Sales Following PA 26-8 (updated September 3, 2026)",
+      "url": "https://portal.ct.gov/cannabis/-/media/cannabis/notices/2026/09032026-medical-cannabis-sales-following-pa-26-8.pdf?rev=f7b1ce1c0b7f4acb89dc27f52dff6f87&hash=B642BC6F9C619DF6B6F60188CAFFCC2A",
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "va-3vac10-70",
+      "id": "x-pa-mma",
       "kind": "statute",
-      "publisher": "Virginia General Assembly (Virginia Administrative Code)",
-      "title": "3VAC10-70, Labeling and Packaging",
-      "url": "https://law.lis.virginia.gov/admincodefull/title3/agency10/chapter70",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "va-3vac10-40-150",
-      "kind": "statute",
-      "publisher": "Virginia General Assembly, Virginia Administrative Code",
-      "title": "3VAC10-40-150, Reporting requirements",
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section150/",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "va-3vac10-40-100",
-      "kind": "statute",
-      "publisher": "Virginia General Assembly, Virginia Administrative Code",
-      "title": "3VAC10-40-100, Training",
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section100/",
-      "retrieved_on": "2026-12-21"
+      "publisher": "Pennsylvania General Assembly",
+      "title": "Medical Marijuana Act (Act 16 of 2016), as amended through Act 63 of 2023",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2016/0/0016..HTM?23",
+      "retrieved_on": "2026-12-25"
     }
   ],
   "attempts": [
     {
-      "url": "https://law.lis.virginia.gov/admincodefull/title3/agency10/chapter40",
-      "on": "2026-12-21",
-      "result": "opened; sections 20-285 read for retention, notices, policies and training"
+      "url": "https://virginiacca.sharepoint.com/sites/CCA-Website-Files/ (December 3, 2026 draft rules and December 16, 2026 minutes linked from the CCA board page)",
+      "on": "2026-12-25",
+      "result": "Refused automated reading. The approved rule text and the minutes were not read."
     },
     {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section140/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch; tool served a stored copy dated 2026-10-31. Subsections C, E, G, H seen."
+      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/",
+      "on": "2026-12-25",
+      "result": "Refused automated reading. The full-chapter pages opened and were read instead."
     },
     {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section150/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy, date unknown); A-F seen."
+      "url": "https://www.vpap.org/bills/88819/HB642/",
+      "on": "2026-12-25",
+      "result": "Page error; bill history taken from the Division of Legislative Services."
     },
     {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section210/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy); E seen."
-    },
-    {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section60/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy); I and J seen."
-    },
-    {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section100/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy); A, B, C, E seen."
-    },
-    {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section200/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy dated 2026-10-24); B seen."
-    },
-    {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section50/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy dated 2026-11-02); C seen."
-    },
-    {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section220/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy dated 2026-10-27); A and E seen."
-    },
-    {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section120/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy); G seen."
-    },
-    {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section130/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy); F seen."
-    },
-    {
-      "url": "https://law.lis.virginia.gov/admincode/title3/agency10/chapter40/section20/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch (stored copy); H seen."
+      "url": "https://budget.lis.virginia.gov/item/2026/2/HB30/Chapter/4/4-14.00/",
+      "on": "2026-12-25",
+      "result": "Opened, but the text cuts off before the cannabis enactment clauses. Those facts come from the Division of Legislative Services briefing and the Code of Virginia."
     }
   ],
   "gaps": [
-    "The 2026 act creating the retail market is not named by bill or chapter number on the CCA pages read.",
-    "Adult-use license fees, caps, retail tax rate and local tax option not yet published on the CCA licensing page; left null.",
-    "Medical sales tax treatment not established.",
-    "Testing (3VAC10-60), labeling and packaging (3VAC10-70) and product rules (3VAC10-50) were not read.",
-    "Minimum employee age not found in 3VAC10-40.",
-    "Committees handling cannabis in the General Assembly not confirmed.",
-    "Draft adult-use regulations (released September 2026; Board vote December 2026) were not read.",
-    "Tracking system vendor not named in 3VAC10-40-40, the CCA seed-to-sale RFP page or the CCA FY25 annual report; Metrc is reported only by news (lead, not evidence).",
-    "3VAC10-40-40 sets no entry deadlines (hours or days) for the tracking system.",
-    "No advertising pre-approval requirement found in 3VAC10-40-160 to -190.",
-    "No rule on discounts, rebates or inducements between licensees found in chapter 40; only the practitioner anything-of-value ban, sample ban and coupon/giveaway ban.",
-    "Adult-use rules (expected January 2027) not yet adopted; these entries cover the medical program only.",
-    "Text of the Authority-approved child and safety warnings and the image of the universal symbol were not read (set by the Authority, not in the rule text)",
-    "No recall notice deadline to the Authority or patients found in the rule text",
-    "Existing transport and employee-training entries were not re-checked this round",
-    "3VAC10-40 sets no review schedule for written policies and no Board deadline for recalls or adverse events.",
-    "Adult-use rules (expected January 2027) are not yet adopted; these facts cover the medical program only."
-  ],
-  "operating_rules": {
-    "retention": {
-      "value": "3 years",
-      "citation": "3VAC10-40-60 J; 3VAC10-40-200 B; 3VAC10-40-50 C",
-      "source_ids": [
-        "va-3vac10-40"
-      ]
-    },
-    "camera_days": {
-      "value": "30 days (keep an unaltered copy until any pending investigation or proceeding closes)",
-      "citation": "3VAC10-40-140 G(4)",
-      "source_ids": [
-        "va-3vac10-40"
-      ]
-    },
-    "points": [
-      {
-        "policies": [
-          "security",
-          "inventory"
-        ],
-        "text": "On discovering theft, diversion, loss, an inventory discrepancy, unauthorized destruction or lost or altered records, notify law enforcement and the Board immediately, then give the Board a written, signed notice no later than 24 hours after discovery.",
-        "citation": "3VAC10-40-150 A-B",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "security",
-          "emergency"
-        ],
-        "text": "Notify the Board by the next business day of an alarm activation needing a public safety response, a security breach, or an alarm failure lasting more than eight hours; follow with written notice and written corrective measures within 10 business days.",
-        "citation": "3VAC10-40-150 C-D",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "security"
-        ],
-        "text": "Cameras must send a failure alert to the facility within five minutes of a camera failure.",
-        "citation": "3VAC10-40-140 G(2)(a)",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training"
-        ],
-        "text": "Notify the Board immediately when an employee is convicted of a felony.",
-        "citation": "3VAC10-40-150 E",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "Notify the Board immediately on becoming aware of, or reasonably suspecting, a violation of 3VAC10-30-30 or 3VAC10-30-40.",
-        "citation": "3VAC10-40-150 F",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "The pharmacist-in-charge or responsible party must establish, maintain and follow written policies and procedures for cultivation, production, security and related functions, including reporting diversion, theft or loss, correcting inventory errors, recalls, crisis preparedness and documented destruction of outdated or adulterated product; required documents are kept on the premises and made available to the Board.",
-        "citation": "3VAC10-40-210 E; 3VAC10-40-60 I",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training",
-          "patient-privacy",
-          "security",
-          "emergency"
-        ],
-        "text": "Every employee completes training before starting work (security and diversion controls, emergency procedures, professional conduct and confidentiality, medical cannabis developments) and in-service training at least annually; training records carry the trainee's name, dates, topics and supervisor, signed by the trainee and the pharmacist-in-charge or responsible party.",
-        "citation": "3VAC10-40-100 A-C, E",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "File a change application within 14 days after a responsible party or pharmacist-in-charge resigns or is terminated; notify the Board at least 14 days before any change in ownership and at least 30 days before closing; notify the Board immediately if the facility closes for more than two business days.",
-        "citation": "3VAC10-40-120 G; 3VAC10-40-130 F; 3VAC10-40-220 A, E; 3VAC10-40-20 H",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "transport",
-          "delivery"
-        ],
-        "text": "Report traffic stops, breakdowns, collisions or stops over two hours to the Authority within 24 hours; report a transport loss or similar event to the Authority and local law enforcement within 24 hours of discovery.",
-        "citation": "3VAC10-40-285 A; 3VAC10-40-265 L",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "visitor-access",
-          "transport"
-        ],
-        "text": "Contracted workers may enter without Board authorization but are handled under the visitor-access rules; a third-party GPS monitoring contractor must follow state and federal patient-confidentiality law.",
-        "citation": "3VAC10-40-30 J; 3VAC10-40-265 I",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training",
-          "sales-id"
-        ],
-        "text": "A pharmacist may be held responsible for the actions of pharmacy technicians; the responsible party ensures all cultivation and production employees are properly trained, and the pharmacist-in-charge ensures technicians are registered and trained.",
-        "citation": "3VAC10-40-110 B; 3VAC10-40-120 D(1); 3VAC10-40-130 C",
-        "source_ids": [
-          "va-3vac10-40"
-        ]
-      }
-    ]
-  }
+    "The adult-use rules the Board approved on December 16, 2026 were not read. The CCA posts them on a site that refuses automated reading, and they are due in the Virginia Register in January 2027. Fees, first-round caps, store hours, the 180-day start rule, the 5 mg edible limit and the packaging change come from one law firm report and two trade press reports.",
+    "The approved rules also rewrite parts of the medical program. The medical rules here are the ones in force on December 25, 2026. Check them again once the new rules take effect.",
+    "Adult-use camera, alarm, inventory, record retention, waste and recall details were not found in the statute. They will come from the new rules.",
+    "Whether regular sales tax applies to medical cannabis was not established.",
+    "No annual fee for a medical testing lab was found in 3VAC10-20.",
+    "No rule on odor control was found in 3VAC10-40 or 3VAC10-50.",
+    "No rule on reporting patient adverse events was found in 3VAC10-40 or 3VAC10-50.",
+    "The date the CCA began requiring the store decal in § 4.1-1207 was not found.",
+    "The text of the approved child and safety warnings and the universal symbol image, both set by the CCA, were not read.",
+    "Section 4.1-1602.1 does not state the $10 million conversion fee or the $500,000 hemp fee. Both come from the Division of Legislative Services briefing."
+  ]
 }

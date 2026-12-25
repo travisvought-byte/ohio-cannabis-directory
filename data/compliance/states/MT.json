@@ -2,16 +2,17 @@
   "state": "MT",
   "name": "Montana",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Cannabis Control Division of the Montana Department of Revenue licenses cannabis businesses under Title 16, Chapter 12, MCA and ARM Chapter 42.39. Growers are licensed by canopy tier, from a 250-square-foot micro tier at $1,000 a year up to Tier 12 at 50,000 square feet, but licensed cultivation must be indoors unless it was already outdoors before November 3, 2020. Adult-use sales carry a 20% state tax, and businesses in counties that voted against I-190 need a local vote before they can open.",
+  "as_of": "2026-12-25",
+  "summary": "The Montana Department of Revenue licenses cannabis businesses under Title 16, Chapter 12, MCA and ARM chapter 42.39. No new business locations can be licensed until July 1, 2027, so today you need an existing licensed premises. Several core rules changed between July and September 2026: recalls, daily inventory reconciliation, warning labels and signs, video formats, third-party contracts, and who may run the business day to day.",
   "regulator": {
-    "name": "Montana Department of Revenue, Cannabis Control Division",
+    "name": "Montana Department of Revenue, Cannabis and Alcohol Regulation Division",
     "url": "https://revenue.mt.gov/card/cannabis/",
     "rules_url": "https://www.law.cornell.edu/regulations/montana/department-42/chapter-42.39",
     "contact_url": "https://revenue.mt.gov/card/cannabis/",
     "source_ids": [
       "mt-dor-cannabis",
-      "mt-arm-42-39"
+      "mt-arm-42-39",
+      "mt-dor-aug26"
     ]
   },
   "license_types": [
@@ -21,7 +22,7 @@
       "category": "cultivation",
       "plain": "Up to 250 square feet of canopy at one indoor facility.",
       "annual_fee": "$1,000",
-      "application_fee": "20% of the license fee ($200), nonrefundable, paid with the application and again at renewal; the other 80% is due on approval; $30 per background check",
+      "application_fee": "20% of the license fee ($200), nonrefundable, paid with the application and at each renewal. The other $800 is due on approval. Background checks are $30 each",
       "source_ids": [
         "mt-arm-42-39-104",
         "mt-mca-16-12-223"
@@ -33,7 +34,7 @@
       "category": "cultivation",
       "plain": "Up to 1,000 square feet of canopy at one facility.",
       "annual_fee": "$2,500",
-      "application_fee": "20% of the license fee, nonrefundable",
+      "application_fee": "20% of the license fee, nonrefundable, paid with the application and at each renewal. It is part of the fee, not an extra charge",
       "source_ids": [
         "mt-arm-42-39-104",
         "mt-mca-16-12-223"
@@ -43,9 +44,9 @@
       "id": "cultivator-tier-2",
       "name": "Cultivator, Tier 2",
       "category": "cultivation",
-      "plain": "Up to 2,500 square feet of canopy at up to two facilities. New businesses licensed after July 1, 2025 must start at Tier 2 or lower.",
+      "plain": "Up to 2,500 square feet of canopy at up to two facilities. A business not licensed before July 1, 2025 must start at Tier 2 or lower.",
       "annual_fee": "$5,000",
-      "application_fee": "20% of the license fee, nonrefundable",
+      "application_fee": "20% of the license fee, nonrefundable, paid with the application and at each renewal. It is part of the fee, not an extra charge",
       "source_ids": [
         "mt-arm-42-39-104",
         "mt-mca-16-12-223"
@@ -55,9 +56,9 @@
       "id": "cultivator-tiers-3-12",
       "name": "Cultivator, Tiers 3 to 12",
       "category": "cultivation",
-      "plain": "From 5,000 square feet (Tier 3, up to three facilities) to 50,000 square feet (Tier 12, up to nine facilities). Licensees move up one tier at a time.",
+      "plain": "From 5,000 square feet (Tier 3, up to three facilities) to 50,000 square feet (Tier 12, up to nine facilities). You move up one tier at a time, at renewal.",
       "annual_fee": "$7,500 (Tier 3) to $37,000 (Tier 12)",
-      "application_fee": "20% of the license fee, nonrefundable",
+      "application_fee": "20% of the license fee, nonrefundable, paid with the application and at each renewal. It is part of the fee, not an extra charge",
       "source_ids": [
         "mt-arm-42-39-104",
         "mt-mca-16-12-223"
@@ -67,33 +68,40 @@
       "id": "manufacturer",
       "name": "Manufacturer",
       "category": "manufacturing",
-      "plain": "Makes concentrates and infused products. The fee depends on monthly concentrate output.",
-      "annual_fee": "$5,000 (under 10 lb a month), $10,000 (10-15 lb), $20,000 (15 lb or more), per facility",
-      "application_fee": "20% of the license fee, nonrefundable",
+      "plain": "Makes concentrates and infused products and sells them to dispensaries. The fee depends on total concentrate made in a month, averaged over the past 12 months.",
+      "annual_fee": "$5,000 (under 10 lb a month), $10,000 (10 to 15 lb), $20,000 (15 lb or more)",
+      "application_fee": "20% of the license fee, nonrefundable, paid with the application and at each renewal. It is part of the fee, not an extra charge",
       "source_ids": [
-        "mt-arm-42-39-104"
+        "mt-arm-42-39-104",
+        "mt-arm-42-39-401",
+        "mt-dor-2025"
       ]
     },
     {
       "id": "dispensary",
       "name": "Dispensary (adult-use or medical)",
       "category": "retail",
-      "plain": "Sells to adults or registered patients at a licensed premises.",
+      "plain": "Sells to adults 21 and over and to registered cardholders. In a county that has not approved adult-use sales it may sell only to cardholders.",
       "annual_fee": "$5,000 per licensed premises",
-      "application_fee": "20% of the license fee, nonrefundable",
+      "application_fee": "20% of the license fee, nonrefundable, paid with the application and at each renewal. It is part of the fee, not an extra charge",
       "source_ids": [
-        "mt-arm-42-39-104"
+        "mt-arm-42-39-104",
+        "mt-arm-42-39-409",
+        "mt-mca-16-12-224",
+        "mt-dor-2025"
       ]
     },
     {
       "id": "combined-use",
-      "name": "Combined-use license",
+      "name": "Combined-use license (Montana tribes)",
       "category": "microbusiness",
-      "plain": "A combined license type listed in the fee rule. Combined-use licensees may move up to a Tier 5 canopy in one step.",
+      "plain": "One grow license plus one dispensary license, for a federally recognized Montana tribe or a business it owns by majority. The state may issue eight, one per tribe. The holder may move up more than one tier at a time, up to Tier 5.",
       "annual_fee": "$7,500",
-      "application_fee": "20% of the license fee, nonrefundable",
+      "application_fee": "20% of the license fee, nonrefundable, paid with the application and at each renewal. It is part of the fee, not an extra charge",
       "source_ids": [
         "mt-arm-42-39-104",
+        "mt-arm-42-39-415",
+        "mt-mca-16-12-225",
         "mt-mca-16-12-223"
       ]
     },
@@ -101,85 +109,162 @@
       "id": "transporter",
       "name": "Transporter",
       "category": "distribution",
-      "plain": "Moves product between licensees.",
+      "plain": "Moves and stores product for licensees and delivers to registered cardholders. It may not deliver to other adults.",
       "annual_fee": "$10,000 for a two-year license",
-      "application_fee": "20% of the license fee, nonrefundable",
+      "application_fee": "20% of the license fee, nonrefundable, paid with the application and at each renewal. It is part of the fee, not an extra charge",
       "source_ids": [
-        "mt-arm-42-39-104"
+        "mt-arm-42-39-104",
+        "mt-arm-42-39-413",
+        "mt-mca-16-12-222"
+      ]
+    },
+    {
+      "id": "storage-endorsement",
+      "name": "Storage facility endorsement",
+      "category": "distribution",
+      "plain": "Lets a transporter or testing lab hold product overnight at a separate site, for up to 48 hours. The site cannot be shared with another marijuana business.",
+      "annual_fee": "$1,000 per storage facility",
+      "application_fee": "20% of the license fee, nonrefundable, paid with the application and at each renewal. It is part of the fee, not an extra charge",
+      "source_ids": [
+        "mt-arm-42-39-104",
+        "mt-arm-42-39-420"
       ]
     },
     {
       "id": "testing-laboratory",
       "name": "Testing laboratory",
       "category": "testing",
-      "plain": "Tests marijuana and products.",
+      "plain": "Collects samples and tests product. Needs an endorsement from the state testing laboratory, $1 million in professional liability insurance and a $25,000 surety bond first.",
       "annual_fee": "$5,000 per licensed premises",
-      "application_fee": "20% of the license fee, nonrefundable",
+      "application_fee": "20% of the license fee, nonrefundable, paid with the application and at each renewal. It is part of the fee, not an extra charge",
       "source_ids": [
-        "mt-arm-42-39-104"
+        "mt-arm-42-39-104",
+        "mt-arm-42-39-417"
       ]
     },
     {
       "id": "worker-permit",
       "name": "Worker permit",
       "category": "all",
-      "plain": "Permit for people who work at a licensed business.",
+      "plain": "Every person 18 or older who works in any part of a marijuana business or lab needs this permit. It lasts one year.",
       "annual_fee": "$50 initial or renewal; $10 replacement",
       "application_fee": null,
       "source_ids": [
-        "mt-arm-42-39-104"
+        "mt-arm-42-39-104",
+        "mt-arm-42-39-115",
+        "mt-dor-worker-permits"
       ]
     }
   ],
   "topics": [
     {
       "id": "licensing",
-      "title": "Getting a license and moving up tiers",
+      "title": "Getting and keeping a license",
       "applies_to": [
         "all"
       ],
-      "plain": "Fees are set by license type and, for growers, by canopy tier. You pay a nonrefundable 20% of the fee up front and the rest after approval. New growers start small and move up one tier at a time.",
+      "plain": "No new locations are being licensed until July 1, 2027. Until then you can apply only for a premises that already holds a license. Licenses run one year (two for transporters), and renewals are due at least 60 days before they expire.",
       "qa": [
+        {
+          "q": "Can I get a license for a brand new location today?",
+          "a": "no",
+          "detail": "From July 1, 2025 to June 30, 2027 the department may issue licenses only for an existing licensed premises. Applications for new premises open July 1, 2027.",
+          "citation": "MCA 16-12-201(1)",
+          "source_ids": [
+            "mt-mca-16-12-201",
+            "mt-dor-faq"
+          ]
+        },
+        {
+          "q": "Can I move my existing licensed location?",
+          "a": "yes",
+          "detail": "The department may let a licensee move an existing premises if local rules allow it. You file a full application for the new site and pay $2,500.",
+          "citation": "MCA 16-12-201(1)(a)(ii); ARM 42.39.311(4); 42.39.104(1)(h)",
+          "source_ids": [
+            "mt-mca-16-12-201",
+            "mt-arm-42-39-311",
+            "mt-arm-42-39-104"
+          ]
+        },
+        {
+          "q": "Can I take over a license from someone who is leaving?",
+          "a": "yes",
+          "detail": "The current holder files a relinquishment in the TransAction Portal and gives you the ID number. You must apply within 10 calendar days. Their license ends when yours is approved.",
+          "citation": "Department of Revenue, License Relinquishment Process",
+          "source_ids": [
+            "mt-dor-relinquish"
+          ]
+        },
         {
           "q": "Do I pay the whole fee when I apply?",
           "a": "no",
-          "detail": "You pay a nonrefundable processing fee of 20% of the license fee with the application or renewal. The other 80% is due after approval. Background checks are $30 each.",
-          "citation": "ARM 42.39.104",
+          "detail": "You pay 20% of the license fee with the application or renewal, and it is not refunded. The other 80% is due when the department says you are approved. Background checks are $30 each.",
+          "citation": "ARM 42.39.104(2), (5)",
           "source_ids": [
             "mt-arm-42-39-104"
           ]
         },
         {
-          "q": "Can a new business start at a big tier?",
+          "q": "Do I have to live in Montana?",
+          "a": "yes",
+          "detail": "You must have lived in Montana for at least a year. Everyone who runs the business day to day must be a Montana resident too.",
+          "citation": "MCA 16-12-203(1)(a), (2)(g); ARM 42.39.105(7)",
+          "source_ids": [
+            "mt-mca-16-12-203",
+            "mt-mar-155"
+          ]
+        },
+        {
+          "q": "Is my renewal due 60 days before my license expires?",
+          "a": "yes",
+          "detail": "The window opens 90 days before. A later filing is still processed, but you may have to stop operating while you wait. After the expiration date the license lapses.",
+          "citation": "ARM 42.39.107(4), (6), (9), (10)",
+          "source_ids": [
+            "mt-arm-42-39-107",
+            "mt-dor-license"
+          ]
+        },
+        {
+          "q": "Can a new business start with a big grow?",
           "a": "no",
-          "detail": "A business not licensed before July 1, 2025 must start at Tier 2 (2,500 sq ft) or lower.",
-          "citation": "MCA 16-12-223",
+          "detail": "A business not licensed before July 1, 2025 must start at Tier 2 (2,500 square feet) or lower.",
+          "citation": "MCA 16-12-223(1)(f)",
           "source_ids": [
             "mt-mca-16-12-223"
           ]
         },
         {
-          "q": "Can I jump several tiers at once?",
+          "q": "Can I jump several grow tiers at once?",
           "a": "no",
-          "detail": "Licensees move up one tier at a time, except combined-use licensees, who may move up to Tier 5.",
-          "citation": "MCA 16-12-223",
+          "detail": "You move up one tier at a time, at renewal. You must be using all your canopy and have sold at least 80% of the last two quarters of product, or show another market. Tribal combined-use licensees may move up faster, to Tier 5.",
+          "citation": "MCA 16-12-223(1)(e)",
           "source_ids": [
             "mt-mca-16-12-223"
           ]
         },
         {
-          "q": "Is there a statewide cap on licenses?",
-          "a": "no",
-          "detail": "The cultivator licensing section sets no statewide cap or moratorium; limits are per tier (facility counts and canopy).",
-          "citation": "MCA 16-12-223",
+          "q": "Do I need fire and building inspections?",
+          "a": "yes",
+          "detail": "Each location needs a building and a fire inspection report from the local authority and local approval to operate. Renters also file the state property owner permission form.",
+          "citation": "Department of Revenue, General License Information; MCA 16-12-207(3)(a)",
           "source_ids": [
-            "mt-mca-16-12-223"
+            "mt-dor-license",
+            "mt-mca-16-12-207"
           ]
         }
       ],
       "source_ids": [
+        "mt-mca-16-12-201",
+        "mt-dor-faq",
+        "mt-arm-42-39-311",
         "mt-arm-42-39-104",
-        "mt-mca-16-12-223"
+        "mt-dor-relinquish",
+        "mt-mca-16-12-203",
+        "mt-mar-155",
+        "mt-arm-42-39-107",
+        "mt-dor-license",
+        "mt-mca-16-12-223",
+        "mt-mca-16-12-207"
       ]
     },
     {
@@ -188,38 +273,60 @@
       "applies_to": [
         "all"
       ],
-      "plain": "In counties where most voters rejected I-190 in 2020, a marijuana business cannot open until local voters approve that license category. Voters anywhere can later vote to prohibit categories.",
+      "plain": "In a county where most voters rejected I-190 in 2020, local voters must approve a license category before it can open. Voters anywhere can later vote a category out.",
       "qa": [
         {
           "q": "Can I open in any county?",
           "a": "depends",
-          "detail": "Not in a county that voted against I-190 unless local voters approve your license category. Former medical licensees have some exemptions.",
-          "citation": "MCA 16-12-301",
+          "detail": "Not in a county that voted against I-190 until local voters approve your license category. Some former medical licensees may keep operating there.",
+          "citation": "MCA 16-12-301(1)",
           "source_ids": [
-            "mt-mca-16-12-301"
+            "mt-sb27-2025"
+          ]
+        },
+        {
+          "q": "Can a dispensary in a red county sell to all adults?",
+          "a": "no",
+          "detail": "It may sell only to registered cardholders until local voters approve adult-use sales.",
+          "citation": "ARM 42.39.409(3); Department of Revenue, 2025 Legislative Updates",
+          "source_ids": [
+            "mt-arm-42-39-409",
+            "mt-dor-2025"
           ]
         },
         {
           "q": "Can a town vote separately from its county?",
           "a": "yes",
-          "detail": "In a municipality over 5,000 people, the municipal vote is counted separately and can approve or prohibit a category inside city limits.",
-          "citation": "MCA 16-12-301",
+          "detail": "In a town of more than 5,000 people the vote is counted separately, and the town result controls inside town.",
+          "citation": "MCA 16-12-301(6)",
           "source_ids": [
-            "mt-mca-16-12-301"
+            "mt-sb27-2025"
           ]
         },
         {
           "q": "Can a county that allowed cannabis later ban it?",
           "a": "yes",
-          "detail": "Voters can prohibit previously approved operations. The ban takes effect on the 90th day after the election.",
-          "citation": "MCA 16-12-301",
+          "detail": "Voters can prohibit a category that was allowed before. It takes effect on the 90th day after the election.",
+          "citation": "MCA 16-12-301(7)",
           "source_ids": [
-            "mt-mca-16-12-301"
+            "mt-sb27-2025"
+          ]
+        },
+        {
+          "q": "Is there a distance rule from schools and churches?",
+          "a": "yes",
+          "detail": "A new site cannot be within 500 feet of, and on the same street as, a church, school, preschool or licensed child care. The distance is measured in a straight line, entrance to entrance. A city or county may require more.",
+          "citation": "MCA 16-12-207(3)",
+          "source_ids": [
+            "mt-mca-16-12-207"
           ]
         }
       ],
       "source_ids": [
-        "mt-mca-16-12-301"
+        "mt-sb27-2025",
+        "mt-arm-42-39-409",
+        "mt-dor-2025",
+        "mt-mca-16-12-207"
       ]
     },
     {
@@ -230,65 +337,142 @@
         "manufacturing",
         "retail",
         "distribution",
-        "testing"
+        "testing",
+        "microbusiness"
       ],
-      "plain": "Licensees track marijuana from seed or seedling to sale in Metrc. A separate point-of-sale system is optional.",
+      "plain": "Metrc is your main inventory record. The rule was rewritten on August 22, 2026, with new tag points, package limits and a nightly deadline.",
       "qa": [
         {
-          "q": "Do I have to use Metrc?",
+          "q": "Do I need a Metrc account before I open?",
           "a": "yes",
-          "detail": "Metrc is the state seed-to-sale system under MCA 16-12-105 and ARM 42.39.202-203.",
-          "citation": "MCA 16-12-105; ARM 42.39.202, 42.39.203",
+          "detail": "Your account must be active before you use the license and stay active. Each person who enters data uses only their own login and finishes the required training.",
+          "citation": "ARM 42.39.202(1), (3), (4)",
           "source_ids": [
-            "mt-dor-metrc"
+            "mt-arm-42-39-202"
           ]
         },
         {
-          "q": "When do I record harvest weights?",
+          "q": "Do I have to reconcile inventory every day?",
           "a": "yes",
-          "detail": "Record each plant's wet weight in Metrc by the end of the business day, and keep plant tags with harvested plants until packages are made.",
-          "citation": "Department of Revenue, Metrc Seed-to-Sale Tracking",
+          "detail": "Everything on site and in transit must match Metrc by 11:59 p.m. each day. Labs may do it at the end of the testing period.",
+          "citation": "ARM 42.39.203(9), (10)",
           "source_ids": [
-            "mt-dor-metrc"
+            "mt-mar-445"
           ]
         },
         {
-          "q": "Must sales be closed out daily?",
+          "q": "Does a plant need a tag at 12 inches?",
           "a": "yes",
-          "detail": "The department says to finalize sales in Metrc at the end of each business day.",
-          "citation": "Department of Revenue, Metrc Seed-to-Sale Tracking",
+          "detail": "Issue the tag at 12 inches. You may stake it next to the plant until 18 inches, then attach it to the plant.",
+          "citation": "ARM 42.39.203(2)",
           "source_ids": [
-            "mt-dor-metrc"
+            "mt-mar-445"
+          ]
+        },
+        {
+          "q": "Do I have to schedule a harvest in advance?",
+          "a": "yes",
+          "detail": "Enter the harvest date in Metrc at least 72 hours before you start. Record the wet weight of each plant the day you cut it.",
+          "citation": "ARM 42.39.203(12)",
+          "source_ids": [
+            "mt-mar-445",
+            "mt-dor-reconcile"
+          ]
+        },
+        {
+          "q": "Is there a limit on package size?",
+          "a": "yes",
+          "detail": "Flower and trim packages hold up to 5 pounds, except whole wet plants and material going to extraction without testing. Process lots hold up to 5,000 grams, or a set count such as 100,000 pieces at 5 mg.",
+          "citation": "ARM 42.39.203(5)",
+          "source_ids": [
+            "mt-mar-445"
+          ]
+        },
+        {
+          "q": "Can I use an adjustment to fix a bad sale or transfer?",
+          "a": "no",
+          "detail": "Every adjustment needs a written reason. You may not use one to fix a wrong sale, move product between packages, or cover a transfer that does not match.",
+          "citation": "ARM 42.39.203(13)",
+          "source_ids": [
+            "mt-mar-445"
+          ]
+        },
+        {
+          "q": "Can I bring in clones from outside Metrc?",
+          "a": "no",
+          "detail": "Only seeds may come from outside the system. Contact the department to have them entered.",
+          "citation": "ARM 42.39.203(19)",
+          "source_ids": [
+            "mt-mar-445"
+          ]
+        },
+        {
+          "q": "If Metrc goes down, can I keep working?",
+          "a": "yes",
+          "detail": "Keep full records of all inventory activity during the outage, write down when access was lost and came back, and enter everything once it returns.",
+          "citation": "ARM 42.39.202(11)-(13)",
+          "source_ids": [
+            "mt-arm-42-39-202"
           ]
         }
       ],
       "source_ids": [
-        "mt-dor-metrc"
+        "mt-arm-42-39-202",
+        "mt-mar-445",
+        "mt-dor-reconcile"
       ]
     },
     {
       "id": "inventory-records",
-      "title": "Inventory checks",
+      "title": "Inventory checks and records",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail"
+        "all"
       ],
-      "plain": "The department tells licensees to audit inventory daily, or at least weekly, against Metrc.",
+      "plain": "Match your shelves to Metrc every night. Keep sales and tax records for 5 years and lab records for 3.",
       "qa": [
         {
-          "q": "How often should I audit inventory?",
+          "q": "Do I have to keep sales records for 5 years?",
           "a": "yes",
-          "detail": "Daily, or at minimum weekly, per the department's Metrc guidance.",
-          "citation": "Department of Revenue, Metrc Seed-to-Sale Tracking",
+          "detail": "Dispensaries keep receipts and a sales log for 5 years. The log shows the date, quantity, kind of product and retail price of every sale.",
+          "citation": "MCA 15-64-103(3)(a)",
           "source_ids": [
-            "mt-dor-metrc"
+            "mt-mca-15-64-103"
           ]
         },
         {
-          "q": "Do I need a separate point-of-sale system?",
+          "q": "Do labs keep records for 3 years?",
+          "a": "yes",
+          "detail": "Labs keep test data, raw instrument data, certificates of analysis and proficiency test records at least 3 years, on site.",
+          "citation": "ARM 42.39.602(8), (9); 42.39.607(9)",
+          "source_ids": [
+            "mt-arm-42-39-602",
+            "mt-arm-42-39-607"
+          ]
+        },
+        {
+          "q": "Is there one retention period for growers and manufacturers?",
           "a": "no",
-          "detail": "A secondary point-of-sale system is optional.",
+          "detail": "The rules read set no period for their other records. Keep everything 5 years and you meet every Montana period we found.",
+          "citation": "MCA 15-64-103(3)(a); ARM 42.39.602(8)",
+          "source_ids": [
+            "mt-mca-15-64-103",
+            "mt-arm-42-39-602"
+          ]
+        },
+        {
+          "q": "Do I need a compliance binder on site?",
+          "a": "yes",
+          "detail": "One binder or file at each premises holds your sign approval, training proof, emergency procedures, security plan, written procedures for your license type, and any waste contract.",
+          "citation": "ARM 42.39.105(6); 42.39.310(10)",
+          "source_ids": [
+            "mt-arm-42-39-105",
+            "mt-arm-42-39-310"
+          ]
+        },
+        {
+          "q": "Should I walk the inventory too?",
+          "a": "yes",
+          "detail": "The department tells licensees to audit stock on site against Metrc daily, or at least weekly, and to run package adjustment reports.",
           "citation": "Department of Revenue, Metrc Seed-to-Sale Tracking",
           "source_ids": [
             "mt-dor-metrc"
@@ -296,6 +480,11 @@
         }
       ],
       "source_ids": [
+        "mt-mca-15-64-103",
+        "mt-arm-42-39-602",
+        "mt-arm-42-39-607",
+        "mt-arm-42-39-105",
+        "mt-arm-42-39-310",
         "mt-dor-metrc"
       ]
     },
@@ -303,36 +492,36 @@
       "id": "security",
       "title": "Security, alarms and cameras",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail",
-        "testing"
+        "all"
       ],
-      "plain": "You need a written security plan, alarms on perimeter doors and windows, cameras on limited access areas and every entrance and exit, and 60 days of video.",
+      "plain": "Every licensee keeps a written security plan on site. You need an alarm, cameras and 60 days of video.",
       "qa": [
         {
-          "q": "How long do I keep video?",
+          "q": "Do I have to keep video for 60 days?",
           "a": "yes",
-          "detail": "At least 60 days, with accurate date and time stamps. Provide copies to the department on request.",
-          "citation": "ARM 42.39.121",
+          "detail": "Keep all recordings at least 60 days with a clear, correct date and time. Video of waste disposal is kept at least 30 days.",
+          "citation": "ARM 42.39.121(5); 42.39.310(8)(d)",
           "source_ids": [
-            "mt-arm-42-39-121"
+            "mt-mar-129",
+            "mt-mar-129-2",
+            "mt-arm-42-39-310"
+          ]
+        },
+        {
+          "q": "Does the video format matter?",
+          "a": "yes",
+          "detail": "Since September 5, 2026 your system must be able to hand over video in a listed format, such as .mp4, .avi, .wmv or .mpg.",
+          "citation": "ARM 42.39.121(5)(c)",
+          "source_ids": [
+            "mt-mar-129",
+            "mt-mar-129-2"
           ]
         },
         {
           "q": "Is there a minimum camera quality?",
           "a": "yes",
-          "detail": "640 x 470 pixels (or analog equivalent), recording 24 hours or on motion at 10 frames per second or more.",
-          "citation": "ARM 42.39.121",
-          "source_ids": [
-            "mt-arm-42-39-121"
-          ]
-        },
-        {
-          "q": "Do I need a written security plan?",
-          "a": "yes",
-          "detail": "It covers access limits, identifying authorized people and electronic monitoring.",
-          "citation": "ARM 42.39.121",
+          "detail": "640 x 470 pixels, at 10 frames per second or more, recording all day or on motion.",
+          "citation": "ARM 42.39.121(4)",
           "source_ids": [
             "mt-arm-42-39-121"
           ]
@@ -340,127 +529,651 @@
         {
           "q": "Can my store have two public doors?",
           "a": "no",
-          "detail": "A licensed premises may have only one secure public entrance.",
-          "citation": "ARM 42.39.121",
+          "detail": "Only one secure public entrance. Fire code exits still apply.",
+          "citation": "MCA 16-12-207(9); ARM 42.39.121(2)",
           "source_ids": [
+            "mt-mca-16-12-207",
             "mt-arm-42-39-121"
+          ]
+        },
+        {
+          "q": "Do I have to report a theft within 24 hours?",
+          "a": "yes",
+          "detail": "Tell the department as soon as you reasonably can, and never later than 24 hours after a theft of marijuana or money. Record it in Metrc too.",
+          "citation": "ARM 42.39.311(6); 42.39.203(12)",
+          "source_ids": [
+            "mt-arm-42-39-311",
+            "mt-mar-445"
+          ]
+        },
+        {
+          "q": "Can I change my security plan on my own?",
+          "a": "no",
+          "detail": "Send the change to the department and get approval first.",
+          "citation": "ARM 42.39.311(5)(c)",
+          "source_ids": [
+            "mt-arm-42-39-311"
           ]
         }
       ],
       "source_ids": [
-        "mt-arm-42-39-121"
+        "mt-mar-129",
+        "mt-mar-129-2",
+        "mt-arm-42-39-310",
+        "mt-arm-42-39-121",
+        "mt-mca-16-12-207",
+        "mt-arm-42-39-311",
+        "mt-mar-445"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing and failed batches",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing",
+        "microbusiness"
+      ],
+      "plain": "A licensed lab collects the samples and tests the final form. Nothing reaches a customer without a passed test. What you can do with a failed batch depends on why it failed.",
+      "qa": [
+        {
+          "q": "Can I sell before results come back?",
+          "a": "no",
+          "detail": "No sale until a licensed lab has tested the product and it passed. The licensee pays for testing.",
+          "citation": "MCA 16-12-209(1); ARM 42.39.409(18)",
+          "source_ids": [
+            "mt-mca-16-12-209",
+            "mt-arm-42-39-409"
+          ]
+        },
+        {
+          "q": "Can I collect my own samples?",
+          "a": "no",
+          "detail": "The lab collects them. One of your employees must be there to watch and may not help.",
+          "citation": "ARM 42.39.610(1), (5), (6)",
+          "source_ids": [
+            "mt-arm-42-39-610"
+          ]
+        },
+        {
+          "q": "Can I mix strains in one harvest lot?",
+          "a": "no",
+          "detail": "Multi-strain harvest lots and composite samples are not allowed.",
+          "citation": "ARM 42.39.614(3)",
+          "source_ids": [
+            "mt-arm-42-39-614"
+          ]
+        },
+        {
+          "q": "Can I ask for a retest after a failure?",
+          "a": "yes",
+          "detail": "Ask within 7 calendar days of the failure notice. The lab finishes within 30 days of your request and retests everything. You pay.",
+          "citation": "ARM 42.39.613(4), (5), (7)",
+          "source_ids": [
+            "mt-arm-42-39-613"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that failed for pesticides?",
+          "a": "no",
+          "detail": "It must be destroyed.",
+          "citation": "ARM 42.39.613(14)",
+          "source_ids": [
+            "mt-arm-42-39-613"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that failed for something else?",
+          "a": "depends",
+          "detail": "Most failures may be remediated once. Moisture and residual solvent failures may be remediated and retested up to two times. If it still fails, destroy it.",
+          "citation": "ARM 42.39.613(11), (14)",
+          "source_ids": [
+            "mt-arm-42-39-613"
+          ]
+        },
+        {
+          "q": "Do I have to tell anyone before I remediate?",
+          "a": "yes",
+          "detail": "Disclose the method to the state laboratory first. The batch must then pass full testing before sale, at the same lab that failed it unless the department agrees in writing to another.",
+          "citation": "ARM 42.39.613(12), (13); 42.39.610(12)",
+          "source_ids": [
+            "mt-arm-42-39-613",
+            "mt-arm-42-39-610"
+          ]
+        },
+        {
+          "q": "Can trim skip testing if it goes to extraction?",
+          "a": "yes",
+          "detail": "Usable marijuana made into concentrate may skip testing. The concentrate itself must be tested. Anything used in pre-rolls or infused products must be tested first.",
+          "citation": "ARM 42.39.614(4), (5), (9)",
+          "source_ids": [
+            "mt-arm-42-39-614"
+          ]
+        },
+        {
+          "q": "Do labs have to do proficiency testing?",
+          "a": "yes",
+          "detail": "At least every six months for each analyte and method. Send results to the state laboratory at the same time you get them, or within 3 business days.",
+          "citation": "ARM 42.39.607(2), (8)",
+          "source_ids": [
+            "mt-arm-42-39-607"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mt-mca-16-12-209",
+        "mt-arm-42-39-409",
+        "mt-arm-42-39-610",
+        "mt-arm-42-39-614",
+        "mt-arm-42-39-613",
+        "mt-arm-42-39-607"
+      ]
+    },
+    {
+      "id": "packaging-labeling",
+      "title": "Packaging, labels and warnings",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "plain": "You need department approval for each label, package and exit package. New warnings, an exit package QR code and a store poster took effect in summer 2026.",
+      "qa": [
+        {
+          "q": "Do I need approval before I use a label or package?",
+          "a": "yes",
+          "detail": "Apply for each product category. The state template label and plain packaging are free. A custom label is $25, a custom package $10 and an exit package $10. Pay the invoice within 10 days.",
+          "citation": "ARM 42.39.320(5), (7), (11)-(13), (16), (20)",
+          "source_ids": [
+            "mt-arm-42-39-320"
+          ]
+        },
+        {
+          "q": "Did the warning labels change in 2026?",
+          "a": "yes",
+          "detail": "There are now four statutory warnings: anxiety, psychosis and vomiting; pregnancy; nursing; and that driving under the influence is a crime. They sit next to the universal symbol and go on every exit package.",
+          "citation": "MCA 16-12-215(1), (2)",
+          "source_ids": [
+            "mt-mca-16-12-215"
+          ]
+        },
+        {
+          "q": "Can I use up my old exit bags?",
+          "a": "yes",
+          "detail": "Put the new warning stickers on approved bags you already have until you get new ones. The bag also needs the state QR code for addiction help.",
+          "citation": "Department of Revenue, HB 792 labeling materials; ARM 42.39.319(2)(d)",
+          "source_ids": [
+            "mt-dor-label",
+            "mt-mar-93"
+          ]
+        },
+        {
+          "q": "Does my store need a poster?",
+          "a": "yes",
+          "detail": "Put the state consumer education poster at every point of sale where customers can see it. It must be at least 8.5 by 11 inches.",
+          "citation": "MCA 16-12-215(3), (4); ARM 42.39.122(4)",
+          "source_ids": [
+            "mt-mca-16-12-215",
+            "mt-mar-93"
+          ]
+        },
+        {
+          "q": "Must exit packaging be child-resistant and opaque?",
+          "a": "yes",
+          "detail": "It must be child-resistant, opaque, carry the warnings and the state QR code, and be resealable.",
+          "citation": "ARM 42.39.319(2); MCA 16-12-208(6)(a)",
+          "source_ids": [
+            "mt-mar-93",
+            "mt-mca-16-12-208"
+          ]
+        },
+        {
+          "q": "Do edibles need an extra warning?",
+          "a": "yes",
+          "detail": "\"The intoxicating effects of this product may be delayed by two or more hours.\" Edibles also list ingredients, allergens, and milligrams per serving and per package.",
+          "citation": "ARM 42.39.316(1)",
+          "source_ids": [
+            "mt-arm-42-39-316"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mt-arm-42-39-320",
+        "mt-mca-16-12-215",
+        "mt-dor-label",
+        "mt-mar-93",
+        "mt-mca-16-12-208",
+        "mt-arm-42-39-316"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising and promotions",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "You may promote your brand and location. You may advertise marijuana products only electronically, to adults, with limits on content.",
+      "qa": [
+        {
+          "q": "Can I run a billboard, radio, TV or print ad?",
+          "a": "no",
+          "detail": "Television, radio, newspapers, magazines, flyers, mailers and billboards are banned.",
+          "citation": "ARM 42.39.123(11)(c), (e)",
+          "source_ids": [
+            "mt-arm-42-39-123"
+          ]
+        },
+        {
+          "q": "Can I advertise online?",
+          "a": "yes",
+          "detail": "Use age checks for 21 and over on your website and QR code pages. Push alerts go only to people who opted in. Social media accounts that advertise product must be private with a clear 21+ notice.",
+          "citation": "MCA 16-12-211(3); ARM 42.39.123(9), (10)",
+          "source_ids": [
+            "mt-mca-16-12-211",
+            "mt-arm-42-39-123"
+          ]
+        },
+        {
+          "q": "Can my ad say marijuana helps with pain?",
+          "a": "no",
+          "detail": "No health, therapeutic or medicinal claims, and no claim that products are safe. You may say a licensed lab tested them.",
+          "citation": "MCA 16-12-211(3)(a)(v); ARM 42.39.123(11)(d), (13)",
+          "source_ids": [
+            "mt-mca-16-12-211",
+            "mt-arm-42-39-123"
+          ]
+        },
+        {
+          "q": "Can my sign say weed or show a leaf?",
+          "a": "no",
+          "detail": "Outdoor signs may say marijuana or cannabis. They may not use words like pot, reefer or weed, or show marijuana, products, paraphernalia or smoke.",
+          "citation": "ARM 42.39.123(6), (7)",
+          "source_ids": [
+            "mt-arm-42-39-123"
+          ]
+        },
+        {
+          "q": "Can I give a free pre-roll or sample?",
+          "a": "no",
+          "detail": "No free marijuana or samples, and no marijuana as a prize in any contest or game.",
+          "citation": "MCA 16-12-207(7), (8)",
+          "source_ids": [
+            "mt-mca-16-12-207"
+          ]
+        },
+        {
+          "q": "Can I advertise a sale or coupon?",
+          "a": "no",
+          "detail": "The rule treats promoting discounts as advertising, and department guidance bars discount offers and coupons in ads. Prices shown inside the store are not advertising.",
+          "citation": "ARM 42.39.123(2); Department of Revenue, Holiday Guide",
+          "source_ids": [
+            "mt-arm-42-39-123",
+            "mt-dor-holiday-guide"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mt-arm-42-39-123",
+        "mt-mca-16-12-211",
+        "mt-mca-16-12-207",
+        "mt-dor-holiday-guide"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Waste",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Lock it up, give 72 hours of notice in Metrc, make it unusable, film it and record it.",
+      "qa": [
+        {
+          "q": "Do I have to give notice before I destroy waste?",
+          "a": "yes",
+          "detail": "At least 72 hours in Metrc before you make it unusable and dispose of it.",
+          "citation": "ARM 42.39.310(9)",
+          "source_ids": [
+            "mt-arm-42-39-310"
+          ]
+        },
+        {
+          "q": "Do I have to film the disposal?",
+          "a": "yes",
+          "detail": "Keep the video at least 30 days, plus what was destroyed, how much, when and why.",
+          "citation": "ARM 42.39.310(8)",
+          "source_ids": [
+            "mt-arm-42-39-310"
+          ]
+        },
+        {
+          "q": "Can a contractor take my stalks and stems?",
+          "a": "yes",
+          "detail": "After the 72 hours, a contractor may take waste other than usable marijuana. Give the department the agreement before service starts and keep it in your binder.",
+          "citation": "ARM 42.39.310(10)",
+          "source_ids": [
+            "mt-arm-42-39-310"
+          ]
+        },
+        {
+          "q": "Can a dispensary resell a returned product?",
+          "a": "no",
+          "detail": "You may accept a return, but you must destroy it. Keep a written procedure for this in your binder.",
+          "citation": "ARM 42.39.409(8); 42.39.105(6)(g)",
+          "source_ids": [
+            "mt-arm-42-39-409",
+            "mt-arm-42-39-105"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mt-arm-42-39-310",
+        "mt-arm-42-39-409",
+        "mt-arm-42-39-105"
       ]
     },
     {
       "id": "pesticides-environment",
-      "title": "Where you can grow",
+      "title": "Growing rules, chemicals and water",
       "applies_to": [
-        "cultivation"
+        "cultivation",
+        "microbusiness"
       ],
-      "plain": "Licensed cultivation must happen in an indoor facility. Only licensees who were already growing outdoors before November 3, 2020 may keep doing so.",
+      "plain": "Licensed growing is indoors only, with a narrow exception. You need a written manual covering pesticides, water and waste.",
       "qa": [
         {
           "q": "Can I get a license for an outdoor grow?",
           "a": "no",
-          "detail": "Licensed cultivation may only occur indoors, unless the licensee grew outdoors before November 3, 2020.",
-          "citation": "MCA 16-12-223",
+          "detail": "Only licensees who grew outdoors before November 3, 2020 may continue, and they may not expand it.",
+          "citation": "MCA 16-12-223(1)(a), (6); ARM 42.39.405(4)",
           "source_ids": [
-            "mt-mca-16-12-223"
+            "mt-mca-16-12-223",
+            "mt-arm-42-39-405"
           ]
         },
         {
-          "q": "How many grow sites can a small license use?",
+          "q": "Do I need a written growing manual?",
           "a": "yes",
-          "detail": "Micro tier and Tier 1: one facility. Tier 2: up to two. Tier 3: up to three.",
-          "citation": "MCA 16-12-223",
+          "detail": "It covers when and how you apply pesticides and chemicals, water use and wastewater, and waste. Keep it on site and update it when you change practice.",
+          "citation": "ARM 42.39.405(7), (8)",
           "source_ids": [
-            "mt-mca-16-12-223"
+            "mt-arm-42-39-405"
+          ]
+        },
+        {
+          "q": "Do I have to log pesticides and fertilizer?",
+          "a": "yes",
+          "detail": "Log every pesticide, fertilizer and other chemical in Metrc and update it monthly. Keep each safety data sheet and label on site.",
+          "citation": "ARM 42.39.405(9), (10)",
+          "source_ids": [
+            "mt-arm-42-39-405"
           ]
         }
       ],
       "source_ids": [
-        "mt-mca-16-12-223"
+        "mt-mca-16-12-223",
+        "mt-arm-42-39-405"
       ]
     },
     {
       "id": "employees",
-      "title": "Worker permits",
+      "title": "Workers, permits and training",
       "applies_to": [
         "all"
       ],
-      "plain": "People who work at licensed businesses hold a worker permit from the department.",
+      "plain": "Everyone who works in any part of the business needs a state worker permit first. Permits last one year and need fresh training certificates.",
       "qa": [
         {
-          "q": "What does a worker permit cost?",
-          "a": "yes",
-          "detail": "$50 to get or renew; $10 to replace.",
-          "citation": "ARM 42.39.104",
+          "q": "Can someone start work while their permit is pending?",
+          "a": "no",
+          "detail": "You must verify a valid permit before they work on the premises.",
+          "citation": "MCA 16-12-226(2)",
           "source_ids": [
-            "mt-arm-42-39-104"
+            "mt-mca-16-12-226"
           ]
         },
         {
-          "q": "Do owners need background checks?",
+          "q": "Can I hire someone who is 18?",
           "a": "yes",
-          "detail": "Background checks cost $30 each, on top of the processing fee.",
-          "citation": "ARM 42.39.104",
+          "detail": "Permits are for people 18 and over. No one under 18 may work or volunteer.",
+          "citation": "ARM 42.39.115(1); MCA 16-12-208(4)",
           "source_ids": [
-            "mt-arm-42-39-104"
+            "mt-arm-42-39-115",
+            "mt-mca-16-12-208"
+          ]
+        },
+        {
+          "q": "Is training required every year?",
+          "a": "yes",
+          "detail": "Two courses: human trafficking, and Montana rules for legal sales. Keep proof in your binder.",
+          "citation": "MCA 16-12-226(3)(c); ARM 42.39.105(6)(b)",
+          "source_ids": [
+            "mt-mca-16-12-226",
+            "mt-dor-worker-permits",
+            "mt-arm-42-39-105"
+          ]
+        },
+        {
+          "q": "Does my store manager have to be a Montana resident?",
+          "a": "yes",
+          "detail": "Since September 26, 2026 you must name everyone with day-to-day control, such as store managers and head growers, and prove each is a resident. Report changes within 30 days.",
+          "citation": "ARM 42.39.102(12), 42.39.105(7)",
+          "source_ids": [
+            "mt-mar-155"
           ]
         }
       ],
       "source_ids": [
-        "mt-arm-42-39-104"
+        "mt-mca-16-12-226",
+        "mt-arm-42-39-115",
+        "mt-mca-16-12-208",
+        "mt-dor-worker-permits",
+        "mt-arm-42-39-105",
+        "mt-mar-155"
+      ]
+    },
+    {
+      "id": "sales-limits",
+      "title": "Selling: ID, limits and hours",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "plain": "Check ID every time, stay under the limits, close by 8 p.m. and record each sale as it happens.",
+      "qa": [
+        {
+          "q": "Can an adult buy more than an ounce?",
+          "a": "no",
+          "detail": "The limit is 1 ounce of flower, 8 grams of concentrate or 800 mg of THC in edibles, or a mix that adds up to one ounce.",
+          "citation": "MCA 16-12-106(1)(a), 16-12-224(9); ARM 42.39.118(2)",
+          "source_ids": [
+            "mt-mca-16-12-106",
+            "mt-mca-16-12-224",
+            "mt-arm-42-39-118"
+          ]
+        },
+        {
+          "q": "Can a cardholder buy more than an ounce?",
+          "a": "depends",
+          "detail": "1 ounce a day and 5 ounces a month. A cardholder may ask the department for more, up to 8 ounces a month.",
+          "citation": "MCA 16-12-515(1); ARM 42.39.118(1)",
+          "source_ids": [
+            "mt-mca-16-12-515",
+            "mt-arm-42-39-118"
+          ]
+        },
+        {
+          "q": "Can I open before 9 a.m. or after 8 p.m.?",
+          "a": "no",
+          "detail": "Dispensaries may not operate between 8 p.m. and 9 a.m.",
+          "citation": "MCA 16-12-207(11)",
+          "source_ids": [
+            "mt-mca-16-12-207"
+          ]
+        },
+        {
+          "q": "Is there a THC cap on adult-use products?",
+          "a": "yes",
+          "detail": "Flower 35%. Edibles 5 mg a serving and 100 mg a package. Capsules 100 mg each and 800 mg a package. Topicals 6%. Most others 800 mg a package. A 10% variance applies, but not to flower.",
+          "citation": "MCA 16-12-224(8)",
+          "source_ids": [
+            "mt-mca-16-12-224"
+          ]
+        },
+        {
+          "q": "Can I keep the data from an ID scan?",
+          "a": "no",
+          "detail": "Use it only to check age. Never sell or share it, and delete it within 180 days.",
+          "citation": "MCA 16-12-104(12)",
+          "source_ids": [
+            "mt-mca-16-12-104"
+          ]
+        },
+        {
+          "q": "Can I use a drive-up window?",
+          "a": "no",
+          "detail": "No drive-up sales and no vending machines. You may hand an order to a cardholder parked right outside.",
+          "citation": "MCA 16-12-207(4), (5)",
+          "source_ids": [
+            "mt-mca-16-12-207"
+          ]
+        },
+        {
+          "q": "Can I sell hemp flower or alcohol?",
+          "a": "no",
+          "detail": "Neither may be sold at a dispensary. Hemp plants and synthetic cannabinoids are banned there too.",
+          "citation": "MCA 16-12-208(7)",
+          "source_ids": [
+            "mt-mca-16-12-208"
+          ]
+        },
+        {
+          "q": "Can someone under 21 come in?",
+          "a": "depends",
+          "detail": "Only registered cardholders and workers with a permit. Cardholders under 18 need a legal guardian with them. Post the sign at each entry.",
+          "citation": "MCA 16-12-207(12); ARM 42.39.122(3)",
+          "source_ids": [
+            "mt-mca-16-12-207",
+            "mt-mar-93"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mt-mca-16-12-106",
+        "mt-mca-16-12-224",
+        "mt-arm-42-39-118",
+        "mt-mca-16-12-515",
+        "mt-mca-16-12-207",
+        "mt-mca-16-12-104",
+        "mt-mca-16-12-208",
+        "mt-mar-93"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Transport",
+      "title": "Transport and delivery",
       "applies_to": [
-        "distribution",
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "distribution",
+        "delivery",
+        "testing",
+        "microbusiness"
       ],
-      "plain": "The state issues a two-year transporter license for moving product between licensees. Every move is recorded in Metrc.",
+      "plain": "Every trip needs a Metrc manifest. Home delivery is for registered cardholders only.",
       "qa": [
         {
-          "q": "Is there a transporter license?",
-          "a": "yes",
-          "detail": "A two-year transporter license costs $10,000.",
-          "citation": "ARM 42.39.104",
+          "q": "Can I deliver to adult-use customers?",
+          "a": "no",
+          "detail": "No dispensary, transporter or third party may deliver to them.",
+          "citation": "ARM 42.39.409(17); MCA 16-12-222(7)",
           "source_ids": [
-            "mt-arm-42-39-104"
+            "mt-arm-42-39-409",
+            "mt-mca-16-12-222"
           ]
         },
         {
-          "q": "Does product have to be tracked when it moves?",
+          "q": "Can I deliver to a cardholder at home?",
           "a": "yes",
-          "detail": "Metrc tracks product from seed or seedling through sale to a consumer.",
-          "citation": "MCA 16-12-105",
+          "detail": "A dispensary or a licensed transporter may. Carry a manifest with the cardholder number and address, and see the valid card before you hand over the order.",
+          "citation": "MCA 16-12-222(4)(b); ARM 42.39.413(3)",
           "source_ids": [
-            "mt-dor-metrc"
+            "mt-mca-16-12-222",
+            "mt-arm-42-39-413"
+          ]
+        },
+        {
+          "q": "Do I need a transporter license to move my own product?",
+          "a": "no",
+          "detail": "Growers, manufacturers, dispensaries and labs may move their own inventory with a printed manifest. Moving another licensee's product takes a transporter license.",
+          "citation": "MCA 16-12-222(4); ARM 42.39.405(12), 42.39.409(16)",
+          "source_ids": [
+            "mt-mca-16-12-222",
+            "mt-arm-42-39-405",
+            "mt-arm-42-39-409"
+          ]
+        },
+        {
+          "q": "Is there a time limit on a trip?",
+          "a": "yes",
+          "detail": "Finish within 7 days of departure. List any overnight stop on the manifest first and store the product at a licensed premises.",
+          "citation": "ARM 42.39.413(3)(d), (4)",
+          "source_ids": [
+            "mt-arm-42-39-413"
+          ]
+        },
+        {
+          "q": "Can I correct a manifest on the road?",
+          "a": "no",
+          "detail": "It may not be changed or voided after you leave. The receiver checks the load, writes down any difference and reports it to the department at once.",
+          "citation": "ARM 42.39.413(6), (9), (10)",
+          "source_ids": [
+            "mt-arm-42-39-413"
+          ]
+        },
+        {
+          "q": "Do I have to report a crash?",
+          "a": "yes",
+          "detail": "A transporter tells the department within 24 hours if a crash causes product loss.",
+          "citation": "ARM 42.39.413(14)",
+          "source_ids": [
+            "mt-arm-42-39-413"
+          ]
+        },
+        {
+          "q": "Can my van have my logo on it?",
+          "a": "no",
+          "detail": "No marking may show it carries marijuana or belongs to a marijuana business. It needs locks, an alarm and a locked compartment out of view.",
+          "citation": "ARM 42.39.413(11), (12)",
+          "source_ids": [
+            "mt-arm-42-39-413"
           ]
         }
       ],
       "source_ids": [
-        "mt-arm-42-39-104",
-        "mt-dor-metrc"
+        "mt-arm-42-39-409",
+        "mt-mca-16-12-222",
+        "mt-arm-42-39-413",
+        "mt-arm-42-39-405"
       ]
     },
     {
       "id": "taxes",
       "title": "Taxes",
       "applies_to": [
-        "retail"
+        "retail",
+        "microbusiness"
       ],
-      "plain": "Adult-use dispensaries pay a 20% tax on the retail price. Medical dispensaries pay 4%.",
+      "plain": "Customers pay 20% on adult-use and 4% on medical, plus up to 3% in counties that voted for a local tax. You file every quarter.",
       "qa": [
         {
-          "q": "What is the adult-use tax?",
+          "q": "Is the adult-use tax 20%?",
           "a": "yes",
-          "detail": "20% of the retail price.",
-          "citation": "MCA 15-64-102(2)",
+          "detail": "20% of the retail price, collected from the customer at the sale.",
+          "citation": "MCA 15-64-102(2), (3)",
           "source_ids": [
             "mt-mca-15-64-102"
           ]
@@ -468,68 +1181,246 @@
         {
           "q": "Do medical sales pay less?",
           "a": "yes",
-          "detail": "4% of the retail price.",
-          "citation": "MCA 15-64-102(1)",
+          "detail": "4%. Charge it only when the customer shows a valid card.",
+          "citation": "MCA 15-64-102(1); ARM 42.39.409(11)",
+          "source_ids": [
+            "mt-mca-15-64-102",
+            "mt-arm-42-39-409"
+          ]
+        },
+        {
+          "q": "Can my county add its own tax?",
+          "a": "yes",
+          "detail": "Up to 3% if voters approve it. Some counties tax only adult-use or only medical sales.",
+          "citation": "MCA 16-12-310(1); Department of Revenue, Cannabis Tax",
+          "source_ids": [
+            "mt-mca-16-12-310",
+            "mt-dor-tax"
+          ]
+        },
+        {
+          "q": "Are returns due every quarter?",
+          "a": "yes",
+          "detail": "By April 15, July 15, October 15 and January 15, with payment. File a $0 return if you had no sales.",
+          "citation": "MCA 15-64-102(4), (5); Department of Revenue, Cannabis Tax",
+          "source_ids": [
+            "mt-mca-15-64-102",
+            "mt-dor-tax"
+          ]
+        },
+        {
+          "q": "Do I tax the price after a discount?",
+          "a": "yes",
+          "detail": "The tax applies to the retail price after discounts. Keep your price list and a record of discounts.",
+          "citation": "Department of Revenue, 2025 Legislative Updates and Cannabis Tax",
+          "source_ids": [
+            "mt-dor-2025",
+            "mt-dor-tax"
+          ]
+        },
+        {
+          "q": "Can owners owe the tax personally?",
+          "a": "yes",
+          "detail": "Officers, partners, and LLC members and managers can be held liable for unpaid tax, penalties and interest.",
+          "citation": "MCA 15-64-102(7), (8)",
           "source_ids": [
             "mt-mca-15-64-102"
           ]
         }
       ],
       "source_ids": [
-        "mt-mca-15-64-102"
-      ]
-    },
-    {
-      "id": "ownership-changes",
-      "title": "Moving or changing the license",
-      "applies_to": [
-        "all"
-      ],
-      "plain": "Moving a licensed premises costs $2,500 and goes through the department. Canopy increases happen one tier at a time.",
-      "qa": [
-        {
-          "q": "Is there a fee to move my premises?",
-          "a": "yes",
-          "detail": "$2,500 for a change of licensed premises location.",
-          "citation": "ARM 42.39.104",
-          "source_ids": [
-            "mt-arm-42-39-104"
-          ]
-        },
-        {
-          "q": "Can I add a storage site?",
-          "a": "yes",
-          "detail": "A storage facility endorsement costs $1,000 per licensed storage facility.",
-          "citation": "ARM 42.39.104",
-          "source_ids": [
-            "mt-arm-42-39-104"
-          ]
-        }
-      ],
-      "source_ids": [
-        "mt-arm-42-39-104"
+        "mt-mca-15-64-102",
+        "mt-arm-42-39-409",
+        "mt-mca-16-12-310",
+        "mt-dor-tax",
+        "mt-dor-2025"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections",
+      "title": "Inspections, penalties and recalls",
       "applies_to": [
         "all"
       ],
-      "plain": "Video and records are open to department inspection and must be copied for inspectors on request.",
+      "plain": "Inspectors come unannounced. A deficiency report gives you 10 days to fix a problem. The recall rule was rewritten on July 11, 2026.",
       "qa": [
         {
-          "q": "Can the department ask for my camera footage?",
+          "q": "Can inspectors show up without calling?",
           "a": "yes",
-          "detail": "Videos are subject to inspection and must be copied and provided on request.",
-          "citation": "ARM 42.39.121",
+          "detail": "The department makes unannounced inspections, usually no more than two a year unless it has cause. Someone must be on site during your posted hours.",
+          "citation": "MCA 16-12-210(1); ARM 42.39.105(3)",
           "source_ids": [
-            "mt-arm-42-39-121"
+            "mt-mca-16-12-210",
+            "mt-arm-42-39-105"
+          ]
+        },
+        {
+          "q": "Do I have to hand over records and video?",
+          "a": "yes",
+          "detail": "Give full access and copies of the documents and video they ask for, and open locked areas right away.",
+          "citation": "ARM 42.39.501(3); MCA 16-12-210(4)",
+          "source_ids": [
+            "mt-arm-42-39-501",
+            "mt-mca-16-12-210"
+          ]
+        },
+        {
+          "q": "Do I get time to fix a deficiency?",
+          "a": "yes",
+          "detail": "10 days from the report date. Send proof of the fix, or schedule a follow-up inspection within those 10 days. The department may skip this step for some violations.",
+          "citation": "ARM 42.39.502(3), (5), (6)",
+          "source_ids": [
+            "mt-arm-42-39-502"
+          ]
+        },
+        {
+          "q": "Can one violation cost $3,000?",
+          "a": "yes",
+          "detail": "Civil penalties run from $100 to $3,000 per violation when a license is reprimanded or suspended. The department's schedule lists $250 for having no recall plan and $1,000 for selling without an ID check.",
+          "citation": "ARM 42.39.507(2); MCA 16-12-109(1); Department of Revenue, Civil Penalties",
+          "source_ids": [
+            "mt-arm-42-39-507",
+            "mt-mca-16-12-109",
+            "mt-dor-civil-penalties"
+          ]
+        },
+        {
+          "q": "Do written policies help if something goes wrong?",
+          "a": "yes",
+          "detail": "Written policies on employee conduct can lower a penalty. Having none counts against you.",
+          "citation": "ARM 42.39.503(5)(b); MCA 16-12-109(3)",
+          "source_ids": [
+            "mt-arm-42-39-503",
+            "mt-mca-16-12-109"
+          ]
+        },
+        {
+          "q": "Can I lose my license for good over one act?",
+          "a": "yes",
+          "detail": "Selling to someone you should know is under 21 and not a cardholder, buying from an unlicensed source, or taking product out of state means revocation. You cannot reapply for 3 years.",
+          "citation": "MCA 16-12-109(5), (6)",
+          "source_ids": [
+            "mt-mca-16-12-109"
+          ]
+        },
+        {
+          "q": "Do I need a written recall plan?",
+          "a": "yes",
+          "detail": "Every licensee except transporters and labs. Activate it within 24 hours, tell the public within 48 hours, report weekly, and destroy or remediate within 30 business days.",
+          "citation": "ARM 42.39.312(3), (4)",
+          "source_ids": [
+            "mt-mar-447",
+            "mt-mar-447-2",
+            "mt-dor-recall"
           ]
         }
       ],
       "source_ids": [
-        "mt-arm-42-39-121"
+        "mt-mca-16-12-210",
+        "mt-arm-42-39-105",
+        "mt-arm-42-39-501",
+        "mt-arm-42-39-502",
+        "mt-arm-42-39-507",
+        "mt-mca-16-12-109",
+        "mt-dor-civil-penalties",
+        "mt-arm-42-39-503",
+        "mt-mar-447",
+        "mt-mar-447-2",
+        "mt-dor-recall"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Changes to report",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Some changes need approval first. Others must be reported within 10 or 30 days.",
+      "qa": [
+        {
+          "q": "Do I have to report a change in owners?",
+          "a": "yes",
+          "detail": "Within 10 days. Someone who would gain control needs written notice to the department and its approval before the change.",
+          "citation": "ARM 42.39.311(3)(a); MCA 16-12-104(14)",
+          "source_ids": [
+            "mt-arm-42-39-311",
+            "mt-mca-16-12-104"
+          ]
+        },
+        {
+          "q": "Can I sell my license?",
+          "a": "no",
+          "detail": "Licenses do not transfer. You may sell the business, with its plants, inventory and assets, to another licensed person.",
+          "citation": "MCA 16-12-104(13)",
+          "source_ids": [
+            "mt-mca-16-12-104"
+          ]
+        },
+        {
+          "q": "Do I need approval to remodel?",
+          "a": "yes",
+          "detail": "Get approval before you change the size or capacity of the premises, the public entrances and exits of limited access areas, or the security plan.",
+          "citation": "ARM 42.39.311(5)",
+          "source_ids": [
+            "mt-arm-42-39-311"
+          ]
+        },
+        {
+          "q": "Do I have to disclose a consultant or management company?",
+          "a": "yes",
+          "detail": "Since September 26, 2026 you file the contract and a state form before any work starts, and wait for written notice that the filing is complete. This covers management, consulting, financing, staffing and similar deals with people who are not licensees.",
+          "citation": "ARM 42.39.116",
+          "source_ids": [
+            "mt-mar-902"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mt-arm-42-39-311",
+        "mt-mca-16-12-104",
+        "mt-mar-902"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking and cash",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Banks decide for themselves. A clean license, clean tax filings and clear books make that easier.",
+      "qa": [
+        {
+          "q": "Does the federal government have current guidance for banks?",
+          "a": "yes",
+          "detail": "FinCEN replaced its older memo on December 10, 2026. Banks look at your state license and what it allows. Being in the marijuana business is not, by itself, a reason for a suspicious activity report.",
+          "citation": "FinCEN FIN-2026-G001",
+          "source_ids": [
+            "us-fincen-2026"
+          ]
+        },
+        {
+          "q": "Can the state share my Metrc data with my bank?",
+          "a": "yes",
+          "detail": "The department may share seed-to-sale data with a licensee's bank.",
+          "citation": "MCA 16-12-105(3)",
+          "source_ids": [
+            "mt-mca-16-12-105"
+          ]
+        },
+        {
+          "q": "Can I pay my cannabis tax in cash?",
+          "a": "yes",
+          "detail": "Only at the Helena drop box, weekdays 8 a.m. to 4 p.m. Bring the exact amount in tamper-evident bags with your payment voucher.",
+          "citation": "Department of Revenue, Cannabis Tax",
+          "source_ids": [
+            "mt-dor-tax"
+          ]
+        }
+      ],
+      "source_ids": [
+        "us-fincen-2026",
+        "mt-mca-16-12-105",
+        "mt-dor-tax"
       ]
     }
   ],
@@ -538,22 +1429,72 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail",
-        "testing"
+        "all"
       ],
-      "citation": "ARM 42.39.121",
+      "citation": "ARM 42.39.121; 42.39.105(1), (6)(d); 42.39.311(5)(c), (6); MCA 16-12-207(9), (10)",
       "must_include": [
-        "Access restrictions for limited access areas",
-        "How authorized people are identified",
-        "Electronic monitoring: camera placement on limited access areas and every entrance and exit",
-        "Alarm on perimeter entry points and windows",
-        "Video at 640 x 470 or better, 10 frames per second, kept 60 days",
-        "One secure public entrance"
+        "Written, proactive plan kept on the premises, covering theft, diversion and tampering on site and in transit",
+        "How access to marijuana areas is limited to authorized people, and how those people are identified",
+        "How the premises are monitored electronically",
+        "Alarm on every perimeter entry point and window",
+        "Cameras at 640 x 470 or better, 10 frames per second, all day or on motion, covering limited access areas and every entrance and exit from inside and outside",
+        "Video kept at least 60 days with correct date and time, and copied for the department on request in a listed format such as .mp4, .avi or .wmv",
+        "One secure public entrance",
+        "Theft of marijuana or money reported to the department within 24 hours",
+        "Department approval before any change to the plan"
       ],
       "source_ids": [
-        "mt-arm-42-39-121"
+        "mt-arm-42-39-121",
+        "mt-mar-129",
+        "mt-mar-129-2",
+        "mt-arm-42-39-105",
+        "mt-arm-42-39-311",
+        "mt-mca-16-12-207"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARM 42.39.121(1); 42.39.203(12), (13); MCA 16-12-109(5), 16-12-203(1)(a)",
+      "must_include": [
+        "Steps in the security plan that prevent diversion on site and in transit",
+        "A written reason in Metrc for every package adjustment. No adjustments to cover a bad sale or a transfer that does not match",
+        "Theft and loss recorded in Metrc",
+        "Buy only from licensed sources, and never move product out of Montana",
+        "Metrc access removed when a worker leaves"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-121",
+        "mt-mar-445",
+        "mt-mca-16-12-109",
+        "mt-mca-16-12-203",
+        "mt-dor-metrc"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "MCA 16-12-207(12), 16-12-208(2); ARM 42.39.121(1); 42.39.122",
+      "must_include": [
+        "No one under 21 inside except registered cardholders and workers with a permit",
+        "Only authorized people in limited access areas",
+        "The required entry signs, word for word, at each entry",
+        "Dispensaries: signs that ban on-site use and opening product, and a guardian with any cardholder under 18",
+        "License certificate displayed at each premises",
+        "Inspectors let in right away, with locked areas opened on request"
+      ],
+      "source_ids": [
+        "mt-mca-16-12-207",
+        "mt-mca-16-12-208",
+        "mt-arm-42-39-121",
+        "mt-mar-93",
+        "mt-mca-16-12-210"
       ]
     },
     {
@@ -564,36 +1505,47 @@
         "manufacturing",
         "retail",
         "distribution",
-        "testing"
+        "delivery",
+        "microbusiness"
       ],
-      "citation": "ARM 42.39.203; MCA 16-12-105",
+      "citation": "ARM 42.39.202; 42.39.203 (as amended August 22, 2026); MCA 16-12-105",
       "must_include": [
-        "Metrc is the primary inventory and recordkeeping system",
-        "Unique ID and physical tag on each plant at 12 inches and on every item, harvest lot, process lot and test batch",
-        "Tags bought from the Metrc vendor, kept legible, never reused",
-        "Record wet weight right after harvest (department says by end of business day)",
-        "Record each sale at the time of sale: quantity, pre-tax price, date; check medical daily and monthly limits first",
-        "Record unit counts, weight per unit, waste weight and disposal, theft or loss, and quality assurance samples",
-        "Reconcile all on-site and in-transit inventory in Metrc at close of every business day"
+        "Metrc is the primary inventory and recordkeeping system. Each user has their own login and current training",
+        "Plant tag issued at 12 inches and attached by 18 inches. Package tags on every item, lot, test batch and test sample",
+        "Tags bought from the Metrc vendor, readable, clean, never reused or copied",
+        "Package limits: 5 pounds for flower and trim, 5,000 grams for weight-based process lots",
+        "Harvest date entered at least 72 hours ahead, wet weight of each plant recorded the same day",
+        "All inventory on site and in transit reconciled by 11:59 p.m. every day",
+        "Process lots recorded the day they start, and finished lots and empty packages closed the same day",
+        "No sub-packages before the source package passes testing",
+        "Metrc compliance notices resolved within 30 days",
+        "Outages: keep full records, note the start and end times, and enter everything once access returns"
       ],
       "source_ids": [
-        "mt-arm-42-39-203",
-        "mt-dor-metrc"
+        "mt-arm-42-39-202",
+        "mt-mar-445",
+        "mt-mca-16-12-105",
+        "mt-dor-reconcile"
       ]
     },
     {
-      "policy": "record-retention",
-      "required": "expected",
+      "policy": "track-trace",
+      "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "ARM 42.39.121",
+      "citation": "ARM 42.39.202; 42.39.203(10), (12), (15), (16)",
       "must_include": [
-        "Video kept at least 60 days with date and time stamps",
-        "How copies are produced for inspectors"
+        "Every test result recorded in Metrc",
+        "Sample amounts reconciled by the end of the testing period instead of nightly",
+        "Theft or loss of samples recorded",
+        "Each user on their own login with current training",
+        "Compliance notices resolved within 30 days",
+        "Outage records kept and entered once access returns"
       ],
       "source_ids": [
-        "mt-arm-42-39-121"
+        "mt-arm-42-39-202",
+        "mt-mar-445"
       ]
     },
     {
@@ -603,19 +1555,256 @@
         "cultivation",
         "manufacturing",
         "retail",
-        "distribution"
+        "distribution",
+        "delivery",
+        "microbusiness"
       ],
-      "citation": "ARM 42.39.203(8), (10)",
+      "citation": "ARM 42.39.203(9), (12), (13), (17); 42.39.105(4)",
       "must_include": [
-        "Daily close-of-business reconciliation of on-site and in-transit inventory",
-        "Unit counts and weight per unit recorded for every item",
-        "Theft or loss recorded in Metrc",
-        "Department guidance: audit on-site stock against Metrc daily, or at least weekly",
-        "Department guidance: run package adjustment reports by facility or employee; remake wrong packages instead of adjusting them"
+        "Nightly check by 11:59 p.m. that plant counts, product counts and locations match Metrc",
+        "Label facts panels checked against test results",
+        "A wrong incoming load is rejected and a corrected manifest received",
+        "Unit counts and weight per unit recorded",
+        "A legal-for-trade scale for every weight",
+        "Packages under administrative action quarantined: not sold, changed or used",
+        "Department guidance: audit stock on site daily, or at least weekly, and run package adjustment reports"
       ],
       "source_ids": [
-        "mt-arm-42-39-203",
+        "mt-mar-445",
+        "mt-arm-42-39-105",
         "mt-dor-metrc"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "MCA 15-64-103(3)(a), 16-12-210(3); ARM 42.39.105(6), 42.39.121(5)",
+      "must_include": [
+        "Receipts and a sales log kept 5 years: date, quantity, kind of product and retail price",
+        "Complete records of sales to consumers and cardholders",
+        "Price list and discount records",
+        "Compliance binder at each premises: sign approval, training proof, emergency procedures, security plan and the returns procedure",
+        "Video kept 60 days, and waste video 30 days"
+      ],
+      "source_ids": [
+        "mt-mca-15-64-103",
+        "mt-mca-16-12-210",
+        "mt-arm-42-39-105",
+        "mt-mar-129",
+        "mt-arm-42-39-310",
+        "mt-dor-tax"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "ARM 42.39.602(8), (9); 42.39.607(9); MCA 16-12-210(3)",
+      "must_include": [
+        "Test data and reports kept at least 3 years: quality control data, standard curves, raw instrument data, calculations, certificates of analysis and client reports",
+        "Proficiency testing records kept 3 years",
+        "Records of transactions with licensees",
+        "Paper or electronic, kept on site and ready for inspectors"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-602",
+        "mt-arm-42-39-607",
+        "mt-mca-16-12-210"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "delivery"
+      ],
+      "citation": "ARM 42.39.105(6); 42.39.121(5); 42.39.310(8); MCA 16-12-208(3)",
+      "must_include": [
+        "One binder or file at each premises: sign approval, training proof, emergency procedures, security plan, and your written growing or manufacturing procedures",
+        "Books and records open to the department during business hours",
+        "Video kept 60 days, and waste video 30 days",
+        "Waste contract and third-party agreements on file",
+        "Good practice: keep other records 5 years, the longest Montana period found"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-105",
+        "mt-mar-129",
+        "mt-arm-42-39-310",
+        "mt-mca-16-12-208",
+        "mt-mar-902"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "delivery",
+        "testing"
+      ],
+      "citation": "ARM 42.39.310; 42.39.203(18)",
+      "must_include": [
+        "Waste kept in a secured receptacle you control",
+        "At least 72 hours of notice in Metrc before you destroy anything",
+        "Solids ground and liquids absorbed so the waste is unusable. Whole plants mixed with at least 50% other waste by volume",
+        "Where it goes: compost or digester for plants; landfill, transfer station or incinerator for products",
+        "Metrc record of what, how much, when and why",
+        "Video of the disposal kept 30 days",
+        "Hazardous waste such as spent solvent handled under state hazardous waste rules",
+        "Contractor agreement given to the department before service starts and kept in the binder"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-310",
+        "mt-mar-445"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "ARM 42.39.310; 42.39.409(8); 42.39.105(6)(g)",
+      "must_include": [
+        "Written procedure for destroying returned marijuana and products, kept in the binder",
+        "Returned and failed product kept in a secured receptacle you control",
+        "At least 72 hours of notice in Metrc before you destroy anything",
+        "Product ground or absorbed so it is unusable, then sent to a landfill, transfer station or incinerator",
+        "Metrc record of what, how much, when and why",
+        "Video of the disposal kept 30 days",
+        "Contractor agreement given to the department before service starts and kept in the binder"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-310",
+        "mt-arm-42-39-409",
+        "mt-arm-42-39-105"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "ARM 42.39.312 (as amended July 11, 2026)",
+      "must_include": [
+        "Named recall coordinator with title and contact details",
+        "Isolate affected product at once and stop sales",
+        "Tell the department at once if you decide a recall is needed. Notify cardholders and other licensees",
+        "Plan activated within 24 hours, and other licensees contacted within 24 hours after that",
+        "Press release or other public notice within 48 hours, copied to the department and posted on your website",
+        "Weekly progress reports to the department",
+        "Product destroyed or remediated within 30 business days, with destruction arranged with the department first and recorded in Metrc",
+        "Written cause analysis and corrective action report, and written proof that each step was done",
+        "Updated plan sent within 30 days if the plan has to change"
+      ],
+      "source_ids": [
+        "mt-mar-447",
+        "mt-mar-447-2",
+        "mt-dor-recall"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "MCA 16-12-209; ARM 42.39.610, 42.39.613, 42.39.614",
+      "must_include": [
+        "Final form tested by a licensed lab before any sale. One strain per harvest lot, no composite samples",
+        "Lab collects the sample while an employee watches without helping",
+        "Test batches stored and secured until results are in",
+        "Retest request within 7 calendar days of a failure notice",
+        "Pesticide failure: destroy the batch",
+        "Other failures: remediate once, or up to twice for moisture and residual solvents. Tell the state laboratory the method first",
+        "Remediated batches pass full testing at the same lab before sale",
+        "Dispensaries: stock only product with test passed status in Metrc"
+      ],
+      "source_ids": [
+        "mt-mca-16-12-209",
+        "mt-arm-42-39-610",
+        "mt-arm-42-39-613",
+        "mt-arm-42-39-614",
+        "mt-arm-42-39-409"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "ARM 42.39.602, 42.39.604, 42.39.607, 42.39.610, 42.39.613",
+      "must_include": [
+        "Written quality assurance plan covering quality control, staff training, data traceability, instrument calibration, audits, corrective action, document control, sample retention and method validation",
+        "Plan reviewed and approved every year by the scientific director, and read every year by all staff",
+        "Full-time scientific director, on site most of the time testing is done",
+        "ISO/IEC 17025:2017 accreditation and approved written procedures for each method",
+        "Sampling procedure covering random sampling, sterile technique, training, equipment, transport, custody and records, with a report form for each event",
+        "Proficiency testing at least every six months for each analyte and method",
+        "Failed runs repeated and investigated. Resampling finished within 30 days of a request",
+        "Suspected adulteration refused and reported within 3 business days",
+        "Written permission from the client before a sample goes to another Montana lab"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-602",
+        "mt-arm-42-39-604",
+        "mt-arm-42-39-607",
+        "mt-arm-42-39-610",
+        "mt-arm-42-39-613"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "ARM 42.39.314 to 42.39.320 and 42.39.322; MCA 16-12-208(5), (6), (8), 16-12-215",
+      "must_include": [
+        "Department approval for each label category, package and exit package before use",
+        "Label: strain, product name, Metrc number, harvest or manufacture date, net quantity, tested statement, and QR code to the certificate of analysis",
+        "Marijuana facts panel for the product type. Edibles add ingredients, allergens, servings and the delayed effect warning",
+        "State universal symbol at least 0.33 by 0.33 inches, with the four statutory warnings next to it",
+        "Three rule warnings word for word: keep away from children and pets; may be addictive; intoxicating, do not drive",
+        "Method of manufacture, and any solvent used",
+        "Nothing that appeals to children or looks like a brand of candy, snack or drink. Resealable if it holds more than one serving",
+        "Exit packages child-resistant and opaque, with the statutory warnings and the state QR code",
+        "Seeds and plants: seller and grower names, quantity, strain and symbol"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-314",
+        "mt-arm-42-39-315",
+        "mt-arm-42-39-316",
+        "mt-arm-42-39-317",
+        "mt-arm-42-39-318",
+        "mt-arm-42-39-320",
+        "mt-arm-42-39-322",
+        "mt-mar-93",
+        "mt-mca-16-12-208",
+        "mt-mca-16-12-215"
       ]
     },
     {
@@ -626,118 +1815,98 @@
       ],
       "citation": "MCA 16-12-211; ARM 42.39.123",
       "must_include": [
-        "Advertise marijuana only electronically; brand and business marketing allowed",
-        "No TV, radio, print, flyers, mailers or billboards; no pop-ups; push alerts only to people who opted in",
-        "Age-verify website visitors as 21+; social media private with a 21+ notice; QR codes lead to age-gated pages",
-        "No false or misleading claims, overconsumption, showing use, anyone under 21, health claims or safety claims",
-        "No cartoons, toys, inflatables or other youth appeal; no outdoor mascots",
-        "Outdoor signs: no slang like pot or weed, no product or smoke images, follow local sign rules",
-        "May say products were tested by a licensed lab"
+        "Product advertising only electronic. Brand and business marketing allowed",
+        "No TV, radio, print, flyers, mailers or billboards. No pop-ups. Push alerts only to people who opted in",
+        "Age check for 21 and over on websites and QR code pages. Social media accounts that advertise product kept private with a 21+ notice",
+        "No false claims, overuse, images of people using marijuana, health claims or claims that products are safe",
+        "No cartoons, toys, inflatables or other youth appeal, and no mascots outside",
+        "Outdoor signs: no slang such as pot or weed, no product or smoke images, and proof of local sign approval in the binder",
+        "No discount offers or coupons in ads (department guidance)",
+        "You may say products were tested by a licensed lab"
       ],
       "source_ids": [
         "mt-mca-16-12-211",
         "mt-arm-42-39-123",
-        "mt-dor-ad-guide"
+        "mt-arm-42-39-105",
+        "mt-dor-ad-guide",
+        "mt-dor-holiday-guide"
       ]
     },
     {
       "policy": "vendor-gifts",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
-        "retail"
+        "all"
       ],
-      "citation": "ARM 42.39.123, as applied in Department of Revenue guidance",
+      "citation": "MCA 16-12-207(7), (8); ARM 42.39.116; Department of Revenue guidance",
       "must_include": [
-        "No free marijuana or marijuana products, including samples",
-        "No marijuana as a prize in any contest, lottery, game or competition",
-        "Department guidance: no discount offers or coupons in advertising; in-store pricing displays are not advertising",
-        "Free non-marijuana merchandise, such as hats or lighters, is allowed",
-        "Discounts for food or clothing drive donors only on premises and on age-verified web and social pages"
+        "No free marijuana, products or samples to anyone",
+        "No marijuana as a prize in any lottery, contest, game or competition",
+        "No marijuana brought to events for display or giveaway",
+        "Free non-marijuana items, such as hats or lighters, are allowed",
+        "Discounts for food or clothing drive donors announced only in the store and on age-checked web and social pages",
+        "Any deal that pays or shares revenue with a non-licensee disclosed to the department before it starts"
       ],
       "source_ids": [
-        "mt-dor-holiday-guide",
+        "mt-mca-16-12-207",
+        "mt-mar-902",
         "mt-dor-events",
-        "mt-dor-ad-guide",
-        "mt-arm-42-39-123"
-      ]
-    },
-    {
-      "policy": "waste",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Mont. Admin. R. 42.39.310",
-      "must_include": [
-        "Keep marijuana waste in a secured receptacle the licensee controls",
-        "Render plant waste, solvents, lab waste and failed items unusable; whole plants at least 50% non-marijuana waste by volume",
-        "Give at least 72 hours' notice in the seed-to-sale system before destroying",
-        "Record what, how much, date and reason in the seed-to-sale system",
-        "Video of each disposal kept 30 days",
-        "Approved methods: compost or digester for plants; landfill, transfer station or incinerator for usable marijuana and products",
-        "Third-party waste contractor: give the department the agreement first and keep it in the ARM 42.39.105 binder"
-      ],
-      "source_ids": [
-        "mt-arm-42-39-310"
-      ]
-    },
-    {
-      "policy": "recall",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Mont. Admin. R. 42.39.312",
-      "must_include": [
-        "Written recall plan with a named recall coordinator",
-        "Steps to isolate affected product and keep it from customers",
-        "Steps to retrieve and destroy it, coordinated with the department",
-        "Communications plan",
-        "Tell the department immediately if the licensee decides a recall is needed",
-        "On a required recall: notify cardholders and receiving licensees, issue a press release, copy it to the department, post on website",
-        "Causation analysis, corrective and preventive action reports; track amount affected and returned"
-      ],
-      "source_ids": [
-        "mt-arm-42-39-312"
-      ]
-    },
-    {
-      "policy": "transport",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Mont. Admin. R. 42.39.413",
-      "must_include": [
-        "Seed-to-sale manifest for every trip: locations, license numbers, times, driver and vehicle, each rider's name and signature, products and tag numbers",
-        "Manifest may not be changed after departure; receiver checks product against it and reports differences immediately",
-        "Product locked in a compartment out of public view; vehicle lockable with an alarm and no marijuana markings",
-        "Vehicle may not leave Montana with product",
-        "Finish transport within 7 days; overnight stops noted on the manifest and stored at an endorsed licensed premises",
-        "Report an accident causing product loss to the department within 24 hours"
-      ],
-      "source_ids": [
-        "mt-arm-42-39-413"
+        "mt-dor-holiday-guide"
       ]
     },
     {
       "policy": "employee-training",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "distribution",
+        "delivery",
+        "microbusiness"
       ],
-      "citation": "Mont. Code Ann. § 16-12-226; Mont. Admin. R. 42.39.115",
+      "citation": "MCA 16-12-226, 16-12-208(4); ARM 42.39.105(1), (6)(b), 42.39.115, 42.39.402(2)(g)",
       "must_include": [
-        "Every worker 18+ in any part of the business needs a marijuana worker permit",
-        "Verify a valid permit before anyone works on the premises",
-        "Annual training: identifying, preventing and reporting human trafficking; Montana rules for legal marijuana sales",
-        "Permit renewed yearly with current training certificates",
-        "Workers carry the permit at all times while working; department says it must be visible",
-        "Workers notify the employer in writing within 10 days of a felony conviction or a marijuana, alcohol or tobacco-to-minor citation"
+        "Valid worker permit checked before anyone starts. No one under 18 works or volunteers",
+        "Yearly training: human trafficking, and Montana rules for legal sales. Certificates kept in the binder",
+        "Permits renewed every year, after the training certificates",
+        "Permit worn on the outer layer of clothing at all times",
+        "Written notice to you within 10 days of a felony conviction, a marijuana law citation, or a citation for selling alcohol or tobacco to a minor",
+        "Metrc training finished before a user gets a login",
+        "Chemical extraction staff trained on the closed-loop system and safe solvent handling"
       ],
       "source_ids": [
         "mt-mca-16-12-226",
+        "mt-mca-16-12-208",
+        "mt-arm-42-39-105",
         "mt-arm-42-39-115",
+        "mt-arm-42-39-402",
+        "mt-arm-42-39-202",
+        "mt-dor-worker-permits"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "MCA 16-12-226, 16-12-206(3); ARM 42.39.115, 42.39.602(2), 42.39.604(3)",
+      "must_include": [
+        "Valid worker permit and criminal background check before work",
+        "Fingerprint consent signed every year, with fingerprints at the start and every five years",
+        "No owner or staff member with a felony conviction",
+        "Competency shown before anyone tests, and checked after that",
+        "Quality assurance plan read by all staff every year and after each change",
+        "Yearly human trafficking and legal sales training",
+        "Written notice to you within 10 days of a felony conviction or a listed citation"
+      ],
+      "source_ids": [
+        "mt-mca-16-12-226",
+        "mt-mca-16-12-206",
+        "mt-arm-42-39-115",
+        "mt-arm-42-39-602",
+        "mt-arm-42-39-604",
         "mt-dor-worker-permits"
       ]
     },
@@ -745,86 +1914,369 @@
       "policy": "sales-id",
       "required": "required",
       "applies_to": [
-        "retail"
+        "retail",
+        "microbusiness"
       ],
-      "citation": "Mont. Admin. R. 42.39.409(5), (8), (10)-(12), (14), (17)-(18); 42.39.118(2)",
+      "citation": "ARM 42.39.409; 42.39.118(2); MCA 16-12-207(4), (5), (11), 16-12-224(8), (9), 16-12-515(1)",
       "must_include": [
-        "Refuse adult-use sales without valid unexpired photo ID showing 21+ (state ID, military ID, passport, permanent resident card, certain tribal IDs)",
-        "Refuse medical-rate sales without a valid registry or temporary registry card",
-        "No sales to anyone apparently under the influence",
-        "Products above statutory THC limits only to cardholders",
-        "Sell only \"test passed\" product; record every sale in real time in the seed-to-sale system",
-        "Limit equivalents: 1 oz flower = 8 g concentrate = 800 mg THC in products"
+        "Valid, unexpired photo ID showing 21 or older for every adult-use sale, from the list in the rule",
+        "Valid registry card for every medical-rate sale",
+        "Limits: 1 ounce per adult sale, and 1 ounce a day and 5 ounces a month per cardholder",
+        "Equivalents: 1 ounce of flower equals 8 grams of concentrate or 800 mg of THC in products",
+        "Products over the THC caps sold only to cardholders",
+        "No sale to anyone who appears to be under the influence",
+        "Sales recorded in Metrc in real time, with quantity, pre-tax price and date",
+        "Closed from 8 p.m. to 9 a.m. No drive-up window and no vending machines",
+        "Customers do not handle product outside its package. Staff give no medical advice"
       ],
       "source_ids": [
         "mt-arm-42-39-409",
-        "mt-arm-42-39-118"
+        "mt-arm-42-39-118",
+        "mt-mca-16-12-207",
+        "mt-mca-16-12-224",
+        "mt-mca-16-12-515",
+        "mt-mca-16-12-106",
+        "mt-mar-445"
       ]
     },
     {
-      "policy": "packaging-labeling",
+      "policy": "patient-privacy",
+      "required": "expected",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "MCA 16-12-104(12); ARM 42.39.409(11)",
+      "must_include": [
+        "Data from an ID scan used only to check age, never sold or shared, and deleted within 180 days",
+        "Registry cards checked, with card details open only to staff who need them",
+        "Who may look up cardholder purchase limits in Metrc"
+      ],
+      "source_ids": [
+        "mt-mca-16-12-104",
+        "mt-arm-42-39-409",
+        "mt-mar-445"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "expected",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "ARM 42.39.409(8); 42.39.312(2), (7)",
+      "must_include": [
+        "Log each complaint or return with product, Metrc number and date",
+        "Decide whether to accept the return. Destroy whatever you accept",
+        "Check whether the problem points to a failed test or a health risk, and start the recall plan if it does"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-409",
+        "mt-mar-447"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "distribution",
+        "delivery",
+        "microbusiness"
+      ],
+      "citation": "MCA 16-12-222(4)(b), (7), (8); ARM 42.39.409(17), 42.39.413(3)",
+      "must_include": [
+        "Home delivery only to registered cardholders, never to adult-use customers",
+        "Printed manifest with the cardholder number and address and the dispensary address and license number",
+        "Valid registry card seen before the delivery is completed",
+        "Drivers hold a worker permit and work for the licensee",
+        "Product locked away out of view, in an unmarked vehicle with an alarm",
+        "Daily and monthly purchase limits checked and the sale recorded"
+      ],
+      "source_ids": [
+        "mt-mca-16-12-222",
+        "mt-arm-42-39-409",
+        "mt-arm-42-39-413",
+        "mt-mar-445"
+      ]
+    },
+    {
+      "policy": "transport",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "microbusiness"
       ],
-      "citation": "Mont. Admin. R. 42.39.314, 42.39.319; Mont. Code Ann. § 16-12-215",
+      "citation": "ARM 42.39.413(3)-(16); MCA 16-12-222(4)",
       "must_include": [
-        "Exit packaging child-resistant and opaque; resealable if more than one serving",
-        "No packaging that appeals to children or resembles candy, snack or beverage packaging",
-        "Label: strain, product name, seed-to-sale ID, harvest or make date, net quantity, tested statement, QR code to the COA",
-        "Department universal symbol at least 0.33 x 0.33 in.",
-        "Rule warnings: keep out of reach of children and pets; may be addictive; intoxicating, do not drive",
-        "Four statutory warnings (psychosis risk, pregnancy, nursing, driving is a crime) next to the symbol and on exit packaging",
-        "Point-of-sale education poster at least 8.5 x 11 in.; exit package QR code to an addiction resource"
+        "Carry only your own inventory. Another licensee's product needs a transporter license",
+        "Metrc manifest for every trip: both addresses and license numbers, dates and times, driver license and vehicle, names and signatures of everyone aboard, products, amounts and tag numbers",
+        "Manifest not changed after departure, with a copy to the receiver",
+        "Receiver counts or weighs the load, records it at once and reports any difference to the department at once",
+        "Product in a locked compartment out of view. Vehicle lockable, with an alarm and no marijuana markings",
+        "Trip finished within 7 days. Overnight stops listed on the manifest first and spent at a licensed premises",
+        "Never leave Montana with product",
+        "Manifest shown to officers and inspectors on request"
       ],
       "source_ids": [
-        "mt-arm-42-39-314",
-        "mt-arm-42-39-319",
-        "mt-mca-16-12-215"
+        "mt-arm-42-39-413",
+        "mt-mca-16-12-222",
+        "mt-arm-42-39-405",
+        "mt-arm-42-39-401",
+        "mt-arm-42-39-409"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "distribution",
+        "delivery"
+      ],
+      "citation": "ARM 42.39.413, 42.39.420; MCA 16-12-222",
+      "must_include": [
+        "Drivers with a valid Montana license and a worker permit, employed by the transporter",
+        "Metrc manifest for every trip: both addresses and license numbers, or the cardholder number, with dates, vehicle, names and signatures, products, amounts and tag numbers",
+        "Actual departure and arrival times recorded in Metrc",
+        "Manifest not changed after departure, with a copy to the receiver",
+        "Product in a locked compartment out of view. Vehicle lockable, with an alarm and no marijuana markings",
+        "Trip finished within 7 days. Overnight stops listed first and spent at a licensed premises",
+        "Crash with product loss reported to the department within 24 hours",
+        "Storage only at an endorsed site, for up to 48 hours, not shared with another marijuana business",
+        "No sales, no delivery to adult-use customers, and never leave Montana with product"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-413",
+        "mt-arm-42-39-420",
+        "mt-mca-16-12-222"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "ARM 42.39.417(5), 42.39.413(4)-(15), 42.39.420, 42.39.610(2), (4)",
+      "must_include": [
+        "Printed Metrc manifest for each sample run",
+        "Sample custody and storage conditions kept from pickup to the lab",
+        "Samples locked away out of view in an unmarked vehicle with an alarm",
+        "Report form: client, address, sampler badge number, vehicle, and start and end times",
+        "Storage endorsement for overnight storage at a separate site, for up to 48 hours"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-417",
+        "mt-arm-42-39-413",
+        "mt-arm-42-39-420",
+        "mt-arm-42-39-610",
+        "mt-mca-16-12-222"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "ARM 42.39.401(6)-(10), 42.39.402, 42.39.403",
+      "must_include": [
+        "Written procedures for each category and type of product, for cleaning equipment and surfaces, for handling solvents, gases and chemicals, and for waste",
+        "Detailed instructions for each product",
+        "Food-grade equipment and surfaces, drinking-quality water, and hand washing",
+        "Safety checks before each run",
+        "Chemical extraction: closed-loop system, equipment approved by the fire code official, an eye-wash station in each room, safety data sheets on site, and no Class 1 solvents",
+        "Never used: canned camp or torch fuel, denatured alcohol, synthetic cannabinoids",
+        "Not infused: meat, foods that need temperature control, or garlic, onion and other root vegetables in oil",
+        "Cold products kept refrigerated or frozen, and labeled that way"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-401",
+        "mt-arm-42-39-402",
+        "mt-arm-42-39-403"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "ARM 42.39.409(8), (13), (15)",
+      "must_include": [
+        "Deli-style sales: a written procedure for sterile handling of flower, ready for inspection",
+        "Cold products kept refrigerated or frozen until sale, and labeled that way",
+        "Customers do not handle product outside its package"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-409"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "ARM 42.39.405(7)-(10); MCA 16-12-104(4)",
+      "must_include": [
+        "Written manual: when and how each pesticide or other chemical is applied",
+        "Safety data sheet and original label, or a copy, for every pesticide, fertilizer and chemical on site",
+        "Log of every chemical used, kept in Metrc and updated monthly",
+        "Manual revised when practice changes",
+        "Montana Pesticides Act followed"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-405",
+        "mt-mca-16-12-104"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "ARM 42.39.405(7)(b), (8)",
+      "must_include": [
+        "Written water use steps",
+        "Written wastewater disposal steps",
+        "Kept in the growing manual on site and revised when practice changes"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-405"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARM 42.39.105(5), (6)(c); 42.39.602(10)",
+      "must_include": [
+        "Written procedures for fire",
+        "Written procedures for chemical spills",
+        "Written procedures for other emergencies at each premises",
+        "Kept in the binder at each premises and shown to inspectors"
+      ],
+      "source_ids": [
+        "mt-arm-42-39-105",
+        "mt-arm-42-39-602"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "ARM 42.39.105(7), 42.39.116, 42.39.311(3)-(5); MCA 16-12-104(14)",
+      "must_include": [
+        "Names and proof of Montana residency for everyone with day-to-day control, filed with the application, at each renewal and within 30 days of a change",
+        "Changes to owners or people with a financial interest, hours, or a closure of more than 30 days reported within 10 days",
+        "Department approval before anyone gains a controlling interest",
+        "Department approval before changes to premises size, public entrances or the security plan",
+        "Third-party contracts disclosed on the state form with full copies before work starts. No work until the department says in writing that the filing is complete",
+        "Changes to those contracts filed before they take effect"
+      ],
+      "source_ids": [
+        "mt-mar-155",
+        "mt-mar-902",
+        "mt-arm-42-39-311",
+        "mt-mca-16-12-104"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "FinCEN FIN-2026-G001; MCA 15-64-103(3), 16-12-105(3)",
+      "must_include": [
+        "State license and what it allows, ready for the bank",
+        "Medical and adult-use sales shown apart",
+        "Sales log, Metrc reports and quarterly tax returns on file",
+        "Cash counts and deposits matched to sales"
+      ],
+      "source_ids": [
+        "us-fincen-2026",
+        "mt-mca-15-64-103",
+        "mt-mca-16-12-105",
+        "mt-dor-tax"
       ]
     }
   ],
   "pain_points": [
     {
+      "id": "location-freeze",
+      "title": "No new locations until July 2027",
+      "who": "New applicants and growing businesses",
+      "problem": "From July 1, 2025 to June 30, 2027 the state may license only existing premises. A newcomer has to take over a licensed site, and an existing business cannot add a brand new one.",
+      "elsewhere": "New Mexico has no statewide cap on licenses.",
+      "reform_ideas": [
+        {
+          "idea": "Let the freeze end on July 1, 2027, as the law now says",
+          "example": "Montana, MCA 16-12-201(1)(b)",
+          "source_ids": [
+            "mt-mca-16-12-201"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mt-mca-16-12-201",
+        "mt-dor-license",
+        "nm-nmsa-26-2c"
+      ]
+    },
+    {
       "id": "indoor-only",
       "title": "Licensed growing must be indoors",
       "who": "Small and rural growers",
-      "problem": "Licensed cultivation may only happen in an indoor facility. Only licensees who were growing outdoors before November 3, 2020 may continue outdoors. New growers carry indoor building, lighting and power costs from day one.",
-      "elsewhere": "Arizona allows outdoor grows if they are surrounded by solid 10-foot walls. New Mexico rules require a lighting diagram only for indoor and mixed-light grows, which means other grow types are licensed too.",
+      "problem": "Licensed cultivation may only happen in an indoor facility. Only licensees who grew outdoors before November 3, 2020 may continue, and they may not expand. A new grower needs a building from day one.",
+      "elsewhere": "Arizona allows outdoor grows behind solid 10-foot walls.",
       "reform_ideas": [
         {
-          "idea": "Allow new outdoor or greenhouse cultivation licenses with security standards",
-          "example": "Arizona outdoor cultivation rule, 9 A.A.C. 18, R9-18-312",
+          "idea": "Allow new outdoor or greenhouse licenses with security standards",
+          "example": "Arizona outdoor cultivation rule, Ariz. Admin. Code R9-18-312(A)(2)",
           "source_ids": [
             "az-aac-9-18"
           ]
         }
       ],
       "source_ids": [
-        "mt-mca-16-12-223"
+        "mt-mca-16-12-223",
+        "mt-arm-42-39-405",
+        "az-aac-9-18"
       ]
     },
     {
       "id": "tax-rate",
       "title": "20% adult-use tax",
       "who": "Dispensaries and their customers",
-      "problem": "Adult-use dispensaries pay a 20% state tax on the retail price (medical pays 4%).",
-      "elsewhere": "Arizona's adult-use excise tax is 16%. New Mexico's was 13% from July 1, 2025, rising each year to 18% in July 2030.",
+      "problem": "Adult-use sales carry a 20% state tax on the retail price, and counties may add up to 3%. Medical sales pay 4%.",
+      "elsewhere": "Arizona's adult-use excise tax is 16%. New Mexico's is 14% from July 1, 2026, rising one point a year to 18% in July 2030.",
       "reform_ideas": [],
       "source_ids": [
         "mt-mca-15-64-102",
+        "mt-mca-16-12-310",
         "az-ars-42-5452",
-        "nm-trd-2025-changes"
+        "nm-trd-excise"
       ]
     },
     {
       "id": "tier-ladder",
       "title": "New growers start small and climb one tier at a time",
       "who": "New cultivators",
-      "problem": "A business licensed after July 1, 2025 must start at Tier 2 (2,500 sq ft) or lower and can move up only one tier at a time. The micro tier is 250 square feet for $1,000, plus a nonrefundable 20% processing fee at each application and renewal.",
-      "elsewhere": "New Mexico's $1,000 producer microbusiness allows up to 200 mature plants and pays no per-plant fees.",
+      "problem": "A business not licensed before July 1, 2025 must start at Tier 2 (2,500 square feet) or lower. To move up one tier it must use all its canopy and have sold at least 80% of its last two quarters of product, or show another market. The micro tier is 250 square feet for $1,000 a year.",
+      "elsewhere": "New Mexico's $1,000 producer microbusiness allows up to 200 mature plants and pays no plant fees.",
       "reform_ideas": [],
       "source_ids": [
         "mt-mca-16-12-223",
@@ -836,7 +2288,7 @@
       "id": "county-opt-in",
       "title": "Many counties need a local vote first",
       "who": "Businesses in counties that voted against I-190",
-      "problem": "In counties where most voters rejected I-190, a business cannot open until local voters approve that license category by petition and election. Voters anywhere can later prohibit categories, effective 90 days after the election.",
+      "problem": "In counties where most voters rejected I-190, local voters must approve a license category by petition and election before it can open. Voters anywhere can later prohibit a category, effective on the 90th day after the election.",
       "elsewhere": "New Mexico law bars local governments from completely prohibiting licensees.",
       "reform_ideas": [
         {
@@ -848,13 +2300,14 @@
         }
       ],
       "source_ids": [
-        "mt-mca-16-12-301"
+        "mt-sb27-2025",
+        "nm-nmsa-26-2c"
       ]
     }
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "$1,000 for the micro tier (250 sq ft canopy, indoor)",
+      "display": "$1,000 for the micro tier (250 square feet of canopy, indoors)",
       "usd": 1000,
       "source_ids": [
         "mt-arm-42-39-104",
@@ -862,7 +2315,7 @@
       ]
     },
     "application_fee": {
-      "display": "Nonrefundable processing fee of 20% of the license fee ($200 for the micro tier), plus $30 per background check",
+      "display": "20% of the license fee, paid up front and not refunded ($200 for the micro tier), plus $30 per background check",
       "usd": 200,
       "source_ids": [
         "mt-arm-42-39-104"
@@ -876,9 +2329,10 @@
       ]
     },
     "other_cannabis_taxes": {
-      "display": "4% of the retail price on medical sales",
+      "display": "4% on medical sales; local tax of up to 3% where voters approve it",
       "source_ids": [
-        "mt-mca-15-64-102"
+        "mt-mca-15-64-102",
+        "mt-mca-16-12-310"
       ]
     },
     "track_trace_system": {
@@ -888,77 +2342,478 @@
       ]
     },
     "small_or_craft_cultivation_license": {
-      "display": "Yes: micro tier canopy, up to 250 sq ft",
+      "display": "Yes: micro tier, up to 250 square feet",
       "yes": true,
       "source_ids": [
         "mt-mca-16-12-223"
       ]
     },
     "microbusiness_license": {
-      "display": "No microbusiness license by that name; a combined-use license ($7,500) exists",
+      "display": "No. The only combined grow and store license is reserved for Montana tribes",
       "yes": false,
       "source_ids": [
-        "mt-arm-42-39-104"
+        "mt-mca-16-12-104",
+        "mt-mca-16-12-225"
       ]
     },
     "license_cap": {
-      "display": "No statewide cap in the cultivator licensing law; new businesses start at Tier 2 or lower",
-      "yes": false,
+      "display": "Yes, a freeze: no new locations until July 1, 2027",
+      "yes": true,
       "source_ids": [
-        "mt-mca-16-12-223"
+        "mt-mca-16-12-201"
       ]
     },
     "local_opt_out": {
       "display": "Yes: counties that voted against I-190 need a local vote to allow businesses, and voters anywhere can prohibit them",
       "yes": true,
       "source_ids": [
-        "mt-mca-16-12-301"
+        "mt-sb27-2025"
       ]
     },
-    "delivery_allowed": null,
-    "social_equity_program": null,
-    "direct_to_consumer_from_farm": null
+    "delivery_allowed": {
+      "display": "To registered cardholders only, not to adult-use customers",
+      "yes": true,
+      "source_ids": [
+        "mt-mca-16-12-222",
+        "mt-arm-42-39-409"
+      ]
+    },
+    "social_equity_program": {
+      "display": "No social equity license type in the law. Eight combined-use licenses are reserved for Montana tribes",
+      "yes": false,
+      "source_ids": [
+        "mt-mca-16-12-104",
+        "mt-mca-16-12-225"
+      ]
+    },
+    "direct_to_consumer_from_farm": {
+      "display": "Not on a grow license alone. A grower may also hold a dispensary license",
+      "yes": false,
+      "source_ids": [
+        "mt-arm-42-39-405",
+        "mt-mca-16-12-203"
+      ]
+    }
   },
   "legislature": {
     "find_legislator_url": "https://www.legmt.gov/districts/",
     "legislature_url": "https://legmt.gov/",
-    "committees": [],
+    "committees": [
+      {
+        "name": "House Business and Labor (heard HB 636 and SB 27 in 2025)",
+        "url": "https://projects.montanafreepress.org/capitol-tracker-2025/bills/hb-636/"
+      },
+      {
+        "name": "Senate Business, Labor and Economic Affairs (heard HB 636 and SB 27 in 2025)",
+        "url": "https://projects.montanafreepress.org/capitol-tracker-2025/bills/sb-27/"
+      }
+    ],
     "source_ids": [
-      "mt-leg-districts"
+      "mt-leg-districts",
+      "mt-news-hb636",
+      "mt-news-sb27"
     ]
   },
   "sources": [
     {
-      "id": "mt-dor-cannabis",
-      "kind": "regulator",
-      "publisher": "Montana Department of Revenue",
-      "title": "Cannabis regulation",
-      "url": "https://revenue.mt.gov/card/cannabis/",
-      "retrieved_on": "2026-11-15"
-    },
-    {
-      "id": "mt-arm-42-39",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
-      "title": "ARM Chapter 42.39, Cannabis Control (subchapter list)",
-      "url": "https://www.law.cornell.edu/regulations/montana/department-42/chapter-42.39",
-      "retrieved_on": "2026-11-27"
-    },
-    {
       "id": "mt-arm-42-39-104",
-      "kind": "statute",
+      "kind": "compilation",
       "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
-      "title": "ARM 42.39.104, License, application, and renewal fees (amended effective 3/23/2024)",
-      "url": "https://www.law.cornell.edu/regulations/montana/ARM-42-39-104",
-      "retrieved_on": "2026-10-31"
+      "title": "ARM 42.39.104, License, application, and renewal fees",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.104",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-105",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.105, General licensee requirements (copy predates the September 26, 2026 change; subsections (1) to (6) unchanged)",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.105",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "id": "mt-arm-42-39-107",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.107, License and endorsement application process",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.107",
+      "retrieved_on": "2026-10-14"
+    },
+    {
+      "id": "mt-arm-42-39-115",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.115, Worker permits",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.115",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "mt-arm-42-39-118",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.118, Allowable amounts",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.118",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mt-arm-42-39-121",
-      "kind": "statute",
+      "kind": "compilation",
       "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
-      "title": "ARM 42.39.121, Licensed premises - security requirements",
+      "title": "ARM 42.39.121, Licensed premises, security requirements (copy predates the September 5, 2026 change)",
       "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.121",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-15"
+    },
+    {
+      "id": "mt-arm-42-39-123",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.123, Advertising",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.123",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "mt-arm-42-39-202",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.202, Seed-to-sale tracking system user requirements",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.202",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-310",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.310, Waste management",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.310",
+      "retrieved_on": "2026-10-06"
+    },
+    {
+      "id": "mt-arm-42-39-311",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.311, Reporting requirements",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.311",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "mt-arm-42-39-314",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.314, General labeling requirements (copy predates the August 22, 2026 change)",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.314",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "id": "mt-arm-42-39-315",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.315, Labeling requirements for marijuana flower",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.315",
+      "retrieved_on": "2026-10-29"
+    },
+    {
+      "id": "mt-arm-42-39-316",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.316, Labeling of ingestible marijuana-infused products",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.316",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "id": "mt-arm-42-39-317",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.317, Labeling of non-ingestible marijuana-infused products",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.317",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-318",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.318, Labeling requirements for marijuana concentrates and extracts",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.318",
+      "retrieved_on": "2026-10-31"
+    },
+    {
+      "id": "mt-arm-42-39-320",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.320, Packaging and labeling applications, fees and approval",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.320",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-322",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.322, Labeling of seeds or plants",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.322",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-401",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.401, Marijuana manufacturer licenses, general provisions",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.401",
+      "retrieved_on": "2026-10-21"
+    },
+    {
+      "id": "mt-arm-42-39-402",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.402, Manufacturer license, chemical manufacturing",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.402",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "id": "mt-arm-42-39-403",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.403, Manufacturer licensee, infused products",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.403",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-405",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.405, Marijuana cultivator licenses",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.405",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "mt-arm-42-39-409",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.409, Marijuana dispensary licenses",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.409",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-413",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.413, Transportation; marijuana transporter licenses",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.413",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-415",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.415, Combined use licenses",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.415",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-417",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.417, Marijuana testing laboratory licenses",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.417",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-420",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.420, Marijuana storage facility endorsement",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.420",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-501",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.501, Inspections",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.501",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-502",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.502, Deficiency reports",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.502",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-503",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.503, Violations, procedures, aggravating and mitigating circumstances",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.503",
+      "retrieved_on": "2026-10-30"
+    },
+    {
+      "id": "mt-arm-42-39-507",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.507, Civil penalties",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.507",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-602",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.602, Testing laboratory general requirements",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.602",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-604",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.604, Testing laboratory quality assurance program",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.604",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-607",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.607, Testing laboratory required proficiency testing",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.607",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-arm-42-39-610",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.610, Quality assurance sampling protocol",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.610",
+      "retrieved_on": "2026-11-12"
+    },
+    {
+      "id": "mt-arm-42-39-613",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.613, Failed laboratory test samples",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.613",
+      "retrieved_on": "2026-10-30"
+    },
+    {
+      "id": "mt-arm-42-39-614",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM 42.39.614, Quality assurance testing requirements",
+      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.614",
+      "retrieved_on": "2026-11-12"
+    },
+    {
+      "id": "mt-mca-16-12-104",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-104 (2025), Department responsibilities, licensure",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0010/section_0040/0160-0120-0010-0040.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-16-12-105",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-105 (2025), Seed-to-sale tracking",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0010/section_0050/0160-0120-0010-0050.html",
+      "retrieved_on": "2026-11-07"
+    },
+    {
+      "id": "mt-mca-16-12-106",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-106 (2025), Personal use and cultivation",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0010/section_0060/0160-0120-0010-0060.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-16-12-109",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-109 (2025), Penalties",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0010/section_0090/0160-0120-0010-0090.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-16-12-201",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-201 (2025), Licensing of cultivators, manufacturers and dispensaries",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0010/0160-0120-0020-0010.html",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "id": "mt-mca-16-12-203",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-203 (2025), Licensing criteria",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0030/0160-0120-0020-0030.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-16-12-206",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-206 (2025), Testing laboratories",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0060/0160-0120-0020-0060.html",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "mt-mca-16-12-207",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-207 (2025), Licensing as privilege, criteria",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0070/0160-0120-0020-0070.html",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "mt-mca-16-12-208",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-208 (2025), Restrictions",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0080/0160-0120-0020-0080.html",
+      "retrieved_on": "2026-12-15"
+    },
+    {
+      "id": "mt-mca-16-12-209",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-209 (2025), Testing",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0090/0160-0120-0020-0090.html",
+      "retrieved_on": "2026-11-08"
+    },
+    {
+      "id": "mt-mca-16-12-210",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-210 (2025), Inspections, procedures",
+      "url": "https://archive.legmt.gov/bills/MCA/title_0160/chapter_0120/part_0020/section_0100/0160-0120-0020-0100.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-16-12-211",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-211 (2025), Limitations on advertising",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0110/0160-0120-0020-0110.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-16-12-215",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-215 (2025), Warning labels and point-of-sale poster (version effective July 1, 2026)",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0150/0160-0120-0020-0150.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-16-12-222",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-222 (2025), Marijuana transporter license",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0220/0160-0120-0020-0220.html",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mt-mca-16-12-223",
@@ -969,20 +2824,204 @@
       "retrieved_on": "2026-12-02"
     },
     {
-      "id": "mt-mca-16-12-301",
+      "id": "mt-mca-16-12-224",
       "kind": "statute",
       "publisher": "Montana Legislature",
-      "title": "MCA 16-12-301 (2025), Local government authority to regulate; opt-in requirement in certain counties",
-      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0030/section_0010/0160-0120-0030-0010.html",
-      "retrieved_on": "2026-12-18"
+      "title": "MCA 16-12-224 (2025), Licensing of dispensaries",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0240/0160-0120-0020-0240.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-16-12-225",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-225 (2025), Combined-use licenses",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0250/0160-0120-0020-0250.html",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "id": "mt-mca-16-12-226",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-226 (2025), Marijuana worker permit",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0260/0160-0120-0020-0260.html",
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "mt-mca-16-12-310",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-310 (2025), Limit on local-option marijuana excise tax rate",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0030/section_0100/0160-0120-0030-0100.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-16-12-515",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 16-12-515 (2025), Registered cardholder limits",
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0050/section_0150/0160-0120-0050-0150.html",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mt-mca-15-64-102",
       "kind": "statute",
       "publisher": "Montana Legislature",
-      "title": "MCA 15-64-102 (2025), Marijuana tax",
+      "title": "MCA 15-64-102 (2025), Tax on marijuana sales",
       "url": "https://mca.legmt.gov/bills/mca/title_0150/chapter_0640/part_0010/section_0020/0150-0640-0010-0020.html",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mca-15-64-103",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "MCA 15-64-103 (2025), Returns, payment, recordkeeping",
+      "url": "https://mca.legmt.gov/bills/mca/title_0150/chapter_0640/part_0010/section_0030/0150-0640-0010-0030.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-sb27-2025",
+      "kind": "statute",
+      "publisher": "Montana Legislature",
+      "title": "Chapter 350, Laws of 2025 (SB 27), section 6, MCA 16-12-301, Local government authority",
+      "url": "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0350.pdf",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "id": "mt-mar-155",
+      "kind": "statute",
+      "publisher": "Montana Department of Revenue",
+      "title": "MAR Notice 2026-155.2, ARM 42.39.102 and 42.39.105, day-to-day operational control (effective September 26, 2026)",
+      "url": "https://revenue.mt.gov/news/rules-hearing/MAR-Notice-2026-155-2",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mar-902",
+      "kind": "statute",
+      "publisher": "Montana Department of Revenue",
+      "title": "MAR Notice 2026-902.2, new rule ARM 42.39.116, third-party contractual relationships (effective September 26, 2026)",
+      "url": "https://revenue.mt.gov/news/rules-hearing/MAR-Notice-2026-902-2",
+      "retrieved_on": "2026-09-26"
+    },
+    {
+      "id": "mt-mar-445",
+      "kind": "statute",
+      "publisher": "Montana Department of Revenue",
+      "title": "MAR Notice 2026-445.2, ARM 42.39.203, seed-to-sale tracking and reconciliation (effective August 22, 2026)",
+      "url": "https://revenue.mt.gov/news/rules-hearing/MAR-Notice-2026-445-2",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "mt-mar-93",
+      "kind": "statute",
+      "publisher": "Montana Department of Revenue",
+      "title": "MAR Notice 2026-93.2, ARM 42.39.122, 42.39.314 and 42.39.319, signs, labels and packaging (effective August 22, 2026)",
+      "url": "https://revenue.mt.gov/news/rules-hearing/MAR-Notice-2026-93-2",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-mar-447",
+      "kind": "statute",
+      "publisher": "Montana Department of Revenue",
+      "title": "MAR Notice 2026-447.1, ARM 42.39.312, marijuana recalls (text, adopted as proposed)",
+      "url": "https://revenuefiles.mt.gov/files/Posts/rules-hearings/MAR-No-2026-447-1.pdf",
+      "retrieved_on": "2026-10-01"
+    },
+    {
+      "id": "mt-mar-447-2",
+      "kind": "statute",
+      "publisher": "Montana Department of Revenue",
+      "title": "MAR Notice 2026-447.2, adoption of ARM 42.39.312 (effective July 11, 2026)",
+      "url": "https://revenuefiles.mt.gov/files/Posts/rules-hearings/MAR-No-2026-447-2.pdf",
+      "retrieved_on": "2026-10-19"
+    },
+    {
+      "id": "mt-mar-129",
+      "kind": "statute",
+      "publisher": "Montana Department of Revenue",
+      "title": "MAR Notice 2026-129.1, ARM 42.39.121, security requirements (text, adopted as proposed)",
+      "url": "https://revenue.mt.gov/news/rules-hearing/MAR-Notice-2026-129-1",
+      "retrieved_on": "2026-09-28"
+    },
+    {
+      "id": "mt-mar-129-2",
+      "kind": "statute",
+      "publisher": "Montana Department of Revenue",
+      "title": "MAR Notice 2026-129.2, adoption of ARM 42.39.121 (effective September 5, 2026)",
+      "url": "https://revenue.mt.gov/news/rules-hearing/MAR-Notice-2026-129-2",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-recall",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "Marijuana recall rule effective July 11, 2026",
+      "url": "https://revenue.mt.gov/news/recent-news/marijuana-recall-rule-effective",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-reconcile",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "Seed-to-sale reconciliation, key changes",
+      "url": "https://revenue.mt.gov/news/recent-news/reconciliation-key-changes",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-label",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "HB 792 labeling materials",
+      "url": "https://revenue.mt.gov/card/cannabis/labeling-materials",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-2025",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "2025 Legislative Updates: New Cannabis Laws in Montana",
+      "url": "https://revenue.mt.gov/card/cannabis/2025-legislative-updates",
+      "retrieved_on": "2026-10-27"
+    },
+    {
+      "id": "mt-dor-faq",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "Cannabis FAQs",
+      "url": "https://revenue.mt.gov/card/cannabis/faqs",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-license",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "General License Information",
+      "url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/general-license-information",
+      "retrieved_on": "2026-10-21"
+    },
+    {
+      "id": "mt-dor-relinquish",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "Cannabis License Relinquishment Process",
+      "url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/relinquishment-process",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-resolution",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "Violation and Resolution Process",
+      "url": "https://revenue.mt.gov/card/cannabis/violation-resolution-process",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-tax",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "Cannabis Tax",
+      "url": "https://revenue.mt.gov/taxes/miscellaneous-taxes-and-fees/cannabis/",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "mt-dor-metrc",
@@ -990,7 +3029,63 @@
       "publisher": "Montana Department of Revenue",
       "title": "METRC Seed-to-Sale Tracking",
       "url": "https://revenue.mt.gov/cannabis/seed-to-sale-tracking",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-worker-permits",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue, Cannabis Control Division",
+      "title": "Worker Permits",
+      "url": "https://revenue.mt.gov/cannabis/worker-permits",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-holiday-guide",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue, Cannabis Control Division",
+      "title": "Holiday Guide for Montana Marijuana Retailers (footer 02/24)",
+      "url": "https://revenue.mt.gov/files/Cannabis/Holiday-Guide-for-Montana-Marijuana-Retailers.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-events",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue, Cannabis Control Division",
+      "title": "Marijuana Engagements and Events",
+      "url": "https://revenue.mt.gov/files/Cannabis/Marijuana-Engagements-and-Events.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-civil-penalties",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue, Cannabis Control Division",
+      "title": "Civil Penalties (cannabis violation and penalty schedule)",
+      "url": "https://revenuefiles.mt.gov/cannabis/civil-penalties",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mt-dor-ad-guide",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue, Cannabis Control Division",
+      "title": "Cannabis Business Marketing & Advertising Guide",
+      "url": "https://revenue.mt.gov/card/cannabis/marketing-advertising-guide",
+      "retrieved_on": "2026-10-20"
+    },
+    {
+      "id": "mt-dor-cannabis",
+      "kind": "regulator",
+      "publisher": "Montana Department of Revenue",
+      "title": "Cannabis regulation",
+      "url": "https://revenue.mt.gov/card/cannabis/",
+      "retrieved_on": "2026-11-15"
+    },
+    {
+      "id": "mt-arm-42-39",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (copy of the Administrative Rules of Montana)",
+      "title": "ARM Chapter 42.39, Cannabis Control (subchapter list)",
+      "url": "https://www.law.cornell.edu/regulations/montana/department-42/chapter-42.39",
+      "retrieved_on": "2026-11-27"
     },
     {
       "id": "mt-leg-districts",
@@ -1001,12 +3096,36 @@
       "retrieved_on": "2026-12-18"
     },
     {
+      "id": "mt-news-hb636",
+      "kind": "news",
+      "publisher": "Montana Free Press",
+      "title": "2025 Capitol Tracker, HB 636 (committee history)",
+      "url": "https://projects.montanafreepress.org/capitol-tracker-2025/bills/hb-636/",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "id": "mt-news-sb27",
+      "kind": "news",
+      "publisher": "Montana Free Press",
+      "title": "2025 Capitol Tracker, SB 27 (committee history)",
+      "url": "https://projects.montanafreepress.org/capitol-tracker-2025/bills/sb-27/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "us-fincen-2026",
+      "kind": "government",
+      "publisher": "Financial Crimes Enforcement Network",
+      "title": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+      "url": "https://www.fincen.gov/sites/default/files/100/FinCEN-Guidance-FIN-2026-G001.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
       "id": "az-aac-9-18",
       "kind": "statute",
       "publisher": "Arizona Department of Health Services",
-      "title": "9 A.A.C. 18, Articles 1-4, Adult Use of Marijuana (unofficial version, effective November 1, 2024)",
-      "url": "https://www.azdhs.gov/documents/licensing/adult-use-marijuana/9AAC18-Art1-4.pdf",
-      "retrieved_on": "2026-12-18"
+      "title": "9 A.A.C. 18, Adult-Use Marijuana Program (unofficial version, effective July 1, 2026), read through R9-18-314(C)(4)",
+      "url": "https://www.azdhs.gov/documents/licensing/adult-use-marijuana/rules/9aac18-effective-7-1-26.pdf",
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "az-ars-42-5452",
@@ -1014,175 +3133,39 @@
       "publisher": "Arizona State Legislature",
       "title": "A.R.S. § 42-5452, Levy and rate of tax",
       "url": "https://www.azleg.gov/ars/42/05452.htm",
-      "retrieved_on": "2026-11-28"
+      "retrieved_on": "2026-12-21"
     },
     {
-      "id": "nm-trd-2025-changes",
+      "id": "nm-trd-excise",
       "kind": "government",
       "publisher": "New Mexico Taxation and Revenue Department",
-      "title": "New tax and fee changes beginning July 1 (June 4, 2025)",
-      "url": "https://www.tax.newmexico.gov/wp-content/uploads/2025/06/2025.06.04_New-tax-and-fee-changes-beginning-July-1.pdf",
-      "retrieved_on": "2026-12-18"
+      "title": "Cannabis Excise Tax",
+      "url": "https://www.tax.newmexico.gov/businesses/cannabis-excise-tax/",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nm-nmac-16-8-11",
       "kind": "statute",
       "publisher": "New Mexico State Records Center and Archives",
       "title": "16.8.11 NMAC, Fees",
-      "url": "https://www.srca.nm.gov/parts/title16/16.008.0011.html",
-      "retrieved_on": "2026-12-18"
+      "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/59814a08-cad1-4a4c-ba95-e6c274186121/16.008.0011.html",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "nm-nmsa-26-2c",
       "kind": "statute",
       "publisher": "New Mexico Regulation and Licensing Department",
-      "title": "NMSA 1978, Chapter 26, Article 2C, Cannabis Regulation Act (copy posted by the department, August 2023)",
+      "title": "Cannabis Regulation Act, NMSA 1978, Chapter 26, Article 2C (copy posted by the department, August 2023)",
       "url": "https://www.rld.nm.gov/wp-content/uploads/2023/08/ARTICLE-2C-Cannabis-Regulation-_-Chapter-26-Drugs-and-Cosmetics.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "mt-arm-42-39-203",
-      "kind": "statute",
-      "publisher": "Legal Information Institute (copy of Administrative Rules of Montana)",
-      "title": "ARM 42.39.203, Seed-to-Sale Tracking and Reconciliation (amended eff. 8/27/2022)",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.203",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-arm-42-39-123",
-      "kind": "statute",
-      "publisher": "Legal Information Institute (copy of Administrative Rules of Montana)",
-      "title": "ARM 42.39.123, Advertising (amended eff. 3/23/2024)",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.123",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-mca-16-12-211",
-      "kind": "statute",
-      "publisher": "Montana Legislature",
-      "title": "MCA 16-12-211 (2025), Limitations on advertising - rulemaking",
-      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0110/0160-0120-0020-0110.html",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-dor-ad-guide",
+      "id": "mt-dor-aug26",
       "kind": "regulator",
-      "publisher": "Montana Department of Revenue, Cannabis Control Division",
-      "title": "Cannabis Business Marketing & Advertising Guide",
-      "url": "https://revenue.mt.gov/card/cannabis/marketing-advertising-guide",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-dor-holiday-guide",
-      "kind": "regulator",
-      "publisher": "Montana Department of Revenue, Cannabis Control Division",
-      "title": "Holiday Guide for Montana Marijuana Retailers (footer 02/24)",
-      "url": "https://revenue.mt.gov/files/Cannabis/Holiday-Guide-for-Montana-Marijuana-Retailers.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-dor-events",
-      "kind": "regulator",
-      "publisher": "Montana Department of Revenue, Cannabis Control Division",
-      "title": "Marijuana Engagements and Events",
-      "url": "https://revenue.mt.gov/files/Cannabis/Marijuana-Engagements-and-Events.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-arm-42-39-310",
-      "kind": "statute",
-      "publisher": "Administrative Rules of Montana (via Cornell LII)",
-      "title": "Mont. Admin. R. 42.39.310, Waste management",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.310",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-arm-42-39-312",
-      "kind": "statute",
-      "publisher": "Administrative Rules of Montana (via Cornell LII)",
-      "title": "Mont. Admin. R. 42.39.312, Marijuana item recalls",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.312",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-arm-42-39-413",
-      "kind": "statute",
-      "publisher": "Administrative Rules of Montana (via Cornell LII)",
-      "title": "Mont. Admin. R. 42.39.413, Transportation; marijuana transporter licenses",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.413",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-arm-42-39-115",
-      "kind": "statute",
-      "publisher": "Administrative Rules of Montana (via Cornell LII)",
-      "title": "Mont. Admin. R. 42.39.115, Worker permits",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.115",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-mca-16-12-226",
-      "kind": "statute",
-      "publisher": "Montana Legislature",
-      "title": "Mont. Code Ann. § 16-12-226, Marijuana worker permit",
-      "url": "https://archive.legmt.gov/bills/MCA/title_0160/chapter_0120/part_0020/section_0260/0160-0120-0020-0260.html",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-dor-worker-permits",
-      "kind": "regulator",
-      "publisher": "Montana Department of Revenue, Cannabis Control Division",
-      "title": "Worker Permits",
-      "url": "https://revenue.mt.gov/cannabis/worker-permits",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-arm-42-39-409",
-      "kind": "statute",
-      "publisher": "Administrative Rules of Montana (via Cornell LII)",
-      "title": "Mont. Admin. R. 42.39.409, Marijuana dispensary licenses",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.409",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-arm-42-39-118",
-      "kind": "statute",
-      "publisher": "Administrative Rules of Montana (via Cornell LII)",
-      "title": "Mont. Admin. R. 42.39.118, Allowable amounts",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.118",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-arm-42-39-314",
-      "kind": "statute",
-      "publisher": "Administrative Rules of Montana (via Cornell LII)",
-      "title": "Mont. Admin. R. 42.39.314, General labeling requirements",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.314",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-arm-42-39-319",
-      "kind": "statute",
-      "publisher": "Administrative Rules of Montana (via Cornell LII)",
-      "title": "Mont. Admin. R. 42.39.319, Packaging requirements",
-      "url": "https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.39.319",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-mca-16-12-215",
-      "kind": "statute",
-      "publisher": "Montana Legislature",
-      "title": "Mont. Code Ann. § 16-12-215, Warning labels and point-of-sale poster",
-      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0150/0160-0120-0020-0150.html",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "mt-dor-civil-penalties",
-      "kind": "regulator",
-      "publisher": "Montana Department of Revenue, Cannabis Control Division",
-      "title": "Civil Penalties (cannabis violation and penalty schedule)",
-      "url": "https://revenuefiles.mt.gov/cannabis/civil-penalties",
-      "retrieved_on": "2026-12-21"
+      "publisher": "Montana Department of Revenue, Cannabis and Alcohol Regulation Division",
+      "title": "Cannabis August 2026 Newsletter",
+      "url": "https://revenue.mt.gov/news/ccd-archives/cannabis-aug-2026-newsletter",
+      "retrieved_on": "2026-10-01"
     }
   ],
   "attempts": [
@@ -1192,34 +3175,9 @@
       "result": "Server error while fetching"
     },
     {
-      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0050/section_0150/0160-0120-0050-0150.html",
-      "on": "2026-12-21",
-      "result": "server error (Mont. Code Ann. § 16-12-515 cardholder limits not read)"
-    },
-    {
-      "url": "https://rules.mt.gov/policy-library-documents/application/pdf/c6afdc947a27d004a801877c1d81986e8b8faa49cef847802dcd023688b595ed",
-      "on": "2026-12-21",
-      "result": "Opened; it is MAR Issue 16-8 (Aug 23, 2024) notice amending ARM 42.39.601, .603, .610, .614 (testing). None of the cited MT sources."
-    },
-    {
-      "url": "https://revenue.mt.gov/news/rules-hearing/MAR-Notice-2026-155-1",
-      "on": "2026-12-21",
-      "result": "Opened; 2026 proposal amends ARM 42.39.102 and 42.39.105 only (day-to-day operational control). None of the cited MT sources are affected."
-    },
-    {
       "url": "https://rules.mt.gov/",
       "on": "2026-12-21",
       "result": "curl refused by proxy (403, host not allowed)"
-    },
-    {
-      "url": "https://revenuefiles.mt.gov/cannabis/civil-penalties",
-      "on": "2026-12-21",
-      "result": "Read. No page date shown."
-    },
-    {
-      "url": "https://revenue.mt.gov/card/cannabis/cannabis-licenses/general-license-information",
-      "on": "2026-12-21",
-      "result": "Fetch failed (server error)."
     },
     {
       "url": "https://mtrevenue.gov/?p=68902",
@@ -1227,112 +3185,491 @@
       "result": "'Video Surveillance' page redirected to the department home page; not read."
     },
     {
-      "url": "https://rules.mt.gov/policy-library-documents/application/pdf/c6afdc947a27d004a801877c1d81986e8b8faa49cef847802dcd023688b595ed",
-      "on": "2026-12-21",
-      "result": "Read: MAR notice of August 23, 2024 amending testing rules 42.39.601-614 only; nothing on security or records."
+      "url": "https://rules.mt.gov/browse/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/0ff119fb-8f07-44e0-a7de-1521f2a6ca6f",
+      "on": "2026-12-25",
+      "result": "Official rule site opened as an empty app page; no rule text"
     },
     {
-      "url": "https://revenuefiles.mt.gov/files/Posts/rules-hearings/MAR-No-2026-445-1.pdf",
-      "on": "2026-12-21",
-      "result": "Read: April 24, 2026 notice proposing to amend ARM 42.39.203 only; no retention or reporting deadlines."
+      "url": "https://revenue.mt.gov/news/recent-news/cannabis-oct-2026-newsletter",
+      "on": "2026-12-25",
+      "result": "Failed twice (client error)"
+    },
+    {
+      "url": "https://revenue.mt.gov/news/ccd-archives/cannabis-june-2026-newsletter",
+      "on": "2026-12-25",
+      "result": "Server error"
+    },
+    {
+      "url": "https://revenuefiles.mt.gov/files/Forms/Inspection_Checklist.pdf",
+      "on": "2026-12-25",
+      "result": "Server error, also at revenue.mt.gov"
+    },
+    {
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0030/section_0010/0160-0120-0030-0010.html",
+      "on": "2026-12-25",
+      "result": "Server error; MCA 16-12-301 read in Chapter 350, Laws of 2025 instead"
+    },
+    {
+      "url": "https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0020/section_0210/0160-0120-0020-0210.html",
+      "on": "2026-12-25",
+      "result": "Server error; MCA 16-12-221 (manufacturers) not read"
+    },
+    {
+      "url": "https://revenuefiles.mt.gov/card/cannabis/inspections",
+      "on": "2026-12-25",
+      "result": "Server error"
     }
   ],
   "gaps": [
-    "Delivery to consumers: not established from a source read today (comparison value left null).",
-    "Social equity program: not established (comparison value left null).",
-    "Whether a grower can sell directly to consumers (combined-use license scope) not established; combined-use license details not read.",
-    "Waste (ARM 42.39.310), testing (ARM 42.39.3 and .6), packaging and labeling, advertising, purchase limits and employee age rules not reviewed for lack of research tool capacity today.",
-    "Required written policies beyond the security plan not established.",
-    "Proposed 2026 rule changes (MAR Notices 2026-445 and 2026-155) not reviewed.",
-    "Committees that hear cannabis bills not confirmed.",
-    "No anything-of-value, inducement or tied-house rule between licensees found in MT as read (MCA 16-12-211, ARM 42.39.123, 42.39.203, department guides).",
-    "The ban on free product, samples, prizes and coupons comes from Department of Revenue guidance that cites ARM 42.39.123 and MCA 16-12-211; neither rule text states it outright, so vendor-gifts is marked expected.",
-    "ARM 42.39.123(2) counts discount promotion as advertising (allowed only electronically), while the Holiday Guide says discount offers and coupons are prohibited; the department has not reconciled this in what was read.",
-    "No rule found setting a physical inventory count frequency; the daily-or-weekly audit is department guidance.",
-    "ARM 42.39.202 was not read today.",
-    "Proposed 2026 rule changes (MAR Notices 2026-445 and 2026-155) not reviewed; they may change these rules.",
-    "Per-purchase limits for adult-use consumers and base monthly cardholder limits (Mont. Code Ann. § 16-12-515 and related) not read; only equivalencies and the 8 oz petition cap in ARM 42.39.118.",
-    "ARM 42.39.310 sets no witness requirement.",
-    "Training hours for the two required worker courses are not stated by the statute or the department page.",
-    "Product-specific label rules (ARM 42.39.315-.318, .322) and package approval (42.39.320) not read today.",
-    "Video retention (state file lead: 60 days, ARM 42.39.121) and general record retention could not be confirmed in an official copy of ARM chapter 42.39 today; the official ARM site (rules.mt.gov) did not yield the rule text and Cornell LII is a lead only. Both keys left out.",
-    "Theft must be reported 'immediately' per the penalty schedule; no hour count was confirmed. Accident reporting time (state file lead: 24 hours) not confirmed.",
-    "Employee training and worker-permit rules (MCA 16-12-226, ARM 42.39.115) not re-read today."
+    "The official rule site (rules.mt.gov) does not show its text to our reader. Rules not changed in 2026 were read in Cornell's copy of the Administrative Rules of Montana. The 2026 changes were read in the department's own notices.",
+    "The text of ARM 42.39.312 and 42.39.121(5)(c) was read in the proposal notices. The adoption notices say both were adopted as proposed.",
+    "The 2026 wording of ARM 42.39.314 was not shown in the adoption notice. Label items come from the March 2024 text plus MCA 16-12-215 as in force since July 1, 2026.",
+    "MCA 16-12-301 was read in Chapter 350, Laws of 2025. SB 11 (2025) also changed how local ballot measures start, and that text was not read.",
+    "MCA 16-12-221 (manufacturers) did not open. Manufacturer fees come from ARM 42.39.104 and the department's 2025 law summary, which says the tier covers total concentrate per license, while the rule still says per facility.",
+    "No general retention period was found for the records of growers, manufacturers and transporters beyond video and waste video.",
+    "The testing appendix with action levels and batch sizes, and the state sampling procedure SOP-001, were not read.",
+    "The department's penalty schedule still uses rule numbers and some limits from before the 2024 and 2026 changes, such as a 48-hour transport limit. The current rule says 7 days.",
+    "No rule was found on physical inventory counts beyond the nightly Metrc reconciliation, on odor control, or on alarm tests, video outage notices and visitor logs.",
+    "ARM 42.39.116 sets no date for contracts that were already in place on September 26, 2026.",
+    "Committees are from the 2025 session. Assignments for the 2027 session were not confirmed, and no 2027 marijuana bill was confirmed from an official page.",
+    "MCA 16-12-208(6)(b) limits what individual packages may show, while ARM 42.39.320 lets the department approve custom packages. Use only approved packaging."
   ],
   "operating_rules": {
+    "retention": {
+      "value": "5 years for dispensary receipts and sales logs. Labs keep test and proficiency records at least 3 years. No single period was found for the other records of growers, manufacturers and transporters, so 5 years covers every Montana period found",
+      "short": "5 years",
+      "citation": "MCA 15-64-103(3)(a); ARM 42.39.602(8), 42.39.607(9)",
+      "source_ids": [
+        "mt-mca-15-64-103",
+        "mt-arm-42-39-602",
+        "mt-arm-42-39-607"
+      ]
+    },
+    "camera_days": {
+      "value": "60 days for all recordings. Video of waste disposal: 30 days",
+      "short": "60 days",
+      "citation": "ARM 42.39.121(5)(a); 42.39.310(8)(d)",
+      "source_ids": [
+        "mt-arm-42-39-121",
+        "mt-mar-129",
+        "mt-mar-129-2",
+        "mt-arm-42-39-310"
+      ]
+    },
     "points": [
       {
         "policies": [
           "security",
-          "inventory"
+          "diversion-prevention"
         ],
-        "text": "Report theft to the Department of Revenue immediately and record any theft or loss of marijuana in Metrc.",
-        "citation": "ARM 42.39.311(6); ARM 42.39.203(10)(e) (as listed in the department's civil penalty schedule)",
+        "text": "Report theft of marijuana or money to the department as soon as reasonably practical, and within 24 hours at the latest. Record any theft or loss in Metrc.",
+        "citation": "ARM 42.39.311(6), 42.39.203(12)",
         "source_ids": [
-          "mt-dor-civil-penalties"
-        ]
-      },
-      {
-        "policies": [
-          "waste"
-        ],
-        "text": "Give the department 72 hours' notice before disposing of waste, and keep complete and accurate waste records.",
-        "citation": "ARM 42.39.310(8)-(9) (as listed in the department's civil penalty schedule)",
-        "source_ids": [
-          "mt-dor-civil-penalties"
-        ]
-      },
-      {
-        "policies": [
-          "transport"
-        ],
-        "text": "Report transport accidents and any manifest or delivery discrepancy to the department.",
-        "citation": "ARM 42.39.413(9), (13) (as listed in the department's civil penalty schedule)",
-        "source_ids": [
-          "mt-dor-civil-penalties"
+          "mt-arm-42-39-311",
+          "mt-mar-445"
         ]
       },
       {
         "policies": [
           "security"
         ],
-        "text": "Provide video monitoring footage to the department on request; video equipment must meet ARM 42.39.121(4)-(5).",
-        "citation": "ARM 42.39.121(4)-(6) (as listed in the department's civil penalty schedule)",
+        "text": "Keep all video at least 60 days, with a clear and accurate date and time on the image.",
+        "citation": "ARM 42.39.121(5)",
         "source_ids": [
-          "mt-dor-civil-penalties"
+          "mt-arm-42-39-121",
+          "mt-mar-129",
+          "mt-mar-129-2"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Copy video for the department on request in a format listed in the rule, such as .mp4, .avi, .wmv or .mpg.",
+        "citation": "ARM 42.39.121(5)(c), (6)",
+        "source_ids": [
+          "mt-mar-129",
+          "mt-mar-129-2"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "ownership-reporting"
+        ],
+        "text": "Get department approval before you change the security plan, the size or capacity of the premises, or public entrances to limited access areas.",
+        "citation": "ARM 42.39.311(5)",
+        "source_ids": [
+          "mt-arm-42-39-311"
         ]
       },
       {
         "policies": [
           "inventory",
-          "track-trace",
-          "sales-id"
+          "track-trace"
         ],
-        "text": "Record all seed-to-sale activity in Metrc, reconcile inventory at the close of business each day, record harvest wet weight immediately and record sales in real time.",
-        "citation": "ARM 42.39.202(6); 42.39.203(8), (10)(a), (10)(d); 42.39.409(10) (as listed in the department's civil penalty schedule)",
+        "text": "Reconcile all inventory on site and in transit in Metrc by 11:59 p.m. every day. Labs reconcile samples by the end of the testing period.",
+        "citation": "ARM 42.39.203(9), (10)",
         "source_ids": [
-          "mt-dor-civil-penalties"
+          "mt-mar-445"
         ]
       },
       {
         "policies": [
-          "all"
+          "track-trace"
         ],
-        "text": "Keep agricultural chemical information on site and log every agricultural chemical in Metrc.",
-        "citation": "ARM 42.39.405(10)-(11) (as listed in the department's civil penalty schedule)",
+        "text": "Growers: enter each harvest date in Metrc at least 72 hours before you start, and record the wet weight of each plant the day it is harvested.",
+        "citation": "ARM 42.39.203(12)",
         "source_ids": [
-          "mt-dor-civil-penalties"
+          "mt-mar-445"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Growers: tag each plant at 12 inches and attach the tag by 18 inches.",
+        "citation": "ARM 42.39.203(2)",
+        "source_ids": [
+          "mt-mar-445"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Record a process lot the day it starts. Mark finished lots and empty packages as finished the same day.",
+        "citation": "ARM 42.39.203(9)(f), (g), (i)",
+        "source_ids": [
+          "mt-mar-445"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "inventory"
+        ],
+        "text": "Resolve Metrc compliance notices within 30 days.",
+        "citation": "ARM 42.39.203(16)",
+        "source_ids": [
+          "mt-mar-445"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "If Metrc is down, keep full records, write down when access was lost and restored, and enter all activity once it returns.",
+        "citation": "ARM 42.39.202(11)-(13)",
+        "source_ids": [
+          "mt-arm-42-39-202"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Department guidance: audit stock on site against Metrc daily, or at least weekly.",
+        "citation": "Department of Revenue, Metrc Seed-to-Sale Tracking",
+        "source_ids": [
+          "mt-dor-metrc"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Give at least 72 hours of notice in Metrc before you make waste unusable and dispose of it.",
+        "citation": "ARM 42.39.310(9)",
+        "source_ids": [
+          "mt-arm-42-39-310"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Mix whole plants with at least 50% non-marijuana waste by volume. Keep video of each disposal at least 30 days.",
+        "citation": "ARM 42.39.310(4), (8)(d)",
+        "source_ids": [
+          "mt-arm-42-39-310"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "If you decide a recall is needed, tell the department immediately. Activate the recall plan within 24 hours, then contact licensees that may hold the product within 24 hours of activation.",
+        "citation": "ARM 42.39.312(4), (7)",
+        "source_ids": [
+          "mt-mar-447",
+          "mt-dor-recall"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Issue a press release or other public notice within 48 hours of being notified, and send the department a copy.",
+        "citation": "ARM 42.39.312(4)",
+        "source_ids": [
+          "mt-mar-447",
+          "mt-dor-recall"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Send the department weekly progress reports. Destroy or remediate affected product within 30 business days.",
+        "citation": "ARM 42.39.312(4)",
+        "source_ids": [
+          "mt-mar-447",
+          "mt-dor-recall"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "If the recall plan has to change, send the updated plan within 30 days.",
+        "citation": "ARM 42.39.312(6)",
+        "source_ids": [
+          "mt-mar-447"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Ask for resampling within 7 calendar days of a failure notice. The lab finishes within 30 days of the request.",
+        "citation": "ARM 42.39.613(4)",
+        "source_ids": [
+          "mt-arm-42-39-613"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Destroy any batch that fails for pesticides. Remediate other failures once, or up to two times for moisture and residual solvents, and tell the state laboratory the method first.",
+        "citation": "ARM 42.39.613(12), (14)",
+        "source_ids": [
+          "mt-arm-42-39-613"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: report suspected adulteration to the department within 3 business days.",
+        "citation": "ARM 42.39.610(9)",
+        "source_ids": [
+          "mt-arm-42-39-610"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: take part in proficiency testing at least every six months. Results reach the state laboratory when you get them, or within 3 business days.",
+        "citation": "ARM 42.39.607(2), (8)",
+        "source_ids": [
+          "mt-arm-42-39-607"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: the scientific director reviews and approves the quality assurance plan every year, and all lab staff read it every year.",
+        "citation": "ARM 42.39.604(2), (3)",
+        "source_ids": [
+          "mt-arm-42-39-604"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery"
+        ],
+        "text": "Finish every trip within 7 days of departure. The manifest may not be changed after you leave.",
+        "citation": "ARM 42.39.413(3)(d), (6)",
+        "source_ids": [
+          "mt-arm-42-39-413"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Receivers: count or weigh the load on arrival, record it at once, and report any difference to the department immediately.",
+        "citation": "ARM 42.39.413(9), (10)",
+        "source_ids": [
+          "mt-arm-42-39-413"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Transporters: report a crash that causes product loss to the department within 24 hours.",
+        "citation": "ARM 42.39.413(14)",
+        "source_ids": [
+          "mt-arm-42-39-413"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Transporters and labs: hold product at an endorsed storage site for no more than 48 hours.",
+        "citation": "ARM 42.39.420(2)",
+        "source_ids": [
+          "mt-arm-42-39-420"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Check for a valid worker permit before anyone starts. Permits and both training certificates are renewed every year.",
+        "citation": "MCA 16-12-226(2), (3)(c)",
+        "source_ids": [
+          "mt-mca-16-12-226",
+          "mt-dor-worker-permits"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Workers tell you in writing within 10 days of a felony conviction, a marijuana law citation, or a citation for selling alcohol or tobacco to a minor.",
+        "citation": "MCA 16-12-226(7)",
+        "source_ids": [
+          "mt-mca-16-12-226"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report a change in who has day-to-day control within 30 days, with proof of Montana residency.",
+        "citation": "ARM 42.39.105(7)",
+        "source_ids": [
+          "mt-mar-155"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report changes to owners, people with a financial interest or operating hours, and any closure of more than 30 days, within 10 days.",
+        "citation": "ARM 42.39.311(3)",
+        "source_ids": [
+          "mt-arm-42-39-311"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "vendor-gifts"
+        ],
+        "text": "Disclose each third-party contract before work starts, and each material change before it takes effect. No work begins until the department gives written notice that the filing is complete.",
+        "citation": "ARM 42.39.116",
+        "source_ids": [
+          "mt-mar-902"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "record-retention"
+        ],
+        "text": "File the renewal at least 60 days before the license expires. The window opens 90 days before.",
+        "citation": "ARM 42.39.107(4)",
+        "source_ids": [
+          "mt-arm-42-39-107",
+          "mt-dor-license"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm"
+        ],
+        "text": "Growers: update the chemical log in Metrc every month. Keep safety data sheets and labels on site.",
+        "citation": "ARM 42.39.405(9), (10)",
+        "source_ids": [
+          "mt-arm-42-39-405"
         ]
       },
       {
         "policies": [
           "sales-id",
-          "record-retention"
+          "patient-privacy"
         ],
-        "text": "Keep records of transactions with customers.",
-        "citation": "MCA 16-12-210(3) (as listed in the department's civil penalty schedule)",
+        "text": "Delete data from ID scans within 180 days, and use it only to check age.",
+        "citation": "MCA 16-12-104(12)",
         "source_ids": [
-          "mt-dor-civil-penalties"
+          "mt-mca-16-12-104"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Dispensaries: record each sale in Metrc in real time, and stay closed from 8 p.m. to 9 a.m.",
+        "citation": "ARM 42.39.409(10); MCA 16-12-207(11)",
+        "source_ids": [
+          "mt-arm-42-39-409",
+          "mt-mca-16-12-207"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Dispensaries: stop at 1 ounce per adult sale. Cardholders may buy 1 ounce a day and 5 ounces a month unless the department approved more.",
+        "citation": "MCA 16-12-106(1)(a), 16-12-224(9), 16-12-515(1)",
+        "source_ids": [
+          "mt-mca-16-12-106",
+          "mt-mca-16-12-224",
+          "mt-mca-16-12-515"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "bank-aml"
+        ],
+        "text": "Dispensaries: file and pay marijuana tax by April 15, July 15, October 15 and January 15. Keep sales records 5 years.",
+        "citation": "MCA 15-64-102(4), (5), 15-64-103(3)(a)",
+        "source_ids": [
+          "mt-mca-15-64-102",
+          "mt-mca-15-64-103",
+          "mt-dor-tax"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Get each label, package and exit package approved before use, and pay the invoice within 10 days.",
+        "citation": "ARM 42.39.320(5), (11), (13), (20)",
+        "source_ids": [
+          "mt-arm-42-39-320"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "complaints"
+        ],
+        "text": "Fix deficiencies and send proof within 10 days of the report date.",
+        "citation": "ARM 42.39.502(3)",
+        "source_ids": [
+          "mt-arm-42-39-502",
+          "mt-dor-resolution"
         ]
       }
     ]
