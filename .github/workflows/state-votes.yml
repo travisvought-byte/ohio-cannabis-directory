@@ -7,6 +7,9 @@ name: Cannabis votes in every state
 # California (pipeline/ca_votes.py, pubinfo tables), New Jersey (pipeline/nj_votes.py, pub.njleg.gov vote files), Ohio (pipeline/oh_votes.py, LIS API and ohiohouse.gov vote pages)
 # come from the legislatures' own files and need no key. Washington comes from LegiScan: the Legislature's web services
 # (wslwebservices.leg.wa.gov) disallow all crawlers in robots.txt (read Dec 21, 2026), so pipeline/wa_votes.py is not run.
+# Massachusetts, Michigan and West Virginia come from LegiScan too: their legislatures' robots.txt now disallow the pages
+# their own pullers read (malegislature.gov /api/, read Dec 16; legislature.mi.gov /Search/ and wvlegislature.gov
+# /Bill_Status/, read by the Dec 23 run).
 # Every other state needs the free LegiScan API key as the Actions secret LEGISCAN_API_KEY; without it the run
 # says so and pulls California only. Runs every Wednesday, by hand (Actions > Cannabis votes in every state), and
 # whenever the puller or this file changes on main.
