@@ -118,3 +118,47 @@ security, inventory, track-trace, waste, recall, quality-testing, packaging-labe
 employee-training, visitor-access, transport, sales-id, delivery, pesticide-ipm, emergency,
 record-retention, diversion-prevention, odor-control, patient-privacy, complaints, bank-aml,
 sanitation, water-environment, ownership-reporting
+
+## hemp/<CODE>.json (hemp business guides)
+
+Owner direction, December 24, 2026 (Travis Vought): cover the states the hub did not have yet. A hemp guide
+is for people who grow, process, make or sell hemp. It is its own page (`<state>-hemp-compliance.html`) and
+is always labeled as a hemp guide, so nobody takes it for a cannabis license guide. A state with a licensed
+cannabis program keeps that program in `states/<CODE>.json`; it can also have a hemp file here.
+
+Same shape and evidence rules as `states/<CODE>.json`, with these differences:
+
+```json
+{
+  "state": "IN", "name": "Indiana", "program": "hemp", "as_of": "2026-12-24",
+  "summary": "Two or three plain sentences on who licenses hemp here and what is strict or loose.",
+  "cannabis_status": {
+    "licensable": "none",              // "none" | "medical" | "tribal"
+    "plain": "One or two sentences: can anyone in this state get a license to grow, make or sell cannabis (marijuana)?",
+    "illegal": "What stays a crime, with the statute.",
+    "pending": [{"text": "Reform: bill number, what it would do, last action and date", "source_ids": ["..."]}],
+    "source_ids": ["..."]
+  },
+  "federal": {                         // how the new federal hemp definition lands in this state
+    "plain": "Does the state's own definition follow the federal one automatically, or keep its own limit?",
+    "source_ids": ["..."]
+  },
+  "regulator": {...}, "license_types": [...], "topics": [...], "policies": [...], "pain_points": [...],
+  "hemp_comparison": {...}, "legislature": {...}, "operating_rules": {...}, "sources": [...], "attempts": [...], "gaps": [...]
+}
+```
+
+- Hemp categories (`applies_to`, `license_types[].category`): hemp-grower, hemp-processor, hemp-wholesale,
+  hemp-retail, hemp-testing, all
+- Hemp topic ids: cannabis-law, licensing, growing-sampling, processing, products-allowed, retail-sales, age-id,
+  testing, packaging-labeling, advertising, waste-disposal, inventory-records, delivery-transport, local-rules, taxes,
+  inspections-recalls, employees, banking, federal-hemp
+- Hemp policy ids: hemp-crop (growing, sampling, harvest and disposal), hemp-processing (extracting and making),
+  hemp-product-check (is this product lawful to stock?), hemp-sales (store sales and age checks), plus these shared ones:
+  security, inventory, waste, recall, quality-testing, packaging-labeling, advertising, employee-training, transport,
+  record-retention, sanitation, complaints, bank-aml, ownership-reporting, visitor-access, emergency, pesticide-ipm
+- `hemp_comparison` keys (null + a gap line when not established): grower_regulator, grower_fee (usd = lowest yearly
+  license or registration fee), processor_license, processor_fee (usd), retail_license, retail_fee (usd), min_age,
+  thc_limit, smokable_hemp, converted_thc (delta-8 and similar), product_tax, product_testing
+
+Check a hemp file with: `python3 compliance_hub.py --check data/compliance/hemp/IN.json`

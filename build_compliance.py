@@ -127,7 +127,7 @@ def main():
           '<p class="muted">A starting point, not legal advice. Check each rule as it reads today and have counsel review a policy before '
           'you adopt it.</p>' + form
         + '<p>Want full procedures instead of outlines, or another state? The Reefer&#39;s free builder writes complete policies for every license type in '
-          '40 state programs, Ohio included: <a href="https://the-reefer.com/cannabis-compliance-templates.html?state=OH">the-reefer.com policy builder</a> · '
+          f'{len(list((ROOT / "data/compliance/states").glob("*.json")))} cannabis programs, Ohio included, plus hemp businesses in the states without one: <a href="https://the-reefer.com/cannabis-compliance-templates.html?state=OH">the-reefer.com policy builder</a> · '
           '<a href="https://the-reefer.com/ohio-cannabis-compliance.html">Ohio rules in plain words</a>.</p>'
           '<p><strong>Required from January 1, 2027:</strong> the anything-of-value rule, OAC 1301:18-9-07, in plain words with a checklist and the same full policy to fill in: '
           '<a href="https://the-reefer.com/ohio-anything-of-value-policy.html">Ohio anything-of-value policy</a>.</p></section>'

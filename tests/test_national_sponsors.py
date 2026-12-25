@@ -1,6 +1,7 @@
 """Advertising on the-reefer.com (owner's direction, November 19, 2026): sponsored spots are labeled, sit apart from the
 listings and the law answers, never appear when data/national-sponsors.json is empty, and leave the no-paid-placement
 rules in force. The privacy page says plainly what the site counts and keeps, and every page links to it."""
+import html
 import json
 import re
 import sys
@@ -182,8 +183,24 @@ class AdvertisingWordingTest(unittest.TestCase):
         promise = re.compile(r'\bno (ads|advertising|advertisements|adverts|sponsors|sponsorships?|sponsored)\b'
                              r'|\b(free of|without) (ads|advertisements|adverts|sponsors)\b|\bad-free\b'
                              r'|\bnever (sell|sells|carry|carries|run|runs|show|shows|accept|accepts) (ads|advertising|sponsors)\b', re.I)
+        # The compliance guides quote state advertising law ("no ads within 1,000 feet of a school"). Only the exact
+        # rule text in data/compliance/states and hemp is set aside, so the site's own wording is still checked.
+        def strings(x):
+            if isinstance(x, str):
+                yield x
+            elif isinstance(x, (dict, list)):
+                for y in x.values() if isinstance(x, dict) else x:
+                    yield from strings(y)
+        folder = Path(build_national.__file__).parent / 'data/compliance'
+        rules = {' '.join(s.split()).rstrip('.') for f in [*folder.glob('states/*.json'), *folder.glob('hemp/*.json')]
+                 for s in strings(json.loads(f.read_text(encoding='utf-8'))) if promise.search(s)}
+        rules = sorted(rules, key=len, reverse=True)
         for name, text in self.PAGES.items():
             words = re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)\b.*?</\1>', ' ', text, flags=re.S))
+            if 'compliance' in name or name.endswith('-policy.html'):
+                words = ' '.join(html.unescape(words).split())
+                for rule in rules:
+                    words = words.replace(rule, ' ')
             self.assertIsNone(promise.search(words), f'{name}: {promise.search(words)}')
 
     def test_no_paid_placement_rules_still_stand(self):

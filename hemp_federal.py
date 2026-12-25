@@ -86,7 +86,7 @@ def page(nat, landing, perm, knowledge_sources=None):
             '0.4 mg of total THC per container, THCA counts as THC, and lab-made cannabinoids are out. THC-A flower over 0.3% total THC, delta-8, and hemp THC '
             f'gummies and drinks over the cap no longer count as hemp. Low-THC CBD and farm hemp still do.{mark(["uscode-1639o", "hr6500-2019"])}</p>',
             '<nav class="onpage" aria-label="On this page"><a href="#when">When</a><a href="#what-changes">What changes</a>'
-            '<a href="#products">Your products</a><a href="#buyers">If you buy</a><a href="#sellers">If you sell</a>'
+            '<a href="#products">Your products</a><a href="#buyers">If you buy</a><a href="#sellers">If you sell</a><a href="#growers">If you grow</a>'
             '<a href="#your-state">Your state</a><a href="#state-rules">State rules</a><a href="#sources">Sources</a></nav>',
             '<ul class="hsum" aria-label="The change in four points">']
     for s in d['summary']:
@@ -121,6 +121,12 @@ def page(nat, landing, perm, knowledge_sources=None):
     for b in d['sellers']:
         body.append(f'<div class="hcard">{ic(b["icon"])}<h3>{esc(b["title"])}</h3><p>{esc(b["text"])}{mark(b["source_ids"])}</p></div>')
     body.append('</section></div>')
+
+    if d.get('growers'):  # the December 23, 2026 farm bill, section 10005
+        body.append(nat.icon_heading(2, 'growers', 'If you grow hemp', 'sprout') + '<div class="hgrid">')
+        for b in d['growers']:
+            body.append(f'<div class="hcard">{ic(b["icon"])}<h3>{esc(b["title"])}</h3><p>{esc(b["text"])}{mark(b["source_ids"])}</p></div>')
+        body.append('</div>')
 
     oh = d['ohio']
     ohio_cite = ''
