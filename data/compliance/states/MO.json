@@ -2,15 +2,16 @@
   "state": "MO",
   "name": "Missouri",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Division of Cannabis Regulation in the Department of Health and Senior Services licenses marijuana businesses under Article XIV of the Missouri Constitution and the rules in 19 CSR 100-1. Retail sales carry a 6% state tax plus up to 3% local tax with voter approval. Small operators enter through microbusiness licenses (up to 250 flowering plants for a wholesale facility), which are limited to owners who meet eligibility tests and are awarded in rounds by lottery; comprehensive license applications are currently closed.",
+  "as_of": "2026-12-25",
+  "summary": "The Division of Cannabis Regulation in the Department of Health and Senior Services licenses marijuana businesses under Article XIV of the Missouri Constitution and the rules in 19 CSR 100-1. Adult-use sales carry a 6% state tax plus up to 3% local tax if voters approve it. Medical sales carry a 4% state tax. Every licensee keeps records at least 5 years and video at least 60 days. New comprehensive licenses are closed. Small operators come in through microbusiness licenses, which go by lottery to businesses majority owned by people who meet an eligibility test.",
   "regulator": {
     "name": "Division of Cannabis Regulation, Missouri Department of Health and Senior Services",
     "url": "https://health.mo.gov/safety/cannabis/",
-    "rules_url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/19csr/19c100-1.pdf",
+    "rules_url": "https://www.sos.mo.gov/CMSImages/AdRules/csr/current/19csr/19c100-1.pdf",
     "contact_url": "https://health.mo.gov/safety/cannabis/",
     "source_ids": [
-      "mo-dhss-cannabis"
+      "mo-dhss-cannabis",
+      "mo-dhss-rules-law"
     ]
   },
   "license_types": [
@@ -18,11 +19,12 @@
       "id": "microbusiness-wholesale",
       "name": "Microbusiness wholesale facility",
       "category": "microbusiness",
-      "plain": "Grow up to 250 flowering plants, process, manufacture and transport, and sell to other microbusinesses. Owners must meet eligibility tests, and one owner may hold only one microbusiness license.",
-      "annual_fee": "$1,637 (FY2026/27, CPI-adjusted; no annual fee in the first year under the constitution)",
-      "application_fee": "$1,637 (FY2026/27)",
+      "plain": "Grow up to 250 flowering plants, process, make infused products, and sell to microbusinesses. It may send product only to a testing facility, a transporter, a microbusiness dispensary or another microbusiness wholesale facility. Owners must meet eligibility tests, and one owner may hold only one microbusiness license.",
+      "annual_fee": "$1,637 (July 2026 to June 2027). No annual fee in the first year",
+      "application_fee": "$1,637 (July 2026 to June 2027). An applicant not picked in the lottery can ask for a refund",
       "source_ids": [
         "mo-const-art14-2",
+        "mo-csr-100-1-190",
         "mo-dcr-fees"
       ]
     },
@@ -30,11 +32,12 @@
       "id": "microbusiness-dispensary",
       "name": "Microbusiness dispensary facility",
       "category": "retail",
-      "plain": "Sell to adults, patients and caregivers, including by delivery, and buy product from other microbusinesses. Same owner eligibility tests.",
-      "annual_fee": "$1,637 (FY2026/27, CPI-adjusted)",
-      "application_fee": "$1,637 (FY2026/27)",
+      "plain": "Sell to adults, patients and caregivers, in store or by delivery. It buys product only from microbusiness wholesale facilities and other microbusiness dispensaries. Same owner eligibility tests.",
+      "annual_fee": "$1,637 (July 2026 to June 2027). No annual fee in the first year",
+      "application_fee": "$1,637 (July 2026 to June 2027). An applicant not picked in the lottery can ask for a refund",
       "source_ids": [
         "mo-const-art14-2",
+        "mo-csr-100-1-190",
         "mo-dcr-fees"
       ]
     },
@@ -42,11 +45,12 @@
       "id": "comprehensive-cultivation",
       "name": "Comprehensive cultivation facility",
       "category": "cultivation",
-      "plain": "Grow for the medical and adult-use markets. Indoor canopy may be limited to 30,000 sq ft of flowering plants. Applications are currently closed.",
-      "annual_fee": "$28,920.33 (FY2026/27)",
-      "application_fee": "$5,139.00 (FY2026/27; applications closed)",
+      "plain": "Grow for the medical and adult-use markets: up to 30,000 square feet of flowering canopy indoors, or 2,800 flowering plants outdoors, or a choice of either limit in a greenhouse. It may make prerolls but not infused products. Applications are closed.",
+      "annual_fee": "$28,920.33 (July 2026 to June 2027)",
+      "application_fee": "$5,139.00 (July 2026 to June 2027). Closed now",
       "source_ids": [
         "mo-const-art14-2",
+        "mo-csr-100-1-160",
         "mo-dcr-fees"
       ]
     },
@@ -54,10 +58,11 @@
       "id": "comprehensive-manufacturing",
       "name": "Comprehensive manufacturing facility",
       "category": "manufacturing",
-      "plain": "Make marijuana-infused products and concentrates. Applications are currently closed.",
-      "annual_fee": "$11,568.13 (FY2026/27)",
-      "application_fee": "$3,083.40 (FY2026/27; applications closed)",
+      "plain": "Make infused products, concentrates, prerolls and infused prerolls. Applications are closed.",
+      "annual_fee": "$11,568.13 (July 2026 to June 2027)",
+      "application_fee": "$3,083.40 (July 2026 to June 2027). Closed now",
       "source_ids": [
+        "mo-csr-100-1-170",
         "mo-dcr-fees"
       ]
     },
@@ -65,11 +70,48 @@
       "id": "comprehensive-dispensary",
       "name": "Comprehensive dispensary facility",
       "category": "retail",
-      "plain": "Sell to adults 21 and older, patients and caregivers, in store or by delivery. Applications are currently closed.",
-      "annual_fee": "$11,568.13 (FY2026/27)",
-      "application_fee": "$3,083.40 (FY2026/27; applications closed)",
+      "plain": "Sell to adults 21 and older, patients and caregivers, in store or by delivery. Applications are closed.",
+      "annual_fee": "$11,568.13 (July 2026 to June 2027)",
+      "application_fee": "$3,083.40 (July 2026 to June 2027). Closed now",
       "source_ids": [
         "mo-const-art14-2",
+        "mo-dcr-fees"
+      ]
+    },
+    {
+      "id": "medical-cultivation",
+      "name": "Medical cultivation facility",
+      "category": "cultivation",
+      "plain": "Grow for the medical market only. A medical licensee can ask to convert to a comprehensive license for a $2,000 fee.",
+      "annual_fee": "$32,099.67 (July 2026 to June 2027)",
+      "application_fee": "Closed now. Renewal is $6,419.93",
+      "source_ids": [
+        "mo-csr-100-1-current",
+        "mo-dcr-fees"
+      ]
+    },
+    {
+      "id": "medical-manufacturing",
+      "name": "Medical manufacturing facility",
+      "category": "manufacturing",
+      "plain": "Make infused products for the medical market only. It can ask to convert to a comprehensive license for a $2,000 fee.",
+      "annual_fee": "$12,839.87 (July 2026 to June 2027)",
+      "application_fee": "Closed now. Renewal is $3,851.96",
+      "source_ids": [
+        "mo-csr-100-1-current",
+        "mo-dcr-fees"
+      ]
+    },
+    {
+      "id": "medical-dispensary",
+      "name": "Medical dispensary facility",
+      "category": "retail",
+      "plain": "Sell only to qualifying patients and primary caregivers. It can ask to convert to a comprehensive license for a $2,000 fee.",
+      "annual_fee": "$12,839.87 (July 2026 to June 2027)",
+      "application_fee": "Closed now. Renewal is $3,851.96",
+      "source_ids": [
+        "mo-csr-100-1-180",
+        "mo-csr-100-1-current",
         "mo-dcr-fees"
       ]
     },
@@ -77,10 +119,13 @@
       "id": "testing",
       "name": "Laboratory testing certification",
       "category": "testing",
-      "plain": "Test marijuana products.",
-      "annual_fee": "$2,892.03 (FY2026/27)",
-      "application_fee": "$2,892.03 (FY2026/27)",
+      "plain": "Sample and test marijuana product. A lab may not share owners, control or space with a grower, maker or dispensary. Applications are closed.",
+      "annual_fee": "$2,892.03 (July 2026 to June 2027)",
+      "application_fee": "$2,892.03 (July 2026 to June 2027). Closed now",
       "source_ids": [
+        "mo-csr-100-1-070",
+        "mo-csr-100-1-100",
+        "mo-csr-100-1-110",
         "mo-dcr-fees"
       ]
     },
@@ -88,10 +133,23 @@
       "id": "transportation",
       "name": "Transportation certification",
       "category": "distribution",
-      "plain": "Carry marijuana between licensed facilities.",
-      "annual_fee": "$2,892.03 (FY2026/27)",
-      "application_fee": "$2,892.03 (FY2026/27)",
+      "plain": "Carry product between licensed facilities and deliver to customers. Storage is allowed only as part of a trip. A transporter cannot get a warehouse certificate.",
+      "annual_fee": "$2,892.03 (July 2026 to June 2027)",
+      "application_fee": "$2,892.03 (July 2026 to June 2027)",
       "source_ids": [
+        "mo-csr-100-1-140",
+        "mo-dcr-fees"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "name": "Offsite warehouse certification",
+      "category": "distribution",
+      "plain": "Store product away from the main facility. Each warehouse needs its own certificate tied to an existing facility license, and it cannot be shared with another licensee.",
+      "annual_fee": "$2,892.03 (July 2026 to June 2027)",
+      "application_fee": "$2,892.03 (July 2026 to June 2027)",
+      "source_ids": [
+        "mo-csr-100-1-140",
         "mo-dcr-fees"
       ]
     }
@@ -103,49 +161,87 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Licenses come from the Division of Cannabis Regulation. Fees are set in the constitution and adjusted every year for inflation. Comprehensive cultivation, manufacturing, testing and dispensary applications are closed; microbusiness licenses are issued in rounds by lottery.",
+      "plain": "Licenses come from the Division of Cannabis Regulation and last three years. Fees rise with inflation every July. Comprehensive cultivation, manufacturing, testing and dispensary applications are closed. No one may start work in a new space until the Division inspects it and approves it in writing.",
       "qa": [
         {
-          "q": "Can I apply for a comprehensive cultivation license now?",
+          "q": "Can I apply for a comprehensive license now?",
           "a": "no",
-          "detail": "The Division says applications for cultivation, manufacturing, testing and dispensary licenses are currently closed.",
-          "citation": "DCR fee schedule page",
+          "detail": "New applications for cultivation, manufacturing, testing and dispensary licenses are closed. The Division will post a notice when they reopen. It says transportation and seed-to-sale applications are open.",
+          "citation": "DCR fee schedule page; DCR facility FAQs",
           "source_ids": [
-            "mo-dcr-fees"
+            "mo-dcr-fees",
+            "mo-dcr-facility-faq"
           ]
         },
         {
-          "q": "Are fees the same every year?",
+          "q": "Can I still apply for a microbusiness license?",
           "a": "no",
-          "detail": "Fees are adjusted annually for inflation (CPI). FY2026/27 microbusiness fees are $1,637.",
-          "citation": "Mo. Const. art. XIV, § 2; DCR fee schedule",
+          "detail": "The third lottery has been held, and the Division is working through the top-drawn applicants. The rules set three rounds of six licenses per congressional district. No new application period was found.",
+          "citation": "DCR microbusiness page; 19 CSR 100-1.020(2)(B)",
           "source_ids": [
-            "mo-const-art14-2",
-            "mo-dcr-fees"
+            "mo-dcr-micro",
+            "mo-csr-100-1-current"
           ]
         },
         {
           "q": "Can one company own many licenses?",
           "a": "depends",
-          "detail": "No entity may own more than 10% of the licenses of each type, and no more than one microbusiness license.",
-          "citation": "Mo. Const. art. XIV, § 2.4(9)-(12)",
+          "detail": "Up to 10% of the comprehensive and medical licenses of each facility type. A microbusiness owner may hold only one microbusiness license and no other marijuana or medical facility.",
+          "citation": "Mo. Const. art. XIV, § 2.4(9)-(12); 19 CSR 100-1.070(1)(E), (G)",
           "source_ids": [
-            "mo-const-art14-2"
+            "mo-const-art14-2",
+            "mo-csr-100-1-070"
           ]
         },
         {
-          "q": "Does a microbusiness applicant have to take training first?",
+          "q": "Does a license expire?",
           "a": "yes",
-          "detail": "At least one eligible individual must complete mandatory pre-application training.",
-          "citation": "19 CSR 100-1.060(4)(D)",
+          "detail": "It is valid for 3 years. Send the renewal and fee at least 30 days, and no more than 90 days, before it expires. The annual fee is still due in a renewal year.",
+          "citation": "19 CSR 100-1.060(2)(E), (7); DCR fee schedule",
+          "source_ids": [
+            "mo-csr-100-1-current",
+            "mo-csr-100-1-060",
+            "mo-dcr-fees"
+          ]
+        },
+        {
+          "q": "When is the annual fee due?",
+          "a": "depends",
+          "detail": "The first fee is due 30 days after the license is issued, then on that date each year. A microbusiness pays its first annual fee on its one-year anniversary.",
+          "citation": "19 CSR 100-1.100(1)(B)",
+          "source_ids": [
+            "mo-csr-100-1-100",
+            "mo-dcr-fees"
+          ]
+        },
+        {
+          "q": "Is there a deadline to open?",
+          "a": "yes",
+          "detail": "Get approval to operate within 1 year of the license, or 2 years for a microbusiness, unless you have a waiver. Miss it and the license can be revoked.",
+          "citation": "19 CSR 100-1.100(4)(E)",
+          "source_ids": [
+            "mo-csr-100-1-100"
+          ]
+        },
+        {
+          "q": "Can I ask for an exception to a rule?",
+          "a": "yes",
+          "detail": "Send a written request with a $100 fee, the rule involved and good cause. A variance request also describes another way to protect the public. It is not approved until the Division says so in writing.",
+          "citation": "19 CSR 100-1.020(1)",
           "source_ids": [
             "mo-csr-100-1-current"
           ]
         }
       ],
       "source_ids": [
+        "mo-dcr-fees",
+        "mo-dcr-facility-faq",
+        "mo-dcr-micro",
+        "mo-csr-100-1-current",
         "mo-const-art14-2",
-        "mo-dcr-fees"
+        "mo-csr-100-1-070",
+        "mo-csr-100-1-060",
+        "mo-csr-100-1-100"
       ]
     },
     {
@@ -154,12 +250,12 @@
       "applies_to": [
         "all"
       ],
-      "plain": "A city or county can ban dispensaries only by a public vote in a presidential-year general election, and the ban needs 60% of the vote. Otherwise local governments may regulate time, place and manner but may not make operation unduly burdensome. New facilities stay 1,000 feet from schools, day cares and churches unless the town allows closer.",
+      "plain": "A city or county can ban dispensaries only by a public vote in a presidential-year general election, and the ban needs at least 60% of the vote. Local governments may set time, place and manner rules but may not make operation unduly burdensome. New facilities stay 1,000 feet from schools, day cares and churches unless the town allows closer.",
       "qa": [
         {
           "q": "Can my city council ban dispensaries on its own?",
           "a": "no",
-          "detail": "A ban goes to voters at a presidential-year general election and needs at least 60% of the votes cast.",
+          "detail": "The council can only put a ban on the ballot. It needs at least 60% yes votes at a presidential-year general election.",
           "citation": "Mo. Const. art. XIV, § 2.5(1)",
           "source_ids": [
             "mo-const-art14-2"
@@ -168,23 +264,817 @@
         {
           "q": "Is there a distance rule from schools?",
           "a": "yes",
-          "detail": "1,000 feet from an elementary or secondary school, child day-care center or church, unless the locality allows less.",
-          "citation": "Mo. Const. art. XIV, § 2.5(4)",
+          "detail": "1,000 feet from an existing elementary or secondary school, licensed child day-care center or church, unless the local government allows less.",
+          "citation": "Mo. Const. art. XIV, § 2.5(4); 19 CSR 100-1.100(1)(C)",
           "source_ids": [
-            "mo-const-art14-2"
+            "mo-const-art14-2",
+            "mo-csr-100-1-100"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-const-art14-2",
+        "mo-csr-100-1-100"
+      ]
+    },
+    {
+      "id": "track-trace",
+      "title": "Track and trace (Metrc)",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "The state system is Metrc. It is your official record from seed or immature plant until the product is sold, tested or destroyed. Enter each day's activity, fix errors at once, and stop tracked work if your system goes down.",
+      "qa": [
+        {
+          "q": "Do I have to tag every plant?",
+          "a": "depends",
+          "detail": "A plant gets its own tag once it is 8 inches tall or 8 inches wide. Growers still report all seeds and plants of any size in the system. Every package carries a tag too.",
+          "citation": "19 CSR 100-1.130(1)(E), (1)(J)1",
+          "source_ids": [
+            "mo-csr-100-1-130"
           ]
         },
         {
-          "q": "Can a city add its own sales tax?",
+          "q": "Do I have to enter activity every day?",
           "a": "yes",
-          "detail": "Up to 3%, only after voters approve it.",
-          "citation": "Mo. Const. art. XIV, § 2.6(5)",
+          "detail": "Enter beginning inventory, harvests, purchases, sales, transfers, disposals and ending inventory for each day, with every field filled in and the agent named. Stores record each sale immediately.",
+          "citation": "19 CSR 100-1.130(1)(F), (L), (M)",
+          "source_ids": [
+            "mo-csr-100-1-130"
+          ]
+        },
+        {
+          "q": "Can I keep working when my tracking software goes down?",
+          "a": "no",
+          "detail": "If your system fails or loses its link to the state system, stop everything that has to be tracked. Report it to the Division within 3 hours of finding it.",
+          "citation": "19 CSR 100-1.130(1)(O)",
+          "source_ids": [
+            "mo-csr-100-1-130"
+          ]
+        },
+        {
+          "q": "Is there a deadline to fix a data mistake?",
+          "a": "yes",
+          "detail": "Fix it immediately and add a note that says what went wrong and what you did. An error in a customer's allotment is also reported to the Division and fixed within 24 hours.",
+          "citation": "19 CSR 100-1.130(1)(M)",
+          "source_ids": [
+            "mo-csr-100-1-130"
+          ]
+        },
+        {
+          "q": "Can I be fined for bad tracking data?",
+          "a": "yes",
+          "detail": "Up to $50,000, plus limits on the license, suspension or revocation, for not following the system rules or for false entries.",
+          "citation": "19 CSR 100-1.130(2)(E)2",
+          "source_ids": [
+            "mo-csr-100-1-130"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-130"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security and cameras",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Every licensee needs alarms, cameras, controlled doors and a security manager. Video is encrypted and kept at least 60 days. Camera or alarm failures that last more than 60 seconds are reported within 24 hours.",
+      "qa": [
+        {
+          "q": "Is there a set time to keep video?",
+          "a": "yes",
+          "detail": "At least 60 days, encrypted, in a secure place or service that can give the Division copies.",
+          "citation": "19 CSR 100-1.090(1)(C)8",
+          "source_ids": [
+            "mo-csr-100-1-090"
+          ]
+        },
+        {
+          "q": "Can my cameras record only when they sense motion?",
+          "a": "no",
+          "detail": "Motion detection cannot be your way of monitoring where product is or will be present.",
+          "citation": "19 CSR 100-1.090(1)(C)1",
+          "source_ids": [
+            "mo-csr-100-1-090"
+          ]
+        },
+        {
+          "q": "Do I report a camera or alarm failure?",
+          "a": "yes",
+          "detail": "Anything down for more than 60 seconds counts. Tell the Division within 24 hours of finding it, make a reasonable effort to repair it within 72 hours, and log it. Cover the gap at once if video is out.",
+          "citation": "19 CSR 100-1.090(5)",
+          "source_ids": [
+            "mo-csr-100-1-090"
+          ]
+        },
+        {
+          "q": "Do I need a security manager?",
+          "a": "yes",
+          "detail": "The manager audits all security twice a year, at least 5 months apart, and trains staff within 1 week of hire and every year.",
+          "citation": "19 CSR 100-1.090(6)",
+          "source_ids": [
+            "mo-csr-100-1-090"
+          ]
+        },
+        {
+          "q": "Do I need a fence?",
+          "a": "depends",
+          "detail": "Outdoor and greenhouse grows need one, and so do growing or manufacturing sites spread over several buildings. It is chain link of 9-gauge or stronger metal, at least 8 feet tall, topped with razor wire or similar.",
+          "citation": "19 CSR 100-1.090(3)",
+          "source_ids": [
+            "mo-csr-100-1-090"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-090"
+      ]
+    },
+    {
+      "id": "inventory-records",
+      "title": "Inventory and records",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Name one agent in writing who runs inventory control. Use approved scales, count stock and send the Division a physical inventory report every month. Keep required records at least 5 years.",
+      "qa": [
+        {
+          "q": "Is there a set time to keep records?",
+          "a": "yes",
+          "detail": "At least 5 years for all records the rules require. Door entry records and the security malfunction log have a shorter 1-year minimum.",
+          "citation": "19 CSR 100-1.100(4)(O); 19 CSR 100-1.090(1)(D), (5)(C)",
+          "source_ids": [
+            "mo-csr-100-1-100",
+            "mo-csr-100-1-090"
+          ]
+        },
+        {
+          "q": "Do I send the state an inventory report?",
+          "a": "yes",
+          "detail": "Every month, by the 5th, for the month before. It shows your physical count, lists each adjustment with the reason, and matches the state system. Send it to your compliance officer.",
+          "citation": "19 CSR 100-1.130(1)(I); DCR inventory reporting guidance (January 27, 2023)",
+          "source_ids": [
+            "mo-csr-100-1-130",
+            "mo-dcr-inventory-reporting"
+          ]
+        },
+        {
+          "q": "Can I adjust the system when the count is off?",
+          "a": "no",
+          "detail": "Not until you document the difference, management investigates it, and you report it to the Division within 24 hours of finding it.",
+          "citation": "19 CSR 100-1.130(1)(G)",
+          "source_ids": [
+            "mo-csr-100-1-130"
+          ]
+        },
+        {
+          "q": "Do stores have to keep sales records on site?",
+          "a": "yes",
+          "detail": "The seller keeps sales records on the premises for 5 years.",
+          "citation": "Mo. Const. art. XIV, § 2.6(3)",
           "source_ids": [
             "mo-const-art14-2"
           ]
         }
       ],
       "source_ids": [
+        "mo-csr-100-1-100",
+        "mo-csr-100-1-090",
+        "mo-csr-100-1-130",
+        "mo-const-art14-2"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness",
+        "testing"
+      ],
+      "plain": "A licensed lab tests every lot before it is sold, except seeds and plants. The lab takes the samples itself. Prerolls made at a store are tested too. A failed lot is held and must be retested, remediated or destroyed within 3 months.",
+      "qa": [
+        {
+          "q": "Does every lot need a lab test before sale?",
+          "a": "yes",
+          "detail": "Every harvest lot and process lot, including prerolls made at a dispensary. Seeds and plants are exempt.",
+          "citation": "19 CSR 100-1.110(1)",
+          "source_ids": [
+            "mo-csr-100-1-110"
+          ]
+        },
+        {
+          "q": "Can I pick the samples myself?",
+          "a": "no",
+          "detail": "The lab collects them at random from the whole lot. Your employee must be there to watch but may not help.",
+          "citation": "19 CSR 100-1.110(5)(C), (6)(A)-(C)",
+          "source_ids": [
+            "mo-csr-100-1-110"
+          ]
+        },
+        {
+          "q": "Can I sell a lot that failed?",
+          "a": "no",
+          "detail": "The Division puts it on hold. Within 15 days of the failure, tell the Division if you will retest, remediate or destroy it. The work must be done within 3 months of the first failure.",
+          "citation": "19 CSR 100-1.110(10)(A)-(B)",
+          "source_ids": [
+            "mo-csr-100-1-110"
+          ]
+        },
+        {
+          "q": "Can a lot that failed for heavy metals be fixed?",
+          "a": "no",
+          "detail": "It can be destroyed or, if the Division approves, reanalyzed. It may never be remediated.",
+          "citation": "19 CSR 100-1.110(10)(C)",
+          "source_ids": [
+            "mo-csr-100-1-110"
+          ]
+        },
+        {
+          "q": "Can a lot that failed for mold or pesticide be fixed?",
+          "a": "yes",
+          "detail": "Mold, germs and chemical residue: solvent-based extraction. Leftover solvent: purge it again. High water activity: extraction, or more drying or curing. Tell the Division first, then test the lot again.",
+          "citation": "19 CSR 100-1.110(11)(A)-(D)",
+          "source_ids": [
+            "mo-csr-100-1-110"
+          ]
+        },
+        {
+          "q": "Can I keep trying until a lot passes?",
+          "a": "no",
+          "detail": "After a failed reanalysis, a lot may be remediated one time. After a failed remediation, it may be reanalyzed one time.",
+          "citation": "19 CSR 100-1.110(11)(E)-(F)",
+          "source_ids": [
+            "mo-csr-100-1-110"
+          ]
+        },
+        {
+          "q": "Does a lab have a deadline to report results?",
+          "a": "yes",
+          "detail": "Within 10 days of taking the sample and within 24 hours of finishing the analysis, in the state system. The lab may not tell the customer before it reports.",
+          "citation": "19 CSR 100-1.110(7)(B)-(C)",
+          "source_ids": [
+            "mo-csr-100-1-110"
+          ]
+        },
+        {
+          "q": "Does a lab need ISO accreditation?",
+          "a": "yes",
+          "detail": "ISO/IEC 17025 within 1 year of approval to operate. If accreditation is lost, testing stops and the Division is told within 24 hours.",
+          "citation": "19 CSR 100-1.110(3)(B)",
+          "source_ids": [
+            "mo-csr-100-1-110"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-110"
+      ]
+    },
+    {
+      "id": "packaging-labeling",
+      "title": "Packaging, labels and product design",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "plain": "The Division approves every product, package and label design before you use it. Packages are plain, opaque, resealable and child resistant. Labels follow a set list in a set order.",
+      "qa": [
+        {
+          "q": "Do I need approval before I use a new package or label?",
+          "a": "yes",
+          "detail": "Send product, package and label designs through the state's online system. The Division checks that a submission is complete within 30 days and decides within 60 days. The approval number goes on the label.",
+          "citation": "19 CSR 100-1.120(2), (1)(C)2.L",
+          "source_ids": [
+            "mo-csr-100-1-120"
+          ]
+        },
+        {
+          "q": "Can my package use many colors?",
+          "a": "no",
+          "detail": "One main color, plus up to two logos or symbols in other colors. A logo may be no wider than the word Marijuana is on the package.",
+          "citation": "19 CSR 100-1.120(1)(B)5",
+          "source_ids": [
+            "mo-csr-100-1-120"
+          ]
+        },
+        {
+          "q": "Can a product or package look like a fruit, animal or person?",
+          "a": "no",
+          "detail": "No part of those shapes, real or cartoon. It also may not look like a well-known product that has no marijuana.",
+          "citation": "19 CSR 100-1.120(1)(B)1-2",
+          "source_ids": [
+            "mo-csr-100-1-120"
+          ]
+        },
+        {
+          "q": "Does packaging have to be child resistant?",
+          "a": "yes",
+          "detail": "It must be resealable, opaque and certified child resistant. Seeds and plants are exempt.",
+          "citation": "19 CSR 100-1.120(1)(B)3",
+          "source_ids": [
+            "mo-csr-100-1-120"
+          ]
+        },
+        {
+          "q": "Is there a THC symbol?",
+          "a": "yes",
+          "detail": "A red and white diamond with THC and the letter M. On infused products, put the milligrams of THC in the package right under it.",
+          "citation": "19 CSR 100-1.120(1)(C)1",
+          "source_ids": [
+            "mo-csr-100-1-120"
+          ]
+        },
+        {
+          "q": "Is there a limit on package size?",
+          "a": "yes",
+          "detail": "No more than 3 ounces of dried marijuana or its equivalent. That is 24 grams of concentrate or 2,400 mg of THC in infused products.",
+          "citation": "19 CSR 100-1.120(4); 19 CSR 100-1.010(26)",
+          "source_ids": [
+            "mo-csr-100-1-120",
+            "mo-csr-100-1-current"
+          ]
+        },
+        {
+          "q": "Does the store have to package anything?",
+          "a": "depends",
+          "detail": "The grower or maker of the final product packages it. The store is responsible when it makes prerolls or weighs out custom amounts of flower.",
+          "citation": "19 CSR 100-1.120(3)",
+          "source_ids": [
+            "mo-csr-100-1-120"
+          ]
+        },
+        {
+          "q": "Does the THC on the label have to match the lab test?",
+          "a": "yes",
+          "detail": "The label lists the exact amount from the final test. On infused products, the number under the THC symbol may be your intended amount if it is within 10% of the test result. A product outside that range breaks the rule.",
+          "citation": "19 CSR 100-1.120(1)(C)1.C, 2.G-H; DCR variance and guidance of March 3, 2026",
+          "source_ids": [
+            "mo-csr-100-1-120",
+            "mo-dcr-thc-variance"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-120",
+        "mo-csr-100-1-current",
+        "mo-dcr-facility-faq"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising and signs",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Ads follow local sign laws and state law. No false claims, no health claims without FDA approval, and nothing that attracts children. State advertising rules may not be stricter than the ones for alcohol.",
+      "qa": [
+        {
+          "q": "Can I say my product treats a condition?",
+          "a": "no",
+          "detail": "Not unless the FDA has approved the claim. Content that only gives that impression is barred too.",
+          "citation": "19 CSR 100-1.100(5)(B)2",
+          "source_ids": [
+            "mo-csr-100-1-100"
+          ]
+        },
+        {
+          "q": "Can I use cartoons in ads?",
+          "a": "no",
+          "detail": "No cartoon or realistic images of animals, fruit or people, and nothing else attractive to children.",
+          "citation": "19 CSR 100-1.100(5)(B)3",
+          "source_ids": [
+            "mo-csr-100-1-100"
+          ]
+        },
+        {
+          "q": "Can product be seen from the street?",
+          "a": "no",
+          "detail": "Growing, making, selling and displays, including accessories, may not be visible from a public place without optical aids.",
+          "citation": "19 CSR 100-1.100(4)(B)",
+          "source_ids": [
+            "mo-csr-100-1-100"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-100"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Waste",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Destroy product on camera, log it, and mix it so it cannot be used before it leaves. Keep the records at least 5 years.",
+      "qa": [
+        {
+          "q": "Can I throw plant waste in the dumpster?",
+          "a": "no",
+          "detail": "First grind it and mix it so at least 50% by volume is other waste. Then it may go to a permitted solid waste facility.",
+          "citation": "19 CSR 100-1.150(5)(D)",
+          "source_ids": [
+            "mo-csr-100-1-150"
+          ]
+        },
+        {
+          "q": "Does destruction have to be on camera?",
+          "a": "yes",
+          "detail": "Two camera angles, and the log names both cameras.",
+          "citation": "19 CSR 100-1.150(2); 19 CSR 100-1.090(1)(C)3.G",
+          "source_ids": [
+            "mo-csr-100-1-150",
+            "mo-csr-100-1-090"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-150",
+        "mo-csr-100-1-090"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Growing limits, pesticides, odor and water",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness"
+      ],
+      "plain": "Growers have plant or canopy limits, report every chemical they apply, and run a certified odor plan. Makers need an odor plan too.",
+      "qa": [
+        {
+          "q": "Is there a limit on how much I can grow?",
+          "a": "yes",
+          "detail": "250 flowering plants for a microbusiness wholesale facility. Others get 30,000 square feet of flowering canopy indoors or 2,800 flowering plants outdoors. A greenhouse picks one of those two limits.",
+          "citation": "19 CSR 100-1.160(2)(A)",
+          "source_ids": [
+            "mo-csr-100-1-160"
+          ]
+        },
+        {
+          "q": "Do I report the pesticides I use?",
+          "a": "yes",
+          "detail": "Report every pesticide, herbicide, fertilizer and other farm chemical in the state system, by plant or location, with all of its ingredients.",
+          "citation": "19 CSR 100-1.130(1)(J)2",
+          "source_ids": [
+            "mo-csr-100-1-130"
+          ]
+        },
+        {
+          "q": "Do I need an odor control plan?",
+          "a": "yes",
+          "detail": "Growers and makers both do. A professional engineer or certified industrial hygienist certifies the plan before you start operations.",
+          "citation": "19 CSR 100-1.160(2)(B); 19 CSR 100-1.170(2)(A)",
+          "source_ids": [
+            "mo-csr-100-1-160",
+            "mo-csr-100-1-170"
+          ]
+        },
+        {
+          "q": "Can I buy seeds or clones from an unlicensed company?",
+          "a": "depends",
+          "detail": "Seeds: no, not since November 12, 2026, though seeds you already had may be used. Plants and cuttings at or under 0.3% total THC may be bought. A plant 2 inches or shorter is presumed to be under that line. A taller one needs a lab test first.",
+          "citation": "DCR facility FAQs (variance of October 2026)",
+          "source_ids": [
+            "mo-dcr-facility-faq"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-160",
+        "mo-csr-100-1-130",
+        "mo-csr-100-1-170",
+        "mo-dcr-facility-faq"
+      ]
+    },
+    {
+      "id": "employees",
+      "title": "Employees (facility agents)",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Workers, contractors, volunteers and owners with access need a state agent ID card before they start. They must be 21 or older and give fingerprints. Training is done within one week.",
+      "qa": [
+        {
+          "q": "Do employees need a state ID card before they start?",
+          "a": "yes",
+          "detail": "So do contractors, volunteers and owners with access. The one exception is supervised maintenance or similar work of no more than 14 days in a calendar year.",
+          "citation": "19 CSR 100-1.070(2)(A)",
+          "source_ids": [
+            "mo-csr-100-1-070"
+          ]
+        },
+        {
+          "q": "Must workers be 21?",
+          "a": "yes",
+          "detail": "All facility agents must be 21 or older.",
+          "citation": "19 CSR 100-1.070(2)(B)",
+          "source_ids": [
+            "mo-csr-100-1-070"
+          ]
+        },
+        {
+          "q": "Do workers need a fingerprint background check?",
+          "a": "yes",
+          "detail": "New and renewal applicants give fingerprints for a state and federal check. After the state emails instructions, they have 14 days. Since September 30, 2026, a person with a disqualifying felony cannot get or renew a card unless a constitutional exception applies.",
+          "citation": "19 CSR 100-1.070(2)(A)2, (2)(E), emergency amendment; DCR agent ID page",
+          "source_ids": [
+            "mo-070-emergency",
+            "mo-dcr-agent-id"
+          ]
+        },
+        {
+          "q": "Is there a fee for the agent card?",
+          "a": "yes",
+          "detail": "$75 for a new card or a renewal. It lasts 3 years. Renew at least 30 days, and no more than 60 days, before it expires.",
+          "citation": "19 CSR 100-1.070(2)(F), (I); DCR fee schedule",
+          "source_ids": [
+            "mo-csr-100-1-070",
+            "mo-dcr-fees"
+          ]
+        },
+        {
+          "q": "Is there a deadline for training?",
+          "a": "yes",
+          "detail": "Within 1 week of starting work, or of starting tasks under a new or changed procedure. Keep training records at least 5 years.",
+          "citation": "19 CSR 100-1.080(1)-(2)",
+          "source_ids": [
+            "mo-csr-100-1-080"
+          ]
+        },
+        {
+          "q": "Do I report a worker fired for misconduct?",
+          "a": "yes",
+          "detail": "Tell the Division when an agent is fired for misconduct tied to handling marijuana, such as theft, sales, inventory or safety problems. Report criminal misconduct within 24 hours of finding it.",
+          "citation": "19 CSR 100-1.100(6)(D), (G)",
+          "source_ids": [
+            "mo-csr-100-1-100"
+          ]
+        },
+        {
+          "q": "Can cannabis workers join a union?",
+          "a": "yes",
+          "detail": "A 2026 law gives employees of cannabis businesses the right to organize and bargain. Climate-controlled indoor growing and processing do not count as farm labor under it.",
+          "citation": "HB 2641 (2026), Section 1",
+          "source_ids": [
+            "mo-hb2641",
+            "mo-dcr-hb2641"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-070",
+        "mo-070-emergency",
+        "mo-dcr-agent-id",
+        "mo-dcr-fees",
+        "mo-csr-100-1-080",
+        "mo-csr-100-1-100",
+        "mo-hb2641",
+        "mo-dcr-hb2641"
+      ]
+    },
+    {
+      "id": "sales-limits",
+      "title": "Selling to customers",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "plain": "Adults 21 and older may buy up to 3 ounces of dried marijuana, or its equivalent, in one sale. Patients follow a 30-day limit. A 2026 law bars stores from keeping a consumer's identifying information unless the consumer agrees in writing.",
+      "qa": [
+        {
+          "q": "Is there a purchase limit for adults?",
+          "a": "yes",
+          "detail": "3 ounces of dried marijuana, or its equivalent, in one sale. One ounce equals 8 grams of concentrate or 800 mg of THC in infused products.",
+          "citation": "19 CSR 100-1.180(2)(C)1; 19 CSR 100-1.010(26)",
+          "source_ids": [
+            "mo-csr-100-1-180",
+            "mo-csr-100-1-current"
+          ]
+        },
+        {
+          "q": "Is there a purchase limit for patients?",
+          "a": "yes",
+          "detail": "6 ounces in 30 days, unless the certification allows more. A patient may not add adult-use purchases to get past the limit.",
+          "citation": "19 CSR 100-1.040(4)(B)1, 6",
+          "source_ids": [
+            "mo-csr-100-1-current"
+          ]
+        },
+        {
+          "q": "Do I have to check ID on every sale?",
+          "a": "yes",
+          "detail": "Check a valid, unexpired government photo ID. Consumers must be 21. Patients and caregivers also show their state card, and you scan its barcode.",
+          "citation": "19 CSR 100-1.180(2)(D)2.C-D",
+          "source_ids": [
+            "mo-csr-100-1-180"
+          ]
+        },
+        {
+          "q": "Can I keep a copy of a consumer's ID?",
+          "a": "no",
+          "detail": "Not unless the consumer agrees in writing. A checkbox on a screen counts. You may not refuse a sale because they say no. The fine is $500 each time. Security video alone does not count, and patient records follow their own rules.",
+          "citation": "§ 195.819, RSMo (HB 2641, 2026); DCR facility FAQs",
+          "source_ids": [
+            "mo-hb2641",
+            "mo-dcr-facility-faq"
+          ]
+        },
+        {
+          "q": "Can I keep a loyalty program?",
+          "a": "yes",
+          "detail": "Get each consumer's written agreement before you keep a name, address, phone number or email. The same goes for delivery orders and old records. One agreement can cover several stores if it names each one.",
+          "citation": "§ 195.819, RSMo; DCR HB 2641 guidance; DCR facility FAQs",
+          "source_ids": [
+            "mo-hb2641",
+            "mo-dcr-hb2641",
+            "mo-dcr-facility-faq"
+          ]
+        },
+        {
+          "q": "Can a store sell plants?",
+          "a": "yes",
+          "detail": "Only plants under 8 inches tall and wide, from a licensed grower, to someone with a cultivation card. Take the order and payment first, hold the plant no more than 5 days, and sell no more than 6 in one day per person.",
+          "citation": "19 CSR 100-1.180(2)(F)",
+          "source_ids": [
+            "mo-csr-100-1-180"
+          ]
+        },
+        {
+          "q": "Can customers return product?",
+          "a": "depends",
+          "detail": "You may give a refund or credit. You may take product back only to dispose of it, within 48 hours, with an entry in the state system.",
+          "citation": "19 CSR 100-1.180(2)(G), (2)(L)",
+          "source_ids": [
+            "mo-csr-100-1-180"
+          ]
+        },
+        {
+          "q": "Can someone under 21 come into the sales area?",
+          "a": "depends",
+          "detail": "Only a qualifying patient, or a child with a parent or guardian who is a patient, caregiver or consumer.",
+          "citation": "19 CSR 100-1.180(2)(A)2",
+          "source_ids": [
+            "mo-csr-100-1-180"
+          ]
+        },
+        {
+          "q": "Can I have a drive-through?",
+          "a": "yes",
+          "detail": "Use a drawer or pneumatic tube, a window that stays closed and locked, a clear view of the customer and full camera coverage.",
+          "citation": "19 CSR 100-1.180(2)(A)4",
+          "source_ids": [
+            "mo-csr-100-1-180"
+          ]
+        },
+        {
+          "q": "Can I offer curbside pickup?",
+          "a": "depends",
+          "detail": "A proposed rule would allow it within 50 feet of the main entrance. No final rule was found. It is not in the dispensary rule yet.",
+          "citation": "19 CSR 100-1.180, proposed amendment",
+          "source_ids": [
+            "mo-180-proposed"
+          ]
+        },
+        {
+          "q": "Can a store sell hemp CBD made by an unlicensed company?",
+          "a": "depends",
+          "detail": "Yes, if it has no more than 0.3% total THC or no more than 0.4 mg of total THC per product. Above those limits it counts as marijuana, and only licensed businesses may make it.",
+          "citation": "DCR HB 2641 guidance; § 195.900, RSMo",
+          "source_ids": [
+            "mo-hb2641",
+            "mo-dcr-hb2641"
+          ]
+        },
+        {
+          "q": "Can I give away free product or samples?",
+          "a": "depends",
+          "detail": "Only a dispensary may give product to customers, in its approved sales area, with each item recorded in Metrc for each person. A grower or maker must transfer the product to a dispensary first.",
+          "citation": "DCR guidance on samples and giveaways; 19 CSR 100-1.180(2)(D)2.F",
+          "source_ids": [
+            "mo-dcr-giveaways",
+            "mo-csr-100-1-180"
+          ]
+        },
+        {
+          "q": "Can a store grind flower to make prerolls?",
+          "a": "no",
+          "detail": "A store may roll and sell prerolls from marijuana that is already ground. It may not grind it or make infused prerolls.",
+          "citation": "19 CSR 100-1.180(1)(A)4; DCR permitted activities guide",
+          "source_ids": [
+            "mo-csr-100-1-180",
+            "mo-dcr-permitted"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-180",
+        "mo-csr-100-1-current",
+        "mo-hb2641",
+        "mo-dcr-facility-faq",
+        "mo-dcr-hb2641",
+        "mo-180-proposed",
+        "mo-dcr-giveaways",
+        "mo-dcr-permitted"
+      ]
+    },
+    {
+      "id": "delivery-transport",
+      "title": "Delivery and transport",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Any licensee that moves product follows the transport rule. Use an unmarked vehicle with a lockbox, cameras and GPS, and carry a printed manifest. Stores and certified transporters may deliver to customers.",
+      "qa": [
+        {
+          "q": "Can dispensaries deliver?",
+          "a": "yes",
+          "detail": "Comprehensive and microbusiness stores deliver to consumers, patients and caregivers. Medical stores deliver to patients and caregivers. The Division must approve your delivery service before it starts. Check ID at the door.",
+          "citation": "19 CSR 100-1.140(3); DCR facility FAQs",
+          "source_ids": [
+            "mo-csr-100-1-140",
+            "mo-dcr-facility-faq"
+          ]
+        },
+        {
+          "q": "Can I deliver to any address?",
+          "a": "depends",
+          "detail": "Any address the customer gives, as long as it is legal to possess marijuana there.",
+          "citation": "19 CSR 100-1.140(3)(C)",
+          "source_ids": [
+            "mo-csr-100-1-140"
+          ]
+        },
+        {
+          "q": "Can orders be taken online?",
+          "a": "yes",
+          "detail": "In person, by phone or online. An outside ordering site must protect customer data and use it only for the order.",
+          "citation": "19 CSR 100-1.180(2)(D)1",
+          "source_ids": [
+            "mo-csr-100-1-180"
+          ]
+        },
+        {
+          "q": "Can a customer pay at delivery?",
+          "a": "yes",
+          "detail": "Payment may come at any point up to delivery. For orders not paid ahead, deliver to no more than two people at the same address in one day.",
+          "citation": "19 CSR 100-1.180(2)(D)2.E",
+          "source_ids": [
+            "mo-csr-100-1-180"
+          ]
+        },
+        {
+          "q": "Is there a time limit on a trip?",
+          "a": "yes",
+          "detail": "Finish within 36 hours of taking the product. If you cannot, return it, or tell the Division why and where it is before the 36 hours run out.",
+          "citation": "19 CSR 100-1.140(4)(A)",
+          "source_ids": [
+            "mo-csr-100-1-140"
+          ]
+        },
+        {
+          "q": "Do I report a crash or theft on the road?",
+          "a": "yes",
+          "detail": "The driver tells police and the transporting business within 1 hour of a crash. The business tells the Division within 2 hours of learning of a crash, breakdown, theft, attempted theft or loss.",
+          "citation": "19 CSR 100-1.140(4)(C)3, (D)",
+          "source_ids": [
+            "mo-csr-100-1-140"
+          ]
+        },
+        {
+          "q": "Can a microbusiness trade with a comprehensive business?",
+          "a": "no",
+          "detail": "Microbusinesses may send product only to other microbusinesses and testing facilities. A transporter may carry it.",
+          "citation": "19 CSR 100-1.140(2)(B)3; 19 CSR 100-1.190(2)(B), (3)(B)",
+          "source_ids": [
+            "mo-csr-100-1-140",
+            "mo-csr-100-1-190"
+          ]
+        },
+        {
+          "q": "Can product leave Missouri?",
+          "a": "no",
+          "detail": "The constitution gives no right to ship out of state today. All marijuana sold in Missouri must be grown here, and infused products must be made here.",
+          "citation": "Mo. Const. art. XIV, § 2.4(25)-(26), 11",
+          "source_ids": [
+            "mo-const-art14-2"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-csr-100-1-140",
+        "mo-dcr-facility-faq",
+        "mo-csr-100-1-180",
+        "mo-csr-100-1-190",
         "mo-const-art14-2"
       ]
     },
@@ -195,12 +1085,50 @@
         "retail",
         "microbusiness"
       ],
-      "plain": "Adult-use retail sales carry a 6% state tax collected by the retailer and paid to the Department of Revenue. Local governments may add up to 3% with voter approval.",
+      "plain": "Adult-use sales carry a 6% state tax and medical sales 4%. Regular sales tax applies as well, and voters may add a local adult-use tax of up to 3%. Stores file the marijuana tax every month.",
       "qa": [
         {
-          "q": "What is the state marijuana tax?",
+          "q": "Is there a state marijuana tax?",
           "a": "yes",
-          "detail": "6% of the retail price on adult-use sales.",
+          "detail": "6% of the retail price on adult-use sales and 4% on medical sales. Regular state and local sales tax is added.",
+          "citation": "Mo. Const. art. XIV, § 2.6(1); Department of Revenue marijuana tax page",
+          "source_ids": [
+            "mo-const-art14-2",
+            "mo-dor-marijuana"
+          ]
+        },
+        {
+          "q": "Can a city add its own tax?",
+          "a": "yes",
+          "detail": "Up to 3% on adult-use sales, only after voters approve it.",
+          "citation": "Mo. Const. art. XIV, § 2.6(5)",
+          "source_ids": [
+            "mo-const-art14-2",
+            "mo-dor-marijuana"
+          ]
+        },
+        {
+          "q": "Do I file every month?",
+          "a": "yes",
+          "detail": "File Form 5808, the Marijuana Tax Return, each month. It is due on the same dates as sales tax.",
+          "citation": "Department of Revenue marijuana tax page",
+          "source_ids": [
+            "mo-dor-marijuana"
+          ]
+        },
+        {
+          "q": "Do I register for the marijuana tax separately?",
+          "a": "yes",
+          "detail": "A sales tax license is not enough. Contact the Department of Revenue to register for the marijuana tax.",
+          "citation": "Department of Revenue marijuana tax page",
+          "source_ids": [
+            "mo-dor-marijuana"
+          ]
+        },
+        {
+          "q": "Can the store keep part of the tax for its costs?",
+          "a": "yes",
+          "detail": "Up to 2% of the adult-use state tax or your actual cost of collecting it, whichever is less.",
           "citation": "Mo. Const. art. XIV, § 2.6(1)",
           "source_ids": [
             "mo-const-art14-2"
@@ -209,144 +1137,48 @@
         {
           "q": "Is there a separate wholesale or cultivation tax?",
           "a": "no",
-          "detail": "The constitution sets the 6% retail tax and the optional local tax; no wholesale tax appears in section 2.6.",
-          "citation": "Mo. Const. art. XIV, § 2.6",
+          "detail": "No other tax may be put on marijuana sales beyond what Article XIV allows.",
+          "citation": "Mo. Const. art. XIV, § 2.6(6)",
+          "source_ids": [
+            "mo-const-art14-2"
+          ]
+        },
+        {
+          "q": "Can I deduct normal business expenses on my Missouri income tax?",
+          "a": "yes",
+          "detail": "Missouri lets marijuana businesses subtract expenses that federal section 280E does not allow.",
+          "citation": "Mo. Const. art. XIV, § 2.6(8)",
           "source_ids": [
             "mo-const-art14-2"
           ]
         }
       ],
       "source_ids": [
-        "mo-const-art14-2"
-      ]
-    },
-    {
-      "id": "sales-limits",
-      "title": "Purchase limits",
-      "applies_to": [
-        "retail",
-        "microbusiness"
-      ],
-      "plain": "The Division sets the per-transaction limit, but the constitution says it can be no lower than three ounces of dried marijuana or its equivalent. Customers must be 21 or older; patients 18 or older.",
-      "qa": [
-        {
-          "q": "What is the lowest purchase limit the state may set?",
-          "a": "yes",
-          "detail": "Not less than three ounces of dried, unprocessed marijuana or its equivalent per transaction.",
-          "citation": "Mo. Const. art. XIV, § 2.4(1)(m)",
-          "source_ids": [
-            "mo-const-art14-2"
-          ]
-        },
-        {
-          "q": "Must adult-use customers be 21?",
-          "a": "yes",
-          "detail": "Consumers are 21 and older; qualifying patients 18 (or emancipated minors); caregivers 21.",
-          "citation": "19 CSR 100-1.010; 100-1.040",
-          "source_ids": [
-            "mo-csr-100-1"
-          ]
-        }
-      ],
-      "source_ids": [
-        "mo-const-art14-2"
-      ]
-    },
-    {
-      "id": "delivery-transport",
-      "title": "Delivery",
-      "applies_to": [
-        "retail",
-        "microbusiness",
-        "distribution"
-      ],
-      "plain": "Comprehensive and microbusiness dispensaries may deliver to any address the customer gives and may take orders in person, by phone or online. Delivery operating rules are in 19 CSR 100-1.140.",
-      "qa": [
-        {
-          "q": "Can dispensaries deliver?",
-          "a": "yes",
-          "detail": "To any address directed by the patient, caregiver or consumer.",
-          "citation": "Mo. Const. art. XIV, § 2.2(4), (18)",
-          "source_ids": [
-            "mo-const-art14-2"
-          ]
-        },
-        {
-          "q": "Can a microbusiness dispensary deliver?",
-          "a": "yes",
-          "detail": "Microbusiness dispensaries may sell by delivery.",
-          "citation": "Mo. Const. art. XIV, § 2.2(18)",
-          "source_ids": [
-            "mo-const-art14-2"
-          ]
-        },
-        {
-          "q": "Can orders be taken online?",
-          "a": "yes",
-          "detail": "In person, by phone or online.",
-          "citation": "Mo. Const. art. XIV, § 2.2(4)",
-          "source_ids": [
-            "mo-const-art14-2"
-          ]
-        }
-      ],
-      "source_ids": [
-        "mo-const-art14-2"
-      ]
-    },
-    {
-      "id": "employees",
-      "title": "Facility agents (employees)",
-      "applies_to": [
-        "all"
-      ],
-      "plain": "People who work at a licensed facility are facility agents and hold a department-issued agent ID card. The FY2026/27 card fee is $75.",
-      "qa": [
-        {
-          "q": "Do employees need a state ID card?",
-          "a": "yes",
-          "detail": "A facility agent holds a department-issued agent identification card.",
-          "citation": "19 CSR 100-1.010(31)",
-          "source_ids": [
-            "mo-csr-100-1"
-          ]
-        },
-        {
-          "q": "How much is an agent ID card?",
-          "a": "yes",
-          "detail": "$75 for a new card or renewal (FY2026/27).",
-          "citation": "DCR fee schedule",
-          "source_ids": [
-            "mo-dcr-fees"
-          ]
-        },
-        {
-          "q": "Must staff be trained on the track and trace system before opening?",
-          "a": "yes",
-          "detail": "Training records on the state-wide system are required before the commencement inspection.",
-          "citation": "19 CSR 100-1.030(3)(A)1(C)",
-          "source_ids": [
-            "mo-csr-100-1-current"
-          ]
-        }
-      ],
-      "source_ids": [
-        "mo-csr-100-1",
-        "mo-dcr-fees"
+        "mo-const-art14-2",
+        "mo-dor-marijuana"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections, records requests and investigations",
+      "title": "Inspections, violations and recalls",
       "applies_to": [
         "all"
       ],
-      "plain": "New facilities pass a commencement inspection with all their SOPs submitted first. When the Division asks for records, you have seven days, and late records can cost up to $5,000 a day. Once you get a notice of investigation, keep every record, including video, until it ends.",
+      "plain": "Inspectors may come at any time without notice. Records are due within seven days. Once you get a notice of investigation, keep every related record, including video, until it ends.",
       "qa": [
         {
-          "q": "How long do I have to produce requested records?",
+          "q": "Can inspectors come without notice?",
           "a": "yes",
-          "detail": "Seven days; fines of up to $5,000 per day for late production.",
+          "detail": "At any time, to any part of the site, its vehicles and its records.",
+          "citation": "19 CSR 100-1.030(2)(B)1-2",
+          "source_ids": [
+            "mo-csr-100-1-current"
+          ]
+        },
+        {
+          "q": "Is there a deadline to hand over records?",
+          "a": "yes",
+          "detail": "Seven days from the request, unless you ask for and get more time. Late records can cost up to $5,000 a day.",
           "citation": "19 CSR 100-1.030(2)(B)3",
           "source_ids": [
             "mo-csr-100-1-current"
@@ -355,7 +1187,7 @@
         {
           "q": "Must I keep video during an investigation?",
           "a": "yes",
-          "detail": "All records of any type, including video, are preserved until the investigation concludes.",
+          "detail": "Keep all related records, including video and door access records, until the Division tells you the investigation is over.",
           "citation": "19 CSR 100-1.030(2)(B)5",
           "source_ids": [
             "mo-csr-100-1-current"
@@ -364,137 +1196,276 @@
         {
           "q": "Do I submit SOPs before opening?",
           "a": "yes",
-          "detail": "All SOPs needed for compliant operation go in with the commencement inspection request.",
-          "citation": "19 CSR 100-1.030(3)(A)1(B)",
+          "detail": "The request for a commencement inspection includes blueprints, your operating procedures and training records on the state system. Send it when you expect to be ready within 30 days.",
+          "citation": "19 CSR 100-1.030(3)(A)1",
           "source_ids": [
             "mo-csr-100-1-current"
           ]
         },
         {
-          "q": "Can the state make me pay for extra testing?",
+          "q": "Do I get time to fix a violation?",
           "a": "yes",
-          "detail": "The Division may require product testing at the licensee's cost.",
-          "citation": "19 CSR 100-1.030(2)(B)7",
+          "detail": "15 days after an Initial Notice of Violation, and 30 days after a Final Notice. An immediate threat to public safety can bring a suspension or hold right away.",
+          "citation": "19 CSR 100-1.030(4)(A), (C); 19 CSR 100-1.020(3)(G)",
           "source_ids": [
             "mo-csr-100-1-current"
+          ]
+        },
+        {
+          "q": "Can I appeal a penalty?",
+          "a": "yes",
+          "detail": "File with the Administrative Hearing Commission within 30 days after the decision is sent.",
+          "citation": "19 CSR 100-1.020(4)",
+          "source_ids": [
+            "mo-csr-100-1-current"
+          ]
+        },
+        {
+          "q": "Do I have to act on a recall at once?",
+          "a": "yes",
+          "detail": "Pull recalled product from production and inventory immediately and quarantine it. The Division decides if it is safe, can be fixed or must be destroyed.",
+          "citation": "19 CSR 100-1.100(4)(P)",
+          "source_ids": [
+            "mo-csr-100-1-100"
           ]
         }
       ],
       "source_ids": [
-        "mo-csr-100-1"
+        "mo-csr-100-1-current",
+        "mo-csr-100-1-100"
       ]
     },
     {
       "id": "ownership-changes",
-      "title": "Microbusiness ownership",
+      "title": "Ownership, moves and notices",
       "applies_to": [
-        "microbusiness"
+        "all"
       ],
-      "plain": "A microbusiness must be majority owned by people who each meet at least one test: low income and net worth, a VA service-connected disability, a past non-violent marijuana offense (self or family), living in a high-poverty or high-incarceration area, or an unaccredited school district. Applicants attest it will stay that way.",
+      "plain": "Get approval before you add an owner, sell the business, move it, or shift the license to a new company. An owner is anyone with 10% or more. A microbusiness must stay majority owned and run by eligible people.",
       "qa": [
+        {
+          "q": "Do I need approval to add an owner?",
+          "a": "yes",
+          "detail": "Apply before anyone new reaches 10%. The fee is $5,000, or $2,500 for a microbusiness. The Division decides within 90 days of a complete application.",
+          "citation": "19 CSR 100-1.100(2)(B), (E); DCR fee schedule",
+          "source_ids": [
+            "mo-csr-100-1-100",
+            "mo-dcr-fees"
+          ]
+        },
+        {
+          "q": "Do I need approval to sell half the business or more?",
+          "a": "yes",
+          "detail": "The fee is $8,000, or $4,000 for a microbusiness. The Division decides within 150 days. You can apply only after the facility has approval to operate.",
+          "citation": "19 CSR 100-1.100(2)(C), (E); DCR fee schedule",
+          "source_ids": [
+            "mo-csr-100-1-100",
+            "mo-dcr-fees"
+          ]
+        },
+        {
+          "q": "Do I need approval to move?",
+          "a": "yes",
+          "detail": "The fee is $5,000, or $2,500 for a microbusiness. Dispensaries and microbusinesses must stay in the same congressional district. After approval, ask for a new inspection.",
+          "citation": "19 CSR 100-1.100(1)(D), (2)(D)-(E), (6)(I); DCR fee schedule",
+          "source_ids": [
+            "mo-csr-100-1-100",
+            "mo-dcr-fees"
+          ]
+        },
+        {
+          "q": "Does a lawsuit or lost lease have to be reported?",
+          "a": "yes",
+          "detail": "Within 5 days of the start, and again of the end, of any legal case, government investigation or other event that would hurt operations. That includes a receivership, a lost lease and an ownership fight.",
+          "citation": "19 CSR 100-1.100(6)(C)",
+          "source_ids": [
+            "mo-csr-100-1-100"
+          ]
+        },
+        {
+          "q": "Can someone with a felony own a license?",
+          "a": "depends",
+          "detail": "Not with a disqualifying felony. The constitution has exceptions, such as many marijuana offenses and some older ones. An owner charged with a felony tells the Division within 30 days.",
+          "citation": "19 CSR 100-1.070(1)(B)-(C); Mo. Const. art. XIV, § 2.9(1)",
+          "source_ids": [
+            "mo-csr-100-1-070",
+            "mo-const-art14-2"
+          ]
+        },
         {
           "q": "Do disabled veterans qualify for a microbusiness?",
           "a": "yes",
-          "detail": "A VA service-connected disability card is one of the qualifying tests for majority owners.",
-          "citation": "Mo. Const. art. XIV, § 2.4(12)",
+          "detail": "A valid VA service-connected disability card is one of the tests for majority owners.",
+          "citation": "Mo. Const. art. XIV, § 2.4(12)(b)",
           "source_ids": [
             "mo-const-art14-2"
           ]
         },
         {
-          "q": "Must the business stay majority owned by eligible people?",
+          "q": "Must a microbusiness stay majority owned by eligible people?",
           "a": "yes",
-          "detail": "Applicants attest the microbusiness is and will continue to be majority owned and operated by eligible individuals.",
-          "citation": "19 CSR 100-1.060(3)(F)(4)",
+          "detail": "Applicants attest that it is and will stay majority owned and operated by eligible people. A later change in an eligible owner's income or address does not end that person's eligibility.",
+          "citation": "19 CSR 100-1.060(3)(F)4; 19 CSR 100-1.190(1)(C)",
           "source_ids": [
-            "mo-csr-100-1-current"
+            "mo-csr-100-1-current",
+            "mo-csr-100-1-190"
           ]
         },
         {
-          "q": "How many microbusiness licenses are issued?",
-          "a": "depends",
-          "detail": "At least six per congressional district per round (at least two dispensaries), over three rounds.",
-          "citation": "Mo. Const. art. XIV, § 2.4(13)",
+          "q": "Can a microbusiness owner hand control to a management company?",
+          "a": "no",
+          "detail": "Applicants attest that no agreement takes control away from the eligible owners. The Division also bars agreements that cut their control until it finishes checking eligibility and the owners complete the training required after the award.",
+          "citation": "19 CSR 100-1.060(3)(F); DCR microbusiness page",
           "source_ids": [
-            "mo-const-art14-2"
+            "mo-csr-100-1-current",
+            "mo-dcr-micro"
           ]
         }
       ],
       "source_ids": [
-        "mo-const-art14-2"
+        "mo-csr-100-1-100",
+        "mo-dcr-fees",
+        "mo-csr-100-1-070",
+        "mo-const-art14-2",
+        "mo-csr-100-1-current",
+        "mo-csr-100-1-190",
+        "mo-dcr-micro"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking and contracts",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Missouri law protects marijuana contracts. The state rules say little about banking, but stores must limit the cash they keep out.",
+      "qa": [
+        {
+          "q": "Is a marijuana contract enforceable in Missouri?",
+          "a": "yes",
+          "detail": "Contracts tied to marijuana are enforceable as public policy, even though federal law bars the activity.",
+          "citation": "Mo. Const. art. XIV, § 2.7(5)",
+          "source_ids": [
+            "mo-const-art14-2"
+          ]
+        },
+        {
+          "q": "Does a store have to limit cash on hand?",
+          "a": "yes",
+          "detail": "Keep only a small amount in any sales area and post a sign that says so.",
+          "citation": "19 CSR 100-1.180(2)(K)",
+          "source_ids": [
+            "mo-csr-100-1-180"
+          ]
+        },
+        {
+          "q": "Does the federal government have current guidance for banks?",
+          "a": "yes",
+          "detail": "FinCEN issued guidance on December 10, 2026. Banks look at what your business does, your state license and any federal DEA registration, and keep that current. It covers medical activity under Schedule III. Adult-use sales are still barred by federal law and are handled under separate reporting rules.",
+          "citation": "FinCEN FIN-2026-G001",
+          "source_ids": [
+            "us-fincen-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mo-const-art14-2",
+        "mo-csr-100-1-180",
+        "us-fincen-2026"
       ]
     }
   ],
   "policies": [
-    {
-      "policy": "record-retention",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "19 CSR 100-1.030(2)(B)(3), (5)",
-      "must_include": [
-        "Who answers records requests, within 7 days",
-        "Litigation-style hold on all records, including video, after a notice of investigation"
-      ],
-      "source_ids": [
-        "mo-csr-100-1"
-      ]
-    },
-    {
-      "policy": "track-trace",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "19 CSR 100-1.030(3)(A)(1)(C)",
-      "must_include": [
-        "Staff training on the state-wide track and trace system, documented before the commencement inspection"
-      ],
-      "source_ids": [
-        "mo-csr-100-1"
-      ]
-    },
-    {
-      "policy": "ownership-reporting",
-      "required": "required",
-      "applies_to": [
-        "microbusiness"
-      ],
-      "citation": "Mo. Const. art. XIV, § 2.4(12); 19 CSR 100-1.060(3)(A), (3)(F), (4)(B), (4)(D)",
-      "must_include": [
-        "Eligibility proof for each majority owner: valid photo ID plus documents for the qualifying test (low income, service-connected disability, non-violent marijuana offense, qualifying ZIP code or census tract, or unaccredited school district)",
-        "No owner who also owns a medical, comprehensive or other microbusiness license",
-        "No agreement that takes management, contracting or decision-making control from the eligible majority owners",
-        "Business stays majority owned and operated by eligible individuals",
-        "Designated contact is an eligible individual with ownership in the microbusiness",
-        "Answer Division document requests on eligible ownership and operation within 10 days unless an extension is approved",
-        "Keep records showing at least one eligible majority owner completed mandatory pre-application training"
-      ],
-      "source_ids": [
-        "mo-const-art14-2",
-        "mo-csr-100-1-current"
-      ]
-    },
     {
       "policy": "security",
       "required": "required",
       "applies_to": [
         "all"
       ],
-      "citation": "19 CSR 100-1.090(1)-(2), (4)-(6)",
+      "citation": "19 CSR 100-1.090(1)-(2), (4)-(7)",
       "must_include": [
-        "Policies on access, authorized persons, inventory-control agents, monitoring, alarm responders and any armed security",
-        "Intrusion alarm that notifies police automatically; silent manual alarms at each point of sale, reception, vault and warehouse",
-        "Cameras at least 1920x1080 and 15 fps, continuous (not motion-only where product is), remotely viewable; product from 2 angles",
-        "Keep encrypted footage at least 60 days; at least 60 minutes battery backup",
-        "Card or biometric access to limited access areas; entry records kept 1 year",
-        "Visitors signed in and out and escorted, at least 1 agent per 5 visitors",
-        "Malfunction over 60 seconds: notify DCR within 24 hours, try to repair within 72 hours, keep a 1-year log",
-        "Security manager's semiannual audit, at least 5 months apart, records kept 5 years"
+        "Written steps for who may enter product areas, how they are identified, who controls inventory, how security is monitored and who answers alarms",
+        "Intrusion alarm that notifies police at once, and silent manual alarms at each point of sale, reception area, vault, warehouse and monitoring station",
+        "Cameras on every entry, exit and window, all product areas, points of sale, vaults, places where the tracking system is used and the whole perimeter. Product is seen from two angles at every step",
+        "Continuous recording at 1920 x 1080 and 15 frames per second or better, not motion-only where product is present. Cameras are cabled, show date and time, and have at least 60 minutes of battery backup",
+        "Encrypted recordings kept at least 60 days, a monitor of at least 19 inches, and a printer that makes a clear color still",
+        "Live remote access to the cameras for the Division at all times, and an alert you can see and hear when the video system fails",
+        "Card, biometric or equal control on limited access areas, with entry records kept at least 1 year",
+        "Failures over 60 seconds: tell the Division within 24 hours, try to repair within 72 hours, cover the gap at once, and keep the log at least 1 year after the last entry",
+        "Planned outages: tell the Division at least 24 hours ahead with a protection plan",
+        "Security manager's audit twice a year, at least 5 months apart, with records kept 5 years",
+        "Security staff training: theft prevention, emergency response, use of force, crime scene protection and access control, plus 8 hours on site and 8 hours in class",
+        "Tell local police and the Division if you use armed security and how to recognize them"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-090",
+        "mo-dcr-facility-faq"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.090(3), (1)(C)3.F",
+      "must_include": [
+        "Fence for outdoor or greenhouse growing, and for growing or manufacturing spread over several buildings",
+        "Chain link of 9-gauge metal or stronger, at least 8 feet tall, with razor wire or similar along the whole length",
+        "Screening so outdoor plants are not easily seen from outside",
+        "A secured gate built to the same standard, with a way to control who comes in",
+        "Camera coverage at least 20 feet around the edge of an outdoor grow"
       ],
       "source_ids": [
         "mo-csr-100-1-090"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "19 CSR 100-1.090(2)(A)-(B); 19 CSR 100-1.070(2)(A), (C); DCR waiver of July 21, 2026",
+      "must_include": [
+        "Only facility agents enter product areas on their own",
+        "Visitors need a legitimate business reason, sign in and out, and stay escorted",
+        "At least one agent for every five visitors",
+        "Agent ID card visible at all times at work. A July 2026 state waiver means a second photo ID is not needed while the card shows",
+        "Maintenance workers without a card: supervised, and no more than 14 days in a calendar year",
+        "State inspectors may enter all areas without notice"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-090",
+        "mo-csr-100-1-070",
+        "mo-csr-100-1-current",
+        "mo-dcr-agent-waiver"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "19 CSR 100-1.100(6)(D), (F)-(G); 19 CSR 100-1.130(1)(G)-(H); 19 CSR 100-1.080(1)(A); DCR inventory discrepancy guidance (March 6, 2023)",
+      "must_include": [
+        "Security measures and training that stop diversion, inversion, theft and loss",
+        "Report theft or attempted theft of product to the Division within 24 hours of finding it",
+        "Report criminal misconduct by a worker, contractor, owner or volunteer within 24 hours",
+        "Product missing because of suspected crime by an agent: report the agent to the Division and police within 24 hours, and give the Division the police report number",
+        "Tell the Division when an agent is fired for misconduct tied to handling marijuana",
+        "Never hide a shortage with an adjustment before it is investigated and reported",
+        "No retaliation against anyone who reports in good faith"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-100",
+        "mo-csr-100-1-130",
+        "mo-csr-100-1-080",
+        "mo-csr-100-1-current",
+        "mo-dcr-discrepancy"
       ]
     },
     {
@@ -503,16 +1474,35 @@
       "applies_to": [
         "all"
       ],
-      "citation": "19 CSR 100-1.130(1)",
+      "citation": "19 CSR 100-1.130(1)(A)-(C), (F)-(I); DCR inventory reporting guidance (January 27, 2023)",
       "must_include": [
-        "Designate in writing the agent who oversees inventory control",
-        "NTEP-approved scales, recalibrated yearly, inspected and logged monthly and when moved",
-        "Daily entries: beginning inventory, harvests, acquisitions, sales, transfers, disposals, ending inventory",
-        "Monthly physical inventory report to DCR, reconciled to the system with every adjustment explained",
-        "Discrepancies documented, investigated and reported within 24 hours; no adjustment to hide them first",
-        "Report agent theft causing inventory loss to DCR and police within 24 hours",
-        "Manufacturers: perpetual inventory of non-marijuana inputs and raw-to-finished reconciliation per lot",
-        "Keep records at least 5 years"
+        "One agent named in writing to run inventory control",
+        "NTEP-approved scales, tested before use and recalibrated by a certified company at least yearly",
+        "Each scale checked and logged every month and every time it is moved: date, method and who checked",
+        "Daily entries: beginning inventory, harvests, acquisitions, sales, transfers, disposals and ending inventory",
+        "Monthly physical inventory report sent to the Division by the 5th, matching the state system and explaining every adjustment",
+        "Discrepancies documented, investigated by management and emailed to the Division within 24 hours before any adjustment. Normal moisture change does not count",
+        "Records kept at least 5 years"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-130",
+        "mo-dcr-inventory-reporting",
+        "mo-dcr-discrepancy"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.130(1)(K)",
+      "must_include": [
+        "Makers: a running inventory of all materials that are not marijuana, from receipt through production",
+        "Raw marijuana matched to finished product for each process lot",
+        "All active and inactive ingredients of each final product recorded in the state system",
+        "Serving size, or dosage for medical product, recorded for each final product"
       ],
       "source_ids": [
         "mo-csr-100-1-130"
@@ -524,59 +1514,57 @@
       "applies_to": [
         "all"
       ],
-      "citation": "19 CSR 100-1.130(1)(D)-(O), (2)(E); 19 CSR 100-1.180(2)(B), (2)(D)(2)(F)",
+      "citation": "19 CSR 100-1.130(1)(D)-(F), (M)-(O); 19 CSR 100-1.030(3)(A)1.C",
       "must_include": [
-        "State-wide track and trace system is Metrc (DHSS-posted Metrc Next Steps, MO.metrc.com)",
-        "Track product from seed or immature plant until sold, tested or destroyed",
-        "Tag plants at 8 inches tall or wide and every package; new tag when product changes category",
-        "Accurate daily entries; dispensaries record each sale immediately (grams, or mg THC for infused)",
-        "Fix errors immediately with a note; allotment errors reported and fixed within 24 hours",
-        "System outage reported within 3 hours; stop tracked activity until restored",
-        "Check testing, hold and recall status in the system before each sale",
-        "Fines up to $50,000 for failing to track or falsifying data"
+        "Metrc as the official record, from seed or immature plant until product is sold, tested or destroyed",
+        "Staff trained on the system, with records ready for the commencement inspection",
+        "Plants tagged once 8 inches tall or 8 inches wide, and every package tagged",
+        "New package tag when product changes category or goes into another product",
+        "Complete, accurate entries every day, with the agent named on each action",
+        "Errors fixed immediately with a note on the cause and the fix. Allotment errors also reported and fixed within 24 hours",
+        "System failure: stop all tracked work, report within 3 hours, and check all data after it returns"
       ],
       "source_ids": [
         "mo-csr-100-1-130",
-        "mo-csr-100-1-180",
+        "mo-csr-100-1-current",
         "mo-dhss-metrc-next-steps"
       ]
     },
     {
-      "policy": "advertising",
+      "policy": "track-trace",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "microbusiness"
       ],
-      "citation": "19 CSR 100-1.100(4)(B), (5)",
+      "citation": "19 CSR 100-1.130(1)(J)",
       "must_include": [
-        "Advertise only in line with local sign and advertising ordinances and state law",
-        "No false or misleading statements",
-        "No curative or therapeutic claims unless evaluated and approved by the FDA",
-        "Nothing attractive to children: animal or fruit shapes, human caricatures, cartoons",
-        "Brand statements must match the product label",
-        "Exterior signs and ads must use the legal, business or trade name on file with DCR",
-        "Product and display not visible from outside without optical aids"
+        "Growers: all seeds and plants of any size reported in the state system",
+        "Every pesticide, herbicide, fertilizer and farm chemical reported by plant or location, with its ingredients"
       ],
       "source_ids": [
-        "mo-csr-100-1-100"
+        "mo-csr-100-1-130"
       ]
     },
     {
-      "policy": "vendor-gifts",
+      "policy": "track-trace",
       "required": "required",
       "applies_to": [
         "retail",
         "microbusiness"
       ],
-      "citation": "19 CSR 100-1.180(2)(D)(2)(F), (2)(G), (2)(I)",
+      "citation": "19 CSR 100-1.130(1)(L); 19 CSR 100-1.180(2)(B), (2)(D)2",
       "must_include": [
-        "Display samples kept secure and never given out",
-        "Destroy each display sample within 5 business days after its inventory is gone",
-        "Record every disbursement, including discounted or waived-price ones, in track and trace",
-        "Returned product accepted only for disposal"
+        "Stores: every sale recorded immediately, in grams for flower, prerolls and concentrates, and in mg of THC for infused products",
+        "Before each sale, the system shows the product passed testing and is not on hold, recalled or ordered destroyed",
+        "Purchase limits checked in the system before each sale",
+        "Every product given out is recorded, even at a discount or for free",
+        "No consumer identifying information kept unless the consumer agrees in writing"
       ],
       "source_ids": [
-        "mo-csr-100-1-180"
+        "mo-csr-100-1-130",
+        "mo-csr-100-1-180",
+        "mo-hb2641"
       ]
     },
     {
@@ -587,13 +1575,34 @@
       ],
       "citation": "19 CSR 100-1.150(1)-(5)",
       "must_include": [
-        "Waste disposal log: date, time, location, method, mixing medium, agent ID of each person destroying",
-        "Record destruction on video from two camera angles and name both cameras in the log",
-        "Render plant waste unusable before it leaves: grind and mix so at least 50% is non-marijuana waste",
-        "Other destruction methods or disposal sites only with DCR written approval",
-        "Store waste securely before disposal: designated area or locked, tamper-resistant outdoor receptacle",
-        "Evaluate own waste for hazardous status under 40 CFR 262.11",
-        "Keep final-disposition records at least 5 years"
+        "Disposal log: date, time, place, method, mixing material, both camera names and the agent ID of each person who destroyed the product",
+        "Destruction recorded from two camera angles",
+        "Waste ground and mixed so at least 50% by volume is not marijuana before it leaves",
+        "Disposal at a permitted solid waste facility. Any other method or place needs the Division's written approval first",
+        "Waste kept in a marked area inside, or in a locked, tamper-resistant container outside",
+        "Production and processing waste checked for hazardous status under 40 CFR 262.11",
+        "Final disposal records kept at least 5 years"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-150",
+        "mo-csr-100-1-090"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness",
+        "testing"
+      ],
+      "citation": "19 CSR 100-1.150(1), (3), (5)",
+      "must_include": [
+        "Where production and lab wastewater goes, and the state and local rules that apply",
+        "Hazardous waste check for solvents, pesticides, lab waste and failed extract",
+        "Hazardous waste handled under the hazardous waste rules",
+        "Disposal records kept at least 5 years"
       ],
       "source_ids": [
         "mo-csr-100-1-150"
@@ -605,37 +1614,138 @@
       "applies_to": [
         "all"
       ],
-      "citation": "19 CSR 100-1.100(4)(P); 19 CSR 100-1.180(2)(B)(2), (2)(G)",
+      "citation": "19 CSR 100-1.100(4)(P); 19 CSR 100-1.180(2)(B)2, (2)(G); DCR Path to Compliance Guide",
       "must_include": [
-        "Comply with every DCR recall notice",
-        "Pull recalled items from production or inventory immediately and quarantine them",
-        "Hold until DCR decides: safe, remediate or destroy",
-        "Dispensaries check track and trace before sale that product is not recalled or on hold",
-        "Accept returned product only for disposal"
+        "Who receives recall notices from the Division and acts on them",
+        "Recalled items pulled from production or inventory immediately and quarantined",
+        "Items held until the Division decides they are safe, can be remediated or must be destroyed",
+        "Product on administrative hold is not moved, sold, changed or destroyed until the hold is lifted",
+        "Stores: check the state system before each sale for recalls and holds",
+        "Stores: returned product taken only for disposal"
       ],
       "source_ids": [
         "mo-csr-100-1-100",
+        "mo-csr-100-1-180",
+        "mo-dcr-path"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.110(5)-(7), (10)-(11); 19 CSR 100-1.100(4)(K)",
+      "must_include": [
+        "No lot sold or sent to a store until a licensed lab says it passed. This includes prerolls made at a store",
+        "All processing finished and the whole lot ready before sampling, in a set sampling area",
+        "An employee watches the sampling but does not help or interfere",
+        "Chain of custody record for each sample, kept at least 5 years",
+        "Certificate of analysis given to every licensee that receives the lot",
+        "Written remediation procedures",
+        "Failed lot: plan sent to the Division within 15 days, and all work done within 3 months",
+        "Heavy metal failures never remediated. They are destroyed, or reanalyzed if the Division approves",
+        "One reanalysis and one remediation at most, as the rule allows"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-110",
+        "mo-csr-100-1-100",
+        "mo-csr-100-1-160",
+        "mo-csr-100-1-170"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "19 CSR 100-1.110(3)-(7), (9), (13)",
+      "must_include": [
+        "Lab director with a science degree and 5 years of regulated lab work, or another fitting degree and 10 years",
+        "ISO/IEC 17025 accreditation within 1 year, covering every required test",
+        "Accreditation loss, and each accreditor report, sent to the Division within 24 hours",
+        "Proficiency testing every year, with results sent within 2 business days and corrective action for any failure",
+        "Methods validated, verified and sent to the Division before use",
+        "Random samples from the whole lot. No drying, pre-testing or picking the best material",
+        "Results filed within 10 days of sampling and 24 hours of finishing, with the certificate and a photo of the sample",
+        "Leftover sample kept at least 30 days, then destroyed under the waste rule",
+        "Written procedures sent to the Division before testing for unlicensed customers: tagging, chain of custody and methods",
+        "Sampling and testing records kept at least 5 years"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-110"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.120(1)-(5); DCR variance of August 18, 2023; DCR packaging guidance of May 22, 2026; DCR variance of March 3, 2026; DCR variance of February 5, 2024",
+      "must_include": [
+        "Product, package and label designs approved by the Division before use",
+        "Resealable, opaque, certified child-resistant packaging made from FDA-approved food contact material. Seeds and plants are exempt",
+        "One main color and up to two logos or symbols, each no wider than the word Marijuana",
+        "No human, animal or fruit shapes, and nothing that looks like a product without marijuana",
+        "The word Marijuana as large as any other word, and the red and white THC diamond with the letter M",
+        "Infused products: the THC number under the symbol within 10% of the final test, with the exact result on the label",
+        "Label items in the set order: ingredients, servings, best-by date, license, lab, tag number, weight, cannabinoids, terpenes if tested, directions, length of effect, approval number and warning. Products people eat or drink may group flavorings, such as lime flavoring. Inhaled products may not",
+        "No more than 3 ounces of dried marijuana or its equivalent per package",
+        "No other text except what the law requires or a Division variance allows. For example, one variance lets you add the strain or flavor right above the warning",
+        "The word Marijuana readable without turning the container, and mg and g written in lowercase. The Division will enforce these points from June 1, 2027"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-120",
+        "mo-dcr-label-variance",
+        "mo-dcr-packaging-issues",
+        "mo-dcr-thc-variance",
+        "mo-dcr-ingredient-variance"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.120(3), (1)(B)5; 19 CSR 100-1.180(2)(D)2.B",
+      "must_include": [
+        "Stores package and label the prerolls they make and the flower they weigh out, under the same rules as makers",
+        "Exit packaging follows the color and design limits too",
+        "Every product checked against its best-by date before sale",
+        "Non-marijuana items shown apart from marijuana, with clear notice that this program does not regulate them"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-120",
         "mo-csr-100-1-180"
       ]
     },
     {
-      "policy": "transport",
+      "policy": "advertising",
       "required": "required",
       "applies_to": [
         "all"
       ],
-      "citation": "19 CSR 100-1.140(4)-(6)",
+      "citation": "19 CSR 100-1.100(4)(B), (5)",
       "must_include": [
-        "Print a track-and-trace manifest before each trip; manifest and trip plan within driver's reach",
-        "Unmarked vehicle with locked cargo area, payment and video lockboxes, GPS and cameras (1920x1080, 15 fps)",
-        "Keep vehicle video and GPS data at least 60 days",
-        "Deliver within 36 hours of taking possession, or notify DCR before the deadline",
-        "Agents carry agent ID card, driver's license and a phone",
-        "Report accidents to police within 1 hour; accidents, theft or loss to DCR within 2 hours",
-        "Update trip plan with actual route and end time; keep trip plans 5 years"
+        "Ads and signs follow local sign law and state law",
+        "No false or misleading statements",
+        "No health claims unless approved by the FDA",
+        "Nothing attractive to children: no animal, fruit or human images, real or cartoon",
+        "Brand statements match the product label",
+        "Outside signs and ads use the legal, business or trade name on file with the Division",
+        "Product and accessories not visible from a public place"
       ],
       "source_ids": [
-        "mo-csr-100-1-140"
+        "mo-csr-100-1-100"
       ]
     },
     {
@@ -644,14 +1754,39 @@
       "applies_to": [
         "all"
       ],
-      "citation": "19 CSR 100-1.080(1)-(3)",
+      "citation": "19 CSR 100-1.080(1)(A)-(F), (2)-(3); 19 CSR 100-1.090(6)(B); 19 CSR 100-1.070(2), with the emergency amendment effective September 30, 2026",
       "must_include": [
-        "Train all employees, contractors and volunteers",
-        "Topics: security and diversion prevention, track and trace, emergencies (weather, fire, disaster, intrusion), safety and sanitation, DCR rules, job SOPs",
-        "Dispensary and transport staff who serve customers: confidentiality and ID and age verification",
-        "Dispensary staff: purchase limits, strain differences, methods of use, onset times",
-        "Finish within 1 week of starting work or of a new or changed SOP",
-        "Keep training records at least 5 years"
+        "All employees, contractors and volunteers trained within 1 week of starting, and within 1 week of tasks under a new or changed procedure",
+        "Topics: security and diversion, track and trace, emergencies, safety and sanitation, state rules and every procedure for the job",
+        "Security training within 1 week of hire and every year",
+        "State agent ID card before the first day of work. Workers are 21 or older",
+        "Fingerprints for a state and federal background check, for new cards and renewals",
+        "Card renewal sent 30 to 60 days before it expires",
+        "Training records kept at least 5 years and ready for inspectors"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-080",
+        "mo-csr-100-1-090",
+        "mo-csr-100-1-070",
+        "mo-070-emergency",
+        "mo-dcr-agent-id"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery",
+        "distribution",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.080(1)(G)-(H)",
+      "must_include": [
+        "Store and transport staff who serve customers: keep customer information private, and check identity and age",
+        "Store staff: purchase limits for consumers, patients and caregivers",
+        "Store staff: how strains differ, ways to use them and how long effects take to start",
+        "Store staff: check that every buyer is of lawful age"
       ],
       "source_ids": [
         "mo-csr-100-1-080"
@@ -665,51 +1800,891 @@
         "microbusiness",
         "delivery"
       ],
-      "citation": "19 CSR 100-1.180(2)(A), (2)(C), (2)(D)(2), (2)(F)",
+      "citation": "19 CSR 100-1.180(2)(A)-(D), (F); § 195.819, RSMo",
       "must_include": [
-        "Screen everyone at the single public access point; under-21 only as patients or with a qualifying parent",
-        "Check valid photo ID; consumers 21+; patients 18+ (or a caregiver buys); patient or caregiver card for medical",
-        "Scan the DHSS card barcode for patient, caregiver or home-grow purchases",
-        "Verify limits in track and trace before sale",
-        "Consumers: max 3 oz dried flower or equivalent per transaction; report attempted same-day stacking",
-        "Patients: no more than the certified amount; plants under 8 in., max 6 a day",
-        "For delivery, check the same documents at the door"
+        "One public entry point where agents screen everyone. No one under 21 goes past it, except a patient or a child with a parent or guardian who is a patient, caregiver or consumer",
+        "Valid, unexpired government photo ID on every sale. Consumers are 21 or older",
+        "Patients are 18 or older, or emancipated. A caregiver buys for a younger patient",
+        "State card barcode scanned for patients, caregivers and people who buy plants",
+        "Consumers: no more than 3 ounces of dried marijuana or its equivalent in one sale",
+        "Patients: no more than the amount allowed for them, checked in the state system",
+        "Tell the Division when a consumer tries to get past the limit with several purchases in one day",
+        "No record with a consumer's identifying information unless the consumer agrees in writing, and no refused sale if they say no",
+        "At least one agent for every three customers where product is within reach",
+        "Impaired driving warning signs at each exit and drive-through drawer",
+        "Printed or digital education materials for customers: addiction help, risks, ways to use, time to effect and how to reach the Division"
       ],
       "source_ids": [
-        "mo-csr-100-1-180"
+        "mo-csr-100-1-180",
+        "mo-hb2641"
       ]
     },
     {
-      "policy": "packaging-labeling",
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery",
+        "distribution",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.140(3)-(4); 19 CSR 100-1.180(2)(D); DCR facility FAQs",
+      "must_include": [
+        "Division approval before delivery starts",
+        "Order taken straight from the customer in person, by phone or online",
+        "Delivery only to an address where possession is legal",
+        "Photo ID, and the state card where one applies, checked at the door",
+        "Each delivery recorded in the state system",
+        "Orders not paid ahead: no more than two people at the same address in one day",
+        "Product that cannot be delivered goes back to the store",
+        "Online ordering company protects customer data and uses it only for the order",
+        "Same vehicle, manifest, camera and reporting rules as other transport"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-140",
+        "mo-csr-100-1-180",
+        "mo-dcr-facility-faq"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "19 CSR 100-1.140(2), (4)-(5)",
+      "must_include": [
+        "Printed manifest from the state system before each trip, with the manifest and trip plan within the driver's reach",
+        "Unmarked vehicle with a locked, easy-to-clean cargo area, lockboxes for payments and video gear, GPS and cameras",
+        "Cameras at 1920 x 1080 and 15 frames per second or better, covering the cab and all product areas",
+        "Vehicle video and GPS data kept at least 60 days",
+        "Driver keeps an agent card, driver's license and phone at hand",
+        "Trip finished within 36 hours, or the Division told before that time runs out",
+        "Crash reported to police and the business within 1 hour",
+        "Crash, breakdown, theft, attempted theft or loss reported to the Division within 2 hours",
+        "Trip plan updated with the real route and end time, and kept at least 5 years",
+        "Moves between licensees at the same site: printed manifest, agent cards at hand and the same 2-hour report for theft or loss"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-140"
+      ]
+    },
+    {
+      "policy": "odor-control",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.160(2)(B); 19 CSR 100-1.170(2)(A)",
+      "must_include": [
+        "Written odor plan that covers every odor source, system design and daily practices",
+        "Review and certification by a professional engineer or certified industrial hygienist before operations start",
+        "How you keep to local odor ordinances"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-160",
+        "mo-csr-100-1-170"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "19 CSR 100-1.100(4)(D), (L)",
+      "must_include": [
+        "Written steps to keep marijuana free from contaminants",
+        "How equipment and supplies that touch marijuana are received, stored and moved",
+        "Employee health and hygiene",
+        "Smooth, hard floors, walls and ceilings that are easy to clean",
+        "Temperature and humidity controls, and a way to monitor conditions",
+        "Cleaning schedule for rooms and equipment, and upkeep of cleaning gear",
+        "Growers and makers: HEPA-filtered air under positive pressure",
+        "Quality management system based on a published standard, in place within 1 year of approval to operate"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-100"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
         "microbusiness",
         "retail"
       ],
-      "citation": "19 CSR 100-1.120(1)-(4)",
+      "citation": "19 CSR 100-1.170(2)(C); 19 CSR 100-1.180(2)(E)",
       "must_include": [
-        "Resealable, opaque, certified child-resistant packaging (seeds and plants exempt)",
-        "No human, animal or fruit shapes or cartoons; nothing confusable with non-marijuana products",
-        "Word \"Marijuana\" and the red-and-white diamond THC symbol; mg THC under it for infused products",
-        "Label in set order: ingredients, servings, best-by date, license, lab, tag number, weight, cannabinoid mg, use, duration, approval number",
-        "Warning: impairment may result; keep out of reach of children",
-        "Every package and label design approved by DCR before use",
-        "No package over 3 oz dried flower or equivalent"
+        "Makers of edible products follow the state food safety rules in 19 CSR 20",
+        "No frozen desserts or acidified foods",
+        "Stores handle and store oral products, such as tinctures, under the same food safety rules"
       ],
       "source_ids": [
-        "mo-csr-100-1-120"
+        "mo-csr-100-1-170",
+        "mo-csr-100-1-180"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "19 CSR 100-1.080(1)(C); 19 CSR 100-1.100(4)(J), (6)(E); 19 CSR 100-1.090(4)-(5)",
+      "must_include": [
+        "What staff do in severe weather, fire, a natural disaster or a break-in",
+        "Written procedures for a suspension or an order to stop: stop operations, secure all product, keep cameras and access control on, and move nothing",
+        "Any injury that needs medical care, or other health or safety event, reported to the Division within 24 hours",
+        "Backup camera coverage or extra staff when security fails",
+        "Door locks that work without power"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-080",
+        "mo-csr-100-1-100",
+        "mo-csr-100-1-090",
+        "mo-dcr-path"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "expected",
+      "applies_to": [
+        "manufacturing",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.170(2)(D)",
+      "must_include": [
+        "Makers that use volatile solvents: air handling and other controls that cut the risk of fire and explosion",
+        "Written solvent operating procedures",
+        "Safe storage, use and disposal of solvents",
+        "A worker watches every solvent process the whole time"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-170"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.130(1)(J)2; 19 CSR 100-1.110(7)(G)2",
+      "must_include": [
+        "Every pesticide, herbicide, fertilizer and other farm chemical logged by plant or location, with all ingredients",
+        "Products checked against the state's banned residue list before use",
+        "What to do with a lot that fails for residue: solvent-based extraction or destruction",
+        "Steps to prevent powdery mildew, mold and mites, which count as foreign matter in testing"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-130",
+        "mo-csr-100-1-110"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "19 CSR 100-1.100(4)(O); 19 CSR 100-1.030(2)(B)3-5",
+      "must_include": [
+        "All required records kept at least 5 years",
+        "Video kept at least 60 days, and door entry records at least 1 year",
+        "Who answers record requests, within 7 days",
+        "Everything related to an investigation kept, including video and door access records, until the Division says it is over",
+        "Records held by outside companies available to the Division too",
+        "Stores: sales records kept on site for 5 years"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-100",
+        "mo-csr-100-1-090",
+        "mo-csr-100-1-current",
+        "mo-const-art14-2"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery",
+        "distribution",
+        "microbusiness"
+      ],
+      "citation": "§ 195.819, RSMo; 19 CSR 100-1.080(1)(G); 19 CSR 100-1.180(2)(D)1.A",
+      "must_include": [
+        "No name, address, phone number, email or other consumer identifying information kept without the consumer's written agreement. A checkbox counts",
+        "A consumer who says no still gets served",
+        "Rewards programs, delivery orders and old records reviewed for consumer data",
+        "Patient and caregiver records kept as Article XIV and the state rules require",
+        "Staff trained to keep product use private",
+        "Online ordering companies: strong security, and customer data used only for the order"
+      ],
+      "source_ids": [
+        "mo-hb2641",
+        "mo-dcr-hb2641",
+        "mo-csr-100-1-080",
+        "mo-csr-100-1-180",
+        "mo-dcr-facility-faq"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "19 CSR 100-1.030(1)(B)-(C); 19 CSR 100-1.100(6)(E)",
+      "must_include": [
+        "Who logs and answers customer complaints",
+        "How you reply when the Division sends you a complaint",
+        "No retaliation against people who report in good faith",
+        "Injuries that need medical care reported to the Division within 24 hours"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-current",
+        "mo-csr-100-1-100"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "19 CSR 100-1.100(2)-(3), (6)(A)-(C), (J)-(K); 19 CSR 100-1.070(1)(C)",
+      "must_include": [
+        "Approval before a new owner reaches 10%, a change of 50% or more, a move or a transfer to a new company",
+        "Medical facilities: approval before a change of 50% or more, a move or a transfer",
+        "List of owners and percentages sent at least once a year",
+        "Legal cases, government investigations, a lost lease or an ownership fight reported within 5 days of start and of end",
+        "Owner charged with a felony: tell the Division within 30 days",
+        "Contact details and the designated contact kept current",
+        "Written notice with a security plan before updates such as new points of sale, windows or doors"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-100",
+        "mo-csr-100-1-070"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "microbusiness"
+      ],
+      "citation": "Mo. Const. art. XIV, § 2.4(12); 19 CSR 100-1.060(3)(F), (4)(B)-(E); 19 CSR 100-1.190(1); DCR microbusiness page; DCR microbusiness ownership guidance",
+      "must_include": [
+        "Microbusinesses: proof of eligibility for each majority owner, with valid photo ID and papers for the test they meet",
+        "No owner holds another microbusiness, medical or comprehensive license",
+        "No agreement takes control of management, contracts or decisions from the eligible owners",
+        "The business stays majority owned and run by eligible people",
+        "The designated contact is an eligible owner",
+        "Applicants picked in the lottery answer document requests within 10 days, unless the Division gives more time",
+        "Record that an eligible majority owner finished the training before applying",
+        "Any ownership change approved first. Apply only after the Division confirms the business passed its eligibility review",
+        "Record that eligible owners finished the state training required after the license award"
+      ],
+      "source_ids": [
+        "mo-const-art14-2",
+        "mo-csr-100-1-current",
+        "mo-csr-100-1-190",
+        "mo-dcr-micro",
+        "mo-dcr-micro-ownership"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "microbusiness"
+      ],
+      "citation": "19 CSR 100-1.180(2)(D)2.F, (2)(I); DCR guidance on samples and giveaways (February 9, 2023)",
+      "must_include": [
+        "Only a dispensary gives product to customers. Growers and makers never give or sell product to any individual",
+        "A grower or maker that wants to offer samples transfers the product to a dispensary first",
+        "Giveaways happen only in the dispensary's approved sales area, even during an event",
+        "Each free or discounted item recorded in Metrc for each person who gets it",
+        "One agent for every three customers in the area while giveaways take place",
+        "Display samples stay secure, are never given out, and are destroyed within 5 business days after the stock tied to their test tag is gone"
+      ],
+      "source_ids": [
+        "mo-csr-100-1-180",
+        "mo-dcr-giveaways"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "FinCEN FIN-2026-G001; 19 CSR 100-1.180(2)(K); Mo. Const. art. XIV, § 2.6(3); Department of Revenue marijuana tax page",
+      "must_include": [
+        "Current state license, its status and scope ready for the bank",
+        "Any federal DEA registration, its status and scope",
+        "A plain description of what the business does, kept current with the bank, with medical and adult-use activity shown separately",
+        "Stores: sales records kept on site for 5 years, and marijuana tax returns filed every month",
+        "Stores: little cash kept in sales areas, with a sign that says so"
+      ],
+      "source_ids": [
+        "us-fincen-2026",
+        "mo-csr-100-1-180",
+        "mo-const-art14-2",
+        "mo-dor-marijuana"
       ]
     }
   ],
+  "operating_rules": {
+    "retention": {
+      "value": "5 years for all records the rules require, including inventory, training, waste disposal, trip plans, lab and chain of custody records. Shorter: 1 year for door entry records and, after the last entry, the security malfunction log. Stores keep sales records on site for 5 years",
+      "citation": "19 CSR 100-1.100(4)(O), 130(1)(B), 080(1), 150(1), 140(4)(E), 110(3)(F), (6)(F), 090(1)(D), (5)(C); Mo. Const. art. XIV, § 2.6(3)",
+      "short": "5 years",
+      "source_ids": [
+        "mo-csr-100-1-100",
+        "mo-csr-100-1-130",
+        "mo-csr-100-1-080",
+        "mo-csr-100-1-150",
+        "mo-csr-100-1-140",
+        "mo-csr-100-1-110",
+        "mo-csr-100-1-090",
+        "mo-const-art14-2"
+      ]
+    },
+    "camera_days": {
+      "value": "60 days for facility and warehouse cameras, encrypted. Vehicle video and GPS data are also kept 60 days",
+      "citation": "19 CSR 100-1.090(1)(C)8; 19 CSR 100-1.140(4)(F)3",
+      "short": "60 days",
+      "source_ids": [
+        "mo-csr-100-1-090",
+        "mo-csr-100-1-140"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Keep all required records at least 5 years.",
+        "citation": "19 CSR 100-1.100(4)(O)",
+        "source_ids": [
+          "mo-csr-100-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "all"
+        ],
+        "text": "Give the Division requested records within 7 days of the request, unless it grants more time. Late records can cost up to $5,000 a day. Arrange requested interviews within 7 days.",
+        "citation": "19 CSR 100-1.030(2)(B)3-4",
+        "source_ids": [
+          "mo-csr-100-1-current"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "security"
+        ],
+        "text": "After a notice of investigation, keep all related records, including video and door access records, until the Division says the investigation is over.",
+        "citation": "19 CSR 100-1.030(2)(B)5",
+        "source_ids": [
+          "mo-csr-100-1-current"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Ask for the commencement inspection when you expect to be ready within 30 days. Send blueprints, operating procedures and track and trace training records. Start nothing until written approval.",
+        "citation": "19 CSR 100-1.030(3)(A)1, (D)",
+        "source_ids": [
+          "mo-csr-100-1-current"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Fix an Initial Notice of Violation and confirm in writing within 15 days, or ask for more time. A Final Notice gives 30 days.",
+        "citation": "19 CSR 100-1.030(4)(A), (C)",
+        "source_ids": [
+          "mo-csr-100-1-current"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "File an appeal with the Administrative Hearing Commission within 30 days after the decision is sent.",
+        "citation": "19 CSR 100-1.020(4)(B)",
+        "source_ids": [
+          "mo-csr-100-1-current"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Send the license renewal and fee at least 30 days, and no more than 90 days, before the license expires.",
+        "citation": "19 CSR 100-1.060(7)",
+        "source_ids": [
+          "mo-csr-100-1-060",
+          "mo-dcr-fees"
+        ]
+      },
+      {
+        "policies": [
+          "sanitation",
+          "quality-testing"
+        ],
+        "text": "Put a quality management system based on a published standard in place within 1 year of approval to operate.",
+        "citation": "19 CSR 100-1.100(4)(D)",
+        "source_ids": [
+          "mo-csr-100-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "record-retention"
+        ],
+        "text": "Keep video at least 60 days and encrypted. If you change the storage system, tell the Division and show within 10 days that the new one holds 60 days.",
+        "citation": "19 CSR 100-1.090(1)(C)8",
+        "source_ids": [
+          "mo-csr-100-1-090"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency"
+        ],
+        "text": "Cameras and recorders run at least 60 minutes on battery in a power outage.",
+        "citation": "19 CSR 100-1.090(1)(C)10",
+        "source_ids": [
+          "mo-csr-100-1-090"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Report any security failure of more than 60 seconds within 24 hours of finding it. Make a reasonable effort to repair it within 72 hours. Keep the log at least 1 year after the last entry.",
+        "citation": "19 CSR 100-1.090(5)",
+        "source_ids": [
+          "mo-csr-100-1-090"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency"
+        ],
+        "text": "Tell the Division at least 24 hours before a planned security outage, with a plan to protect the site and product.",
+        "citation": "19 CSR 100-1.090(4)",
+        "source_ids": [
+          "mo-csr-100-1-090"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Audit all security measures twice a year, at least 5 months apart. Keep audit records at least 5 years.",
+        "citation": "19 CSR 100-1.090(6)(A)",
+        "source_ids": [
+          "mo-csr-100-1-090"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "employee-training"
+        ],
+        "text": "Train staff on security, emergencies and theft within 1 week of hire and every year. Security staff also need at least 8 hours of training on site and 8 hours in class.",
+        "citation": "19 CSR 100-1.090(6)(B), (7)(F)-(G)",
+        "source_ids": [
+          "mo-csr-100-1-090"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "visitor-access"
+        ],
+        "text": "Keep door entry records at least 1 year. Escort visitors with at least one agent for every five.",
+        "citation": "19 CSR 100-1.090(1)(D), (2)(A)",
+        "source_ids": [
+          "mo-csr-100-1-090"
+        ]
+      },
+      {
+        "policies": [
+          "diversion-prevention",
+          "security"
+        ],
+        "text": "Report theft or attempted theft of product, and criminal misconduct by anyone who works there, within 24 hours of finding it.",
+        "citation": "19 CSR 100-1.100(6)(F)-(G)",
+        "source_ids": [
+          "mo-csr-100-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "diversion-prevention",
+          "inventory"
+        ],
+        "text": "If product is missing because of suspected crime by an agent, report the agent to the Division and police within 24 hours.",
+        "citation": "19 CSR 100-1.130(1)(H)",
+        "source_ids": [
+          "mo-csr-100-1-130"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Document, investigate and report a discrepancy to the Division within 24 hours of finding it, before any adjustment.",
+        "citation": "19 CSR 100-1.130(1)(G)",
+        "source_ids": [
+          "mo-csr-100-1-130"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Send the Division a physical inventory report by the 5th of each month for the month before, with each adjustment explained.",
+        "citation": "19 CSR 100-1.130(1)(I); DCR inventory reporting guidance (January 27, 2023)",
+        "source_ids": [
+          "mo-csr-100-1-130",
+          "mo-dcr-inventory-reporting"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Have scales recalibrated by a certified company at least once a year. Check and log each scale every month and each time it is moved.",
+        "citation": "19 CSR 100-1.130(1)(C)",
+        "source_ids": [
+          "mo-csr-100-1-130"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "inventory"
+        ],
+        "text": "Enter all activity in the state system for each day. Stores record each sale immediately.",
+        "citation": "19 CSR 100-1.130(1)(F), (L)-(M)",
+        "source_ids": [
+          "mo-csr-100-1-130"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Fix errors immediately with a note. Report and fix errors in a customer's allotment within 24 hours.",
+        "citation": "19 CSR 100-1.130(1)(M)2-3",
+        "source_ids": [
+          "mo-csr-100-1-130"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Report a tracking system failure or lost connection within 3 hours of finding it, and stop tracked work until it is back.",
+        "citation": "19 CSR 100-1.130(1)(O)",
+        "source_ids": [
+          "mo-csr-100-1-130"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Finish training within 1 week of the start of work, or of tasks under a new or changed procedure. Keep records at least 5 years.",
+        "citation": "19 CSR 100-1.080(1)-(2)",
+        "source_ids": [
+          "mo-csr-100-1-080"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "visitor-access"
+        ],
+        "text": "Each worker has an agent ID card before starting. It lasts 3 years. Renew 30 to 60 days before it expires. Report a new name, address or email within 14 days.",
+        "citation": "19 CSR 100-1.070(2)(A), (F)-(G)",
+        "source_ids": [
+          "mo-csr-100-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "New and renewal agent card applicants submit fingerprints within 14 days after the state emails instructions. The card application is not complete until the results arrive.",
+        "citation": "19 CSR 100-1.070(2)(E), emergency amendment effective September 30, 2026 to March 28, 2027; DCR agent ID page",
+        "source_ids": [
+          "mo-070-emergency",
+          "mo-dcr-agent-id"
+        ]
+      },
+      {
+        "policies": [
+          "emergency",
+          "complaints"
+        ],
+        "text": "Report any event that affects health and safety, including an injury that needs medical care, within 24 hours.",
+        "citation": "19 CSR 100-1.100(6)(E)",
+        "source_ids": [
+          "mo-csr-100-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report the start and the end of a legal case, government investigation or other event that would hurt operations within 5 days. This covers a receivership, a lost lease and an ownership dispute.",
+        "citation": "19 CSR 100-1.100(6)(C)",
+        "source_ids": [
+          "mo-csr-100-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Tell the Division within 30 days when an owner is charged with a felony.",
+        "citation": "19 CSR 100-1.070(1)(C)",
+        "source_ids": [
+          "mo-csr-100-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report all owners and their percentages at least once a year.",
+        "citation": "19 CSR 100-1.100(6)(B)",
+        "source_ids": [
+          "mo-csr-100-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Get approval before a change. The Division decides within 60 days for a new company with the same owners, 90 days for a new owner or a move, and 150 days for a change of 50% or more. Fingerprints are due within 2 weeks after you apply.",
+        "citation": "19 CSR 100-1.100(2)(A)-(D)",
+        "source_ids": [
+          "mo-csr-100-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery"
+        ],
+        "text": "Finish each trip within 36 hours of taking the product, or tell the Division why and where the product is before the time runs out.",
+        "citation": "19 CSR 100-1.140(4)(A)",
+        "source_ids": [
+          "mo-csr-100-1-140"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery"
+        ],
+        "text": "The driver reports a crash to police and the business within 1 hour. The business reports a crash, breakdown, theft, attempted theft or loss to the Division within 2 hours of learning of it.",
+        "citation": "19 CSR 100-1.140(4)(C)3, (D)",
+        "source_ids": [
+          "mo-csr-100-1-140"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery",
+          "record-retention"
+        ],
+        "text": "Keep vehicle video and GPS data at least 60 days, and trip plans at least 5 years.",
+        "citation": "19 CSR 100-1.140(4)(E), (F)3",
+        "source_ids": [
+          "mo-csr-100-1-140"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "record-retention"
+        ],
+        "text": "Keep the waste disposal log and final disposal records at least 5 years.",
+        "citation": "19 CSR 100-1.150(1)-(2); 19 CSR 100-1.100(4)(O)",
+        "source_ids": [
+          "mo-csr-100-1-150",
+          "mo-csr-100-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Stores dispose of product taken back from customers within 48 hours of receiving it.",
+        "citation": "19 CSR 100-1.180(2)(L)2",
+        "source_ids": [
+          "mo-csr-100-1-180"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts",
+          "waste"
+        ],
+        "text": "Destroy a display sample within 5 business days after the stock tied to its test tag is gone.",
+        "citation": "19 CSR 100-1.180(2)(I)3",
+        "source_ids": [
+          "mo-csr-100-1-180"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "inventory"
+        ],
+        "text": "Hold a customer's plant order no more than 5 days, then destroy it and record it.",
+        "citation": "19 CSR 100-1.180(2)(F)3",
+        "source_ids": [
+          "mo-csr-100-1-180"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "After a failed test, tell the Division your plan within 15 days. Reanalyze, remediate or destroy the lot within 3 months of the first failure.",
+        "citation": "19 CSR 100-1.110(10)(B)",
+        "source_ids": [
+          "mo-csr-100-1-110"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs file results within 10 days of sampling and within 24 hours of finishing the analysis.",
+        "citation": "19 CSR 100-1.110(7)(B)",
+        "source_ids": [
+          "mo-csr-100-1-110"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Labs keep leftover sample at least 30 days after testing. Labs and their customers keep chain of custody records at least 5 years.",
+        "citation": "19 CSR 100-1.110(3)(D), (6)(F)",
+        "source_ids": [
+          "mo-csr-100-1-110"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs report lost accreditation within 24 hours, send accreditor reports within 24 hours, and send proficiency results within 2 business days. Proficiency testing is every year.",
+        "citation": "19 CSR 100-1.110(3)(B)-(C)",
+        "source_ids": [
+          "mo-csr-100-1-110"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Pull recalled product immediately and quarantine it until the Division decides what happens to it.",
+        "citation": "19 CSR 100-1.100(4)(P)",
+        "source_ids": [
+          "mo-csr-100-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Send designs for approval before use. The Division checks for completeness within 30 days and decides within 60 days of the first submission.",
+        "citation": "19 CSR 100-1.120(2)",
+        "source_ids": [
+          "mo-csr-100-1-120"
+        ]
+      },
+      {
+        "policies": [
+          "patient-privacy",
+          "sales-id"
+        ],
+        "text": "Since November 12, 2026, keep no record with a consumer's identifying information unless the consumer agrees in writing. The fine is $500 each time.",
+        "citation": "§ 195.819, RSMo",
+        "source_ids": [
+          "mo-hb2641"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml"
+        ],
+        "text": "Stores file the marijuana tax return every month, due on the same dates as sales tax.",
+        "citation": "Department of Revenue marijuana tax page",
+        "source_ids": [
+          "mo-dor-marijuana"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "By June 1, 2027, use up any packages with a distorted or wrapped word Marijuana, a symbol worked into other art, uppercase MG or G, or missing terpene results. The Division will enforce these points after that date.",
+        "citation": "DCR packaging guidance of May 22, 2026; 19 CSR 100-1.120(1)(C)",
+        "source_ids": [
+          "mo-dcr-packaging-issues"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Failing to send a required report or notice can cost up to $10,000, or the license.",
+        "citation": "19 CSR 100-1.100(6)",
+        "source_ids": [
+          "mo-csr-100-1-100"
+        ]
+      }
+    ]
+  },
   "pain_points": [
     {
       "id": "closed-licensing",
       "title": "Most license types are closed to new applicants",
       "who": "Would-be growers, manufacturers and store owners",
-      "problem": "Applications for comprehensive cultivation, manufacturing, testing and dispensary licenses are closed. New entrants can get in only through microbusiness rounds awarded by lottery, and only if majority owners meet the eligibility tests.",
-      "elsewhere": "Michigan takes adult-use applications for every license type and has no statewide cap in the act; Minnesota has a $500 microbusiness application open to any applicant.",
+      "problem": "New applications for comprehensive cultivation, manufacturing, testing and dispensary licenses are closed. New owners could get in only through microbusiness lotteries, and only if the majority owners met an eligibility test. The third lottery has been held.",
+      "elsewhere": "Michigan offers a 100-plant grower license for $1,200 a year.",
       "reform_ideas": [
         {
           "idea": "Open a low-cost small-grower license that any Missourian can apply for",
@@ -721,7 +2696,9 @@
       ],
       "source_ids": [
         "mo-dcr-fees",
-        "mo-const-art14-2"
+        "mo-const-art14-2",
+        "mo-dcr-micro",
+        "mi-ref-fees"
       ]
     },
     {
@@ -740,14 +2717,16 @@
         }
       ],
       "source_ids": [
-        "mo-const-art14-2"
+        "mo-const-art14-2",
+        "mo-csr-100-1-190",
+        "mn-ref-342-28"
       ]
     },
     {
       "id": "cultivation-fee",
       "title": "Comprehensive cultivation costs nearly $29,000 a year",
       "who": "Small comprehensive cultivators",
-      "problem": "The FY2026/27 annual fee for a comprehensive cultivation license is $28,920.33, the same whatever the size of the grow, and it rises with inflation each year.",
+      "problem": "The annual fee for a comprehensive cultivation license is $28,920.33 for July 2026 to June 2027. It is the same whatever the size of the grow, and it rises with inflation.",
       "elsewhere": "Michigan charges $1,200 a year for a 100-plant grower and $6,000 for 500 plants.",
       "reform_ideas": [
         {
@@ -759,42 +2738,47 @@
         }
       ],
       "source_ids": [
-        "mo-dcr-fees"
+        "mo-dcr-fees",
+        "mo-const-art14-2",
+        "mi-ref-fees"
       ]
     }
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "$1,637 microbusiness wholesale (FY2026/27; eligibility required)",
+      "display": "$1,637 for a microbusiness wholesale facility (July 2026 to June 2027). None in the first year. Eligibility required",
       "usd": 1637,
       "source_ids": [
-        "mo-dcr-fees"
+        "mo-dcr-fees",
+        "mo-const-art14-2"
       ]
     },
     "application_fee": {
-      "display": "$1,637 microbusiness (FY2026/27)",
+      "display": "$1,637 for a microbusiness (July 2026 to June 2027)",
       "usd": 1637,
       "source_ids": [
         "mo-dcr-fees"
       ]
     },
     "retail_excise_tax": {
-      "display": "6% of the retail price",
+      "display": "6% of the retail price on adult-use sales, 4% on medical sales",
       "pct": 6,
       "source_ids": [
-        "mo-const-art14-2"
+        "mo-const-art14-2",
+        "mo-dor-marijuana"
       ]
     },
     "other_cannabis_taxes": {
-      "display": "Local tax up to 3% with voter approval",
+      "display": "Local adult-use tax up to 3% if voters approve it. Regular sales tax also applies",
       "source_ids": [
-        "mo-const-art14-2"
+        "mo-const-art14-2",
+        "mo-dor-marijuana"
       ]
     },
     "track_trace_system": {
-      "display": "State-wide track and trace system (vendor not confirmed from a source read)",
+      "display": "Metrc",
       "source_ids": [
-        "mo-csr-100-1"
+        "mo-dhss-metrc-next-steps"
       ]
     },
     "small_or_craft_cultivation_license": {
@@ -812,15 +2796,14 @@
       ]
     },
     "license_cap": {
-      "display": "Yes: microbusiness licenses issued in rounds; comprehensive applications closed; 10% ownership cap",
+      "display": "Yes: medical and comprehensive licenses together are capped at 65 cultivation, 88 manufacturing and 27 dispensaries per congressional district. Microbusinesses are capped at 18 per district. The Division may add more",
       "yes": true,
       "source_ids": [
-        "mo-const-art14-2",
-        "mo-dcr-fees"
+        "mo-csr-100-1-current"
       ]
     },
     "local_opt_out": {
-      "display": "Yes, but only by public vote with 60%",
+      "display": "Yes, for dispensaries, but only by a public vote with at least 60%",
       "yes": true,
       "source_ids": [
         "mo-const-art14-2"
@@ -844,7 +2827,7 @@
       "display": "No: a microbusiness wholesale facility sells only to other microbusinesses",
       "yes": false,
       "source_ids": [
-        "mo-const-art14-2"
+        "mo-csr-100-1-190"
       ]
     }
   },
@@ -871,7 +2854,7 @@
       "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
       "title": "Fee Schedule, July 1, 2026 to June 30, 2027",
       "url": "https://health.mo.gov/business-professionals/cannabis-regulation/fee-schedule",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "mo-const-art14-2",
@@ -879,14 +2862,6 @@
       "publisher": "Missouri Revisor of Statutes",
       "title": "Missouri Constitution, Article XIV, Section 2 (marijuana legalization, regulation and taxation)",
       "url": "https://revisor.mo.gov/main/OneSection.aspx?section=XIV+++2&constit=y",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "mo-csr-100-1",
-      "kind": "statute",
-      "publisher": "Missouri Secretary of State",
-      "title": "19 CSR 100-1, Division of Cannabis Regulation rules (first portion read: 100-1.010 through the facility application rule)",
-      "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/19csr/19c100-1.pdf",
       "retrieved_on": "2026-12-18"
     },
     {
@@ -907,35 +2882,35 @@
     },
     {
       "id": "mo-csr-100-1-090",
-      "kind": "statute",
-      "publisher": "Missouri DHSS Division of Cannabis Regulation (via Cornell LII)",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
       "title": "19 CSR 100-1.090, Facility Security",
       "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-090",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-11-15"
     },
     {
       "id": "mo-csr-100-1-100",
-      "kind": "statute",
-      "publisher": "Missouri DHSS Division of Cannabis Regulation (via Cornell LII)",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
       "title": "19 CSR 100-1.100, Facilities Generally",
       "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-100",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-11-09"
     },
     {
       "id": "mo-csr-100-1-130",
-      "kind": "statute",
-      "publisher": "Missouri DHSS Division of Cannabis Regulation (via Cornell LII)",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
       "title": "19 CSR 100-1.130, Inventory Control and Seed-to-Sale Tracking",
       "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-130",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-10-22"
     },
     {
       "id": "mo-csr-100-1-180",
-      "kind": "statute",
-      "publisher": "Missouri DHSS Division of Cannabis Regulation (via Cornell LII)",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
       "title": "19 CSR 100-1.180, Dispensary Facilities",
       "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-180",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-11-23"
     },
     {
       "id": "mo-dhss-metrc-next-steps",
@@ -947,95 +2922,271 @@
     },
     {
       "id": "mo-csr-100-1-150",
-      "kind": "statute",
-      "publisher": "Missouri Code of State Regulations (via Cornell LII)",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
       "title": "19 CSR 100-1.150, Marijuana Waste Disposal",
       "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-150",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-22"
     },
     {
       "id": "mo-csr-100-1-140",
-      "kind": "statute",
-      "publisher": "Missouri Code of State Regulations (via Cornell LII)",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
       "title": "19 CSR 100-1.140, Transportation and Storage",
       "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-140",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-11-25"
     },
     {
       "id": "mo-csr-100-1-080",
-      "kind": "statute",
-      "publisher": "Missouri Code of State Regulations (via Cornell LII)",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
       "title": "19 CSR 100-1.080, Facility Employee Training",
       "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-080",
       "retrieved_on": "2026-12-21"
     },
     {
       "id": "mo-csr-100-1-120",
-      "kind": "statute",
-      "publisher": "Missouri Code of State Regulations (via Cornell LII)",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
       "title": "19 CSR 100-1.120, Packaging, Labeling, and Product Design",
       "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-120",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-22"
     },
     {
       "id": "mo-csr-100-1-current",
       "kind": "statute",
       "publisher": "Missouri Secretary of State",
-      "title": "19 CSR 100-1, Division of Cannabis Regulation, Code of State Regulations (current chapter, includes 1.200 effective Nov. 30, 2026; portion read: table of contents and 100-1.010 through 100-1.060(6))",
+      "title": "19 CSR 100-1, Division of Cannabis Regulation, Code of State Regulations (read: 100-1.010 through 100-1.060(6)(A))",
       "url": "https://www.sos.mo.gov/CMSImages/AdRules/csr/current/19csr/19c100-1.pdf",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "mo-csr-100-1-060",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
+      "title": "19 CSR 100-1.060, Facility Applications and Selection, section (7) Renewals",
+      "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-060",
+      "retrieved_on": "2026-11-09"
+    },
+    {
+      "id": "mo-csr-100-1-070",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
+      "title": "19 CSR 100-1.070, Facility Ownership and Employment",
+      "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-070",
+      "retrieved_on": "2026-09-29"
+    },
+    {
+      "id": "mo-csr-100-1-110",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
+      "title": "19 CSR 100-1.110, Testing",
+      "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-110",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "mo-csr-100-1-160",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
+      "title": "19 CSR 100-1.160, Cultivation Facilities",
+      "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-160",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mo-csr-100-1-170",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
+      "title": "19 CSR 100-1.170, Manufacturing Facilities",
+      "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-170",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "mo-csr-100-1-190",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
+      "title": "19 CSR 100-1.190, Microbusinesses",
+      "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-190",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "mo-dhss-rules-law",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Rules and Law",
+      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/rules-and-law",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "mo-hb2641",
+      "kind": "statute",
+      "publisher": "Missouri House of Representatives",
+      "title": "SS HCS HB 2641 (2026), truly agreed text: §§ 195.010, 195.800, 195.819, 195.900 and Section 1",
+      "url": "https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/6366S.11T.pdf",
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "mo-dcr-hb2641",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Missouri House Bill 2641 Guidance (updated October 23, 2026)",
+      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/licensee-compliance-guidance/missouri-house-bill-2641-guidance",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "mo-dor-marijuana",
+      "kind": "government",
+      "publisher": "Missouri Department of Revenue",
+      "title": "Marijuana Tax",
+      "url": "https://dor.mo.gov/taxation/business/marijuana.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mo-180-proposed",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services",
+      "title": "Proposed amendment to 19 CSR 100-1.180, curbside pickup",
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/09/19-csr-1001.180-proposed-amendment.pdf",
+      "retrieved_on": "2026-11-16"
+    },
+    {
+      "id": "us-fincen-2026",
+      "kind": "government",
+      "publisher": "Financial Crimes Enforcement Network",
+      "title": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+      "url": "https://www.fincen.gov/sites/default/files/100/FinCEN-Guidance-FIN-2026-G001.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "mo-070-emergency",
+      "kind": "statute",
+      "publisher": "Missouri Secretary of State",
+      "title": "Missouri Register, vol. 51, no. 21 (November 2, 2026): emergency amendment to 19 CSR 100-1.070, effective September 30, 2026, expires March 28, 2027, and proposed amendment to 1.070",
+      "url": "https://www.sos.mo.gov/CMSImages/AdRules/moreg/2026/v51n21Nov2/v51n21.pdf",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mo-dcr-agent-id",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Facility Agent ID: How to Apply",
+      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/facility-agent-id-how-apply",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "mo-dcr-micro",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Microbusiness Information",
+      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/microbusiness-information",
+      "retrieved_on": "2026-12-20"
+    },
+    {
+      "id": "mo-dcr-facility-faq",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Facility FAQs",
+      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/licensee-compliance-guidance/facility-faqs",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mo-dcr-giveaways",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Guidance: Samples and Product Give Away (February 9, 2023)",
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/03/product-give-away-020923.pdf",
+      "retrieved_on": "2026-11-05"
+    },
+    {
+      "id": "mo-dcr-agent-waiver",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Documentation for identifying an agent while working waiver (July 21, 2026)",
+      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/licensee-compliance-guidance/documentation-identifying-agent-while-working-waiver",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mo-dcr-permitted",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Permitted Licensee Activities (updated June 3, 2025)",
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/03/permitted-licensee-activities-060325-508.pdf",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "mo-dcr-packaging-issues",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Common Packaging Issues and Deadlines for Compliance (May 22, 2026)",
+      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/licensee-compliance-guidance/common-packaging-issues-and-deadlines-compliance",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "mo-dcr-label-variance",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Label variance for strain, flavor and source package tag (August 18, 2023)",
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/03/adult-use-final-rule-waiver-08.18.23.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mo-dcr-path",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Path to Compliance Guide (August 21, 2026)",
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/08/Path%20to%20Compliance%20Guide_2.pdf",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mo-dcr-inventory-reporting",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Guidance: Inventory and Reporting (January 27, 2023)",
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/03/inventory-reporting-1-27-23.pdf",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "mo-dcr-thc-variance",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Variance: intended or estimated milligrams of total THC under the universal symbol (March 3, 2026)",
+      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/licensee-compliance-guidance/intended-or-estimated-milligrams-total-thc-content-under-universal-symbol",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mo-dcr-micro-ownership",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Guidance: Microbusiness Ownership Changes (October 10, 2023)",
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/03/dcr-microbusiness-ownership.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "mo-dcr-discrepancy",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Guidance: Inventory Discrepancy and Errors (March 6, 2023)",
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/03/inventory-discrepancy-errors-3-6-23.pdf",
+      "retrieved_on": "2026-12-11"
+    },
+    {
+      "id": "mo-dcr-ingredient-variance",
+      "kind": "regulator",
+      "publisher": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation",
+      "title": "Variance: ingredient labeling for ingestible marijuana products (February 5, 2024)",
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/03/variance-19-csr-100-1-120-1-c2.pdf",
+      "retrieved_on": "2026-10-28"
     }
   ],
   "attempts": [
-    {
-      "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/19csr/19c100-1.pdf",
-      "on": "2026-12-18",
-      "result": "Only the first 120,000 characters of the PDF were served; rules 19 CSR 100-1.060 onward (security .090, testing .110, packaging .120, inventory .130, transport and delivery .140, waste .150) not read"
-    },
-    {
-      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/licensee-compliance-guidance",
-      "on": "2026-12-18",
-      "result": "Read; page lists topics only, no requirements (not cited)"
-    },
     {
       "url": "https://www.house.mo.gov/",
       "on": "2026-12-18",
       "result": "Site client error; legislator lookup not read"
     },
     {
-      "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/19csr/19c100-1.pdf",
-      "on": "2026-12-21",
-      "result": "Refused by this session's network (403); official CSR PDF not read, Cornell LII copies used"
-    },
-    {
-      "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/19csr/19c100-1.pdf",
-      "on": "2026-12-21",
-      "result": "host refused by this session's network proxy for curl"
-    },
-    {
       "url": "https://www.sos.mo.gov/CMSImages/AdRules/main/agency/19csr/19c100-1.doc",
       "on": "2026-12-21",
       "result": "binary .doc, unreadable"
-    },
-    {
-      "url": "https://www.sos.mo.gov/CMSImages/AdRules/csr/current/19csr/19c100-1.pdf",
-      "on": "2026-12-21",
-      "result": "loaded; table of contents read; text cut off at 120,000 characters inside 1.060, target sections not reached"
-    },
-    {
-      "url": "https://health.mo.gov/business-professionals/cannabis-regulation/rules-and-law",
-      "on": "2026-12-21",
-      "result": "loaded; links the SOS PDF above, effective Nov 30, 2026; emergency amendment to 1.070 effective Sept 30, 2026"
-    },
-    {
-      "url": "https://www.sos.mo.gov/CMSImages/AdRules/csr/current/19csr/19c100-1.pdf",
-      "on": "2026-12-21",
-      "result": "Loaded (Secretary of State header dated 10/31/26; table of contents lists 1.010 through 1.200). The fetch tool serves only the first 120,000 characters; offset reading reached 100-1.060(6)(A). Sections 1.070 through 1.200 were not reached, so 1.080, 1.090, 1.100, 1.120, 1.130, 1.140, 1.150 and 1.180 could not be re-read in the official text."
-    },
-    {
-      "url": "https://www.sos.mo.gov/adrules/csr/current/19csr/19csr",
-      "on": "2026-12-21",
-      "result": "Loaded; Division 100 Chapter 1 is offered only as one chapter PDF, no per-section pages or other format."
     },
     {
       "url": "https://www.sos.mo.gov/CMSImages/AdRules/moreg/2026/v51n19Oct1/v51n19.pdf",
@@ -1053,16 +3204,6 @@
       "result": "Loaded; table of contents lists a Division of Cannabis Regulation Order of Rulemaking at page 522 (likely the 1.060/1.190 microbusiness amendments); text cut off before that page."
     },
     {
-      "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-090",
-      "on": "2026-12-21",
-      "result": "Read history note only: last amended effective 7/31/2023 (Missouri Register June 15, 2023). Compilation, used only to check amendment history."
-    },
-    {
-      "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-180",
-      "on": "2026-12-21",
-      "result": "Read history note only: last amended effective 7/31/2023. Compilation, used only to check amendment history."
-    },
-    {
       "url": "https://content.govdelivery.com/accounts/MODHSS/bulletins/422b38b",
       "on": "2026-12-21",
       "result": "Read: DHSS release July 29, 2026, proposed curbside-pickup amendment to 19 CSR 100-1.180, Missouri Register Sept. 1, 2026; no effective date."
@@ -1074,101 +3215,30 @@
     },
     {
       "url": "https://www.sos.mo.gov/CMSImages/AdRules/csr/current/19csr/19c100-1.pdf",
-      "on": "2026-12-21",
-      "result": "opened through the fetch tool (stored copy dated 2026-12-19); text capped at 120,000 characters, ending after 19 CSR 100-1.060; 100-1.070 onward (training, security, inventory, waste, transport) not reached"
+      "on": "2026-12-25",
+      "result": "Official rules. The reading tool serves only the first 120,000 characters, through 100-1.060(6)(A). Sections 100-1.070 to 1.200 were read in the Cornell copy instead."
+    },
+    {
+      "url": "https://health.mo.gov/safety/cannabis/pdf/posting-final-rules-19CSR100-1.pdf",
+      "on": "2026-12-25",
+      "result": "Would not load"
+    },
+    {
+      "url": "https://health.mo.gov/sites/health/files/media/pdf/2026/04/19CSR100-1.190.pdf",
+      "on": "2026-12-25",
+      "result": "Read. It is the text proposed in November 2025, not the final order, so it is not cited."
     }
   ],
   "gaps": [
-    "Security, cameras, inventory, testing, packaging, labeling, advertising, waste and delivery operating rules (19 CSR 100-1.060 onward) could not be read: the rules PDF was cut off and the session's fetch and search budgets ran out. Those topics and policies are missing.",
-    "Track and trace vendor (widely reported as Metrc) not confirmed from a source read today.",
-    "Facility agent minimum age and record retention period not found in the portion read.",
-    "The facility application rule's section number in 19 CSR 100-1 was not visible in the portion read; cited by subsection only.",
-    "Legislator lookup pages were not opened (house.mo.gov failed to load); the find_legislator_url and legislature_url are the chambers' home pages and are NOT backed by a source read today (the legislature source_id points to the constitution only because the checker requires one). Committees not retrieved.",
-    "Missouri Cannabis Market Study Report (October 2026) is linked from the DCR page but was not read; it may support price and supply pain points.",
-    "No anything-of-value, inducement, rebate or free-goods rule between licensees found in 19 CSR 100-1.100 or 100-1.180 as read; other sections (1.140, 1.160, 1.170, 1.190) not searched.",
-    "No audience-age percentage, required advertising warning or ad pre-approval found in 19 CSR 100-1.100 as read; Mo. Const. art. XIV advertising language not re-read today.",
-    "19 CSR 100-1.090 says 'establish and follow policies and procedures' but does not expressly say 'written'.",
-    "Cornell copies show the 2023 rule history (amended effective 7/31/2023); later amendments, if any, not confirmed against the official CSR, which this session could not open.",
-    "Metrc is confirmed only by a Metrc-branded document hosted on health.mo.gov, not by the rule text, which says 'state-wide track and trace system'.",
-    "Existing track-trace entry (19 CSR 100-1.030 training item) not re-checked: the official CSR PDF could not be opened.",
-    "19 CSR 100-1.150 sets no witness requirement and no minimum hold time before destruction.",
-    "Recall rule (100-1.100(4)(P)) puts the notice duty on DCR; no licensee notice deadline to DCR or customers was found.",
-    "19 CSR 100-1.080 sets no minimum training hours; agent ID card rules sit in another section not read today.",
-    "No explicit refusal-of-sale procedure in 19 CSR 100-1.180.",
-    "The November 30, 2026 change is the new rule 19 CSR 100-1.200 (Marijuana Research Facilities), per DHSS's Oct. 13, 2026 newsletter and its Rules and Law page. The final order (Missouri Register Oct. 1, 2026, p. 1288) and the final 1.200 text in the CSR were not reached; only the proposed text was read. No research-facility policy entry was added: the state files have no 'research' business category, and the proposed rule mostly applies 1.080, 1.090, 1.130, 1.140 and 1.150 to research licensees, plus a written access-documentation plan (5)(I) and a written disposal schedule (9)(J)(3) that should be confirmed in the final text.",
-    "Official CSR text for 1.080, 1.090, 1.100, 1.120, 1.130, 1.140, 1.150 and 1.180 could not be opened (past the 120,000-character cut of the only official format). Entries 3-13 were confirmed unchanged on the basis that DHSS lists no amendment to those sections in force (1.180 curbside amendment still under review; 1.100 amendment only proposed, comments closed Dec. 2, 2026) and Cornell shows their last amendment effective 7/31/2023. Their Cornell LII source_ids could not be swapped for an official per-section page because none exists.",
-    "Pending, not in force as of 2026-12-21: 19 CSR 100-1.100 amendment (would change recall procedures for untraceable product, which touches the recall entry citing 1.100(4)(P)); 19 CSR 100-1.180 curbside pickup amendment (would touch sales-id and vendor-gifts entries). Re-check both when final orders publish.",
-    "Emergency amendment to 19 CSR 100-1.070 (criminal history review for agent ID applicants) effective Sept. 30, 2026 was not read; no policy entry cites 1.070.",
-    "The 1.060/1.190 microbusiness amendments (proposed Dec. 15, 2025) are presumed in the current chapter; 1.060(3)(F) and (4)(B), (4)(D) were read today in the current text. 1.190 was not reached.",
-    "The $5,000-per-day late-records fine in inspections-recalls qa 0 was not re-checked today.",
-    "General record retention period not found in 19 CSR 100-1.010-1.060; any period in later sections (for example 100-1.130) was past the fetch cap.",
-    "Camera retention not confirmed: 19 CSR 100-1.090 (security) is past the cap; the state file relies on a Cornell LII copy.",
-    "Deadlines to notify the Division of theft, loss, diversion, security breaches, recalls or ownership changes were not found in the sections read."
-  ],
-  "operating_rules": {
-    "points": [
-      {
-        "policies": [
-          "record-retention",
-          "all"
-        ],
-        "text": "Produce records the Department requests in an inspection or investigation within seven days of the request (late production can bring fines of up to $5,000 a day), including records a third party keeps under an agreement with the licensee; arrange a requested employee or contractor interview as soon as possible and no later than seven days.",
-        "citation": "19 CSR 100-1.030(2)(B)1, 3, 3.A, 4",
-        "source_ids": [
-          "mo-csr-100-1"
-        ]
-      },
-      {
-        "policies": [
-          "record-retention",
-          "security"
-        ],
-        "text": "On receiving a notice of investigation, preserve all records of any type related to its subject, including video recordings and facility access control records, until the investigation ends.",
-        "citation": "19 CSR 100-1.030(2)(B)5",
-        "source_ids": [
-          "mo-csr-100-1"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "Have all SOPs needed to operate in compliance with the rules in place before requesting the commencement inspection, with records showing completion of all required training on the state-wide track and trace system.",
-        "citation": "19 CSR 100-1.030(3)(A)1.B-C",
-        "source_ids": [
-          "mo-csr-100-1"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "Cooperate in any Department investigation; inspectors may enter areas without prior notice to the licensee or its third-party contractors; never retaliate against anyone who reports in good faith.",
-        "citation": "19 CSR 100-1.030(1)(C), (2)(B)2, (2)(C)",
-        "source_ids": [
-          "mo-csr-100-1"
-        ]
-      },
-      {
-        "policies": [
-          "ownership-reporting"
-        ],
-        "text": "Keep the Department's contact information up to date at all times; licensees sharing space keep copies of their agreements on respective roles and are jointly responsible for compliance in shared spaces.",
-        "citation": "19 CSR 100-1.020(6); 19 CSR 100-1.030(3)(A)3.D",
-        "source_ids": [
-          "mo-csr-100-1"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training"
-        ],
-        "text": "Agent ID cardholders notify the Department within 14 calendar days of a change of name or address.",
-        "citation": "19 CSR 100-1.040(6)(B)4",
-        "source_ids": [
-          "mo-csr-100-1"
-        ]
-      }
-    ]
-  }
+    "Sections 19 CSR 100-1.070 to 1.190, and the renewal rule in 1.060(7), were read in Cornell's copy because the official file is cut off for the reading tool. Cornell shows them as last amended July 31, 2023.",
+    "Microbusiness rules 1.060 and 1.190 were amended in 2026. The final order for 1.190 could not be read. The proposed text gave owners three months after the license to finish the training, and that number could not be confirmed in the final rule.",
+    "The fingerprint rule for agent cards is an emergency rule that ends March 28, 2027. A proposed permanent rule would move the card rules to 100-1.070(3) and add 14-day reports when a felony case ends. It was not final when read.",
+    "A proposed change to 19 CSR 100-1.100 (ownership and recalls of untraceable product) and the curbside pickup rule for 1.180 were not final in the sources read.",
+    "The final text of 19 CSR 100-1.200, the research facility rule in force since November 30, 2026, was not read. Research facilities are not covered in this file.",
+    "The recall rule puts the notice duty on the Division. No deadline for a licensee to report its own recall or a customer's bad reaction was found.",
+    "No rule on gifts, meals or credits from one licensee to another, or on paid shelf space, was found in the sections read.",
+    "Section 1 of HB 2641 (the right to organize) has no effective date of its own in the bill text.",
+    "The page for finding a legislator failed to load, so the links go to the chambers' home pages. No committee was confirmed.",
+    "The Division posts many rule variances. The ones on humidity packets, variety packs, vitamin E and store barcodes were not read. Check its Licensee Guidance page before you finish a policy on those points."
+  ]
 }

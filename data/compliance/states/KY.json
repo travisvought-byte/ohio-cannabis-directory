@@ -2,13 +2,13 @@
   "state": "KY",
   "name": "Kentucky",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "Kentucky's medical cannabis law (Senate Bill 47) took effect January 1, 2025. The Office of Medical Cannabis in the Cabinet for Health and Family Services licenses cultivators in four size tiers, processors, producers, dispensaries and safety compliance (testing) facilities under 915 KAR chapter 1, awarding licenses by public lottery when applications exceed the slots. Tier I grows (up to 2,500 sq ft indoors) pay $12,000 a year, dispensaries $30,000, and every license carries written procedures, monthly physical inventory and five-year records.",
+  "as_of": "2026-12-25",
+  "summary": "Kentucky has a medical-only program run by the Office of Medical Cannabis in the Cabinet for Health and Family Services. It licenses growers in four sizes, processors, producers, dispensaries and testing labs under 915 KAR chapter 1. The last application window closed August 31, 2024, and as of December 19, 2026 the state's list shows 79 licensees. Every licensee keeps written procedures, counts inventory every month, holds video 60 days and reports problems within 24 hours or sooner.",
   "regulator": {
     "name": "Kentucky Office of Medical Cannabis (Cabinet for Health and Family Services)",
     "url": "https://kymedcan.ky.gov/",
     "rules_url": "https://kymedcan.ky.gov/laws-and-regulations/Pages/Regulations.aspx",
-    "contact_url": "https://kymedcan.ky.gov/",
+    "contact_url": "https://secure.kentucky.gov/formservices/CHFS/KYMEDCAN/",
     "source_ids": [
       "ky-omc-home",
       "ky-omc-regs"
@@ -19,11 +19,12 @@
       "id": "cultivator-tier-1",
       "name": "Cultivator, Tier I",
       "category": "cultivation",
-      "plain": "Grows up to 2,500 square feet indoors. Plants may not be grown in the ground. Sells raw plant material only to licensed businesses.",
-      "annual_fee": "$12,000 (initial fee nonrefundable; same amount to renew)",
-      "application_fee": null,
+      "plain": "Grows up to 2,500 square feet of canopy indoors. Every shelf or tier counts toward the limit, and planting in the ground is banned. Sells only to licensed businesses. Must show $50,000 in available capital to apply.",
+      "annual_fee": "$12,000 (same amount for the first license and each renewal)",
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
         "ky-1-020",
+        "ky-1-010",
         "ky-krs-218b-105",
         "ky-1-030"
       ]
@@ -32,11 +33,12 @@
       "id": "cultivator-tier-2",
       "name": "Cultivator, Tier II",
       "category": "cultivation",
-      "plain": "Grows up to 10,000 square feet indoors.",
+      "plain": "Grows up to 10,000 square feet of canopy indoors. Must show $200,000 in available capital to apply.",
       "annual_fee": "$25,000",
-      "application_fee": null,
+      "application_fee": "$10,000 (nonrefundable)",
       "source_ids": [
         "ky-1-020",
+        "ky-1-010",
         "ky-krs-218b-105"
       ]
     },
@@ -44,11 +46,12 @@
       "id": "cultivator-tier-3",
       "name": "Cultivator, Tier III",
       "category": "cultivation",
-      "plain": "Grows up to 25,000 square feet indoors.",
+      "plain": "Grows up to 25,000 square feet of canopy indoors. Must show $500,000 in available capital to apply.",
       "annual_fee": "$50,000",
-      "application_fee": null,
+      "application_fee": "$20,000 (nonrefundable)",
       "source_ids": [
         "ky-1-020",
+        "ky-1-010",
         "ky-krs-218b-105"
       ]
     },
@@ -56,11 +59,12 @@
       "id": "cultivator-tier-4",
       "name": "Cultivator, Tier IV",
       "category": "cultivation",
-      "plain": "Grows up to 50,000 square feet indoors. The cabinet may raise canopy limits up to three times the statutory limits if need is shown.",
+      "plain": "Grows up to 50,000 square feet of canopy indoors. Must show $1,000,000 in available capital to apply. If need is shown, the cabinet may raise canopy limits for growers to up to three times the limits in the law, with no higher fees.",
       "annual_fee": "$100,000",
-      "application_fee": null,
+      "application_fee": "$30,000 (nonrefundable)",
       "source_ids": [
         "ky-1-020",
+        "ky-1-010",
         "ky-krs-218b-105",
         "ky-1-030"
       ]
@@ -69,45 +73,52 @@
       "id": "processor",
       "name": "Processor",
       "category": "manufacturing",
-      "plain": "Makes medicinal cannabis products from raw plant material bought from licensed growers.",
+      "plain": "Makes edibles, oils, vapes, topicals, tinctures and other products from material bought from Kentucky growers, processors or producers. Sells only to licensed businesses. Must show $150,000 in available capital to apply.",
       "annual_fee": "$25,000",
-      "application_fee": null,
+      "application_fee": "$5,000 (nonrefundable)",
       "source_ids": [
-        "ky-1-020"
+        "ky-1-020",
+        "ky-1-010",
+        "ky-1-040"
       ]
     },
     {
       "id": "producer",
       "name": "Producer",
       "category": "manufacturing",
-      "plain": "Both grows and processes under one license.",
-      "annual_fee": "$25,000 plus the cultivator tier fee",
-      "application_fee": null,
+      "plain": "Grows and processes under one license: one grow and one processing site, with up to 50,000 square feet of canopy in all. Follows both the grower and the processor rules.",
+      "annual_fee": "$25,000 plus the matching cultivator tier fee",
+      "application_fee": "$5,000 plus the matching cultivator tier fee (nonrefundable)",
       "source_ids": [
-        "ky-1-020"
+        "ky-1-020",
+        "ky-1-010",
+        "ky-1-050"
       ]
     },
     {
       "id": "dispensary",
       "name": "Dispensary",
       "category": "retail",
-      "plain": "Sells to cardholders 8 a.m. to 8 p.m. and may deliver. Licenses are spread across 11 regions, with at least four per region and no more than one per county outside urban counties.",
+      "plain": "Sells to cardholders 8 a.m. to 8 p.m. and may deliver. Licenses are spread over 11 regions. Each region gets at least four, or at least six where it includes an urban-county or consolidated local government. Other counties get no more than one. Must show $150,000 in available capital to apply.",
       "annual_fee": "$30,000",
-      "application_fee": null,
+      "application_fee": "$5,000 (nonrefundable)",
       "source_ids": [
         "ky-1-020",
+        "ky-1-010",
         "ky-1-070"
       ]
     },
     {
       "id": "safety-compliance",
-      "name": "Safety compliance facility",
+      "name": "Safety compliance facility (testing lab)",
       "category": "testing",
-      "plain": "Tests medicinal cannabis. Only Kentucky-licensed facilities may test.",
+      "plain": "Tests medicinal cannabis. Only a lab licensed in Kentucky may test, and it must be accredited and independent of growers, processors, producers and dispensaries. Must show $150,000 in available capital to apply.",
       "annual_fee": "$12,000",
-      "application_fee": null,
+      "application_fee": "$3,000 (nonrefundable)",
       "source_ids": [
         "ky-1-020",
+        "ky-1-010",
+        "ky-1-060",
         "ky-1-110"
       ]
     }
@@ -115,42 +126,121 @@
   "topics": [
     {
       "id": "licensing",
-      "title": "Licenses, lotteries and renewal",
+      "title": "Licenses, fees and renewal",
       "applies_to": [
         "all"
       ],
-      "plain": "When more people apply than there are licenses, the cabinet holds a public lottery, which a third party may run. Winners must pay the license fee to receive the license. Since January 1, 2025, the cabinet reviews the need for new licenses every quarter.",
+      "plain": "Licenses last one year. When more people apply than there are licenses, the cabinet holds a public lottery. The first application window ran July 1 to August 31, 2024, and none is open now. The cabinet reviews the need for new licenses every quarter.",
       "qa": [
+        {
+          "q": "Can I apply for a new license right now?",
+          "a": "no",
+          "detail": "The Office of Medical Cannabis says the application period is closed. Watch its website: the cabinet must post the window, the license types and the number available before it opens again.",
+          "citation": "915 KAR 1:010, Sec. 3(1); OMC Businesses page",
+          "source_ids": [
+            "ky-omc-business",
+            "ky-1-010"
+          ]
+        },
+        {
+          "q": "Are most license winners open yet?",
+          "a": "yes",
+          "detail": "The state's list on December 19, 2026 showed 79 licensees, with 47 marked approved to operate: 13 of 16 growers, 5 of 10 processors, 27 of 48 dispensaries and 2 of 5 labs.",
+          "citation": "OMC Licensees page",
+          "source_ids": [
+            "ky-omc-licensees"
+          ]
+        },
+        {
+          "q": "Is there an application fee on top of the license fee?",
+          "a": "yes",
+          "detail": "Yes, and it is nonrefundable: $3,000 for a Tier I cultivator or a lab, $10,000 for Tier II, $20,000 for Tier III, $30,000 for Tier IV, and $5,000 for a processor or dispensary. A producer pays $5,000 plus the matching tier fee.",
+          "citation": "915 KAR 1:010, Sec. 2",
+          "source_ids": [
+            "ky-1-010"
+          ]
+        },
         {
           "q": "Are licenses awarded by lottery?",
           "a": "depends",
-          "detail": "Yes when applications exceed available licenses. The drawing is open to public observation and supplemental lotteries can fill unclaimed licenses.",
-          "citation": "915 KAR 1:020, Sec. 3(7)-(12)",
+          "detail": "Only when there are more eligible applications than licenses. Each license type gets its own public drawing. If a winner does not pay, a supplemental lottery can fill the spot.",
+          "citation": "915 KAR 1:020, Sec. 3(6)-(12)",
           "source_ids": [
             "ky-1-020"
           ]
         },
         {
-          "q": "How fast must I pay after being selected?",
+          "q": "Do I have to pay the license fee within 15 days?",
           "a": "yes",
-          "detail": "By credit card or ACH within 15 days of the invoice. Renewal fees are refunded if a renewal is denied.",
+          "detail": "Pay by credit card or ACH within 15 calendar days of the invoice. If you pay late, no license is issued. The first license fee is nonrefundable. A renewal fee is refunded if the renewal is denied.",
           "citation": "915 KAR 1:020, Sec. 2",
           "source_ids": [
             "ky-1-020"
           ]
         },
         {
-          "q": "Do I need workers' compensation insurance?",
-          "a": "yes",
-          "detail": "Workers' compensation coverage is required.",
-          "citation": "915 KAR 1:020, Sec. 4",
+          "q": "Can I hold two kinds of license at once?",
+          "a": "no",
+          "detail": "A licensee holds licenses in only one category at a time. You may hold more than one license in that category if each has its own address.",
+          "citation": "915 KAR 1:020, Sec. 5(1)",
           "source_ids": [
+            "ky-1-020"
+          ]
+        },
+        {
+          "q": "Can I start as soon as my license arrives?",
+          "a": "no",
+          "detail": "Give 30 calendar days' notice of your start date, confirm in writing that you meet the rules, pass an inspection and wait for the cabinet's approval.",
+          "citation": "915 KAR 1:020, Sec. 4(1)-(2)",
+          "source_ids": [
+            "ky-1-020"
+          ]
+        },
+        {
+          "q": "Is there a deadline to renew?",
+          "a": "yes",
+          "detail": "File at least 60 calendar days before the license expires. A late application is rejected. The cabinet sends a reminder at least 90 days before expiration.",
+          "citation": "915 KAR 1:010, Sec. 5(2), 5(4)",
+          "source_ids": [
+            "ky-1-010"
+          ]
+        },
+        {
+          "q": "Do I send a yearly business report with my renewal?",
+          "a": "yes",
+          "detail": "Growers report canopy use, pounds grown and sold and average price. Processors, dispensaries, producers and labs have their own lists. Everyone reports employee count, job titles and hourly wages.",
+          "citation": "915 KAR 1:030, Sec. 17; 1:040, Sec. 15; 1:050, Sec. 3; 1:060, Sec. 17; 1:070, Sec. 17",
+          "source_ids": [
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-050",
+            "ky-1-060",
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Do I need liability insurance?",
+          "a": "yes",
+          "detail": "General liability of $1,000,000 per occurrence and $2,000,000 in total, workers' compensation, unemployment insurance contributions, and commercial auto cover for transport vehicles. Keep it in force the whole license period.",
+          "citation": "915 KAR 1:020, Sec. 5(5)",
+          "source_ids": [
+            "ky-1-020"
+          ]
+        },
+        {
+          "q": "Can my site be near a school?",
+          "a": "no",
+          "detail": "Not within 1,000 feet of an existing elementary or secondary school or daycare center, measured property line to property line.",
+          "citation": "KRS 218B.095(2)(a); 915 KAR 1:020, Sec. 4(1)(b)",
+          "source_ids": [
+            "ky-krs-218b-095",
             "ky-1-020"
           ]
         }
       ],
       "source_ids": [
-        "ky-1-020"
+        "ky-1-020",
+        "ky-1-010"
       ]
     },
     {
@@ -159,13 +249,13 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Before a license is issued in its territory, a county or city can ban all cannabis businesses by ordinance or send the question to voters. Residents can petition to overturn a ban at the ballot. Where businesses are allowed, local rules cannot be stricter than state law.",
+      "plain": "A city or county can ban all cannabis businesses by ordinance or send the question to voters. Residents can petition to overturn a ban. Where businesses are allowed, local time, place and manner rules must be at least as strict as state law but cannot be an undue burden.",
       "qa": [
         {
           "q": "Can my county ban cannabis businesses?",
           "a": "yes",
-          "detail": "By ordinance or by putting the question on the next regular election ballot. A city inside a banning county can still allow businesses.",
-          "citation": "KRS 218B.130",
+          "detail": "By ordinance, or by putting the question on the next regular election ballot. A city inside a banning county can still approve businesses inside city limits.",
+          "citation": "KRS 218B.130(2)(a), (3), (8)",
           "source_ids": [
             "ky-krs-218b-130"
           ]
@@ -173,69 +263,124 @@
         {
           "q": "Can residents force a vote to undo a ban?",
           "a": "yes",
-          "detail": "A petition signed by 10% of registered voters, circulated within six months, puts it on the ballot. A failed vote cannot return for three years.",
-          "citation": "KRS 218B.130",
+          "detail": "A petition signed by 10% of registered voters in the area puts it on the ballot. Signatures must be gathered within six months. After a failed vote, the question cannot return for three years.",
+          "citation": "KRS 218B.130(4)-(6)",
           "source_ids": [
             "ky-krs-218b-130"
           ]
         },
         {
-          "q": "What if I win a license in a place that bans cannabis?",
-          "a": "depends",
-          "detail": "You may get a provisional license that cannot operate or be sold, with 120 days to request a new location.",
-          "citation": "915 KAR 1:020, Sec. 3(10)",
+          "q": "Can a city set its own rules on hours or location?",
+          "a": "yes",
+          "detail": "Local time, place and manner rules are allowed. They must be no less restrictive than state law and may not be unreasonable or impractical. Licensees must also follow local zoning.",
+          "citation": "KRS 218B.130(2)(b)1; KRS 218B.090(5)(b)",
           "source_ids": [
-            "ky-1-020"
+            "ky-krs-218b-130",
+            "ky-krs-218b-090"
           ]
         },
         {
           "q": "Can a city charge me local fees?",
           "a": "yes",
-          "detail": "Reasonable fees that cover the added costs the business causes, and no more. A business in both a permitting city and county pays one set of local fees.",
-          "citation": "KRS 218B.130",
+          "detail": "Reasonable fees that cover the added costs the business causes, and no more. If both the city and the county allow you, you pay only one set.",
+          "citation": "KRS 218B.130(2)(b)2, (9)",
           "source_ids": [
             "ky-krs-218b-130"
+          ]
+        },
+        {
+          "q": "Do I lose my license if my place bans cannabis after I win?",
+          "a": "depends",
+          "detail": "You may get a provisional license, which cannot operate or be sold. You have 120 calendar days to ask for a new location. If you miss it, the license is revoked and the fee is kept.",
+          "citation": "915 KAR 1:020, Sec. 3(10)",
+          "source_ids": [
+            "ky-1-020"
           ]
         }
       ],
       "source_ids": [
         "ky-krs-218b-130",
+        "ky-krs-218b-090",
         "ky-1-020"
       ]
     },
     {
       "id": "track-trace",
-      "title": "Seed-to-sale tracking",
+      "title": "Seed-to-sale tracking (Metrc)",
       "applies_to": [
         "all"
       ],
-      "plain": "Every licensee uses the state's electronic monitoring and seed-to-sale system. Inventory must be accurate in real time.",
+      "plain": "Every licensee uses Metrc, the state's tracking system. Inventory in the system must be accurate in real time.",
       "qa": [
         {
-          "q": "How fast must I enter new plants and clones?",
+          "q": "Do I have to use Metrc?",
           "a": "yes",
-          "detail": "Cultivators record acquired seeds, seedlings, tissue cultures, clones and plants within 24 hours. Start-up inventory goes in within 14 days of cabinet approval.",
-          "citation": "915 KAR 1:030, Sec. 4(1); 915 KAR 1:020, Sec. 4(3)-(5)",
+          "detail": "It is the state's required tracking system. All seeds, seedlings, clones, plants, material, products and waste are tracked in it.",
+          "citation": "KRS 218B.140(1)(b); 915 KAR 1:030, Sec. 9(1); 1:040, Sec. 4(3)-(4); 1:060, Sec. 12; 1:070, Sec. 12",
           "source_ids": [
+            "ky-omc-training-cult",
+            "ky-krs-218b-140",
             "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Do I have to enter new plants within 24 hours?",
+          "a": "yes",
+          "detail": "Growers record each seed, seedling, tissue culture, clone or plant they receive within 24 hours.",
+          "citation": "915 KAR 1:030, Sec. 4(1)",
+          "source_ids": [
+            "ky-1-030"
+          ]
+        },
+        {
+          "q": "Can I bring in starting plants before approval?",
+          "a": "no",
+          "detail": "After approval to operate, email the cabinet a list of the number and strain of each item and ask for a tracking window. Enter start-up inventory within 14 calendar days of approval and email when done. Later inventory also needs a request first, and goes in within 7 calendar days of approval.",
+          "citation": "915 KAR 1:020, Sec. 4(3)-(5)",
+          "source_ids": [
             "ky-1-020"
+          ]
+        },
+        {
+          "q": "Does every plant get its own tag?",
+          "a": "yes",
+          "detail": "State training says a plant tag goes on when a seedling or clone reaches 8 inches and stays on for life. Package tags are assigned after harvest, one product type to a package.",
+          "citation": "OMC Enforcement and Compliance Training, Cultivator (Feb. 28, 2025)",
+          "source_ids": [
+            "ky-omc-training-cult"
           ]
         },
         {
           "q": "Do I need a monthly physical count?",
           "a": "yes",
-          "detail": "Cultivators and dispensaries file a monthly physical inventory report, no more than 30 days apart, that reconciles with the system and lists who counted.",
-          "citation": "915 KAR 1:030, Sec. 9(2); 915 KAR 1:070, Sec. 12(3)(a)",
+          "detail": "Every licensee prepares a monthly physical inventory report, no more than 30 calendar days apart. It matches stock to Metrc and explains each adjustment.",
+          "citation": "915 KAR 1:030, Sec. 9(2); 1:040, Sec. 4(5); 1:060, Sec. 12(3); 1:070, Sec. 12(3)",
           "source_ids": [
             "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
             "ky-1-070"
+          ]
+        },
+        {
+          "q": "Do I have to report an inventory discrepancy?",
+          "a": "yes",
+          "detail": "Send the cabinet's form by email or through the licensing portal within 24 hours of finding it.",
+          "citation": "915 KAR 1:020, Sec. 5(2)(b)-(c)",
+          "source_ids": [
+            "ky-1-020"
           ]
         }
       ],
       "source_ids": [
         "ky-1-030",
-        "ky-1-020",
-        "ky-1-070"
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070",
+        "ky-1-020"
       ]
     },
     {
@@ -244,48 +389,86 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Alarms are professionally monitored, with panic buttons, failure alerts within five minutes and 24 hours of backup power. Cameras run 24/7, capture faces and cover 20 feet outside the perimeter. Vendors test the system yearly and staff check it monthly.",
+      "plain": "Alarms and cameras are professionally monitored. Cameras run 24 hours a day, show faces and cover 20 feet outside the perimeter. Outside vendors test the systems every year and staff check them every month.",
       "qa": [
         {
-          "q": "How long do I keep video?",
+          "q": "Do I have to keep video for 60 days?",
           "a": "yes",
-          "detail": "At least 60 days, longer if needed for an investigation or lawsuit (two years or until closed).",
-          "citation": "915 KAR 1:030, Sec. 7(1)(b)(6), 7(3)(c); 915 KAR 1:070, Sec. 11",
+          "detail": "At least 60 days, longer if an investigation or lawsuit needs it. Keep it locked on site, or off site if the cabinet approves.",
+          "citation": "915 KAR 1:030, Sec. 7(1)(b)6; 1:040, Sec. 7(1)(b)6; 1:060, Sec. 11(1)(b); 1:070, Sec. 11(1)(b)6",
           "source_ids": [
             "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
             "ky-1-070"
           ]
         },
         {
-          "q": "Do I need monthly security inspections?",
+          "q": "Do I need a panic alarm?",
           "a": "yes",
-          "detail": "Monthly maintenance inspections no more than 30 days apart, and annual testing by qualified alarm and surveillance vendors. A malfunction expected to last over eight hours is reported right away.",
-          "citation": "915 KAR 1:030, Sec. 7(2)",
+          "detail": "Growers, processors and dispensaries need a panic alarm, a silent holdup alarm and a failure alert to a named security person within five minutes. The lab rule does not list those three.",
+          "citation": "915 KAR 1:030, Sec. 7(1)(a); 1:040, Sec. 7(1)(a); 1:070, Sec. 11(1)(a); 1:060, Sec. 11(1)(a)",
           "source_ids": [
-            "ky-1-030"
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-070",
+            "ky-1-060"
           ]
         },
         {
-          "q": "Do I report alarm calls?",
+          "q": "Do I need monthly security checks?",
           "a": "yes",
-          "detail": "Alarm events needing police or security response are reported within 24 hours.",
-          "citation": "915 KAR 1:020, Sec. 5(2)",
+          "detail": "No more than 30 days apart. A qualified alarm vendor and a qualified camera vendor also test every device once a year. Keep the records at the site for 5 years.",
+          "citation": "915 KAR 1:030, Sec. 7(2); 1:040, Sec. 7(2); 1:060, Sec. 11(2); 1:070, Sec. 11(2)",
           "source_ids": [
-            "ky-1-020"
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
+            "ky-1-070"
           ]
         },
         {
-          "q": "Can visitors under 18 tour a grow?",
+          "q": "Do I report a camera or alarm that is down?",
+          "a": "yes",
+          "detail": "If you expect it to last more than 8 hours, email the cabinet immediately. The cabinet may have you use other security or close until it is fixed.",
+          "citation": "915 KAR 1:030, Sec. 7(2)(d); 1:040, Sec. 7(2)(d); 1:060, Sec. 11(2)(d); 1:070, Sec. 11(2)(d)",
+          "source_ids": [
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Can I give public tours of my grow?",
           "a": "no",
-          "detail": "Visitors under 18 are barred, and visitor logs are kept five years.",
-          "citation": "915 KAR 1:030, Sec. 6(3), 6(5)",
+          "detail": "Grows, processors and labs are closed to the public. Visitors must be 18 or older and there for contract work that does not involve handling cannabis, or on government duty.",
+          "citation": "KRS 218B.095(6); 915 KAR 1:030, Sec. 6(1), 6(3); 1:040, Sec. 6; 1:060, Sec. 10",
           "source_ids": [
-            "ky-1-030"
+            "ky-krs-218b-095",
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060"
+          ]
+        },
+        {
+          "q": "Do visitors have to be escorted?",
+          "a": "yes",
+          "detail": "Check a government ID, have them sign in and out, give them a numbered badge and stay with them. Keep the log 5 years. Staff may not take payment for letting anyone in.",
+          "citation": "915 KAR 1:030, Sec. 6; 1:040, Sec. 6; 1:060, Sec. 10; 1:070, Sec. 10",
+          "source_ids": [
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
+            "ky-1-070"
           ]
         }
       ],
       "source_ids": [
         "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070",
         "ky-1-020"
       ]
     },
@@ -295,12 +478,23 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Most records are kept five years: background checks, employee files (after employment ends), visitor logs, security inspection records, pesticide logs and training records. Dispensary transaction receipts are kept two years.",
+      "plain": "There is no single record rule. Most named records are kept 5 years. Some are shorter: sales receipts for 2 years and lab chain-of-custody papers for 2 years. Dispensaries keep signed patient pamphlet pages for at least 36 months.",
       "qa": [
         {
-          "q": "How long do I keep sales receipts?",
+          "q": "Is five years a safe rule for my records?",
           "a": "yes",
-          "detail": "Two years for dispensary transaction receipts.",
+          "detail": "It covers every period the rules name: background checks, staff files (5 years after the last day worked), training, visitor logs, security service records, pesticide logs and extraction logs. Keep video under its own 60-day rule.",
+          "citation": "915 KAR 1:020, Sec. 5(4)(d); 1:030, Sec. 1(2)(b), 5(2), 6(5), 7(2)(c), 8(8); 1:040, Sec. 9(9)",
+          "source_ids": [
+            "ky-1-020",
+            "ky-1-030",
+            "ky-1-040"
+          ]
+        },
+        {
+          "q": "Do I have to keep sales receipts?",
+          "a": "yes",
+          "detail": "Dispensaries keep a copy of each transaction receipt at least 2 years.",
           "citation": "915 KAR 1:070, Sec. 2(5)",
           "source_ids": [
             "ky-1-070"
@@ -309,17 +503,23 @@
         {
           "q": "Do electronic records need a backup?",
           "a": "yes",
-          "detail": "Electronic records require a secure backup.",
-          "citation": "915 KAR 1:030, Sec. 7(3)(a)",
+          "detail": "Every licensee keeps a secure electronic backup of its electronic records.",
+          "citation": "915 KAR 1:030, Sec. 7(3)(a); 1:040, Sec. 7(3)(a); 1:060, Sec. 11(3)(a); 1:070, Sec. 11(3)(a)",
           "source_ids": [
-            "ky-1-030"
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
+            "ky-1-070"
           ]
         }
       ],
       "source_ids": [
+        "ky-1-020",
         "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
         "ky-1-070",
-        "ky-1-020"
+        "ky-krs-218b-140"
       ]
     },
     {
@@ -330,30 +530,67 @@
         "manufacturing",
         "testing"
       ],
-      "plain": "Finished products are tested for potency, terpenes, solvents, pesticides, heavy metals, microbes, mycotoxins, water activity, yeast and mold, and vitamin E acetate. Nothing is sold until the batch passes. Harvest batches are capped at 20 pounds.",
+      "plain": "Only a Kentucky-licensed lab may test. Finished products are tested for potency, terpenes, solvents (production batches), pesticides, heavy metals, microbes, mycotoxins, water activity (harvest batches), yeast and mold, and vitamin E acetate. Nothing moves until the batch passes.",
       "qa": [
         {
-          "q": "Can a failed batch be retested?",
+          "q": "Is there a limit on batch size?",
           "a": "yes",
-          "detail": "The same lab may reanalyze using the reserve sample.",
+          "detail": "A harvest batch is up to 20 pounds, or 50 pounds when the material is sold to a processor or producer for concentrate. A production batch is up to 5 liters of liquid concentrate or 9 pounds of other product, and a final product batch may hold no more than 1,000 grams of delta-9 THC.",
+          "citation": "915 KAR 1:110, Sec. 1(3)",
+          "source_ids": [
+            "ky-1-110"
+          ]
+        },
+        {
+          "q": "Does bulk flower need every test before I sell it to a processor?",
+          "a": "no",
+          "detail": "Raw plant material that will not reach patients as is needs pesticide and THC and cannabinoid tests before transfer. Unfinished production batches need solvent, heavy metal and THC and cannabinoid tests.",
+          "citation": "915 KAR 1:110, Sec. 2(3)-(4)",
+          "source_ids": [
+            "ky-1-110"
+          ]
+        },
+        {
+          "q": "Can a failed sample be retested?",
+          "a": "yes",
+          "detail": "The lab may rerun it with the reserve sample from the same batch.",
           "citation": "915 KAR 1:110, Sec. 4(1)",
           "source_ids": [
             "ky-1-110"
           ]
         },
         {
-          "q": "Can a pesticide or mold failure be fixed?",
+          "q": "Can a pesticide or heavy metal failure be fixed?",
           "a": "no",
-          "detail": "Pesticides, heavy metals, mycotoxins, yeast and mold, and vitamin E acetate failures must be destroyed.",
-          "citation": "915 KAR 1:110, Sec. 5",
+          "detail": "Batches that fail for pesticides, heavy metals, mycotoxins, yeast and mold (over 10,000 CFU per gram) or vitamin E acetate must be destroyed. They cannot be turned into extract.",
+          "citation": "915 KAR 1:110, Sec. 3(8), 5(3), (4), (6), (8), (9)",
+          "source_ids": [
+            "ky-1-110",
+            "ky-omc-remediation"
+          ]
+        },
+        {
+          "q": "Can flower over 35% THC be fixed?",
+          "a": "no",
+          "detail": "A harvest batch over the limit is destroyed. A production batch over its THC limit may be remediated and retested.",
+          "citation": "915 KAR 1:110, Sec. 5(1)",
           "source_ids": [
             "ky-1-110"
           ]
         },
         {
-          "q": "How many times can I remediate?",
-          "a": "depends",
-          "detail": "Where remediation is allowed (solvents, microbes, water activity, over-limit production batches), at most twice, with written remediation procedures in place first.",
+          "q": "Can a batch that fails for solvents, microbes or moisture be fixed?",
+          "a": "yes",
+          "detail": "Solvent levels in a production batch may be brought down. A batch that fails for microbes may be processed further if that sterilizes it. Flower at 0.65 water activity or more may be dried and cured more. Tell the lab what you did, then retest.",
+          "citation": "915 KAR 1:110, Sec. 3(7), 5(2), (5), (7)",
+          "source_ids": [
+            "ky-1-110"
+          ]
+        },
+        {
+          "q": "Can I keep remediating until it passes?",
+          "a": "no",
+          "detail": "Two tries is the limit. Written remediation procedures must exist before the first one.",
           "citation": "915 KAR 1:110, Sec. 5(10)-(11)",
           "source_ids": [
             "ky-1-110"
@@ -362,67 +599,147 @@
         {
           "q": "Can I mix a failed batch into a good one?",
           "a": "no",
-          "detail": "Failed material may not be combined with other batches.",
+          "detail": "The mix counts as adulterated and may not be sold or transferred.",
           "citation": "915 KAR 1:110, Sec. 4(4)",
           "source_ids": [
             "ky-1-110"
           ]
+        },
+        {
+          "q": "Does a lab have to keep a reserve sample?",
+          "a": "yes",
+          "detail": "At least 45 calendar days after the analysis. The lab hands it to the cabinet within 3 business days of a request.",
+          "citation": "915 KAR 1:110, Sec. 6(4)-(6)",
+          "source_ids": [
+            "ky-1-110"
+          ]
+        },
+        {
+          "q": "Can a lab share owners with a grower or store?",
+          "a": "no",
+          "detail": "No one who owns, works for or backs a grower, processor, producer or dispensary may hold a management or money interest in a lab. Neither may a medicinal cannabis practitioner.",
+          "citation": "915 KAR 1:060, Sec. 1(4), 6",
+          "source_ids": [
+            "ky-1-060"
+          ]
+        },
+        {
+          "q": "Does a lab need accreditation before it takes samples?",
+          "a": "yes",
+          "detail": "The certificate must be in good standing and cover each required test and method. A written contract with each client comes first too.",
+          "citation": "915 KAR 1:060, Sec. 1(1), 1(6)(g)",
+          "source_ids": [
+            "ky-1-060"
+          ]
         }
       ],
       "source_ids": [
-        "ky-1-110"
+        "ky-1-110",
+        "ky-1-060"
       ]
     },
     {
       "id": "packaging-labeling",
-      "title": "Packaging and labels",
+      "title": "Products, packaging and labels",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail"
       ],
-      "plain": "Packages are child-resistant (two-step opening), tamper-evident, opaque and resealable if needed, and carry the navy blue state symbol. Labels list strain, potency, terpenes, the cultivator, processor and lab, dates and the poison control number. Edibles, oils and tinctures are capped at 10 mg THC per serving.",
+      "plain": "Packages are child-resistant with a two-step opening, tamper-evident, light-resistant and opaque, and carry the navy blue state symbol. Growers, processors and producers pack and label. Dispensaries may not repackage.",
       "qa": [
         {
-          "q": "What warning must be on every package?",
+          "q": "Can a dispensary package its own flower?",
+          "a": "no",
+          "detail": "Dispensaries may not package medicinal cannabis. They add a sticker with their name, license number and phone number to each sealed package.",
+          "citation": "915 KAR 1:070, Sec. 1(6); 1:100, Sec. 3(4)",
+          "source_ids": [
+            "ky-1-070",
+            "ky-1-100"
+          ]
+        },
+        {
+          "q": "Is there a warning every package must carry?",
           "a": "yes",
-          "detail": "In bold: \"For medicinal use by cardholders only. KEEP OUT OF REACH OF CHILDREN.\" Raw plant material also says \"NOT INTENDED FOR CONSUMPTION BY SMOKING.\"",
+          "detail": "In bold: \"For medicinal use by cardholders only. KEEP OUT OF REACH OF CHILDREN.\" Add the usual time to take effect. Raw plant material also says \"NOT INTENDED FOR CONSUMPTION BY SMOKING.\"",
           "citation": "915 KAR 1:100, Sec. 2(2)(d)",
           "source_ids": [
             "ky-1-100"
           ]
         },
         {
-          "q": "Is there a per-serving THC cap?",
+          "q": "Is there a THC cap on edibles?",
           "a": "yes",
-          "detail": "10 mg THC per serving for edibles, oils and tinctures, with a nutrition panel and serving count.",
-          "citation": "915 KAR 1:100, Sec. 3(2)(q)",
+          "detail": "10 mg of delta-9 THC per serving for edibles, oils and tinctures taken by mouth. A package with more than one serving says \"MULTIPLE SERVINGS\" in bold and has a nutrition panel.",
+          "citation": "KRS 218B.095(2)(b)2; 915 KAR 1:100, Sec. 3(2)(o), (q)",
           "source_ids": [
+            "ky-krs-218b-095",
             "ky-1-100"
+          ]
+        },
+        {
+          "q": "Is there a THC cap on flower and concentrates?",
+          "a": "yes",
+          "detail": "35% delta-9 THC for raw plant material and 70% for other products such as concentrates. Vitamin E acetate is banned.",
+          "citation": "KRS 218B.095(2)(b)",
+          "source_ids": [
+            "ky-krs-218b-095"
+          ]
+        },
+        {
+          "q": "Can I move extract over 70% THC to another processor?",
+          "a": "no",
+          "detail": "A processor may hold unfinished extract over 70%. The Office's March 2026 advisory, as a Kentucky cannabis law firm reports it, says it must be diluted to 70% or less before it goes to another processor.",
+          "citation": "915 KAR 1:040, Sec. 4(1)-(2); OMC Technical Advisory 2026-012",
+          "source_ids": [
+            "ky-1-040",
+            "ky-law-blog-potency"
+          ]
+        },
+        {
+          "q": "Do gummies and other hard edibles need a stamp?",
+          "a": "yes",
+          "detail": "Hard edibles carry the state symbol on the product unless the cabinet allows otherwise in writing. A multi-serving piece is scored so one serving breaks off easily. The stamp need not be on every serving.",
+          "citation": "915 KAR 1:040, Sec. 8(3); OMC Technical Advisory 2026-013 (Aug. 18, 2026)",
+          "source_ids": [
+            "ky-1-040",
+            "ky-omc-ta-2026-13"
           ]
         },
         {
           "q": "Can packaging look like a snack brand?",
           "a": "no",
-          "detail": "No resemblance to commercial food or beverage packaging, no cartoons or features appealing to minors, no government seals.",
+          "detail": "It may not look like a commercial food or drink, use cartoons or images that appeal to minors, or show a government seal or the cabinet's logo.",
           "citation": "915 KAR 1:100, Sec. 1(1)",
           "source_ids": [
             "ky-1-100"
           ]
         },
         {
-          "q": "Is there a THC cap on raw plant material?",
-          "a": "yes",
-          "detail": "Raw plant material sold to dispensaries must test at 35% THC or less.",
-          "citation": "915 KAR 1:030, Sec. 14(2)(c)",
+          "q": "Does the state have to approve my label first?",
+          "a": "no",
+          "detail": "Review is optional: $200 per product, with a decision within 21 calendar days. An approval covers only the exact package and label you sent.",
+          "citation": "915 KAR 1:100, Sec. 5",
           "source_ids": [
-            "ky-1-030"
+            "ky-1-100"
+          ]
+        },
+        {
+          "q": "Can I sell pre-rolls?",
+          "a": "no",
+          "detail": "Joints, blunts, rolling papers, lighters and anything made only for smoking may not be sold. Smoking is outside the program.",
+          "citation": "915 KAR 1:070, Sec. 5(1), 5(8); KRS 218B.035(1)(g)",
+          "source_ids": [
+            "ky-1-070",
+            "ky-krs-218b-035"
           ]
         }
       ],
       "source_ids": [
         "ky-1-100",
-        "ky-1-030"
+        "ky-1-040",
+        "ky-1-070",
+        "ky-krs-218b-095"
       ]
     },
     {
@@ -431,39 +748,48 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Print, broadcast and most online ads for cannabis sales are banned. Allowed: an on-site sign, business directories, trade or medical publications, sponsorship of health or charity events, and informational websites and social media with an age check.",
+      "plain": "Ads for cannabis sales in print, on air, online or by paid solicitation are banned. Allowed: a proper sign on your property, business directories, trade or medical publications, sponsorship of health, charity or advocacy events, and an informational website and social media.",
       "qa": [
         {
           "q": "Can I have a social media account?",
           "a": "yes",
-          "detail": "If it is informational, uses measures to keep viewers 18 or older, and carries \"Medicinal cannabis is for use by cardholders only\" and \"Keep out of reach of children.\" Report accounts to the cabinet and changes within two business days.",
-          "citation": "915 KAR 1:090, Sec. 1(1)(e), 2",
+          "detail": "It must be informational, use steps to keep visitors 18 or older, and show \"Medicinal cannabis is for use by cardholders only\" and \"Keep out of reach of children.\"",
+          "citation": "915 KAR 1:090, Sec. 1(1)(e), 2(5)-(6)",
           "source_ids": [
             "ky-1-090"
           ]
         },
         {
-          "q": "Can I post prices online?",
+          "q": "Do I have to give the state a list of my accounts?",
           "a": "yes",
-          "detail": "Product listings with prices and allowed inducements, educational materials and certificates of analysis are permitted.",
+          "detail": "Send links to every site and account. Report any account you open or close within 2 business days, and do not block the cabinet.",
+          "citation": "915 KAR 1:090, Sec. 2(3)",
+          "source_ids": [
+            "ky-1-090"
+          ]
+        },
+        {
+          "q": "Can I post prices and discounts online?",
+          "a": "yes",
+          "detail": "Product lists with prices and allowed inducements are fine on your informational site, along with educational material and lab certificates.",
           "citation": "915 KAR 1:090, Sec. 2(1)",
           "source_ids": [
             "ky-1-090"
           ]
         },
         {
-          "q": "Can my grow have a sign out front?",
+          "q": "Can my grow have a sign that shows what it is?",
           "a": "no",
-          "detail": "Cultivators, processors and producers may not show outside signs, logos or products that reveal cannabis is grown or made there.",
+          "detail": "Growers, processors and producers may not show signs, logos or products outside that signal cannabis is there.",
           "citation": "915 KAR 1:090, Sec. 1(2)",
           "source_ids": [
             "ky-1-090"
           ]
         },
         {
-          "q": "Do ads need state pre-approval?",
+          "q": "Do ads need state approval first?",
           "a": "no",
-          "detail": "No pre-approval; the cabinet can order violating material removed.",
+          "detail": "The cabinet does not pre-approve ads. It can order you in writing to take something down within a reasonable time.",
           "citation": "915 KAR 1:090, Sec. 3",
           "source_ids": [
             "ky-1-090"
@@ -471,71 +797,112 @@
         }
       ],
       "source_ids": [
-        "ky-1-090"
+        "ky-1-090",
+        "ky-krs-218b-095"
       ]
     },
     {
       "id": "waste",
       "title": "Waste",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail"
+        "all"
       ],
-      "plain": "Make waste unusable by burning it in a controlled incinerator or grinding it with other waste so the mix is mostly non-cannabis, record it in the tracking system, and lock it in a dumpster for pickup.",
+      "plain": "Make waste unusable by controlled incineration or by grinding it with other solid waste so the mix is mostly not cannabis. Record it in Metrc and lock it in a dumpster for a waste company. Labs follow the same steps for samples.",
       "qa": [
         {
           "q": "Does disposal have to be on camera?",
           "a": "yes",
-          "detail": "Under video surveillance with at least two employees overseeing, and a separate disposal record.",
-          "citation": "915 KAR 1:030, Sec. 13",
+          "detail": "From the start of destruction until the waste is in a locked container and off the site.",
+          "citation": "915 KAR 1:030, Sec. 13(3); 1:040, Sec. 13(3); 1:060, Sec. 16(3); 1:070, Sec. 14(3)",
           "source_ids": [
-            "ky-1-030"
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
+            "ky-1-070"
           ]
         },
         {
-          "q": "Can I compost ash?",
-          "a": "yes",
-          "detail": "Incineration ash may go in an unlocked dumpster or be composted on site.",
-          "citation": "915 KAR 1:030, Sec. 13",
+          "q": "Can one person destroy waste alone?",
+          "a": "no",
+          "detail": "At least two employees oversee it. Both sign a separate record with the date and time, method, ID codes, reason, and their names and ID numbers.",
+          "citation": "915 KAR 1:030, Sec. 13(4); 1:040, Sec. 13(4); 1:060, Sec. 16(4); 1:070, Sec. 14(4)",
           "source_ids": [
-            "ky-1-030"
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Can I use an unlocked dumpster?",
+          "a": "depends",
+          "detail": "Only for ash from controlled incineration. Everything else goes in a dumpster with commercial-grade locks or another approved locked container. Growers may also compost that ash in a secured area on site.",
+          "citation": "915 KAR 1:030, Sec. 13(2); 1:040, Sec. 13(2); 1:060, Sec. 16(2); 1:070, Sec. 14(2)",
+          "source_ids": [
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
+            "ky-1-070"
           ]
         }
       ],
       "source_ids": [
-        "ky-1-030"
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070"
       ]
     },
     {
       "id": "pesticides-environment",
-      "title": "Pesticides",
+      "title": "Pesticides, water and growing conditions",
       "applies_to": [
-        "cultivation"
+        "cultivation",
+        "manufacturing"
       ],
-      "plain": "Applicators are certified by the Kentucky Department of Agriculture, follow the product label, and log every application for five years. The cabinet publishes an approved list each year.",
+      "plain": "Anyone who applies pesticides is certified by the Kentucky Department of Agriculture and follows the product label. The cabinet publishes an approved list and reviews it every year.",
       "qa": [
         {
-          "q": "Do applicators need state certification?",
+          "q": "Do pesticide applicators need state certification?",
           "a": "yes",
-          "detail": "Certified under KRS Chapter 217B.",
-          "citation": "915 KAR 1:030, Sec. 8",
+          "detail": "Certified by the Kentucky Department of Agriculture under KRS Chapter 217B.",
+          "citation": "915 KAR 1:030, Sec. 8(1)",
           "source_ids": [
             "ky-1-030"
           ]
         },
         {
-          "q": "Can the state test my plants for pesticides?",
+          "q": "Do I need a pesticide log?",
           "a": "yes",
-          "detail": "At random or on suspicion; noncompliant material can be destroyed without compensation.",
-          "citation": "915 KAR 1:030, Sec. 8",
+          "detail": "Record the date, applicator, product, section and square feet treated, amount, and a copy of the label. Keep it at least 5 years.",
+          "citation": "915 KAR 1:030, Sec. 8(8)",
+          "source_ids": [
+            "ky-1-030"
+          ]
+        },
+        {
+          "q": "Do I need written procedures for temperature and humidity?",
+          "a": "yes",
+          "detail": "Growers and processors set procedures to monitor, record and control temperature, humidity, ventilation, lighting and water supply. Growers also log the type and amount of fertilizer.",
+          "citation": "915 KAR 1:030, Sec. 8(9), 8(12); 1:040, Sec. 9(14)",
+          "source_ids": [
+            "ky-1-030",
+            "ky-1-040"
+          ]
+        },
+        {
+          "q": "Can I plant in the ground or outdoors?",
+          "a": "no",
+          "detail": "Growing is only in an enclosed, locked building with a full roof, solid walls and a foundation or similar base. Planting directly in the ground is banned.",
+          "citation": "915 KAR 1:030, Sec. 3(1)-(2)",
           "source_ids": [
             "ky-1-030"
           ]
         }
       ],
       "source_ids": [
-        "ky-1-030"
+        "ky-1-030",
+        "ky-1-040"
       ]
     },
     {
@@ -544,128 +911,271 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Everyone working or volunteering must be at least 21, pass a background check before starting and have no disqualifying felony. SOP training is due within 30 days of starting and every year.",
+      "plain": "Everyone who works or volunteers must be at least 21, pass a criminal background check before starting and have no disqualifying felony. Staff learn your procedures within 30 days and every year.",
       "qa": [
         {
           "q": "Can I hire someone under 21?",
           "a": "no",
-          "detail": "No one under 21 may be employed, volunteer, or serve as a board member, officer or agent.",
-          "citation": "915 KAR 1:020, Sec. 5(4); 915 KAR 1:030, Sec. 1(3)(a)",
+          "detail": "No one under 21 may be an employee, volunteer, board member, officer or agent.",
+          "citation": "KRS 218B.095(1)(b); 915 KAR 1:020, Sec. 4(1)(c)",
           "source_ids": [
-            "ky-1-020",
-            "ky-1-030"
+            "ky-krs-218b-095",
+            "ky-1-020"
           ]
         },
         {
-          "q": "When is training due?",
+          "q": "Can someone start work before the background check is done?",
+          "a": "no",
+          "detail": "It must be done first, for officers, board members, agents, volunteers and employees. Keep it 5 years.",
+          "citation": "KRS 218B.095(1)(b); 915 KAR 1:030, Sec. 1(2)(b); 1:040, Sec. 1(2)(c); 1:060, Sec. 1(6)(a); 1:070, Sec. 1(3)(a)",
+          "source_ids": [
+            "ky-krs-218b-095",
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Is there a training deadline?",
           "a": "yes",
-          "detail": "Within 30 days of starting and annually, plus annual worker safety guide training. Keep training records five years.",
-          "citation": "915 KAR 1:020, Sec. 4(1)(c), 5(4)",
+          "detail": "Train on your written procedures within 30 days of starting and once every calendar year. Add yearly training on the state's worker safety guide and keep a printed copy on site. Keep training records 5 years.",
+          "citation": "915 KAR 1:020, Sec. 5(4)",
           "source_ids": [
             "ky-1-020"
           ]
         },
         {
-          "q": "Do dispensary staff wear badges?",
+          "q": "Do staff wear badges?",
           "a": "yes",
-          "detail": "Employee identification badges are required.",
-          "citation": "915 KAR 1:070, Sec. 9(3)",
+          "detail": "At all times on site and in transport. The badge shows name, photo, employee ID number, the business's license number, phone and email, and the state program's phone and email.",
+          "citation": "915 KAR 1:030, Sec. 5(3); 1:040, Sec. 5(3); 1:060, Sec. 9(3); 1:070, Sec. 9(3)",
           "source_ids": [
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-060",
             "ky-1-070"
+          ]
+        },
+        {
+          "q": "Can a certifying practitioner own or work at my business?",
+          "a": "no",
+          "detail": "A medicinal cannabis practitioner may not be an employee, board member or owner. A dispensary also may not rent them office space or have a financial deal with them.",
+          "citation": "KRS 218B.095(2)(e); KRS 218B.110(2)(j); 915 KAR 1:070, Sec. 1(3)(e)",
+          "source_ids": [
+            "ky-krs-218b-095",
+            "ky-krs-218b-110",
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Can I run a drug-free workplace with cardholder staff?",
+          "a": "yes",
+          "detail": "Employers may test, set zero-tolerance rules and restrict use. A good-faith finding that a cardholder is impaired needs a behavior check and a second cannabis test by an established method.",
+          "citation": "KRS 218B.040(1)",
+          "source_ids": [
+            "ky-krs-218b-040"
+          ]
+        },
+        {
+          "q": "Does an extraction operator need special qualifications?",
+          "a": "yes",
+          "detail": "Hydrocarbon or CO2 work needs a trainer or supervisor with a bachelor's degree in engineering or physical sciences, or at least 3 years of experience with the equipment.",
+          "citation": "915 KAR 1:040, Sec. 9(8)",
+          "source_ids": [
+            "ky-1-040"
           ]
         }
       ],
       "source_ids": [
+        "ky-krs-218b-095",
         "ky-1-020",
         "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
         "ky-1-070"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Purchase limits and ID checks",
+      "title": "Selling to patients",
       "applies_to": [
         "retail",
         "delivery"
       ],
-      "plain": "Dispensaries check the registry card in the state system plus a second photo ID. A 30-day supply is 112 grams of raw plant material, 28 grams of concentrate or 3,900 mg of THC in infused products. Topicals don't count.",
+      "plain": "Check the registry card in the state system and a second photo ID, then check what the person may still buy. A 30-day supply is 112 grams of raw plant material, 28 grams of concentrate or 3,900 mg of THC in infused products. Topicals do not count.",
       "qa": [
         {
-          "q": "What is the 30-day limit?",
+          "q": "Is there a limit on how much a patient can buy?",
           "a": "yes",
-          "detail": "112 g raw plant material, 28 g concentrate, or 3,900 mg THC in infused products; 10-day limits are 37.5 g, 9.5 g and 1,300 mg.",
-          "citation": "915 KAR 2:020",
+          "detail": "A registered patient may buy up to a 30-day supply in any 25-day period: 112 g raw plant material, 28 g concentrate or 3,900 mg THC in infused products. A caregiver has the same limit for each patient.",
+          "citation": "KRS 218B.025(6); 915 KAR 2:020, Sec. 1(1)(c)",
           "source_ids": [
+            "ky-krs-218b-025",
             "ky-2-020"
           ]
         },
         {
           "q": "Can a practitioner allow more?",
           "a": "yes",
-          "detail": "If they document the dosage and reason in the medical record and the state registry.",
-          "citation": "915 KAR 2:020",
+          "detail": "The practitioner writes the dose and the reason in the medical record and in the state registry.",
+          "citation": "915 KAR 2:020, Sec. 1(3)",
           "source_ids": [
             "ky-2-020"
           ]
         },
         {
-          "q": "Can visiting patients buy?",
+          "q": "Can a visiting patient buy with an out-of-state card?",
           "a": "yes",
-          "detail": "With an out-of-state card and proof of a qualifying condition, limited to a 10-day supply in an 8-day period; a convenience fee up to $15 may apply.",
-          "citation": "915 KAR 1:070, Sec. 2",
+          "detail": "They show the card, a government photo ID and records of a qualifying diagnosis. The limit is a 10-day supply in any 8-day period: 37.5 g raw plant material, 9.5 g concentrate or 1,300 mg THC. You may charge a convenience fee of up to $15.",
+          "citation": "915 KAR 1:070, Sec. 2(1), 2(3), 2(6); 2:020, Sec. 1(1)(b)",
+          "source_ids": [
+            "ky-1-070",
+            "ky-2-020"
+          ]
+        },
+        {
+          "q": "Can I sell to a patient under 18?",
+          "a": "no",
+          "detail": "Only their caregiver may buy, and no one under 18 may be in the store.",
+          "citation": "KRS 218B.110(2)(h); KRS 218B.025(2); 915 KAR 1:070, Sec. 4(4)",
+          "source_ids": [
+            "ky-krs-218b-110",
+            "ky-krs-218b-025",
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Did the list of qualifying conditions change in 2026?",
+          "a": "yes",
+          "detail": "A rule in effect October 20, 2026 names 15 conditions that can count, including ALS, Parkinson's, Crohn's, sickle cell anemia, neuropathies, glaucoma, HIV and terminal illness.",
+          "citation": "915 KAR 2:050, Sec. 1(2)",
+          "source_ids": [
+            "ky-2-050"
+          ]
+        },
+        {
+          "q": "Can I sell a vape to a 19-year-old patient?",
+          "a": "no",
+          "detail": "Vaporized products may not go to a cardholder under 21 or to a caregiver buying for a patient under 21.",
+          "citation": "KRS 218B.110(2)(g)",
+          "source_ids": [
+            "ky-krs-218b-110"
+          ]
+        },
+        {
+          "q": "Do I have to give patients the state pamphlet?",
+          "a": "yes",
+          "detail": "At the first purchase, again after 12 months and when the content changes in a big way. Get a signature and keep the signed page at least 36 months. Electronic copies and signatures are fine.",
+          "citation": "KRS 218B.110(2)(d); KRS 218B.140(2)(b)3",
+          "source_ids": [
+            "ky-krs-218b-110",
+            "ky-krs-218b-140"
+          ]
+        },
+        {
+          "q": "Can I stay open past 8 p.m.?",
+          "a": "no",
+          "detail": "In-store sales run 8 a.m. to 8 p.m. only. Delivery has its own hours.",
+          "citation": "915 KAR 1:070, Sec. 4(2)",
           "source_ids": [
             "ky-1-070"
           ]
         },
         {
-          "q": "Is curbside allowed?",
+          "q": "Is curbside or drive-thru allowed?",
           "a": "depends",
-          "detail": "Drive-thru or curbside only after notifying the cabinet and getting written plans approved.",
+          "detail": "Only after you email the cabinet, send written plans for hours, payment, handoff and security, and get approval.",
           "citation": "915 KAR 1:070, Sec. 5(3)",
           "source_ids": [
             "ky-1-070"
           ]
+        },
+        {
+          "q": "Can I give a refund or credit for returned product?",
+          "a": "no",
+          "detail": "You may take product back only to destroy it, and give nothing of value for it. A clearly defective item may be swapped for the same or a similar one of equal or lower value.",
+          "citation": "KRS 218B.110(1)(e); 915 KAR 1:070, Sec. 5(6)",
+          "source_ids": [
+            "ky-krs-218b-110",
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Can I run a loyalty program or discounts?",
+          "a": "yes",
+          "detail": "Coupons, loyalty programs, discounts, educational materials and branded merchandise are allowed. They may not push use past the practitioner's advice or the legal limits.",
+          "citation": "915 KAR 1:070, Sec. 5(5)",
+          "source_ids": [
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Do I report it when I refuse a sale?",
+          "a": "yes",
+          "detail": "Tell the cabinet within 24 hours when you decline to sell to a cardholder or want to bar one from the store.",
+          "citation": "915 KAR 1:020, Sec. 5(2)(b)9-10, 5(2)(c)",
+          "source_ids": [
+            "ky-1-020"
+          ]
         }
       ],
       "source_ids": [
-        "ky-2-020",
-        "ky-1-070"
+        "ky-1-070",
+        "ky-krs-218b-110",
+        "ky-2-020"
       ]
     },
     {
       "id": "delivery-transport",
       "title": "Delivery and transport",
       "applies_to": [
-        "retail",
-        "delivery",
-        "cultivation",
-        "manufacturing",
-        "distribution"
+        "all"
       ],
-      "plain": "Dispensaries may deliver 7 a.m. to 9 p.m. to the Kentucky address on file, in unmarked vehicles with a locked compartment, an alarm and two cameras. Transport between businesses also requires GPS and a manifest.",
+      "plain": "Any licensee may move cannabis to another licensee with GPS, an unmarked vehicle, a locked compartment, an alarm, two cameras and a manifest. Only dispensaries deliver to patients.",
       "qa": [
         {
-          "q": "Can dispensaries deliver?",
+          "q": "Can dispensaries deliver to patients?",
           "a": "yes",
-          "detail": "To registered patients and caregivers at their Kentucky address in the state system, with a manifest, a signed receipt and a registry card check at the door.",
-          "citation": "915 KAR 1:080, Sec. 2",
+          "detail": "To registered patients and caregivers at their Kentucky address in the state system, 7 a.m. to 9 p.m., on the agreed date. Check the registry card at the door and get a signed receipt.",
+          "citation": "915 KAR 1:080, Sec. 2(2)",
           "source_ids": [
             "ky-1-080"
           ]
         },
         {
-          "q": "Does a delivery car need cameras?",
+          "q": "Can a grower or processor deliver to a patient?",
+          "a": "no",
+          "detail": "They sell and transport only to licensed businesses.",
+          "citation": "KRS 218B.105; 915 KAR 1:030, Sec. 14(6); 1:040, Sec. 8(4)",
+          "source_ids": [
+            "ky-krs-218b-105",
+            "ky-1-030",
+            "ky-1-040"
+          ]
+        },
+        {
+          "q": "Does the vehicle need cameras?",
           "a": "yes",
-          "detail": "An alarm and at least two video cameras, a locked compartment, no cannabis markings, and insurance.",
-          "citation": "915 KAR 1:080, Sec. 2(3)",
+          "detail": "At least two: one on the driver and one on the cannabis. It also needs an alarm, a locked compartment or container, registration, insurance and no cannabis markings.",
+          "citation": "915 KAR 1:080, Sec. 1(1)(b)-(c), 2(3)",
           "source_ids": [
             "ky-1-080"
           ]
         },
         {
-          "q": "How fast do I report a theft in transit?",
+          "q": "Do I need a manifest for every trip?",
           "a": "yes",
-          "detail": "Suspected theft or diversion within 8 hours of discovery; accidents and losses immediately by email to the cabinet.",
+          "detail": "Make one for each trip to another business. It lists both businesses, batch IDs and amounts, test status, times, vehicle, driver and signatures. The receiver gets a copy.",
+          "citation": "915 KAR 1:080, Sec. 1(1)(g)-(i)",
+          "source_ids": [
+            "ky-1-080"
+          ]
+        },
+        {
+          "q": "Do I report a theft in transit within 8 hours?",
+          "a": "yes",
+          "detail": "Suspected theft or diversion in transit is reported within 8 hours of discovery. Accidents, diversions and losses are emailed to the cabinet immediately.",
           "citation": "915 KAR 1:080, Sec. 1(1)(e), 1(2)(b)",
           "source_ids": [
             "ky-1-080"
@@ -674,7 +1184,7 @@
         {
           "q": "Can I hire a third-party transporter?",
           "a": "yes",
-          "detail": "If they meet the same rules, staff pass criminal background checks and no one under 21 does the work.",
+          "detail": "Email the cabinet first to name them. Run background checks on each person, use no one under 21, and give them a copy of your license and ID badges. They follow the same transport rules.",
           "citation": "915 KAR 1:080, Sec. 1(4)",
           "source_ids": [
             "ky-1-080"
@@ -682,7 +1192,8 @@
         }
       ],
       "source_ids": [
-        "ky-1-080"
+        "ky-1-080",
+        "ky-1-070"
       ]
     },
     {
@@ -691,54 +1202,215 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Kentucky's marijuana stamp tax law (KRS 138.870 to 138.889) does not apply to medicinal cannabis handled under the program.",
+      "plain": "Medicinal cannabis sold under the program is exempt from Kentucky sales and use tax and from the old marijuana stamp tax. Businesses still pay ordinary taxes such as income, withholding and sales tax on other goods.",
       "qa": [
         {
-          "q": "Does the drug stamp tax apply to licensed medical cannabis?",
+          "q": "Do patients pay state sales tax on medicinal cannabis?",
           "a": "no",
-          "detail": "KRS 218B.155 says KRS 138.870 to 138.889 do not apply to compliant medicinal cannabis.",
+          "detail": "State law exempts medicinal cannabis sold, used, stored or consumed under KRS Chapter 218B.",
+          "citation": "KRS 139.480(37)",
+          "source_ids": [
+            "ky-krs-139-480"
+          ]
+        },
+        {
+          "q": "Is there a special cannabis excise tax?",
+          "a": "no",
+          "detail": "KRS 138.870 to 138.889, the marijuana stamp tax, does not apply to medicinal cannabis handled under the program.",
           "citation": "KRS 218B.155",
           "source_ids": [
             "ky-krs-218b-index"
           ]
+        },
+        {
+          "q": "Can I pay my state business taxes online?",
+          "a": "yes",
+          "detail": "A Kentucky cannabis law firm reports that licensees can pay ordinary business taxes, such as sales and use tax and withholding, through MyTaxes at the Department of Revenue. It cites OMC Technical Advisory 2025-005.",
+          "citation": "OMC Technical Advisory 2025-005 (Apr. 29, 2025), as reported",
+          "source_ids": [
+            "ky-law-blog-tax"
+          ]
         }
       ],
       "source_ids": [
-        "ky-krs-218b-index"
+        "ky-krs-139-480",
+        "ky-krs-218b-index",
+        "ky-law-blog-tax"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Recalls",
+      "title": "Inspections, complaints, recalls and penalties",
       "applies_to": [
         "all"
       ],
-      "plain": "Cultivators and dispensaries keep recall procedures, including mandatory recalls and notice to the cabinet. Written procedures cover adverse event reporting and recall.",
+      "plain": "The cabinet can inspect without a warrant or advance notice. Quality problems and adverse-event complaints are emailed to the cabinet right away, then investigated.",
       "qa": [
+        {
+          "q": "Can the state inspect without notice?",
+          "a": "yes",
+          "detail": "During working hours and at other reasonable times, with no warrant. Inspectors may take records, photos and samples and question staff.",
+          "citation": "KRS 218B.100(1); 915 KAR 1:020, Sec. 5(3)",
+          "source_ids": [
+            "ky-krs-218b-100",
+            "ky-1-020"
+          ]
+        },
         {
           "q": "Do I need a written recall plan?",
           "a": "yes",
-          "detail": "Written procedures for adverse event reporting and recall are required of every licensee; dispensaries keep a recall plan.",
-          "citation": "915 KAR 1:020, Sec. 4(1)(f); 915 KAR 1:070, Sec. 16(5)",
+          "detail": "Growers, processors and dispensaries need one with recall coordinators, steps to find, isolate, retrieve and destroy product, a communications plan, cabinet notice and tracking entries. Labs need procedures for adverse events and recalls.",
+          "citation": "915 KAR 1:030, Sec. 15(5); 1:040, Sec. 14(5); 1:070, Sec. 16(5); 1:020, Sec. 4(1)(f)",
           "source_ids": [
-            "ky-1-020",
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-070",
+            "ky-1-020"
+          ]
+        },
+        {
+          "q": "Do I have to report a customer complaint about a bad reaction?",
+          "a": "yes",
+          "detail": "Email the cabinet and the supplier immediately, then investigate. If no recall is needed, send your written reasons within 24 hours.",
+          "citation": "915 KAR 1:030, Sec. 15(1); 1:040, Sec. 14(1); 1:070, Sec. 16(1)",
+          "source_ids": [
+            "ky-1-030",
+            "ky-1-040",
             "ky-1-070"
           ]
         },
         {
-          "q": "Can I sell a recalled or expired product?",
+          "q": "Can I throw out recalled product right away?",
           "a": "no",
-          "detail": "Dispensaries may not dispense expired or recalled products.",
-          "citation": "915 KAR 1:070, Sec. 3",
+          "detail": "In a mandatory recall, phone and email the cabinet immediately, lock the product away and wait to arrange disposal with the cabinet.",
+          "citation": "915 KAR 1:030, Sec. 15(3), 15(7); 1:040, Sec. 14(3), 14(7); 1:070, Sec. 16(3), 16(8)",
+          "source_ids": [
+            "ky-1-030",
+            "ky-1-040",
+            "ky-1-070"
+          ]
+        },
+        {
+          "q": "Can I sell expired or recalled product?",
+          "a": "no",
+          "detail": "Dispensaries pull expired products in routine stock reviews and stop selling a recalled product as soon as they get notice.",
+          "citation": "915 KAR 1:070, Sec. 3(4)-(5), 13(4), 16(7)",
           "source_ids": [
             "ky-1-070"
+          ]
+        },
+        {
+          "q": "Can I be fined?",
+          "a": "yes",
+          "detail": "Up to $10,000 per violation, plus up to $1,000 a day if it continues. The cabinet can also suspend a license for up to six months or revoke it. Its website lists fines against licensees from December 2025 on.",
+          "citation": "915 KAR 1:020, Sec. 12(1)(b); KRS 218B.100(2)",
+          "source_ids": [
+            "ky-1-020",
+            "ky-krs-218b-100",
+            "ky-omc-enforcement"
+          ]
+        },
+        {
+          "q": "Can I appeal a penalty?",
+          "a": "yes",
+          "detail": "Ask for an administrative hearing within 30 calendar days of the date the notice was mailed.",
+          "citation": "KRS 218B.100(3); 915 KAR 1:020, Sec. 12(4)",
+          "source_ids": [
+            "ky-krs-218b-100",
+            "ky-1-020"
           ]
         }
       ],
       "source_ids": [
         "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
         "ky-1-070",
-        "ky-1-030"
+        "ky-krs-218b-100"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Selling, moving or closing",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Ownership changes, license sales and moves all need the cabinet's written approval first.",
+      "qa": [
+        {
+          "q": "Can I change owners without approval?",
+          "a": "no",
+          "detail": "Email a written request before the change. List each new owner with the same details as a first application, and each owner who is leaving. If the request is incomplete you have 15 calendar days to fix it.",
+          "citation": "915 KAR 1:020, Sec. 8",
+          "source_ids": [
+            "ky-1-020"
+          ]
+        },
+        {
+          "q": "Can I sell my license?",
+          "a": "yes",
+          "detail": "With written approval. The request gives the price, the reasons, the buyer's details, a transition plan and a notarized affidavit. A buyer who holds a license in another category is denied, though growers may buy other grower tiers.",
+          "citation": "KRS 218B.080(6); 915 KAR 1:020, Sec. 10",
+          "source_ids": [
+            "ky-krs-218b-080",
+            "ky-1-020"
+          ]
+        },
+        {
+          "q": "Can I move to a new address?",
+          "a": "yes",
+          "detail": "Get approval first, then move within 90 calendar days (up to 90 more if extended). Email the cabinet at least 15 calendar days before you start there. A dispensary must stay in its region.",
+          "citation": "915 KAR 1:020, Sec. 9",
+          "source_ids": [
+            "ky-1-020"
+          ]
+        },
+        {
+          "q": "Do I need approval to close?",
+          "a": "yes",
+          "detail": "Email the cabinet at least 30 calendar days before the closing date with a written closure plan. Do not remove or destroy anything until the plan is approved, and turn in the license by the closing date.",
+          "citation": "915 KAR 1:020, Sec. 7",
+          "source_ids": [
+            "ky-1-020"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-krs-218b-080"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Cash and banking",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "The rules do not name banks. They do require written cash management and anti-fraud procedures, and the state takes license fees only by card or ACH.",
+      "qa": [
+        {
+          "q": "Do I need a written cash policy?",
+          "a": "yes",
+          "detail": "Every licensee has cash management and anti-fraud procedures in place before opening.",
+          "citation": "915 KAR 1:020, Sec. 4(1)(f)",
+          "source_ids": [
+            "ky-1-020"
+          ]
+        },
+        {
+          "q": "Can I pay my license fee in cash?",
+          "a": "no",
+          "detail": "Application, license and renewal fees are paid by credit card or ACH transfer.",
+          "citation": "915 KAR 1:010, Sec. 2, 4; 1:020, Sec. 2(1)",
+          "source_ids": [
+            "ky-1-010",
+            "ky-1-020"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-010"
       ]
     }
   ],
@@ -747,59 +1419,272 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f), 5(2)(b)(5), 5(2)(c)(2), 5(4)(c)-(d); 915 KAR 1:030, Sec. 7; 915 KAR 1:070, Sec. 11",
+      "citation": "915 KAR 1:020, Sec. 4(1)(f); 1:030, Sec. 2(1)(b), 7; 1:040, Sec. 2(1)(b), 7; 1:070, Sec. 8(1)(b), 11",
       "must_include": [
-        "Professionally monitored alarm with an audible panic alarm and a silent holdup alarm, and backup power that keeps the alarm running at least 24 hours after a power outage",
-        "Automatic failure notice to a designated security person within five minutes of a failure",
-        "Cameras record 24 hours a day, 7 days a week, with image quality that shows facial detail; they cover limited access areas, alarm and surveillance equipment rooms, storage rooms, rooms with exterior windows, walls, roof hatches or skylights, every entrance indoors and outdoors, and 20 feet out from the exterior perimeter",
-        "Video kept at least 60 days",
-        "Annual inspection and test of all devices by a qualified alarm vendor and a qualified surveillance vendor, plus inspections no more than 30 calendar days apart that cover the surveillance system",
-        "Give security inspection and service records to the cabinet within two business days of a request",
-        "Email kymedcanreporting@ky.gov immediately when an alarm or camera malfunction is expected to last more than 8 hours, and follow any alternative security measures the cabinet sets",
-        "Notify the cabinet within 24 hours of discovering diversion, theft or loss, or an alarm activation or other event that needs a law enforcement or security response",
-        "Keep an unaltered copy of incident video for 2 years or until the investigation closes, whichever is later",
-        "Keep a secure electronic backup system for electronic records",
-        "Train staff on these procedures within 30 days of starting and once every calendar year; keep training records 5 years"
+        "Professionally monitored alarm on all entrances and exits, rooms with exterior windows, walls, hatches or skylights, storage rooms and safes, and the perimeter",
+        "Panic alarm, silent holdup alarm, smoke and fire alarms, and motion detectors for exterior lights",
+        "Failure alert to a named security person within 5 minutes",
+        "Backup power for alarms and cameras for at least 24 hours",
+        "Cameras on 24 hours a day that show faces, covering limited access areas, the security equipment room, entrances and exits from inside and outside, storage rooms, and 20 feet beyond the perimeter",
+        "Correct date and time stamp, instant color stills, and easy export of video",
+        "Video kept at least 60 days in a locked, limited-access place on site, or off site with cabinet approval",
+        "Yearly test of all devices by a qualified alarm vendor and a qualified camera vendor, and monthly checks no more than 30 days apart, with records kept on site 5 years",
+        "Email the cabinet immediately if a malfunction is expected to last more than 8 hours",
+        "Security equipment room always locked, used for nothing else, with the access list posted at the door",
+        "Commercial-grade locks on outside doors, not controlled only by an electronic panel",
+        "Staff badges, attendance monitoring, loitering prevention and signs",
+        "Limited access area signs at least 12 by 12 inches with letters at least half an inch tall, and daily entry and exit records"
       ],
       "source_ids": [
         "ky-1-020",
         "ky-1-030",
+        "ky-1-040",
         "ky-1-070"
       ]
     },
     {
-      "policy": "record-retention",
+      "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f)",
+      "citation": "915 KAR 1:020, Sec. 4(1)(f); 1:060, Sec. 7, 8, 11",
       "must_include": [
-        "Recordkeeping procedures",
-        "Five-year retention for background checks, employee files, visitor logs, security records, pesticide logs and training",
-        "Secure backup of electronic records"
+        "Professionally monitored alarm on entrances, exits, storage rooms, safes and the perimeter, with smoke and fire alarms and motion detectors for exterior lights",
+        "Alarm backup power for at least 24 hours",
+        "Cameras on 24 hours a day that show faces, covering limited access areas, the security equipment room, entrances and exits, and 20 feet beyond the perimeter",
+        "Video kept at least 60 days in a locked, limited-access place on site, or off site with cabinet approval",
+        "Yearly vendor test of all devices and monthly checks no more than 30 calendar days apart, with records kept on site 5 years",
+        "Email the cabinet immediately if a malfunction is expected to last more than 8 hours",
+        "Security equipment room always locked, used for nothing else, with the access list posted at the door",
+        "Tracking of samples and results, staff badges, attendance monitoring, loitering prevention and signs, and storage"
       ],
       "source_ids": [
         "ky-1-020",
-        "ky-1-030"
+        "ky-1-060"
       ]
     },
     {
-      "policy": "employee-training",
+      "policy": "visitor-access",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "testing"
       ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(c), (f); Sec. 5(4)",
+      "citation": "915 KAR 1:030, Sec. 6; 1:040, Sec. 6; 1:060, Sec. 10; KRS 218B.095(6)",
       "must_include": [
-        "Employee qualifications",
-        "SOP training within 30 days of starting and every year",
-        "Annual worker safety guide training"
+        "Site closed to the general public. No one under 18 may enter",
+        "Visitors 18 or older only for contract work that does not involve handling cannabis, or on official government duty",
+        "Government ID checked for age and matched to the log",
+        "Log signed on entry and exit with date, full name, badge number, arrival and departure times, and purpose, kept 5 years",
+        "Numbered visitor badge with name and company, and an escort at all times",
+        "No touching plants or product in limited access areas",
+        "Sign at each entrance about video surveillance and the under-18 ban, with letters at least half an inch tall",
+        "No payment to anyone for letting a visitor in"
       ],
       "source_ids": [
-        "ky-1-020"
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-krs-218b-095"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "915 KAR 1:070, Sec. 4(4)-(6), 10; KRS 218B.095(2)(c)-(d), (6)",
+      "must_include": [
+        "No one under 18 may enter or stay in the store",
+        "People who are not cardholders enter only for contract work that does not involve handling cannabis, or on official government duty",
+        "Limited access areas only for authorized staff and escorted visitors",
+        "Visitor log with full name, badge number, arrival and departure times, and purpose, kept 5 years",
+        "Government ID check, visitor badge and escort, with no touching product",
+        "Entrance sign about video surveillance and age, with letters at least half an inch tall",
+        "No payment to anyone for letting a visitor into a limited access area"
+      ],
+      "source_ids": [
+        "ky-1-070",
+        "ky-krs-218b-095"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(1)(f), 5(2)(b); 1:030, Sec. 9(2), 12; 1:040, Sec. 4(5), 12; 1:060, Sec. 12, 15; 1:070, Sec. 12, 13",
+      "must_include": [
+        "Monthly physical inventory report, with no more than 30 calendar days between reports",
+        "Match physical stock to Metrc, including product waiting for destruction",
+        "List each adjustment and the reason for it",
+        "Record the date, a summary of findings, and the employee ID numbers and titles of who counted",
+        "Report any inventory discrepancy to the cabinet within 24 hours of finding it",
+        "Separate locked, limited-access storage for expired, damaged, mislabeled, contaminated, recalled or opened product. Labs do the same for samples until they are tested and destroyed",
+        "Dispensaries: routine review of saleable stock to pull expired product"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(3)-(5); 1:030, Sec. 4(1), 9(1); KRS 218B.140(1)(b)",
+      "must_include": [
+        "Use Metrc and keep it accurate in real time",
+        "Enter each seed, seedling, tissue culture, clone or plant received within 24 hours",
+        "Email the cabinet for a start-up inventory window, then enter everything within 14 calendar days of approval and email to confirm",
+        "Ask before bringing in later inventory, then enter it within 7 calendar days of approval and confirm by email",
+        "Plant tag at 8 inches tall that stays with the plant for life, and package tags after harvest with one product type to a package (state training)",
+        "Record all waste, transfers and recalls in the system"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-030",
+        "ky-krs-218b-140",
+        "ky-omc-training-cult"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "915 KAR 1:040, Sec. 4(3)-(4); 1:060, Sec. 1(6)(i), 12; 1:070, Sec. 2(4), 5(4), 12; 1:110, Sec. 6(7)",
+      "must_include": [
+        "Use Metrc and keep it accurate in real time",
+        "Record everything received, sold, transferred and disposed of",
+        "Dispensaries: record each sale by type, amount, buyer (patient, visiting patient or caregiver), date and time",
+        "Dispensaries: record display examples and destroy them when they break down",
+        "Labs: enter test results and certificates of analysis as the cabinet directs",
+        "Record all waste and recall details in the system",
+        "Producers also follow the grower rules on new plants and start-up inventory"
+      ],
+      "source_ids": [
+        "ky-1-040",
+        "ky-1-050",
+        "ky-1-060",
+        "ky-1-070",
+        "ky-1-110"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(1)(f); 1:030, Sec. 8(11), 13; 1:040, Sec. 9(12), 13; 1:060, Sec. 16; 1:070, Sec. 14",
+      "must_include": [
+        "Make cannabis unusable by controlled incineration, or by grinding it with other solid waste so the mix is mostly not cannabis",
+        "At least two employees oversee every disposal",
+        "Video from the start of destruction until the waste is in a locked container and off the site",
+        "Dumpster with commercial-grade locks or another approved locked container, emptied by a waste company. Only ash from controlled incineration may go in an unlocked dumpster",
+        "Growers may compost that ash in a secured area on site",
+        "Record all waste in Metrc",
+        "Separate record for each disposal: date and time, method, ID codes, reason and description, and the names, employee ID numbers and signatures of who oversaw it, plus batch details and weight",
+        "Growers and processors: separate, secure area for product waiting for disposal",
+        "Hazardous and liquid waste handled under federal, state and local law"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(1)(f); 1:030, Sec. 2(1)(o), 15; 1:040, Sec. 2(1)(n), 14; 1:070, Sec. 8(1)(k), 16",
+      "must_include": [
+        "One or more named recall coordinators",
+        "Steps to identify and isolate affected product",
+        "Steps to retrieve and destroy it, with disposal arranged with the cabinet",
+        "Communications plan for other businesses that hold it, and press releases or notices for cardholders if it was sold",
+        "Steps to notify the cabinet: email when a voluntary recall begins, and immediate phone and email for a mandatory recall",
+        "Steps to enter recall details in the tracking system",
+        "Dispensaries stop selling as soon as they get notice of a recall",
+        "Follow the plan unless the cabinet approves or directs otherwise in writing"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-070"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(1)(f), 5(2)(b)8",
+      "must_include": [
+        "Written procedures for adverse event reporting and recalls",
+        "Report anything that may create a health or safety risk within 24 hours",
+        "Keep reserve samples at least 45 calendar days and hand them to the cabinet within 3 business days of a request"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-110"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(1)(f); 1:030, Sec. 2(1)(m), 15(1); 1:040, Sec. 2(1)(l), 14(1); 1:060, Sec. 7; 1:070, Sec. 8(1)(i), 16(1)",
+      "must_include": [
+        "How staff take and investigate complaints and adverse event reports",
+        "Growers, processors and dispensaries: email the cabinet at kymedcanreporting@ky.gov and the supplier immediately about a defect, quality issue or adverse event complaint",
+        "Growers, processors and dispensaries: investigate immediately to decide if a recall is needed",
+        "Growers, processors and dispensaries: if no more action is needed, send the cabinet written reasons within 24 hours",
+        "Start a voluntary or mandatory recall when the findings call for one"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070"
       ]
     },
     {
@@ -809,69 +1694,220 @@
         "cultivation",
         "manufacturing"
       ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f); 915 KAR 1:110, Sec. 5(11)",
+      "citation": "915 KAR 1:020, Sec. 4(1)(f); 1:030, Sec. 2(1)(k), 14; 1:040, Sec. 2(1)(j), 8(4); 1:110, Sec. 1, 2, 5",
       "must_include": [
-        "Quality assurance procedures",
-        "Written remediation procedures before any remediation",
-        "Document all remediation, resampling, retesting and disposal"
+        "Quality control steps that check THC limits, labels and contamination for each batch",
+        "Batch limits: 20 pounds for a harvest batch (50 pounds if sold for concentrate). Production batches of 5 liters of liquid concentrate or 9 pounds of other product, with no more than 1,000 grams of delta-9 THC in a final product batch",
+        "Written contract with a licensed lab, and samples taken under the lab's written procedures and chain of custody",
+        "Hold every batch until it passes. No changes to product after sampling",
+        "Written remediation procedures before any remediation, ready for the cabinet within 3 business days of a request",
+        "Remediate only where allowed (THC and solvents in production batches, microbes, and water activity in harvest batches), at most twice, then retest and tell the lab what was done",
+        "Destroy batches that fail for pesticides, heavy metals, mycotoxins, yeast and mold or vitamin E acetate, and flower over 35% THC",
+        "Never blend a failed batch into another",
+        "Record all remediation, sterilizing, resampling, retesting and disposal",
+        "Post or link certificates of analysis on any business website"
       ],
       "source_ids": [
         "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
         "ky-1-110"
       ]
     },
     {
-      "policy": "recall",
+      "policy": "quality-testing",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f); 915 KAR 1:070, Sec. 16(5)",
+      "citation": "915 KAR 1:060, Sec. 1(1), 1(6), 2, 4, 5; 1:110, Sec. 6",
       "must_include": [
-        "Adverse event reporting",
-        "Recall procedures including cabinet notice"
+        "Written quality assurance program: organization chart, sampling, chain of custody, analysis steps, data checks and a corrective action plan",
+        "Written sampling guide: random sampling of the whole batch, clean equipment, equal primary and reserve portions, unique sample IDs tied to the batch",
+        "Sampling procedures given to the cabinet and each client before any sampling",
+        "Accreditation in good standing for every required test and method before taking samples",
+        "Signed contract with each client, with copies to the cabinet within 2 business days of a request",
+        "Chain-of-custody records kept at least 2 years",
+        "Certificate of analysis with a pass or fail for the whole batch, entered in the tracking system",
+        "Reserve samples kept at least 45 calendar days after analysis",
+        "Written report within 7 calendar days when the cabinet orders a test",
+        "A qualified director who oversees testing"
       ],
       "source_ids": [
-        "ky-1-020",
-        "ky-1-070"
+        "ky-1-060",
+        "ky-1-110"
       ]
     },
     {
-      "policy": "waste",
+      "policy": "packaging-labeling",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing"
       ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f); 915 KAR 1:030, Sec. 13",
+      "citation": "915 KAR 1:030, Sec. 2(1)(c); 1:040, Sec. 2(1)(c), 8(3); 1:100, Sec. 1 to 4",
       "must_include": [
-        "Waste disposal and sanitation procedures",
-        "Render unusable by incineration or grinding with mostly non-cannabis waste",
-        "Record in tracking system",
-        "Two employees and video during disposal",
-        "Locked dumpster or approved container"
+        "Child-resistant (at least two steps to open), tamper-evident, light-resistant, opaque, low in oxygen exposure, and resealable if it applies",
+        "Navy blue state symbol shown clearly, and stamped on hard edibles. Multi-serving edibles scored into single servings",
+        "Warnings: usual time to take effect; \"For medicinal use by cardholders only. KEEP OUT OF REACH OF CHILDREN.\" in bold; and \"NOT INTENDED FOR CONSUMPTION BY SMOKING.\" on raw plant material",
+        "National Poison Control Center phone number and possible allergens",
+        "Label letters at least 1/16 inch, legible, and weather and tamper resistant",
+        "Strain, net weight, all ingredients, THC and CBD from the lab certificate, and total and main terpenes",
+        "Names and license numbers of the grower, processor, packager and lab, with the test date and batch ID",
+        "Harvest or processing date, packaging date, expiration date, and extraction method if any",
+        "Edibles, oils and tinctures: nutrition panel, number of servings and no more than 10 mg THC per serving, with \"MULTIPLE SERVINGS\" in bold when it applies",
+        "No look-alike food packaging, cartoons, images that appeal to minors, government seals or cabinet logo",
+        "Transfers to other licensees: fully enclosed, with tracking tags on the outer package and a manifest"
+      ],
+      "source_ids": [
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-100"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "915 KAR 1:070, Sec. 1(3)(i), 1(6); 1:100, Sec. 1(2), 3(4)",
+      "must_include": [
+        "Sell only sealed packages that meet the state label rules",
+        "Never package or repackage medicinal cannabis",
+        "Put a sticker on every package with the dispensary's name, license number and phone number",
+        "Open a package only to make a display example, which is recorded in tracking and destroyed when it breaks down"
+      ],
+      "source_ids": [
+        "ky-1-070",
+        "ky-1-100"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "915 KAR 1:090, Sec. 1 to 4; KRS 218B.095(2)(f)",
+      "must_include": [
+        "No ads for cannabis sales in print, on air, online or by paid in-person solicitation, apart from the listed exceptions",
+        "Allowed: an appropriate sign on the property, business directories, trade or medical publications, sponsorship of health, charity or advocacy events, and an informational website and social media",
+        "Give the cabinet links to every site and account, and report any opened or closed within 2 business days",
+        "Show \"Medicinal cannabis is for use by cardholders only\" and \"Keep out of reach of children\"",
+        "Use steps to keep visitors to 18 or older",
+        "Nothing false or misleading, nothing aimed at people under 18, nothing that promotes taking product across state lines, and no pictures of use without an educational purpose",
+        "Remove anything the cabinet finds in violation by the date in its notice",
+        "No outside signs, logos or products that show cannabis is grown, made or stored there",
+        "Lab certificates posted or linked on the website so a cardholder can find the batch"
+      ],
+      "source_ids": [
+        "ky-1-090",
+        "ky-1-110",
+        "ky-krs-218b-095"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "915 KAR 1:090, Sec. 1 to 4; KRS 218B.095(2)(f)",
+      "must_include": [
+        "No ads for cannabis sales in print, on air, online or by paid in-person solicitation, apart from the listed exceptions",
+        "Allowed: an appropriate sign on the property, business directories, trade or medical publications, sponsorship of health, charity or advocacy events, and an informational website and social media",
+        "Give the cabinet links to every site and account, and report any opened or closed within 2 business days",
+        "Show \"Medicinal cannabis is for use by cardholders only\" and \"Keep out of reach of children\"",
+        "Use steps to keep visitors to 18 or older",
+        "Nothing false or misleading, nothing aimed at people under 18, nothing that promotes taking product across state lines, and no pictures of use without an educational purpose",
+        "Remove anything the cabinet finds in violation by the date in its notice",
+        "Prices and discounts only where the rules allow them, and never pushing use past the practitioner's advice or legal limits"
+      ],
+      "source_ids": [
+        "ky-1-090",
+        "ky-krs-218b-095"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "915 KAR 1:090, Sec. 1 to 4; KRS 218B.095(2)(f)",
+      "must_include": [
+        "Promote only testing and the other services the law lets a lab offer, and only to cannabis businesses",
+        "Give the cabinet links to every site and account, and report any opened or closed within 2 business days",
+        "Show \"Medicinal cannabis is for use by cardholders only\" and \"Keep out of reach of children\"",
+        "Use steps to keep visitors to 18 or older",
+        "Nothing false or misleading, nothing aimed at people under 18, nothing that promotes taking product across state lines, and no pictures of use without an educational purpose",
+        "Remove anything the cabinet finds in violation by the date in its notice"
+      ],
+      "source_ids": [
+        "ky-1-090",
+        "ky-krs-218b-095"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(1)(c), 4(1)(f), 5(4); 1:030, Sec. 5; 1:040, Sec. 5; 1:060, Sec. 9; 1:070, Sec. 9",
+      "must_include": [
+        "Everyone is 21 or older, with a background check done before they start and no disqualifying felony",
+        "Training on your written procedures within 30 days of starting and once every calendar year",
+        "Training the cabinet requires for people who meet cardholders or handle cannabis",
+        "Yearly training on the state's worker safety and health guide, with a printed copy on site",
+        "Training records kept 5 years",
+        "A file for each employee: legal name, job description, background check, training, employment dates, days and hours worked, and discipline, kept 5 years after the last day",
+        "Badge worn at all times with name, photo, employee ID number, license number, and business and state program contacts"
       ],
       "source_ids": [
         "ky-1-020",
-        "ky-1-030"
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070"
       ]
     },
     {
       "policy": "transport",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f); 915 KAR 1:080, Sec. 1",
+      "citation": "915 KAR 1:020, Sec. 4(1)(f); 1:080, Sec. 1; KRS 218B.095(4)",
       "must_include": [
-        "Transportation procedures",
-        "GPS, unmarked vehicle, locked storage, alarm and two cameras",
-        "Manifest",
-        "Direct route",
-        "Theft or diversion reported within 8 hours"
+        "GPS on every trip, a direct route and no unnecessary stops",
+        "Unmarked, registered and insured vehicle with a locked compartment or container, an alarm and at least two cameras (driver and cannabis)",
+        "Driver carries the business license, a phone or other secure way to reach 911, a badge and a valid driver's license, and wears nothing that points to cannabis",
+        "Manifest for each receiver: both businesses, batch IDs and amounts, test status, planned times, vehicle, people on board, and signatures",
+        "Accidents, diversions and losses emailed to the cabinet immediately",
+        "Suspected theft or diversion reported within 8 hours of discovery",
+        "Manifest mismatches investigated in writing, with findings to the cabinet within 7 calendar days of a request",
+        "What to do to secure cannabis after a crash or breakdown",
+        "Samples protected from heat, time and tampering on the way to the lab",
+        "Third-party transporters: named to the cabinet by email first, with background checks, no one under 21, and badges from you"
       ],
       "source_ids": [
         "ky-1-020",
-        "ky-1-080"
+        "ky-1-080",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070",
+        "ky-krs-218b-095"
       ]
     },
     {
@@ -881,152 +1917,360 @@
         "retail",
         "delivery"
       ],
-      "citation": "915 KAR 1:080, Sec. 2",
+      "citation": "915 KAR 1:080, Sec. 2; KRS 218B.110(3)",
       "must_include": [
-        "Delivery hours 7 a.m. to 9 p.m.",
-        "Manifest and signed receipt",
-        "Registry card check at the door",
-        "Deliver only to the address in the state system"
+        "All in-store sales steps done before the driver leaves",
+        "Delivery on the agreed date, between 7 a.m. and 9 p.m.",
+        "Delivery only to the person's Kentucky address in the state system",
+        "Delivery manifest with driver and staff, each address, and planned and actual times",
+        "Receipt with store name, address and license number, recipient name and address, date, form and quantity, extras and amount paid",
+        "Registry card check at the door, a signature from the person who ordered, and a copy for them",
+        "Unmarked vehicle with a locked compartment, an alarm, two cameras, registration and insurance",
+        "Accident, breakdown or tow emailed to the cabinet immediately"
       ],
       "source_ids": [
-        "ky-1-080"
-      ]
-    },
-    {
-      "policy": "inventory",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f); 915 KAR 1:030, Sec. 9; 915 KAR 1:070, Sec. 12",
-      "must_include": [
-        "Inventory management procedures and inventory controls for reviews at the facility",
-        "Monthly physical inventory, no more than 30 calendar days apart",
-        "Reconcile physical stock to the tracking system, including product awaiting destruction",
-        "Show each adjustment and its reason",
-        "Record date, summary of findings, and employee IDs and titles of who counted",
-        "Keep tracking-system inventory accurate in real time"
-      ],
-      "source_ids": [
-        "ky-1-020",
-        "ky-1-030",
-        "ky-1-070"
-      ]
-    },
-    {
-      "policy": "bank-aml",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f)",
-      "must_include": [
-        "Cash management and anti-fraud procedures"
-      ],
-      "source_ids": [
-        "ky-1-020"
-      ]
-    },
-    {
-      "policy": "odor-control",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f)",
-      "must_include": [
-        "Odor control procedures"
-      ],
-      "source_ids": [
-        "ky-1-020"
-      ]
-    },
-    {
-      "policy": "diversion-prevention",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "915 KAR 1:020, Sec. 4(1)(f)",
-      "must_include": [
-        "Procedures to prevent diversion",
-        "Incident reporting procedures"
-      ],
-      "source_ids": [
-        "ky-1-020"
+        "ky-1-080",
+        "ky-krs-218b-110"
       ]
     },
     {
       "policy": "sales-id",
       "required": "required",
       "applies_to": [
-        "retail"
+        "retail",
+        "delivery"
       ],
-      "citation": "915 KAR 1:070, Sec. 2, 8",
+      "citation": "915 KAR 1:070, Sec. 2, 3, 6, 8; KRS 218B.110(2); KRS 218B.025(6)",
       "must_include": [
-        "Registry card verified in the state system plus a second photo ID",
-        "Purchase limit check",
-        "SOPs in place before the first day of sales"
+        "Check the registry card in the state system and one other government photo ID. The buyer is at least 18",
+        "Visiting patients: valid out-of-state card, photo ID and records that state a qualifying diagnosis",
+        "Check what the person may still buy: a 30-day supply in any 25-day period, or a 10-day supply in any 8-day period for visiting patients",
+        "Follow any form, dose or amount limits on the practitioner's certification",
+        "No sales to minors, and no vaporized products to anyone under 21 or to a caregiver for a patient under 21",
+        "Record type, amount, buyer, date and time in the state system",
+        "Receipt to the buyer and a copy kept at least 2 years",
+        "State advisory pamphlet at the first purchase, after 12 months and when it changes, with the signed page kept at least 36 months",
+        "Educational material with every sale",
+        "No use on the premises",
+        "How staff stop a sale, and a report to the cabinet within 24 hours when a cardholder is refused or barred",
+        "Approved written plan before any drive-thru or curbside service"
       ],
       "source_ids": [
-        "ky-1-070"
+        "ky-1-070",
+        "ky-1-020",
+        "ky-krs-218b-110",
+        "ky-krs-218b-025",
+        "ky-krs-218b-140"
       ]
     },
     {
       "policy": "pesticide-ipm",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
         "cultivation"
       ],
-      "citation": "915 KAR 1:030, Sec. 8",
+      "citation": "915 KAR 1:030, Sec. 2(1)(h)-(j), 8, 11(1)(e)",
       "must_include": [
-        "KDA-certified applicators",
-        "Follow the label",
-        "Application log kept five years"
+        "Written procedures for applying pesticides, fertilizer and herbicides and for storing chemicals",
+        "Applicators certified by the Kentucky Department of Agriculture",
+        "Only products on the cabinet's approved list, used as the label says",
+        "Log of date, applicator, product, section and square feet treated, amount, and a copy of the label, kept at least 5 years",
+        "Wait out the longest planting restriction on the label before reusing growing medium",
+        "Integrated pest management",
+        "Visual checks of growing plants and harvest for insects, mold, mildew, rot and foreign material"
       ],
       "source_ids": [
         "ky-1-030"
       ]
     },
     {
-      "policy": "track-trace",
-      "required": "required",
+      "policy": "emergency",
+      "required": "expected",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "citation": "915 KAR 1:070, Sec. 2(4), 5(4), 12; 915 KAR 1:040, Sec. 4(3); 915 KAR 1:020, Sec. 5(2)",
+      "citation": "915 KAR 1:030, Sec. 2(1)(b), (d), 7(1); 1:040, Sec. 2(1)(b), (d), (h), (i); 1:060, Sec. 7; 1:070, Sec. 8(1)(b), (f)",
       "must_include": [
-        "Use Metrc, the state's required electronic monitoring and seed-to-sale system",
-        "Track all seeds, seedlings, clones, plants, material, products and waste",
-        "Inventory in the system accurate in real time",
-        "Dispensing records: type, amount, patient or caregiver, date and time",
-        "Record display product examples, waste and recalls in the system",
-        "Report notifiable events, such as inventory discrepancies, within 24 hours of discovery"
+        "Workplace safety procedures and safety checks",
+        "Steps to secure cannabis after a vehicle crash or breakdown",
+        "Panic and smoke alarm response, and doors that stay locked in a power outage",
+        "Backup power for at least 24 hours",
+        "Processors: extraction safety, and safe handling of solvents, gases and chemicals",
+        "Report any event that needs police or security within 24 hours"
       ],
       "source_ids": [
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
         "ky-1-070",
-        "ky-omc-training-2025"
+        "ky-1-020"
       ]
     },
     {
-      "policy": "advertising",
+      "policy": "record-retention",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "citation": "915 KAR 1:090, Sec. 1-4",
+      "citation": "915 KAR 1:020, Sec. 4(1)(f), 5(3), 5(4)(d); 1:030, Sec. 2(1)(l), 7(3); 1:040, Sec. 2(1)(k), 7(3), 9(9); 1:060, Sec. 2, 7, 11(3); KRS 218B.095(3)",
       "must_include": [
-        "Advertising is not allowed of sales in print, broadcast, online or paid solicitation, except listed exceptions",
-        "Allowed: own business signs, directory listings, trade or medical publications, health, charity or advocacy sponsorships, informational website and social media",
-        "Cultivators, processors and producers: no outside signs or logos showing cannabis is there",
-        "Give the cabinet a list of all websites and accounts; report changes within 2 business days",
-        "No content aimed at people under 18 (minors, cartoons, toys) and no non-educational consumption images",
-        "Show \"Medicinal cannabis is for use by cardholders only\" and \"Keep out of reach of children\"",
-        "Age gate so website visitors are 18 or older",
-        "Remove material the cabinet finds in violation"
+        "5 years: background checks, training, visitor logs, and security inspection and service records",
+        "5 years after the last day worked: employee files",
+        "5 years: grower pesticide logs, and processor logs of extraction methods, equipment, solvents and gases",
+        "At least 2 years: lab chain-of-custody records",
+        "60 days: video, or 2 years or until the case closes, whichever is later, after notice of an investigation",
+        "Secure electronic backup of all electronic records",
+        "Lost, leaked or altered records reported within 24 hours",
+        "Records open to the cabinet on request and in inspections"
       ],
       "source_ids": [
-        "ky-1-090"
+        "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-krs-218b-095"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "915 KAR 1:070, Sec. 2(5), 8(1)(c), 11(3), 11(9); KRS 218B.140(2)(b)3",
+      "must_include": [
+        "At least 2 years: transaction receipts",
+        "2 years: records of malware checks on point-of-sale systems",
+        "At least 36 months: signed advisory pamphlet pages",
+        "5 years: background checks, visitor logs, security records and training records",
+        "5 years after the last day worked: employee files"
+      ],
+      "source_ids": [
+        "ky-1-070",
+        "ky-1-020",
+        "ky-krs-218b-140"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(1)(f), 5(2)(b)-(c); 1:030, Sec. 2(1)(n); 1:040, Sec. 2(1)(m); 1:060, Sec. 7; 1:070, Sec. 8(1)(j)",
+      "must_include": [
+        "Procedures to prevent unlawful diversion",
+        "Report diversion, theft, loss or unauthorized destruction within 24 hours of discovery, and within 8 hours if it is suspected in transport",
+        "Use the cabinet's form with the date, time, people involved and a detailed description, sent to kymedcanreporting@ky.gov or through the licensing portal",
+        "Report criminal proceedings against owners, officers, staff or backers that come from acts on site or with business property",
+        "Report lost, leaked or altered records about cannabis, cardholders or staff"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-080",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(1)(f), 4(1)(l)",
+      "must_include": [
+        "Written odor control procedures in place before opening",
+        "Odor mitigation measures at the site",
+        "Ventilation kept in good order"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "915 KAR 1:070, Sec. 8(1)(m), 11(9); KRS 218B.135",
+      "must_include": [
+        "Written procedures that keep cardholder information confidential, including visiting patients' medical papers",
+        "Routine checks of point-of-sale systems for malicious software, written down and kept 2 years",
+        "Lost, leaked or altered cardholder records reported to the cabinet within 24 hours",
+        "Staff warned that knowingly breaching confidential information is a misdemeanor with up to 180 days in jail"
+      ],
+      "source_ids": [
+        "ky-1-070",
+        "ky-1-020",
+        "ky-krs-218b-135"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "915 KAR 1:020, Sec. 4(1)(f); 1:030, Sec. 2(1)(b); 1:040, Sec. 2(1)(b); 1:060, Sec. 7; 1:070, Sec. 8(1)(b)",
+      "must_include": [
+        "Cash management procedures",
+        "Anti-fraud procedures",
+        "Financial and sales records open to the cabinet",
+        "License and renewal fees paid by credit card or ACH"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "915 KAR 1:030, Sec. 2(1)(e)-(g), 10, 11",
+      "must_include": [
+        "Written process for cleaning and running equipment that touches cannabis, ready for the cabinet on request",
+        "Log of equipment maintenance, cleaning and calibration, including scales. Scales used in sales carry a yearly certification decal",
+        "Surfaces and equipment cleaned with an EPA-registered sanitizer used as the label says",
+        "Hand washing, clean clothing, gloves and hair restraints, and no loose jewelry",
+        "Eating, drinking, gum, vaping and tobacco kept away from cannabis",
+        "Hand-washing stations, clean restrooms and safe water",
+        "Food-grade surfaces for packing"
+      ],
+      "source_ids": [
+        "ky-1-030",
+        "ky-omc-scales"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "915 KAR 1:040, Sec. 2(1)(e)-(i), 9, 10, 11; 902 KAR 45:160 (as listed in the OMC GMP guide)",
+      "must_include": [
+        "Written process for cleaning and running equipment that touches cannabis, with a log of maintenance, cleaning and calibration",
+        "Only listed extraction methods: closed-loop hydrocarbon or CO2, ethanol, food-grade glycerin or propylene glycol, or mechanical. Hydrocarbons, CO2 and ethanol at least 99% pure",
+        "Written extraction procedures with safety steps, and a qualified trainer or supervisor for hydrocarbon or CO2 work",
+        "5-year log of extraction methods, equipment, solvents and gases",
+        "Good manufacturing practice and a Department for Public Health permit for makers of products people consume",
+        "Hazard analysis for each product type and at least one Preventive Control Qualified Individual",
+        "Visual check of material for insects, mold, rot and foreign matter before processing",
+        "Nontoxic, food-safe ingredients that are never prepared or stored in a private home",
+        "EPA-registered sanitizer, hand washing, hair restraints and hygiene training"
+      ],
+      "source_ids": [
+        "ky-1-040",
+        "ky-omc-gmp"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "915 KAR 1:060, Sec. 7, 13, 14",
+      "must_include": [
+        "Written process for cleaning and running equipment that touches samples, with a log of maintenance, cleaning and calibration",
+        "Contamination controls, and safe handling and storage of testing chemicals",
+        "Surfaces cleaned with an EPA-registered sanitizer used as the label says",
+        "Hand washing, gloves, clean clothing and hair restraints",
+        "Food, drinks, gum, vaping and tobacco kept away from samples"
+      ],
+      "source_ids": [
+        "ky-1-060"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "915 KAR 1:070, Sec. 8(1)(h), 8(1)(l), 13, 15",
+      "must_include": [
+        "Written maintenance, cleaning and contamination procedures",
+        "Hand washing before work and whenever hands are soiled",
+        "Food, drinks, gum, vaping and tobacco kept away from product",
+        "Clean storage free of insects, rodents and birds, set up so products do not break down or spoil",
+        "Trash removal, pest protection and labeled chemicals",
+        "Hand-washing stations and clean restrooms for staff and visitors"
+      ],
+      "source_ids": [
+        "ky-1-070"
+      ]
+    },
+    {
+      "policy": "water-environment",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "915 KAR 1:030, Sec. 8(9), 8(12), 11(3)(c); 1:040, Sec. 9(14), 11(3)(c)",
+      "must_include": [
+        "Procedures to monitor, record and control temperature, humidity, ventilation, lighting and water supply",
+        "Water from a public system or a safe private source with enough supply",
+        "Growers: log of the type and amount of fertilizers and growth additives",
+        "Liquid and hazardous waste handled under federal, state and local law"
+      ],
+      "source_ids": [
+        "ky-1-030",
+        "ky-1-040"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "915 KAR 1:020, Sec. 5(2)(a), 6, 7, 8, 9, 10; KRS 218B.080(6)",
+      "must_include": [
+        "Written request by email and written approval before any ownership change, with full details for each new owner and a list of owners who are leaving",
+        "15 calendar days to complete an incomplete ownership request",
+        "Written approval before a license sale, with price, reasons, transition plan and a notarized affidavit from the buyer",
+        "Written approval before a move. Then move within 90 calendar days and email the cabinet at least 15 calendar days before starting at the new site",
+        "Closure notice and plan at least 30 calendar days before closing, with nothing removed or destroyed until it is approved",
+        "Written notice of changes to facts in the application, the building or its square footage",
+        "Notice within 2 calendar days of a delayed opening, and a corrective action plan within 7 calendar days after that"
+      ],
+      "source_ids": [
+        "ky-1-020",
+        "ky-krs-218b-080"
       ]
     },
     {
@@ -1035,52 +2279,578 @@
       "applies_to": [
         "retail"
       ],
-      "citation": "915 KAR 1:070, Sec. 1(3)(e), 5(5)-(6), 10(5)",
+      "citation": "915 KAR 1:070, Sec. 1(3)(e), 5(5)-(7), 10(5); KRS 218B.110(1)(e), (2)(j)",
       "must_include": [
-        "Inducements limited to coupons, loyalty programs, discounts, educational materials and branded merchandise",
-        "Inducements may not push use beyond the practitioner's recommendation or legal limits",
-        "Nothing of monetary value for returned product; defective items exchanged only for equal or lesser value",
-        "No co-location or financial arrangement with a medical cannabis practitioner",
-        "No consideration accepted for letting visitors into limited access areas"
+        "Inducements to patients limited to coupons, loyalty programs, discounts, educational materials and branded merchandise",
+        "Inducements never push use past the practitioner's advice or legal limits",
+        "Nothing of value for returned product. A clearly defective item may be swapped for one of equal or lower value",
+        "No shared space, office rental or money arrangement with a medicinal cannabis practitioner",
+        "No payment for letting anyone into a limited access area"
       ],
       "source_ids": [
-        "ky-1-070"
+        "ky-1-070",
+        "ky-krs-218b-110"
       ]
     },
     {
-      "policy": "packaging-labeling",
+      "policy": "vendor-gifts",
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing",
-        "retail"
+        "manufacturing"
       ],
-      "citation": "915 KAR 1:100, Sections 1 to 3, 6",
+      "citation": "KRS 218B.095(2)(e); KRS 218B.105(2)(a), (c); KRS 218B.120(2); 915 KAR 1:030, Sec. 6(7), 14(2); 1:040, Sec. 6(7), 8(2)",
       "must_include": [
-        "Child-resistant (at least two steps to open), tamper-evident, light-resistant and opaque, resealable if applicable",
-        "Navy blue standardized medicinal cannabis symbol (Appendix A) shown clearly",
-        "Warnings: time to take effect; 'For medicinal use by cardholders only. KEEP OUT OF REACH OF CHILDREN.'; raw plant 'NOT INTENDED FOR CONSUMPTION BY SMOKING'",
-        "Label: strain, net weight, ingredients, THC and CBD from the COA, terpenes, cultivator and processor names and license numbers, batch ID",
-        "Dates: harvest or processing, packaging, expiration; testing lab name, license number and test date; allergens; Poison Control number",
-        "Edibles, oils, tinctures: nutrition facts panel, servings, no more than 10 mg THC per serving; 'MULTIPLE SERVINGS' in bold",
-        "No look-alike food or brand packaging, no cartoons or images that attract minors, no state seals or logos",
-        "Label letters at least 1/16 inch; dispensary adds a sticker with its name, license number and phone"
+        "Raw plant material sold at fair market value only",
+        "No supplying a dispensary with more raw plant material than it reasonably needs",
+        "No payment for letting anyone into a limited access area",
+        "No ownership, job or board seat for a medicinal cannabis practitioner"
       ],
       "source_ids": [
-        "ky-1-100"
+        "ky-1-030",
+        "ky-1-040",
+        "ky-krs-218b-105",
+        "ky-krs-218b-120",
+        "ky-krs-218b-095"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "915 KAR 1:060, Sec. 1(4), 6, 10(7)",
+      "must_include": [
+        "No management, ownership or other money interest in the lab for anyone tied to a grower, processor, producer or dispensary, or for a medicinal cannabis practitioner",
+        "No client staff, owners or agents affiliated with the lab that tests for them",
+        "Results reported accurately and honestly, and signed only by authorized staff",
+        "No payment for letting anyone into a limited access area"
+      ],
+      "source_ids": [
+        "ky-1-060"
       ]
     }
   ],
+  "operating_rules": {
+    "retention": {
+      "value": "5 years for background checks, training, visitor logs, security service records, pesticide logs and extraction logs, and 5 years after the last day worked for employee files. Shorter times: 2 years for dispensary receipts, point-of-sale malware checks and lab chain-of-custody records; 36 months for signed patient pamphlet pages",
+      "short": "5 years",
+      "citation": "915 KAR 1:020, Sec. 5(4)(d); 1:030, Sec. 1(2)(b), 5(2), 6(5), 7(2)(c), 8(8); 1:040, Sec. 9(9); 1:060, Sec. 2(4)(g); 1:070, Sec. 2(5), 11(9); KRS 218B.140(2)(b)3",
+      "source_ids": [
+        "ky-1-020",
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070",
+        "ky-krs-218b-140"
+      ]
+    },
+    "camera_days": {
+      "value": "60 days for every license type, longer if an investigation or lawsuit needs it",
+      "short": "60 days",
+      "citation": "915 KAR 1:030, Sec. 7(1)(b)6; 1:040, Sec. 7(1)(b)6; 1:060, Sec. 11(1)(b); 1:070, Sec. 11(1)(b)6",
+      "source_ids": [
+        "ky-1-030",
+        "ky-1-040",
+        "ky-1-060",
+        "ky-1-070"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "Have written procedures before opening for security, recordkeeping, staff qualifications, supervision and training, quality assurance, adverse events and recalls, waste and sanitation, transport, inventory, cash and anti-fraud, odor control, diversion prevention, and incident reports to the cabinet. Show them to the cabinet on request.",
+        "citation": "915 KAR 1:020, Sec. 4(1)(f)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "Report within 24 hours of discovery: inventory discrepancies; diversion, theft or loss; unauthorized destruction; related criminal proceedings; alarms or events that need police or security; lost or leaked records; transport accidents; and health or safety risks. Use the cabinet's form and send it to kymedcanreporting@ky.gov or the licensing portal.",
+        "citation": "915 KAR 1:020, Sec. 5(2)(b)-(c)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "complaints"
+        ],
+        "text": "Dispensaries: report within 24 hours when you refuse to sell to a cardholder or want to bar one from the store.",
+        "citation": "915 KAR 1:020, Sec. 5(2)(b)9-10, 5(2)(c)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery",
+          "diversion-prevention"
+        ],
+        "text": "Transport between businesses: report suspected theft or diversion within 8 hours of discovery. Email the cabinet immediately about any accident, diversion or loss on the road.",
+        "citation": "915 KAR 1:080, Sec. 1(1)(e), 1(2)(b)",
+        "source_ids": [
+          "ky-1-080"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Patient delivery: email the cabinet immediately if the vehicle is in an accident, cannot move or needs a tow.",
+        "citation": "915 KAR 1:080, Sec. 2(3)(e)",
+        "source_ids": [
+          "ky-1-080"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Give the cabinet written findings on a manifest mismatch within 7 calendar days of its request.",
+        "citation": "915 KAR 1:080, Sec. 1(2)(a)",
+        "source_ids": [
+          "ky-1-080"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Deliver only between 7 a.m. and 9 p.m., on the agreed date, to the Kentucky address in the state system.",
+        "citation": "915 KAR 1:080, Sec. 2(2)",
+        "source_ids": [
+          "ky-1-080"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Keep all video at least 60 days.",
+        "citation": "915 KAR 1:030, Sec. 7(1)(b)6; 1:040, Sec. 7(1)(b)6; 1:060, Sec. 11(1)(b); 1:070, Sec. 11(1)(b)6",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Email the cabinet immediately if an alarm or camera malfunction is expected to last more than 8 hours.",
+        "citation": "915 KAR 1:030, Sec. 7(2)(d); 1:040, Sec. 7(2)(d); 1:060, Sec. 11(2)(d); 1:070, Sec. 11(2)(d)",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Growers, processors and dispensaries: the system alerts a named security person within 5 minutes of a failure.",
+        "citation": "915 KAR 1:030, Sec. 7(1)(a)4; 1:040, Sec. 7(1)(a)4; 1:070, Sec. 11(1)(a)4",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Check systems monthly, no more than 30 days apart. Have qualified alarm and camera vendors test every device once a year. Give service records to the cabinet within 2 business days of a request.",
+        "citation": "915 KAR 1:030, Sec. 7(2); 1:040, Sec. 7(2); 1:060, Sec. 11(2); 1:070, Sec. 11(2)",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "record-retention"
+        ],
+        "text": "Give the cabinet or police up to 4 still images from video within 3 business days of a request. After notice of an investigation, keep an unaltered copy for 2 years or until it closes, whichever is later.",
+        "citation": "915 KAR 1:030, Sec. 7(3); 1:040, Sec. 7(3); 1:060, Sec. 11(3); 1:070, Sec. 11(3)",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency"
+        ],
+        "text": "Alarm backup power lasts at least 24 hours after an outage. Growers, processors and dispensaries need the same for cameras.",
+        "citation": "915 KAR 1:030, Sec. 7(1); 1:040, Sec. 7(1); 1:060, Sec. 11(1)(a)3; 1:070, Sec. 11(1)",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Count and reconcile all stock every month, with no more than 30 calendar days between reports. Keep Metrc accurate in real time.",
+        "citation": "915 KAR 1:030, Sec. 9; 1:040, Sec. 4(4)-(5); 1:060, Sec. 12; 1:070, Sec. 12",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Growers: record each seed, seedling, tissue culture, clone or plant received within 24 hours.",
+        "citation": "915 KAR 1:030, Sec. 4(1)",
+        "source_ids": [
+          "ky-1-030"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Growers and producers: enter start-up inventory within 14 calendar days of the cabinet's approval, and later approved inventory within 7 calendar days of approval.",
+        "citation": "915 KAR 1:020, Sec. 4(3)-(5)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "recall",
+          "complaints"
+        ],
+        "text": "Growers, processors and dispensaries: email the cabinet and the supplier immediately about a defect, quality issue or adverse event complaint. If no more action is needed, send written reasons within 24 hours.",
+        "citation": "915 KAR 1:030, Sec. 15(1); 1:040, Sec. 14(1); 1:070, Sec. 16(1)",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Email the cabinet when a voluntary recall begins. For a mandatory recall, phone and email immediately, isolate the product and do not destroy it until disposal is arranged with the cabinet.",
+        "citation": "915 KAR 1:030, Sec. 15(2)-(3); 1:040, Sec. 14(2)-(3); 1:070, Sec. 16(2)-(3)",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "At least two employees oversee each disposal, on video from start until the locked waste leaves the site. The final mix is mostly not cannabis.",
+        "citation": "915 KAR 1:030, Sec. 13(2)-(4); 1:040, Sec. 13(2)-(4); 1:060, Sec. 16(2)-(4); 1:070, Sec. 14(2)-(4)",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Harvest batches are 20 pounds or less, or 50 pounds for material sold for concentrate. Production batches are 5 liters of liquid concentrate or 9 pounds of other product or less, with no more than 1,000 grams of delta-9 THC in a final product batch.",
+        "citation": "915 KAR 1:110, Sec. 1(3)",
+        "source_ids": [
+          "ky-1-110"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Remediate a batch no more than twice. Give the cabinet your written remediation procedures within 3 business days of a request.",
+        "citation": "915 KAR 1:110, Sec. 5(10)-(11)",
+        "source_ids": [
+          "ky-1-110"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: keep reserve samples at least 45 calendar days after analysis and hand them over within 3 business days of a request. Report on cabinet-ordered tests within 7 calendar days of receipt.",
+        "citation": "915 KAR 1:110, Sec. 6(4)-(6); 1:060, Sec. 5",
+        "source_ids": [
+          "ky-1-110",
+          "ky-1-060"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Labs: keep chain-of-custody records at least 2 years. Give the cabinet client contracts within 2 business days of a request.",
+        "citation": "915 KAR 1:060, Sec. 1(1), 2(4)(g)",
+        "source_ids": [
+          "ky-1-060"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Train staff on written procedures within 30 days of starting and once every calendar year. Train every year on the state's worker safety guide. Keep training records 5 years.",
+        "citation": "915 KAR 1:020, Sec. 5(4)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "record-retention"
+        ],
+        "text": "Finish background checks before anyone starts and keep them 5 years. Keep employee files at least 5 years after the last day worked.",
+        "citation": "915 KAR 1:030, Sec. 1(2)(b), 5(2); 1:040, Sec. 1(2)(c), 5(2); 1:060, Sec. 1(6)(a), 9(2); 1:070, Sec. 1(3)(a), 9(2)",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "record-retention"
+        ],
+        "text": "Keep visitor logs 5 years. No one under 18 may enter.",
+        "citation": "915 KAR 1:030, Sec. 6(3), 6(5); 1:040, Sec. 6(3), 6(5); 1:060, Sec. 10; 1:070, Sec. 4(4), 10(3)",
+        "source_ids": [
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm",
+          "record-retention"
+        ],
+        "text": "Growers: keep the pesticide and chemical log at least 5 years.",
+        "citation": "915 KAR 1:030, Sec. 8(8)",
+        "source_ids": [
+          "ky-1-030"
+        ]
+      },
+      {
+        "policies": [
+          "sanitation",
+          "record-retention"
+        ],
+        "text": "Processors: keep a log of extraction methods, equipment, solvents and gases for 5 years.",
+        "citation": "915 KAR 1:040, Sec. 9(9)",
+        "source_ids": [
+          "ky-1-040"
+        ]
+      },
+      {
+        "policies": [
+          "sanitation"
+        ],
+        "text": "Have commercial scales certified by a listed service company. The certification decal lasts no more than one year.",
+        "citation": "OMC How To: Scale Certification (rev. Nov. 18, 2025); 915 KAR 1:030, Sec. 10; 1:040, Sec. 10",
+        "source_ids": [
+          "ky-omc-scales",
+          "ky-1-030",
+          "ky-1-040"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Sell a registered patient no more than a 30-day supply in any 25-day period, and a visiting patient no more than a 10-day supply in any 8-day period.",
+        "citation": "KRS 218B.025(6); 915 KAR 1:070, Sec. 2(3)(d)",
+        "source_ids": [
+          "ky-krs-218b-025",
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "record-retention"
+        ],
+        "text": "Keep transaction receipts at least 2 years and signed advisory pamphlet pages at least 36 months. Give the pamphlet at the first purchase, after 12 months and when it changes.",
+        "citation": "915 KAR 1:070, Sec. 2(5); KRS 218B.110(2)(d); KRS 218B.140(2)(b)3",
+        "source_ids": [
+          "ky-1-070",
+          "ky-krs-218b-110",
+          "ky-krs-218b-140"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Give the cabinet copies of your educational materials within 5 business days of a request.",
+        "citation": "915 KAR 1:070, Sec. 6(1)(c)",
+        "source_ids": [
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "security"
+        ],
+        "text": "In-store sales run only from 8 a.m. to 8 p.m.",
+        "citation": "915 KAR 1:070, Sec. 4(2)",
+        "source_ids": [
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "patient-privacy",
+          "record-retention"
+        ],
+        "text": "Dispensaries: check point-of-sale systems routinely for malicious software and keep each written check 2 years.",
+        "citation": "915 KAR 1:070, Sec. 11(9)",
+        "source_ids": [
+          "ky-1-070"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Tell the cabinet within 2 business days when you open or close a website or social media account.",
+        "citation": "915 KAR 1:090, Sec. 2(3)",
+        "source_ids": [
+          "ky-1-090"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Optional state label review costs $200 per product and takes up to 21 calendar days. Answer a request for more information within 7 calendar days.",
+        "citation": "915 KAR 1:100, Sec. 5",
+        "source_ids": [
+          "ky-1-100"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Get written approval before any ownership change, license sale or move. You have 15 calendar days to complete an incomplete ownership request.",
+        "citation": "915 KAR 1:020, Sec. 8, 9(1), 10(1)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "After a move is approved, relocate within 90 calendar days (up to 90 more if the cabinet extends it) and email the cabinet at least 15 calendar days before starting at the new site.",
+        "citation": "915 KAR 1:020, Sec. 9(4)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Send a closure notice and plan at least 30 calendar days before closing. If the plan is denied, send a new one within 7 calendar days.",
+        "citation": "915 KAR 1:020, Sec. 7",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Email the cabinet within 2 calendar days of deciding your opening will be late, and send a corrective action plan within 7 calendar days after that notice.",
+        "citation": "915 KAR 1:020, Sec. 6",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Email the cabinet within 24 hours of learning that your local government has banned cannabis businesses.",
+        "citation": "915 KAR 1:020, Sec. 5(2)(e)",
+        "source_ids": [
+          "ky-1-020"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "record-retention"
+        ],
+        "text": "File the renewal at least 60 calendar days before the license expires, with your yearly business report. You have 10 calendar days to fix a deficiency.",
+        "citation": "915 KAR 1:010, Sec. 5(4), 5(7)-(8); 1:030, Sec. 17; 1:040, Sec. 15; 1:060, Sec. 17; 1:070, Sec. 17",
+        "source_ids": [
+          "ky-1-010",
+          "ky-1-030",
+          "ky-1-040",
+          "ky-1-060",
+          "ky-1-070"
+        ]
+      }
+    ]
+  },
   "pain_points": [
     {
       "id": "entry-fee",
-      "title": "Smallest grow license is $12,000 a year",
+      "title": "The smallest grow costs $15,000 before the first plant",
       "who": "Small indoor growers",
-      "problem": "The smallest license, Tier I, covers up to 2,500 sq ft indoors and costs $12,000 to start and $12,000 a year, and plants may not be grown in the ground.",
-      "elsewhere": "Mississippi's micro-cultivator Tier 1 (up to 1,000 sq ft) pays $2,000 a year after a $1,500 application; Tier 2 (up to 2,000 sq ft) pays $3,500.",
+      "problem": "Tier I covers up to 2,500 square feet indoors. It costs $3,000 to apply and $12,000 a year, both nonrefundable, and the applicant must show $50,000 in available capital. Planting in the ground is not allowed.",
+      "elsewhere": "Mississippi's micro-cultivator Tier 1 (up to 1,000 square feet) pays $1,500 to apply and $2,000 a year. Its Tier II (up to 2,000 square feet) pays $2,500 and $3,500.",
       "reform_ideas": [
         {
-          "idea": "Add a micro tier below 2,500 sq ft with a lower fee",
+          "idea": "Add a micro tier below 2,500 square feet with a lower fee",
           "example": "Mississippi micro-cultivator tiers (Miss. Admin. Code tit. 15, pt. 22, R. 3.2.2(A))",
           "source_ids": [
             "ms-mmcp-regs"
@@ -1089,43 +2859,74 @@
       ],
       "source_ids": [
         "ky-1-020",
+        "ky-1-010",
         "ky-krs-218b-105",
         "ky-1-030",
         "ms-mmcp-regs"
       ]
     },
     {
-      "id": "local-bans",
-      "title": "Winning a license where local government said no",
-      "who": "Lottery winners in counties or cities that banned cannabis businesses",
-      "problem": "A local ordinance can ban all cannabis businesses. A selected applicant in a banned area gets a provisional license that cannot operate or be sold and must find a new location within 120 days; overturning a ban takes a petition of 10% of voters and an election.",
-      "elsewhere": "Mississippi forfeits the $15,000 dispensary application fee for applications filed before a local opt-in vote.",
-      "reform_ideas": [],
-      "source_ids": [
-        "ky-krs-218b-130",
-        "ky-1-020",
-        "ms-dor-dispensary"
-      ]
-    },
-    {
-      "id": "monthly-counts",
-      "title": "Monthly full counts and five-year records for the smallest grows",
-      "who": "Tier I cultivators and single-store dispensaries",
-      "problem": "Every licensee files a monthly physical inventory reconciled to the tracking system, has security systems vendor-tested yearly and checked monthly, and keeps most records five years.",
-      "elsewhere": "Utah's rules require real-time records and checks at receiving without a fixed monthly count, and cultivators keep records at least two years.",
+      "id": "mold-destroy",
+      "title": "One mold failure and the whole batch is destroyed",
+      "who": "Growers and processors",
+      "problem": "A batch over 10,000 CFU per gram for yeast and mold must be destroyed. Kentucky allows no remediation, not even extraction, so a grower can lose up to 20 pounds on one failed result. The lab may rerun the reserve sample first.",
+      "elsewhere": "Missouri lets a lot that failed for mold go to solvent-based extraction and be tested again. Michigan allows up to 100,000 CFU per gram for adult-use flower and 10,000 for medical.",
       "reform_ideas": [
         {
-          "idea": "Use quarterly counts and shorter record retention for the smallest tier",
-          "example": "Utah Admin. Code R66-1 (two-year cultivation records)",
+          "idea": "Let batches that fail for yeast and mold be extracted and retested",
+          "example": "Missouri, 19 CSR 100-1.110(11)",
           "source_ids": [
-            "ut-check-cultivation"
+            "mo-csr-100-1-110"
           ]
         }
       ],
       "source_ids": [
-        "ky-1-030",
+        "ky-1-110",
+        "mo-csr-100-1-110",
+        "mi-cra-test-guide"
+      ]
+    },
+    {
+      "id": "local-bans",
+      "title": "Winning a license where local government said no",
+      "who": "Lottery winners in places that banned cannabis businesses",
+      "problem": "A winner in a banned area gets a provisional license that cannot operate or be sold, and has 120 calendar days to ask for a new location. If that fails, the license is revoked and the fee is kept. Undoing a ban takes a petition of 10% of registered voters and a regular election.",
+      "elsewhere": "In Utah, where a city or county has industrial or agricultural zones, cannabis production is a permitted use there.",
+      "reform_ideas": [
+        {
+          "idea": "Make production a permitted use in industrial or agricultural zones",
+          "example": "Utah Code § 4-41a-406(2)",
+          "source_ids": [
+            "ut-41a"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ky-krs-218b-130",
+        "ky-1-020",
+        "ut-41a"
+      ]
+    },
+    {
+      "id": "no-home-grow-no-smoking",
+      "title": "Patients may not smoke or grow, and stores cannot sell pre-rolls",
+      "who": "Patients and dispensaries",
+      "problem": "Smoking is outside the program, so dispensaries may not sell pre-rolls, papers or lighters, and flower must carry the words \"NOT INTENDED FOR CONSUMPTION BY SMOKING.\" Only licensed growers and producers may grow.",
+      "elsewhere": "A 2026 Kentucky bill, House Bill 401, would have let cardholders smoke on their own private property, dropped the flower label and allowed up to 3 mature plants and 3 seedlings at home. It was sent to the House Health Services Committee on January 23, 2026 and went no further.",
+      "reform_ideas": [
+        {
+          "idea": "Allow smoking on private property and a small home grow for cardholders",
+          "example": "Kentucky House Bill 401 (2026 Regular Session)",
+          "source_ids": [
+            "ky-hb401-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ky-krs-218b-035",
         "ky-1-070",
-        "ut-check-cultivation"
+        "ky-1-100",
+        "ky-hb401-2026"
       ]
     }
   ],
@@ -1138,19 +2939,33 @@
         "ky-krs-218b-105"
       ]
     },
-    "application_fee": null,
-    "retail_excise_tax": {
-      "display": "No adult-use excise (medical-only state). The marijuana stamp tax does not apply to program cannabis; sales tax treatment not confirmed",
+    "application_fee": {
+      "display": "$3,000 for Tier I growers and labs; $5,000 for processors and dispensaries; up to $30,000 for Tier IV",
+      "usd": 3000,
       "source_ids": [
+        "ky-1-010"
+      ]
+    },
+    "retail_excise_tax": {
+      "display": "None. Medicinal cannabis is exempt from state sales tax and the marijuana stamp tax",
+      "pct": 0,
+      "source_ids": [
+        "ky-krs-139-480",
         "ky-krs-218b-index"
       ]
     },
-    "other_cannabis_taxes": null,
-    "track_trace_system": {
-      "display": "State-designated electronic monitoring and seed-to-sale system (vendor not named in the rules read)",
+    "other_cannabis_taxes": {
+      "display": "None found in the program law. Cities and counties may charge fees that cover their added costs",
       "source_ids": [
-        "ky-1-030",
-        "ky-1-020"
+        "ky-krs-218b-140",
+        "ky-krs-218b-130"
+      ]
+    },
+    "track_trace_system": {
+      "display": "Metrc",
+      "source_ids": [
+        "ky-omc-training-cult",
+        "ky-1-030"
       ]
     },
     "small_or_craft_cultivation_license": {
@@ -1162,28 +2977,30 @@
       ]
     },
     "microbusiness_license": {
-      "display": "No; the producer license combines growing and processing for $25,000 plus the cultivator tier fee",
+      "display": "No. The producer license joins growing and processing for $25,000 plus the cultivator tier fee",
       "yes": false,
       "source_ids": [
-        "ky-1-020"
+        "ky-1-020",
+        "ky-1-050"
       ]
     },
     "license_cap": {
-      "display": "Dispensaries allocated by 11 regions (at least 4 each, one per county outside urban counties); lottery when oversubscribed",
+      "display": "Yes. The state sets the number available, uses a lottery, and limits dispensaries by region and county. No application window is open",
       "yes": true,
       "source_ids": [
-        "ky-1-020"
+        "ky-1-020",
+        "ky-omc-business"
       ]
     },
     "local_opt_out": {
-      "display": "Yes, counties and cities may ban all cannabis businesses by ordinance or vote; voters can petition to reverse",
+      "display": "Yes. Cities and counties may ban all cannabis businesses by ordinance or vote; voters can petition to reverse a ban",
       "yes": true,
       "source_ids": [
         "ky-krs-218b-130"
       ]
     },
     "delivery_allowed": {
-      "display": "Yes, by dispensaries, 7 a.m. to 9 p.m.",
+      "display": "Yes, by dispensaries, 7 a.m. to 9 p.m., to the address in the state system",
       "yes": true,
       "source_ids": [
         "ky-1-080"
@@ -1191,10 +3008,11 @@
     },
     "social_equity_program": null,
     "direct_to_consumer_from_farm": {
-      "display": "No. Cultivators sell raw plant material only to licensed businesses",
+      "display": "No. Growers sell only to licensed businesses",
       "yes": false,
       "source_ids": [
-        "ky-krs-218b-105"
+        "ky-krs-218b-105",
+        "ky-1-030"
       ]
     }
   },
@@ -1203,12 +3021,17 @@
     "legislature_url": "https://legislature.ky.gov/",
     "committees": [
       {
+        "name": "House Health Services (2026 cannabis bill HB 401 was sent here)",
+        "url": "https://legislature.ky.gov/Committees/Pages/default.aspx"
+      },
+      {
         "name": "Committees (House Standing, Senate Standing, Interim Joint, Statutory)",
         "url": "https://legislature.ky.gov/Committees/Pages/default.aspx"
       }
     ],
     "source_ids": [
-      "ky-leg-home"
+      "ky-leg-home",
+      "ky-hb401-2026"
     ]
   },
   "sources": [
@@ -1218,7 +3041,7 @@
       "publisher": "Kentucky Office of Medical Cannabis",
       "title": "Kentucky Medical Cannabis Program",
       "url": "https://kymedcan.ky.gov/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-20"
     },
     {
       "id": "ky-omc-regs",
@@ -1226,7 +3049,15 @@
       "publisher": "Kentucky Office of Medical Cannabis",
       "title": "Regulations (915 KAR chapters 1 and 2)",
       "url": "https://kymedcan.ky.gov/laws-and-regulations/Pages/Regulations.aspx",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "ky-1-010",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "915 KAR 1:010, Initial and renewal applications for cannabis business licenses (eff. Nov. 18, 2024)",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/010/",
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "ky-1-020",
@@ -1234,7 +3065,7 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "915 KAR 1:020, Cannabis business licenses (eff. Nov. 18, 2024)",
       "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/020/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-14"
     },
     {
       "id": "ky-1-030",
@@ -1242,7 +3073,31 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "915 KAR 1:030, Cultivator (eff. Aug. 28, 2024)",
       "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/030/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-1-040",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "915 KAR 1:040, Processor (eff. Aug. 28, 2024)",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/040/",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "ky-1-050",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "915 KAR 1:050, Producer (eff. Aug. 28, 2024)",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/050/",
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "ky-1-060",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "915 KAR 1:060, Safety compliance facility (eff. Aug. 28, 2024)",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/060/",
+      "retrieved_on": "2026-12-17"
     },
     {
       "id": "ky-1-070",
@@ -1250,7 +3105,7 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "915 KAR 1:070, Dispensary (eff. Aug. 28, 2024)",
       "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/070/",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-22"
     },
     {
       "id": "ky-1-080",
@@ -1258,7 +3113,7 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "915 KAR 1:080, Transportation and delivery of medicinal cannabis (eff. Aug. 28, 2024)",
       "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/080/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ky-1-090",
@@ -1266,7 +3121,7 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "915 KAR 1:090, Advertising (eff. Aug. 28, 2024)",
       "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/090/",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ky-1-100",
@@ -1274,7 +3129,7 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "915 KAR 1:100, Packaging and labeling of medicinal cannabis (eff. Aug. 28, 2024)",
       "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/100/",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-23"
     },
     {
       "id": "ky-1-110",
@@ -1282,7 +3137,7 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "915 KAR 1:110, Medicinal cannabis testing (eff. Aug. 28, 2024)",
       "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/110/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-16"
     },
     {
       "id": "ky-2-020",
@@ -1290,7 +3145,71 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "915 KAR 2:020, Supply limits and equivalency formula (eff. Aug. 28, 2024)",
       "url": "https://apps.legislature.ky.gov/law/kar/titles/915/002/020/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-2-050",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "915 KAR 2:050, Qualifying medical conditions (eff. Oct. 20, 2026)",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/002/050/",
+      "retrieved_on": "2026-12-11"
+    },
+    {
+      "id": "ky-krs-218b-025",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.025, Patient and caregiver protections, possession and purchase limits",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54279",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-krs-218b-035",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.035, Conduct not protected, including smoking",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55794",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ky-krs-218b-040",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.040, Employers",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54282",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ky-krs-218b-080",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.080, License types, terms and sales",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54038",
+      "retrieved_on": "2026-10-20"
+    },
+    {
+      "id": "ky-krs-218b-090",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.090, Cabinet action on applications",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54752",
+      "retrieved_on": "2026-11-11"
+    },
+    {
+      "id": "ky-krs-218b-095",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.095, Requirements for licensed businesses and prohibited activities",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54289",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "id": "ky-krs-218b-100",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.100, Inspections, suspension, revocation and hearings",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54753",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ky-krs-218b-105",
@@ -1298,7 +3217,23 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "KRS 218B.105, Cultivator and cultivator agent",
       "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54291",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-15"
+    },
+    {
+      "id": "ky-krs-218b-110",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.110, Dispensary and dispensary agent",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54754",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-krs-218b-120",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.120, Producer and producer agent",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54294",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ky-krs-218b-130",
@@ -1306,15 +3241,127 @@
       "publisher": "Kentucky Legislative Research Commission",
       "title": "KRS 218B.130, Local government ordinances and fees",
       "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54619",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-krs-218b-135",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.135, Confidentiality of cardholder information",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54041",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "ky-krs-218b-140",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 218B.140, Electronic monitoring system, regulations and advisory pamphlet",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54620",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ky-krs-218b-index",
       "kind": "statute",
       "publisher": "Kentucky Legislative Research Commission",
-      "title": "KRS Chapter 218B index (including 218B.155 catchline)",
+      "title": "KRS Chapter 218B index, through the 2026 Regular Session (including 218B.155 catchline)",
       "url": "https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=53446",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-krs-139-480",
+      "kind": "statute",
+      "publisher": "Kentucky Legislative Research Commission",
+      "title": "KRS 139.480, Property exempt from sales and use tax (eff. July 15, 2026), subsection (37)",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57938",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-hb401-2026",
+      "kind": "government",
+      "publisher": "Kentucky General Assembly",
+      "title": "House Bill 401, 2026 Regular Session, An Act relating to medicinal cannabis",
+      "url": "https://apps.legislature.ky.gov/record/26RS/hb401.html",
+      "retrieved_on": "2026-11-02"
+    },
+    {
+      "id": "ky-omc-business",
+      "kind": "regulator",
+      "publisher": "Kentucky Office of Medical Cannabis",
+      "title": "Businesses (application period closed)",
+      "url": "https://kymedcan.ky.gov/businesses/Pages/default.aspx",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-omc-licensees",
+      "kind": "regulator",
+      "publisher": "Kentucky Office of Medical Cannabis",
+      "title": "Licensees",
+      "url": "https://kymedcan.ky.gov/businesses/Pages/licensees.aspx",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "ky-omc-enforcement",
+      "kind": "regulator",
+      "publisher": "Kentucky Office of Medical Cannabis",
+      "title": "Enforcement Actions",
+      "url": "https://kymedcan.ky.gov/transparency/Pages/enforcement-actions.aspx",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "ky-omc-ta-2026-13",
+      "kind": "regulator",
+      "publisher": "Kentucky Office of Medical Cannabis",
+      "title": "Technical Advisory 2026-013, Stamping of hard edible medical cannabis products (Aug. 18, 2026)",
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2026-8-18%20Technical%20Advisory%202026-13.pdf",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "id": "ky-omc-remediation",
+      "kind": "regulator",
+      "publisher": "Kentucky Office of Medical Cannabis",
+      "title": "How To: Testing and Remediation (May 12, 2025)",
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-05-12%20How%20To-Testing%20and%20Remediation.pdf",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "id": "ky-omc-gmp",
+      "kind": "regulator",
+      "publisher": "Kentucky Office of Medical Cannabis",
+      "title": "How To: GMP Requirements, v.3 (Sept. 26, 2025)",
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-09-26%20How%20To-GMP%20Requirements%20v.3.pdf",
+      "retrieved_on": "2026-11-19"
+    },
+    {
+      "id": "ky-omc-scales",
+      "kind": "regulator",
+      "publisher": "Kentucky Office of Medical Cannabis",
+      "title": "How To: Scale Certification (revised Nov. 18, 2025)",
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-11-18%20(REVISED)%20How%20To-Scale%20Certification.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-omc-training-cult",
+      "kind": "regulator",
+      "publisher": "Kentucky Office of Medical Cannabis",
+      "title": "Enforcement and Compliance Training, Cultivator Licensee (Feb. 28, 2025)",
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-02-28%20Enforcement%20and%20Compliance%20Training%20-%20Cultivator%20Licensee.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-law-blog-tax",
+      "kind": "news",
+      "publisher": "Kentucky Cannabis Law Blog (secondary source)",
+      "title": "Electronic Tax Filing Now Available for Kentucky Medical Cannabis Businesses (May 14, 2025)",
+      "url": "https://www.kentuckycannabislaw.com/electronic-tax-filing-now-available-for-kentucky-medical-cannabis-businesses/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ky-law-blog-potency",
+      "kind": "news",
+      "publisher": "Kentucky Cannabis Law Blog (secondary source)",
+      "title": "OMC Guidance on Potency Limits and Transfer of Extracted Material (Mar. 12, 2026)",
+      "url": "https://www.kentuckycannabislaw.com/omc-guidance-on-potency-limits-and-transfer-of-extracted-material/",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ky-leg-home",
@@ -1327,187 +3374,89 @@
     {
       "id": "ms-mmcp-regs",
       "kind": "statute",
-      "publisher": "Mississippi State Department of Health",
-      "title": "Miss. Admin. Code tit. 15, pt. 22, Medical Cannabis Program rules (June 2026 posting), Rule 3.2.2 fee schedule",
+      "publisher": "Mississippi State Department of Health, Medical Cannabis Program",
+      "title": "Miss. Admin. Code tit. 15, pt. 22, Medical Cannabis Program rules (June 2026 posting; Subparts 1 to 3 read)",
       "url": "https://www.mmcp.ms.gov/sites/default/files/2026/June%202026/MMCP%20Regs%20%28June%202026%29.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "ms-dor-dispensary",
-      "kind": "regulator",
-      "publisher": "Mississippi Department of Revenue",
-      "title": "Dispensary Applicants",
-      "url": "https://www.dor.ms.gov/abc/medical-cannabis/dispensary-applicants",
-      "retrieved_on": "2026-12-18"
+      "id": "mo-csr-100-1-110",
+      "kind": "compilation",
+      "publisher": "Missouri Code of State Regulations, copy at Cornell Legal Information Institute",
+      "title": "19 CSR 100-1.110, Testing",
+      "url": "https://www.law.cornell.edu/regulations/missouri/19-CSR-100-1-110",
+      "retrieved_on": "2026-12-17"
     },
     {
-      "id": "ut-check-cultivation",
+      "id": "mi-cra-test-guide",
       "kind": "regulator",
-      "publisher": "Utah Department of Agriculture and Food",
-      "title": "Cultivation Facility Inspection Checklist (Utah Code 4-41a and R66-1)",
-      "url": "https://ag.utah.gov/wp-content/uploads/Cultivation-Facility-Inspection-Checklist-4-41a_R66-1.pdf",
-      "retrieved_on": "2026-12-18"
+      "publisher": "Michigan Cannabis Regulatory Agency",
+      "title": "Sampling and Testing, Technical Guidance for Marijuana Products, version 5.2 (Sept. 23, 2024)",
+      "url": "https://www.michigan.gov/cra/-/media/Project/Websites/cra/bulletin/5Technical/Sampling_and_Testing-_Technical_Guidance_for_Marijuana_Products_694124_7.pdf",
+      "retrieved_on": "2026-12-24"
     },
     {
-      "id": "ky-omc-training-2025",
-      "kind": "regulator",
-      "publisher": "Kentucky Office of Medical Cannabis",
-      "title": "2025 Employee Required Annual Training - Processor (Enforcement and Compliance, Feb. 28, 2025)",
-      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-02-28%20Enforcement%20and%20Compliance%20Training%20-%20Processor%20Licensee.pdf",
-      "retrieved_on": "2026-12-21"
+      "id": "ut-41a",
+      "kind": "statute",
+      "publisher": "Utah State Legislature",
+      "title": "Utah Code Title 4, Chapter 41a, Parts 1 to 7 (chapter PDF; the address names 2023 but the text includes 2026 amendments)",
+      "url": "https://le.utah.gov/xcode/Title4/Chapter41a/C4-41a_2023050320230503.pdf",
+      "retrieved_on": "2026-11-21"
     }
   ],
   "attempts": [
     {
-      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/020/",
-      "on": "2026-12-21",
-      "result": "Read in full (two passes). WebFetch served a stored copy of this page (stored copy date shown in the tool note); read on 2026-12-21"
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-4-29%20Technical%20Advisory%202025-005%20(Electronic%20Tax%20Filing%20for%20Medical%20Cannabis).pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF is a scan with no readable text. Not reviewed."
     },
     {
-      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/030/",
-      "on": "2026-12-21",
-      "result": "Read characters 0-100,000 of 106,482; Section 7 read. WebFetch served a stored copy of this page (stored copy date shown in the tool note); read on 2026-12-21"
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-7-2%20Technical%20Advisory%202025-006%20(Security%20re%20Limited%20Access%20and%20Restricted%20Areas).pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF is a scan with no readable text. Not reviewed."
     },
     {
-      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/070/",
-      "on": "2026-12-21",
-      "result": "Read characters 0-100,000 of 104,641. WebFetch served a stored copy of this page (stored copy date shown in the tool note); read on 2026-12-21"
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-7-7%20Technical%20Advisory%202025-007%20(Testing%20and%20Dry%20Weight).pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF is a scan with no readable text. Not reviewed."
     },
     {
-      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/030/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch; stored copy dated 2026-12-19; read characters 0-100,000 of 106,482. Sec. 7 seen."
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-09-18%20Licensee%20Operations%20-%20Medical%20Cannabis%20Waste%20Procedures%20and%20Employee%20Identification%20Badges.pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF is a scan with no readable text. Not reviewed."
     },
     {
-      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/020/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch; stored copy dated 2026-12-14; read characters 0-100,000 of 113,475. Page shows a pre-engrossment version and a redline; inserted redline text was treated as current. Sec. 4(1)(f), 5(2), 5(4), 7(1), 8(1)-(2), 9(1), 9(4)(c), 10(1) seen."
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2025-12-03%20Licensee%20Operations%20-%20Start-Up%20Inventory%20Request;%20Additional%20Inventory%20Request(s).pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF is a scan with no readable text. Not reviewed."
     },
     {
-      "url": "https://apps.legislature.ky.gov/law/kar/titles/915/001/070/",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch; read characters 0-100,000 of 104,641. Sec. 1(3)(a), 9(2), 10(3)(a), 11, 16 seen."
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2026-01-13%20Licensee%20Operations%20-%20Guidance%20re%20Bulk%20Raw%20Plant%20Material%20Weight%20Variance%20and%20Lab%20Sample%20Weight%20Variance.pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF is a scan with no readable text. Not reviewed."
+    },
+    {
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2026-08-27%20Technical%20Advisory%202026-014.pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF is a scan with no readable text. Not reviewed."
+    },
+    {
+      "url": "https://kymedcan.ky.gov/businesses/Documents/2024-4-18%20Notice%20re%20Pesticides,%20et%20al.pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF is a scan with no readable text. Not reviewed."
     }
   ],
   "gaps": [
-    "A separate application fee (apart from the nonrefundable initial license fee) was not found in the text read; application_fee left null.",
-    "Sales tax treatment of medical cannabis was not confirmed from a Department of Revenue source; other_cannabis_taxes left null.",
-    "The seed-to-sale vendor is not named in the rules read.",
-    "When dispensary sales began and how many licenses have been issued were not read today.",
-    "No social equity program was found in the sources read.",
-    "Specific legislative committees handling medical cannabis were not confirmed; the committee index page is given.",
-    "Processor (915 KAR 1:040), producer (1:050) and safety compliance facility (1:060) rules were not read in detail.",
-    "Banking guidance was not found; the cash management and anti-fraud procedure requirement is the only banking-related rule recorded.",
-    "915 KAR 1:040, Sec. 4(3) (real-time inventory) and 915 KAR 1:020, Sec. 5(2) (24-hour notifiable events) are cited as quoted in the OMC training document; those regulation pages were not re-read today.",
-    "No anything-of-value or inducement rule between licensees (for example, cultivators paying dispensaries) found in 915 KAR 1:070 or 1:090 as read.",
-    "A newer version of 915 KAR 1:030 appears on the LRC site (document 15266); whether it changed the cultivator inventory or security rules was not checked. The inventory entry keeps the existing 1:030 Sec. 9 citation without re-reading it.",
-    "No ad pre-approval requirement found; 915 KAR 1:090 has none as read.",
-    "Existing waste, recall, transport, employee-training and sales-id entries were not re-read this round (time); their citations stand as in the state file",
-    "No single general business-records retention period found in 915 KAR 1:020; the 5-year value is from the specific record types listed (training, background checks, employment, visitor logs, security records). Transaction receipts are 2 years.",
-    "915 KAR 1:020 Sec. 8(1) sets no deadline for submitting an ownership-change request.",
-    "The state file's 8-hour theft/diversion lead was not found in 1:020, 1:030 or 1:070 as read; the 24-hour rule in 1:020 Sec. 5(2) is used."
-  ],
-  "operating_rules": {
-    "retention": {
-      "value": "5 years",
-      "citation": "915 KAR 1:020, Sec. 5(4)(d) (training records); 915 KAR 1:070, Sec. 1(3)(a), 9(2), 10(3)(a), 11(2)(c) (background checks, employment records after last day worked, visitor logs, security system records); 915 KAR 1:030, Sec. 7(2)(c)",
-      "source_ids": [
-        "ky-1-070"
-      ]
-    },
-    "camera_days": {
-      "value": "60 days",
-      "citation": "915 KAR 1:030, Sec. 7(1)(b)(6) (cultivators); 915 KAR 1:070, Sec. 11(1)(b)(6) (dispensaries)",
-      "source_ids": [
-        "ky-1-070"
-      ]
-    },
-    "points": [
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "Keep written standard operating procedures covering security, recordkeeping, staff qualifications, supervision and training, quality assurance, adverse event reporting and recall, waste and sanitation, transport, inventory, cash management and anti-fraud, odor control, diversion prevention, and incident reporting to the cabinet.",
-        "citation": "915 KAR 1:020, Sec. 4(1)(f)",
-        "source_ids": [
-          "ky-1-020"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training",
-          "all"
-        ],
-        "text": "Train principals, agents, employees and volunteers on the SOPs within 30 days of starting and once every calendar year after that; keep training participation records for 5 years.",
-        "citation": "915 KAR 1:020, Sec. 5(4)(c)-(d)",
-        "source_ids": [
-          "ky-1-020"
-        ]
-      },
-      {
-        "policies": [
-          "security",
-          "inventory",
-          "diversion-prevention"
-        ],
-        "text": "Notify the cabinet within 24 hours of discovering or learning of diversion, theft or loss of any medicinal cannabis or product.",
-        "citation": "915 KAR 1:020, Sec. 5(2)(b)(2), (2)(c)(2)",
-        "source_ids": [
-          "ky-1-020"
-        ]
-      },
-      {
-        "policies": [
-          "security"
-        ],
-        "text": "If an alarm or camera malfunction is expected to last more than 8 hours, notify the cabinet immediately by email to kymedcanreporting@ky.gov; the system must alert the designated security person within 5 minutes of a failure.",
-        "citation": "915 KAR 1:030, Sec. 7(1)(a)(4), 7(2)(d); 915 KAR 1:070, Sec. 11(1)(a)(4), 11(2)(d)",
-        "source_ids": [
-          "ky-1-070"
-        ]
-      },
-      {
-        "policies": [
-          "security"
-        ],
-        "text": "When told of a pending investigation, keep an unaltered copy of the relevant video for 2 years or until the investigation closes, whichever is later; keep security system inspection, service and upgrade records at the facility for 5 years.",
-        "citation": "915 KAR 1:030, Sec. 7(2)(c), 7(3)(c); 915 KAR 1:070, Sec. 11(3)(c)",
-        "source_ids": [
-          "ky-1-030"
-        ]
-      },
-      {
-        "policies": [
-          "recall",
-          "quality-testing"
-        ],
-        "text": "Dispensaries notify the cabinet immediately of a quality defect or adverse-event complaint, with a written report within 24 hours if no further action is needed; notify the cabinet when a voluntary recall begins, and immediately by phone and email for a mandatory recall.",
-        "citation": "915 KAR 1:070, Sec. 16(1)-(3)",
-        "source_ids": [
-          "ky-1-070"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "Notify the cabinet in writing of any change in facts in the license application; send the cabinet a written request by email for approval of any change in ownership; email the cabinet at least 15 calendar days before operating at a new location (a location change needs the cabinet's written approval); and notify the cabinet immediately, and at least 30 calendar days before, a planned closure.",
-        "citation": "915 KAR 1:020, Sec. 5(2)(a), 7(1), 8(1), 9(1), 9(4)(c)",
-        "source_ids": [
-          "ky-1-020"
-        ]
-      },
-      {
-        "policies": [
-          "sales-id",
-          "record-retention"
-        ],
-        "text": "Dispensaries keep transaction receipts at least 2 years and visitor logs 5 years.",
-        "citation": "915 KAR 1:070, Sec. 2(5), 10(3)(a)",
-        "source_ids": [
-          "ky-1-070"
-        ]
-      }
-    ]
-  }
+    "Seven Office of Medical Cannabis technical advisories are scans that could not be read: 2025-005 (tax filing), 2025-006 (limited access areas), 2025-007 (failed tests and dry weight), 2025-008 (waste and badges), 2025-009 (start-up inventory), 2026-011 (weight variance) and 2026-014 (remediation). Advisories are guidance and do not have the force of law (915 KAR 1:020, Sec. 13).",
+    "Technical advisory 2026-012 (extract over 70% THC) and 2025-005 (tax filing) are described from a Kentucky law firm's blog, not from the advisories themselves.",
+    "Technical advisories 2025-001 to 2025-004 and 2025-010 were not opened.",
+    "The April 2024 pesticide notice is a scan, and the approved pesticide list itself was not read.",
+    "No weight variance percentage was established. The 2026-011 advisory covers it.",
+    "No retention period is given in the rules for waste records, transport and delivery manifests, monthly inventory records or equipment logs. Keeping them 5 years covers the longest period the rules name.",
+    "915 KAR 1:030 and 1:070 were read to character 100,000 of about 106,000 and 104,000. All numbered sections were seen; the unread end is regulatory impact text on the same page.",
+    "No social equity program was found in the statutes and rules read.",
+    "915 KAR 1:020, Sec. 8 sets no number of days for asking for an ownership change. It must come before the change.",
+    "The lab rule (915 KAR 1:060, Sec. 11) lists no panic alarm, holdup alarm, five-minute alert or camera backup power, unlike the other license types.",
+    "Fine amounts and violations on the Enforcement Actions page are in linked files that were not read."
+  ]
 }

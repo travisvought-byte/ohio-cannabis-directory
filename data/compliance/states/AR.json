@@ -2,8 +2,8 @@
   "state": "AR",
   "name": "Arkansas",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "Arkansas's medical program is written into the state constitution (Amendment 98). The Medical Marijuana Commission issues licenses, the Alcoholic Beverage Control Division (both in the Department of Finance and Administration) enforces the rules, and the Department of Health runs the patient registry. Licenses are few by design: 4 to 8 cultivation facilities and 20 to 40 dispensaries, with long setbacks from schools and churches and no small-grower license.",
+  "as_of": "2026-12-25",
+  "summary": "Arkansas's medical program is written into the state constitution (Amendment 98). The Medical Marijuana Commission issues licenses. The Alcoholic Beverage Control (ABC) Division enforces the rules. The Department of Health runs the patient registry and sets testing and label rules. Licenses are few by design: 4 to 8 cultivation facilities and 20 to 40 dispensaries, with long setbacks and no small-grower license. The operating rules are detailed: weekly plant counts, 90 days of video, 24-hour tracking entries and 72 hours' notice before you destroy waste.",
   "regulator": {
     "name": "Arkansas Medical Marijuana Commission and Alcoholic Beverage Control Division (Department of Finance and Administration)",
     "url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/",
@@ -19,71 +19,78 @@
       "id": "cultivation-facility",
       "name": "Cultivation facility",
       "category": "cultivation",
-      "plain": "Grow marijuana and supply dispensaries and processors. The constitution allows 4 to 8 statewide. Must be at least 3,000 feet from a school, church or day care. One person may own no more than one cultivation facility and one dispensary.",
-      "annual_fee": null,
-      "application_fee": "Up to $15,000 (constitutional maximum)",
+      "plain": "Grow marijuana and supply dispensaries, processors and other cultivation facilities. The constitution allows 4 to 8 statewide. The site must be at least 3,000 feet from a school, church or day care. One person may own an interest in no more than one cultivation facility and one dispensary. The license expires every June 30. New licensees also post a $500,000 performance bond.",
+      "annual_fee": "$100,000 license fee, then $100,000 each year to renew",
+      "application_fee": "$15,000 ($7,500 refunded if you are not chosen)",
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-mmc-rules-amend98",
+        "ar-car-800-210",
+        "ar-mmc-licensing-rules"
       ]
     },
     {
       "id": "dispensary",
       "name": "Dispensary",
       "category": "retail",
-      "plain": "Sell to registered patients and caregivers, and deliver to them. May also grow up to 50 mature plants at a time. 20 to 40 allowed statewide, no more than 4 per county, at least 1,500 feet from schools, churches, day cares and disability facilities. A December 2026 proposal would set a $15,000 license fee, $22,500 yearly renewal and a $100,000 performance bond, chosen by lottery.",
-      "annual_fee": "$22,500 renewal (proposed December 2026; not in effect)",
-      "application_fee": "Up to $7,500 (constitution); $7,500 in the December 2026 proposal",
+      "plain": "Sell to registered patients and caregivers, and deliver to them. May grow up to 50 mature plants at a time. The state allows 20 to 40, with no more than 4 in a county. The site must be at least 1,500 feet from schools, churches, day cares and facilities for people with developmental disabilities. The license expires every June 30. New licensees also post a $100,000 performance bond.",
+      "annual_fee": "$15,000 license fee, then $22,500 each year to renew",
+      "application_fee": "$7,500 ($3,750 refunded if you are not chosen)",
       "source_ids": [
         "ar-mmc-rules-amend98",
-        "ar-mmc-proposed-2026"
+        "ar-mmc-licensing-rules",
+        "ar-car-800-313"
       ]
     },
     {
       "id": "processor",
       "name": "Processor",
       "category": "manufacturing",
-      "plain": "Make and package marijuana products and supply dispensaries or cultivation facilities. May not grow or dispense. License lasts one year.",
-      "annual_fee": null,
+      "plain": "Make and package marijuana products and supply dispensaries or cultivation facilities. May not grow or dispense. The license lasts one year from the day it is issued. New licensees post a $100,000 performance bond.",
+      "annual_fee": "$5,000 license fee, then $5,000 each year to renew",
       "application_fee": null,
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-mmc-rules-amend98",
+        "ar-mmc-licensing-rules"
       ]
     },
     {
       "id": "transporter-distributor",
       "name": "Transporter or distributor",
       "category": "distribution",
-      "plain": "Move and deliver marijuana between dispensaries, cultivation facilities and processors. May not grow, process or dispense. License lasts one year.",
+      "plain": "Move marijuana between dispensaries, cultivation facilities, processors and approved labs. May not grow, process, supply or dispense. The license lasts one year from the day it is issued. New licensees post a $100,000 performance bond.",
+      "annual_fee": "$5,000 license fee, then $5,000 each year to renew",
+      "application_fee": null,
+      "source_ids": [
+        "ar-mmc-rules-amend98",
+        "ar-mmc-transporter-licensing"
+      ]
+    },
+    {
+      "id": "approved-laboratory",
+      "name": "Approved testing laboratory",
+      "category": "testing",
+      "plain": "Sample and test marijuana. Labs do not get a Commission license. A lab must be accredited by NIDA, NELAC, ISO or a similar body and be approved by the Department of Health to test usable marijuana.",
       "annual_fee": null,
       "application_fee": null,
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-adh-rules-2017"
       ]
     }
   ],
   "topics": [
     {
       "id": "licensing",
-      "title": "Licenses",
+      "title": "Licenses and renewals",
       "applies_to": [
         "all"
       ],
-      "plain": "License numbers are set in the constitution. Owners must be 21 or older with no excluded felony and no past license revocation. Processor and transporter licenses last one year and must be renewed within 10 days for a business in good standing.",
+      "plain": "License numbers are set in the constitution. Owners must be at least 21, with no excluded felony and no past revoked license. Cultivation and dispensary licenses end every June 30. Processor and transporter licenses end one year after they are issued.",
       "qa": [
         {
           "q": "Is there a cap on cultivation facilities?",
           "a": "yes",
-          "detail": "4 to 8 statewide.",
+          "detail": "At least 4 and no more than 8 statewide.",
           "citation": "Ark. Const. amend. 98, § 8(j)",
-          "source_ids": [
-            "ar-mmc-rules-amend98"
-          ]
-        },
-        {
-          "q": "Can one person own several dispensaries?",
-          "a": "no",
-          "detail": "At most one dispensary and one cultivation facility per person.",
-          "citation": "Ark. Const. amend. 98, § 8(l)",
           "source_ids": [
             "ar-mmc-rules-amend98"
           ]
@@ -91,50 +98,107 @@
         {
           "q": "Is there a dispensary cap per county?",
           "a": "yes",
-          "detail": "No more than 4 in any county, 20 to 40 statewide.",
+          "detail": "No more than 4 in any county, and 20 to 40 statewide.",
           "citation": "Ark. Const. amend. 98, § 8(h)-(i)",
           "source_ids": [
             "ar-mmc-rules-amend98"
           ]
         },
         {
-          "q": "Would new dispensary licenses be picked by lottery?",
-          "a": "depends",
-          "detail": "Under the December 2026 proposal, verified applications go into a lottery pool, with a 7-year Arkansas residency rule and a 600 minimum credit score for each owner. It is not yet in effect.",
-          "citation": "Proposed 20 CAR §§ 800-304, 800-305, 800-309",
+          "q": "Can one person own several dispensaries?",
+          "a": "no",
+          "detail": "One person may hold an interest in no more than one dispensary and one cultivation facility.",
+          "citation": "Ark. Const. amend. 98, § 8(l)",
           "source_ids": [
-            "ar-mmc-proposed-2026"
+            "ar-mmc-rules-amend98"
           ]
         },
         {
-          "q": "Do I renew online?",
+          "q": "Do owners have to live in Arkansas?",
           "a": "yes",
-          "detail": "Renewals are filed as a Renewal Application through the NIC Licensing System.",
-          "citation": "Medical Marijuana Commission licensing FAQ",
+          "detail": "The applicant and 60% of the owners of a dispensary or cultivation facility must be current residents who have lived in Arkansas for the past seven years in a row.",
+          "citation": "Ark. Const. amend. 98, § 8(c)",
           "source_ids": [
-            "ar-mmc-faq"
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Do I renew a dispensary or cultivation license by a set date?",
+          "a": "yes",
+          "detail": "The license ends June 30. Send the renewal application at least 60 days before that, which means by May 1.",
+          "citation": "20 CAR §§ 800-213(a)(1), 800-313(a)(1); Ark. Const. amend. 98, § 8(n)",
+          "source_ids": [
+            "ar-car-800-313",
+            "ar-mmc-licensing-rules",
+            "ar-mmc-mgmt-draft",
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Do processors and transporters renew on June 30 too?",
+          "a": "no",
+          "detail": "Their licenses end one year after they were issued. Apply at least 30 days before that date. The renewal fee is $5,000 for each.",
+          "citation": "20 CAR §§ 800-403(b), 800-407; 006.28.20 Ark. Code R. § 002, IV(3), V",
+          "source_ids": [
+            "ar-mmc-licensing-rules",
+            "ar-mmc-mgmt-draft",
+            "ar-mmc-transporter-licensing"
+          ]
+        },
+        {
+          "q": "Can I keep operating after my license runs out?",
+          "a": "no",
+          "detail": "A dispensary, cultivation facility, processor or transporter that is not renewed stops at once and returns the license. Leftover product is transferred or destroyed under ABC rules.",
+          "citation": "20 CAR § 800-313(d); Commission Licensing Rules §§ IV.13(d), VI.3(e); 006.28.20 Ark. Code R. § 002, IV(3)",
+          "source_ids": [
+            "ar-car-800-313",
+            "ar-mmc-licensing-rules",
+            "ar-mmc-transporter-licensing"
+          ]
+        },
+        {
+          "q": "Do I need a state inspection before I open?",
+          "a": "yes",
+          "detail": "Tell the ABC Division before you begin operations. It checks plans, tracking access, alarm and video, locks, limited access areas, the perimeter, personnel records and your first inventory. Transporters also wait for an authorization letter.",
+          "citation": "20 CAR § 810-202; ABC Transporter Rules § 6.2",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Will the next dispensary licenses be picked by lottery?",
+          "a": "depends",
+          "detail": "A Commission draft dated December 10, 2026 would use a lottery, ask for a 600 credit score from each owner and raise the cash requirement to $500,000. It is not in effect.",
+          "citation": "Proposed 20 CAR §§ 800-304, 800-305(h), 800-309(d)",
+          "source_ids": [
+            "ar-mmc-proposed-2026"
           ]
         }
       ],
       "source_ids": [
         "ar-mmc-rules-amend98",
-        "ar-mmc-proposed-2026"
+        "ar-car-800-313",
+        "ar-mmc-licensing-rules",
+        "ar-mmc-mgmt-draft",
+        "ar-mmc-transporter-licensing",
+        "ar-dfa-abc-cdp-rules-2022"
       ]
     },
     {
       "id": "local-approval",
-      "title": "Setbacks",
+      "title": "Setbacks and local zoning",
       "applies_to": [
         "cultivation",
         "retail"
       ],
-      "plain": "Distance rules are long. Dispensaries must be 1,500 feet from schools, churches, day cares and disability facilities. Cultivation facilities must be 3,000 feet from schools, churches and day cares.",
+      "plain": "Distance rules are long: 1,500 feet for dispensaries and 3,000 feet for cultivation facilities. Cities and counties can zone you only as they zone retail pharmacies. Only local voters can ban you.",
       "qa": [
         {
           "q": "Can a dispensary be 1,000 feet from a church?",
           "a": "no",
-          "detail": "It must be at least 1,500 feet away.",
-          "citation": "Ark. Const. amend. 98, § 8(g)(2)(C)(i)",
+          "detail": "It must be at least 1,500 feet from an existing school, church, day care or facility for people with developmental disabilities. Measure from the dispensary's main entrance to the nearest property line of the other site.",
+          "citation": "Ark. Const. amend. 98, § 8(g)",
           "source_ids": [
             "ar-mmc-rules-amend98"
           ]
@@ -142,302 +206,1175 @@
         {
           "q": "Can a grow be 2,000 feet from a school?",
           "a": "no",
-          "detail": "Cultivation facilities must be at least 3,000 feet from a school, church or day care.",
-          "citation": "Ark. Const. amend. 98, § 8(g)(2)(C)(ii)",
+          "detail": "Cultivation facilities must be at least 3,000 feet from an existing school, church or day care, measured the same way.",
+          "citation": "Ark. Const. amend. 98, § 8(g)",
           "source_ids": [
             "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Can a city council or county board ban dispensaries on its own?",
+          "a": "no",
+          "detail": "A ban takes a vote of the people in that city, town or county.",
+          "citation": "Ark. Const. amend. 98, § 14",
+          "source_ids": [
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Can a city zone me more strictly than a pharmacy?",
+          "a": "no",
+          "detail": "Local zoning rules for dispensaries and cultivation facilities must match the rules for a licensed retail pharmacy.",
+          "citation": "Ark. Const. amend. 98, § 14",
+          "source_ids": [
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Can I move my licensed site?",
+          "a": "depends",
+          "detail": "Only with Commission approval first. The new site must meet the same distance rule.",
+          "citation": "Commission Licensing Rules §§ IV.17, V.18",
+          "source_ids": [
+            "ar-mmc-licensing-rules"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-mmc-rules-amend98",
+        "ar-mmc-licensing-rules"
+      ]
+    },
+    {
+      "id": "track-trace",
+      "title": "Seed-to-sale tracking",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
+      ],
+      "plain": "Everyone uses the state tracking system, called ARSTEMS. Plants, seeds and clones get unique ID numbers. Log each event right away. An entry later than 24 hours can lead to discipline.",
+      "qa": [
+        {
+          "q": "Do I have to use the state system?",
+          "a": "yes",
+          "detail": "All licensed facilities use the state inventory tracking system and keep the software, hardware and connection it needs. You pay for tags and labels.",
+          "citation": "20 CAR § 810-1003; ABC Transporter Rules § 8.5",
+          "source_ids": [
+            "ar-car-810-1003",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Is there a deadline to enter a transaction?",
+          "a": "yes",
+          "detail": "Record it immediately. An entry not made within 24 hours, or missing required details, can bring suspension, revocation or a fine.",
+          "citation": "20 CAR §§ 810-1006(c), 810-1007(c), 810-1008(c)",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-car-810-1008"
+          ]
+        },
+        {
+          "q": "Do clones and small plants need tags?",
+          "a": "yes",
+          "detail": "Tag a clone at 8 inches or when it is planted, whichever is first. Every small plant has its own tag, on the plant or in the soil. At 24 inches or at flowering, whichever is first, the tag must be attached to the plant.",
+          "citation": "20 CAR § 810-1005(b)-(c)",
+          "source_ids": [
+            "ar-car-810-1005"
+          ]
+        },
+        {
+          "q": "Does each harvest need a batch number?",
+          "a": "yes",
+          "detail": "Record harvested plants as a batch with a unique number. Keep that number through final packaging.",
+          "citation": "20 CAR § 810-1004",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-car-810-1004"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ar-car-810-1003",
+        "ar-abc-transporter-rules",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-1008",
+        "ar-car-810-1005",
+        "ar-car-810-1004"
       ]
     },
     {
       "id": "security",
       "title": "Security",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
       ],
-      "plain": "Facilities follow federal security standards for controlled substances, keep grow areas enclosed and locked, and use monitored alarms with duress and panic features that work in a power outage. Visitors sign in, wear ID tags and are escorted.",
+      "plain": "Every facility needs a monitored alarm that works through a power outage, cameras that record around the clock, and strong locks. Marijuana goes in a rated safe, steel cabinet or vault.",
       "qa": [
         {
           "q": "Do I need a monitored alarm?",
           "a": "yes",
-          "detail": "With direct notice to a central monitoring company, plus duress and panic features.",
-          "citation": "Ark. Const. amend. 98, § 8(t)",
+          "detail": "It signals a central protection company or police, and also alerts one of your agents. It needs panic, duress, hold-up and failure alerts, and must work through a power outage of any length.",
+          "citation": "20 CAR §§ 810-404, 810-504, 810-604; ABC Transporter Rules § 7.3(C)",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-car-810-504",
+            "ar-car-810-604",
+            "ar-abc-transporter-rules"
           ]
         },
         {
-          "q": "Must visitors be escorted?",
+          "q": "Must cameras record all day and night?",
           "a": "yes",
-          "detail": "Visitors are logged, wear ID tags and are escorted.",
-          "citation": "Ark. Const. amend. 98, § 8(t)(1)(E)",
+          "detail": "24 hours a day, 7 days a week. Cultivation facilities, dispensaries and processors record at 10 frames per second or better, with date and time on every recording.",
+          "citation": "20 CAR §§ 810-405, 810-505, 810-605; ABC Transporter Rules § 7.3(D)",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-car-810-405",
+            "ar-car-810-505",
+            "ar-car-810-605",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Is 90 days of video enough?",
+          "a": "depends",
+          "detail": "Dispensaries and transporters: yes. The rule for cultivation facilities and processors sets a 90-day minimum but also calls for a digital archive kept for one year. Keep a full year to meet both.",
+          "citation": "20 CAR §§ 810-405(a)(4), (f), 810-505(a)(4), (f), 810-605(a)(4), (f); ABC Transporter Rules § 4.2",
+          "source_ids": [
+            "ar-car-810-405",
+            "ar-car-810-505",
+            "ar-car-810-605",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Do outside doors need more than a key lock?",
+          "a": "yes",
+          "detail": "Use commercial-grade locks and biometric access. Cultivation facilities, dispensaries and processors also need two-factor sign-in, in use at all times. Keep a record of who has access.",
+          "citation": "20 CAR §§ 810-402(b), 810-502, 810-602(b); ABC Transporter Rules § 7.3(B)",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-car-810-402",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Can product stay in display cases overnight?",
+          "a": "no",
+          "detail": "Dispensaries may use locked display cases during business hours. After hours, all product goes back into the safe, steel cabinet or vault.",
+          "citation": "20 CAR § 810-503(b)",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022"
+          ]
+        },
+        {
+          "q": "Do I keep floor plans on site?",
+          "a": "yes",
+          "detail": "Keep current plans that show cameras, alarm devices, storage, entrances and restricted areas. Give them to the ABC Division when it asks.",
+          "citation": "20 CAR §§ 810-402(c)-(d), 810-502, 810-602(c)-(d); ABC Transporter Rules § 7.3(B)",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Can visitors walk through a grow alone?",
+          "a": "no",
+          "detail": "Log them, give them a name tag and escort them at all times. A visitor may enter a limited access area only with government ID, at age 21 or older, and by invitation.",
+          "citation": "20 CAR § 810-703",
+          "source_ids": [
+            "ar-car-810-703"
+          ]
+        },
+        {
+          "q": "Can a contractor work alone?",
+          "a": "depends",
+          "detail": "Yes under video in ordinary areas. In a limited access area, only if no marijuana is stored there while they work, and still under video. Tell the ABC Division if a contractor will be there more than two days in a row.",
+          "citation": "20 CAR §§ 810-703(g), 810-804(a), 810-903(a); ABC Transporter Rules § 8.3",
+          "source_ids": [
+            "ar-car-810-703",
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-abc-transporter-rules"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-504",
+        "ar-car-810-604",
+        "ar-abc-transporter-rules",
+        "ar-car-810-405",
+        "ar-car-810-505"
       ]
     },
     {
       "id": "inventory-records",
       "title": "Inventory and records",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
       ],
-      "plain": "Do a full inventory at the start and then twice a year. Record every transaction and disposal and keep records at least three years. Transfers between facilities use trip tickets.",
+      "plain": "Do a full count before you open and every six months after that. Growers count plants every week. Keep records for the current year plus the three calendar years before it.",
       "qa": [
         {
-          "q": "How often do I do a full inventory?",
+          "q": "Is one full count a year enough?",
+          "a": "no",
+          "detail": "Count everything before you open, then every six months. The first repeat is due six months after the opening count.",
+          "citation": "20 CAR § 810-1002(2)",
+          "source_ids": [
+            "ar-car-810-1002"
+          ]
+        },
+        {
+          "q": "Do growers count plants every week?",
+          "a": "yes",
+          "detail": "Count all plants by hand each week. Keep those records at the facility for at least 3 years. This also covers dispensaries that grow.",
+          "citation": "20 CAR § 810-1005(f)",
+          "source_ids": [
+            "ar-car-810-1005"
+          ]
+        },
+        {
+          "q": "Is three years enough for my records?",
+          "a": "no",
+          "detail": "The ABC rule is longer than the constitution's three years: keep the current year plus the three calendar years before it.",
+          "citation": "20 CAR § 810-301; ABC Transporter Rules § 4.1; Ark. Const. amend. 98, § 10(b)(5)",
+          "source_ids": [
+            "ar-car-810-301",
+            "ar-abc-transporter-rules",
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Do I have to certify my scales?",
+          "a": "yes",
+          "detail": "Have every scale certified once every 12 months by the Department of Agriculture or a certified private scale company. Show the report when asked.",
+          "citation": "20 CAR § 810-1404",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ar-car-810-1002",
+        "ar-car-810-1005",
+        "ar-car-810-301",
+        "ar-abc-transporter-rules",
+        "ar-mmc-rules-amend98",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Lab testing",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Every batch is tested before it is sold or transferred. Only lab employees may take the samples. A batch that fails for pesticides can never be fixed. It must be destroyed.",
+      "qa": [
+        {
+          "q": "Can I sell or accept a batch that was not tested?",
+          "a": "no",
+          "detail": "Cultivation facilities and dispensaries may not transfer, or accept a transfer of, usable marijuana that has not been sampled and tested.",
+          "citation": "20 CAR § 202-105(a)(2)",
+          "source_ids": [
+            "ar-car-202-105"
+          ]
+        },
+        {
+          "q": "Is there a batch size limit for flower?",
+          "a": "yes",
+          "detail": "No more than 10 pounds.",
+          "citation": "20 CAR § 202-107(a)(1)",
+          "source_ids": [
+            "ar-car-202-107"
+          ]
+        },
+        {
+          "q": "Is flower tested for heavy metals and pesticides?",
+          "a": "yes",
+          "detail": "Each batch is tested for pesticides, heavy metals, water activity and moisture, and THC and CBD. Microbial testing covers each harvest lot, or applies when the state asks in writing.",
+          "citation": "20 CAR § 202-105(c)",
+          "source_ids": [
+            "ar-car-202-105"
+          ]
+        },
+        {
+          "q": "Do concentrates need a solvent test?",
           "a": "depends",
-          "detail": "An initial comprehensive inventory, then biannually.",
-          "citation": "Ark. Const. amend. 98, § 10(b)(6); 24(g)",
+          "detail": "Yes, unless you used no listed solvent and only a mechanical process, or used only water, animal fat or vegetable oil. Every process lot is also tested for pesticides, heavy metals, and THC and CBD.",
+          "citation": "20 CAR § 202-106",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-car-202-106"
           ]
         },
         {
-          "q": "Do I keep records at least three years?",
+          "q": "Do edibles and vapes need testing in finished form?",
           "a": "yes",
-          "detail": "Disposal and transaction records are kept at least three years.",
-          "citation": "Ark. Const. amend. 98, § 10(b)(5); 24(g)",
+          "detail": "A 2025 law says all processed products are tested after they are fully processed and ready for packaging. Tests cover pesticides, heavy metals, microbes, leftover solvents, THC and CBD.",
+          "citation": "Ark. Code § 20-56-309 (Act 491 of 2025)",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-act-491-2025"
           ]
         },
         {
-          "q": "Do transfers need a trip ticket?",
-          "a": "yes",
-          "detail": "Trip tickets are required for transfers between cultivation facilities and dispensaries.",
-          "citation": "Ark. Const. amend. 98, § 11(b)(3)",
-          "source_ids": [
-            "ar-mmc-rules-amend98"
-          ]
-        }
-      ],
-      "source_ids": [
-        "ar-mmc-rules-amend98"
-      ]
-    },
-    {
-      "id": "employees",
-      "title": "Employees (agents)",
-      "applies_to": [
-        "all"
-      ],
-      "plain": "Every agent must be 21 or older, pass state and FBI background checks, and register with the ABC Division. Agent cards expire each June 30 (one year after issue for processor and transporter agents).",
-      "qa": [
-        {
-          "q": "Can I hire someone who is 19?",
+          "q": "Can my own staff pull the samples?",
           "a": "no",
-          "detail": "Agents must be 21 or older.",
-          "citation": "Ark. Const. amend. 98, § 2, 9",
+          "detail": "Only people employed by the lab may take samples. They can do it at your site, or you can take the batch to the lab.",
+          "citation": "20 CAR § 202-109(a)-(b)",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-car-202-109"
           ]
         },
         {
-          "q": "Do agents need a state ID card?",
+          "q": "Can a failed test be run again?",
           "a": "yes",
-          "detail": "Register with the ABC Division and pass state and FBI checks. People with an excluded felony cannot register.",
-          "citation": "Ark. Const. amend. 98, § 9, 25",
+          "detail": "The same lab may retest the sample. If it passes, a different lab must take new samples and confirm the result.",
+          "citation": "20 CAR § 202-117(a)",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-car-202-117"
           ]
         },
         {
-          "q": "Does a dispensary need a pharmacist consultant?",
-          "a": "yes",
-          "detail": "Dispensaries must have a pharmacist consultant, train staff and have policies for refusing impaired customers.",
-          "citation": "Ark. Const. amend. 98, § 8(s)",
-          "source_ids": [
-            "ar-mmc-rules-amend98"
-          ]
-        }
-      ],
-      "source_ids": [
-        "ar-mmc-rules-amend98"
-      ]
-    },
-    {
-      "id": "advertising",
-      "title": "Advertising",
-      "applies_to": [
-        "all"
-      ],
-      "plain": "The ABC Division sets advertising limits. The constitution lists artwork, building signs, product shapes and flavors, displays visible from outside and other marketing as areas it controls.",
-      "qa": [
-        {
-          "q": "Can product displays be visible from the street?",
+          "q": "Can I fix a batch that failed for pesticides?",
           "a": "no",
-          "detail": "Indoor displays visible from outside are among the restricted areas.",
-          "citation": "Ark. Const. amend. 98, § 8(e)(8)",
+          "detail": "It must be destroyed.",
+          "citation": "20 CAR § 202-117(g)(1)",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-car-202-117"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that failed for microbes, solvents or moisture?",
+          "a": "yes",
+          "detail": "Sterilize it by making concentrate, reduce the solvent, or dry it longer. Then have it sampled and tested again. If it fails after that, destroy it.",
+          "citation": "20 CAR § 202-117(d)-(f), (i)",
+          "source_ids": [
+            "ar-car-202-117"
+          ]
+        },
+        {
+          "q": "Do lab results expire?",
+          "a": "yes",
+          "detail": "Test results expire after one year.",
+          "citation": "Department of Health Rules (2017), App. A § II(H)",
+          "source_ids": [
+            "ar-adh-rules-2017"
+          ]
+        },
+        {
+          "q": "Does a lab report failed tests to the state?",
+          "a": "yes",
+          "detail": "Within 24 hours after data review, by electronic report to the Department of Health. That must be before or at the same time as it tells the customer. Water activity failures are the exception.",
+          "citation": "Department of Health Rules (2017), App. A § II(A), (F)",
+          "source_ids": [
+            "ar-adh-rules-2017"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-car-202-105",
+        "ar-car-202-107",
+        "ar-car-202-106",
+        "ar-act-491-2025",
+        "ar-car-202-109",
+        "ar-car-202-117"
       ]
     },
     {
       "id": "packaging-labeling",
-      "title": "Packaging and edibles",
+      "title": "Packaging and labels",
       "applies_to": [
+        "cultivation",
         "manufacturing",
         "retail"
       ],
-      "plain": "Packaging must be child-resistant. Edibles are capped at 10 mg of THC per portion and each portion must be marked. Smokable products carry a health warning.",
+      "plain": "Patient packages must be child-proof, sealed and not appealing to minors. Edibles are capped at 10 mg of THC per portion. The Department of Health sets the label list. A revised label rule was approved by lawmakers in December 2026 but had not taken effect when this page was checked.",
       "qa": [
         {
           "q": "Can an edible portion have more than 10 mg THC?",
           "a": "no",
-          "detail": "No more than 10 mg active THC per portion, physically marked.",
-          "citation": "Ark. Const. amend. 98, § 8(e)(5)",
+          "detail": "No more than 10 mg of active THC in each portion, and each portion must be physically marked. If you cannot tell portions apart, the whole item may not exceed 10 mg.",
+          "citation": "Ark. Const. amend. 98, § 8(e)(5); 20 CAR § 810-1204",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-mmc-rules-amend98",
+            "ar-dfa-abc-cdp-rules-2022"
           ]
         },
         {
           "q": "Must packaging be child-resistant?",
           "a": "yes",
-          "detail": "Patient containers must be child-proof (tested under 16 C.F.R. § 1700.20), sealed, traceable and food compliant, and not shaped or designed to appeal to minors.",
-          "citation": "Ark. Const. amend. 98, § 8(e)(8)(D); 20 CAR § 810-1301(a)(2)",
+          "detail": "Patient containers must be sealed, traceable, food compliant and child-proof, tested under 16 C.F.R. § 1700.20.",
+          "citation": "20 CAR § 810-1301",
           "source_ids": [
-            "ar-mmc-rules-amend98",
             "ar-car-810-1301"
+          ]
+        },
+        {
+          "q": "Can a package look like candy or a cartoon?",
+          "a": "no",
+          "detail": "No package may be shaped like animals, vehicles, people or characters, copy children's products, or closely resemble familiar food, drinks or candy.",
+          "citation": "20 CAR § 810-1301",
+          "source_ids": [
+            "ar-car-810-1301"
+          ]
+        },
+        {
+          "q": "Does flower need a harvest date and lab name on the label?",
+          "a": "yes",
+          "detail": "The label also lists the producer and its number, a unique ID, strain, net weight, THC and CBD, activation time, test batch number and date, the universal symbol and three warnings.",
+          "citation": "20 CAR § 202-104(b)",
+          "source_ids": [
+            "ar-car-202-104"
+          ]
+        },
+        {
+          "q": "Can a dispensary sell product with a wrong label?",
+          "a": "no",
+          "detail": "Return it to whoever transferred it and record who, what and when, or dispose of it as the Department of Health directs.",
+          "citation": "20 CAR § 202-104(a)(3)",
+          "source_ids": [
+            "ar-car-202-104"
+          ]
+        },
+        {
+          "q": "Are label rules about to change?",
+          "a": "yes",
+          "detail": "The Legislative Council was reported to have approved the revised rules on December 18, 2026. They still had to be filed. They add a Poison Control number, a new symbol and edible allergy warnings. Check the final text before you reprint labels.",
+          "citation": "Department of Health rule summary, 20 CAR pt. 202 (2026)",
+          "source_ids": [
+            "ar-adh-2026-summary",
+            "ar-herald-2026"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-mmc-rules-amend98",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-1301",
+        "ar-car-202-104",
+        "ar-adh-2026-summary",
+        "ar-herald-2026"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising and signs",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
+      ],
+      "plain": "Growers, processors and transporters may not advertise to the public. Dispensaries may, with four required warnings and limits on place, audience and content.",
+      "qa": [
+        {
+          "q": "Can a grower or processor advertise to the public?",
+          "a": "no",
+          "detail": "Cultivation facilities may market directly to dispensaries. Processors may market to cultivation facilities and dispensaries. Transporters may market only to licensed facilities and approved labs.",
+          "citation": "20 CAR § 810-1701(a); ABC Transporter Rules §§ 10.1, 10.2",
+          "source_ids": [
+            "ar-car-810-1701",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Do dispensary ads need warnings?",
+          "a": "yes",
+          "detail": "Four: patients only and away from children, risks in pregnancy and breastfeeding, not approved by the FDA, and no driving or running machinery while under the influence.",
+          "citation": "20 CAR § 810-1701(b)",
+          "source_ids": [
+            "ar-car-810-1701"
+          ]
+        },
+        {
+          "q": "Can I run an online or radio ad?",
+          "a": "depends",
+          "detail": "Dispensaries may if reliable evidence shows no more than 30% of the audience is expected to be under 18. Give that evidence to the ABC Division when asked.",
+          "citation": "20 CAR § 810-1701(b)",
+          "source_ids": [
+            "ar-car-810-1701"
+          ]
+        },
+        {
+          "q": "Can I put up an ad near a school?",
+          "a": "no",
+          "detail": "Dispensaries may not advertise within 1,000 feet of a school or day care, on public transit vehicles or shelters, or on public property.",
+          "citation": "20 CAR § 810-1701(b)",
+          "source_ids": [
+            "ar-car-810-1701"
+          ]
+        },
+        {
+          "q": "Can I offer coupons or rebates?",
+          "a": "no",
+          "detail": "Licensed facilities may not. The one exception is a promotion in a compassionate care plan you gave the Commission with your license application.",
+          "citation": "20 CAR § 810-1701(b)(6)",
+          "source_ids": [
+            "ar-car-810-1701"
+          ]
+        },
+        {
+          "q": "Can I use a green cross?",
+          "a": "no",
+          "detail": "Cultivation facilities and dispensaries may not use crosses, a caduceus or other medical symbols in ads. Building signs may not show them either.",
+          "citation": "20 CAR §§ 810-1701(a)(4), 810-1702",
+          "source_ids": [
+            "ar-car-810-1701",
+            "ar-car-810-1702"
+          ]
+        },
+        {
+          "q": "Is there a limit on building signs?",
+          "a": "yes",
+          "detail": "No more than three signs visible from the public right-of-way, each up to 36 square feet, showing your business name. Place them inside a window or attached to the building.",
+          "citation": "20 CAR § 810-1702",
+          "source_ids": [
+            "ar-car-810-1702"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ar-car-810-1701",
+        "ar-abc-transporter-rules",
+        "ar-car-810-1702"
       ]
     },
     {
       "id": "waste",
       "title": "Waste",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
       ],
-      "plain": "Have procedures for destroying undispensed marijuana and record each disposal.",
+      "plain": "Weigh waste, record it, tell the ABC Division at least 72 hours ahead, then grind and mix it on camera. Transporters do not destroy product. They return it to where it came from.",
       "qa": [
         {
-          "q": "Must each disposal be recorded?",
+          "q": "Do I tell the state before I destroy waste?",
           "a": "yes",
-          "detail": "Disposal is recorded and the record kept at least three years.",
-          "citation": "Ark. Const. amend. 98, § 8(e)(9); 10(b)(5)(A)",
+          "detail": "At least 72 hours before you make it unusable and dispose of it. Include the weight.",
+          "citation": "20 CAR § 810-1801(d)",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-car-810-1801"
+          ]
+        },
+        {
+          "q": "Is there a mixing rule?",
+          "a": "yes",
+          "detail": "Grind it and mix it with other ground material so that at least 50% of the volume is not cannabis waste.",
+          "citation": "20 CAR § 810-1801(g)",
+          "source_ids": [
+            "ar-car-810-1801"
+          ]
+        },
+        {
+          "q": "Do I weigh waste and log it?",
+          "a": "yes",
+          "detail": "Weigh all waste and record it in the tracking system. Keep disposal records for the current year plus three years.",
+          "citation": "20 CAR §§ 810-1801(c), 810-301(1)",
+          "source_ids": [
+            "ar-car-810-1801",
+            "ar-car-810-301"
+          ]
+        },
+        {
+          "q": "Can a transporter destroy returned product?",
+          "a": "no",
+          "detail": "Return unusable marijuana, or product the Division orders back, to the facility it came from.",
+          "citation": "ABC Transporter Rules §§ 8.6, 9.2",
+          "source_ids": [
+            "ar-abc-transporter-rules"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-car-810-1801",
+        "ar-car-810-301",
+        "ar-abc-transporter-rules"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Growing, chemicals and extraction",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Growers work from a written operations plan and log every spray. Makers who use solvents follow strict equipment and purity rules.",
+      "qa": [
+        {
+          "q": "Do I need a written plan to grow?",
+          "a": "yes",
+          "detail": "The operations plan covers procedures for each production area, and which chemicals and pesticides you apply, when and how.",
+          "citation": "20 CAR § 810-1101",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022"
+          ]
+        },
+        {
+          "q": "Can I use a pesticide that is not in my plan?",
+          "a": "no",
+          "detail": "Pesticides and chemicals may be applied only as the operations plan provides.",
+          "citation": "20 CAR § 810-1106(a)",
+          "source_ids": [
+            "ar-car-810-1106"
+          ]
+        },
+        {
+          "q": "Do I log each spray?",
+          "a": "yes",
+          "detail": "Record date and time, who applied it, plant batch numbers, product name, EPA registration number and amount.",
+          "citation": "20 CAR § 810-1106(c)",
+          "source_ids": [
+            "ar-car-810-1106"
+          ]
+        },
+        {
+          "q": "Can a dispensary grow its own?",
+          "a": "yes",
+          "detail": "Up to 50 mature plants at a time, and no more than 50 mature plants harvested in a month.",
+          "citation": "20 CAR §§ 810-1102, 810-1103; Ark. Const. amend. 98, § 8(m)",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Can I extract with canned butane?",
+          "a": "no",
+          "detail": "Canned fuel made for camp stoves, torches or lighters is banned. Hydrocarbon solvents must be at least 99% pure and used in a professional closed-loop system.",
+          "citation": "20 CAR § 810-1205(a)-(b)",
+          "source_ids": [
+            "ar-car-810-1205"
+          ]
+        },
+        {
+          "q": "Does my extraction system need sign-off?",
+          "a": "yes",
+          "detail": "The local fire code official approves the equipment and facility. A licensed engineer certifies that the closed-loop system is safe for its use.",
+          "citation": "20 CAR § 810-1205(b)(6)-(7)",
+          "source_ids": [
+            "ar-car-810-1205"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-1106",
+        "ar-mmc-rules-amend98",
+        "ar-car-810-1205"
+      ]
+    },
+    {
+      "id": "employees",
+      "title": "Employees (agents)",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
+      ],
+      "plain": "Everyone who works for you needs an ABC registry card before the first shift. Dispensaries also need a pharmacist consultant who trains staff every year.",
+      "qa": [
+        {
+          "q": "Can I hire someone who is 19?",
+          "a": "no",
+          "detail": "Agents must be at least 21.",
+          "citation": "20 CAR §§ 810-102, 810-2009(a)(1); ABC Transporter Rules § 11",
+          "source_ids": [
+            "ar-car-810-102",
+            "ar-car-810-2009",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Can a new hire start while the card is pending?",
+          "a": "no",
+          "detail": "The card comes first. Give the new hire a completed Notice of Intent to Hire to send to the ABC Division.",
+          "citation": "20 CAR §§ 810-1902, 810-2001(a); ABC Transporter Rules § 5",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-car-810-2001",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Is there a card fee?",
+          "a": "yes",
+          "detail": "$50, paid as $25 with the application and $25 after approval. Renewal is $50, plus $25 if late.",
+          "citation": "20 CAR §§ 810-2004, 810-2007(c), (e); ABC Transporter Rules §§ 11.4, 11.5",
+          "source_ids": [
+            "ar-car-810-2004",
+            "ar-car-810-2007",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Do all cards expire June 30?",
+          "a": "depends",
+          "detail": "Under the ABC rules, cards for cultivation, dispensary and processor agents end June 30. Transporter cards last one year. The constitution says processor cards also last one year, so go by the date printed on the card.",
+          "citation": "20 CAR § 810-2007(a); ABC Transporter Rules § 11; Ark. Const. amend. 98, § 25",
+          "source_ids": [
+            "ar-car-810-2007",
+            "ar-abc-transporter-rules",
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Do I tell the state when someone leaves?",
+          "a": "yes",
+          "detail": "File a Notice of Separation within 7 days of the last day worked.",
+          "citation": "20 CAR §§ 810-1903, 810-2008; ABC Transporter Rules §§ 5.3(B), 11.8",
+          "source_ids": [
+            "ar-car-810-1903",
+            "ar-car-810-2008",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Does a dispensary need a pharmacist consultant?",
+          "a": "yes",
+          "detail": "The pharmacist trains agents at least every 12 months from opening and must be reachable by phone during all operating hours.",
+          "citation": "Ark. Const. amend. 98, § 8(s); 20 CAR § 810-1905",
+          "source_ids": [
+            "ar-mmc-rules-amend98",
+            "ar-dfa-abc-cdp-rules-2022"
+          ]
+        },
+        {
+          "q": "Can a volunteer deliver product?",
+          "a": "no",
+          "detail": "Dispensary volunteers need a card too, and they may not dispense or transport marijuana.",
+          "citation": "Ark. Const. amend. 98, § 11(b)(2)(B); 20 CAR § 810-1901(b)",
+          "source_ids": [
+            "ar-mmc-rules-amend98",
+            "ar-car-810-1901"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ar-car-810-102",
+        "ar-car-810-2009",
+        "ar-abc-transporter-rules",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-2001",
+        "ar-car-810-2004"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Purchase limits",
+      "title": "Sales and purchase limits",
       "applies_to": [
         "retail"
       ],
-      "plain": "Patients and caregivers may buy up to 2.5 ounces in any 14-day period, counting all dispensaries together.",
+      "plain": "A patient may get up to 2.5 ounces in any 14 days, counting all dispensaries. Check ID, card and limit in the tracking system before every sale.",
       "qa": [
         {
           "q": "Is there a 14-day purchase limit?",
           "a": "yes",
-          "detail": "2.5 ounces per patient or caregiver in any 14 days, across all dispensaries.",
-          "citation": "Ark. Const. amend. 98, § 10(b)(8)",
+          "detail": "2.5 ounces of usable marijuana in any 14-day period, across all dispensaries.",
+          "citation": "Ark. Const. amend. 98, § 10(b)(8); 20 CAR § 810-1501(a)(5)",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-mmc-rules-amend98",
+            "ar-car-810-1501"
+          ]
+        },
+        {
+          "q": "Can I sell to an out-of-state patient?",
+          "a": "yes",
+          "detail": "With a card or its equivalent from their state, plus proof of registration with the Arkansas Department of Health. The same 2.5-ounce limit applies.",
+          "citation": "20 CAR §§ 810-1501(b), 810-2105(3)(B)",
+          "source_ids": [
+            "ar-car-810-1501",
+            "ar-car-810-2105"
+          ]
+        },
+        {
+          "q": "Can I be open past 10 p.m.?",
+          "a": "no",
+          "detail": "Dispensary hours are 7 a.m. to 10 p.m. at most.",
+          "citation": "20 CAR § 810-801(a)",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022"
+          ]
+        },
+        {
+          "q": "Can I give a patient a free sample?",
+          "a": "no",
+          "detail": "Giving away samples is a listed violation, with a fine of up to $5,000 or loss of the license.",
+          "citation": "20 CAR § 810-2105(5)",
+          "source_ids": [
+            "ar-car-810-2105"
+          ]
+        },
+        {
+          "q": "Can I sell pipes, bongs or pre-rolls?",
+          "a": "no",
+          "detail": "Dispensaries may not sell items that need marijuana to be burned. The rule lists pipes, water pipes, bongs, chillums, roach clips and rolling papers, including pre-rolled products.",
+          "citation": "20 CAR § 810-1502(b)(2)",
+          "source_ids": [
+            "ar-car-810-1502"
+          ]
+        },
+        {
+          "q": "Can patients use marijuana in the store?",
+          "a": "no",
+          "detail": "No use on the premises, and no vending or self-service machines.",
+          "citation": "20 CAR § 810-1501(c)-(d)",
+          "source_ids": [
+            "ar-car-810-1501"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-mmc-rules-amend98",
+        "ar-car-810-1501",
+        "ar-car-810-2105",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-1502"
       ]
     },
     {
       "id": "delivery-transport",
       "title": "Delivery and transport",
       "applies_to": [
-        "retail",
-        "distribution"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
       ],
-      "plain": "Dispensaries may deliver to registered patients and caregivers. Licensed transporters and distributors move product between businesses. Volunteers may not transport.",
+      "plain": "Every load needs a printed manifest, a locked compartment, an unmarked and alarmed vehicle, and two employees. Dispensaries may deliver to a patient's home.",
       "qa": [
         {
           "q": "Can a dispensary deliver to a patient?",
           "a": "yes",
-          "detail": "Dispensaries may deliver to qualifying patients and caregivers on the day the order is processed, 9 a.m. to 7 p.m., only to the Arkansas home on the registry card, with two employees in an alarmed, unmarked vehicle.",
-          "citation": "Ark. Const. amend. 98, § 8(m)(1)(A); 20 CAR § 810-1609",
+          "detail": "The same day the order is processed, from 9 a.m. to 7 p.m., and only to the Arkansas home on the registry card.",
+          "citation": "20 CAR § 810-1609; Ark. Const. amend. 98, § 8(m)",
           "source_ids": [
-            "ar-mmc-rules-amend98",
+            "ar-car-810-1609",
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Can I deliver to a hotel or an office?",
+          "a": "no",
+          "detail": "Dorms, hotels, motels, bed-and-breakfasts and businesses do not count as a residence.",
+          "citation": "20 CAR § 810-1609",
+          "source_ids": [
             "ar-car-810-1609"
           ]
         },
         {
-          "q": "Can a volunteer drive product?",
+          "q": "Can one driver make a run alone?",
           "a": "no",
-          "detail": "Volunteer agents may not dispense or transport marijuana.",
-          "citation": "Ark. Const. amend. 98, § 11(b)(2)(B)(ii)",
+          "detail": "At least two employees ride whenever marijuana is on board, and one stays with the vehicle at all times.",
+          "citation": "20 CAR §§ 810-1607, 810-1609; ABC Transporter Rules § 7.2(B)(v)",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-car-810-1607",
+            "ar-car-810-1609",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Can I move product between businesses at night?",
+          "a": "no",
+          "detail": "Only from 7 a.m. to 9 p.m. A transporter's vehicle that is out after hours goes straight back to its facility.",
+          "citation": "20 CAR §§ 810-701(c), 810-801(b), 810-901(b); ABC Transporter Rules § 8.1",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Can I accept a load without a manifest?",
+          "a": "no",
+          "detail": "Refuse it. When a load is good, enter the quantities and ID numbers in the tracking system.",
+          "citation": "20 CAR § 810-1604; ABC Transporter Rules § 8.2",
+          "source_ids": [
+            "ar-car-810-1604",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Do I report a breakdown?",
+          "a": "yes",
+          "detail": "Call the ABC Division immediately after an accident or a failure that stops the vehicle for more than two hours away from a licensed site. For patient deliveries, call immediately if the vehicle is disabled and needs a tow.",
+          "citation": "20 CAR §§ 810-1608(b), 810-1609; ABC Transporter Rules § 7.2(A)",
+          "source_ids": [
+            "ar-car-810-1608",
+            "ar-car-810-1609",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Can a transporter hold product overnight?",
+          "a": "depends",
+          "detail": "Only when delivery cannot be finished on time, in approved storage at its licensed site. More than 24 hours needs written approval from the ABC Division.",
+          "citation": "ABC Transporter Rules §§ 7.3, 12.1(D)(xvi)",
+          "source_ids": [
+            "ar-abc-transporter-rules"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-car-810-1609",
+        "ar-mmc-rules-amend98",
+        "ar-car-810-1607",
+        "ar-abc-transporter-rules",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-1604"
+      ]
+    },
+    {
+      "id": "taxes",
+      "title": "Taxes",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Arkansas adds a 4% special privilege tax on top of regular state and local sales tax. The tax no longer has an end date.",
+      "qa": [
+        {
+          "q": "Is there a special marijuana tax?",
+          "a": "yes",
+          "detail": "4% of gross receipts from each sale of usable marijuana. Cultivation facilities, dispensaries and other marijuana businesses collect and pay it.",
+          "citation": "Ark. Code § 26-57-1504",
+          "source_ids": [
+            "ar-code-26-57-1504"
+          ]
+        },
+        {
+          "q": "Do patients pay sales tax too?",
+          "a": "yes",
+          "detail": "State and local sales tax apply at the same rate as other goods. The state rate is 6.5%.",
+          "citation": "Ark. Const. amend. 98, § 17(a)",
+          "source_ids": [
+            "ar-mmc-rules-amend98",
+            "ar-talkbusiness-2026"
+          ]
+        },
+        {
+          "q": "Did the 4% tax end in 2025?",
+          "a": "no",
+          "detail": "It was set to expire July 1, 2025. Act 380 of 2025 repealed that end date.",
+          "citation": "Act 380 of 2025 (repealing Ark. Code § 26-57-1507)",
+          "source_ids": [
+            "ar-act-380-2025"
+          ]
+        },
+        {
+          "q": "Did federal rescheduling change what I can deduct?",
+          "a": "depends",
+          "detail": "News reports say medical marijuana moved to federal Schedule III on April 22, 2026, and an accountant quoted there expects normal business deductions. Confirm with your tax preparer before you file.",
+          "citation": "Talk Business & Politics, September 2026",
+          "source_ids": [
+            "ar-talkbusiness-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ar-code-26-57-1504",
+        "ar-mmc-rules-amend98",
+        "ar-talkbusiness-2026",
+        "ar-act-380-2025"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections",
+      "title": "Inspections, recalls and penalties",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
       ],
-      "plain": "The ABC Division may inspect to check security, inventories, transaction records and three-year record keeping, and sets a penalty schedule by rule.",
+      "plain": "The ABC Division can inspect at any time without a warrant and comes at least every six months. Fines run up to $5,000 a violation. You have 10 days to answer a notice.",
       "qa": [
         {
-          "q": "Can the ABC Division inspect my records?",
-          "a": "yes",
-          "detail": "It may check security, inventories, transaction records and record keeping.",
-          "citation": "Ark. Const. amend. 98, § 24(g)",
+          "q": "Does the state need a warrant to inspect?",
+          "a": "no",
+          "detail": "Officials may inspect the premises, product, records and computers at any time. You and your staff must let them in.",
+          "citation": "20 CAR § 810-201; ABC Transporter Rules § 6",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Will I be inspected on a schedule?",
+          "a": "yes",
+          "detail": "At least once every six months for cultivation facilities, dispensaries and processors. At least once every 12 months for transporters.",
+          "citation": "20 CAR § 810-203; ABC Transporter Rules § 6.3",
+          "source_ids": [
+            "ar-dfa-abc-cdp-rules-2022",
+            "ar-abc-transporter-rules"
+          ]
+        },
+        {
+          "q": "Is there a deadline to report a hazardous product?",
+          "a": "yes",
+          "detail": "Dispensaries tell the ABC Division and the Department of Health within 24 hours of finding it.",
+          "citation": "20 CAR § 810-1503",
+          "source_ids": [
+            "ar-car-810-1503"
+          ]
+        },
+        {
+          "q": "Can I be fined for what an employee does?",
+          "a": "yes",
+          "detail": "A license can be suspended, revoked or fined up to $5,000 for a violation by the licensee or its employees or agents.",
+          "citation": "20 CAR §§ 810-2103, 810-2104, 810-2105",
+          "source_ids": [
+            "ar-car-810-2103",
+            "ar-car-810-2104",
+            "ar-car-810-2105"
+          ]
+        },
+        {
+          "q": "Is there a deadline to answer a violation notice?",
+          "a": "yes",
+          "detail": "Reply in writing within 10 days of service. Accept the penalty or ask for a hearing. If you do not reply, the Director enters an order.",
+          "citation": "20 CAR § 810-2201(f)(4), (i); ABC Transporter Rules § 12.2(G)",
+          "source_ids": [
+            "ar-car-810-2201",
+            "ar-abc-transporter-rules"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-abc-transporter-rules",
+        "ar-car-810-1503",
+        "ar-car-810-2103",
+        "ar-car-810-2104",
+        "ar-car-810-2105"
       ]
     },
     {
       "id": "ownership-changes",
-      "title": "Transfers and ownership",
+      "title": "Transfers and ownership changes",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
       ],
-      "plain": "Licenses transfer only with Commission approval and only to natural persons. Owners who had a license revoked before are barred.",
+      "plain": "Get Commission approval before you sell, move or change owners, board members or officers. Tell the Commission 14 days ahead of other changes that could affect your license.",
       "qa": [
         {
           "q": "Can I sell my license without approval?",
           "a": "no",
-          "detail": "Transfers need Commission approval and go only to natural persons.",
-          "citation": "Ark. Const. amend. 98, § 8(q)",
+          "detail": "A dispensary or cultivation license transfers only with Commission approval, and only to a natural person. Making the change without approval costs you the license.",
+          "citation": "Ark. Const. amend. 98, § 8(q); 20 CAR §§ 800-216, 800-317",
           "source_ids": [
-            "ar-mmc-rules-amend98"
+            "ar-mmc-rules-amend98",
+            "ar-car-800-317",
+            "ar-mmc-licensing-rules",
+            "ar-mmc-mgmt-draft"
+          ]
+        },
+        {
+          "q": "Can I add a board member without telling anyone?",
+          "a": "no",
+          "detail": "A dispensary or cultivation entity needs Commission approval to change its owners, board members or officers.",
+          "citation": "20 CAR §§ 800-216(d), 800-317(d)",
+          "source_ids": [
+            "ar-car-800-317",
+            "ar-mmc-licensing-rules",
+            "ar-mmc-mgmt-draft"
+          ]
+        },
+        {
+          "q": "Do I give notice before a change in my floor plan?",
+          "a": "yes",
+          "detail": "Dispensaries and cultivation facilities write to the Commission at least 14 days ahead. A bigger or smaller footprint or production capacity counts.",
+          "citation": "20 CAR §§ 800-215, 800-315(b)-(c)",
+          "source_ids": [
+            "ar-car-800-315",
+            "ar-mmc-licensing-rules",
+            "ar-mmc-mgmt-draft"
+          ]
+        },
+        {
+          "q": "Do I report an owner's felony arrest?",
+          "a": "yes",
+          "detail": "Write to the Commission 14 days ahead when you can, or immediately once you learn of it. The same goes for a bankruptcy filing, a closure longer than 15 days and a permanent closure.",
+          "citation": "20 CAR §§ 800-215, 800-315(b)-(c), 800-405; 006.28.20 Ark. Code R. § 002, IV(5)",
+          "source_ids": [
+            "ar-car-800-315",
+            "ar-mmc-licensing-rules",
+            "ar-mmc-mgmt-draft",
+            "ar-mmc-transporter-licensing"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-mmc-rules-amend98",
+        "ar-car-800-317",
+        "ar-mmc-licensing-rules",
+        "ar-mmc-mgmt-draft",
+        "ar-car-800-315",
+        "ar-mmc-transporter-licensing"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Money, contracts and doctors",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail"
+      ],
+      "plain": "The rules read for this guide set no banking procedure. They do limit money ties with doctors, and applicants must prove they have the money to open.",
+      "qa": [
+        {
+          "q": "Can I pay a doctor who certifies patients?",
+          "a": "no",
+          "detail": "Physicians may not take payment from, or offer it to, a dispensary or cultivation facility.",
+          "citation": "Ark. Const. amend. 98, § 15(1)",
+          "source_ids": [
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Can a certifying doctor own part of my business?",
+          "a": "no",
+          "detail": "A physician who certifies patients may not hold an economic interest in a dispensary or cultivation facility.",
+          "citation": "Ark. Const. amend. 98, § 15(4)",
+          "source_ids": [
+            "ar-mmc-rules-amend98"
+          ]
+        },
+        {
+          "q": "Do applicants have to prove they have cash?",
+          "a": "yes",
+          "detail": "Dispensary applicants show $200,000 in assets or a surety bond, plus $100,000 in liquid assets. Cultivation applicants show $1,000,000, plus $500,000 in liquid assets.",
+          "citation": "20 CAR § 800-304(c); Commission Licensing Rules § IV.4(c)",
+          "source_ids": [
+            "ar-car-800-304",
+            "ar-mmc-licensing-rules"
+          ]
+        }
+      ],
+      "source_ids": [
+        "ar-mmc-rules-amend98",
+        "ar-car-800-304",
+        "ar-mmc-licensing-rules"
       ]
     }
   ],
@@ -446,31 +1383,220 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail"
+        "cultivation"
       ],
-      "citation": "20 CAR §§ 810-402(b), 810-405, 810-505, 810-604, 810-605, 810-606; Ark. Const. amend. 98, § 8(t)",
+      "citation": "20 CAR §§ 810-401 to 810-406, 810-704; Ark. Const. amend. 98, § 8(t)",
       "must_include": [
-        "Alarm on every point of entry and exit (doors, windows, loading bays, skylights, roof mechanisms) and rooms with exterior walls, safes or product, signaling a central protection company or police, with a designated agent also notified",
-        "Panic, duress and hold-up features, failure notification, and alarm operation through any power outage",
-        "Cultivation: commercial-grade locks on external doors and gates, biometric two-factor access on external locks in use at all times, and a record of employees with access",
-        "Cameras recording 24 hours a day, 7 days a week, at least 10 frames per second, with date and time stamps, still-image capability and an on-site video printer; working during power outages",
-        "Camera coverage of all entry and exit points, rooms with exterior walls, disposal areas, point-of-sale and patient areas (dispensaries), and parking and alley areas",
-        "Keep all recordings at least 90 days; cultivation facilities and processors also keep a one-year digital archive",
-        "Surveillance controls limited to authorized staff, named to the ABC Division on request",
-        "Current facility plans showing cameras, alarm devices and restricted areas kept on site (cultivation)",
-        "Processors: lighting and landscaping that leave no hiding places, walls or fencing shielding operations, and no odor detectable outside",
-        "Visitor log, ID tags and escorts (amendment 98)"
+        "Alarm on every way in and out (doors, windows, loading bays, skylights, retractable roof), rooms with outside walls, rooms with a safe and rooms where marijuana is kept. It signals a central protection company or police and also a designated agent",
+        "Panic device, silent duress and hold-up alarms, alerts to you and law enforcement when the alarm fails, and power through an outage of any length",
+        "Cameras that record 24 hours a day, 7 days a week, at 10 frames per second or better, with date and time stamps, still images, an on-site video printer and an on-site monitor of at least 12 inches",
+        "Cameras on all entrances and exits, rooms with outside walls, safe rooms, grow, process and storage rooms, disposal areas, parking areas and alleys",
+        "Recordings kept at least 90 days, plus a digital archive kept for one year",
+        "Commercial-grade locks and biometric, two-factor access on outside doors and gates, in use at all times, with a record of who has access",
+        "Marijuana kept in a rated safe or steel cabinet (bolted or cemented down if under 750 pounds) or in a vault built to the rule",
+        "Current floor plans on site showing cameras, alarms, storage, entrances and restricted areas",
+        "Good outside lighting, no plants or landscaping a person could hide behind, and no operations or waste in public view, with walls or fencing where needed",
+        "Limited access areas marked, locked and limited to people on a current roster",
+        "A list of the people who can use the video controls, ready for the ABC Division"
       ],
       "source_ids": [
         "ar-car-810-402",
         "ar-car-810-405",
-        "ar-car-810-505",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-mmc-rules-amend98"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "20 CAR §§ 810-601 to 810-606, 810-904",
+      "must_include": [
+        "Alarm on every way in and out (doors, windows, loading bays, skylights, retractable roof), rooms with outside walls, rooms with a safe and rooms where marijuana is kept. It signals a central protection company or police and also a designated agent",
+        "Panic device, silent duress and hold-up alarms, alerts to you and law enforcement when the alarm fails, and power through an outage of any length",
+        "Cameras that record 24 hours a day, 7 days a week, at 10 frames per second or better, with date and time stamps, still images, an on-site video printer and an on-site monitor of at least 12 inches",
+        "Cameras on all entrances and exits, rooms with outside walls, safe rooms, process and storage rooms, disposal areas, parking areas and alleys",
+        "Recordings kept at least 90 days, plus a digital archive kept for one year",
+        "Commercial-grade locks and biometric, two-factor access on outside doors and gates, in use at all times, with a record of who has access",
+        "Marijuana kept in a rated safe or steel cabinet (bolted or cemented down if under 750 pounds) or in a vault built to the rule",
+        "Current floor plans on site showing cameras, alarms, storage, entrances and restricted areas",
+        "Good outside lighting, no plants or landscaping a person could hide behind, and no operations or waste in public view, with walls or fencing where needed",
+        "Areas marked Controlled Access, locked, with a current roster of who may enter"
+      ],
+      "source_ids": [
         "ar-car-810-604",
         "ar-car-810-605",
         "ar-car-810-606",
-        "ar-mmc-rules-amend98"
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-501 to 810-506, 810-803, 810-805",
+      "must_include": [
+        "Alarm on every way in and out (doors, windows, loading bays, skylights, retractable roof), rooms with outside walls, rooms with a safe and rooms where marijuana is kept. It signals a central protection company or police and also a designated agent",
+        "Panic device, silent duress and hold-up alarms, alerts to you and law enforcement when the alarm fails, and power through an outage of any length",
+        "Cameras that record 24 hours a day, 7 days a week, at 10 frames per second or better, with date and time stamps, still images, an on-site video printer and an on-site monitor of at least 12 inches",
+        "Cameras on all entrances and exits, rooms with outside walls, safe rooms, grow, process and storage rooms, disposal areas, every point of sale, patient and caregiver areas, parking areas and alleys",
+        "Recordings kept at least 90 days",
+        "Commercial-grade locks and biometric, two-factor access on outside doors and gates, in use at all times, with a record of who has access",
+        "Marijuana kept in a rated safe or steel cabinet (bolted or cemented down if under 750 pounds) or in a vault built to the rule",
+        "Locked display cases only during business hours. All product goes back to the safe or vault after hours",
+        "Current floor plans on site showing cameras, alarms, storage, entrances and restricted areas, and patient and caregiver areas",
+        "Good outside lighting, no plants or landscaping a person could hide behind, and no operations or waste in public view",
+        "Dispensing areas clearly marked. Doors between patient areas and limited access areas posted and controlled, with a current roster"
+      ],
+      "source_ids": [
+        "ar-car-810-504",
+        "ar-car-810-505",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "ABC Transporter Rules §§ 4.2, 7.2, 7.3, 8.4",
+      "must_include": [
+        "Alarm on every way in and out (doors, windows, loading bays, skylights, retractable roof), rooms with outside walls, rooms with a safe and rooms where marijuana is kept. It signals a central protection company or police and also a designated agent",
+        "Panic device, silent duress and hold-up alarms, alerts to you and law enforcement when the alarm fails, and power through an outage of any length",
+        "Digital cameras that record 24 hours a day, 7 days a week through a power outage, with date and time stamps, a video printer and an on-site monitor of at least 12 inches",
+        "Cameras on entrances and exits, rooms with outside walls, safe rooms, storage areas, parking areas and alleys",
+        "Recordings kept at least 90 days",
+        "Commercial-grade locks and biometric access on outside doors and gates, with a record of who has access",
+        "Marijuana kept in a rated safe or steel cabinet (bolted or cemented down if under 750 pounds) or in a vault built to the rule, only at the licensed site and only when delivery cannot be finished on time",
+        "No storage longer than 24 hours without written approval from the ABC Division",
+        "Current floor plans, labeled areas, outside lighting and no hiding places",
+        "Limited access areas marked, locked and limited to people on a current roster"
+      ],
+      "source_ids": [
+        "ar-abc-transporter-rules"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "20 CAR §§ 810-703, 810-704",
+      "must_include": [
+        "A written policy for visitors who do not have a registry card",
+        "Visitor log with name, escort, purpose, and time in and out, kept at least 3 years",
+        "A name tag worn for the whole visit. Contractors get a contractor tag",
+        "An escort at all times",
+        "Limited access areas only for visitors who show government ID, are at least 21 and were invited by an employee or manager",
+        "Contractors left alone only under video, and never in a limited access area while marijuana is stored there",
+        "Notice to the ABC Division when a contractor is needed more than two days in a row"
+      ],
+      "source_ids": [
+        "ar-car-810-703",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-803 to 810-805",
+      "must_include": [
+        "Entry only for registry cardholders and people the law or rules allow",
+        "A patient who needs physical help may bring one guest aged 18 or older into the waiting area. A parent may come with a child who has a card",
+        "Clear signs on dispensing areas and limited access areas",
+        "Contractors escorted in, and left alone only under video. Never alone in a limited access area while marijuana is stored there",
+        "Notice to the ABC Division when a contractor is needed more than two days in a row"
+      ],
+      "source_ids": [
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "20 CAR §§ 810-903, 810-904",
+      "must_include": [
+        "Entry only for people the law or rules allow, and contractors",
+        "Controlled Access signs, locks and a current roster",
+        "Contractors escorted in, and left alone only under video. Never alone in a limited access area while marijuana is stored there",
+        "Notice to the ABC Division when a contractor is needed more than two days in a row"
+      ],
+      "source_ids": [
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "ABC Transporter Rules §§ 4.1(E), 8.3, 8.4",
+      "must_include": [
+        "Entry only for cardholders and people the law or rules allow",
+        "Contractors escorted, wearing an ID tag with their name, and under video if left alone",
+        "Notice to the ABC Division when a contractor is on site more than two days in a row",
+        "Limited access areas marked, locked and limited to people on a current roster",
+        "Visitor logs kept for the current year plus the three calendar years before it"
+      ],
+      "source_ids": [
+        "ar-abc-transporter-rules"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "distribution"
+      ],
+      "citation": "Commission Licensing Rules § VI.2 (processors); 006.28.20 Ark. Code R. § 002, IV(2) (transporters); 20 CAR § 810-601(b); ABC Transporter Rules §§ 7.2, 12.1(D)",
+      "must_include": [
+        "Controls against diversion written into the operating plan you filed with your application, which becomes a condition of your license",
+        "Measures against theft and entry by people who are not allowed in",
+        "Responsibility for product on site, and in transit when you carry it yourself",
+        "Product handed over only to licensed facilities and approved labs, with a manifest every time"
+      ],
+      "source_ids": [
+        "ar-mmc-licensing-rules",
+        "ar-mmc-transporter-licensing",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-abc-transporter-rules"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-401, 810-501, 810-1002, 810-2103, 810-2105",
+      "must_include": [
+        "Steps to deter theft, diversion and unauthorized entry",
+        "Responsibility for product on site, and in transit when you carry it yourself",
+        "Buy only from, and sell or transfer only to, people and licensees the rules allow",
+        "No samples or gifts of marijuana",
+        "Who investigates when a count does not match, and who calls the ABC Division and police"
+      ],
+      "source_ids": [
+        "ar-car-810-401",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-1002",
+        "ar-car-810-2103",
+        "ar-car-810-2105"
       ]
     },
     {
@@ -478,46 +1604,181 @@
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing",
         "retail"
       ],
-      "citation": "20 CAR §§ 810-1002, 810-1004, 810-1005, 810-1604; Ark. Const. amend. 98, § 10(b)",
+      "citation": "20 CAR §§ 810-1002, 810-1004, 810-1005(f), 810-1404",
       "must_include": [
-        "Initial comprehensive inventory of all marijuana (usable product, mature plants and seedlings) at each location before first operating",
-        "Comprehensive inventory every six months, the first one six months after the initial inventory",
-        "Physical inventory of all plants every week; inventory records kept at the facility at least 3 years (cultivation)",
-        "Each harvest accounted for as a batch with a unique batch number kept through final packaging",
-        "Plant tags with a unique ID: attached once a plant reaches 24 inches or flowers; clones and plant tissue tagged at 8 inches or when planted; seeds tagged when placed in growth medium",
-        "Printed tracking-system manifests for every transfer, kept three years by both sides"
+        "Full count of all usable marijuana, mature plants and seedlings before you first grow, process, package or dispense",
+        "Full count every six months, the first one six months after the opening count",
+        "Hand count of all plants every week, with records kept at the facility at least 3 years (dispensaries: only if you grow)",
+        "Each harvest counted as a batch with a unique number kept through final packaging",
+        "Dispensaries that grow: no more than 50 mature plants at a time and 50 harvested in a month",
+        "Scales certified every 12 months"
       ],
       "source_ids": [
         "ar-car-810-1002",
         "ar-car-810-1004",
         "ar-car-810-1005",
-        "ar-car-810-1604",
-        "ar-mmc-rules-amend98"
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "20 CAR §§ 810-1002, 810-1201, 810-1404",
+      "must_include": [
+        "Full count of all marijuana before you first process or package",
+        "Full count every six months, the first one six months after the opening count",
+        "A unique ID for each process lot, entered in the tracking system",
+        "Scales certified every 12 months"
+      ],
+      "source_ids": [
+        "ar-car-810-1002",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "20 CAR §§ 810-1003 to 810-1006, 810-1604",
+      "must_include": [
+        "Use the state system, ARSTEMS, and keep the hardware, software and connection it needs. You pay for tags",
+        "Tag each immature plant on the plant or in the soil. Attach the tag to the plant at 24 inches or at flowering, whichever is first",
+        "Tag clones at 8 inches or when planted, whichever is first, seeds when planted, and plant tissue at 8 inches",
+        "Log every purchase, sale, transfer, transport and disposal at once, and never later than 24 hours",
+        "For each entry: date, agent ID, receiving license or lab, batch number, and plant number if there is one",
+        "Unique batch number for each harvest, kept through final packaging and never reused"
+      ],
+      "source_ids": [
+        "ar-car-810-1003",
+        "ar-car-810-1004",
+        "ar-car-810-1005",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-202-107"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "20 CAR §§ 810-1003, 810-1008, 810-1201(d)",
+      "must_include": [
+        "Use the state system, ARSTEMS, and keep the hardware, software and connection it needs. You pay for tags",
+        "Log every purchase, transport and disposal at once, and never later than 24 hours",
+        "For each entry: date, agent ID, receiving license, batch number, and plant number if there is one",
+        "A unique ID for each process lot"
+      ],
+      "source_ids": [
+        "ar-car-810-1003",
+        "ar-car-810-1008",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-1003, 810-1007, 810-1501(a)(6)",
+      "must_include": [
+        "Use the state system, ARSTEMS, and keep the hardware, software and connection it needs. You pay for tags",
+        "Log every purchase, sale, transfer, transport and disposal at once, and never later than 24 hours",
+        "For each entry: date, agent ID, receiving license or lab, batch number, and plant number if there is one",
+        "For each patient sale: registry number, amount, type and strain, ID number, price, who received it, and date and time",
+        "If you grow: the same plant, clone and seed tags as a cultivation facility"
+      ],
+      "source_ids": [
+        "ar-car-810-1003",
+        "ar-car-810-1501",
+        "ar-car-810-1005",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "ABC Transporter Rules §§ 8.5, 8.6",
+      "must_include": [
+        "Use the state system and keep the hardware, software and connection it needs",
+        "Log each time product goes into storage, right away",
+        "Log each return for disposal, right away"
+      ],
+      "source_ids": [
+        "ar-abc-transporter-rules"
       ]
     },
     {
       "policy": "record-retention",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "Ark. Const. amend. 98, § 10(b)(5); 20 CAR §§ 810-1005(f), 810-1604, 810-405, 810-505, 810-605",
+      "citation": "20 CAR §§ 810-301, 810-706, 810-807, 810-906, 810-1904, 202-107(c)",
       "must_include": [
-        "Disposal and transaction records kept at least three years",
-        "Plant inventory records kept at the facility at least three years (cultivation)",
-        "Transport manifests kept three years by the sending and receiving licensee",
-        "Surveillance recordings kept at least 90 days; one-year digital archive for cultivation facilities and processors"
+        "Kept for the current year plus the three calendar years before it: disposal records, business books, inventory reports, pesticide and chemical records, product transactions and personnel records",
+        "Dispensary sales records with amount, payment and registry ID number",
+        "Personnel files kept at least three years after the employee leaves",
+        "Safety data sheets kept as other law requires, or at least three years",
+        "Manifests kept 3 years by both sides. Cultivation visitor logs and weekly plant counts kept at least 3 years",
+        "Test batch numbers kept at least 2 years",
+        "Video kept at least 90 days, with a one-year archive for cultivation facilities and processors",
+        "Who pulls records for an inspector, since access is on request and without a warrant"
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98",
-        "ar-car-810-1005",
+        "ar-car-810-301",
+        "ar-dfa-abc-cdp-rules-2022",
         "ar-car-810-1604",
+        "ar-car-202-107",
         "ar-car-810-405",
         "ar-car-810-505",
         "ar-car-810-605"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "ABC Transporter Rules §§ 4.1, 4.2, 5.4",
+      "must_include": [
+        "Kept for the current year plus the three calendar years before it: business records, manifests, personnel records, chemical application records and visitor logs",
+        "Personnel files kept three years after the employee leaves",
+        "Video kept at least 90 days"
+      ],
+      "source_ids": [
+        "ar-abc-transporter-rules"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "20 CAR § 202-109(d); Department of Health Rules (2017), App. A",
+      "must_include": [
+        "Sampling and testing documents kept at least two years and given to the Department of Health on request",
+        "Where each sample was taken, with field ID numbers linked to lab ID numbers",
+        "A unique ID for every test batch, sample, container and extract"
+      ],
+      "source_ids": [
+        "ar-car-202-109",
+        "ar-adh-rules-2017"
       ]
     },
     {
@@ -528,179 +1789,112 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "20 CAR §§ 810-1801, 810-606(b); Ark. Const. amend. 98, § 8(e)(9)",
+      "citation": "20 CAR § 810-1801",
       "must_include": [
-        "Store waste in a secure, limited-access area on the licensed premises; weigh it and record it in the tracking system",
-        "Notify the ABC Division at least 72 hours before rendering and disposing of waste, with its weight",
-        "Record every step of rendering waste unusable on the video surveillance system",
-        "Grind and mix so at least 50% of the final mixture by volume is non-cannabis waste (food, yard or agricultural waste for compost; paper, cardboard, plastic, soil or glass for landfill or incineration)",
-        "Send rendered waste to a permitted solid waste facility (compost, anaerobic digester, landfill or incinerator) the Division approves; liquid and chemical or hazardous waste under applicable federal, state and local law",
-        "Disposal not visible or accessible to the public; keep a record of each disposal"
+        "Secure, limited access storage for waste on site",
+        "Notice to the ABC Division at least 72 hours before you make waste unusable, with its weight",
+        "Weigh waste and record it in the tracking system",
+        "Every step of making it unusable done on camera",
+        "Grind and mix so that at least 50% of the volume is not cannabis waste. Use food, yard or farm waste for compost, or paper, cardboard, plastic, soil or broken glass for a landfill or incinerator",
+        "Send it to a permitted compost, digester, landfill or incinerator site, or another facility the Division approves",
+        "Liquid, chemical and hazardous waste handled under federal, state and local law"
       ],
       "source_ids": [
-        "ar-car-810-1801",
-        "ar-car-810-606",
-        "ar-mmc-rules-amend98"
+        "ar-car-810-1801"
       ]
     },
     {
-      "policy": "employee-training",
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "ABC Transporter Rules §§ 8.6, 9.2",
+      "must_include": [
+        "Return unusable marijuana to the facility it came from",
+        "Return product the ABC Division orders back",
+        "Record the return in the tracking system right away"
+      ],
+      "source_ids": [
+        "ar-abc-transporter-rules"
+      ]
+    },
+    {
+      "policy": "quality-testing",
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing",
         "retail"
       ],
-      "citation": "006.02.22 Ark. Code R. 001, §§ 9.2(a), 10.2, 11.2, 21.4, 21.5(b)(ii); Ark. Const. amend. 98, § 8(s)",
+      "citation": "20 CAR §§ 202-105 to 202-110, 202-117",
       "must_include": [
-        "Employees, supervisors and agents carry a current registry ID card at all times on the premises",
-        "Personnel records include each employee's specialized training, kept three years after the employee leaves",
-        "Dispensary pharmacist consultant trains staff at least every 12 months from opening",
-        "Training covers risks, benefits and side effects, signs of substance abuse, and refusing impaired customers",
-        "Visitors wear visitor tags; contractors get contractor tags"
+        "No sale, transfer or acceptance of untested usable marijuana",
+        "Batches of 10 pounds or less, each with a unique number that is never reused",
+        "Written test request to the lab, with notice of any earlier failed test and its results",
+        "Flower tested for pesticides, heavy metals, water activity and moisture, and THC and CBD. Microbial tests by harvest lot or when the state asks",
+        "Only lab staff take samples",
+        "Sampled batches stored securely and labeled with your number, lot ID, lab name, sample IDs, sample date and PRODUCT NOT TESTED. in bold capitals, at least 12-point",
+        "Pesticide failure: destroy the batch",
+        "Microbial, solvent or water activity failure: fix as the rule allows, then test again. Destroy it if it fails again",
+        "Written procedures for sterilizing batches and lowering solvents, and a record of every test, fix and destruction"
+      ],
+      "source_ids": [
+        "ar-car-202-105",
+        "ar-car-202-106",
+        "ar-car-202-107",
+        "ar-car-202-108",
+        "ar-car-202-109",
+        "ar-car-202-110",
+        "ar-car-202-117"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "20 CAR §§ 810-1201 to 810-1205, 202-106, 202-117; Ark. Code § 20-56-309",
+      "must_include": [
+        "Written instructions for each product: ingredients and amounts, process, servings per lot, planned THC per serving and per unit, and how you keep the mix even",
+        "For concentrates and extracts: safety checks before processing, solvent purging, cleaning, storage of solvents and gases, and quality control",
+        "No Class 1 solvents. Hydrocarbon solvents at least 99% pure, and other solvents food grade",
+        "Professional closed-loop extraction in an enclosed room, approved by the local fire code official and certified by a licensed engineer. Carbon dioxide vessels rated to at least 600 psi",
+        "Finished products tested for pesticides, heavy metals, microbes, leftover solvents, THC and CBD",
+        "No additives that raise potency, toxicity or addictive potential, such as caffeine",
+        "Edibles at no more than 10 mg THC per marked portion",
+        "Pesticide failure: destroy the lot. Solvent or microbial failure: fix, test again, and destroy it if it fails again"
       ],
       "source_ids": [
         "ar-dfa-abc-cdp-rules-2022",
-        "ar-mmc-rules-amend98"
+        "ar-car-810-1205",
+        "ar-car-202-106",
+        "ar-car-202-117",
+        "ar-act-491-2025"
       ]
     },
     {
-      "policy": "sales-id",
+      "policy": "quality-testing",
       "required": "required",
       "applies_to": [
-        "retail"
+        "testing"
       ],
-      "citation": "20 CAR § 810-1501; Ark. Const. amend. 98, §§ 8(s), 10(b)(8)",
+      "citation": "20 CAR §§ 202-108, 202-109, 202-117(a); Department of Health Rules (2017), App. A",
       "must_include": [
-        "Verify the patient's or caregiver's identity and that the registry card is valid before dispensing",
-        "Enter the patient or caregiver registry number, agent and dispensary registry numbers, product, price, and date and time of sale in the tracking system",
-        "Confirm the sale will not put the patient over 2.5 oz of usable marijuana in any 14-day period",
-        "Visiting patients: valid card or equivalent from another jurisdiction plus proof of Arkansas Department of Health registration; log each sale",
-        "No self-service or vending machines, and no use or consumption on the premises",
-        "Refuse service to anyone who appears impaired or abusing marijuana (amendment 98 dispensary policies)"
+        "Written sampling policies that protect the sample and avoid contamination",
+        "Samples taken only by lab employees, with chain of custody under TNI EL Standard V1M2, sections 5.7 and 5.8",
+        "Flower samples of at least 0.5% of the batch",
+        "Samples from different batches never combined",
+        "Failed tests, except water activity, reported electronically to the Department of Health within 24 hours of data review, no later than you tell the customer",
+        "A retest that passes must be confirmed by a different lab with new samples",
+        "Results expire after one year",
+        "Up to five unknown compounds from solvent tests reported to the customer and the state"
       ],
       "source_ids": [
-        "ar-car-810-1501",
-        "ar-mmc-rules-amend98"
-      ]
-    },
-    {
-      "policy": "track-trace",
-      "required": "required",
-      "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail"
-      ],
-      "citation": "20 CAR §§ 810-1003, 810-1004, 810-1005, 810-1501(a), 810-1604",
-      "must_include": [
-        "Use the state inventory tracking system (ARSTEMS, run by BTGov/BioTrack)",
-        "Tag every plant, clone, seed and plant tissue with a unique ID and record it in the system; licensee pays for tags",
-        "Keep the hardware, software and connection needed to reach the system",
-        "Record acquisitions, transfers, transport and disposal immediately; failing to record within 24 hours can bring discipline",
-        "Unique batch number for each harvest kept through final packaging",
-        "Printed manifest from the system before every transport; receiver records items and UINs and refuses unmanifested product",
-        "Dispensary sales record the patient's registry number, agent and dispensary numbers, product, price, date and time"
-      ],
-      "source_ids": [
-        "ar-car-810-1003",
-        "ar-car-810-1004",
-        "ar-car-810-1005",
-        "ar-car-810-1501",
-        "ar-car-810-1604",
-        "ar-arstems"
-      ]
-    },
-    {
-      "policy": "advertising",
-      "required": "required",
-      "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail"
-      ],
-      "citation": "20 CAR §§ 810-1701, 810-1702(a)-(d)",
-      "must_include": [
-        "Cultivators and processors: advertising in public media aimed at the general public is not allowed; market only to dispensaries (and, for processors, cultivators) through channels limited to them",
-        "No crosses, caduceus or other medical or pharmacy symbols",
-        "Dispensaries: no false or misleading statements, child-targeted content (cartoons, toys), encouraging carrying marijuana across state lines, consumption scenes, or promoting intoxication or excessive or rapid use; no deceptive, false or misleading assertion on any information material, sign or document given to a consumer",
-        "Every dispensary ad carries these four statements: 'Marijuana is for use by qualified patients only. Keep out of reach of children.' 'Marijuana use during pregnancy or breastfeeding poses potential harms.' 'Marijuana is not approved by the FDA to treat, cure, or prevent any disease.' 'Do not operate a vehicle or machinery under the influence of marijuana.'",
-        "Ads are not allowed within 1,000 feet of a school or daycare perimeter, in or on public transit vehicles or shelters, or on publicly owned or operated property",
-        "TV, radio, print or internet only with reliable evidence that no more than 30% of the audience is reasonably expected to be under 18; give that evidence to the ABC Division on request",
-        "No coupons, rebates or promotions on purchases, except one in a compassionate care plan presented to the Medical Marijuana Commission with the license application",
-        "No more than 3 signs visible from the public right-of-way, each identifying the facility by business name, each no more than 36 sq. ft., inside the window or attached to the outside of the building; no content that targets children (cartoon characters, toys) and no medical, pharmacy or healthcare symbols (a cross of any color, a caduceus)"
-      ],
-      "source_ids": [
-        "ar-car-810-1701",
-        "ar-car-810-1702"
-      ]
-    },
-    {
-      "policy": "vendor-gifts",
-      "required": "required",
-      "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail"
-      ],
-      "citation": "20 CAR § 810-1701(b)",
-      "must_include": [
-        "No coupons, rebates or promotions on medical marijuana purchases",
-        "Exception only for a promotion in a compassionate care plan presented to the Medical Marijuana Commission as part of the license application"
-      ],
-      "source_ids": [
-        "ar-car-810-1701"
-      ]
-    },
-    {
-      "policy": "recall",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "20 CAR § 810-1503",
-      "must_include": [
-        "Written dispensary recall policy for usable marijuana with a reasonable probability of serious adverse health consequences",
-        "How qualifying patients, visiting patients and caregivers who have or likely have the product are contacted, and how product is returned to the dispensary",
-        "Contact the originating cultivation facility or dispensary and the product's processor",
-        "Notify and communicate with the ABC Division and the Department of Health within 24 hours of finding hazardous product",
-        "The dispensary disposes of recalled marijuana under the disposal rules"
-      ],
-      "source_ids": [
-        "ar-car-810-1503"
-      ]
-    },
-    {
-      "policy": "transport",
-      "required": "required",
-      "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail",
-        "delivery"
-      ],
-      "citation": "20 CAR §§ 810-1601 to 810-1609",
-      "must_include": [
-        "Transport only to the destinations allowed for your license type (licensed cultivation facilities, processors, dispensaries, transporters for cultivators, and approved labs)",
-        "Printed manifest from the tracking system before transport: sending and receiving licensee, quantities and UINs, dates and approximate departure and arrival times, agents aboard, vehicle make, model and plate",
-        "Separate manifest per receiving site; copy to receiver; no changes after departure; both sides keep manifests three years",
-        "Receiver enters items and UINs in the tracking system and refuses product without a manifest",
-        "Product in UIN-tagged shipping containers, out of public view, in a locked compartment or locked container with its own key or combination",
-        "Insured, alarmed, unmarked vehicle; at least two employees with registry cards and driver's licenses, one always with the vehicle",
-        "Go directly, stopping only at licensed facilities or approved labs receiving inventory",
-        "Notify the ABC Division immediately after an accident, or a breakdown stop of more than two hours away from a licensed site",
-        "Patient deliveries: on the day the order is received and processed, 9 a.m. to 7 p.m., with a delivery manifest and a delivery ticket signed by the person who ordered; check the registry card; deliver only to the Arkansas residence on the card (not dorms, hotels, motels or businesses); notify the Division immediately of an accident or breakdown needing a tow"
-      ],
-      "source_ids": [
-        "ar-car-810-1601",
-        "ar-car-810-1602",
-        "ar-car-810-1603",
-        "ar-car-810-1604",
-        "ar-car-810-1605",
-        "ar-car-810-1606",
-        "ar-car-810-1607",
-        "ar-car-810-1608",
-        "ar-car-810-1609"
+        "ar-car-202-108",
+        "ar-car-202-109",
+        "ar-car-202-117",
+        "ar-adh-rules-2017"
       ]
     },
     {
@@ -711,7 +1905,7 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "20 CAR § 202-104 (Ark. Dep't of Health, Rules Governing Medical Marijuana Registration, Testing, and Labeling, eff. Sept. 11, 2017); 20 CAR § 202-110(a)(1)(F); 20 CAR § 810-1301; Ark. Const. amend. 98, § 8(e)(5), (e)(8)(D)",
+      "citation": "20 CAR §§ 202-104, 202-110(a)(1)(F), 810-1204, 810-1301, 810-1605; Ark. Const. amend. 98, § 8(e)(5)",
       "must_include": [
         "Patient containers: sealed, traceable, food compliant and child-proof (tested under 16 C.F.R. § 1700.20 as it stood on Jan. 1, 2017); transfers between licensees go in a shipping container tagged with a tracking-system UIN",
         "No package shaped or designed to appeal to minors: nothing modeled on children's products, no animal, vehicle, person or character shapes, nothing closely resembling familiar food, drink or candy",
@@ -720,7 +1914,8 @@
         "Testing lab name, test batch number and test analysis date; list every batch, lab and date if more than one",
         "Universal symbol, at least 0.48 x 0.35 inches (only cultivation facilities and dispensaries may use it)",
         "Warnings: 'For use by qualified patients only. Keep out of reach of children.', pregnancy and breastfeeding warning, and that the product is not FDA approved to treat, cure or prevent disease",
-        "Concentrates and extracts: product identity, date made, serving size and suggested use if applicable, THC and CBD per serving and per container, 'DO NOT EAT' in bold capitals for non-ingestibles; these warnings at least 18-point",
+        "Concentrates and extracts: product identity, date made, serving size if it applies, THC and CBD per suggested use and per container, and 'DO NOT EAT' in bold capitals unless the product is meant to be eaten",
+        "On concentrates and extracts, the patients-only warning and the pregnancy warning in at least 18-point type",
         "Principal display panel on every container and display package with product identity, net weight and universal symbol; follow NIST Handbook 130; English; at least 8-point Times New Roman, Helvetica or Arial; unobstructed and conspicuous",
         "Small containers may carry a reduced label with the rest on an outer package or leaflet; display packaging must comply in full",
         "No untruthful or misleading statements, including unsupported health claims, and no labels attractive to minors",
@@ -731,12 +1926,449 @@
         "Dispensaries return non-compliant product to the transferor (with records) or dispose of it as the Department directs"
       ],
       "source_ids": [
-        "ar-car-202",
         "ar-car-202-104",
         "ar-car-202-110",
         "ar-car-810-1301",
+        "ar-car-810-1605",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-mmc-rules-amend98"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "20 CAR §§ 810-1701(a), (b)(6), 810-1702",
+      "must_include": [
+        "No advertising to the public in any public medium",
+        "Cultivation facilities market only to dispensaries. Processors market only to cultivation facilities and dispensaries",
+        "Cultivation facilities: no crosses, caduceus or other medical symbols in ads",
+        "No coupons, rebates or promotions, unless in a compassionate care plan filed with your license application",
+        "No more than three signs visible from the public right-of-way, each up to 36 square feet, with your business name, in a window or attached to the building",
+        "No signs with cartoon characters, toys, crosses of any color or medical symbols"
+      ],
+      "source_ids": [
+        "ar-car-810-1701",
+        "ar-car-810-1702"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-1701(a)(4), (b), 810-1702",
+      "must_include": [
+        "No false or misleading claims, content aimed at children, use scenes, taking marijuana across state lines, or pushing heavy or fast use",
+        "These four statements in every ad: 'Marijuana is for use by qualified patients only. Keep out of reach of children.' 'Marijuana use during pregnancy or breastfeeding poses potential harms.' 'Marijuana is not approved by the FDA to treat, cure, or prevent any disease.' 'Do not operate a vehicle or machinery under the influence of marijuana.'",
+        "No ads within 1,000 feet of a school or day care, on public transit vehicles or shelters, or on public property",
+        "TV, radio, print and internet ads only with reliable evidence that no more than 30% of the audience is under 18. Keep the evidence ready for the ABC Division",
+        "No crosses, caduceus or other medical symbols",
+        "No coupons, rebates or promotions, unless in a compassionate care plan filed with your license application",
+        "No more than three signs visible from the public right-of-way, each up to 36 square feet, with your business name, in a window or attached to the building"
+      ],
+      "source_ids": [
+        "ar-car-810-1701",
+        "ar-car-810-1702"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "ABC Transporter Rules §§ 10.1, 10.2",
+      "must_include": [
+        "No advertising to the public",
+        "Marketing only to licensed facilities and approved labs"
+      ],
+      "source_ids": [
+        "ar-abc-transporter-rules"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-1701(b)(6), 810-2103(3), 810-2104(3), 810-2105(5); Ark. Const. amend. 98, § 15",
+      "must_include": [
+        "No coupons, rebates or promotions on marijuana, unless in a compassionate care plan filed with your license application",
+        "Cultivation facilities and processors: never give marijuana to any person or business",
+        "Dispensaries: no free samples",
+        "No payments to or from physicians. Physicians may not offer patients discounts or anything of value to use a certain dispensary",
+        "No ownership interest for a physician who certifies patients"
+      ],
+      "source_ids": [
+        "ar-car-810-1701",
+        "ar-car-810-2103",
+        "ar-car-810-2104",
+        "ar-car-810-2105",
+        "ar-mmc-rules-amend98"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-802, 810-1901 to 810-1905, 810-2001, 810-2008; Ark. Const. amend. 98, § 8(s)",
+      "must_include": [
+        "A registry card before any work starts, for employees, volunteers and the pharmacist. Carry it at all times on site",
+        "An Arkansas-licensed pharmacist consultant, registered as an agent, who trains all agents at least every 12 months from the opening date",
+        "Training on risks, benefits and side effects, signs of substance abuse, and refusing people who are impaired or abusing marijuana",
+        "The pharmacist reachable by phone during all operating hours, and by phone or video for patient consultations",
+        "A check-in sign, a card for new patients and website details on how to reach the pharmacist",
+        "Personnel file with job description, special training, dates of work, days worked and off, and discipline",
+        "Notice of Separation filed within 7 days of the last day worked"
+      ],
+      "source_ids": [
         "ar-mmc-rules-amend98",
-        "ar-adh-final-rules"
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-1901",
+        "ar-car-810-1903",
+        "ar-car-810-2001",
+        "ar-car-810-2008"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "20 CAR §§ 810-702, 810-902, 810-1901 to 810-1904, 810-2001, 810-2008",
+      "must_include": [
+        "A registry card before any work starts, carried at all times on site",
+        "Notice of Intent to Hire completed for each new hire",
+        "Personnel file with job description, special training, dates of work, days worked and off, and discipline, kept at least three years after the person leaves",
+        "Processors: personnel training as described in the operating plan filed with your application",
+        "Notice of Separation filed within 7 days of the last day worked"
+      ],
+      "source_ids": [
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-1901",
+        "ar-car-810-1903",
+        "ar-car-810-2001",
+        "ar-car-810-2008",
+        "ar-mmc-licensing-rules"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "ABC Transporter Rules §§ 5, 11",
+      "must_include": [
+        "A registry card before any work starts",
+        "Notice of Intent to Hire completed for each new hire",
+        "Personnel file with job description, training, dates of work, days worked and off, and discipline, kept three years after the person leaves",
+        "Drivers carry their registry card and Arkansas driver's license",
+        "Notice of Separation filed within 7 days"
+      ],
+      "source_ids": [
+        "ar-abc-transporter-rules"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-801, 810-1501, 810-1502, 810-1905; Ark. Const. amend. 98, § 10(b)(8)",
+      "must_include": [
+        "Check the person's identity and that the registry card is valid",
+        "Enter the registry number and confirm the Department of Health currently authorizes the purchase",
+        "Confirm the sale keeps the patient at or under 2.5 ounces in any 14 days, across all dispensaries",
+        "Record agent and dispensary numbers, amount, type and strain, ID number, price, who received it, and date and time",
+        "Visiting patients: out-of-state card or equivalent, plus proof of Arkansas Department of Health registration",
+        "Refuse anyone who appears impaired or is abusing marijuana",
+        "No self-service machines and no use on the premises",
+        "No pipes, bongs, rolling papers, pre-rolled products or other items for burning marijuana. Offer vaporizers and written education materials",
+        "Open only between 7 a.m. and 10 p.m."
+      ],
+      "source_ids": [
+        "ar-car-810-1501",
+        "ar-car-810-1502",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-mmc-rules-amend98"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "20 CAR § 810-1503",
+      "must_include": [
+        "When to recall: usable marijuana with a reasonable chance of causing serious harm to health",
+        "How you contact patients, visiting patients and caregivers who have, or likely have, the product",
+        "How product comes back to the dispensary",
+        "Contact with the cultivation facility or dispensary it came from, and with the processor",
+        "Notice to the ABC Division and the Department of Health within 24 hours of finding hazardous product",
+        "Recalled product destroyed by the dispensary under the waste rules"
+      ],
+      "source_ids": [
+        "ar-car-810-1503"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "20 CAR §§ 810-1503, 810-1004, 810-1201(d)",
+      "must_include": [
+        "Who takes the call when a dispensary reports a hazardous product, since its recall policy must contact you",
+        "Batch and lot numbers that let you trace product to every buyer",
+        "Stop sales of the batch and hold what is left",
+        "Destroy recalled stock under the waste rules"
+      ],
+      "source_ids": [
+        "ar-car-810-1503",
+        "ar-car-810-1004",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-701(c), 810-801(b), 810-901(b), 810-1601 to 810-1608",
+      "must_include": [
+        "Only to the places your license type allows. Cultivation facilities: licensed cultivation facilities, processors, transporters, dispensaries and approved labs. Dispensaries: cultivation facilities, processors, dispensaries and approved labs. Processors: cultivation facilities, processors and dispensaries",
+        "Only between 7 a.m. and 9 p.m.",
+        "Printed tracking system manifest before each trip: sender, receiver, quantities and ID numbers, dates and times, agents on board, and vehicle make, model and plate",
+        "One manifest per stop, a copy for the receiver, no changes after departure, copies kept 3 years",
+        "Receiver enters items in the tracking system and refuses any load without a manifest",
+        "Tagged shipping container, out of sight, in a locked compartment or locked container",
+        "Insured, alarmed, unmarked vehicle with at least two employees. One always stays with it",
+        "Direct route, stopping only at licensed facilities or labs on the delivery",
+        "Immediate call to the ABC Division after an accident, or a stop of more than two hours away from a licensed site"
+      ],
+      "source_ids": [
+        "ar-car-810-1601",
+        "ar-car-810-1602",
+        "ar-car-810-1603",
+        "ar-car-810-1604",
+        "ar-car-810-1605",
+        "ar-car-810-1606",
+        "ar-car-810-1607",
+        "ar-car-810-1608",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "ABC Transporter Rules §§ 7.2, 7.3, 8.1, 8.2",
+      "must_include": [
+        "Only between 7 a.m. and 9 p.m. A loaded vehicle out after hours returns to its facility at once",
+        "No pickup without a complete manifest from the sender. One manifest per stop, and no changes after departure",
+        "Tagged shipping container, out of sight, in a locked compartment or locked container",
+        "Insured, alarmed, unmarked vehicle with at least two employees. One always stays with it",
+        "Drivers carry a registry card and an Arkansas driver's license",
+        "Direct route with no unnecessary stops",
+        "Immediate call to the ABC Division after an accident, or a stop of more than two hours away from a licensed site",
+        "Storage at your licensed site only when delivery cannot be finished on time, and no longer than 24 hours without written approval"
+      ],
+      "source_ids": [
+        "ar-abc-transporter-rules"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-1501(a)(6), 810-1609",
+      "must_include": [
+        "All dispensing checks done before the vehicle leaves",
+        "Delivery only on the day the order is received and processed",
+        "Delivery only between 9 a.m. and 7 p.m.",
+        "Delivery manifest on board, with no detours or unnecessary stops",
+        "Delivery ticket with the person's name and products, signed by the person who ordered",
+        "Registry card checked at the door",
+        "Only to the Arkansas residence on the card, never a dorm, hotel, motel, bed-and-breakfast or business",
+        "Two staff in an insured, alarmed, unmarked vehicle, with product locked and out of sight",
+        "Tracking entries for delivery agents, address, and estimated and actual times",
+        "Immediate call to the ABC Division if the vehicle is disabled and needs a tow"
+      ],
+      "source_ids": [
+        "ar-car-810-1609",
+        "ar-car-810-1501",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-1101, 810-1106",
+      "must_include": [
+        "For cultivation facilities, and dispensaries that grow",
+        "Written operations plan with procedures for each production area",
+        "Which pesticides and chemicals you use, when and how. Nothing is applied outside the plan",
+        "Safety data sheet and original label, or a copy, for every product",
+        "Log for each use: date and time, who applied it, plant batch numbers, product, EPA registration number and amount",
+        "Pest screening for the building"
+      ],
+      "source_ids": [
+        "ar-car-810-1106",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-705"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-705, 810-706, 810-806, 810-807, 810-905, 810-906",
+      "must_include": [
+        "Keep anyone who is ill or has an open wound away from product until it is resolved",
+        "Hand-washing stations with running water and towels or a dryer",
+        "Hands and exposed arms washed before work and any time they may be soiled",
+        "Litter and waste removed so it cannot contaminate product",
+        "Screens against pests, and trash handled to limit odor and pests",
+        "Cleaners, solvents and pesticides labeled and stored away from product",
+        "Safety data sheets kept wherever the chemicals are used or stored"
+      ],
+      "source_ids": [
+        "ar-car-810-705",
+        "ar-dfa-abc-cdp-rules-2022"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "20 CAR §§ 810-1203(b), 810-1205",
+      "must_include": [
+        "Written steps for a fire, a chemical spill and other emergencies, for sites that make concentrates or extracts",
+        "Safety checks before each run",
+        "Ventilation and control of anything that could spark a fire",
+        "An eye-wash station in every room where extract is processed",
+        "Safety data sheets within reach in processing areas",
+        "Dry ice used and stored only in a well-ventilated room"
+      ],
+      "source_ids": [
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-1205"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "20 CAR §§ 810-402(a), 810-406(d), 810-506(c), 810-606(d)",
+      "must_include": [
+        "The rule sets the result: the public cannot detect odor from outside",
+        "Ventilation that also prevents mold",
+        "How often you check for odor outside, and how you handle a neighbor's complaint",
+        "Filter changes and repairs logged"
+      ],
+      "source_ids": [
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-810-606"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "expected",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "Ark. Const. amend. 98, § 10(b)(8)(F), (b)(9); 20 CAR § 810-301(5)(B)",
+      "must_include": [
+        "Patient records are confidential and exempt from public records requests",
+        "Sales filed by registry ID number",
+        "Who may see patient records, and how state inspectors get them"
+      ],
+      "source_ids": [
+        "ar-mmc-rules-amend98",
+        "ar-car-810-301"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "retail"
+      ],
+      "citation": "20 CAR §§ 800-215 to 800-218, 800-313, 800-315, 800-317; Ark. Const. amend. 98, § 8(q)",
+      "must_include": [
+        "Commission approval before any transfer or any change of owner, board member or officer",
+        "Commission approval before a move. New sites meet the 3,000-foot (cultivation) or 1,500-foot (dispensary) rule",
+        "Written notice at least 14 days before a change that may affect your license, or immediately when you could not know ahead",
+        "Events to report: felony arrest or conviction, floor plan or capacity change, bankruptcy, closure longer than 15 days, permanent closure",
+        "Contact information kept current with the Commission",
+        "Renewal application at least 60 days before June 30, with the renewal fee paid after approval"
+      ],
+      "source_ids": [
+        "ar-car-800-315",
+        "ar-car-800-317",
+        "ar-car-800-313",
+        "ar-mmc-licensing-rules",
+        "ar-mmc-mgmt-draft",
+        "ar-mmc-rules-amend98"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "distribution"
+      ],
+      "citation": "20 CAR §§ 800-403, 800-405; 006.28.20 Ark. Code R. § 002, IV(3), (5)",
+      "must_include": [
+        "Written notice at least 14 days before a change that may affect your license, or immediately when you could not know ahead",
+        "Events to report: felony arrest or conviction, unpaid state or federal taxes of an owner, board member or officer, bankruptcy, closure longer than 15 days, permanent closure",
+        "Contact and address changes reported to the Commission",
+        "Signed and notarized renewal at least 30 days before the license ends, with proof of good standing"
+      ],
+      "source_ids": [
+        "ar-mmc-licensing-rules",
+        "ar-mmc-mgmt-draft",
+        "ar-mmc-transporter-licensing"
       ]
     }
   ],
@@ -745,37 +2377,43 @@
       "id": "few-cultivation-licenses",
       "title": "Only 4 to 8 grow licenses and no small-grower option",
       "who": "Farmers and small growers",
-      "problem": "The constitution allows only 4 to 8 cultivation facilities statewide, each at least 3,000 feet from schools, churches and day cares. There is no small or craft grow license; the only small-scale option is a dispensary growing up to 50 mature plants.",
-      "elsewhere": "Oklahoma's smallest grower license costs $2,500 for up to 10,000 sq ft indoors or 2.5 acres outdoors.",
+      "problem": "The constitution allows only 4 to 8 cultivation facilities statewide, each at least 3,000 feet from schools, churches and day cares. The license costs $100,000, renewal costs $100,000 a year, and a new licensee posts a $500,000 performance bond. There is no small or craft grow license. The only small-scale option is a dispensary growing up to 50 mature plants.",
+      "elsewhere": "Oklahoma's smallest grower tier costs $2,500 for up to 10,000 square feet indoors or 2.5 acres outdoors.",
       "reform_ideas": [
         {
-          "idea": "Ask lawmakers to propose a small cultivation license with a size limit and lower fee.",
+          "idea": "Ask lawmakers for a small cultivation license with a size limit and a lower fee. The constitution's 4 to 8 facility cap cannot be changed by the legislature alone, so a small license may need a vote of the people.",
           "example": "Oklahoma's Tier 1 grower license ($2,500).",
           "source_ids": [
-            "ok-omma-tiers"
+            "ok-omma-tiers",
+            "ar-mmc-rules-amend98"
           ]
         }
       ],
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-mmc-rules-amend98",
+        "ar-car-800-210",
+        "ar-mmc-licensing-rules"
       ]
     },
     {
       "id": "dispensary-entry-cost",
-      "title": "Proposed dispensary rules set high money tests",
+      "title": "The cash needed to open a dispensary may go up five times",
       "who": "Arkansans who want to open a dispensary",
-      "problem": "The December 2026 proposal asks for $500,000 in liquid assets, $200,000 in assets or a surety bond, a $100,000 performance bond, a $15,000 license fee, a $22,500 yearly renewal, seven years of Arkansas residency and a 600 credit score per owner. Winners are drawn by lottery. The draft has no small or minority-owned business provisions.",
+      "problem": "Today an applicant shows $200,000 in assets or a surety bond and $100,000 in liquid assets, then pays a $15,000 license fee and posts a $100,000 bond. The Commission's December 10, 2026 draft would raise the liquid assets to $500,000 and reject any owner with a credit score under 600. Winners would be drawn by lottery.",
       "elsewhere": "Pennsylvania asks dispensary applicants to show $150,000 in capital.",
       "reform_ideas": [
         {
-          "idea": "Comment on the proposed rule asking for lower capital tests, matched to the real cost of opening a store.",
+          "idea": "Comment on the draft and ask the Commission to keep the cash test at today's $100,000, or tie it to the real cost of opening a store.",
           "example": "Pennsylvania's $150,000 dispensary capital requirement.",
           "source_ids": [
-            "pa-doh-disp"
+            "pa-doh-disp",
+            "ar-car-800-304"
           ]
         }
       ],
       "source_ids": [
+        "ar-car-800-304",
+        "ar-mmc-licensing-rules",
         "ar-mmc-proposed-2026"
       ]
     },
@@ -783,12 +2421,12 @@
       "id": "setbacks",
       "title": "Long setbacks from churches and schools",
       "who": "Dispensary and cultivation applicants",
-      "problem": "Dispensaries must be 1,500 feet and grows 3,000 feet from schools, churches and day cares, which removes many commercial sites from consideration.",
-      "elsewhere": "Florida's buffer is 500 feet from schools.",
+      "problem": "Dispensaries must be 1,500 feet from schools, churches, day cares and facilities for people with developmental disabilities. Cultivation facilities must be 3,000 feet from schools, churches and day cares. That takes many commercial sites off the table.",
+      "elsewhere": "Florida's buffer is 500 feet from a school, and a city or county can approve a dispensary closer than that.",
       "reform_ideas": [
         {
           "idea": "Propose shorter buffers that match other medical states.",
-          "example": "Florida's 500-foot school buffer (Fla. Stat. 381.986(11)).",
+          "example": "Florida's 500-foot school buffer (Fla. Stat. § 381.986(11)).",
           "source_ids": [
             "fl-stat-381-986"
           ]
@@ -800,17 +2438,45 @@
     }
   ],
   "comparison": {
-    "smallest_cultivation_annual_fee": null,
-    "application_fee": {
-      "display": "Up to $15,000 for cultivation; up to $7,500 for a dispensary (constitutional caps)",
-      "usd": 15000,
+    "smallest_cultivation_annual_fee": {
+      "display": "$100,000 a year (one size of license only)",
+      "usd": 100000,
       "source_ids": [
-        "ar-mmc-rules-amend98"
+        "ar-car-800-210",
+        "ar-mmc-licensing-rules"
       ]
     },
-    "retail_excise_tax": null,
-    "other_cannabis_taxes": null,
-    "track_trace_system": null,
+    "application_fee": {
+      "display": "$15,000 for cultivation, $7,500 for a dispensary. Half is refunded if you are not chosen",
+      "usd": 15000,
+      "source_ids": [
+        "ar-mmc-rules-amend98",
+        "ar-mmc-licensing-rules"
+      ]
+    },
+    "retail_excise_tax": {
+      "display": "4% special privilege tax on gross receipts",
+      "pct": 4,
+      "source_ids": [
+        "ar-code-26-57-1504",
+        "ar-act-380-2025"
+      ]
+    },
+    "other_cannabis_taxes": {
+      "display": "The 4% tax also applies to sales by cultivation facilities. State (6.5%) and local sales tax apply",
+      "source_ids": [
+        "ar-code-26-57-1504",
+        "ar-mmc-rules-amend98",
+        "ar-talkbusiness-2026"
+      ]
+    },
+    "track_trace_system": {
+      "display": "ARSTEMS (BioTrack)",
+      "source_ids": [
+        "ar-arstems",
+        "ar-car-810-1003"
+      ]
+    },
     "small_or_craft_cultivation_license": {
       "display": "No; dispensaries may grow up to 50 mature plants",
       "yes": false,
@@ -832,7 +2498,13 @@
         "ar-mmc-rules-amend98"
       ]
     },
-    "local_opt_out": null,
+    "local_opt_out": {
+      "display": "Only by a vote of the people. Zoning must match retail pharmacies",
+      "yes": true,
+      "source_ids": [
+        "ar-mmc-rules-amend98"
+      ]
+    },
     "delivery_allowed": {
       "display": "Yes, dispensaries may deliver to patients and caregivers",
       "yes": true,
@@ -841,7 +2513,7 @@
       ]
     },
     "social_equity_program": {
-      "display": "No; the December 2026 proposed dispensary rule has no small or minority-owned business provisions",
+      "display": "No. The December 2026 draft dispensary rule has no small or minority-owned business provisions",
       "yes": false,
       "source_ids": [
         "ar-mmc-proposed-2026"
@@ -883,7 +2555,7 @@
       "publisher": "Arkansas Department of Finance and Administration, Medical Marijuana Commission",
       "title": "Rules and regulations",
       "url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/rules-regulations/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-09"
     },
     {
       "id": "ar-mmc-rules-amend98",
@@ -891,7 +2563,7 @@
       "publisher": "Arkansas Department of Finance and Administration, Medical Marijuana Commission",
       "title": "Medical Marijuana Rules document: Ark. Const. amend. 98 (Arkansas Medical Marijuana Amendment of 2016), current through the 2026 sessions",
       "url": "https://www.dfa.arkansas.gov/wp-content/uploads/Medical_Marijuana_Rules_1.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "ar-mmc-proposed-2026",
@@ -899,15 +2571,7 @@
       "publisher": "Arkansas Department of Finance and Administration, Medical Marijuana Commission",
       "title": "Proposed dispensary licensing rules, 20 CAR §§ 800-301 to 800-321 (draft December 10, 2026; not in effect)",
       "url": "https://www.dfa.arkansas.gov/wp-content/uploads/Proposed_Licensing_Rules_Dec2026.pdf",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "ar-mmc-faq",
-      "kind": "regulator",
-      "publisher": "Arkansas Department of Finance and Administration, Medical Marijuana Commission",
-      "title": "Licensing and renewal FAQ",
-      "url": "https://www.dfa.arkansas.gov/office/medical-marijuana-commission/licensing-and-renewal-faq/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-leg-home",
@@ -923,7 +2587,7 @@
       "publisher": "Oklahoma Medical Marijuana Authority",
       "title": "Tiered licensing (grower, processor and dispensary fees)",
       "url": "https://oklahoma.gov/omma/businesses/tiered-licensing.html",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-16"
     },
     {
       "id": "pa-doh-disp",
@@ -931,7 +2595,7 @@
       "publisher": "Pennsylvania Department of Health",
       "title": "Medical marijuana: dispensaries",
       "url": "https://www.pa.gov/agencies/health/programs/medical-marijuana/dispensaries.html",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "fl-stat-381-986",
@@ -939,7 +2603,7 @@
       "publisher": "The Florida Senate",
       "title": "2026 Florida Statutes, s. 381.986, Medical use of marijuana",
       "url": "https://m.flsenate.gov/statutes/381.986",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-10-24"
     },
     {
       "id": "ar-car-810-1003",
@@ -947,7 +2611,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 810-1003, Inventory tracking system",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8448&sectionID=55360",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-arstems",
@@ -961,25 +2625,9 @@
       "id": "ar-dfa-abc-cdp-rules-2022",
       "kind": "statute",
       "publisher": "Arkansas Department of Finance and Administration, Alcoholic Beverage Control Division",
-      "title": "Rules Governing the Oversight of Medical Marijuana Cultivation Facilities, Processors and Dispensaries (2022 rule book)",
+      "title": "Rules Governing the Oversight of Medical Marijuana Cultivation Facilities, Processors and Dispensaries (2022 rule book, now codified at 20 CAR pt. 810)",
       "url": "https://dfa.arkansas.gov/wp-content/uploads/2022_OperationalRuleBook_CDP.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "ar-adh-final-rules",
-      "kind": "regulator",
-      "publisher": "Arkansas Department of Health",
-      "title": "Final rules (Medical Marijuana entry links the current Code of Arkansas Rules text and the prior-version PDF)",
-      "url": "https://healthy.arkansas.gov/resources/rules/final-rules/",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "ar-car-202",
-      "kind": "statute",
-      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
-      "title": "20 CAR pt. 202, Rules Governing Medical Marijuana Registration, Testing, and Labeling in Arkansas (codification note: effective September 11, 2017; adopted by the State Board of Health April 27, 2017)",
-      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=part&titleID=20&chapterID=32&subChapterID=127&partID=1331&subPartID=null&sectionID=null",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-car-202-104",
@@ -987,7 +2635,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 202-104, Labeling (version in force)",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=32&subChapterID=127&partID=1331&subPartID=8739&sectionID=57568",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-03"
     },
     {
       "id": "ar-car-202-110",
@@ -995,7 +2643,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 202-110, Cultivation facility or dispensary requirements for labeling and recordkeeping",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=32&subChapterID=127&partID=1331&subPartID=8739&sectionID=57574",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-car-810-402",
@@ -1011,7 +2659,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 810-405, Video surveillance system (cultivation facility)",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8444&sectionID=55325",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-car-810-505",
@@ -1019,7 +2667,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 810-505, Video surveillance system (dispensary)",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8445&sectionID=55331",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-car-810-604",
@@ -1043,7 +2691,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 810-606, Perimeter requirements (processor)",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8446&sectionID=55338",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-car-810-1002",
@@ -1051,7 +2699,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 810-1002, Minimum inventory requirements",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8448&sectionID=55359",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-car-810-1004",
@@ -1067,7 +2715,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 810-1005, Plant identification",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8448&sectionID=55362",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-10"
     },
     {
       "id": "ar-car-810-1301",
@@ -1083,7 +2731,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 810-1501, Dispensing medical marijuana",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8452&sectionID=55382",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-car-810-1503",
@@ -1171,7 +2819,7 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 810-1701, Advertising and marketing",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8455&sectionID=55394",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ar-car-810-1702",
@@ -1187,15 +2835,354 @@
       "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
       "title": "20 CAR § 810-1801, Disposal of marijuana by cultivation facilities, processors, and dispensaries",
       "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8456&sectionID=55396",
+      "retrieved_on": "2026-10-12"
+    },
+    {
+      "id": "ar-car-810-102",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-102, Definitions",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8442&sectionID=55315",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-301",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-301, Records required to be kept",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8443&sectionID=55320",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-401",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-401, Duty to operate a secure premises (cultivation facility)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8443&sectionID=55321",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-504",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-504, Alarm system (dispensary)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8445&sectionID=55330",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-703",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-703, Visitor policy (cultivation facility)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8447&sectionID=55341",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-705",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-705, General sanitation requirements for cultivation facilities",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8447&sectionID=55343",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-1008",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-1008, Processor tracking requirements",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8448&sectionID=55365",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-1106",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-1106, Pesticides and chemicals",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8449&sectionID=55371",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-1205",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-1205, Manufacturing and processing of cannabinoid concentrates and extracts",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8450&sectionID=55376",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-1502",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-1502, Marijuana paraphernalia, supplies, and educational materials",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8451&sectionID=55383",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-1901",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-1901, Registry identification card required",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8457&sectionID=55397",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-1903",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-1903, Separation of employment",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8457&sectionID=55399",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-2001",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-2001, Registration and certification required",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8458&sectionID=55402",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-2004",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-2004, Fee (registry identification card)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8458&sectionID=55405",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-2007",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-2007, Expiration and renewal (registry identification card)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8459&sectionID=55408",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-2008",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-2008, Separation of employment (notice)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8459&sectionID=55409",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-2009",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-2009, Persons disqualified",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8459&sectionID=55410",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-2103",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-2103, Grounds for action against a cultivation facility license",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8460&sectionID=55414",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-2104",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-2104, Grounds for action against a processor license",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8460&sectionID=55415",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-2105",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-2105, Grounds for action against a dispensary license",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8460&sectionID=55416",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-810-2201",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 810-2201, Violation reports and notices",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8460&sectionID=55417",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-202-105",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 202-105, Testing standards for usable marijuana (version in force)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=32&subChapterID=127&partID=1331&subPartID=8739&sectionID=57569",
+      "retrieved_on": "2026-11-11"
+    },
+    {
+      "id": "ar-car-202-106",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 202-106, Testing requirements for concentrates and extracts (version in force)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=32&subChapterID=127&partID=1331&subPartID=8739&sectionID=57570",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-202-107",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 202-107, Batch requirements (version in force)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=32&subChapterID=127&partID=1331&subPartID=8739&sectionID=57571",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "ar-car-202-108",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 202-108, Sampling and sample size (version in force)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=32&subChapterID=127&partID=1331&subPartID=8739&sectionID=57572",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-202-109",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 202-109, Sampling personnel requirements and recordkeeping (version in force)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=32&subChapterID=127&partID=1331&subPartID=8739&sectionID=57573",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-202-117",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 202-117, Failed test samples (version in force)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=32&subChapterID=127&partID=1331&subPartID=8739&sectionID=57581",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-800-304",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 800-304, Minimum qualifications for applicant (dispensary)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=189&subChapterID=234&partID=1391&subPartID=8777&sectionID=57893",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-800-210",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 800-210, Licensing fee and issuance of license (cultivation facility)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=189&subChapterID=234&partID=1391&subPartID=8776&sectionID=57879",
+      "retrieved_on": "2026-11-01"
+    },
+    {
+      "id": "ar-car-800-313",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 800-313, License renewal process and fee (dispensary)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=189&subChapterID=234&partID=1391&subPartID=8777&sectionID=57902",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-800-315",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 800-315, Change in information (dispensary)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=189&subChapterID=234&partID=1391&subPartID=8777&sectionID=57904",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-car-800-317",
+      "kind": "statute",
+      "publisher": "Code of Arkansas Rules (Arkansas Secretary of State)",
+      "title": "20 CAR § 800-317, Transfer of license (dispensary)",
+      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=189&subChapterID=234&partID=1391&subPartID=8777&sectionID=57906",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-mmc-licensing-rules",
+      "kind": "statute",
+      "publisher": "Arkansas Department of Finance and Administration, Medical Marijuana Commission",
+      "title": "Rules Governing the Application For, Issuance, and Renewal of Licenses (cultivation facilities, dispensaries and processors, 2022 rule book)",
+      "url": "https://www.dfa.arkansas.gov/wp-content/uploads/Completed_CDP_licensingRules.pdf",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "id": "ar-mmc-mgmt-draft",
+      "kind": "regulator",
+      "publisher": "Arkansas Department of Finance and Administration, Medical Marijuana Commission",
+      "title": "Proposed management contract rules (used here only for the 20 CAR pt. 800 section numbers of existing licensing rules; the proposal itself is not in effect)",
+      "url": "https://www.dfa.arkansas.gov/wp-content/uploads/MMC-Proposed-Management-Contract-Rules-Feb-2026.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-abc-transporter-rules",
+      "kind": "statute",
+      "publisher": "Arkansas Department of Finance and Administration, Alcoholic Beverage Control Division",
+      "title": "Rules Governing the Oversight of Medical Marijuana Transporters (2022 rule book)",
+      "url": "https://dfa.arkansas.gov/wp-content/uploads/Completed_Transporter_Operational_Rules.pdf",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "ar-mmc-transporter-licensing",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "006.28.20 Ark. Code R. § 002, Licensure of Medical Marijuana Transporters",
+      "url": "https://www.law.cornell.edu/regulations/arkansas/006-28-20-Ark-Code-R-SS-002",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-adh-rules-2017",
+      "kind": "statute",
+      "publisher": "Arkansas Department of Health",
+      "title": "Rules and Regulations Governing Medical Marijuana Registration, Testing, and Labeling in Arkansas (effective September 11, 2017), with Appendix A",
+      "url": "https://healthy.arkansas.gov/wp-content/uploads/Medical_Marijuana.pdf",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "ar-adh-2026-summary",
+      "kind": "regulator",
+      "publisher": "Arkansas Department of Health",
+      "title": "Summary of proposed changes to 20 CAR pt. 202 (2026)",
+      "url": "https://healthy.arkansas.gov/wp-content/uploads/MMJ-Rules-20CARpt.202-Summary.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-herald-2026",
+      "kind": "news",
+      "publisher": "The Marijuana Herald",
+      "title": "Arkansas Lawmakers Give Final Approval to Revised Medical Marijuana Registration, Testing and Labeling Rules (December 18, 2026)",
+      "url": "https://themarijuanaherald.com/2026/12/arkansas-lawmakers-give-final-approval-to-revised-medical-marijuana-registration-testing-and-labeling-rules/",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "ar-act-380-2025",
+      "kind": "statute",
+      "publisher": "Arkansas General Assembly",
+      "title": "Act 380 of 2025 (SB219), repeal of the special privilege tax sunset",
+      "url": "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=380.pdf&ddBienniumSession=2025%2F2025R",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-act-491-2025",
+      "kind": "statute",
+      "publisher": "Arkansas General Assembly",
+      "title": "Act 491 of 2025 (SB305), testing of processed marijuana products",
+      "url": "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=491.pdf&ddBienniumSession=2025%2F2025R",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-code-26-57-1504",
+      "kind": "compilation",
+      "publisher": "Justia",
+      "title": "Ark. Code § 26-57-1504, Levy of tax (2023 code)",
+      "url": "https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-57/subchapter-15/section-26-57-1504",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "ar-talkbusiness-2026",
+      "kind": "news",
+      "publisher": "Talk Business & Politics",
+      "title": "Federal rescheduling to impact taxes, operations of medical marijuana businesses (September 2026)",
+      "url": "https://talkbusiness.net/2026/09/federal-rescheduling-to-impact-taxes-operations-of-medical-marijuana-businesses/",
+      "retrieved_on": "2026-12-25"
     }
   ],
   "attempts": [
-    {
-      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=part&titleID=20&chapterID=132&subChapterID=174&partID=583",
-      "on": "2026-12-21",
-      "result": "loaded only the part title (Part 810, ABC oversight rules); no section list, so CAR section numbers for security, inventory and advertising could not be mapped"
-    },
     {
       "url": "https://arkleg.state.ar.us/Home/FTPDocument?path=%2FAssembly%2FMeeting+Attachments%2F040%2F28078%2FC.4.a+DOH+Rules+Governing+Med+Marijuana+Registration+Testing+and+Labeling+in+AR+and+Act+491+of+2025.pdf",
       "on": "2026-12-21",
@@ -1217,70 +3204,59 @@
       "result": "loaded as plain text; strikethrough and underline lost, so added and deleted text in § 202-104 could not be told apart; section list read"
     },
     {
-      "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=20&chapterID=132&subChapterID=174&partID=583&subPartID=8445&sectionID=55330",
-      "on": "2026-12-21",
-      "result": "20 CAR § 810-504 (dispensary alarm system): only the title was returned, not the text"
-    },
-    {
       "url": "https://codeofarrules.arkansas.gov/ (several 20 CAR pt. 202 and 810 section pages)",
       "on": "2026-12-21",
       "result": "the fetch tool served stored copies captured between Oct. 9 and Dec. 10, 2026 for §§ 202-104, 810-1301, 810-1005, 810-1604, 810-1605, 810-1609, 810-1701, 810-1702, 810-1801 and 810-1004; sections reflect text in force on those dates. The ALC approval is after those dates but the revision is not yet filed, so the in-force text should be the same."
     },
     {
       "url": "https://dfa.arkansas.gov/wp-content/uploads/2022_OperationalRuleBook_CDP.pdf",
-      "on": "2026-12-21",
-      "result": "Read §§ 1 to 18.7(a); cut off in § 18.7(b). Section 19 and later not read."
+      "on": "2026-12-25",
+      "result": "read §§ 1 to 22.2; the fetch tool stops at 120,000 characters, so the rest (card process, penalties, hearings) was read in the Code of Arkansas Rules instead"
     },
     {
-      "url": "https://dfa.arkansas.gov/wp-content/uploads/2022_OperationalRuleBook_CDP.pdf",
-      "on": "2026-12-21",
-      "result": "Read first 100,000 of 120,000 characters; text cut before section 19, so the rule book's sign limits (if any) were not seen."
+      "url": "https://www.dfa.arkansas.gov/wp-content/uploads/Completed_CDP_licensingRules.pdf",
+      "on": "2026-12-25",
+      "result": "read the first 100,000 of 105,134 characters; the last pages (rulemaking procedure) were not read"
     }
   ],
   "gaps": [
-    "ABC Division rules for cultivation facilities and dispensaries (security cameras, video retention, testing, labeling details, tracking system) were not found on the Commission's rules page and were not read.",
-    "Current annual license fees for cultivation facilities and dispensaries not established (only constitutional application fee caps and a proposed dispensary renewal fee).",
-    "Medical marijuana taxes (special privilege tax and sales tax) not established in a source read today.",
-    "Name of the state tracking system not established.",
-    "Whether cities and counties may ban or zone out licensees not established.",
-    "Legislature's District Finder has no direct link on the home page; the Legislators page is given instead.",
-    "Fetch budget for web reading ran out repeatedly today, limiting depth.",
-    "The ABC rules are now codified at 20 CAR Part 810, but only § 810-1003 was matched to its CAR number; other sections are cited by the older 006.02.22 Ark. Code R. 001 numbering from the LII copy. Whether the CAR text differs was not checked.",
-    "Video retention conflicts within the rule: § 6.5(f) says 90 days, while §§ 6.5(a)(iv) and 8.5(a)(iv) say one-year digital archive for cultivation and processors.",
-    "No anything-of-value or inducement rule between licensees found beyond the coupon/rebate/promotion ban in § 19.1(b)(vi).",
-    "No inventory reconciliation procedure found in the visible rule text.",
-    "Ark. Const. amend. 98 rules (existing source ar-mmc-rules-amend98) were not re-read today; the amendment 98 items kept in security and inventory come from the existing file.",
-    "Could not confirm whether the ADH 'clean' labeling rules document is the rule in force or the 2026 proposed revision (20 CAR pt. 202); its effective date is blank. Label-content items from it should be confirmed before publishing",
-    "No hours set for employee training; the 12-month cycle in § 21.5 is tied to the pharmacist consultant",
-    "The ABC rules on Cornell (006.02.22) show no effective date; the existing file cites 20 CAR § 810-1003 for tracking, suggesting the rules were recodified into the Code of Arkansas Rules with new section numbers. Section numbers here are the 006.02.22 numbers",
-    "Amendment 98 cites in replaced entries come from the existing file and were not re-read today",
-    "Arkansas Department of Health labeling rules: in force since 2017 (the department PDF says Sept. 11, 2017; the Arkansas Register filing shows May 8, 2017). A revision was proposed in 2026 (comment period July 5 to Aug. 5); its adoption was not confirmed.",
-    "2026 ADH labeling revision (20 CAR pt. 202): comment period July 5 to Aug. 5, 2026; department decided 'proceed to adoption with revisions'; ALC Administrative Rules Subcommittee reviewed and approved it Dec. 17, 2026 (report dated Dec. 18). Full ALC approval on Dec. 18 is reported by news only (Marijuana Herald); the ALC vote record was not read. Not in force as of Dec. 21, 2026: not yet filed with the Secretary of State, and the Code of Arkansas Rules still shows the 2017 text. Effective date not established.",
-    "When the revision takes effect, labels will change in § 202-104: Poison Control number, ASTM D8441 cannabis symbol in place of the current universal symbol, major food allergen notice for edibles, optional THC variance statement, and narrowed § 202-104(d)(7)(B) labeling restrictions; the 'added substances' disclosure was withdrawn after comment. The department recommended a 180-day delay for compliant labels and a 365-day sell-through for existing product; whether the final filed rule includes that delay is not confirmed. Re-check the Code of Arkansas Rules and the Arkansas Register in January 2027.",
-    "Exact final wording of the revised § 202-104 could not be read (markup lost its formatting); do not publish revised label items until the filed text is read.",
-    "20 CAR § 810-504 (dispensary alarm) text not read; alarm details in the security entry come from § 810-604 (processors) and amendment 98.",
-    "Inventory: the 2022 rule book item 'general records for the current year plus 3 prior years' was not located in the CAR sections read; dropped from the entry pending a read of the CAR recordkeeping section.",
-    "Transport hours (about 7 a.m. to 9 p.m.) were not found in 20 CAR §§ 810-1601 to 810-1609; removed from the entry.",
-    "Building sign limits (3 signs, 36 sq. ft.) not re-read in § 810-1702; still sourced to the 2022 rule book.",
-    "Employee-training entry (index 4) cites 2022 rule book sections 9.2, 10.2, 11.2, 21.4, 21.5 that were not mapped to CAR numbers or re-checked in this pass.",
-    "Amendment 98 items were not re-read in this pass.",
-    "The rule text read is the ABC's 2022 operational rule book; whether the codified version in the Code of Arkansas Rules (20 CAR pt. 810) changed these periods was not checked today.",
-    "No deadline found for reporting theft, loss, diversion, security breach, alarm or camera outage, adverse events, or changes of owner, manager or location in §§ 1-18.7(a).",
-    "Employee training requirements were not found in the part read (Section 19 onward not read)."
+    "The ABC rules are cited by their current number in 20 CAR pt. 810. About 40 sections were read in the Code of Arkansas Rules. The others were read in the ABC Division's 2022 rule book and matched to the code by order, and every section checked both ways lined up.",
+    "The transporter rules (ABC operating rules and Commission licensing rules) were read in the 2022 rule book and on Cornell's site. Their numbers in the Code of Arkansas Rules were not found.",
+    "Application fees for processors and transporters are not stated in the rules read.",
+    "No deadline was found in the rules read for reporting a theft, a loss, a count that does not match, an alarm or camera outage, or a patient's bad reaction. The files say what to do without giving a deadline.",
+    "No recall policy rule was found for cultivation facilities or processors, and no complaint-handling rule for any license type.",
+    "Revised Department of Health rules (20 CAR pt. 202) were reported approved by the Legislative Council on December 18, 2026. The effective date is not set, and the final text was not read. This file states the 2017 rules still in the Code of Arkansas Rules. Check again in January 2027.",
+    "The effective date of Act 491 of 2025 is not shown on the act.",
+    "The 4% tax section was read in Justia's 2023 copy. Act 380 of 2025 confirms the tax continues. Tax return due dates were not established.",
+    "The 6.5% state sales tax rate comes from a news report, not a Department of Finance and Administration page.",
+    "Federal DEA registration steps for Arkansas businesses were not researched for this file.",
+    "The legislature's District Finder has no direct link on the home page. The Legislators page is given instead."
   ],
   "operating_rules": {
     "retention": {
-      "value": "Current year plus the 3 preceding calendar years (visitor logs, plant inventory records and inventory manifests 3 years)",
-      "citation": "ABC Rules Governing the Oversight of Medical Marijuana Cultivation Facilities, Processors, Dispensaries (2022 rule book) §§ 5.1, 9.3(c), 12.4(f), 18.4(g)",
+      "value": "Current year plus the 3 calendar years before it, for disposal, business, inventory, pesticide, transaction and personnel records. Personnel files stay 3 years after the employee leaves. Manifests, cultivation visitor logs and weekly plant counts are kept at least 3 years. Lab records and batch numbers are kept at least 2 years",
+      "short": "Current year plus 3 years",
+      "citation": "20 CAR §§ 810-301, 810-703(c), 810-1005(f), 810-1604, 810-1904, 202-107(c), 202-109(d); ABC Transporter Rules § 4.1",
       "source_ids": [
-        "ar-dfa-abc-cdp-rules-2022"
+        "ar-car-810-301",
+        "ar-car-810-703",
+        "ar-car-810-1005",
+        "ar-car-810-1604",
+        "ar-dfa-abc-cdp-rules-2022",
+        "ar-car-202-107",
+        "ar-car-202-109",
+        "ar-abc-transporter-rules"
       ]
     },
     "camera_days": {
-      "value": "90 days (cultivation facilities and processors also archive digitally for one year)",
-      "citation": "2022 ABC rule book §§ 6.5(f), 7.5(f), 8.5(f); 6.5(a)(iv), 8.5(a)(iv)",
+      "value": "90 days for every license type. Cultivation facilities and processors also keep a digital archive for one year",
+      "short": "90 days",
+      "citation": "20 CAR §§ 810-405(a)(4), (f), 810-505(a)(4), (f), 810-605(a)(4), (f); ABC Transporter Rules §§ 4.2, 7.3(D)(vi)",
       "source_ids": [
-        "ar-dfa-abc-cdp-rules-2022"
+        "ar-car-810-405",
+        "ar-car-810-505",
+        "ar-car-810-605",
+        "ar-abc-transporter-rules"
       ]
     },
     "points": [
@@ -1288,10 +3264,10 @@
         "policies": [
           "recall"
         ],
-        "text": "Dispensaries: notify the ABC Division and the Department of Health within 24 hours of discovering hazardous product, under a written recall policy.",
-        "citation": "2022 ABC rule book § 17.3, § 17.3(a)(v)",
+        "text": "Dispensaries: tell the ABC Division and the Department of Health within 24 hours of finding a hazardous product.",
+        "citation": "20 CAR § 810-1503",
         "source_ids": [
-          "ar-dfa-abc-cdp-rules-2022"
+          "ar-car-810-1503"
         ]
       },
       {
@@ -1299,52 +3275,233 @@
           "track-trace",
           "inventory"
         ],
-        "text": "Record transactions in the tracking system immediately when they happen, and never later than 24 hours; each entry carries the responsible agent's ID number.",
-        "citation": "2022 ABC rule book §§ 12.5(b)(ii), 12.5(c), 12.6(c), 12.7(c)",
+        "text": "Record every transaction in the tracking system immediately. An entry later than 24 hours can bring discipline. Each entry carries the ID number of the agent who made it.",
+        "citation": "20 CAR §§ 810-1006(c), 810-1007(c), 810-1008(c)",
+        "source_ids": [
+          "ar-dfa-abc-cdp-rules-2022",
+          "ar-car-810-1008"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Do a full inventory before you first operate, then every six months. The first repeat is due six months after the opening count.",
+        "citation": "20 CAR § 810-1002",
+        "source_ids": [
+          "ar-car-810-1002"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Growers, including dispensaries that grow: count all plants by hand every week and keep the records at the facility at least 3 years.",
+        "citation": "20 CAR § 810-1005(f)",
+        "source_ids": [
+          "ar-car-810-1005"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "Attach the ID tag to a plant at 24 inches or at flowering, whichever is first. Tag clones at 8 inches or when planted, whichever is first. Tag seeds when planted.",
+        "citation": "20 CAR § 810-1005(b)-(d)",
+        "source_ids": [
+          "ar-car-810-1005"
+        ]
+      },
+      {
+        "policies": [
+          "inventory"
+        ],
+        "text": "Have every scale certified once every 12 months.",
+        "citation": "20 CAR § 810-1404",
         "source_ids": [
           "ar-dfa-abc-cdp-rules-2022"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Tell the ABC Division at least 72 hours before you make waste unusable and dispose of it, with the weight. Do every step on camera.",
+        "citation": "20 CAR § 810-1801(b), (d)",
+        "source_ids": [
+          "ar-car-810-1801"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Mix waste so that at least 50% of the volume is not cannabis waste.",
+        "citation": "20 CAR § 810-1801(g)",
+        "source_ids": [
+          "ar-car-810-1801"
         ]
       },
       {
         "policies": [
           "security"
         ],
-        "text": "The licensee is responsible for the security of marijuana on its premises and in transit when it transports its own product; keep current floor plans on the premises and available to the Division on request.",
-        "citation": "2022 ABC rule book §§ 6.1(b), 7.1(b), 8.1(b), 6.2(d)",
+        "text": "Keep video at least 90 days. Cultivation facilities and processors also keep a digital archive for one year.",
+        "citation": "20 CAR §§ 810-405, 810-505, 810-605; ABC Transporter Rules § 4.2",
         "source_ids": [
-          "ar-dfa-abc-cdp-rules-2022"
+          "ar-car-810-405",
+          "ar-car-810-505",
+          "ar-car-810-605",
+          "ar-abc-transporter-rules"
         ]
       },
       {
         "policies": [
-          "security",
-          "employee-training"
+          "security"
         ],
-        "text": "Every employee, supervisor or agent carries a current registry identification card while on site.",
-        "citation": "2022 ABC rule book §§ 9.2, 10.2, 11.2",
+        "text": "Alarms must work through a power outage of any length and alert you and law enforcement when they fail.",
+        "citation": "20 CAR §§ 810-404, 810-504, 810-604; ABC Transporter Rules § 7.3(C)",
+        "source_ids": [
+          "ar-dfa-abc-cdp-rules-2022",
+          "ar-car-810-504",
+          "ar-car-810-604",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Dispensaries: move all product from display cases to the safe or vault after business hours.",
+        "citation": "20 CAR § 810-503(b)",
         "source_ids": [
           "ar-dfa-abc-cdp-rules-2022"
         ]
       },
       {
         "policies": [
-          "security",
+          "visitor-access",
           "record-retention"
         ],
-        "text": "Keep a written visitor policy and visitor logs for at least 3 years; contractors on site are escorted and under surveillance.",
-        "citation": "2022 ABC rule book § 9.3(a), (c), (g); § 10.4(a)(iii)",
+        "text": "Cultivation facilities: keep visitor logs at least 3 years.",
+        "citation": "20 CAR § 810-703(c)",
+        "source_ids": [
+          "ar-car-810-703"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "security"
+        ],
+        "text": "Tell the ABC Division who a contractor is, and why they are there, when they are needed on site more than two days in a row.",
+        "citation": "20 CAR §§ 810-703(g)(3), 810-804, 810-903; ABC Transporter Rules § 8.3",
+        "source_ids": [
+          "ar-car-810-703",
+          "ar-dfa-abc-cdp-rules-2022",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "security"
+        ],
+        "text": "No one starts work before the registry card is issued. The card stays on the person at all times on site.",
+        "citation": "20 CAR §§ 810-702, 810-802, 810-902, 810-1902, 810-2001; ABC Transporter Rules § 5",
+        "source_ids": [
+          "ar-dfa-abc-cdp-rules-2022",
+          "ar-car-810-2001",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "File a Notice of Separation within 7 days of an agent's last day.",
+        "citation": "20 CAR §§ 810-1903(b), 810-2008(b); ABC Transporter Rules § 5.3(B)",
+        "source_ids": [
+          "ar-car-810-1903",
+          "ar-car-810-2008",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Renew registry cards by June 30 for cultivation, dispensary and processor agents. Transporter cards last one year. The $50 renewal costs $25 more if late, and a card not renewed within one month is expired.",
+        "citation": "20 CAR § 810-2007; ABC Transporter Rules § 11",
+        "source_ids": [
+          "ar-car-810-2007",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "sales-id"
+        ],
+        "text": "Dispensaries: the pharmacist consultant trains all other agents at least once every 12 months from the opening date.",
+        "citation": "20 CAR § 810-1905; Ark. Const. amend. 98, § 8(s)",
+        "source_ids": [
+          "ar-dfa-abc-cdp-rules-2022",
+          "ar-mmc-rules-amend98"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "record-retention"
+        ],
+        "text": "Keep personnel files at least 3 years after the employee leaves.",
+        "citation": "20 CAR § 810-1904; ABC Transporter Rules § 5.4(B)",
+        "source_ids": [
+          "ar-dfa-abc-cdp-rules-2022",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "No more than 2.5 ounces of usable marijuana per patient in any 14 days, across all dispensaries.",
+        "citation": "20 CAR § 810-1501(a)(5); Ark. Const. amend. 98, § 10(b)(8)",
+        "source_ids": [
+          "ar-car-810-1501",
+          "ar-mmc-rules-amend98"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Dispensary hours run no earlier than 7 a.m. and no later than 10 p.m.",
+        "citation": "20 CAR § 810-801(a)",
         "source_ids": [
           "ar-dfa-abc-cdp-rules-2022"
         ]
       },
       {
         "policies": [
-          "waste",
-          "inventory"
+          "delivery"
         ],
-        "text": "Cultivation facilities keep a written Operations Plan covering cultivation procedures and pesticide use; processors keep written manufacturing and processing policies.",
-        "citation": "2022 ABC rule book §§ 13.1(a), 14.3(a)-(b)",
+        "text": "Deliver to patients only from 9 a.m. to 7 p.m., on the day the order is received and processed.",
+        "citation": "20 CAR § 810-1609",
         "source_ids": [
+          "ar-car-810-1609"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Call the ABC Division immediately if a delivery vehicle is disabled and needs a tow.",
+        "citation": "20 CAR § 810-1609",
+        "source_ids": [
+          "ar-car-810-1609",
           "ar-dfa-abc-cdp-rules-2022"
         ]
       },
@@ -1352,10 +3509,193 @@
         "policies": [
           "transport"
         ],
-        "text": "A facility may contract with a licensed transporter to move product; inventory manifests are kept 3 years.",
-        "citation": "2022 ABC rule book §§ 16.1(c), 16.2(b), 16.3(b), 18.4(g)",
+        "text": "Move product between licensed sites only from 7 a.m. to 9 p.m.",
+        "citation": "20 CAR §§ 810-701(c), 810-801(b), 810-901(b); ABC Transporter Rules § 8.1",
+        "source_ids": [
+          "ar-dfa-abc-cdp-rules-2022",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Call the ABC Division immediately after an accident, or a failure that stops the vehicle more than two hours away from a licensed site.",
+        "citation": "20 CAR § 810-1608(b); ABC Transporter Rules § 7.2(A)(iii)(b)",
+        "source_ids": [
+          "ar-car-810-1608",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "record-retention"
+        ],
+        "text": "Sender and receiver keep manifests 3 years. Transporters keep them for the current year plus three.",
+        "citation": "20 CAR § 810-1604; ABC Transporter Rules § 4.1(B)",
+        "source_ids": [
+          "ar-car-810-1604",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "security"
+        ],
+        "text": "Transporters: no storage longer than 24 hours without written approval from the ABC Division.",
+        "citation": "ABC Transporter Rules § 12.1(D)(xvi)",
+        "source_ids": [
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Flower batches are 10 pounds or less. Samples total at least 0.5% of the batch.",
+        "citation": "20 CAR §§ 202-107(a), 202-108(a)",
+        "source_ids": [
+          "ar-car-202-107",
+          "ar-car-202-108"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: report failed tests to the Department of Health within 24 hours of data review, no later than you tell the customer.",
+        "citation": "Department of Health Rules (2017), App. A § II(A), (F)",
+        "source_ids": [
+          "ar-adh-rules-2017"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "packaging-labeling"
+        ],
+        "text": "Test results expire after one year.",
+        "citation": "Department of Health Rules (2017), App. A § II(H)",
+        "source_ids": [
+          "ar-adh-rules-2017"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Keep test batch numbers and lab records at least 2 years.",
+        "citation": "20 CAR §§ 202-107(c)(1), 202-109(d)(1)",
+        "source_ids": [
+          "ar-car-202-107",
+          "ar-car-202-109"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "A batch that fails for pesticides cannot be fixed. Destroy it.",
+        "citation": "20 CAR § 202-117(g)(1)",
+        "source_ids": [
+          "ar-car-202-117"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm",
+          "record-retention"
+        ],
+        "text": "Keep pesticide and chemical records for the current year plus the three before it.",
+        "citation": "20 CAR §§ 810-301(4), 810-1106(c)",
+        "source_ids": [
+          "ar-car-810-301",
+          "ar-car-810-1106"
+        ]
+      },
+      {
+        "policies": [
+          "sanitation",
+          "record-retention"
+        ],
+        "text": "Keep safety data sheets as other law requires, or at least 3 years if no other law sets a time.",
+        "citation": "20 CAR §§ 810-706, 810-807, 810-906",
         "source_ids": [
           "ar-dfa-abc-cdp-rules-2022"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Dispensaries: no ads within 1,000 feet of a school or day care. No more than 30% of a media audience may be under 18.",
+        "citation": "20 CAR § 810-1701(b)",
+        "source_ids": [
+          "ar-car-810-1701"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Write to the Commission at least 14 days before a change that may affect your license, or immediately if you could not know ahead. A closure longer than 15 days counts.",
+        "citation": "20 CAR §§ 800-215, 800-315, 800-405; 006.28.20 Ark. Code R. § 002, IV(5)",
+        "source_ids": [
+          "ar-car-800-315",
+          "ar-mmc-licensing-rules",
+          "ar-mmc-mgmt-draft",
+          "ar-mmc-transporter-licensing"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Dispensaries and cultivation facilities: file the renewal at least 60 days before June 30. Cultivation facilities pay the renewal fee within 7 days of approval.",
+        "citation": "20 CAR §§ 800-213, 800-313",
+        "source_ids": [
+          "ar-car-800-313",
+          "ar-mmc-licensing-rules",
+          "ar-mmc-mgmt-draft"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Processors and transporters: file the renewal at least 30 days before the license ends.",
+        "citation": "20 CAR § 800-403(b); 006.28.20 Ark. Code R. § 002, IV(3)",
+        "source_ids": [
+          "ar-mmc-licensing-rules",
+          "ar-mmc-mgmt-draft",
+          "ar-mmc-transporter-licensing"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "security"
+        ],
+        "text": "Expect an inspection at least every six months (transporters: every 12 months). Give inspectors records and computer access when they ask.",
+        "citation": "20 CAR §§ 810-201, 810-203; ABC Transporter Rules §§ 6, 6.3",
+        "source_ids": [
+          "ar-dfa-abc-cdp-rules-2022",
+          "ar-abc-transporter-rules"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Answer a notice of violation in writing within 10 days of service.",
+        "citation": "20 CAR § 810-2201(f)(4); ABC Transporter Rules § 12.2(G)",
+        "source_ids": [
+          "ar-car-810-2201",
+          "ar-abc-transporter-rules"
         ]
       }
     ]

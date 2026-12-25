@@ -2,15 +2,16 @@
   "state": "FL",
   "name": "Florida",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "The Florida Department of Health's Office of Medical Marijuana Use (OMMU) licenses Medical Marijuana Treatment Centers (MMTCs) under Fla. Stat. 381.986 and Rule chapter 64-4. Every MMTC must be vertically integrated: it grows, processes, transports and sells its own product, and may not contract those jobs out. There is no small-grower or stand-alone license, the number of licenses is tied to the patient count, and the two-year renewal fee is about $1.3 million.",
+  "as_of": "2026-12-25",
+  "summary": "The Florida Department of Health’s Office of Medical Marijuana Use (OMMU) licenses Medical Marijuana Treatment Centers (MMTCs) and certifies testing labs. Each MMTC must grow, process, transport and sell its own product. There is no small-grower or store-only license. Florida rewrote much of its rulebook in 2026: new rules now cover tracking outages, packaging, edibles, supply limits, extraction, staff screening, renewals and labs.",
   "regulator": {
     "name": "Florida Department of Health, Office of Medical Marijuana Use",
     "url": "https://knowthefactsmmj.com/",
-    "rules_url": "https://m.flsenate.gov/statutes/381.986",
-    "contact_url": null,
+    "rules_url": "https://knowthefactsmmj.com/rules-and-regulations/",
+    "contact_url": "https://knowthefactsmmj.com/contact/",
     "source_ids": [
-      "fl-ommu-renewal",
+      "fl-ommu-rules-index",
+      "fl-ommu-notices",
       "fl-stat-381-986"
     ]
   },
@@ -19,74 +20,170 @@
       "id": "mmtc",
       "name": "Medical Marijuana Treatment Center (MMTC)",
       "category": "all",
-      "plain": "The only business license in the program. One company grows, processes, transports, delivers and sells at its own dispensing locations. Licenses renew every two years. The law started with 10 licenses and adds 4 more for each 100,000 active patients. A $5 million performance bond is required ($2 million once the center serves 1,000 patients).",
-      "annual_fee": "About $1.3 million per two-year renewal (per a 2025 news report; the rule sets it by formula)",
-      "application_fee": null,
+      "plain": "The only business license to grow or sell. One company grows, processes, transports, delivers and sells at its own locations. It needs $5 million in financial assurance, or $2 million once it serves at least 1,000 patients and the Department approves. Licenses last two years.",
+      "annual_fee": "$1,340,383.11 per two-year renewal, for applications due through December 31, 2026",
+      "application_fee": "$146,000, not refundable",
       "source_ids": [
         "fl-stat-381-986",
-        "fl-far-64er25-1",
-        "fl-news-mjbiz-fee-2025"
+        "fl-far-52-177",
+        "fl-ommu-fee-schedule",
+        "fl-far-52-90"
+      ]
+    },
+    {
+      "id": "cmtl",
+      "name": "Certified Marijuana Testing Laboratory (CMTL)",
+      "category": "testing",
+      "plain": "Tests product for MMTCs. It may not be owned or controlled by an MMTC. Each testing site needs its own certification and ISO/IEC 17025:2017 accreditation. Certification lasts two years. Six labs were certified as of December 2026.",
+      "annual_fee": "$78,000 per two-year renewal, per site",
+      "application_fee": "$78,000 per site",
+      "source_ids": [
+        "fl-stat-381-988",
+        "fl-far-51-84",
+        "fl-far-52-41",
+        "fl-ommu-cmtl"
       ]
     }
   ],
   "topics": [
     {
       "id": "licensing",
-      "title": "MMTC licenses",
+      "title": "Licenses, authorizations and renewal",
       "applies_to": [
         "all"
       ],
-      "plain": "Only MMTCs may grow, process or sell. Each one must do every step itself. New licenses open as the patient count grows. Licenses run two years, and renewal is a large package with audited financials, background checks and a diversity plan.",
+      "plain": "Only a Medical Marijuana Treatment Center (MMTC) may grow, process or sell. Each one must do every step itself. Testing labs are certified separately. A new MMTC needs three more approvals, in order, before it can sell: cultivation, processing, then dispensing.",
       "qa": [
         {
           "q": "Can I get a license just to grow?",
           "a": "no",
-          "detail": "Each MMTC must cultivate, process, transport and dispense, and may not contract out those services (with a narrow exception for some early licensees).",
+          "detail": "Each MMTC must cultivate, process, transport and dispense. It may not contract out services directly tied to growing, processing or dispensing. A few early licensees may hire one single company to do all of it.",
           "citation": "Fla. Stat. § 381.986(8)(e)",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
+          "q": "Can I apply for an MMTC license at any time?",
+          "a": "no",
+          "detail": "The Department opens an application window of 5 days for a set number of licenses, by a separate rule. Outside a window there is nothing to file.",
+          "citation": "Fla. Admin. Code R. 64-4.214(1)-(3)",
+          "source_ids": [
+            "fl-far-52-177"
+          ]
+        },
+        {
+          "q": "Is the application fee refundable?",
+          "a": "no",
+          "detail": "The fee is $146,000 and it is not refundable.",
+          "citation": "Fla. Admin. Code R. 64-4.214(3)(b)",
+          "source_ids": [
+            "fl-far-52-177"
+          ]
+        },
+        {
           "q": "Do more licenses open as the program grows?",
           "a": "yes",
-          "detail": "Within 6 months after 100,000 active patients are registered, four more licenses are issued, and four more for each additional 100,000 patients.",
+          "detail": "Four more licenses are due within 6 months after each 100,000 active qualified patients register. The Department granted 22 licenses from the April 2023 round in a final order dated September 11, 2026.",
           "citation": "Fla. Stat. § 381.986(8)(a)4.",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-stat-381-986",
+            "fl-vicente-22"
           ]
         },
         {
-          "q": "Do I need a performance bond?",
+          "q": "Must my company be registered in Florida before I apply?",
           "a": "yes",
-          "detail": "$5 million, or $2 million once the center serves at least 1,000 patients. A letter of credit or cash may substitute.",
-          "citation": "Fla. Stat. § 381.986(8)(b)7.",
+          "detail": "It must have been registered to do business in Florida for the 5 years in a row before the application. It also needs a nursery registration from the Department of Agriculture and Consumer Services.",
+          "citation": "Fla. Stat. § 381.986(8)(b)1.-2.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
-          "q": "Is one license set aside for a Black farmer?",
+          "q": "Do I have to post $5 million?",
           "a": "yes",
-          "detail": "The Department must license one applicant that is a recognized class member of Pigford v. Glickman or In Re Black Farmers Litigation.",
-          "citation": "Fla. Stat. § 381.986(8)(a)2.b.",
+          "detail": "It is due within 10 business days after final approval, as a bond, an irrevocable letter of credit or cash. An MMTC that serves at least 1,000 patients can ask to drop to $2 million. Missing the deadline, or letting coverage lapse, means the license is revoked.",
+          "citation": "Fla. Stat. § 381.986(8)(b)7.; Fla. Admin. Code R. 64-4.217(2), (6)-(9)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-stat-381-986",
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Can I start growing as soon as I am licensed?",
+          "a": "no",
+          "detail": "You need written cultivation authorization first, then processing, then dispensing. No marijuana may be at a site before the Department approves that site in writing.",
+          "citation": "Fla. Admin. Code R. 64-4.216(1)-(6)",
+          "source_ids": [
+            "fl-far-52-38"
+          ]
+        },
+        {
+          "q": "Is there a deadline to get up and running?",
+          "a": "yes",
+          "detail": "Ask for cultivation authorization within 180 days of licensure, processing within 270 days, and dispensing within 365 days. The Department inspects within 14 business days of each request.",
+          "citation": "Fla. Admin. Code R. 64-4.216(7)-(9)",
+          "source_ids": [
+            "fl-far-52-38"
           ]
         },
         {
           "q": "Can I file a renewal late?",
           "a": "no",
-          "detail": "Renewals are due 90 to 120 days before the license period ends, delivered to the Agency Clerk by 5 p.m. Eastern. Late applications are not considered.",
-          "citation": "Fla. Admin. Code R. 64ER25-1",
+          "detail": "File at least 120 days, and no more than 150 days, before the two-year license ends. It must reach the Agency Clerk by 5 p.m. Eastern. A late application is not considered. This window took effect October 6, 2026 and replaced the old 90 to 120 day window.",
+          "citation": "Fla. Admin. Code R. 64-4.215(4)-(6)",
           "source_ids": [
+            "fl-far-52-90",
+            "fl-r-64-4-215-page",
             "fl-far-64er25-1"
+          ]
+        },
+        {
+          "q": "Is the renewal fee more than $1 million?",
+          "a": "yes",
+          "detail": "It is $1,340,383.11 for each two-year renewal on applications due through December 31, 2026. In December 2026 the Department opened rulemaking to update the fee.",
+          "citation": "Fla. Admin. Code R. 64-4.215(7), (9) and Form DH8054-OMMU",
+          "source_ids": [
+            "fl-ommu-fee-schedule",
+            "fl-far-52-90",
+            "fl-far-52-239"
+          ]
+        },
+        {
+          "q": "Can a testing lab apply now?",
+          "a": "yes",
+          "detail": "The Department says it is still taking lab applications. The fee is $78,000 for each testing facility, and each facility needs its own ISO/IEC 17025:2017 accreditation.",
+          "citation": "Fla. Admin. Code R. 64-4.301(2)-(4)",
+          "source_ids": [
+            "fl-far-51-84",
+            "fl-far-52-41",
+            "fl-ommu-cmtl"
+          ]
+        },
+        {
+          "q": "Is one license set aside for a Black farmer?",
+          "a": "yes",
+          "detail": "The law calls for one license for a recognized class member of Pigford v. Glickman or In re Black Farmers Litigation.",
+          "citation": "Fla. Stat. § 381.986(8)(a)2.b.",
+          "source_ids": [
+            "fl-stat-381-986"
           ]
         }
       ],
       "source_ids": [
         "fl-stat-381-986",
-        "fl-far-64er25-1"
+        "fl-far-52-177",
+        "fl-vicente-22",
+        "fl-far-52-90",
+        "fl-far-52-38",
+        "fl-r-64-4-215-page",
+        "fl-far-64er25-1",
+        "fl-ommu-fee-schedule",
+        "fl-far-52-239",
+        "fl-far-51-84",
+        "fl-far-52-41",
+        "fl-ommu-cmtl"
       ]
     },
     {
@@ -97,12 +194,12 @@
         "manufacturing",
         "retail"
       ],
-      "plain": "Counties and cities may ban dispensing locations. If they allow them, they cannot cap the number or treat them more strictly than pharmacies. Grow and processing sites must be 500 feet from schools.",
+      "plain": "Counties and cities may ban dispensing locations. If they allow them, they may not cap the number or treat them more strictly than pharmacies. Grow, processing and dispensing sites all have a 500-foot school rule.",
       "qa": [
         {
           "q": "Can a city ban dispensaries?",
           "a": "yes",
-          "detail": "A county or city may ban dispensing facilities by ordinance. If it does not ban them, it may not set a numeric limit.",
+          "detail": "A county or city may ban them by ordinance. If it does not, it may not set a limit on how many can open.",
           "citation": "Fla. Stat. § 381.986(11)(b)1.",
           "source_ids": [
             "fl-stat-381-986"
@@ -111,17 +208,26 @@
         {
           "q": "Can a city make dispensary rules stricter than pharmacy rules?",
           "a": "no",
-          "detail": "Location and permitting rules may not be more restrictive than those for pharmacies.",
-          "citation": "Fla. Stat. § 381.986(11)",
+          "detail": "Location and permit rules may not be stricter than those for pharmacies, and fees may not be higher.",
+          "citation": "Fla. Stat. § 381.986(11)(b)2.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
-          "q": "Can a grow or processing site be near a school?",
+          "q": "Can a grow or processing site be within 500 feet of a school?",
           "a": "no",
-          "detail": "Not within 500 feet of a school. A dispensing facility also may not be within 500 feet unless a public proceeding approves the spot.",
-          "citation": "Fla. Stat. § 381.986(11)",
+          "detail": "The rule covers public and private elementary, middle and high schools. There is no local waiver for grow or processing sites.",
+          "citation": "Fla. Stat. § 381.986(11)(a)",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can a dispensary ever be within 500 feet of a school?",
+          "a": "depends",
+          "detail": "Only if the county or city approves the spot at a public proceeding and finds it serves public health, safety and welfare.",
+          "citation": "Fla. Stat. § 381.986(11)(c)",
           "source_ids": [
             "fl-stat-381-986"
           ]
@@ -139,31 +245,68 @@
         "manufacturing",
         "distribution",
         "retail",
-        "delivery"
+        "delivery",
+        "testing"
       ],
-      "plain": "The Department runs a seed-to-sale tracking system with real-time access. Planting, harvest, destruction, transport, sale, theft and loss are all logged. Delivery manifests come from this system.",
+      "plain": "Every MMTC runs its own tracking software that connects to the state system in real time. New rules took effect August 24, 2026. They set short deadlines for outages and for any weight or count you cannot explain.",
       "qa": [
         {
-          "q": "Is there a state seed-to-sale system?",
+          "q": "Can I use my own tracking software?",
           "a": "yes",
-          "detail": "The Department must keep a system that traces marijuana from seed to sale with real-time, 24-hour access.",
-          "citation": "Fla. Stat. § 381.986(8)(d)",
+          "detail": "You must have your own system, and it must connect to the state system in real time through an API. The Department approves a written plan, and you finish three training sessions and a test run first.",
+          "citation": "Fla. Admin. Code R. 64-4.221(2), (3), (5)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-far-52-90"
           ]
         },
         {
-          "q": "Do theft and loss go in the system?",
+          "q": "Do I need tracking in place before I grow?",
           "a": "yes",
-          "detail": "The system logs planting, harvest, destruction, transport, sale, theft, diversion and loss.",
-          "citation": "Fla. Stat. § 381.986(8)(d)",
+          "detail": "Full integration comes before cultivation authorization.",
+          "citation": "Fla. Admin. Code R. 64-4.221(4)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Do I have to report an outage?",
+          "a": "yes",
+          "detail": "If your system is disconnected for more than 2 hours, email ommu_seedtosale@flhealth.gov no later than 3 hours after the disconnection began.",
+          "citation": "Fla. Admin. Code R. 64-4.222(2)",
+          "source_ids": [
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Can I keep selling during an outage?",
+          "a": "depends",
+          "detail": "Yes, if the patient registry is up and shows an active patient, a current certification and enough supply left. If the registry is down, no sales. Send a CSV list of those sales within 24 hours after the connection returns.",
+          "citation": "Fla. Admin. Code R. 64-4.222(2)(a)-(b)",
+          "source_ids": [
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Do I have to explain an inventory correction?",
+          "a": "yes",
+          "detail": "Email a written reason within 12 hours of any weight or count change that did not come from processing, a sale, a wholesale transfer or waste disposal.",
+          "citation": "Fla. Admin. Code R. 64-4.222(12)",
+          "source_ids": [
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Can a menu or delivery website plug into my tracking system?",
+          "a": "no",
+          "detail": "Only your owners, officers, managers and employees, your software vendor and the state vendor may use or access it. The rule names third-party websites as not allowed.",
+          "citation": "Fla. Admin. Code R. 64-4.222(5)",
+          "source_ids": [
+            "fl-far-52-90"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-far-52-90"
       ]
     },
     {
@@ -174,137 +317,336 @@
         "manufacturing",
         "distribution",
         "retail",
-        "delivery"
+        "delivery",
+        "testing"
       ],
-      "plain": "MMTC facilities need 24-hour video surveillance. Video is kept at least 45 days, or longer if police ask.",
+      "plain": "The statute itself lists the security rules: alarms, 24-hour video, lighting, locked storage, two people on site and badges. Video is kept at least 45 days. Labs have a matching list in their own rule.",
       "qa": [
         {
-          "q": "How long must I keep video?",
-          "a": "depends",
-          "detail": "At least 45 days, longer if law enforcement asks.",
-          "citation": "Fla. Stat. § 381.986(8)(f)1.",
+          "q": "Is 30 days of video enough?",
+          "a": "no",
+          "detail": "Keep it at least 45 days, or longer if police ask. Labs keep 45 days too.",
+          "citation": "Fla. Stat. § 381.986(8)(f)1.b.(IV); Fla. Admin. Code R. 64-4.301(4)(d)2.d.",
+          "source_ids": [
+            "fl-stat-381-986",
+            "fl-far-51-84"
+          ]
+        },
+        {
+          "q": "Do cameras have to cover the outside of doors?",
+          "a": "yes",
+          "detail": "Cameras at entrances and exits must record indoor and outdoor views. Fixed cameras cover grow, processing, storage, disposal and point-of-sale rooms.",
+          "citation": "Fla. Stat. § 381.986(8)(f)1.b.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
-          "q": "Can a dispensary sell late at night?",
+          "q": "Can one person work alone in a grow or vault?",
           "a": "no",
-          "detail": "Dispensing is not allowed between 9 p.m. and 7 a.m. Deliveries to patients may run 24 hours.",
-          "citation": "Fla. Stat. § 381.986(8)(f)",
+          "detail": "At least two employees, or two people from a security agency, must be on the premises whenever growing, processing or storing takes place.",
+          "citation": "Fla. Stat. § 381.986(8)(f)6.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Do I have to report a theft attempt?",
+          "a": "yes",
+          "detail": "Report any actual or attempted theft, diversion or loss to local police, and email the Department, within 24 hours of learning of it.",
+          "citation": "Fla. Stat. § 381.986(8)(f)10.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Do visitors need a pass?",
+          "a": "yes",
+          "detail": "Visitors wear a visitor pass at all times. Employees and contractors wear a photo ID badge at all times.",
+          "citation": "Fla. Stat. § 381.986(8)(f)7.-8.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-far-51-84"
+      ]
+    },
+    {
+      "id": "inventory-records",
+      "title": "Records and how long to keep them",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery",
+        "testing"
+      ],
+      "plain": "Florida has no single record period. Tracking data and manifests are kept 3 years, waste records 2 years, test records and batch samples 9 months, and screening notices 5 years after someone leaves.",
+      "qa": [
+        {
+          "q": "Is there one retention period for everything?",
+          "a": "no",
+          "detail": "Tracking data: 3 years from entry. Manifests: 3 years. Waste records: 2 years. Test records and samples: 9 months. Screening notices: 5 years after separation, or 7 years for labs.",
+          "citation": "Fla. Admin. Code R. 64-4.222(4), 64-4.207(7)(e), 64-4.208(2)(g), 64-4.314(2)(f); Fla. Stat. § 381.986(8)(e)11.d., (8)(g)1.",
+          "source_ids": [
+            "fl-stat-381-986",
+            "fl-far-52-90",
+            "fl-r-64-4-207",
+            "fl-far-52-185",
+            "fl-far-52-41"
+          ]
+        },
+        {
+          "q": "Can the state ask for my raw tracking data?",
+          "a": "yes",
+          "detail": "You have 48 hours from the request to send it in CSV format.",
+          "citation": "Fla. Admin. Code R. 64-4.222(4)",
+          "source_ids": [
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Do labs get two business days to send records?",
+          "a": "no",
+          "detail": "Labs have 48 hours for records, SOPs, certificate support files and screening notices.",
+          "citation": "Fla. Admin. Code R. 64-4.304(3), 64-4.305(6), 64-4.311(5), 64-4.314(2)(f)",
+          "source_ids": [
+            "fl-far-51-84",
+            "fl-far-52-41"
+          ]
+        }
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-90",
+        "fl-r-64-4-207",
+        "fl-far-52-185",
+        "fl-far-52-41",
+        "fl-far-51-84"
       ]
     },
     {
       "id": "testing",
-      "title": "Lab testing",
+      "title": "Lab testing and failed batches",
       "applies_to": [
         "cultivation",
         "manufacturing",
+        "retail",
         "testing"
       ],
-      "plain": "Product is tested by a certified lab before it is sold. Potency must be within 15% of the label. Product that fails is recalled along with the rest of its batch.",
+      "plain": "A certified lab takes the samples and tests every retail batch before it goes to a store. A failed batch goes into quarantine, and you have 14 days to choose: retest, remediate or destroy. What you may fix depends on the product and the reason it failed.",
       "qa": [
         {
-          "q": "Can potency differ from the label?",
+          "q": "Can I ship a batch to a store while tests are pending?",
+          "a": "no",
+          "detail": "All final product must pass before it moves to a dispensary or is sold.",
+          "citation": "Fla. Admin. Code R. 64-4.212(3)",
+          "source_ids": [
+            "fl-r-64-4-212"
+          ]
+        },
+        {
+          "q": "Is there a deadline to act on a failed test?",
+          "a": "yes",
+          "detail": "Within 14 calendar days of getting the failed certificate, file a retest notice, file a remediation notice, or email that you will destroy the batch.",
+          "citation": "Fla. Admin. Code R. 64-4.212(4)",
+          "source_ids": [
+            "fl-r-64-4-212"
+          ]
+        },
+        {
+          "q": "Can one passing retest clear a failed batch?",
+          "a": "no",
+          "detail": "It must pass two full retests on two new samples, within 30 days of your notice. If either fails, destroy the batch or, if the rule allows, remediate it once. Email both passing certificates before it leaves quarantine.",
+          "citation": "Fla. Admin. Code R. 64-4.212(5)",
+          "source_ids": [
+            "fl-r-64-4-212"
+          ]
+        },
+        {
+          "q": "Can failed flower be fixed?",
+          "a": "yes",
+          "detail": "Turn it into a derivative product such as oil. If it failed only for moisture or water activity, more drying or curing is allowed.",
+          "citation": "Fla. Admin. Code R. 64-4.213(4)",
+          "source_ids": [
+            "fl-r-64-4-213"
+          ]
+        },
+        {
+          "q": "Can failed oil or vape product be fixed?",
           "a": "depends",
-          "detail": "Up to 15% variation is allowed.",
-          "citation": "Fla. Stat. § 381.986(8)(e)11.",
+          "detail": "Yes for residual solvents, microbes or mycotoxins, by further processing. No for heavy metals or pesticides: those batches must be destroyed.",
+          "citation": "Fla. Admin. Code R. 64-4.213(5)",
+          "source_ids": [
+            "fl-r-64-4-213"
+          ]
+        },
+        {
+          "q": "Can failed edibles be fixed?",
+          "a": "no",
+          "detail": "Edibles that fail for any reason must be destroyed.",
+          "citation": "Fla. Admin. Code R. 64-4.213(6)",
+          "source_ids": [
+            "fl-r-64-4-213"
+          ]
+        },
+        {
+          "q": "Do I have to keep test samples?",
+          "a": "yes",
+          "detail": "Keep records and samples of each batch at least 9 months, and set aside two processed samples per batch for audits. Two employees verify and sign each test result.",
+          "citation": "Fla. Stat. § 381.986(8)(e)11.d.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
-          "q": "If one product fails, does the whole batch get recalled?",
+          "q": "Does the lab tell the state about a failure?",
           "a": "yes",
-          "detail": "Product that fails potency, is unsafe or is mislabeled is recalled with other products from the same batch.",
-          "citation": "Fla. Stat. § 381.986(8)(e)11.",
+          "detail": "The lab reports a failure to the Department within 24 hours of verifying the certificate, before or at the same time as it tells the MMTC.",
+          "citation": "Fla. Admin. Code R. 64-4.308(1)(e)3.",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-far-51-84"
           ]
         },
         {
-          "q": "Do I keep test records and samples for at least 9 months?",
-          "a": "yes",
-          "detail": "At least 9 months.",
-          "citation": "Fla. Stat. § 381.986(8)(e)11.",
+          "q": "Can an MMTC own a testing lab?",
+          "a": "no",
+          "detail": "A lab may not be owned or controlled by an MMTC. Lab staff may not work for an MMTC or accept pay, tips, benefits or gifts from one.",
+          "citation": "Fla. Stat. § 381.988(1)(a); Fla. Admin. Code R. 64-4.301(4)(c)1.c., (4)(g)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-stat-381-988",
+            "fl-far-51-84"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-r-64-4-212",
+        "fl-r-64-4-213",
+        "fl-stat-381-986",
+        "fl-far-51-84",
+        "fl-stat-381-988"
       ]
     },
     {
       "id": "packaging-labeling",
-      "title": "Packaging, labels and edibles",
+      "title": "Packaging, labels, edibles and devices",
       "applies_to": [
         "manufacturing",
-        "retail"
+        "retail",
+        "delivery"
       ],
-      "plain": "Packaging must meet the federal child-resistant packaging law. Smokable flower goes in plain, opaque white containers. Edibles need a food permit, top out at 10 mg THC per serving and 200 mg per package, and cannot look like candy, cartoons or animals.",
+      "plain": "New packaging and edibles rules took effect August 24, 2026. The Department approves every package, label, edible and device before you sell it. Old approved packages and edibles that do not fit the new rules may be sold only for 180 days, to February 20, 2027.",
       "qa": [
+        {
+          "q": "Do I need approval for each package and label?",
+          "a": "yes",
+          "detail": "File a variance request and wait for approval of the receptacle, label and package before you dispense product in it.",
+          "citation": "Fla. Admin. Code R. 64-4.219(2)",
+          "source_ids": [
+            "fl-far-52-93"
+          ]
+        },
         {
           "q": "Must packaging be child-resistant?",
           "a": "yes",
-          "detail": "It must comply with the federal Poison Prevention Packaging Act of 1970.",
-          "citation": "Fla. Stat. § 381.986(8)(e)",
+          "detail": "It must meet the federal Poison Prevention Packaging Act. Multi-use products must reseal and stay child-resistant after each use.",
+          "citation": "Fla. Stat. § 381.986(8)(e)11.e.; Fla. Admin. Code R. 64-4.219(3)(a)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-stat-381-986",
+            "fl-far-52-93"
           ]
         },
         {
-          "q": "Can an edible have more than 10 mg THC per serving?",
+          "q": "Can I put a photo of the product on the label?",
           "a": "no",
-          "detail": "No more than 10 mg per serving and 200 mg per edible product, within 15% variance.",
-          "citation": "Fla. Stat. § 381.986(8)(e)",
+          "detail": "No pictures or graphics, other than one approved logo and the universal symbol. The symbol must be at least 1/4 inch wide and high.",
+          "citation": "Fla. Admin. Code R. 64-4.219(3)(d)-(e)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-far-52-93"
           ]
         },
         {
-          "q": "Can edibles be shaped like animals or candy?",
+          "q": "Can flower or edible packages have color?",
           "a": "no",
-          "detail": "They may not be shaped like people, cartoons or animals, look like commercial candy, or contain color additives.",
-          "citation": "Fla. Stat. § 381.986(8)(e)",
+          "detail": "Packages and receptacles for edibles and smokable flower are plain, opaque and white. The universal symbol covers at least 10% of the package surface.",
+          "citation": "Fla. Admin. Code R. 64-4.219(5)(a), (6)(a), (8)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-far-52-93"
+          ]
+        },
+        {
+          "q": "Can an edible serving have more than 10 mg THC?",
+          "a": "no",
+          "detail": "The limit is 10 mg per serving and 200 mg per multi-serving edible. Potency may vary up to 15%.",
+          "citation": "Fla. Stat. § 381.986(8)(e)8.; Fla. Admin. Code R. 64-4.205(10)",
+          "source_ids": [
+            "fl-stat-381-986",
+            "fl-far-52-93"
+          ]
+        },
+        {
+          "q": "Can I make gummies in fun shapes?",
+          "a": "no",
+          "detail": "Only squares, circles, rectangles, triangles, parallelograms, ovals and diamonds. No added color, icing, sprinkles, bright colors or candy look-alikes.",
+          "citation": "Fla. Admin. Code R. 64-4.205(4), (7)",
+          "source_ids": [
+            "fl-far-52-93"
+          ]
+        },
+        {
+          "q": "Can I sell infused drinks?",
+          "a": "no",
+          "detail": "Edibles come in five forms: lozenges, gelatins, baked goods, chocolates and drink powders. Ready-to-drink products are not on the list.",
+          "citation": "Fla. Admin. Code R. 64-4.205(5)",
+          "source_ids": [
+            "fl-far-52-93"
           ]
         },
         {
           "q": "Do I need a food permit to make edibles?",
           "a": "yes",
-          "detail": "Edible production requires a food establishment permit under chapter 500.",
-          "citation": "Fla. Stat. § 381.986(8)(e)",
+          "detail": "You need a state food establishment permit and a passed food safety Good Manufacturing Practices inspection, renewed at least every two years.",
+          "citation": "Fla. Stat. § 381.986(8)(e)8.; Fla. Admin. Code R. 64-4.205(3)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-stat-381-986",
+            "fl-far-52-93"
+          ]
+        },
+        {
+          "q": "Do vapes and other devices need approval too?",
+          "a": "yes",
+          "detail": "Get approval for each device before you list or dispense it. It must be one solid color or clear, not neon, and may not look like an everyday item.",
+          "citation": "Fla. Admin. Code R. 64ER25-5(2), (3), (6), (8)",
+          "source_ids": [
+            "fl-far-51-248"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-far-52-93",
+        "fl-stat-381-986",
+        "fl-far-51-248"
       ]
     },
     {
       "id": "advertising",
-      "title": "Advertising and signs",
+      "title": "Advertising, signs and websites",
       "applies_to": [
-        "retail"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "delivery"
       ],
-      "plain": "Advertising may not be visible from public places, except a dispensary sign with the business name or approved logo and internet ads the Department approves.",
+      "plain": "State law bans ads the public can see from a street, sidewalk, park or other public place. The exceptions are your store sign and approved internet ads. Lawmakers repealed the December 2025 emergency ad rule on July 1, 2026. A replacement, Rule 64-4.227, is proposed and not in force.",
       "qa": [
         {
           "q": "Can I put up a billboard?",
           "a": "no",
-          "detail": "Advertising may not be visible to the public from any street, sidewalk, park or other public place, except your dispensary sign.",
+          "detail": "Ads may not be visible to the public from any street, sidewalk, park or other public place. Your dispensary sign is the exception, and it may show only your business name, approved trade name or approved logo.",
           "citation": "Fla. Stat. § 381.986(8)(h)",
           "source_ids": [
             "fl-stat-381-986"
@@ -313,15 +655,77 @@
         {
           "q": "Do internet ads need approval?",
           "a": "yes",
-          "detail": "Internet ads must be approved by the Department, may not appeal to children or promote recreational use, and may not be pop-ups. Opt-in marketing needs an easy opt-out.",
-          "citation": "Fla. Stat. § 381.986(8)(h)",
+          "detail": "The Department approves every internet ad. It may not appeal to children or promote recreational use. Unsolicited pop-ups are banned.",
+          "citation": "Fla. Stat. § 381.986(8)(h)2.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can I text or email deals to patients?",
+          "a": "depends",
+          "detail": "Only if they opted in, and every message needs an easy, permanent way to opt out.",
+          "citation": "Fla. Stat. § 381.986(8)(h)2.d.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Does the 2025 emergency ad rule still apply?",
+          "a": "no",
+          "detail": "Rule 64ER25-6 was repealed by law, effective July 1, 2026. The statute still applies in full.",
+          "citation": "Ch. 2026-233, § 31, Laws of Fla. (HB 5003-E)",
+          "source_ids": [
+            "fl-hb5003e",
+            "fl-hb5003e-page"
+          ]
+        },
+        {
+          "q": "Are influencer ads banned today?",
+          "a": "depends",
+          "detail": "The statute does not name influencers. The proposed Rule 64-4.227 would ban celebrities and influencers. It is not adopted yet.",
+          "citation": "Fla. Admin. Code R. 64-4.227(3)(k) (proposed August 24, 2026)",
+          "source_ids": [
+            "fl-far-52-164",
+            "fl-r-64-4-227-page"
+          ]
+        },
+        {
+          "q": "Can I pick any brand name I like?",
+          "a": "no",
+          "detail": "The Department must approve each trade name and logo. No child appeal, no street or slang names, no cure claims, nothing false.",
+          "citation": "Fla. Admin. Code R. 64ER22-2(3)-(4)",
+          "source_ids": [
+            "fl-far-48-54"
+          ]
+        },
+        {
+          "q": "Can I run more than one website?",
+          "a": "no",
+          "detail": "One Department-approved website. It must check that each visitor is 18 or older or a qualified patient before letting them in.",
+          "citation": "Fla. Admin. Code R. 64ER22-7(2)-(4)",
+          "source_ids": [
+            "fl-far-48-156"
+          ]
+        },
+        {
+          "q": "Do I have to post prices online?",
+          "a": "yes",
+          "detail": "Post product details, prices for a 30, 50 and 70 day supply at a standard dose, device prices, and any discount policy with who qualifies.",
+          "citation": "Fla. Stat. § 381.986(8)(i)",
           "source_ids": [
             "fl-stat-381-986"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-hb5003e",
+        "fl-hb5003e-page",
+        "fl-far-52-164",
+        "fl-r-64-4-227-page",
+        "fl-far-48-54",
+        "fl-far-48-156"
       ]
     },
     {
@@ -329,22 +733,103 @@
       "title": "Waste",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Waste handling must follow federal, state and Department rules. The Department sets rules for storing, moving and disposing of solid and liquid waste.",
+      "plain": "You need a current written waste plan. Waste is locked up, rendered unusable on camera by two employees, and only then sent off site. The tracking system gets 72 hours of notice first.",
       "qa": [
         {
-          "q": "Do Department rules control how I dispose of waste?",
+          "q": "Do I need a written waste plan?",
           "a": "yes",
-          "detail": "The Department sets rules for storage, handling, transport and disposal of solid and liquid waste.",
-          "citation": "Fla. Stat. § 381.986(8)(e)11.",
+          "detail": "It names who has access, and covers weighing, rendering, storage, transport, disposal, records and training.",
+          "citation": "Fla. Admin. Code R. 64-4.207(6)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-r-64-4-207"
+          ]
+        },
+        {
+          "q": "Can I render waste the same day I log it?",
+          "a": "no",
+          "detail": "Give at least 72 hours of notice in the tracking system before rendering, with the weight.",
+          "citation": "Fla. Admin. Code R. 64-4.207(8)",
+          "source_ids": [
+            "fl-r-64-4-207"
+          ]
+        },
+        {
+          "q": "Can one employee destroy waste?",
+          "a": "no",
+          "detail": "Two employees, one of them a manager, must be present for rendering and when the waste is recorded out of the system. Rendering is on video.",
+          "citation": "Fla. Admin. Code R. 64-4.207(3), (8)",
+          "source_ids": [
+            "fl-r-64-4-207"
+          ]
+        },
+        {
+          "q": "Is a 50/50 mix enough?",
+          "a": "yes",
+          "detail": "Grind and mix with at least an equal amount of other material. You may instead change it permanently by physical or chemical means.",
+          "citation": "Fla. Admin. Code R. 64-4.207(4)",
+          "source_ids": [
+            "fl-r-64-4-207"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-r-64-4-207"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Growing, pesticides and extraction",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "plain": "Plants grow in an enclosed structure, in a room apart from other plants. Only certain pesticides are allowed. Solvent extraction needs its own approval, an engineer and a fire inspection.",
+      "qa": [
+        {
+          "q": "Can I grow outdoors?",
+          "a": "no",
+          "detail": "Growing takes place in an enclosed structure, in a room separate from any other plant.",
+          "citation": "Fla. Stat. § 381.986(8)(e)6.b.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can I use any pesticide sold in Florida?",
+          "a": "no",
+          "detail": "It must be registered with the state agriculture department and fit one of two paths: a minimum-risk product labeled for medical marijuana, or an EPA product that meets six label tests, including approval for organic crops and use on tobacco.",
+          "citation": "Fla. Admin. Code R. 64-4.013(2)-(3)",
+          "source_ids": [
+            "fl-r-64-4-013"
+          ]
+        },
+        {
+          "q": "Can I start butane or CO2 extraction once I am licensed?",
+          "a": "no",
+          "detail": "File Form DH8026-OMMU with your SOPs, training plan, floor plan and proof of a passed fire inspection. Butane, propane and CO2 systems also need an engineer’s certification. Wait for written approval that names the solvent.",
+          "citation": "Fla. Admin. Code R. 64-4.209(3)-(4)",
+          "source_ids": [
+            "fl-far-52-105"
+          ]
+        },
+        {
+          "q": "Does the fire inspection have to be repeated?",
+          "a": "yes",
+          "detail": "The local fire code official inspects before approval and at least every two years.",
+          "citation": "Fla. Admin. Code R. 64-4.209(10)",
+          "source_ids": [
+            "fl-far-52-105"
+          ]
+        }
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-r-64-4-013",
+        "fl-far-52-105"
       ]
     },
     {
@@ -353,141 +838,437 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Employees must be 21 or older and pass a level 2 background screening. Owners and managers are screened too. Drivers need safety and security training.",
+      "plain": "Everyone at an MMTC or lab must be 21 or older and pass a level 2 background screening before the first day. For MMTC staff, the Department must say so in writing first. Updated MMTC screening rules took effect November 24, 2026.",
       "qa": [
         {
           "q": "Can I hire someone under 21?",
           "a": "no",
-          "detail": "MMTC employees must be at least 21.",
-          "citation": "Fla. Stat. § 381.986(8)(e)",
+          "detail": "MMTC and lab employees must be at least 21.",
+          "citation": "Fla. Stat. § 381.986(8)(e)4.; Fla. Admin. Code R. 64-4.301(4)(c)1.a.",
+          "source_ids": [
+            "fl-stat-381-986",
+            "fl-far-51-84"
+          ]
+        },
+        {
+          "q": "Can a new hire start while the screening is pending?",
+          "a": "no",
+          "detail": "Wait for the Department’s written notice that the person passed. The screening form must be signed before the fingerprints are taken.",
+          "citation": "Fla. Admin. Code R. 64-4.208(1)-(2)",
+          "source_ids": [
+            "fl-far-52-185"
+          ]
+        },
+        {
+          "q": "Do I have to report an employee’s arrest?",
+          "a": "yes",
+          "detail": "Within 48 hours of learning of an arrest for a disqualifying offense.",
+          "citation": "Fla. Admin. Code R. 64-4.208(4)(a)",
+          "source_ids": [
+            "fl-far-52-185"
+          ]
+        },
+        {
+          "q": "Do I have to report when someone leaves?",
+          "a": "yes",
+          "detail": "Tell the Department in writing within 30 calendar days. Answer its monthly fingerprint list within 14 calendar days, and pay the fee notice within 21.",
+          "citation": "Fla. Admin. Code R. 64-4.208(3)(b)-(d)",
+          "source_ids": [
+            "fl-far-52-185"
+          ]
+        },
+        {
+          "q": "Is staff training required?",
+          "a": "yes",
+          "detail": "You need written policies that train employees and volunteers on the legal rules for dispensing. Transport and delivery staff need safety and security training.",
+          "citation": "Fla. Stat. § 381.986(8)(e)5., (8)(g)6.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
-          "q": "Is a fingerprint background check required?",
+          "q": "Must I have a medical director?",
           "a": "yes",
-          "detail": "Owners, managers and employees pass a level 2 screening under chapter 435, with extra disqualifying offenses.",
-          "citation": "Fla. Stat. § 381.986(9)",
+          "detail": "Every MMTC employs one. Changing the medical director needs a variance request.",
+          "citation": "Fla. Stat. § 381.986(8)(b)9.; Fla. Admin. Code R. 64-4.023(5)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-stat-381-986",
+            "fl-r-64-4-023"
           ]
         },
         {
-          "q": "Do delivery drivers need training?",
+          "q": "Do I need a drug-free workplace policy?",
           "a": "yes",
-          "detail": "Drivers need safety and security training.",
-          "citation": "Fla. Stat. § 381.986(8)(g)",
+          "detail": "An alcohol and drug-free workplace policy is on the statute’s safety list. Labs need one too.",
+          "citation": "Fla. Stat. § 381.986(8)(f)9.; Fla. Admin. Code R. 64-4.301(4)(d)8.",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-stat-381-986",
+            "fl-far-51-84"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-far-51-84",
+        "fl-far-52-185",
+        "fl-r-64-4-023"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Purchase limits",
+      "title": "Patients and purchase limits",
       "applies_to": [
-        "retail"
+        "retail",
+        "delivery"
       ],
-      "plain": "Patients may hold no more than a 70-day supply. Smokable flower is capped at 2.5 ounces per 35 days and 4 ounces in possession, unless the Department approves more.",
+      "plain": "You sell only to qualified patients and their caregivers, and you check the state registry every time. Limits look back from each sale: 70 days for most products and 35 days for smokable flower.",
       "qa": [
         {
-          "q": "Is there a flower limit per visit?",
-          "a": "yes",
-          "detail": "No more than one 35-day smoking supply (up to 2.5 ounces) in any 35-day period, unless the Department approves an exception.",
-          "citation": "Fla. Stat. § 381.986(8)(f), (14)(a)",
+          "q": "Can I sell to any adult?",
+          "a": "no",
+          "detail": "Only to a qualified patient or caregiver with an active registry entry, a valid ID card and an order that is not yet filled.",
+          "citation": "Fla. Stat. § 381.986(8)(e)16.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
-          "q": "Can a patient hold more than a 70-day supply?",
+          "q": "Is there a limit on flower?",
+          "a": "yes",
+          "detail": "No more than 2.5 ounces in any 35-day period, unless the Department approved an exception.",
+          "citation": "Fla. Stat. § 381.986(8)(e)16.b.; Fla. Admin. Code R. 64-4.224(2), (8)",
+          "source_ids": [
+            "fl-stat-381-986",
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Is there a limit on everything else?",
+          "a": "yes",
+          "detail": "All non-smoking products together may not pass 24,500 mg of THC in 70 days. Each route also has its own cap: 4,200 mg for edibles, 24,500 for inhalation, 14,000 for oral, 13,300 for sublingual, 13,650 for suppositories and 10,500 for topicals.",
+          "citation": "Fla. Admin. Code R. 64-4.224(3)-(4)",
+          "source_ids": [
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Can a patient go over the limit?",
+          "a": "depends",
+          "detail": "The physician can file a Request for Exception in the registry. The Department decides within 14 calendar days. An approval lasts up to 210 days.",
+          "citation": "Fla. Admin. Code R. 64-4.224(5)-(6)",
+          "source_ids": [
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Can I hand product to a patient under 18?",
           "a": "no",
-          "detail": "Not more than a 70-day supply or 4 ounces of smokable flower without Department approval.",
-          "citation": "Fla. Stat. § 381.986(14)(a)",
+          "detail": "Only the caregiver may buy it.",
+          "citation": "Fla. Stat. § 381.986(6)(f), (8)(e)16.e.",
           "source_ids": [
             "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can I sell rolling papers or hemp products?",
+          "a": "no",
+          "detail": "You may not sell other cannabis, alcohol or illicit drug products, or tobacco or hemp wrapping papers. Marijuana delivery devices are allowed.",
+          "citation": "Fla. Stat. § 381.986(8)(e)16.f.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can a dispensary sell after 9 p.m.?",
+          "a": "no",
+          "detail": "No dispensing from 9 p.m. to 7 a.m. Deliveries to patients may run 24 hours a day.",
+          "citation": "Fla. Stat. § 381.986(8)(f)4.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can I take orders online?",
+          "a": "yes",
+          "detail": "Only on your one approved website, with separate approval for online purchasing, or by phone directly with your staff. The proposed ad rule would bar sales through a mobile app.",
+          "citation": "Fla. Admin. Code R. 64ER22-7(5)-(6); proposed 64-4.227(6)(f)3.",
+          "source_ids": [
+            "fl-far-48-156",
+            "fl-far-52-164"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-far-52-90",
+        "fl-far-48-156",
+        "fl-far-52-164"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Delivery and transport",
+      "title": "Delivery, transport and wholesale",
       "applies_to": [
         "delivery",
-        "distribution"
+        "distribution",
+        "cultivation",
+        "testing"
       ],
-      "plain": "MMTCs may deliver to patients. Each vehicle carries a manifest from the tracking system, keeps product in a locked compartment and has at least two people, one of whom stays with the vehicle.",
+      "plain": "MMTCs move and deliver their own product. Every trip needs a manifest from the tracking system, a locked compartment and two people. Buying from another MMTC is allowed only after a certified harvest failure.",
       "qa": [
         {
-          "q": "Can I deliver to patients' homes?",
+          "q": "Can I deliver to patients’ homes?",
           "a": "yes",
           "detail": "Delivery to patients is allowed 24 hours a day.",
-          "citation": "Fla. Stat. § 381.986(8)(f)",
+          "citation": "Fla. Stat. § 381.986(8)(f)4.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
-          "q": "Do I need two people in a delivery vehicle?",
-          "a": "yes",
-          "detail": "At least two people; one stays in the vehicle during a delivery. Product is locked in a separate compartment.",
-          "citation": "Fla. Stat. § 381.986(8)(g)",
+          "q": "Can one person make a delivery?",
+          "a": "no",
+          "detail": "Two people ride in the vehicle, and at least one stays in it during the delivery.",
+          "citation": "Fla. Stat. § 381.986(8)(g)5.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
-          "q": "Do I keep transport manifests for 3 years?",
+          "q": "Does every trip need a manifest?",
           "a": "yes",
-          "detail": "Manifests are kept 3 years.",
-          "citation": "Fla. Stat. § 381.986(8)(g)",
+          "detail": "It shows departure and arrival times, sender and license number, recipient, quantity and form, vehicle and plate, and the names and signatures of the delivery staff. The recipient signs and gets a copy.",
+          "citation": "Fla. Stat. § 381.986(8)(g)1.; Fla. Admin. Code R. 64-4.222(10)",
+          "source_ids": [
+            "fl-stat-381-986",
+            "fl-far-52-90"
+          ]
+        },
+        {
+          "q": "Can I throw out manifests after a year?",
+          "a": "no",
+          "detail": "MMTCs and labs keep them at least 3 years.",
+          "citation": "Fla. Stat. § 381.986(8)(g)1.",
           "source_ids": [
             "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can I buy wholesale from another MMTC?",
+          "a": "depends",
+          "detail": "Only after the Department certifies a harvest failure. Ask for certification within 30 days of the loss, then file the transfer request within 30 days of being certified. You have 9 months to buy the approved amount.",
+          "citation": "Fla. Stat. § 381.986(8)(c); Fla. Admin. Code R. 64ER25-4(2), (3), (7)",
+          "source_ids": [
+            "fl-stat-381-986",
+            "fl-far-51-248"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-far-52-90",
+        "fl-far-51-248"
+      ]
+    },
+    {
+      "id": "taxes",
+      "title": "Taxes",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "plain": "Medical marijuana is exempt from Florida sales tax. The medical marijuana law adds no cannabis excise tax. The large cost is the license renewal fee.",
+      "qa": [
+        {
+          "q": "Do I charge sales tax on medical marijuana?",
+          "a": "no",
+          "detail": "Marijuana and marijuana delivery devices, as the medical law defines them, are exempt.",
+          "citation": "Fla. Stat. § 212.08(2)(l)",
+          "source_ids": [
+            "fl-stat-212-08"
+          ]
+        },
+        {
+          "q": "Does federal 280E still block my deductions?",
+          "a": "depends",
+          "detail": "A federal order effective April 28, 2026 put marijuana under a state medical license in Schedule III. It says those licensees will no longer be subject to 280E. It does not decide anyone’s tax bill, so ask a tax professional, especially about past years.",
+          "citation": "91 FR 22714, FR Doc. 2026-08176 (April 28, 2026)",
+          "source_ids": [
+            "us-fr-2026-08176"
+          ]
+        }
+      ],
+      "source_ids": [
+        "fl-stat-212-08",
+        "us-fr-2026-08176"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections and penalties",
+      "title": "Inspections, recalls and penalties",
       "applies_to": [
         "all"
       ],
-      "plain": "The Department inspects each MMTC at least every two years, announced or unannounced, and after complaints about contaminated product. Fines run up to $10,000 per violation.",
+      "plain": "The Department inspects each MMTC at least every two years and may come unannounced. After a violation notice you have 7 days to send a written fix-it plan. Edible and device recalls need direct contact with every affected patient.",
       "qa": [
         {
           "q": "Can inspectors come unannounced?",
           "a": "yes",
-          "detail": "Inspections may be announced or unannounced, at least once every two years.",
-          "citation": "Fla. Stat. § 381.986(10)",
+          "detail": "Inspectors get full and immediate access to every area, record and vehicle. Refusing entry is grounds for discipline.",
+          "citation": "Fla. Stat. § 381.986(10)(a), (c); Fla. Admin. Code R. 64-4.202(1)-(2)",
+          "source_ids": [
+            "fl-stat-381-986",
+            "fl-r-64-4-202"
+          ]
+        },
+        {
+          "q": "Do I have to answer a violation notice in writing?",
+          "a": "yes",
+          "detail": "Email a corrective action plan within 7 calendar days, with steps, deadlines and how you will prevent a repeat. Labs have the same 7 days.",
+          "citation": "Fla. Admin. Code R. 64-4.202(5), 64-4.304(7)",
+          "source_ids": [
+            "fl-r-64-4-202",
+            "fl-far-51-84"
+          ]
+        },
+        {
+          "q": "Can fines reach $10,000?",
+          "a": "yes",
+          "detail": "Up to $10,000 per violation, and each day of an ongoing violation counts as another one. The Department may also suspend, revoke or refuse to renew.",
+          "citation": "Fla. Stat. § 381.986(10)(f)-(g); Fla. Admin. Code R. 64-4.210",
+          "source_ids": [
+            "fl-stat-381-986",
+            "fl-r-64-4-210"
+          ]
+        },
+        {
+          "q": "Do I have to recall a bad batch?",
+          "a": "yes",
+          "detail": "Recall product that fails potency, is unsafe or has a wrong THC or CBD label, along with everything made from the same batch.",
+          "citation": "Fla. Stat. § 381.986(8)(e)11.d.",
           "source_ids": [
             "fl-stat-381-986"
           ]
         },
         {
-          "q": "How large can a fine be?",
-          "a": "depends",
-          "detail": "Up to $10,000 per violation, plus suspension, revocation or refusal to renew.",
-          "citation": "Fla. Stat. § 381.986(10)",
+          "q": "Is a website post enough for a recall?",
+          "a": "no",
+          "detail": "For edibles and devices you must also contact each affected patient and caregiver directly, and run a press release in a general circulation publication where the product was sold.",
+          "citation": "Fla. Admin. Code R. 64-4.205(13); 64ER25-5(15)",
           "source_ids": [
-            "fl-stat-381-986"
+            "fl-far-52-93",
+            "fl-far-51-248"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-r-64-4-202",
+        "fl-far-51-84",
+        "fl-r-64-4-210",
+        "fl-far-52-93",
+        "fl-far-51-248"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Ownership, management and changes to your plans",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "An MMTC sale needs notice, a full application and approval. Someone with 5% of the votes in one MMTC may not take a stake in another. Almost any change from your application needs approval first.",
+      "qa": [
+        {
+          "q": "Can I sell my MMTC?",
+          "a": "yes",
+          "detail": "Give written notice, and have the buyer’s application in, at least 60 days before the change. The Department decides within 30 days of a complete application.",
+          "citation": "Fla. Stat. § 381.986(8)(e)1.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can one person hold 5% of two MMTCs?",
+          "a": "no",
+          "detail": "A person with 5% or more of the voting power in one may not acquire ownership or control of another.",
+          "citation": "Fla. Stat. § 381.986(8)(e)2.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can my landlord take a share of profits?",
+          "a": "no",
+          "detail": "Profit-sharing with the owner or lessor of any MMTC site is banned.",
+          "citation": "Fla. Stat. § 381.986(8)(e)3.",
+          "source_ids": [
+            "fl-stat-381-986"
+          ]
+        },
+        {
+          "q": "Can I add a manager by email?",
+          "a": "yes",
+          "detail": "Email the name and position to OMMULicenseOperation@flhealth.gov, with a new organization chart if it changes. The person must pass screening first.",
+          "citation": "Fla. Admin. Code R. 64-4.023(5)",
+          "source_ids": [
+            "fl-r-64-4-023"
+          ]
+        },
+        {
+          "q": "Do labs need approval for a change of control?",
+          "a": "yes",
+          "detail": "The lab gives written notice before signing, sends the contracts and an updated ownership table, and waits for approval.",
+          "citation": "Fla. Admin. Code R. 64-4.301(4)(g)2.",
+          "source_ids": [
+            "fl-far-51-84"
+          ]
+        }
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-r-64-4-023",
+        "fl-far-51-84"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking and federal law",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Since April 28, 2026, marijuana under a state medical license is in federal Schedule III. Banks got new federal guidance in December 2026. Your Florida license and its standing are what a bank checks first.",
+      "qa": [
+        {
+          "q": "Can a bank serve an MMTC?",
+          "a": "yes",
+          "detail": "It is the bank’s choice. FinCEN’s December 10, 2026 guidance tells banks to look at your license, its status and its scope. It replaced the 2014 guidance.",
+          "citation": "FinCEN FIN-2026-G001",
+          "source_ids": [
+            "us-fincen-2026"
+          ]
+        },
+        {
+          "q": "Does a bank have to file a suspicious activity report just because I sell marijuana?",
+          "a": "no",
+          "detail": "Not solely for marijuana activity that is authorized under both federal and state law. A report may still be needed if you act outside your license or DEA registration.",
+          "citation": "FinCEN FIN-2026-G001",
+          "source_ids": [
+            "us-fincen-2026"
+          ]
+        },
+        {
+          "q": "Is my Florida license also a federal registration?",
+          "a": "no",
+          "detail": "State medical licensees apply to DEA for a registration through a faster process. If the state license is suspended or expires, the DEA registration stops too.",
+          "citation": "21 CFR 1301.13(k); FR Doc. 2026-08176",
+          "source_ids": [
+            "us-fr-2026-08176"
+          ]
+        }
+      ],
+      "source_ids": [
+        "us-fincen-2026",
+        "us-fr-2026-08176"
       ]
     }
   ],
@@ -505,144 +1286,142 @@
       "citation": "Fla. Stat. § 381.986(8)(f)",
       "must_include": [
         "Alarm on all entry points and perimeter windows, with motion detectors, pressure switches, and duress, panic and hold-up alarms",
-        "24-hour video of grow, processing, storage, disposal and point-of-sale rooms and all entrances and exits, with date and time on images",
-        "Keep video at least 45 days, or longer if law enforcement asks",
+        "24-hour video with fixed cameras in grow, processing, storage, disposal and point-of-sale rooms",
+        "Cameras at entrances and exits that record indoor and outdoor views, with correct date and time",
+        "Video kept at least 45 days, or longer if law enforcement asks",
         "Outdoor lighting from dusk to dawn",
-        "Store marijuana in a locked room or vault; two employees present whenever cultivating, processing or storing",
-        "Photo ID badges for employees and contractors; visitor passes for visitors",
-        "No dispensing from 9 p.m. to 7 a.m.",
-        "Report theft, diversion or loss to local police and the Department within 24 hours"
+        "Marijuana stored in a locked, secured room or vault",
+        "At least two employees, or two people from a security agency, on site whenever growing, processing or storing takes place",
+        "Theft, diversion or loss, actual or attempted, reported to local police and by email to the Department within 24 hours",
+        "Stores: indoor waiting area with seating, a private consultation area, and no display or sales in the waiting area"
       ],
       "source_ids": [
         "fl-stat-381-986"
       ]
     },
     {
-      "policy": "transport",
-      "required": "expected",
+      "policy": "security",
+      "required": "required",
       "applies_to": [
-        "delivery",
-        "distribution"
+        "testing"
       ],
-      "citation": "Fla. Stat. § 381.986(8)(g)",
+      "citation": "Fla. Admin. Code R. 64-4.301(4)(d)",
       "must_include": [
-        "Manifest generated from the seed-to-sale system, kept 3 years",
-        "At least two people per vehicle, one stays with it",
-        "Locked separate compartment",
-        "Driver safety and security training"
+        "Alarm on all entry points and perimeter windows, with motion detectors and duress, panic and hold-up alarms",
+        "Continuous 24-hour video of controlled and secure storage areas, entrances and exits, kept at least 45 days",
+        "Exterior lighting from dusk to dawn",
+        "Marijuana and samples kept in secure storage under clean conditions and safe temperatures",
+        "At least two employees on site when marijuana is received, tested or disposed of, and during business hours"
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-far-51-84"
       ]
     },
     {
-      "policy": "recall",
+      "policy": "diversion-prevention",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "distribution",
+        "retail",
+        "delivery"
       ],
-      "citation": "Fla. Stat. § 381.986(8)(e)11.d.",
+      "citation": "Fla. Stat. § 381.986(8)(b)5., (8)(f)10.; Fla. Admin. Code R. 64-4.222(5), (11), (12)",
       "must_include": [
-        "Recall marijuana that fails potency limits, is unsafe, or has inaccurate THC or CBD labeling, plus all product from the same batch",
-        "Recall unsafe marijuana delivery devices",
-        "Handle failing product as Department rule directs",
-        "Keep test records and samples at least 9 months, including two reserved samples per batch"
+        "Account for all raw materials, finished products and byproducts",
+        "Tracking record that shows the exact room or storage unit at all times",
+        "Written reason emailed to the Department within 12 hours of any weight or count change not caused by processing, sale, wholesale or waste",
+        "Tracking system logins only for owners, officers, managers, employees and the two software vendors",
+        "Police report and email to the Department within 24 hours of any theft, diversion or loss"
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-far-52-90"
       ]
     },
     {
-      "policy": "advertising",
+      "policy": "diversion-prevention",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "Fla. Stat. § 381.986(8)(h)",
+      "citation": "Fla. Admin. Code R. 64-4.301(4)(d)9., (4)(e)6.",
       "must_include": [
-        "Ads are not allowed visible from any street, sidewalk, park or other public place, except the dispensary sign",
-        "Outside or window sign shows only the business name or Department-approved trade name or logo",
-        "Trade name and logo: no wording or images attractive to children or promoting recreational use",
-        "Internet ads only with Department approval of every ad",
-        "No content attractive to children or promoting recreational use; no unsolicited pop-up ads",
-        "Opt-in marketing must offer an easy, permanent opt-out"
+        "Written theft and diversion policy, with every employee trained on it and able to read it",
+        "Report to local law enforcement within 24 hours of learning of apparent theft, diversion or loss",
+        "Chain of custody from receipt to disposal"
       ],
       "source_ids": [
-        "fl-stat-381-986"
-      ]
-    },
-    {
-      "policy": "employee-training",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Fla. Stat. § 381.986(8)(e)5., (8)(g), (9)",
-      "must_include": [
-        "Written policies and procedures to train employees and volunteers on the legal requirements for dispensing",
-        "Age 21 minimum",
-        "Level 2 background screening",
-        "Safety and security training for drivers"
-      ],
-      "source_ids": [
-        "fl-stat-381-986"
+        "fl-far-51-84"
       ]
     },
     {
       "policy": "inventory",
-      "required": "expected",
+      "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery"
       ],
-      "citation": "Fla. Stat. § 381.986(8)(b)5., (8)(e)11., (8)(f)5., (8)(f)10.",
+      "citation": "Fla. Stat. § 381.986(8)(b)5., (8)(e)11.d., (8)(f)5.; Fla. Admin. Code R. 64-4.222(9), (11), (12)",
       "must_include": [
-        "Account for raw materials, finished products and byproducts to prevent diversion",
-        "Store marijuana in a locked room or vault",
-        "Report theft, diversion or loss to local police and the Department within 24 hours",
-        "Keep test records and samples of each batch at least 9 months; reserve two processed samples per batch for audits",
-        "Label packages with batch number, harvest number and dispensing date"
+        "Account for raw materials, finished products and byproducts",
+        "Unique product ID for each type of product and device, used at the register and in the tracking system",
+        "Exact location of all marijuana recorded at all times",
+        "Weight or count changes explained in writing to the Department within 12 hours",
+        "Two processed samples per batch held in reserve at least 9 months",
+        "A set count schedule of your own: the rules read for this guide set no count frequency"
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-far-52-90"
       ]
     },
     {
       "policy": "track-trace",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery"
       ],
-      "citation": "Fla. Stat. § 381.986(8)(d), (8)(g)1., (16)(c), (16)(g); Fla. Admin. Code R. 64-4.221 and 64-4.222 (effective 8/24/2026)",
+      "citation": "Fla. Stat. § 381.986(8)(d); Fla. Admin. Code R. 64-4.221, 64-4.222",
       "must_include": [
-        "Use the Department's seed-to-sale tracking system, or integrate the MMTC's own system with it",
-        "Give the Department real-time, 24-hour access to MMTC data",
-        "Record at least planting, harvest, destruction, transport, sale, theft, diversion and loss",
-        "Generate every transport manifest from the seed-to-sale system; keep manifests at least 3 years",
-        "Dispensing employee enters their name or ID in the medical marijuana use registry",
-        "Each dispensing record: date, time, quantity and form, delivery device type, and patient or caregiver registry ID"
+        "Your own tracking system, connected to the state system in real time through an API",
+        "Department-approved integration plan with a main contact, milestones and a backup plan for outages",
+        "Outage over 2 hours: email ommu_seedtosale@flhealth.gov within 3 hours of the start",
+        "During an outage: sell only if the patient registry is up and shows enough supply. No sales if the registry is down",
+        "Restored: notify at once, and send a CSV list of outage sales within 24 hours",
+        "Each sale recorded under one route of administration approved by the physician",
+        "Approved product names used in every system",
+        "Data kept 3 years from entry, and sent in CSV within 48 hours of a request",
+        "New vendor: new integration plan approved by variance, then a new validation test"
       ],
       "source_ids": [
         "fl-stat-381-986",
-        "fl-ommu-rules-index",
-        "fl-flrules-64-4-222"
+        "fl-far-52-90"
       ]
     },
     {
-      "policy": "vendor-gifts",
+      "policy": "track-trace",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "Fla. Stat. § 381.986(3)(b), (8)(i)4., (12)(g)",
+      "citation": "Fla. Stat. § 381.988(6); Fla. Admin. Code R. 64-4.301(4)(e)6.",
       "must_include": [
-        "Don't pay physicians anything tied to issuing certifications (the physician faces discipline)",
-        "Qualified physicians may not be employed by or hold any direct or indirect economic interest in the MMTC",
-        "Post any discount policy and its eligibility rules on the MMTC website"
+        "Use of the state-selected tracking system",
+        "Record of date, time, handlers, sample condition, container condition, location, unique ID and the MMTC’s tracking data",
+        "Automatic flags for results over the limit and for a retail batch that was already sampled"
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-988",
+        "fl-far-51-84"
       ]
     },
     {
@@ -653,19 +1432,306 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "Fla. Admin. Code R. 64-4.207; Fla. Stat. § 381.986(8)(e)11.c.",
+      "citation": "Fla. Admin. Code R. 64-4.207",
       "must_include": [
-        "Written waste management plan: staff with access, weighing and tracking out of seed-to-sale, rendering, storage, transport, disposal, records, training",
-        "Render unusable or irretrievable at an approved facility before it leaves: grind with at least an equal amount of other material, or alter it irreversibly",
-        "Two employees present, one a manager, for rendering and for weighing out of the system",
-        "Render under video surveillance; give 72 hours' notice in the seed-to-sale system first",
-        "Store waste before rendering in a locked container fastened to a permanent structure in a secured area",
-        "Dispose at a solid waste facility, a DEP-registered compost facility, or by onsite composting",
-        "Records of date, time, method, names and signatures, hauler; keep video 45 days and other records 2 years"
+        "Managers and employees with access to waste storage",
+        "Steps to weigh, track and record waste out of the tracking system, with 72 hours of notice before rendering",
+        "Storage in a locked container, fastened to a permanent structure, in a secured area",
+        "Rendering on video by at least two employees, one of them a manager",
+        "Grind and mix with at least an equal amount of other material, or change it permanently",
+        "Disposal at a solid waste facility, at a registered or permitted compost facility, or by onsite composting",
+        "Records of date, time, method, names, signatures, hauler and disposal",
+        "Video kept 45 days and other waste records 2 years",
+        "Employee training materials and exercises on each step"
       ],
       "source_ids": [
-        "fl-r-64-4-207",
+        "fl-r-64-4-207"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Fla. Admin. Code R. 64-4.313, 64-4.305(2)(bb)-(hh); Fla. Stat. § 381.988(5)",
+      "must_include": [
+        "SOPs for sample destruction, disposal, non-marijuana waste, marijuana waste and hazardous waste",
+        "Waste rendered unusable and unrecognizable, or irretrievable, before disposal",
+        "Disposal at a solid waste facility, at a registered or permitted compost facility, or by onsite composting",
+        "All samples disposed of after testing and any required storage time, unless sent to another certified lab"
+      ],
+      "source_ids": [
+        "fl-far-51-84",
+        "fl-far-52-41",
+        "fl-stat-381-988"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)11.d.; Fla. Admin. Code R. 64-4.205(13); 64ER25-5(15)",
+      "must_include": [
+        "Recall product that fails potency, is unsafe or has a wrong THC or CBD label, plus everything from the same batch",
+        "Recall unsafe devices",
+        "Start at once when you find the need or get written notice",
+        "Edibles and devices: contact each affected patient and caregiver directly",
+        "Edibles and devices: press release on your website and in a general circulation publication where the product was sold",
+        "Notice gives the product and batch number (or device type and brand), reason, stores, sale dates, do-not-use warning, how to return it and your contact details",
+        "Returned product and devices destroyed under the waste rule"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-93",
+        "fl-far-51-248"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)11.d.; Fla. Admin. Code R. 64-4.212, 64-4.213",
+      "must_include": [
+        "Certified lab collects a random sample of every retail batch",
+        "No transport to stores and no sale before the batch passes",
+        "Two employees verify and sign each result",
+        "Failed batch quarantined and marked \"not for retail sale\"",
+        "Within 14 calendar days of a failure: retest notice, remediation notice or email that it will be destroyed",
+        "Retest: two new samples must both pass, within 30 calendar days of the notice",
+        "Fix allowed: failed flower into derivative product, or more drying for moisture. Derivatives that failed for solvents, microbes or mycotoxins may be processed further",
+        "Must be destroyed: derivatives that fail for heavy metals or pesticides, and all failed edibles",
+        "One remediation only, done within 30 calendar days of Form DH8025-OMMU",
+        "Contract with a testing lab to audit your SOPs, records and samples, with results sent to the Department",
+        "Records and samples kept at least 9 months"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-r-64-4-212",
+        "fl-r-64-4-213"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Fla. Admin. Code R. 64-4.301(4)(b), (e), 64-4.305, 64-4.308, 64-4.311",
+      "must_include": [
+        "Quality Assurance Manual, reviewed and approved at least once each calendar year",
+        "SOPs for all topics listed in the rule, each signed and dated by the laboratory director and kept on site",
+        "Proficiency test plan covering at least 24 months, passing two of the three most recent rounds",
+        "Failed results confirmed within 48 hours",
+        "Failures reported to the Department within 24 hours of verifying the certificate, before or with the notice to the MMTC",
+        "Certificates sent as locked PDF files, with results that expire one year or less from the sample date",
+        "Unlisted contaminants reported to the MMTC and the Department within 24 hours",
+        "Yearly QA/QC audit reported within 5 business days, and yearly equipment, site, staff and security audit reported within 7 calendar days"
+      ],
+      "source_ids": [
+        "fl-far-51-84",
+        "fl-far-52-41"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "manufacturing",
+        "retail",
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)11.e.-f., 12., 13., 15.; Fla. Admin. Code R. 64-4.219",
+      "must_include": [
+        "Department approval of every receptacle, label and package before use",
+        "Child-resistant receptacles, resealable for multi-use products",
+        "Label: meets testing, MMTC name, batch and harvest numbers, dispense date, physician, patient, product name, dosage form, THC and CBD, recommended dose, no-transfer warning, universal symbol",
+        "Symbol at least 1/4 inch on the receptacle, and at least 10% of the package surface",
+        "No pictures or graphics other than one approved logo and the symbol. No cure claims",
+        "Edibles and smokable flower: plain, opaque, white receptacle and package",
+        "Edibles: ingredients, allergens, storage, expiration date, keep-from-children-and-pets warning, and not-federally-inspected warning",
+        "Smokable flower: keep-from-children warning and carcinogen warning",
+        "Other products: one solid color plus one accent, never neon",
+        "Patient insert in every package",
+        "Old approved packages that do not fit the rule stop by February 20, 2027"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-93"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)8.-9.; Fla. Admin. Code R. 64-4.205(1)-(3), (11), 64-4.209(6)",
+      "must_include": [
+        "All processing sites pass a food safety Good Manufacturing Practices inspection within 12 months after licensure",
+        "Processing stops at once at any site that fails, until it passes",
+        "Edible and extraction areas: certificate renewed before it expires or every two years, whichever is first",
+        "Edibles: current state food establishment permit",
+        "Edibles and ingredients protected from dust, pests, toxic materials, dirty equipment, sewage and leaks",
+        "Edibles shelf stable, never sold past the expiration date, and shown only in locked cases",
+        "Written notice to the Department within one business day of a food permit complaint, stop-sale, suspension or similar order"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-93",
+        "fl-far-52-105"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)4.-5., (8)(f)9., (8)(g)6., (9); Fla. Admin. Code R. 64-4.208",
+      "must_include": [
+        "Written policies that train employees and volunteers on the legal rules for dispensing to qualified patients",
+        "Minimum age 21, paid or unpaid",
+        "No one starts before the Department’s written notice that the person passed level 2 screening",
+        "Screening form signed and dated before fingerprints are taken",
+        "Safety and security training for transport and delivery staff",
+        "Alcohol and drug-free workplace policy",
+        "Arrest notice to the Department within 48 hours, and removal within 24 hours of a notice that someone no longer passes",
+        "Separation notice within 30 calendar days",
+        "Screening notices kept at least 5 years after the person leaves"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-185"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "Fla. Admin. Code R. 64-4.209(3), (11)",
+      "must_include": [
+        "Solvent extraction: written SOPs for safe use of all equipment, within the manufacturer’s limits",
+        "Training on the SOPs before anyone runs an extraction",
+        "Training by the equipment manufacturer, with proof on file",
+        "List of trained and certified employees posted inside or just outside the extraction area",
+        "Engineer’s certification and fire inspection proof posted where the rule requires",
+        "No changes to the closed loop system except by the manufacturer, then certified by an independent engineer"
+      ],
+      "source_ids": [
+        "fl-far-52-105"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Fla. Admin. Code R. 64-4.301(4)(c)-(d), 64-4.314",
+      "must_include": [
+        "Employees 21 or older with a high school diploma or equivalent",
+        "Level 2 screening passed before work starts, with notices kept at least 7 years after separation",
+        "Samplers trained on sampling and security SOPs",
+        "Analysts with a natural science bachelor’s degree or a clinical laboratory personnel license",
+        "A laboratory director for each site with at least 3 years in an accredited lab",
+        "Training on the drug-free workplace policy and the theft and diversion policy"
+      ],
+      "source_ids": [
+        "fl-far-51-84",
+        "fl-far-52-41"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(f)7.-8.",
+      "must_include": [
+        "Visitor pass worn at all times on the premises",
+        "Photo ID badge worn at all times by employees and contractors"
+      ],
+      "source_ids": [
         "fl-stat-381-986"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Fla. Admin. Code R. 64-4.301(4)(d)6.-7.",
+      "must_include": [
+        "Visitor badge shown, and an employee escort at all times",
+        "Photo ID badge visible on every employee"
+      ],
+      "source_ids": [
+        "fl-far-51-84"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(g); Fla. Admin. Code R. 64-4.222(10)",
+      "must_include": [
+        "Manifest from the tracking system for every trip, kept at least 3 years",
+        "Manifest lists: departure date and time, sender name, address and license number, recipient, quantity and form, arrival date and estimated time, vehicle make, model and plate, and staff names and signatures",
+        "Copy to the recipient, who signs for the delivery",
+        "Two people in the vehicle, one always inside during a delivery",
+        "Marijuana locked in a separate compartment or container",
+        "Vehicle in good working order",
+        "Employee ID carried, and shown to police with the manifest on request",
+        "Safety and security training for transport staff"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-90"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)16., (8)(f)4., (8)(g); Fla. Admin. Code R. 64ER22-7(6)",
+      "must_include": [
+        "Orders only in person, by phone with your staff, or through your approved website",
+        "Registry check of patient, card, order and remaining supply before dispensing",
+        "Delivery to patients allowed 24 hours a day",
+        "Two people in the vehicle, one stays inside",
+        "Manifest signed by the recipient, with a copy left",
+        "Nothing handed to a patient under 18: caregiver only"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-48-156"
       ]
     },
     {
@@ -675,50 +1741,711 @@
         "retail",
         "delivery"
       ],
-      "citation": "Fla. Stat. § 381.986(4)(f), (8)(f)4., (8)(f)16., (14)(a)",
+      "citation": "Fla. Stat. § 381.986(8)(e)16., (8)(f)4., (14)(a); Fla. Admin. Code R. 64-4.224",
       "must_include": [
-        "Confirm the patient and any caregiver have an active registry entry and a valid ID card",
-        "Confirm amount and type match the physician certification and that it has not already been filled",
-        "Limits: 70-day supply per 70 days; one 35-day smoking supply per 35 days, no more than 2.5 ounces unless the Department approves",
-        "Do not dispense to anyone under 18 except through their caregiver",
-        "Record date, time, quantity, form, any device, the patient or caregiver ID number, and the dispensing employee in the registry",
-        "No dispensing between 9 p.m. and 7 a.m.; no other cannabis, alcohol or illicit drugs dispensed",
-        "Keep patient records private"
+        "Active registry entry and valid ID card checked for the patient, and for the caregiver if there is one",
+        "Amount and type match the physician certification, and it is not already filled",
+        "Smokable flower: no more than 2.5 ounces in any 35 days, looking back from the sale",
+        "Other products: no more than 24,500 mg THC in any 70 days, plus the cap for each route",
+        "Never more than the amount left on the current order",
+        "Exceptions only when the registry shows an approved request",
+        "No sale to a patient under 18. The caregiver buys",
+        "Date, time, quantity, form, device and patient or caregiver ID recorded, with the employee’s name or ID",
+        "No dispensing from 9 p.m. to 7 a.m.",
+        "No other cannabis, alcohol, illicit drug products, or tobacco or hemp wrapping papers"
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-far-52-90"
       ]
     },
     {
-      "policy": "packaging-labeling",
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)16.h.; Fla. Admin. Code R. 64ER22-7(5)",
+      "must_include": [
+        "Patient records seen only by the patient, the caregiver and authorized staff",
+        "Clear consent before you collect personal information online, used only for that purpose",
+        "Employee system access reviewed every three months, with access logs sent within 48 hours of a request",
+        "HTTPS, anti-virus, firewall and secure servers for online ordering",
+        "Data breach: tell affected patients and caregivers at once, and send a corrective action plan within 7 days"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-48-156"
+      ]
+    },
+    {
+      "policy": "advertising",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "distribution",
+        "retail",
+        "delivery"
       ],
-      "citation": "Fla. Stat. § 381.986(8)(e)8., 11.e.-f., 12.-15.",
+      "citation": "Fla. Stat. § 381.986(8)(h)-(i); Fla. Admin. Code R. 64ER22-2, 64ER22-7",
       "must_include": [
-        "Child-resistant packaging under the federal Poison Prevention Packaging Act",
-        "Label: meets testing statement, MMTC name, batch and harvest numbers, dispense date, physician and patient names, product, dosage form, THC and CBD, recommended dose",
-        "Warning that transferring medical marijuana to another person is illegal; Department's universal symbol",
-        "Patient package insert: pharmacology, indications, dosage, contraindications, warnings, adverse reactions",
-        "Smokable: sealed plain opaque white container with keep-from-children and carcinogen warnings",
-        "Edibles: 10 mg THC per serving, 200 mg per edible, 15% potency variance; no human, animal, cartoon or candy-like shapes or color additives",
-        "Edibles individually sealed in plain opaque wrap with the symbol; ingredients, storage, expiration, keep-from-children-and-pets and not-federally-inspected warnings"
+        "Nothing visible from a street, sidewalk, park or other public place, except the store sign",
+        "Store sign: business name, approved trade name or approved logo only",
+        "Every internet ad approved by the Department. No pop-ups",
+        "Opt-in messages only, with an easy, permanent opt-out",
+        "No child appeal, recreational use, slang names, cure claims or false claims",
+        "Trade name and logo approved by variance before use",
+        "One approved website with an age check (18 or older, or a qualified patient)",
+        "Website lists product details, 30, 50 and 70 day prices, device prices and discount rules",
+        "Watch for Rule 64-4.227, which is proposed and not in force"
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-far-48-54",
+        "fl-far-48-156",
+        "fl-far-52-164"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(3)(b), (8)(e)3., (8)(i)4., (12)(g)",
+      "must_include": [
+        "No pay or reward to a physician for issuing certifications",
+        "No job for, and no ownership or other economic interest held by, a qualified physician",
+        "No profit-sharing with the owner or lessor of any site",
+        "Nothing of value to lab employees: the lab rule bars them from taking it",
+        "Any discount policy posted on the website with who qualifies"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-51-84"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Fla. Admin. Code R. 64-4.301(4)(c)1.c., (4)(g); Fla. Stat. § 381.988(1)(a)",
+      "must_include": [
+        "No employee works for an MMTC or takes pay, tips, benefits or gifts from one",
+        "No MMTC owns or controls the lab"
+      ],
+      "source_ids": [
+        "fl-far-51-84",
+        "fl-stat-381-988"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)6.; Fla. Admin. Code R. 64-4.013",
+      "must_include": [
+        "Only pesticides registered with the state agriculture department that meet the label tests in Rule 64-4.013",
+        "No restricted-use pesticides",
+        "Use only as the label directs",
+        "Seeds and growing plants inspected for pests",
+        "Infested plants treated, or removed and destroyed",
+        "Plants grown in an enclosed structure, in a room apart from other plants"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-r-64-4-013"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "MMTC license application instructions, Form DH8052-OMMU (12/2022), §§ 4.4.2, 4.5.2",
+      "must_include": [
+        "Odor control at grow and processing sites, as described in your license application",
+        "Any change from that plan approved first by variance"
+      ],
+      "source_ids": [
+        "fl-ommu-app-form",
+        "fl-r-64-4-023"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery"
+      ],
+      "citation": "MMTC license application instructions, Form DH8052-OMMU (12/2022), § 4.7.1; Fla. Admin. Code R. 64-4.221(5)(b)4.",
+      "must_include": [
+        "Plan to secure marijuana during and after a natural disaster",
+        "Backup plans for key building systems at grow, processing and store sites",
+        "Backup plan to track marijuana when the tracking system is down, and to send the data later",
+        "Harvest failure: ask for certification within 30 calendar days"
+      ],
+      "source_ids": [
+        "fl-ommu-app-form",
+        "fl-far-52-90",
+        "fl-far-51-248"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "expected",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "MMTC license application instructions, Form DH8052-OMMU (12/2022), §§ 4.5.1, 4.6.1",
+      "must_include": [
+        "How patient complaints and reports of adverse incidents are recorded and investigated",
+        "Log of contamination incidents, their cause and the fix"
+      ],
+      "source_ids": [
+        "fl-ommu-app-form"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)11.d., (8)(g)1.; Fla. Admin. Code R. 64-4.202(3), 64-4.207(7), 64-4.208(2)(g), 64-4.222(4)",
+      "must_include": [
+        "Tracking system data: 3 years from the date of entry",
+        "Transport manifests: at least 3 years",
+        "Waste records: at least 2 years",
+        "Test records and batch samples: at least 9 months",
+        "Screening notices: at least 5 years after separation",
+        "Video: at least 45 days",
+        "Tracking data sent within 48 hours of a request, and extra inspection records within 24 hours after the inspection"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-90",
+        "fl-r-64-4-207",
+        "fl-far-52-185",
+        "fl-r-64-4-202"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Fla. Admin. Code R. 64-4.301(4)(d)2.d., 64-4.304(3), 64-4.311(5), 64-4.314(2)(f); Fla. Stat. § 381.986(8)(g)1.",
+      "must_include": [
+        "Records kept on site and produced within 48 hours of a request",
+        "Transport manifests: at least 3 years",
+        "Screening notices: at least 7 years after separation",
+        "Video: at least 45 days",
+        "Equipment repair, maintenance and calibration records"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-51-84",
+        "fl-far-52-41"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery"
+      ],
+      "citation": "Fla. Stat. § 381.986(8)(e)1.-2.; Fla. Admin. Code R. 64-4.023",
+      "must_include": [
+        "Written notice and the buyer’s application at least 60 days before a change of ownership",
+        "Missing items sent within 21 days of a request",
+        "Check that no 5% owner holds another MMTC",
+        "Medical director changes by variance request",
+        "Other officers, board members, managers and employees added or removed by email, with a new organization chart if it changes, and only after screening",
+        "No change from the application before written approval"
+      ],
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-r-64-4-023"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Fla. Admin. Code R. 64-4.301(4)(g)",
+      "must_include": [
+        "Ownership table that adds to 100% and lists natural persons",
+        "Written notice before signing any contract that changes control, managers, owners or investors",
+        "Contracts and an updated table sent for approval before a change of control"
+      ],
+      "source_ids": [
+        "fl-far-51-84"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "retail",
+        "delivery"
+      ],
+      "citation": "FinCEN FIN-2026-G001; Fla. Stat. § 381.986(8)(b)7.",
+      "must_include": [
+        "License status and scope, plus any DEA registration, on file and current for the bank",
+        "All marijuana activity kept inside the state license and any DEA registration",
+        "Yearly financial statements for the MMTC itself, audited by a licensed CPA"
+      ],
+      "source_ids": [
+        "us-fincen-2026",
+        "fl-stat-381-986",
+        "fl-ommu-renewal"
       ]
     }
   ],
+  "operating_rules": {
+    "retention": {
+      "value": "No single period. 3 years for tracking data and transport manifests; 2 years for waste records; 9 months for test records and batch samples; 5 years after separation for staff screening notices (7 years at labs)",
+      "citation": "Fla. Admin. Code R. 64-4.222(4), 64-4.207(7)(e), 64-4.208(2)(g), 64-4.314(2)(f); Fla. Stat. § 381.986(8)(e)11.d., (8)(g)1.",
+      "short": "3 years (staff screening notices: 5 years after the person leaves, 7 at labs)",
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-90",
+        "fl-r-64-4-207",
+        "fl-far-52-185",
+        "fl-far-52-41"
+      ]
+    },
+    "camera_days": {
+      "value": "45 days, or longer if a law enforcement agency asks",
+      "citation": "Fla. Stat. § 381.986(8)(f)1.b.(IV); Fla. Admin. Code R. 64-4.301(4)(d)2.d.",
+      "short": "45 days",
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-51-84"
+      ]
+    },
+    "points": [
+      {
+        "policies": [
+          "security",
+          "diversion-prevention",
+          "inventory"
+        ],
+        "text": "Report actual or attempted theft, diversion or loss to local law enforcement, and email the Department, within 24 hours of learning of it.",
+        "citation": "Fla. Stat. § 381.986(8)(f)10.",
+        "source_ids": [
+          "fl-stat-381-986"
+        ]
+      },
+      {
+        "policies": [
+          "diversion-prevention",
+          "security"
+        ],
+        "text": "Labs: report apparent theft, diversion or loss to local law enforcement within 24 hours.",
+        "citation": "Fla. Admin. Code R. 64-4.301(4)(d)9.",
+        "source_ids": [
+          "fl-far-51-84"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "emergency"
+        ],
+        "text": "If the tracking system is disconnected for more than 2 hours, email the Department no later than 3 hours after the disconnection began.",
+        "citation": "Fla. Admin. Code R. 64-4.222(2)",
+        "source_ids": [
+          "fl-far-52-90"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "sales-id"
+        ],
+        "text": "When the connection returns, notify the Department at once and send a CSV list of outage sales within 24 hours.",
+        "citation": "Fla. Admin. Code R. 64-4.222(2)(b)",
+        "source_ids": [
+          "fl-far-52-90"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "diversion-prevention",
+          "track-trace"
+        ],
+        "text": "Email a written reason within 12 hours of any weight or count change not caused by processing, a sale, a wholesale transfer or waste disposal.",
+        "citation": "Fla. Admin. Code R. 64-4.222(12)",
+        "source_ids": [
+          "fl-far-52-90"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "track-trace"
+        ],
+        "text": "Keep tracking data 3 years from the date of entry. Send it in CSV within 48 hours of a request.",
+        "citation": "Fla. Admin. Code R. 64-4.222(4)",
+        "source_ids": [
+          "fl-far-52-90"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery",
+          "record-retention"
+        ],
+        "text": "Keep each transport manifest at least 3 years.",
+        "citation": "Fla. Stat. § 381.986(8)(g)1.",
+        "source_ids": [
+          "fl-stat-381-986"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "track-trace"
+        ],
+        "text": "Give at least 72 hours of notice in the tracking system before rendering waste, with the weight.",
+        "citation": "Fla. Admin. Code R. 64-4.207(8)",
+        "source_ids": [
+          "fl-r-64-4-207"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "record-retention"
+        ],
+        "text": "Keep video of waste rendering at least 45 days and all other waste records at least 2 years.",
+        "citation": "Fla. Admin. Code R. 64-4.207(7)(e)",
+        "source_ids": [
+          "fl-r-64-4-207"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Within 14 calendar days of a failed certificate of analysis, file for retesting, file for remediation, or email that the batch will be destroyed.",
+        "citation": "Fla. Admin. Code R. 64-4.212(4)",
+        "source_ids": [
+          "fl-r-64-4-212"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Finish resampling and retesting within 30 calendar days of the notice. Two new samples must both pass, and no more than two retests are allowed.",
+        "citation": "Fla. Admin. Code R. 64-4.212(5)",
+        "source_ids": [
+          "fl-r-64-4-212"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Finish remediation within 30 calendar days of filing Form DH8025-OMMU. A batch may be remediated only once.",
+        "citation": "Fla. Admin. Code R. 64-4.213(3), (8)",
+        "source_ids": [
+          "fl-r-64-4-213"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "inventory",
+          "record-retention"
+        ],
+        "text": "Keep test records and samples of each batch at least 9 months, with two processed samples per batch held for audits.",
+        "citation": "Fla. Stat. § 381.986(8)(e)11.d.",
+        "source_ids": [
+          "fl-stat-381-986"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: confirm a failed result within 48 hours, and report failures to the Department within 24 hours of verifying the certificate.",
+        "citation": "Fla. Admin. Code R. 64-4.308(1)(b)3., (1)(e)3.",
+        "source_ids": [
+          "fl-far-51-84",
+          "fl-far-52-41"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: complete a QA/QC audit each calendar year and report it within 5 business days. Complete a yearly equipment, site, staff and security audit and report it within 7 calendar days.",
+        "citation": "Fla. Admin. Code R. 64-4.301(4)(e)3., 5.",
+        "source_ids": [
+          "fl-far-51-84"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "quality-testing"
+        ],
+        "text": "Labs: produce records, SOPs and certificate support files within 48 hours of a request.",
+        "citation": "Fla. Admin. Code R. 64-4.304(3), 64-4.305(6), 64-4.311(5)",
+        "source_ids": [
+          "fl-far-51-84",
+          "fl-far-52-41"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "No one works before the Department gives written notice that the person passed screening. Send the request within 6 months of the fingerprints or they must be redone.",
+        "citation": "Fla. Admin. Code R. 64-4.208(1)-(2)",
+        "source_ids": [
+          "fl-far-52-185"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Report the arrest of an employee, owner or manager for a disqualifying offense within 48 hours. Remove a person within 24 hours of notice that they no longer pass.",
+        "citation": "Fla. Admin. Code R. 64-4.208(4)(a)-(b)",
+        "source_ids": [
+          "fl-far-52-185"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Notify the Department in writing within 30 calendar days after an employee, owner or manager leaves.",
+        "citation": "Fla. Admin. Code R. 64-4.208(3)(b)",
+        "source_ids": [
+          "fl-far-52-185"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Return the Department’s monthly fingerprint list within 14 calendar days, and pay the fee notice within 21 calendar days.",
+        "citation": "Fla. Admin. Code R. 64-4.208(3)(c)-(d)",
+        "source_ids": [
+          "fl-far-52-185"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Send a full staff list within 5 business days if the Department asks.",
+        "citation": "Fla. Admin. Code R. 64-4.208(4)(c)",
+        "source_ids": [
+          "fl-far-52-185"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "record-retention"
+        ],
+        "text": "Keep screening notices at least 5 years after separation at an MMTC, and at least 7 years at a lab.",
+        "citation": "Fla. Admin. Code R. 64-4.208(2)(g), 64-4.314(2)(f)",
+        "source_ids": [
+          "fl-far-52-185",
+          "fl-far-52-41"
+        ]
+      },
+      {
+        "policies": [
+          "sanitation"
+        ],
+        "text": "Every processing site passes a food safety Good Manufacturing Practices inspection within 12 months after licensure. Edible and extraction areas renew it before it expires or every 2 years.",
+        "citation": "Fla. Stat. § 381.986(8)(e)9.; Fla. Admin. Code R. 64-4.205(3)(c), 64-4.209(6)",
+        "source_ids": [
+          "fl-stat-381-986",
+          "fl-far-52-93",
+          "fl-far-52-105"
+        ]
+      },
+      {
+        "policies": [
+          "sanitation",
+          "recall"
+        ],
+        "text": "Tell the Department in writing within one business day of a complaint, stop-sale, suspension or similar order on the food permit.",
+        "citation": "Fla. Admin. Code R. 64-4.205(14)",
+        "source_ids": [
+          "fl-far-52-93"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "sanitation"
+        ],
+        "text": "Solvent extraction equipment and sites pass a fire code inspection before approval and at least every 2 years.",
+        "citation": "Fla. Admin. Code R. 64-4.209(10)",
+        "source_ids": [
+          "fl-far-52-105"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Start a recall at once when you find the need or get written notice from the Department.",
+        "citation": "Fla. Admin. Code R. 64-4.205(13); 64ER25-5(15)",
+        "source_ids": [
+          "fl-far-52-93",
+          "fl-far-51-248"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Stop selling previously approved packages, labels and edibles that do not meet the new rules within 180 days of August 24, 2026, which is February 20, 2027.",
+        "citation": "Fla. Admin. Code R. 64-4.219(12), 64-4.205(15)",
+        "source_ids": [
+          "fl-far-52-93",
+          "fl-ommu-rules-index"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "delivery"
+        ],
+        "text": "Look back 35 days for smokable flower (2.5 ounces) and 70 days for all other products (24,500 mg THC) before every sale.",
+        "citation": "Fla. Admin. Code R. 64-4.224(2), (4), (8)",
+        "source_ids": [
+          "fl-far-52-90"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "security"
+        ],
+        "text": "No dispensing from 9 p.m. to 7 a.m. Patient deliveries may run 24 hours.",
+        "citation": "Fla. Stat. § 381.986(8)(f)4.",
+        "source_ids": [
+          "fl-stat-381-986"
+        ]
+      },
+      {
+        "policies": [
+          "patient-privacy"
+        ],
+        "text": "Review employee access to the online ordering system every three months. After a data breach, tell affected people at once and send a corrective action plan within 7 days.",
+        "citation": "Fla. Admin. Code R. 64ER22-7(5)(b)4., (5)(d)",
+        "source_ids": [
+          "fl-far-48-156"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Give written notice, and file the new owner’s application, at least 60 days before a change of ownership. Send missing items within 21 days of a request.",
+        "citation": "Fla. Stat. § 381.986(8)(e)1.",
+        "source_ids": [
+          "fl-stat-381-986"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "File an MMTC renewal at least 120 and no more than 150 days before the license ends. Labs file 90 to 120 days before.",
+        "citation": "Fla. Admin. Code R. 64-4.215(4), 64-4.302(4)",
+        "source_ids": [
+          "fl-far-52-90",
+          "fl-far-51-84"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "New MMTCs: post $5 million within 10 business days of final approval. Ask for cultivation authorization within 180 days, processing within 270 and dispensing within 365.",
+        "citation": "Fla. Admin. Code R. 64-4.217(2), 64-4.216(7)-(9)",
+        "source_ids": [
+          "fl-far-52-90",
+          "fl-far-52-38"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Email any extra inspection records within 24 hours after the inspection ends. Send a corrective action plan within 7 calendar days of a violation notice.",
+        "citation": "Fla. Admin. Code R. 64-4.202(3), (5)",
+        "source_ids": [
+          "fl-r-64-4-202"
+        ]
+      },
+      {
+        "policies": [
+          "emergency",
+          "inventory"
+        ],
+        "text": "Ask for harvest failure certification within 30 calendar days of the loss. File the wholesale request within 30 calendar days of certification and finish buying within 9 months.",
+        "citation": "Fla. Admin. Code R. 64ER25-4(2)(a), (3), (7)",
+        "source_ids": [
+          "fl-far-51-248"
+        ]
+      }
+    ]
+  },
   "pain_points": [
     {
       "id": "license-cost",
-      "title": "Renewal costs about $1.3 million every two years",
+      "title": "Renewal costs $1.34 million every two years",
       "who": "MMTC license holders",
-      "problem": "The two-year renewal fee rose from about $60,000 to roughly $1.3 million in 2022. An operator challenged it, and an appeals court upheld the fee in March 2025. The rule sets the fee by dividing state program costs among licensed MMTCs.",
-      "elsewhere": "Pennsylvania's grower/processor permit renews for $10,000 a year, and a dispensary for $5,000.",
+      "problem": "The two-year renewal fee is $1,340,383.11. It was about $60,000 before 2022. An operator challenged the increase, and an appeals court upheld it in March 2025. The rule sets the fee by dividing the state’s program costs, less application fees, among licensed MMTCs. The Department began updating the fee in December 2026.",
+      "elsewhere": "Pennsylvania renews a grower/processor permit for $10,000 a year and a dispensary permit for $5,000.",
       "reform_ideas": [
         {
           "idea": "Ask lawmakers to cap the renewal fee or tie it to the size of the business.",
@@ -726,42 +2453,61 @@
           "source_ids": [
             "pa-pacode-ch1141a"
           ]
+        },
+        {
+          "idea": "Comment on the new fee schedule while Rule 64-4.215 is open.",
+          "example": "Notice of rule development published December 11, 2026.",
+          "source_ids": [
+            "fl-far-52-239"
+          ]
         }
       ],
       "source_ids": [
         "fl-news-mjbiz-fee-2025",
-        "fl-far-64er25-1"
+        "fl-ommu-fee-schedule",
+        "fl-far-52-90",
+        "fl-far-52-239"
       ]
     },
     {
       "id": "vertical-integration",
       "title": "No license for small growers or stand-alone shops",
       "who": "Farmers and small businesses that want to grow or sell only",
-      "problem": "Every license holder must grow, process, transport and sell, and may not contract out those jobs. There is no small-grower, processor-only or store-only license.",
+      "problem": "Every license holder must grow, process, transport and sell, and may not contract out growing, processing or dispensing. The application costs $146,000 and the license needs a $5 million bond. There is no small-grower, processor-only or store-only license.",
       "elsewhere": "Pennsylvania issues separate grower/processor and dispensary permits.",
       "reform_ideas": [
         {
-          "idea": "Propose separate license types for growing, processing and selling.",
-          "example": "Pennsylvania's split grower/processor and dispensary permits.",
+          "idea": "Propose separate license types for growing, processing, selling and transport.",
+          "example": "Florida SB 1398 (2026) would have created separate operating licenses and let license holders use contractors to grow and process. It died in the Senate Health Policy Committee on March 13, 2026.",
+          "source_ids": [
+            "fl-sb1398",
+            "fl-sb1398-text"
+          ]
+        },
+        {
+          "idea": "Split growing and selling into two permits.",
+          "example": "Pennsylvania’s grower/processor and dispensary permits.",
           "source_ids": [
             "pa-pacode-ch1141a"
           ]
         }
       ],
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-far-52-177",
+        "fl-far-52-90"
       ]
     },
     {
       "id": "local-bans",
       "title": "Local bans on dispensaries",
       "who": "MMTCs and patients in towns that ban dispensaries",
-      "problem": "Counties and cities may ban dispensing locations outright. Where they are allowed, delivery is still available to patients.",
-      "elsewhere": "Pennsylvania's rules say a dispensary meets the same zoning as other stores in its district.",
+      "problem": "Counties and cities may ban dispensing locations outright. Patients there rely on delivery or a drive to another town.",
+      "elsewhere": "Pennsylvania’s rules say a dispensary meets the same zoning as other commercial businesses in its district.",
       "reform_ideas": [
         {
           "idea": "Ask lawmakers to require towns to zone dispensaries like pharmacies, without bans.",
-          "example": "Pennsylvania's zoning rule for dispensaries.",
+          "example": "Pennsylvania’s zoning rule for dispensaries (28 Pa. Code § 1141a.49).",
           "source_ids": [
             "pa-pacode-ch1141a"
           ]
@@ -774,19 +2520,42 @@
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "No grow-only license; the one MMTC license renews for about $1.3 million every two years (2025 news report)",
+      "display": "No grow-only license. The one MMTC license renews for $1,340,383 every two years, about $670,000 a year",
       "usd": null,
       "source_ids": [
-        "fl-news-mjbiz-fee-2025"
+        "fl-ommu-fee-schedule",
+        "fl-stat-381-986"
       ]
     },
-    "application_fee": null,
-    "retail_excise_tax": null,
-    "other_cannabis_taxes": null,
-    "track_trace_system": {
-      "display": "State seed-to-sale system run by the Department of Health (vendor not confirmed)",
+    "application_fee": {
+      "display": "$146,000 for an MMTC license, not refundable. $78,000 for a testing lab",
+      "usd": 146000,
       "source_ids": [
+        "fl-far-52-177",
+        "fl-far-51-84",
+        "fl-far-52-41"
+      ]
+    },
+    "retail_excise_tax": {
+      "display": "None. Medical marijuana and delivery devices are exempt from Florida sales tax",
+      "pct": 0,
+      "source_ids": [
+        "fl-stat-212-08",
         "fl-stat-381-986"
+      ]
+    },
+    "other_cannabis_taxes": {
+      "display": "None found in the medical marijuana law. The renewal fee pays for the program",
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-90"
+      ]
+    },
+    "track_trace_system": {
+      "display": "State system run by the Department of Health. Each MMTC runs its own software connected to it",
+      "source_ids": [
+        "fl-stat-381-986",
+        "fl-far-52-90"
       ]
     },
     "small_or_craft_cultivation_license": {
@@ -804,10 +2573,11 @@
       ]
     },
     "license_cap": {
-      "display": "Yes: number of MMTC licenses tied to patient count (10 to start, plus 4 per 100,000 patients); no cap on dispensing locations",
+      "display": "Yes: four more MMTC licenses for each 100,000 patients. More than 50 MMTCs are on the state list as of December 2026. No statewide cap on dispensing locations",
       "yes": true,
       "source_ids": [
-        "fl-stat-381-986"
+        "fl-stat-381-986",
+        "fl-ommu-update"
       ]
     },
     "local_opt_out": {
@@ -842,9 +2612,23 @@
   "legislature": {
     "find_legislator_url": "https://www.flsenate.gov/Senators/find",
     "legislature_url": "https://www.flsenate.gov/",
-    "committees": [],
+    "committees": [
+      {
+        "name": "Senate Health Policy",
+        "url": "https://flsenate.gov/Committees"
+      },
+      {
+        "name": "Senate Finance and Tax",
+        "url": "https://flsenate.gov/Committees"
+      },
+      {
+        "name": "Senate Appropriations",
+        "url": "https://flsenate.gov/Committees"
+      }
+    ],
     "source_ids": [
-      "fl-senate-find"
+      "fl-senate-find",
+      "fl-sb1398"
     ]
   },
   "sources": [
@@ -854,7 +2638,239 @@
       "publisher": "The Florida Senate",
       "title": "2026 Florida Statutes, s. 381.986, Medical use of marijuana",
       "url": "https://m.flsenate.gov/statutes/381.986",
+      "retrieved_on": "2026-10-24"
+    },
+    {
+      "id": "fl-stat-381-988",
+      "kind": "statute",
+      "publisher": "The Florida Senate",
+      "title": "2026 Florida Statutes, s. 381.988, Medical marijuana testing laboratories",
+      "url": "https://m.flsenate.gov/statutes/381.988",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-stat-212-08",
+      "kind": "statute",
+      "publisher": "The Florida Senate",
+      "title": "2026 Florida Statutes, s. 212.08, Sales tax exemptions, paragraph (2)(l)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/212.08",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-hb5003e",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Laws of Florida",
+      "title": "Chapter 2026-233 (HB 5003-E), sections 30 and 31",
+      "url": "http://laws.flrules.org/2026/233",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-hb5003e-page",
+      "kind": "government",
+      "publisher": "The Florida Senate",
+      "title": "House Bill 5003E (2026E), bill history (approved June 29, 2026; effective July 1, 2026)",
+      "url": "https://www.flsenate.gov/Session/Bill/2026E/5003E",
+      "retrieved_on": "2026-12-11"
+    },
+    {
+      "id": "fl-ommu-rules-index",
+      "kind": "regulator",
+      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
+      "title": "Rules and Regulations (index of chapter 64-4 rules and emergency rules)",
+      "url": "https://knowthefactsmmj.com/rules-and-regulations/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-52-90",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Text of Rules 64-4.215 (renewal, effective 10/6/2026), 64-4.217 (financial assurance), 64-4.221 and 64-4.222 (seed-to-sale) and 64-4.224 (supply limits), the last four effective 8/24/2026 (Vol. 52, No. 90, May 8, 2026)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2026/5290/5290doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-52-93",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Text of Rules 64-4.205 (edibles) and 64-4.219 (packaging and labeling), both effective 8/24/2026 (Vol. 52, No. 93, May 13, 2026)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2026/5293/5293doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-52-185",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Text of amended Rule 64-4.208, MMTC Background Screening, effective 11/24/2026 (Vol. 52, No. 185, September 23, 2026)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2026/52185/52185doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-52-38",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Text of Rule 64-4.216, MMTC Authorization Procedures, effective 5/21/2026 (Vol. 52, No. 38, February 25, 2026)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2026/5238/5238doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-52-177",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Text of Rule 64-4.214, Application for MMTC Licensure, effective 11/2/2026 (Vol. 52, No. 177, September 11, 2026)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2026/52177/52177doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-52-105",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Text of Rule 64-4.209, MMTC Solvent-Based Extraction, effective 8/24/2026 (Vol. 52, No. 105, June 1, 2026)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2026/52105/52105doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-52-164",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Proposed Rule 64-4.227, MMTC Advertising and Marketing (not adopted) (Vol. 52, No. 164, August 24, 2026)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2026/52164/52164doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-51-248",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Emergency Rules 64ER25-4 (harvest failures and wholesale transfers) and 64ER25-5 (delivery devices), effective 12/22/2025 (Vol. 51, No. 248, December 24, 2025)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2025/51248/51248doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-51-84",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Text of CMTL Rules 64-4.300 to 64-4.308 as proposed. 64-4.301, .302, .304, .305 and .308 took effect 5/28/2026 (Vol. 51, No. 84, April 30, 2025)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2025/5184/5184doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-52-41",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Notice of Change to CMTL Rules 64-4.300 to 64-4.315 (Vol. 52, No. 41, March 2, 2026)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2026/5241/5241doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-52-239",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Notice of rule development, Rule 64-4.215, to update the MMTC renewal fee schedule (Vol. 52, No. 239, December 11, 2026)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2026/52239/52239doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-48-54",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Emergency Rule 64ER22-2, MMTC Trade Name and Logo (Vol. 48, No. 54, March 18, 2022)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2022/4854/4854doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-48-156",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Emergency Rule 64ER22-7, MMTC Websites and Website Purchasing (Vol. 48, No. 156, August 11, 2022)",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2022/48156/48156doc.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-far-64er25-1",
+      "kind": "statute",
+      "publisher": "Florida Department of State, Florida Administrative Register",
+      "title": "Fla. Admin. Code R. 64ER25-1, Renewal Application Requirements for MMTCs (emergency rule, effective May 15, 2025), as published in the Florida Administrative Register Vol. 51, No. 97 (May 19, 2025), pp. 1822-1823",
+      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2025/5197/5197doc.pdf",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "fl-r-64-4-215-page",
+      "kind": "government",
+      "publisher": "Florida Department of State, Florida Administrative Code",
+      "title": "Rule 64-4.215, rule page and history (effective 10/6/2026)",
+      "url": "https://flrules.org/gateway/ruleNo.asp?id=64-4.215",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-r-64-4-227-page",
+      "kind": "government",
+      "publisher": "Florida Department of State, Florida Administrative Code",
+      "title": "Rule 64-4.227, rule page (not adopted yet)",
+      "url": "https://flrules.org/gateway/ruleNo.asp?id=64-4.227",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "fl-r-64-4-207",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Florida Administrative Code)",
+      "title": "Fla. Admin. Code R. 64-4.207, MMTC Marijuana Waste Management and Disposal",
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-207",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "fl-r-64-4-212",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Florida Administrative Code)",
+      "title": "Fla. Admin. Code R. 64-4.212, MMTC Regulatory Compliance Testing",
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-212",
+      "retrieved_on": "2026-09-28"
+    },
+    {
+      "id": "fl-r-64-4-213",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Florida Administrative Code)",
+      "title": "Fla. Admin. Code R. 64-4.213, MMTC Remediation",
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-213",
+      "retrieved_on": "2026-10-14"
+    },
+    {
+      "id": "fl-r-64-4-013",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Florida Administrative Code)",
+      "title": "Fla. Admin. Code R. 64-4.013, Pesticide Use on Medical Marijuana",
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-013",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fl-r-64-4-202",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Florida Administrative Code)",
+      "title": "Fla. Admin. Code R. 64-4.202, MMTC Inspection Procedures",
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-202",
+      "retrieved_on": "2026-11-24"
+    },
+    {
+      "id": "fl-r-64-4-210",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Florida Administrative Code)",
+      "title": "Fla. Admin. Code R. 64-4.210, MMTC Fines, Suspension, and Revocation",
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-210",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "id": "fl-r-64-4-023",
+      "kind": "statute",
+      "publisher": "Cornell Legal Information Institute (Florida Administrative Code)",
+      "title": "Fla. Admin. Code R. 64-4.023, MMTC Variance Procedure",
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-023",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "id": "fl-ommu-fee-schedule",
+      "kind": "regulator",
+      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
+      "title": "MMTC Renewal Fee Schedule, Form DH8054-OMMU-05/01/2025",
+      "url": "https://knowthefactsmmj.com/wp-content/uploads/2025/05/Medical-Marijuana-Treatment-Center-Renewal-Fee-Schedule.pdf",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "fl-ommu-renewal",
@@ -862,7 +2878,47 @@
       "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
       "title": "MMTC renewal application instructions, requirements and forms (May 2025)",
       "url": "https://knowthefactsmmj.com/wp-content/uploads/2025/05/MMTC-Renewal-Application-Instructions-Requirements-and-Forms.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-ommu-app-form",
+      "kind": "regulator",
+      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
+      "title": "MMTC License Application Instructions, Requirements, and Forms, Form DH8052-OMMU-12/12/2022",
+      "url": "https://knowthefactsmmj.com/wp-content/uploads/2026/01/MMTC-Application-Instructions-Regular-Apps-Final-1.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-ommu-update",
+      "kind": "regulator",
+      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
+      "title": "Weekly OMMU Update, December 4, 2026",
+      "url": "https://knowthefactsmmj.com/wp-content/uploads/ommu_updates/2026/120426-OMMU-Update.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "fl-ommu-notices",
+      "kind": "regulator",
+      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
+      "title": "Notices (rulemaking notices, 2026)",
+      "url": "https://knowthefactsmmj.com/notices/",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "fl-ommu-cmtl",
+      "kind": "regulator",
+      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
+      "title": "Certified Marijuana Testing Laboratories",
+      "url": "https://knowthefactsmmj.com/cmtl/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "fl-vicente-22",
+      "kind": "news",
+      "publisher": "Vicente LLP",
+      "title": "Florida Grants 22 New MMTC Licenses: What Happens Next (September 15, 2026)",
+      "url": "https://vicentellp.com/insights/blog-florida-mmtc-licenses-2026-final-order/",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "fl-news-mjbiz-fee-2025",
@@ -881,28 +2937,20 @@
       "retrieved_on": "2026-12-18"
     },
     {
-      "id": "fl-ommu-rules-index",
-      "kind": "regulator",
-      "publisher": "Florida Department of Health, Office of Medical Marijuana Use",
-      "title": "Rules and Regulations (index of chapter 64-4 rules and emergency rules)",
-      "url": "https://knowthefactsmmj.com/rules-and-regulations/",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "fl-flrules-64-4-222",
+      "id": "fl-sb1398",
       "kind": "government",
-      "publisher": "Florida Department of State, Florida Administrative Code",
-      "title": "Rule 64-4.222, MMTC STS Tracking System Procedures (rule page; History: New 8-24-26)",
-      "url": "https://flrules.org/gateway/ruleNo.asp?id=64-4.222",
-      "retrieved_on": "2026-12-21"
+      "publisher": "The Florida Senate",
+      "title": "Senate Bill 1398 (2026), Availability of Marijuana for Adult Use, bill history",
+      "url": "https://flsenate.gov/Session/Bill/2026/1398",
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "fl-r-64-4-207",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Florida Administrative Code)",
-      "title": "Fla. Admin. Code R. 64-4.207, MMTC Marijuana Waste Management and Disposal",
-      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-207",
-      "retrieved_on": "2026-12-21"
+      "id": "fl-sb1398-text",
+      "kind": "government",
+      "publisher": "The Florida Senate",
+      "title": "Senate Bill 1398 (2026), text as filed",
+      "url": "https://www.flsenate.gov/Session/Bill/2026/1398/BillText/Filed/HTML",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "pa-pacode-ch1141a",
@@ -913,179 +2961,61 @@
       "retrieved_on": "2026-12-21"
     },
     {
-      "id": "fl-far-64er25-1",
-      "kind": "statute",
-      "publisher": "Florida Department of State, Florida Administrative Register",
-      "title": "Fla. Admin. Code R. 64ER25-1, Renewal Application Requirements for MMTCs (emergency rule, effective May 15, 2025), as published in the Florida Administrative Register Vol. 51, No. 97 (May 19, 2025), pp. 1822-1823",
-      "url": "https://flrules.org/gateway/GotoLink.asp?Goto=BigDocFAW&Para=2025/5197/5197doc.pdf",
-      "retrieved_on": "2026-12-21"
+      "id": "us-fr-2026-08176",
+      "kind": "government",
+      "publisher": "Drug Enforcement Administration, Federal Register",
+      "title": "Schedules of Controlled Substances: rescheduling of certain marijuana to Schedule III, FR Doc. 2026-08176 (April 28, 2026)",
+      "url": "https://www.federalregister.gov/documents/2026/04/28/2026-08176/schedules-of-controlled-substances-rescheduling-of-food-and-drug-administration-approved-products",
+      "retrieved_on": "2026-10-27"
+    },
+    {
+      "id": "us-fincen-2026",
+      "kind": "government",
+      "publisher": "Financial Crimes Enforcement Network",
+      "title": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+      "url": "https://www.fincen.gov/sites/default/files/100/FinCEN-Guidance-FIN-2026-G001.pdf",
+      "retrieved_on": "2026-12-24"
     }
   ],
   "attempts": [
     {
-      "url": "https://flrules.org/gateway/ruleNo.asp?id=64-4.215",
-      "on": "2026-12-18",
-      "result": "not attempted: fetch budget exhausted"
+      "url": "https://flrules.org/gateway/notice_Files.asp?ID=31211319",
+      "on": "2026-12-25",
+      "result": "Adopted rule text is a Word file and came back unreadable. The same holds for the other adopted 64-4 rule files. Text was read in the Florida Administrative Register instead."
     },
     {
-      "url": "https://flrules.org/gateway/ruleNo.asp?id=64-4.222",
-      "on": "2026-12-21",
-      "result": "Rule page read; rule text is only in a linked Word file, not read"
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-219",
+      "on": "2026-12-25",
+      "result": "Cornell has no page for this rule yet. It returned an index."
     },
     {
-      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64ER25-6",
-      "on": "2026-12-21",
-      "result": "No such page on Cornell LII (returned the FAC index); advertising emergency rule 64ER25-6 not read"
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64-4-313",
+      "on": "2026-12-25",
+      "result": "No page yet. It returned an index."
     },
     {
-      "url": "https://flrules.org/gateway/ruleNo.asp?id=64ER25-1",
-      "on": "2026-12-21",
-      "result": "opened: official FAC page confirms 64ER25-1 'Renewal Application Requirements for MMTCs', effective 5/15/2025, history 'New 5-15-25', no expiry shown. Rule text is only a .doc link, which came back as unreadable binary, so the substance (90-120 day deadline, 5 p.m. Agency Clerk, no late filings) was not confirmed. Not swapped."
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-64ER20-38",
+      "on": "2026-12-25",
+      "result": "No page. It returned an index."
     },
     {
-      "url": "https://flrules.org/gateway/readFile.asp?sid=0&tid=29695694&type=1&file=64ER25-1.doc",
-      "on": "2026-12-21",
-      "result": "Word file, unreadable through fetch; direct download refused by sandbox network policy"
-    },
-    {
-      "url": "https://flrules.org/gateway/ruleNo.asp?id=64-4.207",
-      "on": "2026-12-21",
-      "result": "opened: confirms 64-4.207 'MMTC Marijuana Waste Management and Disposal', effective 12/20/2021, history 'New 12-20-21', authority s. 381.986(8)(e)11.c., F.S. Text only as .doc, unreadable. Not swapped."
-    },
-    {
-      "url": "https://flrules.org/gateway/readFile.asp?sid=0&tid=25328560&type=1&file=64-4.207.doc",
-      "on": "2026-12-21",
-      "result": "Word file, unreadable through fetch; direct download refused by sandbox network policy"
-    },
-    {
-      "url": "https://flrules.org/BigDoc/View_Faw.asp?IID=4404",
-      "on": "2026-12-21",
-      "result": "FAR issue of May 30, 2025 index; no 64ER25-1 notice listed"
-    },
-    {
-      "url": "https://flrules.org/Gateway/View_notice.asp?id=29581816",
-      "on": "2026-12-21",
-      "result": "opened; summary only, no rule text (text is a Word file)"
-    },
-    {
-      "url": "https://flrules.org/gateway/notice_Files.asp?ID=29581816",
-      "on": "2026-12-21",
-      "result": "Word file, came back as binary; unreadable"
-    },
-    {
-      "url": "https://flrules.org/gateway/ruleNo.asp?id=64-4.207",
-      "on": "2026-12-21",
-      "result": "opened; final adoption notice 25328560 (eff. 12/20/2021) has no FAR issue listed and its text is only a .doc; only the 2021 proposed text (FAR Vol. 47/171) is in a FAR issue, and proposed text may differ from the adopted rule, so not swapped"
-    },
-    {
-      "url": "https://m.flsenate.gov/statutes/381.986",
-      "on": "2026-12-21",
-      "result": "Read characters 0-100,000 of about 120,000; the last 20,000 were not read."
+      "url": "http://flrules.org/Gateway/reference.asp?No=Ref-19592",
+      "on": "2026-12-25",
+      "result": "Page for Form DH5059-OMMU opened. The form itself is a linked RTF file and was not read."
     }
   ],
   "gaps": [
-    "Web reading was limited today (shared fetch budget ran out); Rule chapter 64-4 sections on security, waste, labeling and records were not read.",
-    "Exact renewal fee in Form DH8054-OMMU (2025) not read; about $1.3 million comes from a news report.",
-    "Initial MMTC application fee not established.",
-    "Whether medical marijuana is exempt from Florida sales tax not confirmed in a source read today; s. 381.986 sets no cannabis tax.",
-    "Tracking system vendor not confirmed.",
-    "Committees that handle medical marijuana not established.",
-    "OMMU contact page not established.",
-    "No ban on free samples, giveaways, coupons or rebates found in Fla. Stat. § 381.986 as read (first 100,000 of 120,000 characters); vendor-gifts entry covers physician-compensation and discount-posting rules only.",
-    "Text of permanent rules 64-4.221 and 64-4.222 (seed-to-sale, effective 8/24/2026) not read. The 2024 emergency rule 64ER24-2 required outage notice within 3 hours of a 2+ hour disconnection, written justification of unexplained weight or count changes within 12 hours, and 3-year data retention; whether 64-4.222 keeps these is unconfirmed, so they were left out of must_include.",
-    "Advertising emergency rule 64ER25-6 (reported by law-firm alerts as tightening MMTC advertising) not read; not listed on OMMU's rules page.",
-    "No Florida rule on physical inventory count frequency found.",
-    "Department packaging and labeling rules under Chapter 64-4 were not read; entry relies on the statute only",
-    "Last 20,000 characters of the statute page were not read this round",
-    "Existing employee-training and transport entries re-checked against the statute for transport only ((8)(g)1.(III), 3., 5. match)",
-    "General business record retention period: no single period found in s. 381.986 as read (only 9 months for test records, 3 years for manifests); Chapter 64-4, F.A.C., record rules not read today, so retention is left out.",
-    "No statutory deadline found for alarm or security-breach notice or for recalls in s. 381.986 as read; Rule 64-4.222 (seed-to-sale outage notice) not read today.",
-    "Training frequency (annual or not) is not set in the statute as read."
-  ],
-  "operating_rules": {
-    "camera_days": {
-      "value": "45 days (longer if a law enforcement agency requests)",
-      "citation": "Fla. Stat. s. 381.986(8)(f)1.b.(IV)",
-      "source_ids": [
-        "fl-stat-381-986"
-      ]
-    },
-    "points": [
-      {
-        "policies": [
-          "security",
-          "inventory"
-        ],
-        "text": "Report theft, diversion or loss of marijuana to local law enforcement and notify the Department by e-mail within 24 hours of becoming aware of it.",
-        "citation": "Fla. Stat. s. 381.986(8)(f)10",
-        "source_ids": [
-          "fl-stat-381-986"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "Notify the Department in writing at least 60 days before the anticipated date of a change of ownership.",
-        "citation": "Fla. Stat. s. 381.986(8)(e)1.a",
-        "source_ids": [
-          "fl-stat-381-986"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training",
-          "sales-id"
-        ],
-        "text": "Adopt and enforce written policies and procedures so that employees and volunteers are trained on the legal requirements for dispensing to qualified patients.",
-        "citation": "Fla. Stat. s. 381.986(8)(e)5",
-        "source_ids": [
-          "fl-stat-381-986"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training",
-          "security"
-        ],
-        "text": "All employees must be 21 or older and pass a background screening before working at the treatment center.",
-        "citation": "Fla. Stat. s. 381.986(8)(e)4",
-        "source_ids": [
-          "fl-stat-381-986"
-        ]
-      },
-      {
-        "policies": [
-          "transport",
-          "employee-training"
-        ],
-        "text": "Employees who transport or deliver marijuana must receive safety and security training first; keep a copy of each transportation manifest for at least 3 years.",
-        "citation": "Fla. Stat. s. 381.986(8)(g)1.(III), (8)(g)6",
-        "source_ids": [
-          "fl-stat-381-986"
-        ]
-      },
-      {
-        "policies": [
-          "recall",
-          "inventory"
-        ],
-        "text": "Keep testing records and retained samples of each homogeneous batch for at least 9 months, and contract with a marijuana testing laboratory to audit the center's standard operating procedures.",
-        "citation": "Fla. Stat. s. 381.986(8)(e)11.d",
-        "source_ids": [
-          "fl-stat-381-986"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "A treatment center may not contract out services directly related to cultivating, processing or dispensing marijuana (limited single-entity exception in (8)(a)1); it remains responsible for these functions itself.",
-        "citation": "Fla. Stat. s. 381.986(8)(e)",
-        "source_ids": [
-          "fl-stat-381-986"
-        ]
-      }
-    ]
-  }
+    "The text of the 2026 rules was read as published in the Florida Administrative Register, because the adopted files on flrules.org are Word files that could not be opened. The rule pages show no notice of change for the MMTC rules cited, except 64-4.215, where only the form number changed. Lab rules were read with their March 2, 2026 notice of change.",
+    "Lab rules 64-4.309 to 64-4.315 were read only where the notice of change prints them. The rest of the lab waste rule (64-4.313), certificate rule (64-4.311) and fine schedule (64-4.315) was not read.",
+    "Lab rules 64-4.303, .306, .307 and .309 (test methods, sampling, quality control) are not adopted. Emergency rules 64ER20-3, 20-7, 20-10 and 20-38 still cover them and were not read.",
+    "Form DH5059-OMMU, which sets the data fields and entry times for the tracking system, was not read.",
+    "The updated renewal form (DH8053-OMMU-07/2026) and application form (DH8052-OMMU-08/2026) were not read. Items from those forms come from the May 2025 and December 2022 editions.",
+    "No Florida rule on how often to count inventory was found.",
+    "No deadline for reporting a camera or alarm failure was found in the statute or the rules read.",
+    "Rules 64-4.207, .212, .213, .013, .202, .210 and .023 were read on Cornell’s copy of the Florida code.",
+    "Rules 64-4.225 (devices), 64-4.226 (harvest failures and wholesale), 64-4.227 (advertising) and 64-4.218 (trade names) are proposed, not adopted, as of December 24, 2026.",
+    "The tracking system vendor is not named here because no official source read for this guide states it.",
+    "The law that repealed emergency ad rule 64ER25-6 says the repeal section itself expires July 1, 2027.",
+    "Whether any court appeal of the 22 new licenses is pending was not checked."
+  ]
 }

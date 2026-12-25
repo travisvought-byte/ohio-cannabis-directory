@@ -2,12 +2,12 @@
   "state": "AZ",
   "name": "Arizona",
   "program": "adult-use",
-  "as_of": "2026-12-21",
-  "summary": "The Arizona Department of Health Services (ADHS) licenses adult-use marijuana establishments under A.R.S. Title 36, Chapter 28.2 and 9 A.A.C. 18. There is one main business license: a marijuana establishment license that covers one retail site plus up to one off-site grow and one off-site manufacturing site. It costs $25,000 to apply, the number of licenses is capped, and there is no small-grower or microbusiness license, so most small operators can only take part by working for or contracting with a licensee.",
+  "as_of": "2026-12-25",
+  "summary": "The Arizona Department of Health Services (ADHS) licenses adult-use marijuana establishments under A.R.S. Title 36, Chapter 28.2 and 9 A.A.C. 18. The current rules took effect July 1, 2026. One main business license covers a single store plus up to one off-site grow and one off-site manufacturing site. It costs $25,000 to apply, it lasts two years, and the number of licenses is capped. There is no small-grower or microbusiness license. Medical dispensaries follow 9 A.A.C. 17, and a business that holds both follows the stricter rule.",
   "regulator": {
     "name": "Arizona Department of Health Services, Bureau of Marijuana Licensing",
     "url": "https://www.azdhs.gov/licensing/marijuana/index.php",
-    "rules_url": "https://www.azdhs.gov/documents/licensing/adult-use-marijuana/9AAC18-Art1-4.pdf",
+    "rules_url": "https://www.azdhs.gov/documents/licensing/adult-use-marijuana/rules/9aac18-effective-7-1-26.pdf",
     "contact_url": "https://www.azdhs.gov/licensing/marijuana/adult-use-marijuana/index.php",
     "source_ids": [
       "az-adhs-marijuana",
@@ -19,21 +19,22 @@
       "id": "establishment",
       "name": "Marijuana establishment",
       "category": "retail",
-      "plain": "One license covers a single retail site, where you may also grow and make products, plus up to one off-site cultivation site and one off-site manufacturing site. Off-site grows and kitchens cannot sell to consumers.",
-      "annual_fee": "$5,000 renewal fee (license term not stated in the rule text reviewed)",
-      "application_fee": "$25,000 initial application; $2,500 approval to operate",
+      "plain": "The adult-use business license. One license covers a single retail site, where you may also grow and make products, plus one off-site grow and one off-site manufacturing site. Off-site grows and kitchens cannot sell to consumers. The license lasts two years.",
+      "annual_fee": "$5,000 every two years ($2,500 a year)",
+      "application_fee": "$25,000 application, then $2,500 for approval to operate",
       "source_ids": [
         "az-aac-9-18",
-        "az-ars-36-2850"
+        "az-ars-36-2850",
+        "az-ars-36-2854"
       ]
     },
     {
       "id": "social-equity-establishment",
       "name": "Social equity marijuana establishment",
       "category": "retail",
-      "plain": "The same establishment license, set aside for people who qualified under the Social Equity Ownership Program. The law required 26 of these licenses. They were awarded by a digital drawing on April 8, 2022.",
-      "annual_fee": "$5,000 renewal fee",
-      "application_fee": "$25,000 initial application",
+      "plain": "The same license, set aside for people who qualified under the Social Equity Ownership Program. The law called for 26. They were awarded in a drawing on April 8, 2022. These licensees also need a written policy on how they give back to communities harmed by past marijuana enforcement.",
+      "annual_fee": "$5,000 every two years ($2,500 a year)",
+      "application_fee": "$25,000 application, then $2,500 for approval to operate",
       "source_ids": [
         "az-ars-36-2854",
         "az-adhs-social-equity",
@@ -41,13 +42,38 @@
       ]
     },
     {
+      "id": "medical-dispensary",
+      "name": "Medical marijuana dispensary (registration certificate)",
+      "category": "retail",
+      "plain": "Serves registered patients and caregivers under 9 A.A.C. 17, and may grow at its own cultivation site. A company with both a dispensary certificate and an establishment license is a dual licensee. It runs both from the same location and follows the stricter rule where the two differ. The certificate lasts two years.",
+      "annual_fee": "$1,000 every two years ($500 a year)",
+      "application_fee": "$4,000",
+      "source_ids": [
+        "az-aac-9-17",
+        "az-aac-9-18"
+      ]
+    },
+    {
       "id": "testing-facility",
       "name": "Marijuana testing facility",
       "category": "testing",
-      "plain": "An independent lab that tests batches before they can be sold.",
-      "annual_fee": "$5,000 renewal fee",
-      "application_fee": "$25,000 initial application",
+      "plain": "An independent lab that tests adult-use batches before they can be sold. The license lasts two years.",
+      "annual_fee": "$5,000 every two years ($2,500 a year)",
+      "application_fee": "$25,000",
       "source_ids": [
+        "az-aac-9-18",
+        "az-ars-36-2854"
+      ]
+    },
+    {
+      "id": "medical-laboratory",
+      "name": "Medical marijuana laboratory (registration certificate)",
+      "category": "testing",
+      "plain": "An independent lab registered under the medical rules, 9 A.A.C. 17. If the state has approved it for an analyte, it may also test adult-use batches for that analyte. The registration lasts two years.",
+      "annual_fee": "$1,000 every two years ($500 a year)",
+      "application_fee": "$5,000",
+      "source_ids": [
+        "az-aac-9-17",
         "az-aac-9-18"
       ]
     },
@@ -55,11 +81,22 @@
       "id": "facility-agent",
       "name": "Marijuana facility agent license (worker card)",
       "category": "all",
-      "plain": "Every owner, employee and volunteer who works at or transports for an establishment needs this card. You must be 21 or older and pass a fingerprint background check.",
-      "annual_fee": "$300 renewal with fingerprint card, or $150 with a Level 1 fingerprint clearance card",
-      "application_fee": "$300 with fingerprint card, or $150 with a Level 1 fingerprint clearance card; waived for people who qualify under A.R.S. § 41-1080.01",
+      "plain": "Every owner, officer, employee and volunteer at an establishment or testing facility needs this card. You must be 21 or older and pass a fingerprint check.",
+      "annual_fee": "$300 to renew with a fingerprint card, or $150 with a Level 1 fingerprint clearance card",
+      "application_fee": "$300 with a fingerprint card, or $150 with a Level 1 fingerprint clearance card. No fee for people who qualify for a waiver under A.R.S. § 41-1080.01",
       "source_ids": [
         "az-aac-9-18"
+      ]
+    },
+    {
+      "id": "dispensary-agent",
+      "name": "Dispensary agent or laboratory agent registry card (medical)",
+      "category": "all",
+      "plain": "The worker card for medical dispensaries and medical labs. It lasts two years.",
+      "annual_fee": "$500 every two years ($250 a year)",
+      "application_fee": "$500",
+      "source_ids": [
+        "az-aac-9-17"
       ]
     }
   ],
@@ -70,48 +107,87 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Arizona issues a limited number of establishment licenses. When more open up, ADHS posts notice at least 30 days ahead, opens a 10-working-day window, and holds a random drawing if more complete applications come in than there are licenses.",
+      "plain": "Arizona issues a limited number of establishment licenses. When more open up, the state health department (ADHS) posts notice at least 30 days ahead, takes applications for 10 working days, and holds a random drawing if there are more complete applications than licenses.",
       "qa": [
         {
           "q": "Is there a cap on how many establishment licenses the state issues?",
           "a": "yes",
-          "detail": "No more than one establishment license for every ten registered pharmacies in the state, plus county licenses for counties with few or no dispensaries, plus 26 social equity licenses.",
-          "citation": "A.R.S. § 36-2854",
+          "detail": "No more than one for every ten registered pharmacies in the state, plus up to two in counties with no dispensary and one in counties with a single dispensary, plus 26 social equity licenses.",
+          "citation": "A.R.S. § 36-2854(A)(1)(b), (c), (f)",
           "source_ids": [
             "az-ars-36-2854"
           ]
         },
         {
+          "q": "Can I apply for an establishment license at any time?",
+          "a": "no",
+          "detail": "ADHS only takes applications during a posted window. It posts notice at least 30 calendar days before, and the window closes 10 working days after it opens. Applications sent outside the window come back with the fee.",
+          "citation": "Ariz. Admin. Code R9-18-302(A), (E)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
           "q": "Is there a separate license just for growing?",
           "a": "no",
-          "detail": "Growing is done under the establishment license, at the retail site or at one off-site cultivation location.",
+          "detail": "Growing is done under the establishment license, at the retail site or at one off-site grow.",
           "citation": "A.R.S. § 36-2850",
           "source_ids": [
             "az-ars-36-2850"
           ]
         },
         {
-          "q": "Do I have to open the store within a deadline?",
-          "a": "yes",
-          "detail": "The retail site must be operating within 18 months after the license is issued and open at least 30 hours a week between 7 a.m. and 10 p.m.",
-          "citation": "9 A.A.C. 18, R9-18-308",
+          "q": "Does a license last one year?",
+          "a": "no",
+          "detail": "Establishment and testing facility licenses last two years. A dual licensee renews both licenses on the earlier of the two dates.",
+          "citation": "A.R.S. § 36-2854(A)(1)(g)",
+          "source_ids": [
+            "az-ars-36-2854"
+          ]
+        },
+        {
+          "q": "Can I open as soon as I get the license?",
+          "a": "no",
+          "detail": "You also need approval to operate, which costs $2,500. You send local occupancy papers, a zoning statement signed in the last 60 days, proof you own the site or have notarized permission, a site plan and a floor plan that shows cameras, panic buttons and sinks. ADHS has 45 working days once it has a complete file.",
+          "citation": "Ariz. Admin. Code R9-18-303(C), R9-18-304, R9-18-103 Table 1.1",
           "source_ids": [
             "az-aac-9-18"
           ]
         },
         {
-          "q": "When do I file my renewal?",
+          "q": "Do I have to open the store within a deadline?",
           "a": "yes",
-          "detail": "At least 30 calendar days before the current license expires. The renewal fee is $5,000.",
-          "citation": "9 A.A.C. 18, R9-18-102 and R9-18-307",
+          "detail": "The retail site must be open within 18 months after the license is issued. After that it must be open to customers at least 30 hours a week between 7 a.m. and 10 p.m.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(1), R9-18-304",
           "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do I have to file my renewal before the license runs out?",
+          "a": "yes",
+          "detail": "File at least 30 calendar days before it expires, with every officer's signature and the $5,000 fee.",
+          "citation": "Ariz. Admin. Code R9-18-307, R9-18-102(A)(4)(b)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can a dual licensee sell adult-use product at a different address from its medical store?",
+          "a": "no",
+          "detail": "It sells to consumers at the same location where it serves patients. It must meet both sets of rules, and follows the stricter one where they differ.",
+          "citation": "Ariz. Admin. Code R9-17-324(A)(1), R9-18-308(A)",
+          "source_ids": [
+            "az-mmj-324",
             "az-aac-9-18"
           ]
         }
       ],
       "source_ids": [
+        "az-ars-36-2854",
         "az-aac-9-18",
-        "az-ars-36-2854"
+        "az-ars-36-2850",
+        "az-mmj-324"
       ]
     },
     {
@@ -120,22 +196,22 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Cities, towns and counties can ban establishments, limit how many there are, zone them and restrict delivery. Counties have this power only in unincorporated areas.",
+      "plain": "Cities, towns and counties can ban establishments, limit how many there are, zone them, set hours and restrict delivery. Counties have this power only outside city limits.",
       "qa": [
         {
           "q": "Can my city ban marijuana businesses?",
           "a": "yes",
-          "detail": "A locality may prohibit marijuana establishments, testing facilities or both.",
-          "citation": "A.R.S. § 36-2857",
+          "detail": "A city or town may ban marijuana establishments, testing facilities or both.",
+          "citation": "A.R.S. § 36-2857(A)(3)",
           "source_ids": [
             "az-ars-36-2857"
           ]
         },
         {
-          "q": "Can a store be near a school?",
+          "q": "Can a store be next to a school?",
           "a": "no",
-          "detail": "Localities may not allow an establishment within 500 feet of a school, child care facility or preschool program.",
-          "citation": "A.R.S. § 36-2857",
+          "detail": "A locality may not allow an establishment within 500 feet of a school, child care facility or preschool.",
+          "citation": "A.R.S. § 36-2857(C)(7)",
           "source_ids": [
             "az-ars-36-2857"
           ]
@@ -143,8 +219,8 @@
         {
           "q": "Can a city stop me from driving product through it?",
           "a": "no",
-          "detail": "Localities cannot ban transport by licensees on public roads, though they can restrict delivery to customers inside their limits.",
-          "citation": "A.R.S. § 36-2857",
+          "detail": "A locality cannot ban transport by licensees on public roads. It can ban or restrict delivery to customers inside its limits.",
+          "citation": "A.R.S. § 36-2857(A)(6), (C)(4)",
           "source_ids": [
             "az-ars-36-2857"
           ]
@@ -156,29 +232,30 @@
     },
     {
       "id": "track-trace",
-      "title": "Inventory control system",
+      "title": "Tracking inventory",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail",
         "testing"
       ],
-      "plain": "The adult-use rules require each establishment to run an inventory control system with daily records. The rule text reviewed does not name a single state seed-to-sale vendor that every licensee must use.",
+      "plain": "Each business runs its own inventory control system with records for every day. The rules do not name a single state tracking vendor that everyone must use.",
       "qa": [
         {
-          "q": "Do I need daily inventory records?",
-          "a": "yes",
-          "detail": "Track beginning and ending inventory, acquisitions, harvests, transfers, sales, lab submissions and disposals every day.",
-          "citation": "9 A.A.C. 18, R9-18-314",
+          "q": "Does Arizona make me use one state tracking system such as Metrc?",
+          "a": "no",
+          "detail": "The rules require your own inventory control system and do not name a vendor. State law says the system must track marijuana at all points of cultivation, manufacturing and sale.",
+          "citation": "Ariz. Admin. Code R9-18-314(C); A.R.S. § 36-2854(A)(4)",
           "source_ids": [
-            "az-aac-9-18"
+            "az-aac-9-18",
+            "az-ars-36-2854"
           ]
         },
         {
           "q": "Do I need one person in charge of inventory?",
           "a": "yes",
-          "detail": "Designate a facility agent in writing to oversee the inventory control system.",
-          "citation": "9 A.A.C. 18, R9-18-314",
+          "detail": "Name a facility agent in writing to oversee the inventory control system.",
+          "citation": "Ariz. Admin. Code R9-18-314(A)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -186,15 +263,37 @@
         {
           "q": "Must I record plant and batch history?",
           "a": "yes",
-          "detail": "Log the seed or cutting source, planting dates, chemical additives, plants grown to maturity and harvest yield for each batch.",
-          "citation": "9 A.A.C. 18, R9-18-314",
+          "detail": "For each batch: batch number, seeds or cuttings, origin and strain, number planted, planting date, every chemical additive, plants grown to maturity, harvest date, final usable weight, and the name and license number of the agent responsible.",
+          "citation": "Ariz. Admin. Code R9-18-314(C)(3)",
+          "source_ids": [
+            "az-aac-9-18",
+            "az-aac-9-18-2024"
+          ]
+        },
+        {
+          "q": "Can I buy product from anyone with a hemp or out-of-state license?",
+          "a": "no",
+          "detail": "You may get marijuana only from your own sites, another Arizona establishment or a registered Arizona medical dispensary.",
+          "citation": "Ariz. Admin. Code R9-18-314(B)",
           "source_ids": [
             "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Must a testing lab track samples every day too?",
+          "a": "yes",
+          "detail": "The lab records opening and closing amounts, intake, portions used, transfers and disposals each day, plus chain of custody for each sample.",
+          "citation": "Ariz. Admin. Code R9-18-412(C)",
+          "source_ids": [
+            "az-lab-412"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-ars-36-2854",
+        "az-aac-9-18-2024",
+        "az-lab-412"
       ]
     },
     {
@@ -203,15 +302,16 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "plain": "Grows must be locked, cameras must cover entrances, exits, registers and grow rooms, and video must be kept for 30 days. Outdoor grows need solid 10-foot walls.",
+      "plain": "Grows are locked, cameras cover entrances, limited access areas and registers, and video is kept 30 days. Outdoor grows need solid 10-foot walls.",
       "qa": [
         {
-          "q": "How long do I keep camera footage?",
+          "q": "Do I have to keep camera footage?",
           "a": "yes",
-          "detail": "At least 30 calendar days.",
-          "citation": "9 A.A.C. 18, R9-18-312",
+          "detail": "Keep video at least 30 calendar days.",
+          "citation": "Ariz. Admin. Code R9-18-312(I)(1)(c)(iv)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -219,8 +319,17 @@
         {
           "q": "Is there a minimum camera quality?",
           "a": "yes",
-          "detail": "At least 704 x 480 resolution, a camera at each point of sale that can identify buyers, and grow-room cameras that work in low light. The system needs a failure alert and at least 5 minutes of battery backup.",
-          "citation": "9 A.A.C. 18, R9-18-312",
+          "detail": "At least 704 x 480 or the equivalent. You also need a 19-inch or larger monitor, a printer that can make a clear still photo right away, an alert you can see and hear when the system fails, and at least 5 minutes of battery backup.",
+          "citation": "Ariz. Admin. Code R9-18-312(I)(1)(c)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do cameras have to show who is buying?",
+          "a": "yes",
+          "detail": "Put a camera at each point of sale that can identify the customer. Cameras also cover every building entrance and exit, the entrances to limited access areas and everything done inside them, even in low light.",
+          "citation": "Ariz. Admin. Code R9-18-312(I)(1)(d)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -229,7 +338,7 @@
           "q": "Can I grow outdoors behind a chain-link fence?",
           "a": "no",
           "detail": "Outdoor grows need solid 10-foot walls of metal, concrete or stone that block the view, and a metal gate one inch thick.",
-          "citation": "9 A.A.C. 18, R9-18-312",
+          "citation": "Ariz. Admin. Code R9-18-312(A)(2)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -237,15 +346,43 @@
         {
           "q": "Do I need panic buttons?",
           "a": "yes",
-          "detail": "Panic buttons are required inside each building, along with intrusion detection and exterior lighting.",
-          "citation": "9 A.A.C. 18, R9-18-312",
+          "detail": "Put panic buttons inside each building. Intrusion detection and outside lighting are required too.",
+          "citation": "Ariz. Admin. Code R9-18-312(I)(1)(a), (b), (e)",
           "source_ids": [
             "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can a contractor walk through the grow alone?",
+          "a": "no",
+          "detail": "Only your authorized facility agents enter limited access areas on their own. Anyone else must be supervised by one of them.",
+          "citation": "Ariz. Admin. Code R9-18-312(B), (I)(2)(b)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do I have to report a theft?",
+          "a": "yes",
+          "detail": "Document any loss or theft and report it to the right law enforcement agency within 10 working days after you discover it.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(13)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do medical dispensaries follow the same security rules?",
+          "a": "yes",
+          "detail": "The medical rules also call for 30 calendar days of video, 90 days of GPS history, panic buttons, failure alerts, and written policies on access, theft, loitering and monitoring. Trip plans are kept at least two years.",
+          "citation": "Ariz. Admin. Code R9-17-318(D)-(G)",
+          "source_ids": [
+            "az-mmj-318"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-mmj-318"
       ]
     },
     {
@@ -254,38 +391,73 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Inventory must be audited at least every 30 days. Most records are kept at least 12 months, inventory records at least five years.",
+      "plain": "Audit inventory at least every 30 days. Keep inventory records five years, transport records two years, and other required papers at least 12 months.",
       "qa": [
         {
-          "q": "How often must I audit inventory?",
+          "q": "Do I have to audit inventory every month?",
           "a": "yes",
-          "detail": "A designated person audits inventory at least every 30 calendar days, using generally accepted accounting principles.",
-          "citation": "9 A.A.C. 18, R9-18-314",
+          "detail": "The person you put in charge audits inventory at least once every 30 calendar days, using generally accepted accounting principles, and writes it down.",
+          "citation": "Ariz. Admin. Code R9-18-314(D)",
           "source_ids": [
-            "az-aac-9-18"
+            "az-aac-9-18-2024"
           ]
         },
         {
-          "q": "How long do I keep inventory records?",
-          "a": "yes",
-          "detail": "At least five years, and provide them to ADHS on request.",
-          "citation": "9 A.A.C. 18, R9-18-314",
-          "source_ids": [
-            "az-aac-9-18"
-          ]
-        },
-        {
-          "q": "Do I have to report unexplained losses?",
+          "q": "Can I throw out other required paperwork after a year?",
           "a": "depends",
-          "detail": "Trace, document and correct every unexplained loss. If an agent is suspected of a crime, report it to ADHS and local police.",
-          "citation": "9 A.A.C. 18, R9-18-314",
+          "detail": "The general rule is 12 months from the date on the document. Inventory records take five years and trip plans take two.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(15), R9-18-312(G)(1), R9-18-314(E)",
           "source_ids": [
-            "az-aac-9-18"
+            "az-aac-9-18",
+            "az-aac-9-18-2024"
+          ]
+        },
+        {
+          "q": "Do I have to act on a loss I can't explain?",
+          "a": "yes",
+          "detail": "Find and document where the loss happened and what you did to fix it. If you suspect a crime by an agent, report that agent to ADHS and local police.",
+          "citation": "Ariz. Admin. Code R9-18-314(D)(1)-(2)",
+          "source_ids": [
+            "az-aac-9-18-2024"
+          ]
+        },
+        {
+          "q": "Can I use any scale to weigh product?",
+          "a": "no",
+          "detail": "Each scale or other commercial device must be licensed or certified by the state. Keep the paperwork and show it to ADHS on request.",
+          "citation": "Ariz. Admin. Code R9-18-316(D)",
+          "source_ids": [
+            "az-aac-9-18-2024"
+          ]
+        },
+        {
+          "q": "Does a testing lab have to keep records longer than a year?",
+          "a": "yes",
+          "detail": "Labs keep required documents at least two years, and inventory and audit records at least five years.",
+          "citation": "Ariz. Admin. Code R9-18-405(11), R9-18-412(E)",
+          "source_ids": [
+            "az-lab-405",
+            "az-lab-412"
+          ]
+        },
+        {
+          "q": "Does a medical dispensary follow the same audit schedule?",
+          "a": "yes",
+          "detail": "It audits at least every 30 calendar days and keeps inventory records five years. Other required papers are kept 12 months.",
+          "citation": "Ariz. Admin. Code R9-17-316(D)-(E), R9-17-310",
+          "source_ids": [
+            "az-mmj-316",
+            "az-mmj-310"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18-2024",
+        "az-aac-9-18",
+        "az-lab-405",
+        "az-lab-412",
+        "az-mmj-316",
+        "az-mmj-310"
       ]
     },
     {
@@ -297,13 +469,58 @@
         "retail",
         "testing"
       ],
-      "plain": "Every batch is tested before sale. Batches waiting on results are kept apart from sale stock. A failed batch can be retested, remediated or destroyed.",
+      "plain": "Every batch is tested before sale. Batches waiting on results are kept apart from sale stock. What happens to a failed batch depends on why it failed: Table 3.1 of the rules says which failures can be fixed and which must be destroyed.",
       "qa": [
         {
           "q": "Can I sell before results come back?",
           "a": "no",
-          "detail": "Only batches that pass may be offered for sale. Batches awaiting results must be kept away from sale stock.",
-          "citation": "9 A.A.C. 18, R9-18-311",
+          "detail": "Only batches that pass may be sold or transferred. Until then, keep the batch away from product for sale.",
+          "citation": "Ariz. Admin. Code R9-18-311(B)(1), (B)(8)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do I have to test every batch for heavy metals?",
+          "a": "depends",
+          "detail": "Yes at first. After six months in a row of passing heavy metal results, you may test for heavy metals once every three months instead. Every other test still applies to every batch.",
+          "citation": "Ariz. Admin. Code R9-18-311(A)(3)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do products made from already tested concentrate need the full panel again?",
+          "a": "depends",
+          "detail": "They need only potency and microbial tests, not mycotoxins, if you used no heat, pressure, further concentration or solvent other than water. Otherwise the full panel applies.",
+          "citation": "Ariz. Admin. Code R9-18-311(A)(2)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can a batch that fails for salmonella be fixed?",
+          "a": "no",
+          "detail": "Salmonella and mycotoxin failures must be destroyed.",
+          "citation": "Ariz. Admin. Code Table 3.1",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can a batch that fails for E. coli, heavy metals, solvents or pesticides be fixed?",
+          "a": "yes",
+          "detail": "Table 3.1 allows you to remediate and retest, or destroy. Your method must fit the failure and must not add anything known to be harmful to people.",
+          "citation": "Ariz. Admin. Code Table 3.1, R9-18-311(E)-(F)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can flower that fails for aspergillus be saved?",
+          "a": "yes",
+          "detail": "You may remediate and retest it, use it to make an extract or concentrate, or destroy it. The aspergillus limit applies to products meant to be inhaled.",
+          "citation": "Ariz. Admin. Code Table 3.1",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -311,24 +528,55 @@
         {
           "q": "Can I challenge a failed result?",
           "a": "yes",
-          "detail": "Within seven days you may ask for the remaining sample to be retested at up to two other approved labs. If both pass, the batch may be sold.",
-          "citation": "9 A.A.C. 18, R9-18-311",
+          "detail": "Within seven days of the final report, you may have the rest of the sample tested by up to two other approved, independent labs. You can sell only if both pass. If either one finds a failure, remediate if allowed, or destroy.",
+          "citation": "Ariz. Admin. Code R9-18-311(C)",
           "source_ids": [
             "az-aac-9-18"
           ]
         },
         {
-          "q": "Can a failed batch be fixed?",
+          "q": "Can my label be off from the tested potency?",
           "a": "depends",
-          "detail": "If remediation is allowed for that failure, remediate under your written procedure and retest. Otherwise destroy it.",
-          "citation": "9 A.A.C. 18, R9-18-311",
+          "detail": "The label claim must be within 20% of the tested value for THC and CBD. Outside that, revise the label.",
+          "citation": "Ariz. Admin. Code Table 3.1",
           "source_ids": [
             "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can I own part of the lab that tests my product?",
+          "a": "no",
+          "detail": "Establishments and their officers may not have a direct or indirect family or financial relationship with a testing facility.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(7)(a); A.R.S. § 36-2854(A)(10), (N)",
+          "source_ids": [
+            "az-aac-9-18",
+            "az-ars-36-2854"
+          ]
+        },
+        {
+          "q": "Does a lab have a deadline to send results?",
+          "a": "yes",
+          "detail": "The lab tests the sample and sends the final report within 10 calendar days after it receives the sample. For a disputed-result retest, the limit is seven.",
+          "citation": "Ariz. Admin. Code R9-18-410(A)(1)(c), (E)",
+          "source_ids": [
+            "az-lab-410"
+          ]
+        },
+        {
+          "q": "Do labs have to pass outside tests?",
+          "a": "yes",
+          "detail": "At least once every 12 months, for each approved analyte. After a failure, the lab sends ADHS a corrective action plan within 10 calendar days. Two failures in a row on the same analyte and the lab stops testing for it until it passes.",
+          "citation": "Ariz. Admin. Code R9-18-407",
+          "source_ids": [
+            "az-lab-407"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-ars-36-2854",
+        "az-lab-410",
+        "az-lab-407"
       ]
     },
     {
@@ -339,22 +587,23 @@
         "manufacturing",
         "retail"
       ],
-      "plain": "Labels show the license number, amount, strain, batch, potency and a health warning, and carry a QR code that links to testing and distribution information. Product leaves the store in child-resistant packaging.",
+      "plain": "Labels show the license number, amount, strain, batch, potency and a health warning, and carry a QR code. Product leaves the store in child-resistant packaging.",
       "qa": [
         {
           "q": "Do labels need a QR code?",
           "a": "yes",
-          "detail": "The QR code must link to a webpage with distribution and testing information. Keep that page up at least 30 days after the last sale of the product.",
-          "citation": "9 A.A.C. 18, R9-18-308 and R9-18-310",
+          "detail": "It links to a page with the strain, pregnancy warning, chain of who grew and made the product, the final lab report, extraction method and solvents, batch numbers and harvest dates, and manufacture date. Keep the page up at least 30 calendar days after the last sale.",
+          "citation": "Ariz. Admin. Code R9-18-310(A)(2)(j), R9-18-308(B)(14); A.R.S. § 36-2854.01",
           "source_ids": [
-            "az-aac-9-18"
+            "az-aac-9-18",
+            "az-ars-36-2854-01"
           ]
         },
         {
           "q": "Must packaging be child-resistant?",
           "a": "yes",
-          "detail": "Products must be in child-resistant packaging when they leave the establishment.",
-          "citation": "9 A.A.C. 18, R9-18-310",
+          "detail": "Product must be in child-resistant packaging when it leaves the establishment.",
+          "citation": "Ariz. Admin. Code R9-18-310(A)(3)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -362,15 +611,73 @@
         {
           "q": "Must I list potency on the label?",
           "a": "yes",
-          "detail": "THC, CBD and any other cannabinoid you claim, plus ingredients for products in order of amount.",
-          "citation": "9 A.A.C. 18, R9-18-310",
+          "detail": "Total THC, total CBD, and any other cannabinoid you make a claim about, in milligrams per unit or as a percentage.",
+          "citation": "Ariz. Admin. Code R9-18-310(A)(2)(f)",
           "source_ids": [
             "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do labels need the state's exact health warning?",
+          "a": "yes",
+          "detail": "Use the ADHS warning word for word. It covers addiction, driving, smoke, heart and lung risk and pregnancy, and ends with KEEP OUT OF REACH OF CHILDREN.",
+          "citation": "Ariz. Admin. Code R9-18-310(A)(2)(g)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do converted cannabinoids need their own notice?",
+          "a": "yes",
+          "detail": "If a cannabinoid was chemically synthesized from another cannabinoid, the label must say so: NOTICE: This product contains a cannabinoid that was chemically synthesized from another cannabinoid extracted from a cannabis plant.",
+          "citation": "Ariz. Admin. Code R9-18-310(A)(2)(h)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Is there a THC limit for edibles?",
+          "a": "yes",
+          "detail": "No more than 10 mg of THC per serving and 100 mg per package. Score or mark each serving, and mix the product evenly.",
+          "citation": "Ariz. Admin. Code R9-18-313(A)(4); A.R.S. § 36-2854(A)(7)",
+          "source_ids": [
+            "az-aac-9-18",
+            "az-ars-36-2854"
+          ]
+        },
+        {
+          "q": "Do I need a food license to make or sell edibles?",
+          "a": "yes",
+          "detail": "Get a food establishment license or permit under 9 A.A.C. 8, Article 1 before you prepare or sell edibles, and keep it current. If you buy edibles from another licensee, check that it holds one.",
+          "citation": "Ariz. Admin. Code R9-18-313(A)(1)-(3)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do wholesale transfers need labels too?",
+          "a": "yes",
+          "detail": "Show license number, amount, strain, batch number, marijuana content for products, manufacture date if it applies, and the sale date. Send the batch and harvest list for products, and the test results if you had it tested.",
+          "citation": "Ariz. Admin. Code R9-18-310(B)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can I sell gummies shaped like bears or fruit?",
+          "a": "no",
+          "detail": "Products may not look like a human, animal, insect, fruit, toy or cartoon. Names may not imitate food or drink brands sold to children.",
+          "citation": "A.R.S. § 36-2860(A)",
+          "source_ids": [
+            "az-ars-36-2860"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-ars-36-2854-01",
+        "az-ars-36-2854",
+        "az-ars-36-2860"
       ]
     },
     {
@@ -379,13 +686,13 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Ads cannot target people under 21. Online and social ads are allowed only where at least 73.6% of the audience is expected to be 21 or older, and every ad carries a warning.",
+      "plain": "Ads cannot target people under 21. Online ads and sports sponsorships need an audience that is at least 73.6% age 21 or older, and every ad carries a warning. The Attorney General enforces these rules.",
       "qa": [
         {
           "q": "Can I advertise on social media?",
           "a": "depends",
           "detail": "Only if at least 73.6% of the audience is expected to be 21 or older.",
-          "citation": "A.R.S. § 36-2859",
+          "citation": "A.R.S. § 36-2859(C)(3)",
           "source_ids": [
             "az-ars-36-2859"
           ]
@@ -393,8 +700,17 @@
         {
           "q": "Can I put up a billboard?",
           "a": "depends",
-          "detail": "Not within 1,000 feet of child care centers, churches, recovery facilities, parks, playgrounds or schools.",
-          "citation": "A.R.S. § 36-2859",
+          "detail": "Not within 1,000 feet of child care centers, churches, substance abuse recovery facilities, public parks, public playgrounds or schools. You get 30 days to fix it after notice from the Attorney General.",
+          "citation": "A.R.S. § 36-2859(E)",
+          "source_ids": [
+            "az-ars-36-2859"
+          ]
+        },
+        {
+          "q": "Can I advertise at an airport or on a bus?",
+          "a": "no",
+          "detail": "No ads at public airports or on transit shelters, buses, trains, shuttles or trams.",
+          "citation": "A.R.S. § 36-2859(C)(2)",
           "source_ids": [
             "az-ars-36-2859"
           ]
@@ -402,8 +718,8 @@
         {
           "q": "Can I show potency or THC levels in ads?",
           "a": "no",
-          "detail": "Ads may not show potency or THC levels, consumption, cartoons or toys that appeal to people under 21.",
-          "citation": "A.R.S. § 36-2859",
+          "detail": "Ads may not show potency or THC levels, people consuming, cartoons, toys, Santa Claus, or names that look like children's food or drink brands.",
+          "citation": "A.R.S. § 36-2859(C)(1)",
           "source_ids": [
             "az-ars-36-2859"
           ]
@@ -411,8 +727,26 @@
         {
           "q": "Does every ad need a warning?",
           "a": "yes",
-          "detail": "A warning about use by people under 21 or pregnant, taking up at least 10% of a printed ad, black text on white.",
-          "citation": "A.R.S. § 36-2859",
+          "detail": "Use: Do not use marijuana if you are under twenty-one years of age or pregnant. Keep marijuana out of reach of children. In print it fills at least 10% of the ad, in black on white. On billboards it is at least 10% of the largest type.",
+          "citation": "A.R.S. § 36-2859(D)",
+          "source_ids": [
+            "az-ars-36-2859"
+          ]
+        },
+        {
+          "q": "Can I text or email offers to customers?",
+          "a": "depends",
+          "detail": "One-to-one ads need an age check first. Messages sent only to your existing customers, or to people who opted in and confirmed their age, do not count as advertising.",
+          "citation": "A.R.S. § 36-2859(G), (M)",
+          "source_ids": [
+            "az-ars-36-2859"
+          ]
+        },
+        {
+          "q": "Can an unlicensed website take marijuana orders for me?",
+          "a": "no",
+          "detail": "It is unlawful for anyone but an establishment or dual licensee to take orders, arrange delivery or run a listing service for marijuana sales, unless state law or rules allow it. The penalty is $20,000 per violation.",
+          "citation": "A.R.S. § 36-2859(H), (K)",
           "source_ids": [
             "az-ars-36-2859"
           ]
@@ -431,13 +765,13 @@
         "retail",
         "testing"
       ],
-      "plain": "You need written disposal procedures. Noncompliant batches are destroyed and unusable marijuana is given to local police or made unrecognizable, with records of each disposal.",
+      "plain": "You need written disposal procedures. Batches that cannot be fixed are destroyed. Unusable marijuana goes to local police or is made unrecognizable, and each disposal is recorded.",
       "qa": [
         {
           "q": "Do I need a written disposal procedure?",
           "a": "yes",
-          "detail": "It covers destroying noncompliant batches and sending unusable marijuana to local law enforcement or rendering it unrecognizable, with documentation.",
-          "citation": "9 A.A.C. 18, R9-18-308",
+          "detail": "It covers destroying batches that fail, giving unusable marijuana to local law enforcement, and any other way you make it unusable or unrecognizable, with records.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(2)(f)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -445,24 +779,78 @@
         {
           "q": "Must disposal records name who did it?",
           "a": "yes",
-          "detail": "Disposal records include the method and the agent responsible.",
-          "citation": "9 A.A.C. 18, R9-18-314",
+          "detail": "Record what it was and why, including failed plant counts and lab results, the date, the method, and the agent's name and license number. Keep it five years.",
+          "citation": "Ariz. Admin. Code R9-18-314(C)(6), (E)",
+          "source_ids": [
+            "az-aac-9-18-2024"
+          ]
+        },
+        {
+          "q": "Can trash sit in the building over the weekend?",
+          "a": "no",
+          "detail": "Remove waste from the retail site, grow and kitchen at least once every 24 hours.",
+          "citation": "Ariz. Admin. Code R9-18-315(A)(3)",
+          "source_ids": [
+            "az-aac-9-18-2024"
+          ]
+        },
+        {
+          "q": "Can a lab throw out leftover sample right after testing?",
+          "a": "no",
+          "detail": "A lab keeps leftover sample at least 14 days after the final report, then documents how it was destroyed.",
+          "citation": "Ariz. Admin. Code R9-18-405(5)(c)",
+          "source_ids": [
+            "az-lab-405"
+          ]
+        }
+      ],
+      "source_ids": [
+        "az-aac-9-18",
+        "az-aac-9-18-2024",
+        "az-lab-405"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Pesticides and chemicals",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "plain": "Every nonorganic pesticide, herbicide, fertilizer and other chemical you use goes in the batch record, and finished batches are tested for 56 pesticides, fungicides and growth regulators.",
+      "qa": [
+        {
+          "q": "Do I have to write down every chemical I put on a plant?",
+          "a": "yes",
+          "detail": "The batch record lists all chemical additives, including nonorganic pesticides, herbicides and fertilizers.",
+          "citation": "Ariz. Admin. Code R9-18-314(C)(3)",
+          "source_ids": [
+            "az-aac-9-18",
+            "az-aac-9-18-2024"
+          ]
+        },
+        {
+          "q": "Will the lab test for pesticides?",
+          "a": "yes",
+          "detail": "Table 3.1 sets a limit for each of 56 pesticides, fungicides and growth regulators. A batch over a limit is remediated and retested, or destroyed.",
+          "citation": "Ariz. Admin. Code Table 3.1",
           "source_ids": [
             "az-aac-9-18"
           ]
         },
         {
-          "q": "How often must trash be removed?",
-          "a": "yes",
-          "detail": "Refuse is removed from retail and production buildings at least every 24 hours.",
-          "citation": "9 A.A.C. 18, R9-18-315",
+          "q": "Can I store solvents next to marijuana?",
+          "a": "no",
+          "detail": "Keep marijuana, and anything that touches it, apart from toxic or flammable materials. Store volatile chemicals so they do not create a hazard.",
+          "citation": "Ariz. Admin. Code R9-18-315(A)(6), R9-18-316(C)(4)",
           "source_ids": [
-            "az-aac-9-18"
+            "az-aac-9-18-2024"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-aac-9-18-2024"
       ]
     },
     {
@@ -471,13 +859,13 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Everyone who works at an establishment holds a facility agent license, is 21 or older and passed a fingerprint check. Staff follow handwashing and health-reporting rules.",
+      "plain": "Everyone who works at an establishment or testing facility holds a facility agent license, is 21 or older and passed a fingerprint check. Staff follow handwashing and health reporting rules.",
       "qa": [
         {
           "q": "Do employees need a state card?",
           "a": "yes",
-          "detail": "Each agent carries a valid facility agent license while working or transporting product. Fee is $150 or $300.",
-          "citation": "9 A.A.C. 18, R9-18-102 and R9-18-308",
+          "detail": "Each officer, employee and volunteer holds a valid agent license linked to your business and carries it while working or transporting product. It costs $150 or $300.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(6), (8), (9), R9-18-102(A)(1)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -485,17 +873,44 @@
         {
           "q": "Can I hire someone who is 19?",
           "a": "no",
-          "detail": "Facility agent applicants must be at least 21.",
-          "citation": "9 A.A.C. 18, R9-18-201",
+          "detail": "Agents must be at least 21.",
+          "citation": "Ariz. Admin. Code R9-18-201",
           "source_ids": [
             "az-aac-9-18"
           ]
         },
         {
-          "q": "Must I tell the state when someone leaves?",
+          "q": "Must the state be told when someone starts or leaves?",
           "a": "yes",
-          "detail": "The agent notifies ADHS within 48 hours of starting or ending work, and the establishment gives written notice within 10 working days.",
-          "citation": "9 A.A.C. 18, R9-18-203 and R9-18-308",
+          "detail": "The agent tells ADHS within 48 hours after starting or ending work. The business also gives written notice within 10 working days after an agent leaves.",
+          "citation": "Ariz. Admin. Code R9-18-203(B), R9-18-308(B)(11)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do agents have to report a new address?",
+          "a": "yes",
+          "detail": "Within 10 working days of a change of name, home or mailing address, or email, with a $10 fee.",
+          "citation": "Ariz. Admin. Code R9-18-203(A), R9-18-102(A)(2)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do agents renew ahead of time?",
+          "a": "yes",
+          "detail": "File at least 30 calendar days before the card expires, with a current photo and a fingerprint card or other accepted proof.",
+          "citation": "Ariz. Admin. Code R9-18-202",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do I have to train staff?",
+          "a": "yes",
+          "detail": "Your written policies must cover training for agents, including state marijuana law and these rules. The rules set no number of hours.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(2)(b)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -503,15 +918,16 @@
         {
           "q": "Must sick staff stay off product?",
           "a": "yes",
-          "detail": "Staff report health conditions that could affect product, and are kept from direct contact until the risk passes.",
-          "citation": "9 A.A.C. 18, R9-18-315",
+          "detail": "Staff report any health condition that could affect product, and stay out of direct contact while the risk lasts.",
+          "citation": "Ariz. Admin. Code R9-18-315(B)(4)-(5)",
           "source_ids": [
-            "az-aac-9-18"
+            "az-aac-9-18-2024"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-aac-9-18-2024"
       ]
     },
     {
@@ -521,13 +937,22 @@
         "retail",
         "delivery"
       ],
-      "plain": "Each sale is capped at one ounce, of which no more than five grams may be concentrate. Age is checked with an accepted ID before every sale.",
+      "plain": "An adult-use sale tops out at one ounce, with no more than five grams as concentrate. Check an accepted ID before every sale.",
       "qa": [
         {
-          "q": "What is the most I can sell in one transaction?",
-          "a": "yes",
-          "detail": "One ounce total, with no more than 5 grams of concentrate.",
-          "citation": "9 A.A.C. 18, R9-18-309",
+          "q": "Can someone who is 20 buy adult-use marijuana?",
+          "a": "no",
+          "detail": "A consumer must be at least 21.",
+          "citation": "A.R.S. § 36-2850(4)",
+          "source_ids": [
+            "az-ars-36-2850"
+          ]
+        },
+        {
+          "q": "Can I sell two ounces in one adult-use sale?",
+          "a": "no",
+          "detail": "One ounce is the most in a single transaction, and no more than 5 grams of it may be concentrate.",
+          "citation": "Ariz. Admin. Code R9-18-309(A)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -535,40 +960,66 @@
         {
           "q": "Must I check ID every time?",
           "a": "yes",
-          "detail": "Verify age with a document listed in A.R.S. § 4-241(K) before each sale.",
-          "citation": "9 A.A.C. 18, R9-18-309",
+          "detail": "The agent verifies age with a document listed in A.R.S. § 4-241(K) before each sale.",
+          "citation": "Ariz. Admin. Code R9-18-309(A); A.R.S. § 36-2854(A)(6)",
           "source_ids": [
-            "az-aac-9-18"
+            "az-aac-9-18",
+            "az-ars-36-2854"
           ]
         },
         {
           "q": "Do I have to show test results to a customer who asks?",
           "a": "yes",
-          "detail": "Test results must be available to the consumer on request.",
-          "citation": "9 A.A.C. 18, R9-18-309",
+          "detail": "Test results must be available to the customer on request.",
+          "citation": "Ariz. Admin. Code R9-18-309(A)",
           "source_ids": [
             "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Is the medical limit different?",
+          "a": "yes",
+          "detail": "A dispensary may sell a patient up to 2.5 ounces in any 14 calendar days. The agent checks the registry card and the running total in the state's electronic verification system before each sale.",
+          "citation": "Ariz. Admin. Code R9-17-314(A)",
+          "source_ids": [
+            "az-mmj-314"
+          ]
+        },
+        {
+          "q": "Do I have to keep patient records private?",
+          "a": "yes",
+          "detail": "Only agents your policy names may open a patient record. Protect it from loss and misuse, and keep it five years after the patient's last request.",
+          "citation": "Ariz. Admin. Code R9-17-315(A)",
+          "source_ids": [
+            "az-mmj-315"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-ars-36-2850",
+        "az-aac-9-18",
+        "az-ars-36-2854",
+        "az-mmj-314",
+        "az-mmj-315"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Delivery to customers",
+      "title": "Delivery and transport",
       "applies_to": [
+        "cultivation",
+        "manufacturing",
         "retail",
-        "delivery"
+        "delivery",
+        "testing"
       ],
-      "plain": "Delivery runs from the retail site by facility agents in vehicles with locked compartments, cab cameras and GPS. Local governments may restrict it.",
+      "plain": "Deliveries start at the retail site and are made by facility agents. Every trip needs a trip plan and a vehicle with GPS, video and a locked compartment. Cities may ban or restrict delivery.",
       "qa": [
         {
-          "q": "Is there a cap on product in the vehicle?",
+          "q": "Is there a cap on product in a delivery vehicle?",
           "a": "yes",
-          "detail": "No more than $10,000 retail value, and only product for current orders.",
-          "citation": "9 A.A.C. 18, R9-18-312.01",
+          "detail": "No more than $10,000 total retail price, and only product for orders already placed.",
+          "citation": "Ariz. Admin. Code R9-18-312.01(C)(3)-(4)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -576,8 +1027,17 @@
         {
           "q": "Does the vehicle need cameras and GPS?",
           "a": "yes",
-          "detail": "Cab video kept at least 30 days, GPS history kept at least 90 days, a locked product compartment and a daily use log.",
-          "citation": "9 A.A.C. 18, R9-18-312 and R9-18-312.01",
+          "detail": "Video of the inside, driver's seat and product area stays on whenever product is aboard and is kept at least 30 calendar days. GPS must show at least the last 90 days. Product rides in a locked compartment out of sight.",
+          "citation": "Ariz. Admin. Code R9-18-312(E)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do I need a trip plan for a short run between my own sites?",
+          "a": "yes",
+          "detail": "Before leaving, write the agent in charge, plate number, date and start time, products, planned stops and times, and route. Leave a copy at the business. Add the end time and any changes after. Keep it at least two years.",
+          "citation": "Ariz. Admin. Code R9-18-312(C)-(G)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -585,8 +1045,8 @@
         {
           "q": "Must the customer sign?",
           "a": "yes",
-          "detail": "The agent checks ID and age, confirms the person ordered, and gets a handwritten signature.",
-          "citation": "9 A.A.C. 18, R9-18-312.01",
+          "detail": "The agent confirms the person is the one who ordered, checks ID and age, and gets a handwritten signature on the order.",
+          "citation": "Ariz. Admin. Code R9-18-312.01(B)(6)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -594,30 +1054,59 @@
         {
           "q": "Can I deliver to a state office or campus?",
           "a": "no",
-          "detail": "No deliveries to government-owned property or to addresses where the owner has barred delivery.",
-          "citation": "9 A.A.C. 18, R9-18-312.01",
+          "detail": "No deliveries to property owned or leased by the federal, state or local government or the Board of Regents, or where the owner has said no.",
+          "citation": "Ariz. Admin. Code R9-18-312.01(C)(1)-(2)",
           "source_ids": [
             "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can the driver bring back a return from a customer?",
+          "a": "no",
+          "detail": "The agent may not pick up product from a customer after a completed delivery. Orders that were not delivered go straight back to the retail site.",
+          "citation": "Ariz. Admin. Code R9-18-312.01(D)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can I bring orders out to the parking lot?",
+          "a": "yes",
+          "detail": "On-site delivery is allowed within 200 feet of the store entrance, at up to ten spots visible from the entrance, one order at a time, with cameras and lighting on the path and each spot.",
+          "citation": "Ariz. Admin. Code R9-18-312.01(E)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do labs need a trip plan too?",
+          "a": "yes",
+          "detail": "Lab agents fill out a trip plan and use a tracked, unmarked vehicle with video and a locked compartment. When an establishment brings samples in, the lab must get a copy of its trip plan first.",
+          "citation": "Ariz. Admin. Code R9-18-413(C)-(F)",
+          "source_ids": [
+            "az-lab-413"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-lab-413"
       ]
     },
     {
       "id": "taxes",
       "title": "Taxes",
       "applies_to": [
-        "retail"
+        "retail",
+        "delivery"
       ],
       "plain": "Adult-use sales carry a 16% state excise tax plus regular transaction privilege tax (TPT). Medical sales pay TPT but not the 16% excise tax.",
       "qa": [
         {
           "q": "Is there a special marijuana tax?",
           "a": "yes",
-          "detail": "16% excise tax on the price of adult-use sales to consumers.",
-          "citation": "A.R.S. § 42-5452",
+          "detail": "16% of the price of marijuana and marijuana products sold to a consumer by an establishment.",
+          "citation": "A.R.S. § 42-5452(A)",
           "source_ids": [
             "az-ars-42-5452",
             "az-dor-adult-use"
@@ -626,17 +1115,35 @@
         {
           "q": "Do medical sales pay the 16%?",
           "a": "no",
-          "detail": "The excise tax does not apply to sales to registered patients or caregivers. Medical sales still pay TPT.",
-          "citation": "A.R.S. § 42-5452",
+          "detail": "It does not apply to marijuana dispensed to registered patients or caregivers. Medical sales still pay TPT.",
+          "citation": "A.R.S. § 42-5452(A)",
           "source_ids": [
             "az-ars-42-5452",
             "az-dor-adult-use"
           ]
         },
         {
+          "q": "Can I sell a bundle of flower and a T-shirt for one price?",
+          "a": "no",
+          "detail": "Taxed marijuana may not be bundled with anything that is not subject to the excise tax.",
+          "citation": "A.R.S. § 42-5452(C)",
+          "source_ids": [
+            "az-ars-42-5452"
+          ]
+        },
+        {
           "q": "Is there a fee to register for the excise tax?",
           "a": "no",
-          "detail": "There is no fee for the marijuana excise tax registration, but it is filed on paper with proof of ADHS licensing.",
+          "detail": "It is free, but you mail a paper Form JTM-1 with proof of your ADHS license.",
+          "citation": "Arizona Department of Revenue, Adult Use Marijuana",
+          "source_ids": [
+            "az-dor-adult-use"
+          ]
+        },
+        {
+          "q": "Do adult-use and medical sales use different tax codes?",
+          "a": "yes",
+          "detail": "Report adult-use sales under code 420, medical sales under 203, and wholesale under 017.",
           "citation": "Arizona Department of Revenue, Adult Use Marijuana",
           "source_ids": [
             "az-dor-adult-use"
@@ -650,26 +1157,54 @@
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections and discipline",
+      "title": "Inspections, discipline and recalls",
       "applies_to": [
         "all"
       ],
-      "plain": "ADHS can deny, suspend or revoke a license for diversion, false statements, buying from unlicensed sources or not following the rules or your own application.",
+      "plain": "ADHS makes at least one unannounced visit a year. It can fine you up to $2,000 per violation per day, ask for a corrective action plan, or suspend or revoke the license.",
       "qa": [
         {
-          "q": "Can I lose my license for not following my own application?",
+          "q": "Can ADHS show up without notice?",
           "a": "yes",
-          "detail": "Not following the policies and statements you submitted with the application is a ground for suspension or revocation.",
-          "citation": "9 A.A.C. 18, R9-18-317",
+          "detail": "It may inspect during regular hours and must make at least one unannounced visit to each facility every year.",
+          "citation": "A.R.S. § 36-2854(B)(3)",
           "source_ids": [
-            "az-aac-9-18"
+            "az-ars-36-2854"
+          ]
+        },
+        {
+          "q": "Can I be fined for each day a problem goes on?",
+          "a": "yes",
+          "detail": "Up to $2,000 per violation, and each day counts as a separate violation.",
+          "citation": "A.R.S. § 36-2854(B)(2)",
+          "source_ids": [
+            "az-ars-36-2854"
+          ]
+        },
+        {
+          "q": "Do I get a set time to answer a violation?",
+          "a": "yes",
+          "detail": "If ADHS asks an establishment for a corrective action plan, it is due within 20 working days after the written notice. A testing facility has 30 calendar days.",
+          "citation": "Ariz. Admin. Code R9-18-308(E)(3), R9-18-406(F)",
+          "source_ids": [
+            "az-aac-9-18",
+            "az-lab-406"
+          ]
+        },
+        {
+          "q": "Can I lose my license for not following my own policies?",
+          "a": "yes",
+          "detail": "Not following the policies and statements you submitted with your application is a ground to suspend or revoke. So are diversion, false statements and buying from an unlawful source.",
+          "citation": "Ariz. Admin. Code R9-18-317(C)",
+          "source_ids": [
+            "az-aac-9-18-2024"
           ]
         },
         {
           "q": "Must delivery vehicles be available for inspection?",
           "a": "yes",
-          "detail": "Within two hours of an ADHS request.",
-          "citation": "9 A.A.C. 18, R9-18-312.01",
+          "detail": "At the retail site within two hours after ADHS asks.",
+          "citation": "Ariz. Admin. Code R9-18-312.01(A)(3)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -677,15 +1212,31 @@
         {
           "q": "Must I review my written policies every year?",
           "a": "yes",
-          "detail": "At least once every 12 months from the license issue date.",
-          "citation": "9 A.A.C. 18, R9-18-308",
+          "detail": "At least once every 12 months, counted from the date the license was issued. Labs follow the same schedule.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(5), R9-18-405(6)",
           "source_ids": [
-            "az-aac-9-18"
+            "az-aac-9-18",
+            "az-lab-405"
+          ]
+        },
+        {
+          "q": "Do the rules require a written recall plan?",
+          "a": "no",
+          "detail": "The adult-use rules read here have no recall procedure. Recalls still happen: in May 2025 ADHS found possible aspergillus in a flower batch and the producer pulled it from store shelves. Write a short plan that can trace a batch and pull it fast.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(2)",
+          "source_ids": [
+            "az-aac-9-18",
+            "az-adhs-recall-2025"
           ]
         }
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-ars-36-2854",
+        "az-aac-9-18",
+        "az-lab-406",
+        "az-aac-9-18-2024",
+        "az-lab-405",
+        "az-adhs-recall-2025"
       ]
     },
     {
@@ -694,13 +1245,13 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Moving a site, adding a grow or kitchen, or changing approved activities needs ADHS approval first, and each change costs $2,500.",
+      "plain": "Moving a site, adding a grow or kitchen, making a site bigger or adding an activity needs ADHS approval first. Changes in officers and board members are reported on an ADHS form.",
       "qa": [
         {
           "q": "Can I move my grow and tell the state later?",
           "a": "no",
-          "detail": "Submit a change application and get an amended license before moving. Fee $2,500.",
-          "citation": "9 A.A.C. 18, R9-18-102 and R9-18-305",
+          "detail": "Apply first and wait for the amended license or approval. A move, an added site or an added activity costs $2,500 each.",
+          "citation": "Ariz. Admin. Code R9-18-305(E), R9-18-306, R9-18-102(A)(6)-(8)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -708,17 +1259,44 @@
         {
           "q": "Can I bundle changes with my renewal?",
           "a": "no",
-          "detail": "Each change is a separate application and cannot be combined with a renewal.",
-          "citation": "9 A.A.C. 18, R9-18-306",
+          "detail": "Each change is its own application and cannot be combined with a renewal.",
+          "citation": "Ariz. Admin. Code R9-18-306(B), (E)",
           "source_ids": [
             "az-aac-9-18"
           ]
         },
         {
-          "q": "Must I report a departing officer or board member?",
+          "q": "Must I report a new or departing officer or board member?",
           "a": "yes",
-          "detail": "In writing within 10 working days.",
-          "citation": "9 A.A.C. 18, R9-18-308",
+          "detail": "Send the ADHS form when someone is to be added, and within 10 working days after someone is removed. All officers and board members sign. ADHS answers within 15 working days.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(10), (C)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can a dual licensee sell just the medical side?",
+          "a": "no",
+          "detail": "The dispensary certificate and the establishment license cannot be transferred separately.",
+          "citation": "Ariz. Admin. Code R9-18-305(A)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Do I tell the state if I close my grow?",
+          "a": "yes",
+          "detail": "Within 10 working days after you stop using a grow or manufacturing site, or stop an approved activity.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(12)",
+          "source_ids": [
+            "az-aac-9-18"
+          ]
+        },
+        {
+          "q": "Can someone whose license was revoked in another state join my board?",
+          "a": "no",
+          "detail": "Officers and board members may not have had an ownership interest in a marijuana business whose license was revoked, in Arizona or elsewhere.",
+          "citation": "Ariz. Admin. Code R9-18-308(B)(7)(b)",
           "source_ids": [
             "az-aac-9-18"
           ]
@@ -731,21 +1309,105 @@
   ],
   "policies": [
     {
-      "policy": "employee-training",
+      "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "9 A.A.C. 18, R9-18-308(A)(2)(b) and (A)(5); A.R.S. § 36-2854(A)(8)",
+      "citation": "Ariz. Admin. Code R9-18-312(A), (B), (I); medical: R9-17-318",
       "must_include": [
-        "Job descriptions or contracts with duties, authority, qualifications and supervision",
-        "Training of facility agents on A.R.S. Title 36, Chapter 28.2 and 9 A.A.C. 18",
-        "Review written policies at least every 12 months",
-        "Hygiene duties for agents (handwashing, reporting health conditions) under R9-18-315(B)"
+        "Who is authorized to be in areas with marijuana, and how you identify them",
+        "How you stop unauthorized removal: only authorized agents enter areas where marijuana is grown, processed or stored, and everyone else is supervised by an agent",
+        "How you prevent loitering",
+        "How electronic monitoring is run: video kept at least 30 calendar days, 704 x 480 or better, a 19-inch or larger monitor, a printer that makes clear stills right away, an alert you can see and hear when the system fails, and at least 5 minutes of battery backup",
+        "Camera coverage: building entrances and exits, entrances to limited access areas, all activity inside them, and a camera at each point of sale that can identify the customer",
+        "How and when staff use the panic buttons, which are inside each building",
+        "Intrusion detection and outside lighting at every site",
+        "Indoor grows in a closed, locked room. Outdoor grows behind solid 10-foot walls of metal, concrete or stone, with a metal gate one inch thick",
+        "Report loss or theft to law enforcement within 10 working days after discovery"
       ],
       "source_ids": [
         "az-aac-9-18",
-        "az-ars-36-2854"
+        "az-mmj-318"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-405(5)(h), R9-18-413",
+      "must_include": [
+        "Access to testing and sample storage areas limited to owners and authorized agents, with a way to identify them",
+        "Visitors escorted by an agent wherever product is tested or stored",
+        "How you prevent loitering",
+        "Intrusion detection, outside lighting, and panic buttons inside each building",
+        "Cameras of 704 x 480 or better over entrances and exits, a low-light camera in each testing and storage area, video kept at least 30 calendar days, a failure alert, and at least 5 minutes of battery backup"
+      ],
+      "source_ids": [
+        "az-lab-405",
+        "az-lab-413"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-308(B)(13), R9-18-312(I)(2)(b), R9-18-314(B), (D), R9-18-317(C)(1)",
+      "must_include": [
+        "Buy only from your own sites, another Arizona establishment or a registered Arizona dispensary",
+        "Limit who can reach marijuana, and supervise everyone else",
+        "Audit inventory at least every 30 calendar days and trace every loss you can't explain",
+        "Report an agent suspected of a crime to ADHS and local law enforcement",
+        "Report loss or theft to law enforcement within 10 working days after discovery",
+        "No sale or transfer to anyone who may not lawfully have marijuana. Diversion is a ground for losing the license"
+      ],
+      "source_ids": [
+        "az-aac-9-18",
+        "az-aac-9-18-2024"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-312(B), (I)(2)(a)-(b)",
+      "must_include": [
+        "Only authorized facility agents enter limited access areas on their own",
+        "Everyone else, contractors included, stays under the supervision of an authorized agent",
+        "How authorized people are identified",
+        "Cameras on every entrance to a limited access area"
+      ],
+      "source_ids": [
+        "az-aac-9-18"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-405(8), R9-18-413(A), (H)(2)",
+      "must_include": [
+        "An agent escorts any visitor where product is tested or stored for testing",
+        "How authorized people are identified",
+        "Access limited to owners and authorized agents"
+      ],
+      "source_ids": [
+        "az-lab-405",
+        "az-lab-413"
       ]
     },
     {
@@ -756,16 +1418,62 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "9 A.A.C. 18, R9-18-308(A)(2) and R9-18-314",
+      "citation": "Ariz. Admin. Code R9-18-308(B)(2)(c), R9-18-314",
       "must_include": [
         "How inventory is tracked and packaged",
-        "Buying from and supplying other establishments or dispensaries",
-        "Written designation of the agent who oversees inventory",
-        "Daily records and an audit at least every 30 days",
-        "How unexplained losses are traced and reported"
+        "How you buy from, and supply, other establishments and dispensaries",
+        "The agent named in writing to oversee the inventory control system",
+        "Daily record: beginning inventory, acquired, harvested, transferred, sold, sent to a lab, disposed of, ending inventory",
+        "For each purchase: description, source name and license number, the agents who gave and received it, and the date",
+        "Audit at least once every 30 calendar days, using generally accepted accounting principles",
+        "Unexplained loss: find where it happened, record it, and record the fix",
+        "State licensed or certified scales, with the paperwork on file"
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-aac-9-18-2024"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-405(5)(c), R9-18-412",
+      "must_include": [
+        "The agent named in writing by the technical laboratory director to oversee inventory",
+        "Daily record: opening inventory, intake, portions used and by whom, transfers, disposals, closing inventory",
+        "Chain of custody for each sample, and any container damage or tampering",
+        "Leftover sample kept at least 14 days after the final report, then disposed of with a record",
+        "Audit at least once every 30 calendar days",
+        "Inventory and audit records kept at least five years"
+      ],
+      "source_ids": [
+        "az-lab-405",
+        "az-lab-412"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-314(C); A.R.S. § 36-2854(A)(4)",
+      "must_include": [
+        "Track marijuana at every point of growing, making and selling",
+        "Batch record: batch number, seeds or cuttings, origin and strain, number planted, planting date, chemical additives, plants grown to maturity, harvest date and final usable weight, and the agent responsible",
+        "Transfer record: product, batch and strain, who received it with license number, and the date",
+        "Lab submission record: amount, strain, batch, the lab, the agent who received it, and the date",
+        "Infused edibles: manufacture date, total weight, and the amount and batch number of marijuana infused"
+      ],
+      "source_ids": [
+        "az-aac-9-18",
+        "az-aac-9-18-2024",
+        "az-ars-36-2854"
       ]
     },
     {
@@ -776,17 +1484,45 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "9 A.A.C. 18, R9-18-308(A)(2) and R9-18-311",
+      "citation": "Ariz. Admin. Code R9-18-308(B)(2)(d)-(e), R9-18-311, Table 3.1",
       "must_include": [
-        "Which analytes are tested",
-        "Sample collection and chain of custody",
-        "Keeping each batch apart until results arrive",
-        "How to request a retest",
-        "What you do with the results",
-        "Remediation: who qualifies, methods, retesting and records"
+        "Which analytes, including contaminants, each batch is tested for",
+        "How each batch is kept apart from sale stock until results arrive",
+        "How samples are taken: one sample per batch, ANSI/ASQ Z1.4 (2018) General Inspection Level II, with chain of custody documented",
+        "How you tell the lab which analytes to test for",
+        "Heavy metals on every batch until you have six months in a row of passing results, then at least once every three months",
+        "How to ask for a retest: within seven days, with up to two other approved labs. Both must pass before you sell",
+        "What you do with each result. Destroy for salmonella and mycotoxins. Remediate and retest, or destroy, for E. coli, heavy metals, solvents and pesticides. For aspergillus, also allowed: use for an extract or concentrate",
+        "Remediation: when a batch qualifies, the process for each product type, nothing added that is known to be harmful, records, and a new test afterward",
+        "Give ADHS a sample when it asks"
       ],
       "source_ids": [
         "az-aac-9-18"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-405(5)(d)-(f), R9-18-407, R9-18-409, R9-18-410",
+      "must_include": [
+        "Written quality assurance plan with a title page signed by the technical laboratory director, an organization chart, the current license and approved parameters",
+        "Data quality objectives, control checks, how often they run, acceptance criteria and corrective actions",
+        "Sample preservation, receipt, tracking and chain of custody",
+        "Instrument calibration and preventive maintenance schedules",
+        "A standard operating procedure for every method, with proof that agents reviewed it",
+        "In-house control limits updated at least every 12 months",
+        "Proficiency testing at least once every 12 months for each analyte, with a corrective action plan to ADHS within 10 calendar days after a failure, and no testing for an analyte failed twice in a row until it is passed",
+        "Samples tested and reported within 10 calendar days after receipt, or seven for a disputed-result retest or a sample from another lab",
+        "Final report contents, amended reports marked as amended, and no results known to be inaccurate"
+      ],
+      "source_ids": [
+        "az-lab-405",
+        "az-lab-409",
+        "az-lab-410",
+        "az-lab-407"
       ]
     },
     {
@@ -797,37 +1533,34 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "9 A.A.C. 18, R9-18-308(A)(2)(f), R9-18-314(C) and R9-18-315(A)(3)",
+      "citation": "Ariz. Admin. Code R9-18-308(B)(2)(f), R9-18-314(C)(6), (E), R9-18-315(A)(3)",
       "must_include": [
-        "Destroy batches that fail testing and document it",
-        "Give unusable marijuana to local law enforcement, or make it unrecognizable or unusable",
-        "Record each disposal: reason, date, method, and the responsible agent's name and license number",
-        "Daily inventory records of disposed items; records kept at least five years",
-        "Remove waste from buildings at least once every 24 hours"
-      ],
-      "source_ids": [
-        "az-aac-9-18"
-      ]
-    },
-    {
-      "policy": "advertising",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "9 A.A.C. 18, R9-18-308(A)(2)(h); A.R.S. § 36-2859",
-      "must_include": [
-        "No content aimed at under-21s: toys, cartoons, Santa, kid brand look-alikes, consumption scenes, THC potency",
-        "Online, social media and sports sponsorship only if at least 73.6% of the audience is 21+",
-        "Warning on every ad (no use under 21 or pregnant; keep from children), at least 10% of print ad area, black on white",
-        "No billboards within 1,000 feet of child care, churches, recovery facilities, parks, playgrounds or schools",
-        "Ads are not allowed at airports, transit shelters, buses, trains or trams",
-        "Ads name the licensee and license number; one-on-one messages need age verification",
-        "No known-false health claims; fix violations within 14 days of notice"
+        "Destroy batches that do not meet Table 3.1 and are not remediated, and record it",
+        "Turn over marijuana that is not usable to local law enforcement and record it, or make it unrecognizable or unusable and record how",
+        "For each disposal: what it was and why, failed plant counts and lab results if they apply, date, method, and the agent's name and license number",
+        "Keep disposal records at least five years",
+        "Remove waste from every site at least once every 24 hours"
       ],
       "source_ids": [
         "az-aac-9-18",
-        "az-ars-36-2859"
+        "az-aac-9-18-2024"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-405(5)(c), R9-18-412(C)(5)",
+      "must_include": [
+        "Keep leftover sample at least 14 days after the final report",
+        "For each disposal: sample ID, amount, date, method, and the agent's name and license number",
+        "Check disposals against intake, test use and transfers every day"
+      ],
+      "source_ids": [
+        "az-lab-405",
+        "az-lab-412"
       ]
     },
     {
@@ -838,95 +1571,92 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "9 A.A.C. 18, R9-18-308(A)(13) and R9-18-310; A.R.S. § 36-2854.01",
+      "citation": "Ariz. Admin. Code R9-18-308(B)(2)(i), (B)(14), R9-18-310, R9-18-313; A.R.S. §§ 36-2854.01, 36-2860",
       "must_include": [
-        "Label: license number; amount, strain and batch number; product form; weight if applicable; potency; ingredients in order of amount",
-        "Health warning ending 'KEEP OUT OF REACH OF CHILDREN'",
-        "QR code linking to harvest date, strain, extraction method, impurity lab report, manufacture date, distribution chain and pregnancy warning; kept live 30 days after last sale",
-        "Child-resistant packaging when product leaves the establishment",
-        "Wholesale transfers labeled with license number, amount, strain, batch and harvest or sale date, with test results sent along",
-        "Edibles: multi-serving packages scored into standard servings; at most 10 mg THC per serving and 100 mg per package"
+        "License number, amount, strain, batch number, product form, and weight if it applies",
+        "Amount of marijuana in a product, and ingredients in order of amount",
+        "Potency: total THC, total CBD and any cannabinoid you make a claim about. Revise the label if the claim is more than 20% off the tested value",
+        "The ADHS health warning word for word, ending KEEP OUT OF REACH OF CHILDREN",
+        "The synthesized cannabinoid notice when it applies",
+        "QR code page: strain, pregnancy warning, chain of who grew and made it, final lab report, extraction or synthesis method, batch numbers and harvest dates, and manufacture date. Keep it live at least 30 calendar days after the last sale",
+        "Child-resistant packaging when product leaves the store",
+        "Edibles: at most 10 mg THC per serving and 100 mg per package, scored or marked servings, evenly mixed",
+        "No product that looks like a human, animal, insect, fruit, toy or cartoon, no names that imitate children's food or drink brands, and nothing false or misleading",
+        "Wholesale: license number, amount, strain, batch number, manufacture date and sale date, with the batch and harvest list, and test results if you had it tested"
       ],
       "source_ids": [
         "az-aac-9-18",
-        "az-ars-36-2854-01"
+        "az-ars-36-2854-01",
+        "az-ars-36-2860"
       ]
     },
     {
-      "policy": "delivery",
-      "required": "required",
-      "applies_to": [
-        "retail",
-        "delivery"
-      ],
-      "citation": "9 A.A.C. 18, R9-18-308(A)(2) and R9-18-312.01",
-      "must_include": [
-        "How orders are taken",
-        "Only facility agents transport",
-        "What to do after a breakdown or accident",
-        "Updating the trip plan",
-        "Returning unsold product to the retail site",
-        "$10,000 vehicle value limit, ID check and signature"
-      ],
-      "source_ids": [
-        "az-aac-9-18"
-      ]
-    },
-    {
-      "policy": "sanitation",
+      "policy": "advertising",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail"
       ],
-      "citation": "9 A.A.C. 18, R9-18-315",
+      "citation": "Ariz. Admin. Code R9-18-308(B)(2)(h); A.R.S. § 36-2859",
       "must_include": [
-        "Daily cleaning of tools and equipment",
-        "Handwashing and protective clothing",
-        "How staff report health conditions and are kept off product",
-        "Trash removed at least every 24 hours"
+        "Nothing aimed at people under 21: no toys, cartoons, Santa Claus, children's food or drink look-alikes, scenes of consumption, or potency or THC levels",
+        "Online ads and sports sponsorship only where at least 73.6% of the audience is expected to be 21 or older",
+        "The warning on every ad: Do not use marijuana if you are under twenty-one years of age or pregnant. Keep marijuana out of reach of children. In print, at least 10% of the ad, black on white",
+        "No billboards within 1,000 feet of child care centers, churches, substance abuse recovery facilities, public parks, public playgrounds or schools",
+        "No ads at public airports or on transit shelters, buses, trains, shuttles or trams",
+        "Ad platforms show your name and license number",
+        "Age check before any one-to-one ad",
+        "No health claims you know to be untrue",
+        "Fix a violation within 14 days after notice, or 30 days for a billboard in a banned spot"
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-ars-36-2859"
       ]
     },
     {
-      "policy": "security",
+      "policy": "employee-training",
       "required": "required",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail"
       ],
-      "citation": "9 A.A.C. 18, R9-18-312",
+      "citation": "Ariz. Admin. Code R9-18-308(B)(2)(a)-(b), (B)(5)-(11), R9-18-315(B); A.R.S. § 36-2854(A)(8)",
       "must_include": [
-        "Written policies to deter unauthorized removal of marijuana, control who may enter, prevent loitering, and use electronic monitoring and panic buttons",
-        "Who may enter limited access areas and how visitors are escorted",
-        "Intrusion detection devices and panic buttons inside each building",
-        "Cameras 704 x 480 minimum with failure alerts and battery backup; keep recordings at least 30 days",
-        "Indoor cultivation in a closed, locked room; solid 10-foot walls for outdoor grows",
-        "Exterior lighting"
+        "Job descriptions and contracts: duties, authority, responsibilities, qualifications and supervision",
+        "Training for agents, including A.R.S. Title 36, Chapter 28.2 and 9 A.A.C. 18",
+        "Every worker is 21 or older, holds a valid agent license linked to the business, and carries it at work and in transport",
+        "Agents tell ADHS within 48 hours after starting or ending work. The business gives notice within 10 working days after an agent leaves",
+        "Agent renewals filed at least 30 calendar days before expiration",
+        "Handwashing, clean clothing, nail and glove rules, and reporting health conditions",
+        "Review all written policies at least every 12 months from the license issue date"
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-aac-9-18-2024",
+        "az-ars-36-2854"
       ]
     },
     {
-      "policy": "record-retention",
-      "required": "expected",
+      "policy": "employee-training",
+      "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "9 A.A.C. 18, R9-18-308, R9-18-312 and R9-18-314",
+      "citation": "Ariz. Admin. Code R9-18-405(3)-(10)",
       "must_include": [
-        "General records at least 12 months",
-        "Inventory records at least 5 years",
-        "Delivery trip plans at least 2 years",
-        "Video at least 30 days; vehicle GPS at least 90 days"
+        "Job descriptions, supervision, training, confidentiality and discipline",
+        "Periodic evaluations that include proficiency testing",
+        "A technical laboratory director named in writing who has the required degree and experience",
+        "Agents review each standard operating procedure, with a record that they did",
+        "Every agent carries a valid agent license",
+        "Notice to ADHS within 10 working days after an agent leaves, and within 20 working days after the director changes",
+        "Policies reviewed at least every 12 months, with the review documented"
       ],
       "source_ids": [
-        "az-aac-9-18"
+        "az-lab-405"
       ]
     },
     {
@@ -938,15 +1668,59 @@
         "retail",
         "delivery"
       ],
-      "citation": "9 A.A.C. 18, R9-18-308(A)(2)(j) and R9-18-312(D)-(G)",
+      "citation": "Ariz. Admin. Code R9-18-312(C)-(G); medical: R9-17-318",
       "must_include": [
-        "Only facility agents of the establishment transport, carrying their agent license",
-        "Trip plan before leaving: agent in charge, plate number, date and start time, product description, planned stops with times, planned route; copy left at the establishment",
-        "Vehicle: current Arizona registration, no marijuana markings, GPS with at least 90 days of location history, video of interior and driver's seat kept at least 30 days",
-        "Product kept in a locked compartment, out of sight; means of communication with the establishment; stop times logged",
-        "After the trip: record end time and changes and return the updated plan",
-        "Policies for vehicle breakdowns and traffic accidents; loss or theft reported to law enforcement",
+        "Only facility agents transport marijuana, carrying their agent license",
+        "Trip plan before leaving: agent in charge, plate number, date and start time, products, planned stops with times, and route. Leave a copy at the business and carry one",
+        "Vehicle: current Arizona registration, no marijuana markings, GPS with at least 90 days of history, and video of the inside and driver's seat that runs the whole trip and is kept at least 30 calendar days",
+        "Product in a locked compartment attached to the vehicle, out of sight",
+        "A way to reach the business, and arrival and departure times logged at each stop",
+        "Add the end time and any changes, then turn in the updated plan",
+        "Give the lab a copy of the trip plan when you bring samples",
         "Keep trip records at least two years and give them to ADHS on request"
+      ],
+      "source_ids": [
+        "az-aac-9-18",
+        "az-mmj-318"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-413(B)-(G)",
+      "must_include": [
+        "Trip plan before leaving: agent in charge, date and start time, products, planned stops with times, and route",
+        "Unmarked vehicle with GPS, a locked compartment, and video of the cab and product kept at least 30 calendar days",
+        "Take product only to a licensed testing facility",
+        "Get a copy of the trip plan before you accept samples from an establishment",
+        "Keep the trip records and give them to ADHS on request"
+      ],
+      "source_ids": [
+        "az-lab-413"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-308(B)(2)(j), R9-18-312.01",
+      "must_include": [
+        "How orders are taken: during posted hours, with the customer's name, date of birth, ID number and address, the products and prices, the total, and the agent who took the order",
+        "Only facility agents deliver, starting from the retail site, with the order attached to the trip plan",
+        "At the door: confirm the person who ordered, check ID and age, and get a handwritten signature",
+        "No more than $10,000 of product at retail price, and only product already ordered",
+        "No delivery to government or Board of Regents property, or where the owner has said no",
+        "What to do after a breakdown or accident",
+        "How the trip plan is updated",
+        "Undelivered product goes back to the retail site. No pickups from customers",
+        "Vehicle list, daily vehicle log, and the vehicle ready for ADHS within two hours of a request",
+        "On-site delivery: within 200 feet of the entrance, no more than ten spots, one order at a time, with cameras and lighting"
       ],
       "source_ids": [
         "az-aac-9-18"
@@ -959,16 +1733,183 @@
         "retail",
         "delivery"
       ],
-      "citation": "9 A.A.C. 18, R9-18-309(A); R9-18-312.01(B)(6)(b); A.R.S. § 36-2854(A)(6)",
+      "citation": "Ariz. Admin. Code R9-18-309, R9-18-312.01(B)(6)(b)",
       "must_include": [
-        "Verify each consumer's age with a document listed in A.R.S. § 4-241(K) before a sale",
-        "No more than one ounce per sale, of which no more than five grams may be concentrate",
-        "Make test results available to the consumer on request",
-        "Delivery agents verify age the same way at hand-off"
+        "Check each customer's age with a document listed in A.R.S. § 4-241(K) before the sale",
+        "No more than one ounce per sale, with no more than five grams as concentrate",
+        "Make test results available when a customer asks",
+        "Use containers that will not react with or leach into the product",
+        "Delivery agents check ID and age the same way at hand-off",
+        "Dual licensees selling to patients: check the registry card in the state's electronic verification system, stay within 2.5 ounces in 14 calendar days, and enter each sale (R9-17-314)"
       ],
       "source_ids": [
         "az-aac-9-18",
-        "az-ars-36-2854"
+        "az-mmj-314"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "Ariz. Admin. Code R9-17-315, R9-17-310",
+      "must_include": [
+        "For medical dispensaries and dual licensees that serve patients",
+        "Which agents may open a patient record",
+        "Every entry dated and signed, with the agent's registry number. The first entry stays readable",
+        "How records are protected from loss, damage and unauthorized use, with safeguards for electronic records and a time stamp on each entry",
+        "What each record holds: name, date of birth, caregiver, education materials given, and each refused request with the reason",
+        "Confidentiality training for agents",
+        "Records kept five years after the patient's last request, and shown to ADHS on request"
+      ],
+      "source_ids": [
+        "az-mmj-315",
+        "az-mmj-310"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-315, R9-18-316",
+      "must_include": [
+        "Clean tools, work surfaces, containers and machines every day",
+        "Handwashing before and during preparation, after handling soiled equipment, after touching bare skin and after using the toilet",
+        "Protective clothing, trimmed nails, and gloves over nail polish for staff who prepare product",
+        "Staff report health conditions and stay off product while the risk lasts",
+        "Protect product from pests, dust and dirt, and keep stored product covered",
+        "Equipment in good repair and calibrated the way the maker recommends",
+        "Waste out at least once every 24 hours",
+        "Handwashing sink outside the toilet rooms, and a preparation area used only for that work"
+      ],
+      "source_ids": [
+        "az-aac-9-18-2024"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "expected",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-314(C)(3), R9-18-315(A)(2), (6), Table 3.1",
+      "must_include": [
+        "Record every chemical additive for each batch, including nonorganic pesticides, herbicides and fertilizers",
+        "Check each product against the 56 pesticides, fungicides and growth regulators in Table 3.1 before you use it",
+        "Protect plants and product from pests and contamination",
+        "Store chemicals away from marijuana and so they do not create a hazard",
+        "Remediate and retest, or destroy, a batch that is over a limit"
+      ],
+      "source_ids": [
+        "az-aac-9-18",
+        "az-aac-9-18-2024"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-308(B)(14), R9-18-311(D), R9-18-314(C)",
+      "must_include": [
+        "Trace any batch forward to every buyer and back to every harvest batch, using your transfer and batch records",
+        "Pull the batch from sale and hold it apart from other stock",
+        "Update the QR code page and tell the businesses that received it",
+        "Tell ADHS, and your store and distribution partners, right away. In the May 2025 recall the licensee pulled product from shelves and ADHS warned the public",
+        "Steps for when ADHS says a lab report may be inaccurate: a second sample goes to a different approved lab",
+        "Record what came back and how it was destroyed"
+      ],
+      "source_ids": [
+        "az-aac-9-18",
+        "az-aac-9-18-2024",
+        "az-adhs-recall-2025"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "expected",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-308(B)(13), R9-18-309(A), R9-18-311(D)",
+      "must_include": [
+        "Log each complaint with the product, batch number and date",
+        "Give the customer the test results when asked",
+        "Check the batch record and hold the batch if more than one complaint points to it",
+        "Keep the log at least 12 months"
+      ],
+      "source_ids": [
+        "az-aac-9-18"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-308(B)(3), (B)(15), R9-18-312(E), (G), R9-18-314(E)",
+      "must_include": [
+        "Required documents: at least 12 months from the date on the document",
+        "Inventory, transfer, disposal and audit records: at least five years, kept at the establishment",
+        "Trip plans: at least two years",
+        "Video: at least 30 calendar days. Vehicle GPS history: at least 90 days",
+        "QR code page: at least 30 calendar days after the last sale",
+        "Written policies kept at the retail site and given to ADHS on request"
+      ],
+      "source_ids": [
+        "az-aac-9-18",
+        "az-aac-9-18-2024"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-405(5)(b), (e), (g), (11), R9-18-412(E)",
+      "must_include": [
+        "A written process for keeping records",
+        "Required documents at least two years from the date on the document",
+        "Inventory and audit records at least five years, on site",
+        "Business records, equipment maintenance, chain of custody, and result validation records",
+        "Give records to ADHS on request"
+      ],
+      "source_ids": [
+        "az-lab-405",
+        "az-lab-412"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Ariz. Admin. Code R9-18-305, R9-18-306, R9-18-308(B)(10)-(12), R9-18-405(4), (10)",
+      "must_include": [
+        "Adding an officer or board member: ADHS form with their agent license number and signed attestation. Removing one: within 10 working days",
+        "Closing a grow or manufacturing site, or stopping an approved activity: within 10 working days",
+        "Moving, adding or enlarging a site, or adding an activity: approval first, one application for each change",
+        "Officers and board members have no family or financial tie to a testing facility, and no past ownership in a business whose license was revoked",
+        "Dual licensees keep the same officers and board members on both licenses",
+        "Labs: new technical laboratory director within 20 working days, departing agents within 10 working days"
+      ],
+      "source_ids": [
+        "az-aac-9-18",
+        "az-lab-405"
       ]
     }
   ],
@@ -977,7 +1918,7 @@
       "id": "entry-cost-no-small-license",
       "title": "No small-grower path and a $25,000 entry fee",
       "who": "Small growers and first-time operators",
-      "problem": "Arizona has no cultivation-only, craft or microbusiness license. The only way to grow commercially is an establishment license, which costs $25,000 to apply, $2,500 for approval to operate and $5,000 to renew, and the number of licenses is capped at one per ten pharmacies plus a few county and social equity licenses.",
+      "problem": "Arizona has no cultivation-only, craft or microbusiness license. The only way to grow for adult-use sale is an establishment license. It costs $25,000 to apply, $2,500 for approval to operate and $5,000 every two years to renew. The number of licenses is capped at one per ten pharmacies plus a few county and social equity licenses.",
       "elsewhere": "New Mexico has no license cap and charges $1,000 a year for a producer microbusiness license and $2,500 for an integrated microbusiness license.",
       "reform_ideas": [
         {
@@ -985,6 +1926,13 @@
           "example": "New Mexico producer microbusiness license, $1,000 a year (16.8.11.9 NMAC)",
           "source_ids": [
             "nm-nmac-16-8-11"
+          ]
+        },
+        {
+          "idea": "Create a producer license for growers and makers who do not run a store",
+          "example": "Arizona SB 1641 (2026), Senate version: a two-year producer license for one site that could not sell to customers. At first it would go only to companies that already had a contract to grow or make product under someone else's license. It passed the Senate and the House Commerce Committee, then died when the session ended",
+          "source_ids": [
+            "az-sb1641-2026"
           ]
         }
       ],
@@ -1009,23 +1957,25 @@
     },
     {
       "id": "testing-trust",
-      "title": "Failed batches can be sent to two more labs",
-      "who": "Consumers, labs and growers who test honestly",
-      "problem": "When a batch fails, the rules let the establishment ask, within seven days, for the remaining sample to be retested at up to two other approved labs. If both pass, the batch can be sold.",
+      "title": "A failed batch can get two more tests",
+      "who": "Growers, labs and customers",
+      "problem": "When a batch fails, the establishment may ask within seven days to have the rest of the sample tested by up to two other approved labs. If both pass, the batch can be sold. If either finds a failure, the batch is remediated or destroyed.",
       "elsewhere": null,
       "reform_ideas": [
         {
           "idea": "Have a state contractor pull random samples from store shelves and compare them to the certificate of analysis",
-          "example": "Arizona SB 1640 (2026), new A.R.S. § 36-2866, starting January 1, 2028",
+          "example": "Arizona SB 1640 (2026), as introduced: new A.R.S. § 36-2866, starting January 1, 2028. The bill died in committee",
           "source_ids": [
-            "az-sb1640-2026"
+            "az-sb1640-2026",
+            "az-sb1640-status"
           ]
         },
         {
-          "idea": "Cap batch size at 50 pounds and require labs to upload certificates to a state portal within five days",
-          "example": "Arizona SB 1640 (2026), amending A.R.S. § 36-2803",
+          "idea": "Cap a batch of flower at 50 pounds and have labs upload each certificate to the state within five calendar days after testing",
+          "example": "Arizona SB 1640 (2026), as introduced: amended A.R.S. § 36-2803. The bill died in committee",
           "source_ids": [
-            "az-sb1640-2026"
+            "az-sb1640-2026",
+            "az-sb1640-status"
           ]
         }
       ],
@@ -1048,7 +1998,7 @@
       "id": "outdoor-wall-cost",
       "title": "Outdoor grows need solid 10-foot walls",
       "who": "Establishments that want to grow outdoors",
-      "problem": "Outdoor cultivation must be surrounded by solid metal, concrete or stone walls 10 feet high that block the view, with a one-inch-thick metal gate. The rule text reviewed gives no smaller-site option.",
+      "problem": "Outdoor grows must sit behind solid 10-foot walls of metal, concrete or stone that block the view, with a metal gate one inch thick. The rule has no lighter option for a small site.",
       "elsewhere": null,
       "reform_ideas": [],
       "source_ids": [
@@ -1058,15 +2008,16 @@
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "No separate grow license; the establishment license renewal fee is $5,000",
-      "usd": 5000,
+      "display": "No separate grow license. The establishment renewal is $5,000 every two years, or $2,500 a year",
+      "usd": 2500,
       "source_ids": [
         "az-aac-9-18",
-        "az-ars-36-2850"
+        "az-ars-36-2850",
+        "az-ars-36-2854"
       ]
     },
     "application_fee": {
-      "display": "$25,000 establishment application, plus $2,500 approval to operate",
+      "display": "$25,000 establishment application, plus $2,500 for approval to operate",
       "usd": 25000,
       "source_ids": [
         "az-aac-9-18"
@@ -1088,7 +2039,7 @@
       ]
     },
     "track_trace_system": {
-      "display": "No single state vendor named in the rules reviewed; each establishment runs its own inventory control system with daily records",
+      "display": "No state vendor named. Each establishment runs its own inventory control system with daily records",
       "source_ids": [
         "az-aac-9-18"
       ]
@@ -1108,7 +2059,7 @@
       ]
     },
     "license_cap": {
-      "display": "Yes: one establishment license per 10 pharmacies, plus county licenses and 26 social equity licenses",
+      "display": "Yes: one establishment license per 10 registered pharmacies, plus county licenses and 26 social equity licenses",
       "yes": true,
       "source_ids": [
         "az-ars-36-2854"
@@ -1148,9 +2099,15 @@
   "legislature": {
     "find_legislator_url": "https://www.azleg.gov/findmylegislator/",
     "legislature_url": "https://www.azleg.gov/",
-    "committees": [],
+    "committees": [
+      {
+        "name": "House Commerce (heard SB 1641 on March 24, 2026)",
+        "url": "https://www.azleg.gov/"
+      }
+    ],
     "source_ids": [
-      "az-leg-find"
+      "az-leg-find",
+      "az-sb1641-2026"
     ]
   },
   "sources": [
@@ -1166,9 +2123,9 @@
       "id": "az-aac-9-18",
       "kind": "statute",
       "publisher": "Arizona Department of Health Services",
-      "title": "9 A.A.C. 18, Articles 1-4, Adult Use of Marijuana (unofficial version, effective November 1, 2024)",
-      "url": "https://www.azdhs.gov/documents/licensing/adult-use-marijuana/9AAC18-Art1-4.pdf",
-      "retrieved_on": "2026-12-21"
+      "title": "9 A.A.C. 18, Adult-Use Marijuana Program (unofficial version, effective July 1, 2026), read through R9-18-314(C)(4)",
+      "url": "https://www.azdhs.gov/documents/licensing/adult-use-marijuana/rules/9aac18-effective-7-1-26.pdf",
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "az-adhs-social-equity",
@@ -1176,7 +2133,7 @@
       "publisher": "Arizona Department of Health Services",
       "title": "Social Equity Ownership Program",
       "url": "https://www.azdhs.gov/licensing/marijuana/social-equity/index.php",
-      "retrieved_on": "2026-12-04"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "az-ars-36-2850",
@@ -1192,7 +2149,7 @@
       "publisher": "Arizona State Legislature",
       "title": "A.R.S. § 36-2854, Department; duties; rules; licenses",
       "url": "https://www.azleg.gov/ars/36/02854.htm",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-18"
     },
     {
       "id": "az-ars-36-2857",
@@ -1200,7 +2157,7 @@
       "publisher": "Arizona State Legislature",
       "title": "A.R.S. § 36-2857, Local regulation",
       "url": "https://www.azleg.gov/ars/36/02857.htm",
-      "retrieved_on": "2026-12-02"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "az-ars-36-2859",
@@ -1208,7 +2165,7 @@
       "publisher": "Arizona State Legislature",
       "title": "A.R.S. § 36-2859, Advertising",
       "url": "https://www.azleg.gov/ars/36/02859.htm",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-22"
     },
     {
       "id": "az-ars-42-5452",
@@ -1216,7 +2173,7 @@
       "publisher": "Arizona State Legislature",
       "title": "A.R.S. § 42-5452, Levy and rate of tax",
       "url": "https://www.azleg.gov/ars/42/05452.htm",
-      "retrieved_on": "2026-11-28"
+      "retrieved_on": "2026-12-21"
     },
     {
       "id": "az-dor-adult-use",
@@ -1224,7 +2181,7 @@
       "publisher": "Arizona Department of Revenue",
       "title": "Adult Use Marijuana (transaction privilege tax and marijuana excise tax)",
       "url": "https://azdor.gov/business/transaction-privilege-tax/adult-use-marijuana",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "az-sb1640-2026",
@@ -1240,7 +2197,7 @@
       "publisher": "Arizona Center for Investigative Reporting",
       "title": "Corporate dispensaries overtake marijuana social equity program (July 27, 2023)",
       "url": "https://azcir.org/news/2023/07/27/corporate-dispensaries-overtake-marijuana-social-equity-program/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "az-leg-find",
@@ -1265,52 +2222,213 @@
       "title": "A.R.S. § 36-2854.01, Marijuana product packaging; QR code",
       "url": "https://www.azleg.gov/ars/36/02854-01.htm",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "az-aac-9-18-2024",
+      "kind": "statute",
+      "publisher": "Arizona Department of Health Services",
+      "title": "9 A.A.C. 18, Articles 1-4 (unofficial version, effective November 1, 2024), used for R9-18-314(C)(4) through R9-18-317",
+      "url": "https://www.azdhs.gov/documents/licensing/adult-use-marijuana/9AAC18-Art1-4.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "az-aac-9-17",
+      "kind": "statute",
+      "publisher": "Arizona Department of Health Services",
+      "title": "9 A.A.C. 17, Medical Marijuana Program (unofficial version, effective November 1, 2024), fees and terms",
+      "url": "https://www.azdhs.gov/documents/licensing/medical-marijuana/az-medical-marijuana-rules.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "az-sb1641-2026",
+      "kind": "government",
+      "publisher": "LegiScan (copy of the Arizona Legislature's bill text)",
+      "title": "SB 1641 (57th Legislature, 2nd Regular Session), marijuana producers; licensure (Senate engrossed version and status)",
+      "url": "https://legiscan.com/AZ/text/SB1641/id/3394165",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "az-adhs-recall-2025",
+      "kind": "regulator",
+      "publisher": "Arizona Department of Health Services",
+      "title": "Recall Notice (May 9, 2025), voluntary recall for possible Aspergillus",
+      "url": "https://directorsblog.health.azdhs.gov/recall-notice/",
+      "retrieved_on": "2026-11-16"
+    },
+    {
+      "id": "az-sb1640-status",
+      "kind": "compilation",
+      "publisher": "Legilist",
+      "title": "SB 1640 (2026) status: died in committee, last action February 10, 2026",
+      "url": "https://legilist.com/states/arizona/bill/2026/sb-1640",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "az-ars-36-2860",
+      "kind": "statute",
+      "publisher": "Arizona State Legislature",
+      "title": "A.R.S. § 36-2860, Packaging; restrictions on particular marijuana products",
+      "url": "https://www.azleg.gov/ars/36/02860.htm",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "az-lab-404",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-18-404, Renewing a Marijuana Testing Facility License",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-18-404",
+      "retrieved_on": "2026-10-31"
+    },
+    {
+      "id": "az-lab-405",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-18-405, Administration (testing facilities)",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-18-405",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "id": "az-lab-406",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-18-406, Compliance Monitoring",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-18-406",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "az-lab-407",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-18-407, Proficiency Testing",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-18-407",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "az-lab-409",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-18-409, Quality Assurance",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-18-409",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "az-lab-410",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-18-410, Operations",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-18-410",
+      "retrieved_on": "2026-10-30"
+    },
+    {
+      "id": "az-lab-412",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-18-412, Inventory Control System (testing facilities)",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-18-412",
+      "retrieved_on": "2026-11-08"
+    },
+    {
+      "id": "az-lab-413",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-18-413, Security (testing facilities)",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-18-413",
+      "retrieved_on": "2026-09-28"
+    },
+    {
+      "id": "az-mmj-310",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-17-310, Administration (medical dispensaries)",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-17-310",
+      "retrieved_on": "2026-11-03"
+    },
+    {
+      "id": "az-mmj-314",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-17-314, Dispensing Medical Marijuana",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-17-314",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "az-mmj-315",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-17-315, Qualifying Patient Records",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-17-315",
+      "retrieved_on": "2026-11-03"
+    },
+    {
+      "id": "az-mmj-324",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-17-324, Dual Licensees",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-17-324",
+      "retrieved_on": "2026-11-11"
+    },
+    {
+      "id": "az-mmj-318",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-17-318, Security (medical dispensaries)",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-17-318",
+      "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "az-mmj-316",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "Ariz. Admin. Code R9-17-316, Inventory Control System (medical dispensaries)",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-17-316",
+      "retrieved_on": "2026-12-17"
     }
   ],
   "attempts": [
     {
-      "url": "https://apps.azsos.gov/public_services/Title_09/9-18.pdf",
-      "on": "2026-12-18",
-      "result": "Host not reachable from this research environment (proxy refused); used the ADHS copy instead"
+      "url": "https://apps.azsos.gov/public_services/title_09/9-18.pdf",
+      "on": "2026-12-25",
+      "result": "Opens through WebFetch but holds Supp. 24-4 (December 31, 2024), before the July 1, 2026 rules, and stops inside R9-18-311"
     },
     {
-      "url": "https://www.azdhs.gov/documents/licensing/adult-use-marijuana/9AAC18-Art1-4.pdf",
-      "on": "2026-12-21",
-      "result": "Read R9-18-101 through R9-18-312.01 and part of R9-18-313; the rest (R9-18-313 to -317, Article 4) was past the cut. This is ADHS's unofficial version."
+      "url": "https://apps.azsos.gov/public_services/register/2025/51/contents.pdf",
+      "on": "2026-12-25",
+      "result": "Contents page lists a Notice of Exempt Rulemaking for the Adult-Use Marijuana Program at 31 A.A.R. page 4620 (December 19, 2025). The readable part of the file stops before that page"
     }
   ],
   "gaps": [
-    "License term for an establishment license (renewal interval) not stated in the rule sections reviewed; renewal fee is $5,000.",
-    "The rules reviewed do not name a statewide seed-to-sale vendor; whether ADHS requires a specific electronic system was not established.",
-    "Required testing analytes (R9-18-408, Table 3.1) and packaging rules for edibles (R9-18-313, R9-17-317.01) not summarized.",
-    "Legislative committees that hear cannabis bills not confirmed from a bill status page.",
-    "Number of social equity licensees currently operating not established from an ADHS source.",
-    "Medical program (9 A.A.C. 17) dispensary rules not summarized here.",
-    "No statewide seed-to-sale system is required in 9 A.A.C. 18 as read; R9-18-314 requires each establishment's own inventory control system (daily records, 30-day audits, 5-year retention), which the existing inventory entry already covers. No track-trace policy added.",
-    "No anything-of-value or inducement rule found in Arizona's adult-use rules (9 A.A.C. 18, Articles 1-4) or A.R.S. § 36-2859 as read; neither addresses free samples, giveaways, coupons or discounts.",
-    "Medical program rules (9 A.A.C. 17) not read for giveaway or tracking provisions.",
-    "Recall: 9 A.A.C. 18 Articles 1-4 contain no recall procedure; only retest, remediation and destroy-per-policy rules (R9-18-308(A)(2)(d)-(e), R9-18-311). No recall entry added.",
-    "Age 21 for consumer purchases is not stated in the rule text read; the rules point to A.R.S. § 4-241(K) for ID documents.",
-    "No training hours or curriculum in rule; no rule on who may ride in a transport vehicle.",
-    "Universal symbol requirement, if any, not found in R9-18-310 or A.R.S. § 36-2854.01 as read.",
-    "Exact subsection number of the edible serving cap is R9-18-313(A)(4)(b) per the PDF; not cross-checked against the statute's current text.",
-    "No Department deadline found for theft or loss (law enforcement report only), diversion, security breach, recall or adverse events in the sections read.",
-    "Training hours or frequency are not set in the sections read.",
-    "Medical marijuana rules (9 A.A.C. 17) were not read; points are from the adult-use chapter."
+    "The July 1, 2026 rules opened only through R9-18-314(C)(4). The rest of R9-18-314, and R9-18-315 to R9-18-317, come from the department's November 1, 2024 version. Whether the 2026 rulemaking changed them was not confirmed.",
+    "Testing facility rules (R9-18-404 to R9-18-413) and medical dispensary rules (R9-17-310 to R9-17-324) come from Cornell copies, because the department's PDFs are cut off before those sections. The testing copies show amendments through October 1, 2023, or 2021 for R9-18-404 and R9-18-406.",
+    "Not read: R9-18-402, R9-18-403, R9-18-408 (lab method criteria), R9-18-411, R9-18-414, R9-18-415, and the medical rules on labels, testing, edibles and sanitation (R9-17-317, R9-17-317.01, R9-17-319 to R9-17-323).",
+    "R9-18-306(C)(8) refers to a fee for making a site bigger, but R9-18-102 lists no amount for it.",
+    "No deadline to tell ADHS itself about a theft, security failure, recall or adverse event was found. The theft report goes to law enforcement.",
+    "No recall procedure, emergency plan, odor plan, water plan or complaint log rule was found in the adult-use rules read, so recall and complaints are marked expected.",
+    "No rule on vendor gifts, free samples, giveaways, coupons or discounts was found in 9 A.A.C. 18 as read or in A.R.S. § 36-2859.",
+    "The rules set no training hours and do not say who may ride in a transport vehicle. No universal symbol rule was found.",
+    "Excise tax due dates and return forms were not read. The Department of Revenue page read covers registration only.",
+    "Number of social equity licensees now operating not established from an ADHS source.",
+    "Only one committee that hears cannabis bills was confirmed."
   ],
   "operating_rules": {
     "retention": {
-      "value": "12 months for documentation the chapter requires (transport trip plans 2 years)",
-      "citation": "Ariz. Admin. Code R9-18-308(A)(14); R9-18-312(G)(1)",
+      "value": "12 months for required documents in general, 2 years for trip plans, and 5 years for inventory, transfer, disposal and audit records. Testing facilities keep required documents 2 years and inventory records 5 years",
+      "short": "5 years for inventory records",
+      "citation": "Ariz. Admin. Code R9-18-308(B)(15), R9-18-312(G)(1), R9-18-314(E), R9-18-405(11), R9-18-412(E)",
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-aac-9-18-2024",
+        "az-lab-405",
+        "az-lab-412"
       ]
     },
     "camera_days": {
-      "value": "30 calendar days",
-      "citation": "Ariz. Admin. Code R9-18-312(I)(1)(c)(vi)",
+      "value": "30 calendar days, at every site and in transport vehicles",
+      "short": "30 days",
+      "citation": "Ariz. Admin. Code R9-18-312(E)(2)(d)(iii), (I)(1)(c)(iv), R9-18-413(H)(1)(c)(v); R9-17-318(G)(1)(c)(vi)",
       "source_ids": [
-        "az-aac-9-18"
+        "az-aac-9-18",
+        "az-lab-413",
+        "az-mmj-318"
       ]
     },
     "points": [
@@ -1318,18 +2436,173 @@
         "policies": [
           "all"
         ],
-        "text": "Develop, document and implement written policies and procedures (job duties, training, inventory, testing, remediation, disposal, delivery and the other listed areas), keep copies at the retail site, give them to the Department for review on request, and review them at least once every 12 months from the license issue date.",
-        "citation": "Ariz. Admin. Code R9-18-308(A)(2), (3), (5)",
+        "text": "Establishments write, document and follow policies on job duties, training, inventory, testing, remediation, disposal, advertising, labeling and delivery. Keep copies at the retail site, give them to ADHS on request, and review them at least once every 12 months from the license issue date.",
+        "citation": "Ariz. Admin. Code R9-18-308(B)(2), (3), (5)",
         "source_ids": [
           "az-aac-9-18"
         ]
       },
       {
         "policies": [
+          "inventory",
+          "security",
+          "diversion-prevention"
+        ],
+        "text": "Establishments document any loss or theft and report it to law enforcement within 10 working days after they discover it.",
+        "citation": "Ariz. Admin. Code R9-18-308(B)(13)",
+        "source_ids": [
+          "az-aac-9-18"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace"
+        ],
+        "text": "Record inventory every day. Audit it at least once every 30 calendar days. Labs follow the same schedule.",
+        "citation": "Ariz. Admin. Code R9-18-314(C)-(D), R9-18-412(C)-(D)",
+        "source_ids": [
+          "az-aac-9-18",
+          "az-aac-9-18-2024",
+          "az-lab-412"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "diversion-prevention"
+        ],
+        "text": "When an audit shows a loss you can't explain, document where it happened and the fix. Report an agent suspected of a crime to ADHS and local law enforcement.",
+        "citation": "Ariz. Admin. Code R9-18-314(D)",
+        "source_ids": [
+          "az-aac-9-18-2024"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "inventory",
+          "waste"
+        ],
+        "text": "Keep inventory, transfer, disposal and audit records at the site at least five years.",
+        "citation": "Ariz. Admin. Code R9-18-314(E), R9-18-412(E)",
+        "source_ids": [
+          "az-aac-9-18-2024",
+          "az-lab-412"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Keep other required documents at least 12 months from their date. Labs keep them at least two years.",
+        "citation": "Ariz. Admin. Code R9-18-308(B)(15), R9-18-405(11)",
+        "source_ids": [
+          "az-aac-9-18",
+          "az-lab-405"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "delivery",
+          "record-retention"
+        ],
+        "text": "Keep trip plans at least two years. Keep vehicle video at least 30 calendar days and at least the last 90 days of GPS history.",
+        "citation": "Ariz. Admin. Code R9-18-312(E)(2)(c)-(d), (G)(1)",
+        "source_ids": [
+          "az-aac-9-18"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Store camera video at least 30 calendar days. Battery backup runs at least 5 minutes, and a failure sets off an alert you can see and hear.",
+        "citation": "Ariz. Admin. Code R9-18-312(I)(1)(c)(iv)-(vi), R9-18-413(H)(1)(c)",
+        "source_ids": [
+          "az-aac-9-18",
+          "az-lab-413"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Keep the QR code page live at least 30 calendar days after the last sale of the product.",
+        "citation": "Ariz. Admin. Code R9-18-308(B)(14)",
+        "source_ids": [
+          "az-aac-9-18"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Ask for a retest within seven days after the final report. Up to two other approved labs test what is left of the sample, and both must pass before you sell.",
+        "citation": "Ariz. Admin. Code R9-18-311(C)",
+        "source_ids": [
+          "az-aac-9-18"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Test every batch for heavy metals until you have at least six months in a row of passing results. Then test for them at least once every three months.",
+        "citation": "Ariz. Admin. Code R9-18-311(A)(3)",
+        "source_ids": [
+          "az-aac-9-18"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs test a sample and send the final report within 10 calendar days after they receive it. For samples from another lab and disputed-result retests, the limit is seven.",
+        "citation": "Ariz. Admin. Code R9-18-410(A)(1)(c), (E)",
+        "source_ids": [
+          "az-lab-410"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "Labs keep leftover sample at least 14 days after the final report.",
+        "citation": "Ariz. Admin. Code R9-18-405(5)(c)",
+        "source_ids": [
+          "az-lab-405"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs update in-house control limits at least every 12 months.",
+        "citation": "Ariz. Admin. Code R9-18-409(B)(10)",
+        "source_ids": [
+          "az-lab-409"
+        ]
+      },
+      {
+        "policies": [
           "employee-training"
         ],
-        "text": "Notify the Department within 48 hours when a marijuana facility agent starts or stops working for the establishment; within 10 working days when a principal officer, board member or other agent stops serving.",
-        "citation": "Ariz. Admin. Code R9-18-203(B); R9-18-308(A)(10)",
+        "text": "Agents tell ADHS within 48 hours after starting or ending work with a business. The business gives written notice within 10 working days after an agent leaves.",
+        "citation": "Ariz. Admin. Code R9-18-203(B), R9-18-308(B)(11), R9-18-405(10)",
+        "source_ids": [
+          "az-aac-9-18",
+          "az-lab-405"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Agents file renewals at least 30 calendar days before the license expires, report a new name, address or email within 10 working days, and ask for a lost card within 10 working days.",
+        "citation": "Ariz. Admin. Code R9-18-202, R9-18-203(A), R9-18-204",
         "source_ids": [
           "az-aac-9-18"
         ]
@@ -1339,72 +2612,155 @@
           "employee-training",
           "security"
         ],
-        "text": "Make sure every principal officer, board member, employee and volunteer holds a valid agent license linked to the establishment and carries it while working or transporting; do not let an unlicensed person serve in those roles.",
-        "citation": "Ariz. Admin. Code R9-18-308(A)(6), (8), (9)",
+        "text": "Every officer, board member, employee and volunteer holds a valid agent license linked to the business and carries it while working or transporting.",
+        "citation": "Ariz. Admin. Code R9-18-308(B)(6), (8), (9)",
         "source_ids": [
           "az-aac-9-18"
         ]
       },
       {
         "policies": [
-          "employee-training"
+          "ownership-reporting"
         ],
-        "text": "The written policies must cover training of marijuana facility agents, including the requirements of A.R.S. Title 36, Chapter 28.2.",
-        "citation": "Ariz. Admin. Code R9-18-308(A)(2)(b)",
+        "text": "Establishments send the ADHS form when an officer or board member is to be added, and within 10 working days after one is removed.",
+        "citation": "Ariz. Admin. Code R9-18-308(B)(10)",
         "source_ids": [
           "az-aac-9-18"
         ]
       },
       {
         "policies": [
-          "inventory",
-          "security"
+          "ownership-reporting"
         ],
-        "text": "Document any theft or loss of marijuana and report it to a law enforcement agency.",
-        "citation": "Ariz. Admin. Code R9-18-308(A)(12)",
+        "text": "Establishments tell ADHS within 10 working days after they stop using a grow or manufacturing site or stop an approved activity.",
+        "citation": "Ariz. Admin. Code R9-18-308(B)(12)",
         "source_ids": [
           "az-aac-9-18"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "quality-testing"
+        ],
+        "text": "Labs report a new technical laboratory director in writing within 20 working days.",
+        "citation": "Ariz. Admin. Code R9-18-405(4)",
+        "source_ids": [
+          "az-lab-405"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "File an establishment renewal at least 30 calendar days before the license expires. Labs file no more than 90 and at least 30 days before.",
+        "citation": "Ariz. Admin. Code R9-18-307, R9-18-404",
+        "source_ids": [
+          "az-aac-9-18",
+          "az-lab-404"
+        ]
+      },
+      {
+        "policies": [
+          "waste",
+          "sanitation"
+        ],
+        "text": "Remove waste from every site at least once every 24 hours. Clean tools, containers and work surfaces every day.",
+        "citation": "Ariz. Admin. Code R9-18-315(A)(3)-(4)",
+        "source_ids": [
+          "az-aac-9-18-2024"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Have a delivery vehicle at the retail site within two hours after ADHS asks to see it.",
+        "citation": "Ariz. Admin. Code R9-18-312.01(A)(3)",
+        "source_ids": [
+          "az-aac-9-18"
+        ]
+      },
+      {
+        "policies": [
+          "delivery"
+        ],
+        "text": "Carry no more than $10,000 of product at retail price. Take delivery orders only during your posted hours. On-site delivery stays within 200 feet of the entrance and ten spots.",
+        "citation": "Ariz. Admin. Code R9-18-312.01(B)(1), (C)(3), (E)(1)-(2)",
+        "source_ids": [
+          "az-aac-9-18"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Sell no more than one ounce per adult-use sale, with no more than five grams as concentrate.",
+        "citation": "Ariz. Admin. Code R9-18-309(A)",
+        "source_ids": [
+          "az-aac-9-18"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Medical sales: no more than 2.5 ounces to a patient in any 14 calendar days, checked in the state's electronic verification system.",
+        "citation": "Ariz. Admin. Code R9-17-314(A)",
+        "source_ids": [
+          "az-mmj-314"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Fix a bad ad within 14 days after notice. A billboard in a banned spot has 30 days.",
+        "citation": "A.R.S. § 36-2859(E), (I)",
+        "source_ids": [
+          "az-ars-36-2859"
         ]
       },
       {
         "policies": [
           "all"
         ],
-        "text": "Notify the Department within 10 working days when the establishment stops using a cultivation or manufacturing site or stops a listed activity.",
-        "citation": "Ariz. Admin. Code R9-18-308(A)(11)",
+        "text": "If ADHS asks for a corrective action plan, send it within 20 working days after the written notice. Labs have 30 calendar days.",
+        "citation": "Ariz. Admin. Code R9-18-308(E)(3), R9-18-406(F)",
         "source_ids": [
-          "az-aac-9-18"
+          "az-aac-9-18",
+          "az-lab-406"
         ]
       },
       {
         "policies": [
-          "transport",
-          "delivery"
+          "ownership-reporting"
         ],
-        "text": "Keep transport trip plans and related documents for at least 2 years; vehicle video is stored at least 30 calendar days and vehicle location history covers at least the previous 90 days.",
-        "citation": "Ariz. Admin. Code R9-18-312(G)(1), (E)(2)(c), (E)(2)(d)(iii)",
+        "text": "Dual licensees tell ADHS within five calendar days after they start operating for profit.",
+        "citation": "Ariz. Admin. Code R9-17-324(A)(2)",
         "source_ids": [
-          "az-aac-9-18"
-        ]
-      },
-      {
-        "policies": [
-          "packaging-labeling"
-        ],
-        "text": "Keep the QR code link and its webpage available for at least 30 calendar days after the last sale of the related product.",
-        "citation": "Ariz. Admin. Code R9-18-308(A)(13)",
-        "source_ids": [
-          "az-aac-9-18"
+          "az-mmj-324"
         ]
       },
       {
         "policies": [
           "quality-testing"
         ],
-        "text": "After a failed test, a request for retesting must be made within 7 days.",
-        "citation": "Ariz. Admin. Code R9-18-311(C)(1)",
+        "text": "Labs take part in proficiency testing at least once every 12 months. After a failure, send ADHS a corrective action plan within 10 calendar days.",
+        "citation": "Ariz. Admin. Code R9-18-407",
         "source_ids": [
-          "az-aac-9-18"
+          "az-lab-407"
+        ]
+      },
+      {
+        "policies": [
+          "patient-privacy",
+          "record-retention"
+        ],
+        "text": "Medical dispensaries keep each patient record five years after the patient's or caregiver's last request.",
+        "citation": "Ariz. Admin. Code R9-17-315(A)(7)",
+        "source_ids": [
+          "az-mmj-315"
         ]
       }
     ]

@@ -2,8 +2,8 @@
   "state": "AL",
   "name": "Alabama",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "Alabama is a medical-only state run by the Alabama Medical Cannabis Commission (AMCC) under Ala. Admin. Code chapter 538-X. Licenses are capped by law (12 cultivators, 4 processors, 4 dispensaries, 5 integrated facilities) with annual fees of $30,000 to $50,000, and only non-smokable forms such as tablets, tinctures, gel cubes and topicals may be sold. Licensing was slowed by an administrative stay and rule changes after challenges from applicants; the AMCC announced the state's second dispensary opening in Talladega in August 2026.",
+  "as_of": "2026-12-25",
+  "summary": "Alabama is a medical-only state run by the Alabama Medical Cannabis Commission (AMCC) under Ala. Admin. Code chapter 538-X. The law caps licenses at 12 cultivators, 4 processors, 4 dispensaries and 5 integrated facilities, with annual fees of $30,000 to $50,000. Only non-smokable forms such as tablets, tinctures, gel cubes and topicals may be sold. The first dispensary opened in June 2026 and five were open in late November 2026. One dispensary license and all integrated facility licenses are still tied up in hearings and court. Rules on fees, labels, transport, training, ownership and agent registration changed on June 14, 2026.",
   "regulator": {
     "name": "Alabama Medical Cannabis Commission",
     "url": "https://amcc.alabama.gov/",
@@ -19,198 +19,309 @@
       "id": "integrated-facility",
       "name": "Integrated facility",
       "category": "all",
-      "plain": "One license that cultivates, processes, transports and dispenses. No more than 5 are allowed, and at least one-fifth go to businesses that are at least 51% minority-owned and managed.",
+      "plain": "One license to grow, process, move product between its own facilities, and sell to patients at up to five dispensing sites, each in a different county. It may also sell to dispensaries. No more than 5 licenses. Applicants show a $2,000,000 performance bond, $250,000 in liquid assets and two years of operating money. None had been issued as of the November 19, 2026 license list.",
       "annual_fee": "$50,000",
       "application_fee": "$2,500",
       "source_ids": [
+        "al-538-x-9",
+        "al-538-x-1",
         "al-amcc-businesses",
-        "al-amcc-fees",
-        "al-538-x-3"
+        "al-amcc-license-status"
       ]
     },
     {
       "id": "cultivator",
       "name": "Cultivator",
       "category": "cultivation",
-      "plain": "Grows cannabis for sale to processors. No more than 12 licenses. Cannabis leaves only by secure transporter. Employees with a controlled-substance conviction in the past 10 years are barred.",
+      "plain": "Grows cannabis indoors for sale to processors. It may also sell finished medical cannabis to a dispensary when a processor makes it under contract. No more than 12 licenses. Nine were active on November 19, 2026.",
       "annual_fee": "$40,000",
       "application_fee": "$2,500",
       "source_ids": [
+        "al-538-x-5",
+        "al-538-x-1",
         "al-amcc-businesses",
-        "al-amcc-fees",
-        "al-statute"
+        "al-amcc-license-status"
       ]
     },
     {
       "id": "processor",
       "name": "Processor",
       "category": "manufacturing",
-      "plain": "Turns cannabis into the allowed medical forms. No more than 4 licenses.",
+      "plain": "Buys cannabis from cultivators, turns it into the allowed medical forms, packages and labels it, and sells to dispensaries. No more than 4 licenses, and all 4 were active on November 19, 2026.",
       "annual_fee": "$40,000",
       "application_fee": "$2,500",
       "source_ids": [
+        "al-538-x-6",
+        "al-538-x-1",
         "al-amcc-businesses",
-        "al-amcc-fees",
-        "al-statute"
+        "al-amcc-license-status"
       ]
     },
     {
       "id": "dispensary",
       "name": "Dispensary",
       "category": "retail",
-      "plain": "Sells to registered patients and caregivers at dispensing sites. No more than 4 licenses. Sites must be at least 1,000 feet from schools, day cares and child care facilities, and only in places whose city or county has opted in.",
+      "plain": "Sells to registered patients and caregivers at up to three dispensing sites, each in a different county. No more than 4 licenses. Three were active on November 19, 2026. Sites sit at least 1,000 feet from schools, day cares and child care facilities, and only where the city or county has opted in.",
       "annual_fee": "$40,000",
       "application_fee": "$2,500",
       "source_ids": [
+        "al-538-x-8",
+        "al-538-x-1",
         "al-amcc-businesses",
-        "al-amcc-fees",
-        "al-statute"
+        "al-amcc-license-status"
       ]
     },
     {
       "id": "secure-transporter",
       "name": "Secure transporter",
       "category": "distribution",
-      "plain": "Moves cannabis between licensees, including between a dispensary's own sites. No license cap.",
+      "plain": "Stores and moves cannabis between licensees for a fee. It never delivers to patients. No license cap.",
       "annual_fee": "$30,000",
       "application_fee": "$2,500",
       "source_ids": [
-        "al-amcc-businesses",
-        "al-amcc-fees",
-        "al-statute"
+        "al-538-x-7",
+        "al-538-x-1",
+        "al-amcc-businesses"
       ]
     },
     {
       "id": "testing-lab",
       "name": "State testing laboratory",
       "category": "testing",
-      "plain": "Tests cannabis and clears it in writing before any transfer or sale. No license cap. The AMCC opened a licensing round for labs in February 2025.",
+      "plain": "Collects samples, tests them and clears each batch in writing before any transfer or sale. No license cap. AMCC is taking requests for lab applications through December 31, 2026.",
       "annual_fee": "$30,000",
       "application_fee": "$2,500",
       "source_ids": [
+        "al-538-x-10",
+        "al-538-x-1",
         "al-amcc-businesses",
-        "al-amcc-fees",
-        "al-538-x-4",
-        "al-amcc-news"
+        "al-amcc-lab-offering"
       ]
     }
   ],
   "topics": [
     {
       "id": "licensing",
-      "title": "Licenses, caps and the licensing delays",
+      "title": "Licenses, caps and fees",
       "applies_to": [
         "all"
       ],
-      "plain": "The law caps most license types. Applicants may apply in only one category at a time. After license awards in 2023 the AMCC imposed an administrative stay, adopted new procedural rules that it said address concerns raised by litigants, and re-awarded licenses; it awarded more cultivation licenses in August 2024.",
+      "plain": "The law caps most license types. Licenses last one year. Fees now sit in Appendix A of chapter 538-X-1, effective June 14, 2026. The only license type taking new applications is the testing lab.",
       "qa": [
         {
           "q": "Is there a limit on how many licenses Alabama will issue?",
           "a": "yes",
-          "detail": "12 cultivators, 4 processors, 4 dispensaries and 5 integrated facilities. Secure transporters and testing labs have no cap.",
-          "citation": "Code of Ala. §§ 20-2A-62(b), 20-2A-63(b), 20-2A-64(b); AMCC Business Applicants page",
+          "detail": "12 cultivators, 4 processors, 4 dispensaries and 5 integrated facilities. Secure transporters and testing labs have no set number.",
+          "citation": "Ala. Code §§ 20-2A-62(b), 20-2A-63(b), 20-2A-64(b); Ala. Admin. Code r. 538-X-9-.02(2), 538-X-7-.02(2), 538-X-10-.03",
           "source_ids": [
             "al-statute",
-            "al-amcc-businesses"
+            "al-538-x-7",
+            "al-538-x-9",
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "Can I apply for a license right now?",
+          "a": "depends",
+          "detail": "Only for a testing lab. The AMCC opened a lab offering on June 12, 2026 and takes requests for application through December 31, 2026. The Commission may adjust that date. The AMCC says it is not accepting other business applications.",
+          "citation": "AMCC 2026 State Testing Laboratory License Offering; AMCC FAQ",
+          "source_ids": [
+            "al-amcc-lab-offering",
+            "al-amcc-faq"
+          ]
+        },
+        {
+          "q": "Does an owner have to live in Alabama?",
+          "a": "yes",
+          "detail": "People who have lived in Alabama for at least 15 years in a row must hold the majority of the ownership.",
+          "citation": "Ala. Code § 20-2A-55(a)(10); Ala. Admin. Code r. 538-X-3-.05(3)(m), 538-X-4-.07(12)(d)",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-3",
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Do growers need farming experience to get a license?",
+          "a": "yes",
+          "detail": "Cultivator and integrated facility applicants show at least 15 years of commercial horticulture or agronomy experience among the majority owners.",
+          "citation": "Ala. Admin. Code r. 538-X-3-.05(3)(m), 538-X-4-.07(12)(e)",
+          "source_ids": [
+            "al-538-x-3",
+            "al-538-x-4"
           ]
         },
         {
           "q": "Is part of the licenses set aside for minority-owned businesses?",
           "a": "yes",
-          "detail": "At least one-fourth of licenses (one-fifth of integrated facility licenses) go to businesses at least 51% owned by minority group members who also manage daily operations.",
-          "citation": "Code of Ala. § 20-2A-51(b); Ala. Admin. Code 538-X-3-.11(4)",
+          "detail": "At least one-fourth of the licenses in each type, and one-fifth of integrated facility licenses, go to businesses at least 51% owned and managed by minority group members.",
+          "citation": "Ala. Code § 20-2A-51(b); Ala. Admin. Code r. 538-X-3-.11(4)",
           "source_ids": [
             "al-statute",
             "al-538-x-3"
           ]
         },
         {
-          "q": "How long do I have to pay after I win a license?",
+          "q": "How much insurance does the law call for?",
           "a": "yes",
-          "detail": "The annual license fee is paid online within 14 days of the notice of award.",
-          "citation": "Ala. Admin. Code 538-X-3-.16",
+          "detail": "At least $2,000,000 of liability and casualty insurance. The business plan also shows casualty, workers' compensation, liability and any auto or fleet cover from an A-rated insurer.",
+          "citation": "Ala. Code § 20-2A-53(a); Ala. Admin. Code r. 538-X-4-.07(12)(n)9",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Is there a deadline to pay after I win a license?",
+          "a": "yes",
+          "detail": "Pay the annual license fee online within 14 days of the notice of award. The license is issued no later than 14 days after the payment deadline, unless it is stayed.",
+          "citation": "Ala. Admin. Code r. 538-X-3-.16, 538-X-3-.17",
           "source_ids": [
             "al-538-x-3"
           ]
         },
         {
-          "q": "What does a late renewal cost?",
+          "q": "Do licenses renew every year?",
           "a": "yes",
-          "detail": "For a cultivator, $42,500 instead of $40,000, plus a daily penalty equal to 10 times the daily cost of the license fee.",
-          "citation": "AMCC Schedule of Fees (rev. Dec. 12, 2024)",
+          "detail": "File and pay by the expiration date. You can file as early as 60 days before it.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.09, 538-X-4-.10",
           "source_ids": [
-            "al-amcc-fees"
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Can I keep operating if I renew late?",
+          "a": "depends",
+          "detail": "For up to 60 days after expiration, at a price. A cultivator, processor or dispensary pays $42,500 instead of $40,000. A transporter or lab pays $32,500. An integrated facility pays $52,500. Each also pays a daily penalty of 10 times the daily cost of the license fee. After day 60 the license is revoked.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.12(2)-(3), (6); 538-X-1, Appendix A",
+          "source_ids": [
+            "al-538-x-4",
+            "al-538-x-1"
           ]
         }
       ],
       "source_ids": [
         "al-statute",
-        "al-amcc-businesses",
-        "al-amcc-news"
+        "al-538-x-1",
+        "al-538-x-3",
+        "al-538-x-4",
+        "al-amcc-lab-offering"
       ]
     },
     {
       "id": "local-approval",
-      "title": "Local opt-in for dispensaries",
+      "title": "Local opt-in and location rules",
       "applies_to": [
         "retail"
       ],
-      "plain": "A dispensing site can open only where the city (by ordinance) or county (by resolution) has authorized it. Cities can still limit sites through zoning.",
+      "plain": "A dispensing site can open only where the city (by ordinance) or county (by resolution) has allowed it. Sites stay 1,000 feet from schools and child care.",
       "qa": [
         {
           "q": "Can I open a dispensary in any town?",
           "a": "no",
-          "detail": "Only where the local government has authorized dispensing sites; it must notify the AMCC within seven calendar days.",
-          "citation": "Code of Ala. § 20-2A-51(c)",
+          "detail": "Only where the local government has authorized dispensing sites. It tells the AMCC within seven calendar days. The AMCC website lists the cities and counties that have acted.",
+          "citation": "Ala. Code § 20-2A-51(c); Ala. Admin. Code r. 538-X-8-.04(4)",
           "source_ids": [
-            "al-statute"
+            "al-statute",
+            "al-538-x-8",
+            "al-amcc-businesses"
           ]
         },
         {
           "q": "Are there distance rules?",
           "a": "yes",
-          "detail": "At least 1,000 feet from any school, day care or child care facility.",
-          "citation": "Code of Ala. § 20-2A-64(d)(1)",
+          "detail": "At least 1,000 feet from any school, day care or child care facility. Measure in a straight line from property line to property line. A school is a K-12 school that has operated in the last six months.",
+          "citation": "Ala. Code § 20-2A-64(d)(1); Ala. Admin. Code r. 538-X-8-.04(3)",
           "source_ids": [
-            "al-statute"
+            "al-statute",
+            "al-538-x-8"
+          ]
+        },
+        {
+          "q": "Is there a limit on how many stores one company can run?",
+          "a": "yes",
+          "detail": "A dispensary licensee may run up to three sites and an integrated facility up to five. Each site is in a different county. More sites need Commission approval.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.02(3), 538-X-9-.02(3)",
+          "source_ids": [
+            "al-538-x-8",
+            "al-538-x-9"
+          ]
+        },
+        {
+          "q": "Can my store share a building with a doctor who certifies patients?",
+          "a": "no",
+          "detail": "A dispensing site may not share a building or strip mall with a certifying physician or with another licensee.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.04(1)",
+          "source_ids": [
+            "al-538-x-8"
           ]
         }
       ],
       "source_ids": [
-        "al-statute"
+        "al-statute",
+        "al-538-x-8",
+        "al-538-x-9"
       ]
     },
     {
       "id": "track-trace",
-      "title": "Statewide seed-to-sale tracking",
+      "title": "Seed-to-sale tracking (Metrc)",
       "applies_to": [
         "all"
       ],
-      "plain": "Every licensee reports into the Statewide Seed-to-Sale Tracking System, which records each patient sale (date, time, amount and price) and every transfer between licensees. Licensees pay for their own technology and name a liaison to the AMCC.",
+      "plain": "Alabama's statewide seed-to-sale tracking system is Metrc. Every licensee enters all inventory and transactions. You may use your own software if it connects to the state system. You pay for tags, hardware and software.",
       "qa": [
         {
-          "q": "How fast must tracking records be updated?",
+          "q": "Does the state use Metrc?",
           "a": "yes",
-          "detail": "No later than the next business day after an incident is discovered or new information comes in.",
-          "citation": "Ala. Admin. Code 538-X-4-.05",
+          "detail": "The AMCC's training course for licensees and agents names Metrc as the seed-to-sale tracking system.",
+          "citation": "AMCC Foundations Training Course slide deck",
+          "source_ids": [
+            "al-amcc-training"
+          ]
+        },
+        {
+          "q": "Do I have to update tracking every day?",
+          "a": "yes",
+          "detail": "Update at least daily, during the next business day after you find an incident or get new information.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.05(1)",
           "source_ids": [
             "al-538-x-4"
           ]
         },
         {
-          "q": "How long do I keep tracking data?",
+          "q": "Can I use my own inventory software?",
           "a": "yes",
-          "detail": "At least six years, or longer on request.",
-          "citation": "Ala. Admin. Code 538-X-4-.05(1)",
+          "detail": "It must connect to the state system. The law lists 18 things it must do, such as batch recall tracking, reporting loss and theft, taking in lab results, and checking that a buyer is registered.",
+          "citation": "Ala. Code § 20-2A-60(a); Ala. Admin. Code r. 538-X-4-.05(4)",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Is there a set time to keep tracking records?",
+          "a": "yes",
+          "detail": "At least six years, or longer if the Commission, law enforcement or a court asks.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.05(1)",
           "source_ids": [
             "al-538-x-4"
           ]
         },
         {
-          "q": "Do staff need special certification to use the system?",
+          "q": "Do staff need certification to use the system?",
           "a": "yes",
-          "detail": "Staff who use the patient registry, AMCC website or seed-to-sale system need IT certification, and systems must meet ISA/IEC 62443 cybersecurity standards.",
-          "citation": "Ala. Admin. Code 538-X-4-.05(5)",
+          "detail": "Anyone who uses the patient registry, the AMCC website or the tracking system gets IT certification before starting that work.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.05(5)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Does my network have to meet a cybersecurity standard?",
+          "a": "yes",
+          "detail": "Network security must meet the ISA/IEC 62443 standards.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.05(2)",
           "source_ids": [
             "al-538-x-4"
           ]
@@ -218,7 +329,8 @@
       ],
       "source_ids": [
         "al-538-x-4",
-        "al-statute"
+        "al-statute",
+        "al-amcc-training"
       ]
     },
     {
@@ -227,13 +339,13 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Licensees need alarms with motion and duress buttons, 24-hour interior and exterior video with audio, keycard doors, a locked vault, fencing and lighting, and at least one security guard on duty during operating hours.",
+      "plain": "Every facility needs a written security plan. It covers alarms, cameras with sound, keycard doors, a locked room or vault, and a guard during operating hours. Report theft or loss within 24 hours.",
       "qa": [
         {
           "q": "Do I need a security guard?",
           "a": "yes",
-          "detail": "At least one security guard per facility during operating hours.",
-          "citation": "Ala. Admin. Code 538-X-4-.07(12)(o)11",
+          "detail": "At least one guard at each facility during operating hours.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(vii)",
           "source_ids": [
             "al-538-x-4"
           ]
@@ -241,114 +353,249 @@
         {
           "q": "Must cameras record sound?",
           "a": "yes",
-          "detail": "Audio must capture sound within camera range at 20 decibels or more.",
-          "citation": "Ala. Admin. Code 538-X-4-.07(12)(o)11",
+          "detail": "Audio must pick up sound of 20 decibels or more within camera range. Cameras run 24 hours a day, inside and outside, and show the date and time.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(iii)",
           "source_ids": [
             "al-538-x-4"
           ]
         },
         {
-          "q": "How long do I keep video?",
+          "q": "Is 60 days long enough to keep video?",
           "a": "yes",
-          "detail": "At least 60 days. Video tied to actual or attempted diversion is kept two years or until the matter is resolved.",
-          "citation": "Ala. Admin. Code 538-X-4-.07(11)(x); Code of Ala. § 20-2A-64(d)(2)",
+          "detail": "60 days is the minimum, or longer if the Commission, its inspectors or police ask. Video of actual or attempted diversion is kept two years or until the matter is resolved, whichever is longer.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(x)",
           "source_ids": [
-            "al-538-x-4",
-            "al-statute"
+            "al-538-x-4"
           ]
         },
         {
-          "q": "How fast do I report theft or diversion?",
+          "q": "Do I have to report theft, diversion or loss?",
           "a": "yes",
-          "detail": "Within 24 hours to the AMCC and law enforcement.",
-          "citation": "Ala. Admin. Code 538-X-4-.07(12)(o)11(xiii)",
+          "detail": "Tell the Commission and law enforcement within 24 hours of the event or of finding it.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(xiii)",
           "source_ids": [
             "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Can staff open outside doors with a regular key?",
+          "a": "no",
+          "detail": "Outside doors are reinforced and stay locked. Staff and authorized people get in by keycard or a similar device. People inside must be able to get out in an emergency.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(v)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Does my store need a warning sign?",
+          "a": "yes",
+          "detail": "Post the Commission's warning at each entrance and in the sales area. It says the facility is monitored by audio and video at all times and that only registered patients and caregivers with valid ID may enter and buy.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.05(3)(m)18",
+          "source_ids": [
+            "al-538-x-8"
           ]
         }
       ],
       "source_ids": [
-        "al-538-x-4"
+        "al-538-x-4",
+        "al-538-x-7",
+        "al-538-x-8"
       ]
     },
     {
       "id": "inventory-records",
-      "title": "Records and logs",
+      "title": "Inventory, storage and records",
       "applies_to": [
         "all"
       ],
-      "plain": "Keep an access log of everyone on the premises for two years, tracking data six years, and training certificates three years.",
+      "plain": "Record all inventory in the state system and update it daily. Keep tracking records six years. The rules read set no weekly or monthly physical count, so pick a schedule and write it down.",
       "qa": [
         {
           "q": "Do I log employees as well as visitors?",
           "a": "yes",
-          "detail": "Records of everyone on premises: name, date, entry and exit times, and purpose for non-employees, kept two years.",
-          "citation": "Ala. Admin. Code 538-X-4-.07(11)(ix)",
+          "detail": "Log everyone on the premises: name, date, time in and time out. For people who are not employees, add the reason for the visit. Keep the log at least two years.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(ix)",
           "source_ids": [
             "al-538-x-4"
           ]
         },
         {
-          "q": "Does the AMCC set a routine inventory count schedule?",
+          "q": "Does the AMCC set a routine physical count schedule?",
           "a": "no",
-          "detail": "The chapter read sets no count schedule beyond tracking and testing sample rules.",
-          "citation": "Ala. Admin. Code 538-X-4",
+          "detail": "The rules read set no count schedule. Your tracking software must be able to report inventory discrepancies, and any loss is reported within 24 hours.",
+          "citation": "Ala. Code § 20-2A-60(a)(8); Ala. Admin. Code r. 538-X-4-.05(1), 538-X-4-.08(4)",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Do I need a written storage plan?",
+          "a": "yes",
+          "detail": "It keeps product secure, separated and labeled, in a space with controlled moisture and temperature and no pests. Only essential staff get access, by position. Review the plan every year.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)2",
           "source_ids": [
             "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Can I keep my written procedures at the head office only?",
+          "a": "no",
+          "detail": "Inspectors and Commission staff must be able to get to your operating plans at the physical site. Documents must be current to within 30 days unless a rule says otherwise.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07, 538-X-4-.07(12)(o)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Is there one record period for everything?",
+          "a": "no",
+          "detail": "Tracking data: six years. Training certificates: three years. Access logs, transport records and quarterly pesticide test records: two years. Keeping everything six years covers each of them.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.05(1), 538-X-4-.04(2), 538-X-4-.07(12)(o)11(ix), 538-X-5-.05(3)(c), 538-X-7-.03(2)(c)8(v)(XV)",
+          "source_ids": [
+            "al-538-x-4",
+            "al-538-x-5",
+            "al-538-x-7"
+          ]
+        },
+        {
+          "q": "Can investigators look at records without a warrant?",
+          "a": "yes",
+          "detail": "They may enter without a warrant or notice when evidence of compliance is likely to be found, and may inspect relevant records. They may seize records if you do not cooperate.",
+          "citation": "Ala. Code § 20-2A-52(a)",
+          "source_ids": [
+            "al-statute"
           ]
         }
       ],
       "source_ids": [
-        "al-538-x-4"
+        "al-538-x-4",
+        "al-statute"
       ]
     },
     {
       "id": "testing",
-      "title": "Testing",
+      "title": "Lab testing",
       "applies_to": [
         "cultivation",
         "manufacturing",
+        "retail",
         "testing"
       ],
-      "plain": "A state testing laboratory samples and tests each batch, and nothing is transferred or sold until the lab clears it in writing.",
+      "plain": "A state testing laboratory collects the samples and tests each batch in each production phase that requires testing. Nothing is sold or transferred until the lab clears it in writing. A failed batch can be accepted and destroyed, retested, challenged or remediated.",
       "qa": [
         {
           "q": "Can I sell before the lab clears a batch?",
           "a": "no",
-          "detail": "No transfer or sale happens until the State Testing Laboratory clears the product in writing.",
-          "citation": "Ala. Admin. Code 538-X-4",
+          "detail": "The licensee may not sell or transfer the product until a State Testing Laboratory clears it on passing written results.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)3(iii); Ala. Admin. Code r. 538-X-10-.03",
           "source_ids": [
-            "al-538-x-4"
+            "al-538-x-4",
+            "al-538-x-10"
           ]
         },
         {
-          "q": "How big is a sample?",
-          "a": "yes",
-          "detail": "10 to 30 grams from a single cannabis batch; for finished products, the lesser of 1% of the run or ten units, homogenized.",
-          "citation": "Ala. Admin. Code 538-X-4",
+          "q": "Can I pull my own samples for official testing?",
+          "a": "no",
+          "detail": "The lab that does the test must collect the samples.",
+          "citation": "Ala. Admin. Code r. 538-X-10-.03",
           "source_ids": [
-            "al-538-x-4"
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "Is there a set sample size?",
+          "a": "yes",
+          "detail": "10 to 30 grams from one batch of cannabis. For a production run of medical cannabis, the lesser of 1% of the total weight or 10 units. All samples are homogenized before testing.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)3(ii); Ala. Admin. Code r. 538-X-10-.04(12)",
+          "source_ids": [
+            "al-538-x-4",
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "Do labs test for pesticides and metals?",
+          "a": "yes",
+          "detail": "Required categories are cannabinoids, terpenes, heavy metals, residual solvents, microbials, mycotoxins and pesticides. The numeric limits are set by the Commission.",
+          "citation": "Ala. Admin. Code r. 538-X-10-.04(6), (8)",
+          "source_ids": [
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "Can a failed batch be fixed?",
+          "a": "yes",
+          "detail": "Within seven days of a failed test, choose one: accept the result and destroy the batch, retest, challenge, or remediate. A remediated batch starts over with new samples.",
+          "citation": "Ala. Admin. Code r. 538-X-10-.08",
+          "source_ids": [
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "If a retest passes, is the batch cleared?",
+          "a": "depends",
+          "detail": "Not yet. A different lab then runs a tiebreak test, and that result is final. If the retest fails the same test, the whole batch is destroyed.",
+          "citation": "Ala. Admin. Code r. 538-X-10-.08",
+          "source_ids": [
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "Can a batch that fails for microbes still be used?",
+          "a": "depends",
+          "detail": "It may be turned into a CO2 or solvent-based extract. The extract must then pass every required official test.",
+          "citation": "Ala. Admin. Code r. 538-X-10-.08",
+          "source_ids": [
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "Do labs have a deadline to report results?",
+          "a": "yes",
+          "detail": "The certificate of analysis goes to the licensee within two business days after the lab gets the results.",
+          "citation": "Ala. Admin. Code r. 538-X-10-.08",
+          "source_ids": [
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "Must a lab be accredited on day one?",
+          "a": "no",
+          "detail": "A new lab needs a plan to reach ISO/IEC 17025 accreditation within one year. A lab still not accredited two years after licensing faces non-renewal or revocation.",
+          "citation": "Ala. Admin. Code r. 538-X-10-.07(1), (3)",
+          "source_ids": [
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "Can a lab owner also own part of a grower or store?",
+          "a": "no",
+          "detail": "Lab applicants and investors may have no interest in a cultivator, processor, transporter, dispensary, integrated facility, certifying physician or another testing lab.",
+          "citation": "Ala. Admin. Code r. 538-X-10-.03(5)(d)",
+          "source_ids": [
+            "al-538-x-10"
           ]
         }
       ],
       "source_ids": [
-        "al-538-x-4"
+        "al-538-x-4",
+        "al-538-x-10"
       ]
     },
     {
       "id": "packaging-labeling",
-      "title": "Allowed product forms",
+      "title": "Product forms, packages and labels",
       "applies_to": [
         "manufacturing",
         "retail"
       ],
-      "plain": "Only certain medical forms may be made and sold: tablets, capsules, tinctures, non-sugarcoated gel cubes or lozenges, topicals, suppositories, patches, nebulizers and inhaler liquids. Raw flower, smoking, vaping and cannabis foods like cookies or candy are not allowed.",
+      "plain": "Only certain medical forms may be made and sold. Packages are child-resistant and tamper-evident. The label rule changed on June 14, 2026, and the state now has a universal symbol that goes on every package.",
       "qa": [
         {
           "q": "Can I sell flower?",
           "a": "no",
-          "detail": "Raw plant material and smoked, combusted or vaped products are excluded.",
-          "citation": "Code of Ala. § 20-2A-3(14)(b)",
+          "detail": "Raw plant material and products that are smoked, burned or vaped are excluded.",
+          "citation": "Ala. Code § 20-2A-3(14)",
           "source_ids": [
             "al-statute"
           ]
@@ -356,24 +603,64 @@
         {
           "q": "Can I make gummies?",
           "a": "depends",
-          "detail": "Non-sugarcoated gelatinous cubes are allowed; food products such as cookies or candies are not.",
-          "citation": "Code of Ala. § 20-2A-3(14)",
+          "detail": "Gel cubes and lozenges are allowed. Foods such as cookies and candies are not. Cubes and lozenges come in one flavor, peach, and may not look like candy, people, animals or fruit.",
+          "citation": "Ala. Code §§ 20-2A-3(14), 20-2A-63(d), (f); Ala. Admin. Code r. 538-X-6-.04(2)",
           "source_ids": [
-            "al-statute"
+            "al-statute",
+            "al-538-x-6"
           ]
         },
         {
-          "q": "Can product ads or labels claim health benefits?",
-          "a": "no",
-          "detail": "Product advertising may not include false statements or claims of health or therapeutic benefits.",
-          "citation": "Code of Ala. § 20-2A-63(h)",
+          "q": "Must every package show the state symbol?",
+          "a": "yes",
+          "detail": "Print the universal state symbol in color on the main display panel, at least one-half inch by one-half inch.",
+          "citation": "Ala. Admin. Code r. 538-X-6-.05(2)(i); Appendix A to ch. 538-X-6",
           "source_ids": [
-            "al-statute"
+            "al-538-x-6"
+          ]
+        },
+        {
+          "q": "Does the label need a QR code?",
+          "a": "yes",
+          "detail": "A QR or other approved code ties to the tracking system. It shows the source grower, the processor, the product type, the processing and packaging dates, the lab approval date, the expiration date and Alabama Poison Control contact information.",
+          "citation": "Ala. Admin. Code r. 538-X-6-.05(2)(k), (o)",
+          "source_ids": [
+            "al-538-x-6"
+          ]
+        },
+        {
+          "q": "Is there a required warning?",
+          "a": "yes",
+          "detail": "It says the product may make you drowsy or dizzy and not to drink alcohol with it. It also covers driving and machinery, other medicines, pregnancy and breastfeeding. Use a package insert if the label has no room.",
+          "citation": "Ala. Admin. Code r. 538-X-6-.05(2)(l)",
+          "source_ids": [
+            "al-538-x-6"
+          ]
+        },
+        {
+          "q": "Can a label claim health benefits?",
+          "a": "no",
+          "detail": "Packages and labels may not make false statements or claims of health or therapeutic benefit.",
+          "citation": "Ala. Code § 20-2A-63(h); Ala. Admin. Code r. 538-X-6-.05(1), (2)(n)",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-6"
+          ]
+        },
+        {
+          "q": "Does the store add its own label?",
+          "a": "yes",
+          "detail": "At each sale attach the patient's name and card number, any caregiver's name and card number, the physician's name and contact information, the amount and type, dosing comments and maximum daily dose, and the date and time.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.03(6)",
+          "source_ids": [
+            "al-538-x-8"
           ]
         }
       ],
       "source_ids": [
-        "al-statute"
+        "al-statute",
+        "al-538-x-6",
+        "al-538-x-8"
       ]
     },
     {
@@ -382,13 +669,22 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Every ad is submitted to the AMCC, which has 14 days to review it. Billboards, broadcast, social media, vehicle wraps and public flyers are off limits, and exterior signs are small and unlit.",
+      "plain": "Send every name, logo, sign and ad to the AMCC before you use it. Billboards, broadcast, social media, vehicle ads and public handouts are off limits.",
       "qa": [
         {
-          "q": "Do ads need AMCC approval?",
+          "q": "Do ads need to go to the AMCC first?",
           "a": "yes",
-          "detail": "Materials are submitted to the Commission, which has 14 days to review.",
-          "citation": "Ala. Admin. Code 538-X-4-.17",
+          "detail": "Submit each name, logo, sign or ad before use. Include the format and run length, a final copy, a statement that no real patient appears, and a statement that any translation is accurate.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.17(3)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Can I run an ad if the AMCC never answers?",
+          "a": "yes",
+          "detail": "The Commission has 14 days to review. If it does not act in that time you may use the material. It can still act later if the ad breaks the law or rules.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.17(4)(a), (d)",
           "source_ids": [
             "al-538-x-4"
           ]
@@ -396,27 +692,63 @@
         {
           "q": "Can I advertise on social media?",
           "a": "no",
-          "detail": "Billboards, broadcast and social media, handheld signs, public flyers, vehicles and public property are prohibited placements.",
-          "citation": "Ala. Admin. Code 538-X-4-.17",
+          "detail": "The rule bars radio, television, cinema, social media and other internet platforms. It also bars billboards, handheld signs, handbills in public places, vehicles and transit, and public property.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.17(5)",
           "source_ids": [
             "al-538-x-4"
           ]
         },
         {
-          "q": "How big can my outdoor sign be?",
+          "q": "Are there places I must keep ads away from?",
           "a": "yes",
-          "detail": "No larger than 16 by 18 inches; product signs cannot be lit. Brand names and cannabis graphics may not appear on building exteriors or vehicles.",
-          "citation": "Ala. Admin. Code 538-X-4-.17; Code of Ala. § 20-2A-61",
+          "detail": "No ads within 500 feet of a prohibited facility or of a place the Commission considers attractive to minors.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.17(5)(a)",
           "source_ids": [
-            "al-538-x-4",
-            "al-statute"
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Is there a limit on outdoor sign size?",
+          "a": "yes",
+          "detail": "16 inches high by 18 inches wide, unless the sign is attached to a permanent structure or a vehicle. A sign for a product or strain may never be lit.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.17(8)(a)-(b)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Can I put a cannabis leaf or brand name on my building?",
+          "a": "no",
+          "detail": "No cannabis brand names or graphics on the outside of a building or vehicle, and no product visible from outside.",
+          "citation": "Ala. Code § 20-2A-61(a); Ala. Admin. Code r. 538-X-4-.17(8)(d)-(e)",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-4"
           ]
         },
         {
           "q": "Can my website take orders?",
           "a": "no",
-          "detail": "Websites must verify users are not minors, may not host consumer reviews, and may not transact sales.",
-          "citation": "Ala. Admin. Code 538-X-4-.17",
+          "detail": "A website may list your name, address, contact information and services. It must ask users to confirm they are not minors. It may not sell, and it may not host reviews or testimonials.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.17(7)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Can I sell branded shirts?",
+          "a": "no",
+          "detail": "No apparel or merchandise. Staff may wear items that identify them at work.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.17(6)(b), (8)(c)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Can ads say a product treats a condition?",
+          "a": "no",
+          "detail": "No health, treatment, safety or effectiveness claims without support, and nothing that encourages use for a condition that does not qualify.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.17(6)(g)-(h)",
           "source_ids": [
             "al-538-x-4"
           ]
@@ -429,23 +761,96 @@
     },
     {
       "id": "waste",
-      "title": "Waste",
+      "title": "Waste and disposal",
       "applies_to": [
         "all"
       ],
-      "plain": "Each licensee keeps a waste and disposal plan for tracking and destroying all cannabis waste so nothing usable or recognizable as cannabis is left.",
+      "plain": "Every licensee keeps a written plan to track and destroy waste. The rule sets the result: nothing left may be usable or recognizable as cannabis. It sets no mixing recipe and no waiting period.",
       "qa": [
         {
           "q": "Do I need a written waste plan?",
           "a": "yes",
-          "detail": "A Waste and Disposal Plan is one of the required written plans.",
-          "citation": "Ala. Admin. Code 538-X-4-.07(12)(o)10",
+          "detail": "Keep it at all times and review it at least once a year.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)10",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Do I have to grind waste with a set share of other trash?",
+          "a": "no",
+          "detail": "The rule gives no mix ratio, waiting period or witness rule. Whatever method you write down must leave no part usable or recognizable as cannabis.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)10",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Do stems, trim and roots count as waste to track?",
+          "a": "yes",
+          "detail": "The plan covers all parts of the plant. Your tracking software must also track the destruction of plants, batches and products.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)10; Ala. Code § 20-2A-60(a)(1), (4)",
+          "source_ids": [
+            "al-538-x-4",
+            "al-statute"
+          ]
+        }
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-10",
+        "al-538-x-2"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Growing, pesticides and the environment",
+      "applies_to": [
+        "cultivation"
+      ],
+      "plain": "All growing is indoors, in containers. The Commission approves each strain first. Growers follow Alabama pesticide law and pay for a lab sample at least every quarter.",
+      "qa": [
+        {
+          "q": "Can I grow outdoors?",
+          "a": "no",
+          "detail": "All cannabis is grown in an enclosed facility. Outdoor growing and planting in the ground are barred.",
+          "citation": "Ala. Admin. Code r. 538-X-5-.05(1)",
+          "source_ids": [
+            "al-538-x-5"
+          ]
+        },
+        {
+          "q": "Do I need approval for each strain?",
+          "a": "yes",
+          "detail": "The Commission approves a cultivar before you acquire it. Cultivars may not come from hemp.",
+          "citation": "Ala. Code § 20-2A-62(d)(4); Ala. Admin. Code r. 538-X-5-.05(2)",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-5"
+          ]
+        },
+        {
+          "q": "Do I need pesticide tests outside of batch testing?",
+          "a": "yes",
+          "detail": "At least once a quarter a State Testing Laboratory samples your cannabis at your cost. Keep the records at least two years. The Commission may also test at random.",
+          "citation": "Ala. Admin. Code r. 538-X-5-.05(3)",
+          "source_ids": [
+            "al-538-x-5"
+          ]
+        },
+        {
+          "q": "Do I need an environmental statement?",
+          "a": "yes",
+          "detail": "The business plan includes one for each facility. It covers the expected local impact over the next three to five years, work with environmental agencies and steps to cut the carbon footprint.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(n)11",
           "source_ids": [
             "al-538-x-4"
           ]
         }
       ],
       "source_ids": [
+        "al-538-x-5",
+        "al-statute",
         "al-538-x-4"
       ]
     },
@@ -455,136 +860,290 @@
       "applies_to": [
         "all"
       ],
-      "plain": "Workers register with the AMCC as agents after state (ALEA) and FBI background checks. Registration lasts one year. Agents take a foundations course within 60 days and at least six hours of continuing education each year.",
+      "plain": "Since June 14, 2026 the rules spell out agent registration. Workers apply through the AMCC portal, pass state and FBI checks and renew every year. Training starts within 60 days.",
       "qa": [
         {
           "q": "Do employees need to register with the state?",
           "a": "yes",
-          "detail": "Commission registration, licensee verification, and ALEA and FBI background checks; the background check fee is $80.",
-          "citation": "Ala. Admin. Code 538-X-4-.24; AMCC Schedule of Fees",
+          "detail": "Each agent applies through the AMCC portal, with the licensee's form confirming the job and state (ALEA) and FBI background checks. The background check fee is $80. Registration lasts one year.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.24(2)-(5); 538-X-1, Appendix A",
           "source_ids": [
             "al-538-x-4",
-            "al-amcc-fees"
+            "al-538-x-1"
           ]
         },
         {
-          "q": "How much training is required?",
+          "q": "Can I hire someone with a drug conviction?",
+          "a": "depends",
+          "detail": "A controlled substance charge or conviction in the past five years bars the hire unless the Commission gives written permission. Cultivators may not employ anyone with a drug conviction in the past 10 years. Transport leaders, drivers and passengers have an eight-year rule that covers more crimes.",
+          "citation": "Ala. Code §§ 20-2A-59(b), 20-2A-62(d)(3); Ala. Admin. Code r. 538-X-7-.03(2)(c)2",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-7"
+          ]
+        },
+        {
+          "q": "Is there required training for every agent?",
           "a": "yes",
-          "detail": "A foundations course within 60 days of registration, then six hours or more each calendar year. Keep certificates three years.",
-          "citation": "Ala. Admin. Code 538-X-4-.04",
+          "detail": "Finish the Commission's foundations course within 60 days of registration. After that, take at least six hours of approved courses each full calendar year. Keep signed certificates three years.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.04",
           "source_ids": [
             "al-538-x-4"
           ]
         },
         {
-          "q": "Do employees wear badges?",
+          "q": "Does a certified dispenser need more training?",
           "a": "yes",
-          "detail": "ID badges on duty; visitors wear visitor passes.",
-          "citation": "Ala. Admin. Code 538-X-4-.07(11)(xi)-(xii)",
+          "detail": "Pass a medical cannabis foundations course before starting. Then take 10 hours of approved education a year on top of the general hours. A dispenser also needs two years of related education or experience.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.03(3)-(4)",
+          "source_ids": [
+            "al-538-x-8"
+          ]
+        },
+        {
+          "q": "Do drivers need more training?",
+          "a": "yes",
+          "detail": "At least five hours a year on driver safety and transport procedures, on top of general training. Lab staff who carry samples are exempt.",
+          "citation": "Ala. Admin. Code r. 538-X-7-.05",
+          "source_ids": [
+            "al-538-x-7"
+          ]
+        },
+        {
+          "q": "Do I tell the AMCC when someone leaves?",
+          "a": "yes",
+          "detail": "Notify the Commission immediately when an agent no longer works with you. The Commission then ends the registration.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.24(5)",
           "source_ids": [
             "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Do background checks have to be redone?",
+          "a": "yes",
+          "detail": "For owners, shareholders, directors and board members, once every three years. Dispensaries renew checks on board members, officers, managers, staff and volunteers at least every third year.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(f), 538-X-8-.05(2)12",
+          "source_ids": [
+            "al-538-x-4",
+            "al-538-x-8"
           ]
         },
         {
           "q": "Can I keep a drug-testing policy?",
           "a": "yes",
-          "detail": "The law lets employers keep drug-testing policies and workplace-use bans.",
-          "citation": "Code of Ala. § 20-2A-6(a)(4)",
+          "detail": "The law lets employers test for drugs and ban workplace use. Licensees must also keep written alcohol, smoke and drug-free workplace and non-discrimination policies.",
+          "citation": "Ala. Code § 20-2A-6(a)(4); Ala. Admin. Code r. 538-X-4-.07(12)(o)7",
           "source_ids": [
-            "al-statute"
+            "al-statute",
+            "al-538-x-4"
           ]
         }
       ],
       "source_ids": [
         "al-538-x-4",
-        "al-statute"
+        "al-statute",
+        "al-538-x-7",
+        "al-538-x-8"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Purchase limits",
+      "title": "Selling to patients: ID and limits",
       "applies_to": [
         "retail"
       ],
-      "plain": "Patients and caregivers may buy up to 60 daily dosages at a time and possess up to 70. The maximum daily dose is 50 mg of delta-9-THC, which can rise to 75 mg in some cases.",
+      "plain": "Sell only to registered Alabama patients and caregivers who show a valid card. A certified dispenser signs off on every sale. The buying period is 60 days.",
       "qa": [
         {
-          "q": "How much can a patient buy?",
+          "q": "Is there a limit on how much a patient can buy?",
           "a": "yes",
-          "detail": "No more than 60 daily dosages at a time, with no refill more than 10 days before the 60-day period ends.",
-          "citation": "Code of Ala. § 20-2A-30(d)",
+          "detail": "60 daily dosages in a 60-day period. Later in the period, the limit is the number of days left minus the dosages already bought in it. A patient may buy the next supply in the last 10 days of the period, and may never hold more than 70 daily dosages.",
+          "citation": "Ala. Code § 20-2A-30(d); Ala. Admin. Code r. 538-X-2-.07(10)",
           "source_ids": [
-            "al-statute"
+            "al-statute",
+            "al-538-x-2"
           ]
         },
         {
           "q": "Is there a THC cap per day?",
           "a": "yes",
-          "detail": "50 mg of delta-9-THC per day, up to 75 mg under certain conditions. Minors may not use products over 3% THC.",
-          "citation": "Code of Ala. § 20-2A-33(f)-(g)",
+          "detail": "50 mg of delta-9 THC to start. A doctor may go up to 75 mg after 90 days. More than 75 mg is only for a terminal illness, and the patient's driver's license is then suspended. Minors may not use products over 3% THC.",
+          "citation": "Ala. Code §§ 20-2A-33(f)-(g), 20-2A-34; Ala. Admin. Code r. 538-X-2-.07(9)",
           "source_ids": [
-            "al-statute"
+            "al-statute",
+            "al-538-x-2"
           ]
         },
         {
-          "q": "Can dispensaries sell to anyone with a doctor's note?",
+          "q": "Can I sell to anyone with a doctor's note?",
           "a": "no",
-          "detail": "Only to registered qualified patients or registered caregivers.",
-          "citation": "Code of Ala. § 20-2A-64(a)(1)(d)",
+          "detail": "Only to registered patients or registered caregivers with a valid Alabama card.",
+          "citation": "Ala. Code § 20-2A-64(a)(1); Ala. Admin. Code r. 538-X-8-.02(4)-(5)",
           "source_ids": [
-            "al-statute"
+            "al-statute",
+            "al-538-x-8"
+          ]
+        },
+        {
+          "q": "Can I sell to a cardholder from another state?",
+          "a": "no",
+          "detail": "Sales to people who do not live in Alabama are barred, and the state's cards are valid only in Alabama.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.02(5), 538-X-2-.08(15)-(16)",
+          "source_ids": [
+            "al-538-x-8",
+            "al-538-x-2"
+          ]
+        },
+        {
+          "q": "Can a 17-year-old patient buy for themselves?",
+          "a": "no",
+          "detail": "Patients under 19 buy only through a registered caregiver.",
+          "citation": "Ala. Code § 20-2A-30(b); Ala. Admin. Code r. 538-X-2-.07(2)",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-2"
+          ]
+        },
+        {
+          "q": "Do I check the card more than once?",
+          "a": "yes",
+          "detail": "Patients and caregivers show the card when they enter and again before they buy. The card number must match the registry. Staff may ask for another ID.",
+          "citation": "Ala. Admin. Code r. 538-X-2-.07(4)-(7)",
+          "source_ids": [
+            "al-538-x-2"
+          ]
+        },
+        {
+          "q": "Can I open the store without a certified dispenser?",
+          "a": "no",
+          "detail": "One must be on duty the whole time the site is open, and must oversee and sign off on every sale.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.03(2)",
+          "source_ids": [
+            "al-538-x-8"
+          ]
+        },
+        {
+          "q": "Can staff tell a patient which product to take?",
+          "a": "no",
+          "detail": "Dispensers may explain how to take a product, side effects and interactions. Questions on safety, effectiveness, dose or product type go to the patient's physician.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.03(7)",
+          "source_ids": [
+            "al-538-x-8"
+          ]
+        },
+        {
+          "q": "Can patients accept free samples?",
+          "a": "no",
+          "detail": "Patients and caregivers may not give or accept samples.",
+          "citation": "Ala. Admin. Code r. 538-X-2-.08(3)",
+          "source_ids": [
+            "al-538-x-2"
           ]
         }
       ],
       "source_ids": [
-        "al-statute"
+        "al-statute",
+        "al-538-x-2",
+        "al-538-x-8"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Transport",
+      "title": "Transport and delivery",
       "applies_to": [
         "all"
       ],
-      "plain": "All cannabis moves between licensees by a licensed secure transporter, even between a dispensary's own sites. The statute read does not provide for home delivery.",
+      "plain": "Growers, processors and dispensaries hire a licensed secure transporter for every move, even between their own sites. Integrated facilities may move product between their own facilities. Labs may carry samples. Nobody may deliver to patients.",
       "qa": [
         {
           "q": "Can I move product between my own dispensary sites?",
           "a": "no",
-          "detail": "Not yourself. Dispensaries use a secure transporter, including between their own sites.",
-          "citation": "Code of Ala. § 20-2A-64(a)(2)",
+          "detail": "Not yourself. Dispensaries use a secure transporter, even between their own sites.",
+          "citation": "Ala. Code § 20-2A-64(a)(2); Ala. Admin. Code r. 538-X-8-.02(4)",
           "source_ids": [
-            "al-statute"
+            "al-statute",
+            "al-538-x-8"
+          ]
+        },
+        {
+          "q": "Can an integrated facility move its own product?",
+          "a": "yes",
+          "detail": "Between its own facilities only. It may not carry product for another licensee.",
+          "citation": "Ala. Admin. Code r. 538-X-9-.02(4)(d), (5)(a)",
+          "source_ids": [
+            "al-538-x-9"
           ]
         },
         {
           "q": "Is home delivery allowed?",
           "a": "no",
-          "detail": "The statute's definitions refer only to sales at dispensing sites.",
-          "citation": "Code of Ala. § 20-2A-3(8)-(9)",
+          "detail": "Dispensaries may not deliver medical cannabis, and secure transporters may not make home deliveries to anyone.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.02(5)(e), 538-X-7-.02(4)(c)",
           "source_ids": [
+            "al-538-x-8",
+            "al-538-x-7"
+          ]
+        },
+        {
+          "q": "Does a load need a manifest?",
+          "a": "yes",
+          "detail": "Enter the route plan and a Commission-approved manifest in the tracking system before each trip. The sender, the driver and the receiver all sign.",
+          "citation": "Ala. Admin. Code r. 538-X-7-.06(1), 538-X-7-.07(2)-(4)",
+          "source_ids": [
+            "al-538-x-7"
+          ]
+        },
+        {
+          "q": "Do I need two people in the vehicle?",
+          "a": "depends",
+          "detail": "Yes when the trip has more than one stop or goes more than 10 miles with product on board. One person may drive to or from a testing lab.",
+          "citation": "Ala. Admin. Code r. 538-X-7-.03(2)(c)8(v)(XII)",
+          "source_ids": [
+            "al-538-x-7"
+          ]
+        },
+        {
+          "q": "Can the van show our logo?",
+          "a": "yes",
+          "detail": "A transporter's own name or logo is fine. Nothing may show that the vehicle carries cannabis, and it may not carry another licensee's name or logo.",
+          "citation": "Ala. Admin. Code r. 538-X-7-.03(2)(c)8(v)(IV), 538-X-7-.08",
+          "source_ids": [
+            "al-538-x-7"
+          ]
+        },
+        {
+          "q": "Can a lab pick up samples without a transporter license?",
+          "a": "yes",
+          "detail": "The lab follows chapter 538-X-7 but needs no transporter license. One employee may carry the samples in a locked, tamper-evident container that the driver cannot open. The dispensary law speaks of using a secure transporter for lab transfers, so let the lab do the pickup.",
+          "citation": "Ala. Admin. Code r. 538-X-7-.01, 538-X-10-.03; Ala. Code § 20-2A-64(c)",
+          "source_ids": [
+            "al-538-x-7",
+            "al-538-x-10",
             "al-statute"
           ]
         }
       ],
       "source_ids": [
-        "al-statute"
+        "al-statute",
+        "al-538-x-7",
+        "al-538-x-8",
+        "al-538-x-9",
+        "al-538-x-10"
       ]
     },
     {
       "id": "taxes",
       "title": "Taxes",
       "applies_to": [
-        "retail",
         "all"
       ],
-      "plain": "Retail medical cannabis sales carry a 9% tax on gross proceeds, on top of all other taxes. Every licensed business also files an annual Medical Cannabis Privilege Tax return ($100 minimum, $15,000 maximum).",
+      "plain": "Retail sales carry a 9% tax on gross proceeds, on top of all other taxes. Every licensee also files a yearly Medical Cannabis Privilege Tax return, even before it opens.",
       "qa": [
         {
           "q": "Is there a special tax on retail sales?",
           "a": "yes",
-          "detail": "9% of gross proceeds of retail medical cannabis sales, in addition to all other taxes.",
-          "citation": "Code of Ala. § 20-2A-80(a)",
+          "detail": "9% of gross proceeds from retail sales of medical cannabis, on top of all other taxes. It is collected and remitted under the state's general sales tax law.",
+          "citation": "Ala. Code § 20-2A-80(a)",
           "source_ids": [
             "al-20-2a-80"
           ]
@@ -592,18 +1151,68 @@
         {
           "q": "Do I owe the privilege tax even if I'm not open yet?",
           "a": "yes",
-          "detail": "The Department of Revenue says it applies to licensed businesses regardless of activity level. An initial return is due 2.5 months after licensing or starting business, whichever comes first.",
-          "citation": "Code of Ala. § 20-2A-80(b); ALDOR privilege tax FAQ",
+          "detail": "Every AMCC licensee owes it for each year it is licensed, regardless of business activity.",
+          "citation": "Ala. Code § 20-2A-80(b); ALDOR privilege tax FAQ",
           "source_ids": [
-            "al-dor-faq",
-            "al-dor-privilege"
+            "al-dor-faq"
+          ]
+        },
+        {
+          "q": "Is there a cap on the privilege tax?",
+          "a": "yes",
+          "detail": "The minimum is $100 and the maximum is $15,000. The 2026 instructions tax Alabama net worth at $0.25 to $1.75 per $1,000. The rate depends on federal taxable income assigned to Alabama.",
+          "citation": "ALDOR 2026 Form MPT-IN instructions; ALDOR privilege tax FAQ",
+          "source_ids": [
+            "al-dor-mptin",
+            "al-dor-faq"
+          ]
+        },
+        {
+          "q": "Is there a first return due soon after I get a license?",
+          "a": "yes",
+          "detail": "File Form MPT-IN and pay within two and a half months after you are licensed or start business in Alabama, whichever comes first. File it through the Commission's license portal. There is no extension.",
+          "citation": "ALDOR 2026 Form MPT-IN instructions; ALDOR privilege tax FAQ",
+          "source_ids": [
+            "al-dor-mptin",
+            "al-dor-faq"
+          ]
+        },
+        {
+          "q": "Can I file the yearly return on paper?",
+          "a": "no",
+          "detail": "File through My Alabama Taxes. The return is due when your federal return is due. The six-month extension is automatic, but the tax is still due by the original date.",
+          "citation": "ALDOR privilege tax FAQ",
+          "source_ids": [
+            "al-dor-faq"
           ]
         }
       ],
       "source_ids": [
         "al-20-2a-80",
-        "al-dor-privilege",
-        "al-dor-faq"
+        "al-dor-faq",
+        "al-dor-mptin"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Cash handling",
+      "applies_to": [
+        "retail"
+      ],
+      "plain": "A dispensary needs a written plan for handling money and taxes, and strict access controls where cash is counted.",
+      "qa": [
+        {
+          "q": "Do I need a written cash plan?",
+          "a": "yes",
+          "detail": "Give a detailed plan for handling money and for allocating and paying taxes that meets local, state and federal rules. The security plan also covers moving cash between secure areas and sales areas at opening and closing.",
+          "citation": "Ala. Admin. Code r. 538-X-8-.05(3)(h), (m)10",
+          "source_ids": [
+            "al-538-x-8"
+          ]
+        }
+      ],
+      "source_ids": [
+        "al-538-x-8"
       ]
     },
     {
@@ -612,72 +1221,162 @@
       "applies_to": [
         "all"
       ],
-      "plain": "A facility must pass a pre-opening inspection with no critical violations, then gets at least one announced inspection a year plus unannounced visits. Infractions are fixed within 30 days. Fines can reach $25,000 per violation or a day's gross receipts.",
+      "plain": "You pass an inspection before opening, then get at least one announced visit a year. Unannounced visits can come any time. Every licensee keeps a written contamination and recall plan.",
       "qa": [
         {
           "q": "Will inspectors warn me before coming?",
           "a": "depends",
-          "detail": "At least one announced inspection a year with 14 days' notice; unannounced inspections can happen any time.",
-          "citation": "Ala. Admin. Code 538-X-4-.02",
+          "detail": "You get at least 14 days' notice of an announced inspection. Unannounced inspections can happen at any time.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.02(2)(b)1, (2)(c)",
           "source_ids": [
             "al-538-x-4"
           ]
         },
         {
-          "q": "How long do I have to fix a problem?",
-          "a": "yes",
-          "detail": "Noted infractions within 30 days. Critical violations are reported within 48 hours and can mean immediate shutdown.",
-          "citation": "Ala. Admin. Code 538-X-4-.02",
+          "q": "Can I open before I pass inspection?",
+          "a": "no",
+          "detail": "Pass with no critical violations and fix every minor one first. If you fail, reinspection is within 30 days. After a second failure you must petition the Commission.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.02(2)(a)",
           "source_ids": [
             "al-538-x-4"
           ]
         },
         {
-          "q": "How large can fines be?",
+          "q": "Do I have a set time to fix a problem?",
           "a": "yes",
-          "detail": "Up to $5,000 per violation for individuals; for licensees up to $25,000 or a day's gross receipts, whichever is greater.",
-          "citation": "Code of Ala. § 20-2A-57(b)",
+          "detail": "Fix noted infractions within 30 days. A critical violation must be fixed immediately and can mean shutdown. The Commission puts it in writing within 48 hours of the inspection.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.02(4)(a)2, (4)(b)",
           "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Is there a cap on fines?",
+          "a": "yes",
+          "detail": "Up to $5,000 per violation for a person. For a licensee, up to $25,000 or one day's gross receipts, whichever is greater, per violation.",
+          "citation": "Ala. Code § 20-2A-57(b)",
+          "source_ids": [
+            "al-statute",
             "al-amcc-fees"
+          ]
+        },
+        {
+          "q": "Can I appeal a suspension or fine?",
+          "a": "yes",
+          "detail": "Ask for a hearing within 21 days. It is held 14 to 45 days after your request. A circuit court appeal is due within 30 days of notice of the action.",
+          "citation": "Ala. Code § 20-2A-57(d), (f); Ala. Admin. Code r. 538-X-4-.23",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Do I need a written recall plan?",
+          "a": "yes",
+          "detail": "It says what you do when you find contamination: protect people, notify authorities, look at retesting or remediation, destroy bad product and keep safe medicine available. Review it every year.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)4",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Do I have to track bad reactions?",
+          "a": "yes",
+          "detail": "Your tracking software must be able to report and track adverse patient responses. Growers, processors and labs also write steps for being told of an adverse event into the recall plan.",
+          "citation": "Ala. Code § 20-2A-60(a)(9); Ala. Admin. Code r. 538-X-5-.04(3)(h)1, 538-X-6-.06(3)(h)1, 538-X-10-.09(3)(g)1",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-5",
+            "al-538-x-6",
+            "al-538-x-10"
+          ]
+        },
+        {
+          "q": "Can I get a rule waived for a while?",
+          "a": "yes",
+          "detail": "Ask the Commission for a temporary variance. It lasts up to six months and can be renewed once. Staff decide first, and you have 14 days to appeal a denial.",
+          "citation": "Ala. Admin. Code r. 538-X-1-.08(1), 538-X-4-.08(5), (7)",
+          "source_ids": [
+            "al-538-x-1",
+            "al-538-x-4"
           ]
         }
       ],
       "source_ids": [
         "al-538-x-4",
-        "al-amcc-fees"
+        "al-statute",
+        "al-538-x-1"
       ]
     },
     {
       "id": "ownership-changes",
-      "title": "Ownership changes and transfers",
+      "title": "Ownership, management and location changes",
       "applies_to": [
         "all"
       ],
-      "plain": "Transfers, sales, leases and most ownership changes need prior AMCC approval; a controlling change needs a public hearing. An owner may not hold interests in more than one licensee.",
+      "plain": "Get approval first for a transfer, a move, a management change or an ownership change that is more than minor. A change of control needs a public hearing.",
       "qa": [
         {
           "q": "Can I own part of two licensees?",
           "a": "no",
-          "detail": "Owners cannot hold interests in more than one licensee.",
-          "citation": "Ala. Admin. Code 538-X-4-.16",
+          "detail": "A person or company with an interest in one licensee may not hold an interest in another.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.16(3)",
           "source_ids": [
             "al-538-x-4"
           ]
         },
         {
-          "q": "What does a license transfer cost?",
-          "a": "yes",
-          "detail": "A $2,500 transfer application plus a transfer fee equal to the annual license fee (for example $40,000 for a cultivator).",
-          "citation": "AMCC Schedule of Fees",
+          "q": "Can I sell a small share without approval?",
+          "a": "depends",
+          "detail": "A de minimis change needs no approval. Any other change under 50% that does not shift control needs approval. A change of control needs a public hearing.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.16(2), (4)",
           "source_ids": [
-            "al-amcc-fees"
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Is there a fee to transfer a license?",
+          "a": "yes",
+          "detail": "A $2,500 application fee, plus a transfer fee equal to the annual license fee. For example, that is $40,000 for a cultivator.",
+          "citation": "Ala. Code § 20-2A-58(b); Ala. Admin. Code r. 538-X-4-.16(5); 538-X-1, Appendix A",
+          "source_ids": [
+            "al-statute",
+            "al-538-x-4",
+            "al-538-x-1"
           ]
         },
         {
           "q": "Do I report an owner's death?",
           "a": "yes",
-          "detail": "Within 30 days. Injury, loss or material breach is reported within 24 hours.",
-          "citation": "Ala. Admin. Code 538-X-4-.08, -.16",
+          "detail": "In writing within 30 days. The change is presumed approved if the new owners qualify.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.16(10)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Can I move my facility without asking?",
+          "a": "no",
+          "detail": "A move is a material change that needs approval first. Send both addresses, photos of all sides, the reasons, proof you may use the site, proof of local compliance and an account of the impact.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.08(1)-(2)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Do I have to report my own breach of a policy?",
+          "a": "yes",
+          "detail": "Report any injury, loss or material breach to the Commission within 24 hours of the event or of finding it.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.08(4)",
+          "source_ids": [
+            "al-538-x-4"
+          ]
+        },
+        {
+          "q": "Can I just close the business?",
+          "a": "no",
+          "detail": "Give 60 days' notice before you surrender the license and stop. Without notice you need written permission based on extraordinary circumstances, or daily penalties apply.",
+          "citation": "Ala. Admin. Code r. 538-X-4-.21(1)",
           "source_ids": [
             "al-538-x-4"
           ]
@@ -685,7 +1384,7 @@
       ],
       "source_ids": [
         "al-538-x-4",
-        "al-amcc-fees"
+        "al-statute"
       ]
     }
   ],
@@ -694,15 +1393,505 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11; Ala. Admin. Code r. 538-X-5-.04(3)(i), 538-X-6-.06",
+      "must_include": [
+        "24-hour commercial-grade alarms on every entry point and perimeter window, with motion detectors and pressure switches wherever cannabis is handled",
+        "Duress, panic and hold-up alarms within reach of reception and staff near entrances and exits",
+        "24-hour video and audio, inside and outside, clear enough to identify people, with date and time shown and sound at 20 decibels or more",
+        "Recordings kept at least 60 days, or longer on request. Recordings of actual or attempted diversion kept two years or until the matter is resolved, whichever is longer",
+        "Fencing or barriers around the site, with lighting good enough for the cameras from dusk to dawn",
+        "Reinforced outside doors, walls and windows. Doors stay locked, open by keycard for staff and authorized people, and let people out in an emergency",
+        "At least one security guard at each facility during operating hours",
+        "Cannabis handled and stored in a secured, locked room or vault with strict access controls",
+        "Theft, diversion or loss reported to the Commission and law enforcement within 24 hours of the event or of finding it",
+        "Alarm details, camera maps, maintenance logs and lists of authorized users ready for the Commission on request",
+        "Communication devices that staff carry or that are installed throughout the facility",
+        "Cultivators: monitored alarm, enclosed facility, locked at all times, and cameras that catch faces and vehicle license plates"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-5",
+        "al-538-x-6",
+        "al-statute"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11; Ala. Admin. Code r. 538-X-8-.02(6)(g), 538-X-8-.05(3)(m)-(n)",
+      "must_include": [
+        "24-hour commercial-grade alarms on every entry point and perimeter window, with motion detectors and pressure switches wherever cannabis is handled",
+        "Duress, panic and hold-up alarms within reach of reception and staff near entrances and exits",
+        "24-hour video and audio, inside and outside, clear enough to identify people, with date and time shown and sound at 20 decibels or more",
+        "Recordings kept at least 60 days, or longer on request. Recordings of actual or attempted diversion kept two years or until the matter is resolved, whichever is longer",
+        "Fencing and lighting at any site that is not a dispensing site but stores medical cannabis",
+        "Reinforced outside doors, walls and windows. Doors stay locked, open by keycard for staff and authorized people, and let people out in an emergency",
+        "At least one security guard at each facility during operating hours",
+        "Cannabis handled and stored in a secured, locked room or vault with strict access controls",
+        "Theft, diversion or loss reported to the Commission and law enforcement within 24 hours of the event or of finding it",
+        "Alarm details, camera maps, maintenance logs and lists of authorized users ready for the Commission on request",
+        "Communication devices that work in every area for all staff",
+        "Patients let in only with a valid card, and dispensing areas kept apart from other tenants in a shared building",
+        "Strict access controls where cannabis and the day's cash are handled",
+        "Start-of-day and end-of-day steps for moving medical cannabis and cash between secure areas and sales areas",
+        "The Commission's warning sign about audio and video monitoring at each entrance and in the sales area",
+        "No more people inside than staff can monitor, and never more than the fire code allows"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11; Ala. Admin. Code r. 538-X-7-.03(2)(c)8(v)",
+      "must_include": [
+        "Building security that meets the general plan: alarms, 24-hour video and audio kept 60 days, keycard doors, a locked room or vault and a guard during operating hours",
+        "GPS on every vehicle, watched from a security center for the whole trip",
+        "Locks and alarms on the vehicle and its storage area",
+        "Dash and cargo cameras that record during transit and can be seen from the security center, with footage kept as long as facility footage",
+        "Panic or hold-up alarms, and contact with the security center and 911 at all times while product is on board",
+        "No markings that show cannabis or another licensee's name or logo. Product not visible from outside",
+        "Sealed, tamper-evident containers that the crew cannot open, with tracking devices watched remotely",
+        "Vehicle never left unattended, and only the assigned employee controls it",
+        "In an emergency stop, notify the security center or ALEA and fill out the Commission's incident report form",
+        "Theft, diversion or loss reported to the Commission and law enforcement within 24 hours"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-7"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11; Ala. Admin. Code r. 538-X-10-.09(3)(h), 538-X-10-.04(10)",
+      "must_include": [
+        "24-hour commercial-grade alarms on every entry point and perimeter window, with motion detectors and pressure switches wherever cannabis is handled",
+        "Duress, panic and hold-up alarms within reach of reception and staff near entrances and exits",
+        "24-hour video and audio, inside and outside, clear enough to identify people, with date and time shown and sound at 20 decibels or more",
+        "Recordings kept at least 60 days, or longer on request. Recordings of actual or attempted diversion kept two years or until the matter is resolved, whichever is longer",
+        "Fencing or barriers around the site, with lighting good enough for the cameras from dusk to dawn",
+        "Reinforced outside doors, walls and windows. Doors stay locked, open by keycard for staff and authorized people, and let people out in an emergency",
+        "At least one security guard at each facility during operating hours",
+        "Cannabis handled and stored in a secured, locked room or vault with strict access controls",
+        "Theft, diversion or loss reported to the Commission and law enforcement within 24 hours of the event or of finding it",
+        "Alarm details, camera maps, maintenance logs and lists of authorized users ready for the Commission on request",
+        "Tag-in and tag-out at building entrances and exits and at the testing area",
+        "Testing space that stands alone or is kept apart from other uses",
+        "Communication devices that all staff can use"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-10"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
         "all"
       ],
-      "citation": "Ala. Admin. Code 538-X-4-.07(12)(o)11",
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)5, (12)(o)11(xiii); Ala. Code §§ 20-2A-8(a), 20-2A-59, 20-2A-60(a)(7)-(8)",
       "must_include": [
-        "Alarms with motion detectors, pressure switches, and duress and hold-up alarms",
-        "24-hour interior and exterior video with audio and date/time stamp, kept 60 days (2 years if tied to diversion)",
-        "At least one security guard during operating hours",
-        "Keycard exterior doors, locked vault, fencing and lighting",
-        "Theft or diversion reported within 24 hours"
+        "Written Criminal Activity Plan, kept at all times and reviewed at least once a year",
+        "Steps to take when you find crime involving product you hold",
+        "Protection for employees and the public",
+        "Report to the Commission and law enforcement within 24 hours",
+        "Preserve product and make reasonable efforts to keep medicine available to patients",
+        "Tracking software that reports loss, theft, diversion and inventory discrepancies",
+        "Background checks before anyone gets access to cannabis or facilities"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-statute"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(viii)-(ix), (xi)-(xii); Ala. Admin. Code r. 538-X-4-.24(1)",
+      "must_include": [
+        "Log of everyone on the premises with name, date, time in and time out, plus the reason for anyone who is not an employee",
+        "Log kept at least two years",
+        "Visitor pass or AMCC Official pass worn at all times by visitors, Commission members and inspectors",
+        "Employee ID badges worn on duty",
+        "People who are not registered agents follow the visitor rules",
+        "Access to cannabis storage limited to essential staff by position",
+        "Dispensaries: only registered patients, caregivers and authorized people past the entrance"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "testing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.04, 538-X-4-.05(5), 538-X-4-.07(12)(j), (m), (o)7-8, 538-X-4-.24",
+      "must_include": [
+        "Agent registration through the AMCC portal, with state (ALEA) and FBI background checks, renewed each year",
+        "Commission foundations course within 60 days of agent registration",
+        "At least six hours of approved education each full calendar year after that",
+        "Certificates signed by the worker and an HR director or other oversight person, kept three years",
+        "IT certification before anyone uses the patient registry, AMCC website or tracking system",
+        "Employee handbook and policies manual that cover every operating plan item",
+        "Alcohol, smoke and drug-free workplace policy and non-discrimination policy, reviewed every year",
+        "Employee safety plan in line with OSHA standards for similar businesses, reviewed every year",
+        "Roster of leaders and employees current to within 30 days",
+        "Commission notified immediately when an agent leaves"
+      ],
+      "source_ids": [
+        "al-538-x-4"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.04, 538-X-4-.05(5), 538-X-4-.07(12)(j), (m), (o)7-8, 538-X-4-.24, 538-X-8-.03(2)-(4), (7)",
+      "must_include": [
+        "Agent registration through the AMCC portal, with state (ALEA) and FBI background checks, renewed each year",
+        "Commission foundations course within 60 days of agent registration, then six hours of approved education each full calendar year",
+        "Certified dispensers: Commission certification, a medical cannabis foundations course before starting, and two years of related education or experience",
+        "Certified dispensers: 10 more hours of approved education a year",
+        "A certified dispenser on duty whenever the site is open",
+        "What staff may explain (how to take it, side effects, interactions) and what goes to the physician (safety, effectiveness, dose, product type)",
+        "IT certification before anyone uses the patient registry, AMCC website or tracking system",
+        "Certificates kept three years",
+        "Handbook with drug-free workplace, non-discrimination and safety policies, reviewed every year",
+        "Commission notified immediately when an agent leaves"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.04, 538-X-4-.07(12)(j), (o)7-8, 538-X-4-.24, 538-X-7-.03(2)(c), 538-X-7-.05",
+      "must_include": [
+        "Drivers at least 21 with three years of driving experience",
+        "No conviction on the rule's list in the last eight years for leaders, drivers or passengers",
+        "Five hours of training a year on driver safety and transport procedures, on top of general training",
+        "Foundations course within 60 days of agent registration, then six hours of approved education each full calendar year",
+        "Training on what to do in a law enforcement inspection, and ID card carried at all times",
+        "Employee handbook with a drivers' manual",
+        "Commercial driver training and license where the law requires one",
+        "Certificates kept three years",
+        "Commission notified immediately when an agent leaves"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-7"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)1-2; Ala. Admin. Code r. 538-X-4-.05(1); Ala. Code §§ 20-2A-59(c), 20-2A-60(a)(8)",
+      "must_include": [
+        "Written storage and maintenance plan, reviewed every year",
+        "Storage with controlled moisture and temperature and no pests",
+        "Product kept secure, separated and labeled, with access limited by position",
+        "Inventory steps in the IT plan, including any outside inventory system",
+        "All inventory and transactions entered in the state system, updated at least daily",
+        "Your own schedule for physical counts, since the rules set none, and steps for a count that does not match",
+        "Theft or loss reported within 24 hours"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-statute"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "distribution"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.05; Ala. Admin. Code r. 538-X-4-.07(12)(o)1; Ala. Code §§ 20-2A-59(c), 20-2A-60(a)",
+      "must_include": [
+        "Written IT plan reviewed every year, with proof of access to the tracking system (Metrc), the patient registry and the AMCC website as needed",
+        "Every transaction and all inventory entered, updated by the next business day",
+        "Any outside software connects to the state system and has the 18 functions the law lists, including waste, recalls, lab results and adverse reactions",
+        "Named liaison to the Commission",
+        "IT certification for staff who use the systems",
+        "Network security that meets ISA/IEC 62443",
+        "Data kept confidential",
+        "Records kept at least six years",
+        "Dispensaries: each sale entered in the patient registry and the tracking system when it happens",
+        "Transporters: route plan and manifest entered before each trip"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-statute",
+        "al-538-x-7",
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.05, 538-X-10-.04(14)",
+      "must_include": [
+        "Entry for every sample: licensee, source, size, collection date and time, transporter, arrival, batch tag and storage conditions",
+        "Entry for every test: start and end times, type, amount used, results, follow-up steps, and disposal or return",
+        "Updates by the next business day and records kept at least six years",
+        "Named liaison to the Commission and IT certification for staff who use the system",
+        "Network security that meets ISA/IEC 62443"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-10"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.04(2), 538-X-4-.05(1), 538-X-4-.07, 538-X-4-.07(12)(o)11(ix)-(x), 538-X-4-.24(4), 538-X-5-.05(3)(c), 538-X-7-.03(2)(c)8(v)(XV)",
+      "must_include": [
+        "Tracking records: at least six years, longer if the Commission, law enforcement or a court asks",
+        "Training certificates: at least three years",
+        "Logs of people on the premises: at least two years",
+        "Video: at least 60 days, and two years or until resolved for diversion",
+        "Agent records and background checks kept and given to the Commission on request",
+        "Operating plans kept where inspectors can reach them on site, with documents current to within 30 days",
+        "Cultivators: quarterly pesticide test records at least two years",
+        "Transporters: route plans, manifests, logs, freight bills, repair records and insurance papers at least two years"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-5",
+        "al-538-x-7"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "distribution"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)10; Ala. Code § 20-2A-60(a)(1), (4)",
+      "must_include": [
+        "Written waste and disposal plan, kept at all times and reviewed at least once a year",
+        "Tracking and disposal of all waste, including every part of the plant",
+        "No part left usable or recognizable as cannabis",
+        "Your own method written down, since the rule sets no mix ratio, waiting period or witness rule",
+        "Destruction of plants, batches and products entered in the tracking system",
+        "Loss of waste reported to the Commission within 24 hours"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-statute"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)10; Ala. Admin. Code r. 538-X-10-.04(14), 538-X-10-.08",
+      "must_include": [
+        "Written waste and disposal plan, reviewed at least once a year",
+        "Failed samples kept 30 days in a cool, dry place, longer if the Commission asks, then disposed of",
+        "Disposal or return of each sample entered in the tracking system",
+        "No part left usable or recognizable as cannabis"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-10"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)3; Ala. Admin. Code r. 538-X-5-.04(3)(c), 538-X-5-.05(3), 538-X-10-.08",
+      "must_include": [
+        "Quality plan that names each production step, the tests at each stage and whether each is in-house, private or official",
+        "Official samples collected by a State Testing Laboratory: 10 to 30 grams from one batch",
+        "No sale or transfer until the lab clears the batch in writing",
+        "Lab sampling at least every quarter at your cost, with records kept two years",
+        "Rest of the lot held back, stored secure, cool and dry",
+        "Failed test: decide within seven days to accept and destroy, retest, challenge or remediate",
+        "If a retest fails the same test, destroy the whole batch and record it"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-5",
+        "al-538-x-10"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)3; Ala. Admin. Code r. 538-X-6-.04, 538-X-6-.06(3)(c), 538-X-10-.08",
+      "must_include": [
+        "Quality plan with each step, the tests at each stage and who runs them",
+        "Samples: the lesser of 1% of the production run's weight or 10 units",
+        "Products shown to meet intended purity and to be reliably free of toxins and contaminants",
+        "No sale or transfer until the lab clears the batch in writing",
+        "Failed test: decide within seven days to accept and destroy, retest, challenge or remediate",
+        "A failed sample fails the entire batch",
+        "If a retest fails the same test, destroy the whole batch and record it"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-6",
+        "al-538-x-10"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)3; Ala. Admin. Code r. 538-X-8-.02(6)(a), 538-X-8-.05(3)(a)",
+      "must_include": [
+        "Quality plan for each facility with the tests, when they run and whether each is in-house, private or official",
+        "Only tested product that is properly packaged and labeled goes on sale",
+        "Plan to return, remediate or destroy failed samples, recorded in the tracking system"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-10-.03 to 538-X-10-.08, 538-X-10-.09(3)(b), (f)",
+      "must_include": [
+        "Collection steps that protect each sample's identity and keep it free of cross-contamination",
+        "Chain of custody: condition on arrival, everyone who handled it, storage, and disposal or return",
+        "Three samples collected at once: one tested and two held by the licensee in secure quarantine",
+        "Official tests kept apart from private tests, with one lab per batch",
+        "Required tests: cannabinoids, terpenes, heavy metals, residual solvents, microbials, mycotoxins and pesticides",
+        "Certificate of analysis to the licensee within two business days",
+        "ISO/IEC 17025 methods, accreditation plan, and proficiency testing at least once every 12 months",
+        "Scientific director on staff. No testing without one",
+        "Failed samples kept 30 days"
+      ],
+      "source_ids": [
+        "al-538-x-10"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)4; Ala. Admin. Code r. 538-X-5-.04(3)(h), 538-X-6-.06(3)(h)",
+      "must_include": [
+        "How you learn of an adverse event",
+        "What triggers a recall, and when retesting or remediation is possible",
+        "Named people in charge",
+        "Safety of employees and others on site",
+        "Notice to licensees and the Commission through the tracking system, and to other authorities",
+        "Recalled product returned, remediated and approved, or destroyed",
+        "Reports to the Commission and other regulators on the response",
+        "Steps to stop more contamination and keep safe product available to patients",
+        "Root cause review and changes to prevent a repeat",
+        "Review at least once a year"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-5",
+        "al-538-x-6"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)4; Ala. Admin. Code r. 538-X-8-.05(3)(l)",
+      "must_include": [
+        "Notice to the processor or integrated facility that made the product, and to the Commission",
+        "What triggers a recall",
+        "Named people in charge",
+        "Product returned or destroyed",
+        "Public safety steps and reports",
+        "Root cause review afterward",
+        "Reasonable efforts to keep medicine available to patients",
+        "Review at least once a year"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "recall",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)4",
+      "must_include": [
+        "Steps to take when you find contamination",
+        "Protection for employees and the public",
+        "Notice to the proper authorities",
+        "Retesting or remediation explored",
+        "Proper disposal of contaminated product",
+        "Reasonable efforts to keep medicine available to patients",
+        "Review at least once a year"
       ],
       "source_ids": [
         "al-538-x-4"
@@ -712,51 +1901,266 @@
       "policy": "recall",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "Ala. Admin. Code 538-X-4-.07(12)(o)",
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)4; Ala. Admin. Code r. 538-X-10-.09(3)(g)",
       "must_include": [
-        "Contamination and Recall Plan reviewed every year",
-        "Employee safety",
-        "Notifying authorities",
-        "Retesting or remediation",
-        "Proper disposal",
-        "Preserving product and keeping medicine available to patients who depend on it"
+        "Notice to the licensee of a failed test or adverse event",
+        "What requires a recall, and advice on retesting or remediation",
+        "Staff named to work with the licensee",
+        "Notice to other licensees and the Commission through the tracking system",
+        "Product returned, remediated and approved, or destroyed",
+        "Reports to the Commission on the response",
+        "Help finding the cause and fixing procedures",
+        "Licensee and public advisories when needed",
+        "Review at least once a year"
       ],
       "source_ids": [
-        "al-538-x-4"
+        "al-538-x-4",
+        "al-538-x-10"
       ]
     },
     {
-      "policy": "quality-testing",
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-6-.04(2), 538-X-6-.05, ch. 538-X-6 Appendix A (amended eff. June 14, 2026); Ala. Code § 20-2A-63(d)-(h)",
+      "must_include": [
+        "Child-resistant, tamper-evident package that names the processor and product type and does not appeal to minors",
+        "Label readable at a sixth-grade level: product type, lot and batch numbers, grower and processor names and license IDs, cannabinoid content and potency, and amount or count",
+        "Universal state symbol in color, at least 1/2 by 1/2 inch, on the main display panel",
+        "The words 'Keep out of reach of children'",
+        "The required warning on drowsiness, alcohol, driving and machinery, other medicines, pregnancy and breastfeeding, on the label or an insert",
+        "QR or approved code with source, processor, product type, processing and packaging dates, lab approval date, expiration date and Alabama Poison Control contact information",
+        "No false statements or health claims",
+        "Gel cubes and lozenges in peach flavor only, with no candy, human, animal or fruit shapes"
+      ],
+      "source_ids": [
+        "al-538-x-6",
+        "al-statute"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-8-.02(6)(a), 538-X-8-.03(6)",
+      "must_include": [
+        "Sell only tested, properly packaged and labeled product that bears the state symbol",
+        "Attach at each sale: patient name and card number, and any caregiver's name and card number",
+        "Physician name and contact information",
+        "Amount and type of product, dosing comments and maximum daily dose",
+        "Date and time of the sale"
+      ],
+      "source_ids": [
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-5-.04(3)(f)",
+      "must_include": [
+        "QR or other digital code on each batch and container",
+        "Code shows the grower and facility, plant tag or harvest batch number, harvest date, expiration date (or a note that none applies) and lab approval date"
+      ],
+      "source_ids": [
+        "al-538-x-5"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.17, 538-X-7-.08; Ala. Code § 20-2A-61",
+      "must_include": [
+        "Every name, logo, sign and ad sent to the AMCC before use, with a final copy and a statement that no real patient appears",
+        "14 days for the AMCC to review. Use is allowed if it does not act in that time",
+        "No billboards, radio, TV, social media or other internet platforms, handheld signs, public handbills, vehicle or transit ads, or public property",
+        "No ads within 500 feet of a prohibited facility or a place that attracts minors",
+        "Free-standing outdoor signs no larger than 16 by 18 inches. Product and strain signs never lit",
+        "No cannabis brand names or graphics on the outside of buildings or vehicles, and no product visible from outside",
+        "No cartoons, slang, endorsements, attacks on competitors or unsupported health claims",
+        "Website asks users to confirm they are not minors, takes no orders and hosts no reviews",
+        "No apparel or merchandise sales",
+        "Transporters may show their own name or logo on vehicles, with nothing that signals cannabis"
+      ],
+      "source_ids": [
+        "al-538-x-4",
+        "al-538-x-7",
+        "al-statute"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "distribution"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-7-.02(3)-(4), 538-X-7-.03(2)(c)8(v), 538-X-7-.06, 538-X-7-.07 (.03 and .07 amended eff. June 14, 2026)",
+      "must_include": [
+        "Route plan and Commission-approved manifest entered in the tracking system before each trip",
+        "Manifest lists everyone in the vehicle, the destination, weight and description of each package, total count, loading and delivery times, who had custody, and handling or storage instructions",
+        "Signed by the sender's employee, the driver and the receiver's employee",
+        "Type and quantity checked against the manifest at delivery, and the system updated",
+        "Moisture and temperature control that suits the customer licensee",
+        "Set route followed. Alternate routes called in to the security office. Every stop logged with reason, length and place",
+        "Two people when there is more than one stop or more than 10 miles with product. One is enough to or from a testing lab",
+        "No passengers who are not employees, no patients or caregivers, no other cargo and no home delivery",
+        "Vehicle care and maintenance policy",
+        "Trip, repair and insurance records kept at least two years"
+      ],
+      "source_ids": [
+        "al-538-x-7"
+      ]
+    },
+    {
+      "policy": "transport",
       "required": "required",
       "applies_to": [
         "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-5-.03(4), 538-X-5-.04(3)(f), 538-X-6-.03(4), 538-X-6-.06(3)(f), 538-X-8-.02(4), 538-X-8-.05(3)(j)",
+      "must_include": [
+        "Written receiving and shipping plan",
+        "Only a licensed secure transporter moves product, even between your own sites",
+        "Every batch and container coded before it ships",
+        "Accurate, signed manifest for each load in and out",
+        "Incoming product checked against the manifest",
+        "Each load logged in the tracking system with date and time"
+      ],
+      "source_ids": [
+        "al-538-x-5",
+        "al-538-x-6",
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-7-.01, 538-X-7-.03(2)(c)8(v), 538-X-10-.03, 538-X-10-.09(3)(e)",
+      "must_include": [
+        "Licensee, batch or lot number and weight recorded at pickup",
+        "Samples in a locked, tamper-evident container the driver cannot open",
+        "One employee may drive. No transporter license or fee needed",
+        "Only cargo tied to testing. Samples from different stops kept separate and secure",
+        "Receiving and shipping plan with coded batches, manifests, and date and time logged in the tracking system",
+        "Cannabis returned only to the licensed facility it came from"
+      ],
+      "source_ids": [
+        "al-538-x-7",
+        "al-538-x-10"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-2-.07(4)-(10), 538-X-8-.02(4)-(6), 538-X-8-.03(1)-(7)",
+      "must_include": [
+        "Card shown at entry and again before the sale, with a number that matches the registry",
+        "Before each sale, check that the card is valid, unexpired and not revoked",
+        "Type and amount match the physician certification and stay within the 60-day limit: days left in the period minus dosages already bought in it",
+        "No sales to people from other states, unregistered residents, or patients under 19 without their caregiver",
+        "Certified dispenser on duty and signing off on every sale",
+        "Each sale entered in the patient registry and the tracking system",
+        "Next supply sold only in the last 10 days of the 60-day period",
+        "Dose and product questions sent to the physician",
+        "No use on the premises",
+        "Plan for education at the point of sale by the certified dispenser"
+      ],
+      "source_ids": [
+        "al-538-x-2",
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-5-.05(3), 538-X-10-.04(6), 538-X-4-.07(12)(o)2",
+      "must_include": [
+        "Full compliance with Alabama pesticide laws and product labels",
+        "No prohibited pesticides. Any confirmed amount fails the test",
+        "Lab sampling at least every quarter, with records kept two years",
+        "Ready for random Commission pesticide tests",
+        "Storage kept free of pests"
+      ],
+      "source_ids": [
+        "al-538-x-5",
+        "al-538-x-10",
+        "al-538-x-4"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
         "manufacturing"
       ],
-      "citation": "Ala. Admin. Code 538-X-4-.07(12)(o)",
+      "citation": "Ala. Admin. Code r. 538-X-6-.04(1)-(2), 538-X-4-.07(12)(o)2; Ala. Code § 20-2A-63(c)",
       "must_include": [
-        "Quality Assurance Plan",
-        "No transfer or sale before written lab clearance"
+        "Documented good quality practices and current Good Manufacturing Practices",
+        "Products reliably free of toxins and contaminants",
+        "Only pharmaceutical grade excipients",
+        "Storage with controlled moisture and temperature and no pests"
+      ],
+      "source_ids": [
+        "al-538-x-6",
+        "al-538-x-4",
+        "al-statute"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "retail",
+        "distribution",
+        "testing"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)2",
+      "must_include": [
+        "Storage kept free of pests, with moisture and temperature controlled",
+        "Stored items secure, separated and labeled",
+        "Yearly review of the storage plan"
       ],
       "source_ids": [
         "al-538-x-4"
       ]
     },
     {
-      "policy": "waste",
+      "policy": "water-environment",
       "required": "required",
       "applies_to": [
         "all"
       ],
-      "citation": "Ala. Admin. Code 538-X-4-.07(12)(o)10, (12)(o)11(x); 538-X-4-.05(1); 538-X-4-.08(4)",
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(n)11",
       "must_include": [
-        "Tracking and disposal of all waste cannabis, including all plant parts",
-        "Disposal leaves nothing usable or recognizable as cannabis",
-        "Report any loss of cannabis or cannabis waste, or any material breach of this plan, to the Commission promptly and no later than 24 hours after it happens or is discovered",
-        "Keep camera recordings of destruction at least 60 days, longer if the Commission, its inspectors or law enforcement ask; keep recordings of actual or attempted diversion for the longer of 2 years or until the matter is resolved",
-        "Keep waste tracking records at least 6 years, or longer if the Commission, law enforcement or a court asks",
-        "Write down the licensee's own disposal method; chapter 538-X-4 sets no mix ratio, waiting period or witness rule for waste, only the tracking plan, the unusable-and-unrecognizable standard and at least yearly review of the plan"
+        "Environmental impact statement in the business plan for each facility",
+        "Expected effect on the local environment over the next three to five years",
+        "How you work with environmental agencies",
+        "Steps to reduce the carbon footprint",
+        "Kept current to within 30 days for each inspection"
       ],
       "source_ids": [
         "al-538-x-4"
@@ -768,64 +2172,32 @@
       "applies_to": [
         "all"
       ],
-      "citation": "Ala. Admin. Code 538-X-4-.07(12)(o)",
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)6",
       "must_include": [
-        "Emergency Procedures and Disaster Plan reviewed every year",
-        "Criminal Activity Plan reviewed every year"
+        "Written emergency and disaster plan, kept at all times and reviewed at least once a year",
+        "Steps to protect employees and others on the premises",
+        "The emergencies and natural disasters you can reasonably expect",
+        "How product is preserved",
+        "Reasonable efforts to keep medicine available to patients"
       ],
       "source_ids": [
         "al-538-x-4"
-      ]
-    },
-    {
-      "policy": "employee-training",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Ala. Admin. Code 538-X-4-.04, -.07(12)(j); 538-X-8-.03(3)-(4); 538-X-7-.05",
-      "must_include": [
-        "Employee Handbook and Policies and Procedures Manual",
-        "Foundations course within 60 days of agent registration; six hours of continuing education a year (538-X-4)",
-        "Certified dispensers: foundations course before starting, ten hours of approved continuing education a year, two years of related education or experience",
-        "Secure transporter personnel: five hours of training a year, including law enforcement inspection procedures",
-        "Training certificates kept three years",
-        "Alcohol, smoke and drug-free workplace and non-discrimination policies; Employee Safety Plan aligned with OSHA"
-      ],
-      "source_ids": [
-        "al-538-x-4",
-        "al-538-x-8",
-        "al-538-x-7"
       ]
     },
     {
       "policy": "patient-privacy",
       "required": "required",
       "applies_to": [
-        "all"
+        "retail"
       ],
-      "citation": "Ala. Admin. Code 538-X-4-.07(12)(o); -.05",
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)9; Ala. Admin. Code r. 538-X-4-.05(2), (7), 538-X-8-.05(3)(e)",
       "must_include": [
-        "Confidential Information and Cybersecurity Plan reviewed every year",
-        "IT Plan reviewed every year",
-        "Systems meet ISA/IEC 62443 standards"
-      ],
-      "source_ids": [
-        "al-538-x-4"
-      ]
-    },
-    {
-      "policy": "inventory",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Ala. Admin. Code 538-X-4-.07(12)(o); 538-X-8-.02(6)(b)",
-      "must_include": [
-        "Cannabis Storage and Maintenance Plan reviewed every year",
-        "Inventory protocols in the IT Plan",
-        "Account for all inventory and enter every transaction in the state tracking system",
-        "Report theft or loss within 24 hours"
+        "Confidentiality protocols that follow HIPAA",
+        "Cybersecurity plan for patient and caregiver data",
+        "Covers what is said, kept on paper and stored on computers",
+        "Network security that meets ISA/IEC 62443",
+        "Patient registry and tracking data kept confidential",
+        "Reviewed at least once a year"
       ],
       "source_ids": [
         "al-538-x-4",
@@ -833,63 +2205,81 @@
       ]
     },
     {
-      "policy": "track-trace",
+      "policy": "patient-privacy",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "distribution",
+        "testing"
       ],
-      "citation": "Ala. Admin. Code 538-X-4-.05; 538-X-8-.02(6), -.03(6), -.05(3)(j); Ala. Code § 20-2A-60",
+      "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)9; Ala. Admin. Code r. 538-X-4-.05(2), (7)",
       "must_include": [
-        "Use a third-party tracking system that interfaces with the Statewide Seed-to-Sale Tracking System, or enter data directly if the state allows",
-        "Track all plants, products and patient and caregiver purchase totals",
-        "Update tracking no less than daily (next business day after new information)",
-        "Name a liaison to the AMCC for the tracking system",
-        "Log incoming and outgoing product with date and time; dispensers record each sale at the time of dispensing",
-        "Receive lab results electronically; system cross-checks that buyers are registered patients or caregivers",
-        "Keep tracking records at least 6 years"
-      ],
-      "source_ids": [
-        "al-538-x-4",
-        "al-538-x-8",
-        "al-statute"
-      ]
-    },
-    {
-      "policy": "advertising",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Ala. Admin. Code 538-X-4-.17 and 538-X-8-.21; Ala. Code § 20-2A-61",
-      "must_include": [
-        "Submit ads to the AMCC before use; AMCC has 14 days to review",
-        "No billboards, radio, TV, social media or other internet platforms, handheld signs, public handbills, vehicles or transit, or public property",
-        "Ads are not allowed within 500 feet of a prohibited facility or likely to reach minors",
-        "Free-standing exterior signs no larger than 16 by 18 inches; product or strain signs never lit",
-        "No brand names or cannabis graphics on building or vehicle exteriors; no product visible from outside",
-        "No health or therapeutic claims without substantial clinical data",
-        "No apparel or merchandise sales (staff ID clothing only)"
-      ],
-      "source_ids": [
-        "al-538-x-4",
-        "al-538-x-8",
-        "al-statute"
-      ]
-    },
-    {
-      "policy": "visitor-access",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "Ala. Admin. Code 538-X-4-.07(11)",
-      "must_include": [
-        "Log of everyone on premises with name, date, entry and exit times, and purpose for non-employees",
-        "Keep the log two years",
-        "Visitor or AMCC Official passes"
+        "Confidential information and cybersecurity plan, reviewed at least once a year",
+        "Covers what is said, kept on paper and stored on computers",
+        "Network security that meets ISA/IEC 62443",
+        "Tracking system data kept confidential"
       ],
       "source_ids": [
         "al-538-x-4"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "Ala. Code § 20-2A-60(a)(9); Ala. Admin. Code r. 538-X-5-.04(3)(h)1, 538-X-6-.06(3)(h)1, 538-X-8-.05(3)(l)",
+      "must_include": [
+        "A way for patients, caregivers and stores to report a bad reaction or a product problem",
+        "Reports of adverse reactions and dose or effectiveness problems recorded in the tracking software",
+        "Who decides whether a report triggers the recall plan",
+        "Dose and safety questions sent to the patient's physician"
+      ],
+      "source_ids": [
+        "al-statute",
+        "al-538-x-5",
+        "al-538-x-6",
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "Ala. Admin. Code r. 538-X-8-.05(3)(h), (m)9-10, 538-X-8-.03(8)",
+      "must_include": [
+        "Written plan for handling money that meets local, state and federal rules",
+        "How taxes are allocated at the time the law requires, and paid",
+        "Strict access controls where the day's cash is handled",
+        "Start-of-day and end-of-day steps for moving cash"
+      ],
+      "source_ids": [
+        "al-538-x-8"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "Ala. Code §§ 20-2A-21(b), 20-2A-32; Ala. Admin. Code r. 538-X-2-.08(3)",
+      "must_include": [
+        "Nothing of value to Commission members or employees: no gift, favor, merchandise, donation or contribution",
+        "No payment to a certifying physician for sending patients to a dispensary",
+        "No ownership, board seat or job for a certifying physician",
+        "No physician advertising inside a dispensary",
+        "No free samples to patients or caregivers"
+      ],
+      "source_ids": [
+        "al-statute",
+        "al-538-x-2"
       ]
     },
     {
@@ -898,78 +2288,19 @@
       "applies_to": [
         "all"
       ],
-      "citation": "Ala. Admin. Code 538-X-4-.08, -.16",
+      "citation": "Ala. Admin. Code r. 538-X-4-.08, 538-X-4-.16, 538-X-4-.21, 538-X-4-.24(5) (.08, .16 and .24 eff. June 14, 2026)",
       "must_include": [
-        "Prior approval for transfers, sales, leases and ownership changes",
-        "Public hearing for controlling changes",
-        "Owner death reported within 30 days",
-        "Injury, loss or material breach reported within 24 hours"
+        "Approval before a transfer, a move, a management change or an ownership change that is more than de minimis",
+        "If approval first is not feasible, written notice within 30 days after a material change",
+        "Public hearing for a change of control",
+        "An owner's death reported in writing within 30 days",
+        "Injury, loss or material breach reported within 24 hours",
+        "60 days' notice before you surrender a license and stop",
+        "Commission notified immediately when an agent leaves",
+        "No owner with an interest in another licensee"
       ],
       "source_ids": [
         "al-538-x-4"
-      ]
-    },
-    {
-      "policy": "transport",
-      "required": "required",
-      "applies_to": [
-        "distribution"
-      ],
-      "citation": "Ala. Admin. Code 538-X-7-.02, -.03, -.05, -.06, -.07 (.03, .05, .07 amended eff. June 14, 2026)",
-      "must_include": [
-        "Commission-approved manifest entered in the seed-to-sale system before transport: crew names, destination, package weights and count, times, custody handoffs, handling instructions",
-        "Manifest signed by sender, driver and receiver; contents checked against it at delivery and the system updated",
-        "Route plan entered before transport; alternate routes called in to the security office; every stop logged with reason, length and place",
-        "Two-person crew for more than one stop or over ten miles (one person allowed to or from a testing lab); no other passengers, patients or caregivers",
-        "Crew 21+, three years' driving experience, no disqualifying convictions in eight years, ID card carried, five hours of training a year",
-        "Locked, alarmed, unmarked vehicle with GPS and audio-video recording to the security center; product unseen, in sealed tamper-evident tracked containers",
-        "Vehicle never left unattended; emergency stops reported to the security center or ALEA with a Commission incident report",
-        "Keep route plans, manifests, logs, maintenance and insurance records at least two years"
-      ],
-      "source_ids": [
-        "al-538-x-7"
-      ]
-    },
-    {
-      "policy": "sales-id",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "Ala. Admin. Code 538-X-8-.02(4)-(6), -.03(1)-(7)",
-      "must_include": [
-        "Sell only to registered Alabama patients or caregivers, on site; confirm the card is valid, current, unexpired and unrevoked",
-        "No sales to non-residents, unregistered residents or out-of-state cardholders",
-        "Certified dispenser on duty whenever open and signs off on every sale",
-        "Product type and amount must match the physician certification and stay within the 60-day daily dosage purchase limit",
-        "Enter each sale in the patient registry and the seed-to-sale system",
-        "Label each package with patient and caregiver names and card numbers, physician contact, product, dose comments, maximum daily dose, and dispensing date and time",
-        "Dispensers may explain use and side effects but refer dosage and product choice questions to the physician"
-      ],
-      "source_ids": [
-        "al-538-x-8"
-      ]
-    },
-    {
-      "policy": "packaging-labeling",
-      "required": "required",
-      "applies_to": [
-        "manufacturing",
-        "retail"
-      ],
-      "citation": "Ala. Admin. Code 538-X-6-.04(2), -.05 and 538-X-6-A (amended eff. June 14, 2026); 538-X-8-.02(6)(a)",
-      "must_include": [
-        "Child-resistant, tamper-evident packaging that identifies the processor and product type and does not appeal to minors",
-        "Label: product type, lot and batch numbers, cultivator and processor names and license IDs, cannabinoid content and potency, amount or count",
-        "Universal State symbol in color, at least 1/2 by 1/2 inch, on the principal display panel",
-        "Prescribed warning (drowsiness, alcohol, driving or machinery, drug interactions, pregnancy) and 'Keep out of reach of children'",
-        "QR or digital code tied to the seed-to-sale system with processing, packaging, lab approval and expiration dates",
-        "Readable at a sixth-grade level; no false or health-benefit claims",
-        "Gelatin cubes and lozenges in the single universal flavor (peach); dispensaries sell only tested, properly packaged and labeled product"
-      ],
-      "source_ids": [
-        "al-538-x-6",
-        "al-538-x-8"
       ]
     }
   ],
@@ -978,7 +2309,7 @@
       "id": "caps-and-fees",
       "title": "Few licenses and $40,000 a year to hold one",
       "who": "Small and first-time operators",
-      "problem": "The law allows 12 cultivators, 4 processors and 4 dispensaries. Each pays $40,000 a year (integrated facilities $50,000) after a $2,500 application, and late renewal adds a daily penalty.",
+      "problem": "The law allows 12 cultivators, 4 processors and 4 dispensaries. Each pays $40,000 a year (integrated facilities $50,000) after a $2,500 application. A late renewal adds $2,500 and a daily penalty of 10 times the daily fee, which is about $1,096 a day on a $40,000 license.",
       "elsewhere": "Mississippi licenses micro-cultivators up to 1,000 sq ft for a $1,500 application and $2,000 a year.",
       "reform_ideas": [
         {
@@ -991,7 +2322,7 @@
       ],
       "source_ids": [
         "al-statute",
-        "al-amcc-fees",
+        "al-538-x-1",
         "ms-mmcp-regs"
       ]
     },
@@ -999,8 +2330,8 @@
       "id": "no-flower",
       "title": "No flower, vapes or edibles beyond gel cubes",
       "who": "Patients, and growers who could sell flower directly",
-      "problem": "Raw plant material, smoking, vaping and cannabis foods are excluded; every gram a cultivator grows has to go through one of 4 processors (or an integrated facility) before a patient can buy it.",
-      "elsewhere": "Utah allows patients up to 113 grams of unprocessed flower in a 28-day period.",
+      "problem": "Raw plant material, smoking, vaping and cannabis foods are excluded. Everything a cultivator grows has to go through one of 4 processors before a patient can buy it.",
+      "elsewhere": "Utah lets patients buy up to 113 grams of unprocessed flower in 28 days.",
       "reform_ideas": [
         {
           "idea": "Allow unprocessed flower in a set medicinal dosage form",
@@ -1017,9 +2348,9 @@
     },
     {
       "id": "tax-on-top",
-      "title": "A 9% tax on top of all other taxes",
+      "title": "A 9% retail tax plus a yearly privilege tax",
       "who": "Patients and dispensaries",
-      "problem": "Retail medical cannabis carries a 9% gross proceeds tax in addition to every other tax, and each licensee also owes the annual privilege tax (up to $15,000) even before it opens.",
+      "problem": "Retail medical cannabis carries a 9% gross proceeds tax on top of all other taxes. Each licensee also owes the annual privilege tax ($100 to $15,000), even in a year with no business activity.",
       "elsewhere": "Utah exempts pharmacy sales of medical cannabis from state sales tax.",
       "reform_ideas": [
         {
@@ -1040,11 +2371,26 @@
       "id": "slow-launch",
       "title": "Years of delay between law and open doors",
       "who": "Patients and license applicants",
-      "problem": "Licenses awarded in 2023 were followed by an administrative stay and new procedural rules addressing litigants' concerns; the AMCC announced only the state's second dispensary opening, in Talladega, in August 2026.",
+      "problem": "The law passed in 2021. Licenses awarded in 2023 were followed by a stay and new procedures. The first dispensary opened in June 2026 and the fifth in November 2026. One dispensary license and all integrated facility licenses were still in dispute, which held up 28 store locations.",
       "elsewhere": null,
       "reform_ideas": [],
       "source_ids": [
-        "al-amcc-news"
+        "al-amcc-news",
+        "al-news-birmingham",
+        "al-news-herald",
+        "al-sb46"
+      ]
+    },
+    {
+      "id": "one-lab",
+      "title": "One active testing lab for the whole state",
+      "who": "Growers, processors and patients",
+      "problem": "No batch can be sold until a State Testing Laboratory clears it, a tiebreak needs a second lab, and a challenge needs two more labs. The November 19, 2026 license list shows one active lab. The other lab license expired December 29, 2025.",
+      "elsewhere": null,
+      "reform_ideas": [],
+      "source_ids": [
+        "al-538-x-10",
+        "al-amcc-license-status"
       ]
     }
   ],
@@ -1053,14 +2399,14 @@
       "display": "$40,000 for a cultivator license",
       "usd": 40000,
       "source_ids": [
-        "al-amcc-fees"
+        "al-538-x-1"
       ]
     },
     "application_fee": {
       "display": "$2,500 for every license type",
       "usd": 2500,
       "source_ids": [
-        "al-amcc-fees",
+        "al-538-x-1",
         "al-statute"
       ]
     },
@@ -1074,28 +2420,30 @@
     "other_cannabis_taxes": {
       "display": "Annual Medical Cannabis Privilege Tax on every licensee, $100 minimum to $15,000 maximum",
       "source_ids": [
-        "al-dor-privilege"
+        "al-dor-mptin",
+        "al-dor-faq"
       ]
     },
     "track_trace_system": {
-      "display": "Statewide Seed-to-Sale Tracking System (vendor not named in the rules read)",
+      "display": "Metrc",
       "source_ids": [
-        "al-538-x-4",
-        "al-statute"
+        "al-amcc-training"
       ]
     },
     "small_or_craft_cultivation_license": {
       "display": "No. One cultivator license type at $40,000",
       "yes": false,
       "source_ids": [
-        "al-amcc-fees"
+        "al-538-x-1",
+        "al-538-x-5"
       ]
     },
     "microbusiness_license": {
-      "display": "No. The integrated facility is the only combined license, capped at 5 and $50,000",
+      "display": "No. The integrated facility is the only combined license, capped at 5 and $50,000 a year",
       "yes": false,
       "source_ids": [
-        "al-amcc-businesses"
+        "al-538-x-9",
+        "al-538-x-1"
       ]
     },
     "license_cap": {
@@ -1103,21 +2451,23 @@
       "yes": true,
       "source_ids": [
         "al-statute",
-        "al-amcc-businesses"
+        "al-538-x-9"
       ]
     },
     "local_opt_out": {
       "display": "Opt-in: dispensing sites only where the city or county has authorized them",
       "yes": true,
       "source_ids": [
-        "al-statute"
+        "al-statute",
+        "al-538-x-8"
       ]
     },
     "delivery_allowed": {
-      "display": "No. Sales happen at dispensing sites",
+      "display": "No. Dispensaries and transporters may not deliver to patients",
       "yes": false,
       "source_ids": [
-        "al-statute"
+        "al-538-x-7",
+        "al-538-x-8"
       ]
     },
     "social_equity_program": {
@@ -1129,10 +2479,11 @@
       ]
     },
     "direct_to_consumer_from_farm": {
-      "display": "No. Cultivators sell to processors; only dispensaries and integrated facilities sell to patients",
+      "display": "No. Cultivators sell to processors. Only dispensaries and integrated facilities sell to patients",
       "yes": false,
       "source_ids": [
-        "al-statute"
+        "al-statute",
+        "al-538-x-5"
       ]
     }
   },
@@ -1168,7 +2519,7 @@
       "publisher": "Alabama Medical Cannabis Commission",
       "title": "Rules and regulations (Ala. Admin. Code 538-X) and statute",
       "url": "https://amcc.alabama.gov/about/resources",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "al-amcc-news",
@@ -1176,23 +2527,31 @@
       "publisher": "Alabama Medical Cannabis Commission",
       "title": "News (license awards, administrative stay, procedural rules, Talladega dispensary opening)",
       "url": "https://amcc.alabama.gov/news/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "al-amcc-businesses",
       "kind": "regulator",
       "publisher": "Alabama Medical Cannabis Commission",
-      "title": "Cannabis Business Applicants (fees and license limits)",
+      "title": "Cannabis Business Applicants (license types, limits, lab offering, forms, local ordinances)",
       "url": "https://amcc.alabama.gov/cannabis-businesses/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "al-amcc-fees",
-      "kind": "regulator",
+      "id": "al-538-x-1",
+      "kind": "statute",
       "publisher": "Alabama Medical Cannabis Commission",
-      "title": "AMCC Schedule of Fees, Penalties and Fines (rev. Dec. 12, 2024)",
-      "url": "https://amcc.alabama.gov/wp-content/uploads/2025/10/AMCC-Schedule-of-Fees-Penalties-Fines-rev.-20241212.pdf",
-      "retrieved_on": "2026-12-18"
+      "title": "Ala. Admin. Code ch. 538-X-1, General Provisions, with Appendix A, Schedule of Fees (fees eff. June 14, 2026)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-1.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-538-x-2",
+      "kind": "statute",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "Ala. Admin. Code ch. 538-X-2, Regulation of Patients and Caregivers (.07 and .10 eff. June 14, 2026)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-2.pdf",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "al-538-x-3",
@@ -1200,23 +2559,119 @@
       "publisher": "Alabama Medical Cannabis Commission",
       "title": "Ala. Admin. Code ch. 538-X-3, Applications and Licensing Requirements (amendments effective June 14, 2026)",
       "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-3.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "al-538-x-4",
       "kind": "statute",
       "publisher": "Alabama Medical Cannabis Commission",
-      "title": "Ala. Admin. Code ch. 538-X-4, Licensee Requirements - Generally",
+      "title": "Ala. Admin. Code ch. 538-X-4, Licensee Requirements - Generally (.04, .08, .16 and .24 eff. June 14, 2026; .06, .18 and .19 repealed)",
       "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-4.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-11-08"
+    },
+    {
+      "id": "al-538-x-5",
+      "kind": "statute",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "Ala. Admin. Code ch. 538-X-5, Regulation of Cultivators (eff. November 14, 2024)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-5.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-538-x-6",
+      "kind": "statute",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "Ala. Admin. Code ch. 538-X-6, Regulation of Processors (538-X-6-.05 and Appendix A effective June 14, 2026)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-6.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-538-x-7",
+      "kind": "statute",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "Ala. Admin. Code ch. 538-X-7, Regulation of Secure Transporters (amendments effective June 14, 2026)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-7.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-538-x-8",
+      "kind": "statute",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "Ala. Admin. Code ch. 538-X-8, Regulation of Dispensaries (eff. October 15, 2022)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-8.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-538-x-9",
+      "kind": "statute",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "Ala. Admin. Code ch. 538-X-9, Regulation of Integrated Facilities (revised November 14, 2024)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-9.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-538-x-10",
+      "kind": "statute",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "Ala. Admin. Code ch. 538-X-10, Regulation of State Testing Laboratories (revised November 14, 2024)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-10.pdf",
+      "retrieved_on": "2026-11-05"
     },
     {
       "id": "al-statute",
       "kind": "statute",
       "publisher": "Alabama Medical Cannabis Commission",
-      "title": "Alabama Medical Cannabis Statute, Code of Ala. Title 20, Chapter 2A (updated November 2024; read through § 20-2A-64)",
+      "title": "Alabama Medical Cannabis Statute, Ala. Code Title 20, Chapter 2A (updated November 2024; §§ 20-2A-1 to 20-2A-64)",
       "url": "https://amcc.alabama.gov/wp-content/uploads/2024/11/Alabama-Medical-Cannabis-Statute-updated-November-2024.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "al-sb46",
+      "kind": "statute",
+      "publisher": "Alabama Legislature (copy hosted by LegiScan)",
+      "title": "SB 46 (2021), enrolled: Darren Wesley Ato Hall Compassion Act, §§ 20-2A-64 to 20-2A-66",
+      "url": "https://legiscan.com/AL/text/SB46/id/2391659/Alabama-2021-SB46-Enrolled.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-amcc-fees",
+      "kind": "regulator",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "AMCC Schedule of Fees, Penalties and Fines (rev. Dec. 12, 2024)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2025/10/AMCC-Schedule-of-Fees-Penalties-Fines-rev.-20241212.pdf",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "al-amcc-license-status",
+      "kind": "regulator",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "License Status Summary, November 19, 2026",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/11/License-Status-Summary-20261119.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "al-amcc-lab-offering",
+      "kind": "regulator",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "2026 State Testing Laboratory License Offering: Requirements and Timeline",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/2026-State-Testing-Laboratory-License-Offering-Timeline.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-amcc-faq",
+      "kind": "regulator",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "Frequently Asked Questions",
+      "url": "https://amcc.alabama.gov/frequently-asked-questions/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-amcc-training",
+      "kind": "regulator",
+      "publisher": "Alabama Medical Cannabis Commission",
+      "title": "Foundations Training Course slide deck (January 2026)",
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/01/Foundations-Training-Course-Slide-Deck.pdf",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "al-20-2a-80",
@@ -1224,15 +2679,7 @@
       "publisher": "CounselStack (Code of Alabama compilation)",
       "title": "Code of Ala. § 20-2A-80, Tax on retail sales of medical cannabis",
       "url": "https://law.counselstack.com/statute/al/20-2A-80",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "al-dor-privilege",
-      "kind": "regulator",
-      "publisher": "Alabama Department of Revenue",
-      "title": "Medical Cannabis Privilege Tax",
-      "url": "https://www.revenue.alabama.gov/tax-types/medical-cannabis-privilege-tax/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "al-dor-faq",
@@ -1240,7 +2687,31 @@
       "publisher": "Alabama Department of Revenue",
       "title": "Medical Cannabis Privilege Tax FAQs",
       "url": "https://www.revenue.alabama.gov/faq-categories/medical-cannabis-privilege-tax",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-dor-mptin",
+      "kind": "regulator",
+      "publisher": "Alabama Department of Revenue",
+      "title": "Form MPT-IN instructions, Initial Medical Cannabis Privilege Tax Return, 2026",
+      "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/03/26mptininstr.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-news-birmingham",
+      "kind": "news",
+      "publisher": "Birmingham Free Press",
+      "title": "First medical cannabis dispensary opens in Birmingham after years of delays (November 24, 2026)",
+      "url": "https://birminghamfreepress.com/2026/11/24/first-medical-cannabis-dispensary-opens-in-birmingham-after-years-of-delays/",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "al-news-herald",
+      "kind": "news",
+      "publisher": "The Marijuana Herald",
+      "title": "Alabama to open two more medical marijuana dispensaries next week (October 30, 2026)",
+      "url": "https://themarijuanaherald.com/2026/10/alabama-to-open-two-more-medical-marijuana-dispensaries-next-week-with-over-2300-patient-cards-issued/",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "al-leg-home",
@@ -1264,7 +2735,7 @@
       "publisher": "Utah Center for Medical Cannabis",
       "title": "Patients",
       "url": "https://medicalcannabis.utah.gov/patients/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "ut-59-12-104-10",
@@ -1273,80 +2744,55 @@
       "title": "Utah Code § 59-12-104.10, Exemption from sales tax for cannabis",
       "url": "https://codes.findlaw.com/ut/title-59-revenue-and-taxation/ut-code-sect-59-12-104-10/",
       "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "al-538-x-8",
-      "kind": "statute",
-      "publisher": "Alabama Medical Cannabis Commission",
-      "title": "Ala. Admin. Code ch. 538-X-8, Regulation of Dispensaries",
-      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-8.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "al-538-x-7",
-      "kind": "statute",
-      "publisher": "Alabama Medical Cannabis Commission",
-      "title": "Ala. Admin. Code ch. 538-X-7, Regulation of Secure Transporters (amendments effective June 14, 2026)",
-      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-7.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "al-538-x-6",
-      "kind": "statute",
-      "publisher": "Alabama Medical Cannabis Commission",
-      "title": "Ala. Admin. Code ch. 538-X-6, Regulation of Processors (538-X-6-.05 and Appendix A effective June 14, 2026)",
-      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-6.pdf",
-      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
     {
-      "url": "https://amcc.alabama.gov/3447/talladega-dispensary-opening/",
-      "on": "2026-12-18",
-      "result": "fetch budget exhausted; article read only as a headline on the AMCC news page"
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/10/CCS-of-Alabama-LLC-dba-Callies-Apothecary-Dispensary-Licensee-Commission-Decision-of-June-11-2026.pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF has no readable text (scanned image). Variance decision not read."
     },
     {
-      "url": "https://amcc.alabama.gov/wp-content/uploads/2024/11/Alabama-Medical-Cannabis-Statute-updated-November-2024.pdf",
-      "on": "2026-12-18",
-      "result": "Text cut off at § 20-2A-64(d)(5); §§ 20-2A-65 to -80 not read from this copy"
+      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/09/20260925-GP6-Wellness-LLC-dba-Bama-Bloom-Initial-Staff-Decision-on-Motion-for-Temporary-Variance.pdf",
+      "on": "2026-12-25",
+      "result": "Opened, but the PDF has no readable text (scanned image). Variance decision not read."
     },
     {
-      "url": "https://amcc.alabama.gov/wp-content/uploads/2026/06/Chapter-538-X-4.pdf",
-      "on": "2026-12-21",
-      "result": "Opened via WebFetch three times; tool served a stored copy dated 2026-11-08 and reported all requested sections present: .02(2)(b)3, (4)(a)2, (4)(b)2; .04(2); .05(1), (4); .07 intro, (12)(j), (m), (n), (o)1-11; .08(4)."
+      "url": "https://alaleg.gov/files/pdf/SearchableInstruments/2021RS/SB46-enr.pdf",
+      "on": "2026-12-25",
+      "result": "Failed at the site. The LegiScan copy of the enrolled act was used for §§ 20-2A-64(d) to 20-2A-66."
+    },
+    {
+      "url": "https://admincode.alaleg.gov/api/chapter/538-X-10",
+      "on": "2026-12-25",
+      "result": "Opened. Appendix A (tests by product) has no readable tables in this copy or in the AMCC copy."
     }
   ],
   "gaps": [
-    "The AMCC pages read today do not describe court cases or orders by name; the litigation is described only as the AMCC states it (administrative stay; procedural rules addressing litigants' concerns). Current license-holder list (License Status Summary PDF) was not read.",
-    "The 9% retail tax comes from a third-party compilation of § 20-2A-80(a); the official statute copy read today stopped before that section.",
-    "Chapters 538-X-5 (cultivators), -6 (processors), -7 (transporters), -8 (dispensaries) and -10 (labs) were not read; packaging/label details and transport rules are therefore limited.",
-    "The seed-to-sale vendor is not named in the rules read.",
-    "Minimum employee age not found in the sources read.",
-    "Banking guidance not found; no banking topic.",
-    "No specific cannabis committee names were confirmed; committees are given as the official House and Senate list pages.",
-    "No anything-of-value or inducement rule between licensees found in Ala. Admin. Code 538-X-4, 538-X-8 or Ala. Code ch. 20-2A as read. The only remuneration bans are for certifying physicians (§ 20-2A-32: no payment to or from licensees for certifying or referring patients) and AMCC members and staff (§ 20-2A-21(b)).",
-    "No inventory count frequency or reconciliation schedule found in 538-X-4 or 538-X-8; chapters 538-X-5, -6, -7, -9 not read.",
-    "The seed-to-sale vendor is not named in the rules or statute read.",
-    "No standard required warning text for ads; AMCC may require a disclosure case by case (538-X-4-.17(4)(b)(1)).",
-    "538-X-8 sets no written refusal procedure; refusal follows from the card and dosage checks",
-    "538-X-7 sets no deadline for reporting transport accidents or theft (the existing security entry has 24-hour theft or diversion reporting from 538-X-4)",
-    "No opacity requirement found in 538-X-6-.05",
-    "538-X-4 (recall, waste, base training items) was not re-read this round; existing recall and waste entries left as they are",
-    "The fetch tool's copy of 538-X-8 showed only 2022 history; the PDF sits in the June 2026 upload folder, so later amendments may exist",
-    "No single general business-record retention period found in ch. 538-X-4; the retention value lists the periods the chapter does set.",
-    "No Commission deadline found for alarm or camera outages, recalls, adverse events or failed tests in ch. 538-X-4; the recall plan requires notifying 'proper authorities' with no timeframe. Chapters 538-X-5 to -8 (license-type rules) not re-read today.",
-    "Waste policy: the hemp section of the template (USDA rule, 7 CFR part 990, and its 3-year retention line) is outside the AMCC chapter and was not checked in the Dec. 21 self-audit."
+    "Numeric test limits (ppm, CFU) for pesticides, metals, solvents and microbes were not read. Appendix A to chapter 538-X-10 is an image with no text, and the rule sends labs to the Commission's website for the limits.",
+    "The 9% retail tax comes from a third-party copy of § 20-2A-80. The AMCC's statute PDF stops being readable partway through § 20-2A-64, so §§ 20-2A-67 and later were not read in an official copy. Integrated facility rules come from chapter 538-X-9.",
+    "The Commission's variance decisions for two dispensaries (June and September 2026) are scanned images and were not read, so any relief they gave is not described here.",
+    "No physical count schedule, cash limit, store hours rule, odor rule or general minimum hiring age was found in chapters 538-X-1 to 538-X-10. Transport drivers must be 21.",
+    "No Commission deadline was found for alarm or camera outages, for recall notices or for adverse event reports. The 24-hour rule for injury, loss or material breach is the closest.",
+    "No waste mix ratio, waiting period or witness rule was found. The rule sets only the result.",
+    "Rule 538-X-4-.16 does not give the percentage for a de minimis ownership change in the text read. Ask the AMCC before a small sale.",
+    "No enacted 2026 change to Ala. Code chapter 20-2A was found in two searches of 2026 sessions. The legislature's bill list was not read directly.",
+    "Specific committees that handle cannabis bills were not confirmed. The official House and Senate committee lists are given."
   ],
   "operating_rules": {
     "retention": {
-      "value": "6 years for tracking records (longer if the Commission, law enforcement or a court asks); 3 years for training certificates; 2 years for premises access logs",
-      "citation": "Ala. Admin. Code r. 538-X-4-.05(1), 538-X-4-.04(2), 538-X-4-.07(12)(o)11(ix)",
+      "value": "6 years for tracking records, longer if the Commission, law enforcement or a court asks. Shorter periods: 3 years for training certificates; 2 years for logs of people on the premises, transport records and quarterly pesticide test records. The rules set no single period for other business records. Keeping everything 6 years covers each of these",
+      "short": "6 years",
+      "citation": "Ala. Admin. Code r. 538-X-4-.05(1), 538-X-4-.04(2), 538-X-4-.07(12)(o)11(ix), 538-X-5-.05(3)(c), 538-X-7-.03(2)(c)8(v)(XV)",
       "source_ids": [
-        "al-538-x-4"
+        "al-538-x-4",
+        "al-538-x-5",
+        "al-538-x-7"
       ]
     },
     "camera_days": {
-      "value": "60 days (longer on request of the Commission, its inspectors or law enforcement; recordings tied to diversion kept the longer of 2 years or until the matter is resolved)",
+      "value": "60 days for every licensee, longer if the Commission, its inspectors or law enforcement ask. Recordings of actual or attempted diversion are kept 2 years or until the matter is resolved, whichever is longer",
+      "short": "60 days",
       "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(x)",
       "source_ids": [
         "al-538-x-4"
@@ -1356,9 +2802,10 @@
       {
         "policies": [
           "security",
+          "diversion-prevention",
           "inventory"
         ],
-        "text": "Report theft, diversion or loss of cannabis to the Commission and to law enforcement within 24 hours of the event or its discovery.",
+        "text": "Report theft, diversion or loss of cannabis to the Commission and law enforcement within 24 hours of the event or of finding it.",
         "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(xiii)",
         "source_ids": [
           "al-538-x-4"
@@ -1366,9 +2813,13 @@
       },
       {
         "policies": [
-          "all"
+          "ownership-reporting",
+          "waste",
+          "emergency",
+          "security",
+          "diversion-prevention"
         ],
-        "text": "Report any injury, loss or material breach of the licensee's policies to the Commission promptly and no later than 24 hours after it happens or is discovered.",
+        "text": "Report any injury, loss or material breach of your policies to the Commission within 24 hours after it happens or is found.",
         "citation": "Ala. Admin. Code r. 538-X-4-.08(4)",
         "source_ids": [
           "al-538-x-4"
@@ -1376,68 +2827,12 @@
       },
       {
         "policies": [
-          "ownership-reporting"
-        ],
-        "text": "Get Commission approval before a material change such as a change of management or a facility relocation; if prior approval is not feasible, notify the Commission in writing within 30 days after the change. An ownership change caused by death is reported in writing within 30 days. Give 60 days' notice before ceasing operations.",
-        "citation": "Ala. Admin. Code r. 538-X-4-.08(1)-(2), 538-X-4-.16(10), 538-X-4-.21(1)",
-        "source_ids": [
-          "al-538-x-4"
-        ]
-      },
-      {
-        "policies": [
-          "all"
-        ],
-        "text": "Keep the SOPs readily accessible at the operating site for inspectors and Commission staff, and submit current verified copies of the employee handbook, policies manual, business plan and SOPs; materials must be current to within 30 days.",
-        "citation": "Ala. Admin. Code r. 538-X-4-.07 (introductory text), 538-X-4-.07(12)(j), (n), (o)",
-        "source_ids": [
-          "al-538-x-4"
-        ]
-      },
-      {
-        "policies": [
-          "emergency",
-          "recall",
-          "waste",
-          "patient-privacy",
+          "track-trace",
           "inventory",
-          "employee-training"
+          "waste"
         ],
-        "text": "Review the IT plan, storage plan, contamination and recall plan, criminal activity plan, emergency and disaster plan, drug-free and non-discrimination policies, employee safety plan, confidentiality and cybersecurity plan, and waste disposal plan at least once a year.",
-        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)1, 2, 4-10",
-        "source_ids": [
-          "al-538-x-4"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training"
-        ],
-        "text": "Every registered agent completes the Commission's foundations training within 60 days of registration and at least 6 hours of approved continuing education each full calendar year after that; certificates are signed by the person and an HR or oversight person and kept at least 3 years.",
-        "citation": "Ala. Admin. Code r. 538-X-4-.04(1)(a)-(b), (2)",
-        "source_ids": [
-          "al-538-x-4"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training",
-          "security",
-          "ownership-reporting"
-        ],
-        "text": "Keep a leader and employee roster current to within 30 days, verify each agent's registration and background check, keep agent records on file for inspection, and notify the Commission immediately when a registered agent is no longer associated with the licensee.",
-        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(m), 538-X-4-.24(2)-(5)",
-        "source_ids": [
-          "al-538-x-4"
-        ]
-      },
-      {
-        "policies": [
-          "visitor-access",
-          "security"
-        ],
-        "text": "Log the name, time and reason for every non-employee (including vendors) on the premises and keep the log at least 2 years; employees wear ID badges while on duty.",
-        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(ix), (xi)",
+        "text": "Update the tracking system at least daily, by the next business day after an incident or new information. Keep the records at least 6 years.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.05(1)",
         "source_ids": [
           "al-538-x-4"
         ]
@@ -1447,8 +2842,57 @@
           "track-trace",
           "employee-training"
         ],
-        "text": "Anyone who uses the patient registry, the AMCC website or the Seed-to-Sale system must be certified before starting work; third-party inventory systems must interface with the Seed-to-Sale system.",
-        "citation": "Ala. Admin. Code r. 538-X-4-.05(4)-(5)",
+        "text": "Staff get IT certification before they use the patient registry, the AMCC website or the tracking system.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.05(5)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Keep video and audio at least 60 days. Keep recordings of actual or attempted diversion 2 years or until the matter is resolved, whichever is longer.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(x)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Have at least one security guard at each facility during operating hours.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(vii)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access",
+          "security",
+          "record-retention"
+        ],
+        "text": "Keep the log of everyone on the premises at least 2 years.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)11(ix)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "track-trace",
+          "waste",
+          "recall",
+          "diversion-prevention",
+          "emergency",
+          "patient-privacy",
+          "employee-training"
+        ],
+        "text": "Review these written plans at least once a year: IT, storage, contamination and recall, criminal activity, emergency, workplace policies, employee safety, confidentiality and cybersecurity, and waste.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)1-2, 4-10",
         "source_ids": [
           "al-538-x-4"
         ]
@@ -1457,10 +2901,275 @@
         "policies": [
           "all"
         ],
-        "text": "Designate a compliance liaison for inspections. A critical violation found at inspection is noted in writing within 48 hours, and noted infractions must be addressed within 30 days of the inspection report.",
-        "citation": "Ala. Admin. Code r. 538-X-4-.02(2)(b)3, (4)(b)2, (4)(a)2",
+        "text": "Keep operating plans where inspectors can reach them on site. Keep required documents current to within 30 days.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.07, 538-X-4-.07(12)(o)",
         "source_ids": [
           "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Each agent finishes the foundations course within 60 days of registration, then at least 6 hours of approved education each full calendar year. Keep signed certificates 3 years.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.04",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "sales-id"
+        ],
+        "text": "Certified dispensers pass a foundations course before starting and take 10 more hours of approved education each year.",
+        "citation": "Ala. Admin. Code r. 538-X-8-.03(4)",
+        "source_ids": [
+          "al-538-x-8"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "transport"
+        ],
+        "text": "Transport staff take at least 5 hours of driver safety and transport training each year. Lab staff who carry samples are exempt.",
+        "citation": "Ala. Admin. Code r. 538-X-7-.05",
+        "source_ids": [
+          "al-538-x-7"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "ownership-reporting",
+          "security"
+        ],
+        "text": "Agent registration expires after 1 year. Renew by the expiration date. Notify the Commission immediately when an agent leaves.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.24(5)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "ownership-reporting"
+        ],
+        "text": "Send background check results for owners, shareholders, directors and board members before you open and once every 3 years.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(f)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Keep the roster of leaders and employees current to within 30 days.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(m)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Get approval before a management change, a move or an ownership change that is more than de minimis. If approval first is not feasible, give written notice within 30 days after a material change.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.08(1)-(2), 538-X-4-.16(2)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Report an ownership change caused by a death in writing within 30 days.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.16(10)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "File the yearly renewal by the expiration date, no more than 60 days early. After it, late fees and daily penalties run for up to 60 days, then the license is revoked.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.10, 538-X-4-.12",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Give 60 days' notice before you surrender the license and stop.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.21(1)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "all"
+        ],
+        "text": "After an inspection, fix noted infractions within 30 days and critical violations immediately. The Commission's written report comes within 14 days, and notice of a critical violation within 48 hours.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.02(4)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Send each ad, name, logo and sign to the AMCC before use. It has 14 days to review.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.17(3)-(4)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Keep ads at least 500 feet from prohibited facilities and places that attract minors.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.17(5)(a)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "recall",
+          "waste"
+        ],
+        "text": "Choose within 7 days after a failed test: accept and destroy, retest, challenge or remediate. No more than 3 challenges a year.",
+        "citation": "Ala. Admin. Code r. 538-X-10-.08",
+        "source_ids": [
+          "al-538-x-10"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "packaging-labeling"
+        ],
+        "text": "Do not sell or transfer a batch until a State Testing Laboratory clears it in writing.",
+        "citation": "Ala. Admin. Code r. 538-X-4-.07(12)(o)3(iii)",
+        "source_ids": [
+          "al-538-x-4"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs send the certificate of analysis within 2 business days after they get the results.",
+        "citation": "Ala. Admin. Code r. 538-X-10-.08",
+        "source_ids": [
+          "al-538-x-10"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "Labs keep failed samples 30 days, or longer if the Commission asks.",
+        "citation": "Ala. Admin. Code r. 538-X-10-.08",
+        "source_ids": [
+          "al-538-x-10"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs analyze proficiency samples at least once every 12 months. A new lab is accredited within 1 year, and loses its license or renewal if it is not accredited after 2 years.",
+        "citation": "Ala. Admin. Code r. 538-X-10-.06, 538-X-10-.07",
+        "source_ids": [
+          "al-538-x-10"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm",
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Cultivators have a State Testing Laboratory sample their cannabis at least once a quarter and keep the records at least 2 years.",
+        "citation": "Ala. Admin. Code r. 538-X-5-.05(3)(c)",
+        "source_ids": [
+          "al-538-x-5"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "track-trace"
+        ],
+        "text": "Enter the route plan and manifest in the tracking system before each trip, and enter the updated manifest at delivery.",
+        "citation": "Ala. Admin. Code r. 538-X-7-.06(1), 538-X-7-.07(2), (6)",
+        "source_ids": [
+          "al-538-x-7"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Use two people when a trip has more than one stop or goes more than 10 miles with product. One is enough to or from a testing lab.",
+        "citation": "Ala. Admin. Code r. 538-X-7-.03(2)(c)8(v)(XII)",
+        "source_ids": [
+          "al-538-x-7"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "record-retention"
+        ],
+        "text": "Transporters keep route plans, manifests, logs, freight bills, repair records and insurance papers at least 2 years.",
+        "citation": "Ala. Admin. Code r. 538-X-7-.03(2)(c)8(v)(XV)",
+        "source_ids": [
+          "al-538-x-7"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Sell no more than 60 daily dosages in a 60-day period. The next supply may be sold in the last 10 days of the period. A patient may never hold more than 70 daily dosages.",
+        "citation": "Ala. Admin. Code r. 538-X-2-.07(10)",
+        "source_ids": [
+          "al-538-x-2"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "The daily cap is 50 mg of delta-9 THC, up to 75 mg after 90 days if the physician raises it. Minors stay at or under 3% THC.",
+        "citation": "Ala. Admin. Code r. 538-X-2-.07(9)",
+        "source_ids": [
+          "al-538-x-2"
+        ]
+      },
+      {
+        "policies": [
+          "bank-aml"
+        ],
+        "text": "File Form MPT-IN and pay the first privilege tax within 2.5 months after you are licensed or start business, whichever comes first. The yearly return is due with your federal return.",
+        "citation": "Ala. Code § 20-2A-80(b); ALDOR 2026 Form MPT-IN instructions",
+        "source_ids": [
+          "al-20-2a-80",
+          "al-dor-mptin",
+          "al-dor-faq"
         ]
       }
     ]

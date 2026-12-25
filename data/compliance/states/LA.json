@@ -2,16 +2,16 @@
   "state": "LA",
   "name": "Louisiana",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "The Louisiana Department of Health (LDH) now issues both the production licenses and the retail (pharmacy) permits under La. R.S. 40:1046. The market is the most tightly held in this group: no more than two production licenses, held by the companies that had LSU and Southern University AgCenter contracts, and no more than ten retail permits with up to thirty locations in all. Every sale runs through the state tracking system, and the current law ends on July 1, 2030 unless lawmakers extend it.",
+  "as_of": "2026-12-25",
+  "summary": "The Louisiana Department of Health (LDH) licenses growers and makers, stores and testing labs under La. R.S. 40:1046 and its rule in LAC 51:XXIX, last changed January 20, 2026. It is a closed market: two production licenses, held by Good Day Farm Louisiana and Ilera Holistic Healthcare, and up to thirty store locations. Producers keep video 30 days, count stock every week and enter plants, transfers and waste in the state system within 24 hours. Store rules are lighter: one count every six months and no set number of days for video. The law ends July 1, 2030 unless lawmakers extend it.",
   "regulator": {
     "name": "Louisiana Department of Health",
-    "url": "https://ldh.la.gov/",
-    "rules_url": null,
-    "contact_url": null,
+    "url": "https://www.ldh.la.gov/bureau-of-sanitarian-services/Cannabis",
+    "rules_url": "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/fooddrug/marijuana/Rule.1.2026.pdf",
+    "contact_url": "https://www.ldh.la.gov/bureau-of-sanitarian-services/Cannabis",
     "source_ids": [
-      "la-rs-40-1046",
-      "la-ldh-home"
+      "la-ldh-cannabis",
+      "la-ldh-rule-2026"
     ]
   },
   "license_types": [
@@ -19,22 +19,37 @@
       "id": "production",
       "name": "Therapeutic marijuana production license",
       "category": "cultivation",
-      "plain": "Grow and make therapeutic marijuana products. LDH issues no more than two, each for one year from July 1. The 2024 licenses went to the companies holding the LSU and Southern University AgCenter contracts on January 1, 2024. Companies that made campaign contributions in the five years before bidding are not eligible.",
+      "plain": "Covers growing, extracting, processing, making and moving therapeutic marijuana. LDH issues no more than two, each for one year from July 1. The 2024 licenses went to the companies that held the LSU and Southern University AgCenter contracts. LDH's 2025 report names them as Advanced Biomedics LLC (Ilera Holistic Healthcare) and Good Day Farm Louisiana. A new license opens only if one is given up, lapses or is revoked, and it goes out for competitive bid.",
       "annual_fee": "$100,000 a year",
       "application_fee": "$10,000 (nonrefundable)",
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldh-rule-2026",
+        "la-act150-report"
       ]
     },
     {
       "id": "retail-permit",
-      "name": "Retail (marijuana pharmacy) permit",
+      "name": "Marijuana retailer permit",
       "category": "retail",
-      "plain": "Sell therapeutic marijuana to patients. LDH issues no more than ten, at least one per region. Each holder names a Louisiana-resident pharmacist with an unrestricted license. Satellite stores open as a region's patient count grows, up to thirty locations statewide.",
-      "annual_fee": "$22,500 a year",
+      "plain": "Sells therapeutic marijuana to patients. The law allows ten permit holders, at least one per LDH region, and more only where a holder turns down a satellite store. All locations together, satellites included, stop at thirty. Each holder names a Louisiana-resident pharmacist to oversee its stores. Permits run on the calendar year.",
+      "annual_fee": "$22,500 a year for each permit holder",
       "application_fee": null,
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "id": "testing-lab",
+      "name": "Medical marijuana laboratory license",
+      "category": "testing",
+      "plain": "Lets a lab test for the two producers. The lab needs NIDA, NELAC or ISO accreditation, or proof that it ran a licensed lab in another state for the past 12 months with ISO accreditation held or pending. It also needs current access to the state tracking system. Licenses renew every December 31. The state agriculture department's chemistry lab is exempt from the license.",
+      "annual_fee": null,
+      "application_fee": null,
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
       ]
     }
   ],
@@ -45,288 +60,1273 @@
       "applies_to": [
         "cultivation",
         "manufacturing",
-        "retail"
+        "retail",
+        "testing"
       ],
-      "plain": "There are two production licenses and ten retail permits, both issued by LDH. Production licenses run one year from July 1. Retail permit holders must have a licensed Louisiana pharmacist.",
+      "plain": "LDH issues every license: two for production, up to thirty store locations, and one for each testing lab. Production licenses run from July 1. Store permits run on the calendar year. Lab licenses renew December 31.",
       "qa": [
         {
-          "q": "Can a new company get a production license?",
+          "q": "Can a new company get a production license right now?",
           "a": "no",
-          "detail": "The law allows no more than two, and the 2024 licenses went to the companies that held the LSU and Southern AgCenter contracts.",
-          "citation": "La. R.S. 40:1046(H(1))",
+          "detail": "Both licenses are held. A new one opens only if a holder gives it up, does not renew on time, or loses it after a 30-day chance to fix the problem. Then it goes out for competitive bid.",
+          "citation": "La. R.S. 40:1046(H)(1); LAC 51:XXIX.501.B, D-E",
           "source_ids": [
-            "la-rs-40-1046"
+            "la-rs-40-1046",
+            "la-ldh-rule-2026"
           ]
         },
         {
-          "q": "Is there a cap on retail permits?",
+          "q": "Is there a limit on store permits?",
           "a": "yes",
-          "detail": "No more than ten, at least one per region, and no more than thirty locations including satellites.",
-          "citation": "La. R.S. 40:1046(G(1)-(4))",
+          "detail": "Ten permit holders, at least one per region. LDH can add a permit where a holder declines a satellite. All locations together stop at thirty.",
+          "citation": "La. R.S. 40:1046(G)(1)-(4); LAC 51:XXIX.2303.A",
           "source_ids": [
-            "la-rs-40-1046"
+            "la-rs-40-1046",
+            "la-ldh-rule-2026"
           ]
         },
         {
-          "q": "Must a retail location have a pharmacist?",
-          "a": "yes",
-          "detail": "At least one Louisiana-resident pharmacist with an unrestricted license, licensed by the Board of Pharmacy.",
-          "citation": "La. R.S. 40:1046(F(1)(b))",
-          "source_ids": [
-            "la-rs-40-1046"
-          ]
-        },
-        {
-          "q": "Can I add a satellite store?",
+          "q": "Can I open a satellite store?",
           "a": "depends",
-          "detail": "One satellite after 3,500 active patients in the region and a second after 7,000, with no more than two satellites per region.",
-          "citation": "La. R.S. 40:1046(G(3)-(4))",
+          "detail": "You need a notice from LDH that your region has passed 3,500 active patients for the first satellite, or 7,000 for the second. No holder may have more than two in one region.",
+          "citation": "La. R.S. 40:1046(G)(3)-(4)",
           "source_ids": [
             "la-rs-40-1046"
+          ]
+        },
+        {
+          "q": "Is there a deadline to act on a satellite notice?",
+          "a": "yes",
+          "detail": "Apply within 90 days of the LDH notice. Open within 310 days of approval. LDH can give more time for things outside your control.",
+          "citation": "La. R.S. 40:1046(G)(3)(c)",
+          "source_ids": [
+            "la-rs-40-1046"
+          ]
+        },
+        {
+          "q": "Can a store renew after December 1?",
+          "a": "depends",
+          "detail": "The renewal packet is due by December 1. A permit not renewed by December 31 can be suspended. One not renewed by March 1 can be revoked.",
+          "citation": "LAC 51:XXIX.2305.A-D",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Do producers file yearly production data?",
+          "a": "yes",
+          "detail": "Send it in writing by January 10 of the renewal year: amount grown, production costs, subcontracted work and its cost, finished product made, and the amount sent to each store.",
+          "citation": "LAC 51:XXIX.505.C; La. R.S. 40:1046(H)(2)(a)",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022",
+            "la-rs-40-1046"
+          ]
+        },
+        {
+          "q": "Does a lab need its own LDH license?",
+          "a": "yes",
+          "detail": "A lab must be licensed before it tests anything. Renewal papers are due October 31 for the year that starts after December 31.",
+          "citation": "LAC 51:XXIX.901.B, 903.C",
+          "source_ids": [
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Must a store have a pharmacist?",
+          "a": "yes",
+          "detail": "Name at least one Louisiana-resident pharmacist with an active, unrestricted license to oversee the main store and its satellites. The pharmacist must be reachable during all open hours.",
+          "citation": "La. R.S. 40:1046(F)(1)(b); LAC 51:XXIX.2303.F",
+          "source_ids": [
+            "la-rs-40-1046",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Must the pharmacist stand in the store all day?",
+          "a": "no",
+          "detail": "The pharmacist may be available in person, by phone or by video while the store is open.",
+          "citation": "La. R.S. 40:1046(F)(1)(b); LAC 51:XXIX.2303.F",
+          "source_ids": [
+            "la-rs-40-1046",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Do the old Board of Pharmacy marijuana rules still apply?",
+          "a": "no",
+          "detail": "The Board repealed its marijuana pharmacy rules in May 2025. LDH's rule in LAC 51:XXIX applies to stores now.",
+          "citation": "LAC 46:LIII.2441-2457 (repealed); LAC 51:XXIX.2101 et seq.",
+          "source_ids": [
+            "la-bop-repeal",
+            "la-ldh-rule-2026"
           ]
         }
       ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldh-rule-2026",
+        "la-ldh-final-2022",
+        "la-bop-repeal"
       ]
     },
     {
       "id": "local-approval",
-      "title": "Distance between stores",
+      "title": "Location, distance and zoning",
       "applies_to": [
         "retail"
       ],
-      "plain": "Retail locations must be spread out: 15 miles apart in most of the state, 10 miles in regions with a parish over 350,000 people, and 5 miles in regions with a city over 350,000.",
+      "plain": "Stores of different permit holders must be 15 miles apart in most of the state. The gap is 10 miles in a region with a parish over 350,000 people and 5 miles in a region with a city over 350,000. Applicants also swear that the site meets local zoning.",
       "qa": [
         {
-          "q": "Can two stores be 8 miles apart?",
+          "q": "Can two holders' stores be 8 miles apart?",
           "a": "depends",
-          "detail": "Only in a region with a parish or city over 350,000 people (10-mile and 5-mile rules). Elsewhere the minimum is 15 miles.",
-          "citation": "La. R.S. 40:1046(G(6))",
+          "detail": "Only in a region with a city over 350,000 people, where the gap is 5 miles, or if every affected holder signs a waiver and files it with LDH. The gap is 10 miles in a region with a parish over 350,000, and 15 miles elsewhere.",
+          "citation": "La. R.S. 40:1046(G)(6)",
           "source_ids": [
             "la-rs-40-1046"
+          ]
+        },
+        {
+          "q": "Do I have to prove my site meets zoning?",
+          "a": "yes",
+          "detail": "The application needs a notarized, sworn affidavit that the site meets the state distance rule and the local zoning that applies.",
+          "citation": "LAC 51:XXIX.2303.C.5",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-cp2"
+          ]
+        },
+        {
+          "q": "Do I need LDH approval before I build or remodel?",
+          "a": "yes",
+          "detail": "LDH reviews plans before a new store opens. For a substantial renovation, get approval before construction starts.",
+          "citation": "LAC 51:XXIX.2303.C.2, 2307.A",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can I move my permit to a new address?",
+          "a": "no",
+          "detail": "A store permit cannot be transferred to another location or owner. A new packet is needed.",
+          "citation": "LAC 51:XXIX.2303.B-C",
+          "source_ids": [
+            "la-ldh-rule-2026"
           ]
         }
       ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldh-rule-2026",
+        "la-ldh-cp2"
       ]
     },
     {
       "id": "track-trace",
-      "title": "Louisiana Medical Marijuana Tracking System",
+      "title": "State tracking system (LMMTS)",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail",
         "testing"
       ],
-      "plain": "The state tracking system (LMMTS) follows product from seed to destruction, including the approved lab. Sellers review the patient's record in the system before every sale.",
+      "plain": "The Louisiana Medical Marijuana Tracking System (LMMTS) follows every plant and product from seed to sale or destruction. LDH's store form names Metrc as the system a store's point of sale must connect to.",
       "qa": [
         {
-          "q": "Is there a state seed-to-sale system?",
+          "q": "Must every plant carry a tag?",
           "a": "yes",
-          "detail": "The Louisiana Medical Marijuana Tracking System covers seed to destruction.",
-          "citation": "La. R.S. 40:1046(F(1)(a))",
+          "detail": "Every plant and product gets its own tag and ID number.",
+          "citation": "LAC 51:XXIX.705.B",
           "source_ids": [
-            "la-rs-40-1046"
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
           ]
         },
         {
-          "q": "Must I check the patient record before each sale?",
+          "q": "Is there a deadline for producers to enter activity?",
           "a": "yes",
-          "detail": "Sellers review patient records in the system before each sale.",
-          "citation": "La. R.S. 40:1046(F(2))",
+          "detail": "Within 24 hours: plants or seeds received, any sale, transfer or shipment, and waste disposal.",
+          "citation": "LAC 51:XXIX.705.C",
           "source_ids": [
-            "la-rs-40-1046"
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Must my store's point of sale connect to the state system?",
+          "a": "yes",
+          "detail": "It must share every transaction with LMMTS, including deliveries and waste. The LDH plan form asks you to confirm that it works with Metrc.",
+          "citation": "LAC 51:XXIX.2505.A; LDH Form CP-2, Section V",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-cp2"
+          ]
+        },
+        {
+          "q": "Must I check the patient's record before each sale?",
+          "a": "yes",
+          "detail": "Staff check the patient's sales history in LMMTS before every sale and refuse any sale over the limit.",
+          "citation": "La. R.S. 40:1046(F)(1)(a); LAC 51:XXIX.2505.C",
+          "source_ids": [
+            "la-rs-40-1046",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Is there a deadline to enter a new patient?",
+          "a": "yes",
+          "detail": "Within 24 hours of getting the recommendation. Enter a patient ID number, active or inactive status, start date and any limits the clinician set.",
+          "citation": "LAC 51:XXIX.2505.E",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Do labs need tracking system access?",
+          "a": "yes",
+          "detail": "A lab must show current access when it applies and when it renews.",
+          "citation": "LAC 51:XXIX.903.B.3",
+          "source_ids": [
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "How long do producers keep tracking records: is one year enough?",
+          "a": "no",
+          "detail": "Keep them for the current calendar year and the three calendar years before it.",
+          "citation": "LAC 51:XXIX.705.D",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
           ]
         }
       ],
       "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026",
+        "la-ldh-cp2",
         "la-rs-40-1046"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security, cameras and alarms",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Producers and stores both need locked doors, loud alarms and cameras with sound over every entry, exit and restricted area. Producers have more to do: keep video 30 days, watch it on site during the day, and have panic and silent duress alarms.",
+      "qa": [
+        {
+          "q": "Do producers have to keep video for a set time?",
+          "a": "yes",
+          "detail": "At least 30 days, with an accurate date and time stamp.",
+          "citation": "LAC 51:XXIX.703.A.2.b-c",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Does the rule set a number of days for store video?",
+          "a": "no",
+          "detail": "The store rule requires audio and video cameras but gives no number of days. Keeping 30 days matches the producer rule.",
+          "citation": "LAC 51:XXIX.2503.A.2",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Does someone have to watch producer cameras on site?",
+          "a": "yes",
+          "detail": "On site from 8 a.m. to 5 p.m. Off-site monitoring can cover the other hours.",
+          "citation": "LAC 51:XXIX.703.B",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Do producers need a panic button?",
+          "a": "yes",
+          "detail": "They need a panic device that can reach law enforcement and a duress device that sends a silent alarm.",
+          "citation": "LAC 51:XXIX.703.A.3-4",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Do stores need a written security plan?",
+          "a": "yes",
+          "detail": "Write the security system down in detail in a security plan. LDH reviews it at inspection.",
+          "citation": "LAC 51:XXIX.2503.B",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can a visitor walk alone where product is kept?",
+          "a": "no",
+          "detail": "Producers log visitors, give them badges and never leave them alone where product is present. Stores let non-employees into storage and order areas only with an authorized employee.",
+          "citation": "LAC 51:XXIX.703.D, 2503.A.3.c",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Is there a set deadline to report theft to LDH?",
+          "a": "no",
+          "detail": "The LDH rule sets none. The Board of Pharmacy's old section on reportable security events was repealed in 2025. A policy that calls police and LDH right away is a sound choice, and DEA rules may apply to federal registrants.",
+          "citation": "LAC 51:XXIX.703, 2503; LAC 46:LIII.2455 (repealed)",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026",
+            "la-bop-repeal"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026",
+        "la-bop-repeal"
+      ]
+    },
+    {
+      "id": "inventory-records",
+      "title": "Inventory and records",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Producers update their count at least once a week. Stores keep a running count and match it to the shelf at least every six months. Labs keep test records three years.",
+      "qa": [
+        {
+          "q": "Is a yearly count enough for a store?",
+          "a": "no",
+          "detail": "Match your records to stock at least every six months.",
+          "citation": "LAC 51:XXIX.2505.D",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Do stores have to keep count records on site?",
+          "a": "yes",
+          "detail": "Keep them on the premises for at least two calendar years.",
+          "citation": "LAC 51:XXIX.2505.D",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Must I keep papers for visiting patients?",
+          "a": "yes",
+          "detail": "Keep a copy of the out-of-state card, a copy of the government photo ID and the original signed form for at least three years.",
+          "citation": "La. R.S. 40:1046.1(C)(2); LAC 51:XXIX.2507.G",
+          "source_ids": [
+            "la-rs-40-1046-1",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can LDH look at all my records?",
+          "a": "yes",
+          "detail": "Producers and stores must let LDH review all records on operations and management.",
+          "citation": "LAC 51:XXIX.701.B, 2501.B",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Do labs have to keep test records?",
+          "a": "yes",
+          "detail": "At least three years, and show them to LDH on request.",
+          "citation": "LAC 51:XXIX.907",
+          "source_ids": [
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Does the rule set one time period for all business records?",
+          "a": "no",
+          "detail": "It sets periods only for tracking records, store counts, visiting patient papers and lab tests. Keeping everything for the current year and the three before it covers all of these.",
+          "citation": "LAC 51:XXIX.705.D, 907, 2505.D, 2507.G",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-ldh-rule-2026",
+        "la-rs-40-1046-1",
+        "la-ldh-final-2022"
       ]
     },
     {
       "id": "testing",
-      "title": "Testing",
+      "title": "Testing and failed batches",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "testing"
       ],
-      "plain": "Product goes through an approved laboratory as part of the tracked chain.",
+      "plain": "Every batch is sampled and must pass before it leaves the producer. The lab sends the certificate to LDH and the producer within 24 hours after testing ends. A failed batch gets one chance to be fixed.",
       "qa": [
         {
-          "q": "Must product be tested by an approved lab?",
-          "a": "yes",
-          "detail": "The tracking chain includes an approved laboratory.",
-          "citation": "La. R.S. 40:1046(F(1)(a))",
+          "q": "Can I ship a batch before the results are in?",
+          "a": "no",
+          "detail": "No batch is released until its sample is shown to pass.",
+          "citation": "LAC 51:XXIX.713.A",
           "source_ids": [
-            "la-rs-40-1046"
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can a failed batch be fixed?",
+          "a": "depends",
+          "detail": "Yes, once, for any failed test. The producer chooses to fix it or destroy it. If the new sample fails, the batch must be destroyed.",
+          "citation": "LAC 51:XXIX.713.C",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Can I test before I package?",
+          "a": "yes",
+          "detail": "A batch may be tested before it is portioned or packaged.",
+          "citation": "LAC 51:XXIX.713.A",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Is the mold limit still 10,000?",
+          "a": "no",
+          "detail": "Since January 20, 2026 mold and yeast must be under 100,000 CFU per gram. E. coli and salmonella must be under 1 CFU per gram.",
+          "citation": "LAC 51:XXIX.713.F.1",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Is there a limit for heavy metals?",
+          "a": "yes",
+          "detail": "Under 10 ppm arsenic, 4.1 ppm cadmium, 10 ppm lead and 2 ppm mercury.",
+          "citation": "LAC 51:XXIX.713.F.3",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can a pesticide that is not on the state list show up in a test?",
+          "a": "no",
+          "detail": "A pesticide that is not on Table 1 must not be detected at all. The 2026 rule replaced the limits in Table 1, so check the new table.",
+          "citation": "LAC 51:XXIX.713.F.4, 713.G",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Does THC have to match the label?",
+          "a": "yes",
+          "detail": "Potency must be within 15% of the labeled amount. Each portion tested must also be within 15% of the average.",
+          "citation": "LAC 51:XXIX.713.F.5-6",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can a lab keep leftover samples?",
+          "a": "depends",
+          "detail": "Only for a short time. The lab destroys sample waste within 60 days after testing ends.",
+          "citation": "LAC 51:XXIX.713.D",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Must a store show test results to a customer?",
+          "a": "yes",
+          "detail": "Give lab results on request for any product offered for sale.",
+          "citation": "LAC 51:XXIX.2507.B.3",
+          "source_ids": [
+            "la-ldh-rule-2026"
           ]
         }
       ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "id": "packaging-labeling",
+      "title": "Packages, labels and product types",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Stores put a patient label on each package before it is handed over. Packages must be tightly sealed and keep out light. The state lists the product forms a store may stock.",
+      "qa": [
+        {
+          "q": "Must each package carry the patient's name?",
+          "a": "yes",
+          "detail": "The store label shows the store's name, address and phone, the clinician, the patient, the date, a transaction number, the product, the quantity, directions for use and the maker's expiration date.",
+          "citation": "LAC 51:XXIX.2507.H",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can I use a clear bag?",
+          "a": "no",
+          "detail": "Packaging must be tightly sealed and keep out light, for use on or off the premises.",
+          "citation": "LAC 51:XXIX.2507.E",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can stores sell gummies and edibles?",
+          "a": "yes",
+          "detail": "Gelatin or pectin chewables, edibles and forms made from flower are allowed. So are oils, tinctures, pills, liquids, topicals, patches, suppositories and metered-dose inhalers.",
+          "citation": "LAC 51:XXIX.2103.B-C",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can a product be mixed with alcohol or a supplement?",
+          "a": "no",
+          "detail": "A product may not contain or be part of an alcoholic drink, a dietary supplement or a drug that is not cannabis.",
+          "citation": "LAC 51:XXIX.2103.D",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can a store stock products made in another state?",
+          "a": "no",
+          "detail": "Stores may stock only products from makers licensed in Louisiana.",
+          "citation": "LAC 51:XXIX.2103.A; La. R.S. 40:1046(C)(2)(c)",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-rs-40-1046"
+          ]
+        },
+        {
+          "q": "Does the LDH rule require child-resistant packages?",
+          "a": "no",
+          "detail": "The LDH rules read for this guide do not name child-resistant packaging. They ask for a tight seal that keeps out light.",
+          "citation": "LAC 51:XXIX.2507.E",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-ldh-rule-2026",
+        "la-rs-40-1046",
+        "la-ldh-final-2022"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "The marijuana statute and LDH's rule set no special advertising rules. That is different from most state programs.",
+      "qa": [
+        {
+          "q": "Does LDH have to approve my ads?",
+          "a": "no",
+          "detail": "The statute and the LDH rule have no ad approval step.",
+          "citation": "La. R.S. 40:1046; LAC 51:XXIX",
+          "source_ids": [
+            "la-rs-40-1046",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can I give an inspector a free sample or lunch as goodwill?",
+          "a": "no",
+          "detail": "State ethics law bars gifts from a business to a public employee whose agency regulates it. See the vendor gifts policy.",
+          "citation": "La. R.S. 42:1115, 42:1117",
+          "source_ids": [
+            "la-ethics-gifts"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-rs-40-1046",
+        "la-ldh-rule-2026",
+        "la-ethics-gifts"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Waste and unsaleable product",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Stores hold unsaleable product in a separate secure area for no more than 30 days, then grind and mix it. Producers track waste in LMMTS and lock it up until it is burned, composted or sent to a landfill.",
+      "qa": [
+        {
+          "q": "Can a store hold expired product for two months?",
+          "a": "no",
+          "detail": "Thirty days is the limit. Keep it in a separate holding area until then.",
+          "citation": "LAC 51:XXIX.2509.A",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Must a store make waste unusable first?",
+          "a": "yes",
+          "detail": "Grind it and mix it so at least half the volume is other waste, such as yard waste, paper, cardboard, plastic or soil.",
+          "citation": "LAC 51:XXIX.2509.B-C",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can marijuana waste go in the trash as it is?",
+          "a": "no",
+          "detail": "Grind and mix it first. Then a store may compost it, burn it, or have it compacted and buried.",
+          "citation": "LAC 51:XXIX.2509.B.1-3",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Do I have to log each disposal?",
+          "a": "yes",
+          "detail": "Stores record the type of waste, the amount and the method in the point-of-sale system. Producers record waste disposal in LMMTS within 24 hours.",
+          "citation": "LAC 51:XXIX.705.C.3, 2509.D",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-ldh-rule-2026",
+        "la-ldh-final-2022"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Pesticides, chemicals and odor",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "Producers follow their written operations plan and the product label for every chemical. They log each pesticide use. Buildings must hide the operation from passers-by and control odor.",
+      "qa": [
+        {
+          "q": "Can any worker spray a restricted-use pesticide?",
+          "a": "no",
+          "detail": "Only a certified person may handle restricted-use pesticides.",
+          "citation": "LAC 51:XXIX.709.B",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Must each spray be logged?",
+          "a": "yes",
+          "detail": "Log the date and time, who applied it, the batch numbers, and the name and amount of each chemical, with the EPA number if it has one.",
+          "citation": "LAC 51:XXIX.709.D",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Do producers have to control odor?",
+          "a": "yes",
+          "detail": "LDH's first inspection checks that odor control and enclosed, secure space hide the operation from casual view.",
+          "citation": "LAC 51:XXIX.701.A.1",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "id": "employees",
+      "title": "Employees and pharmacists",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "Production workers need a background check. Stores need a named pharmacist. LDH's rule sets no training hours and no state worker badge.",
+      "qa": [
+        {
+          "q": "Do production workers need a background check?",
+          "a": "yes",
+          "detail": "The contractor's employees who work on producing marijuana have a criminal history check. The state permit stays provisional until the check is done.",
+          "citation": "La. R.S. 40:1047(B)",
+          "source_ids": [
+            "la-rs-40-1047"
+          ]
+        },
+        {
+          "q": "Does the state list crimes that bar a worker?",
+          "a": "no",
+          "detail": "R.S. 40:1047 names no list. It lets the contractor weigh the results when it hires, unless another law says otherwise.",
+          "citation": "La. R.S. 40:1047(C)",
+          "source_ids": [
+            "la-rs-40-1047"
+          ]
+        },
+        {
+          "q": "Does LDH require a set number of training hours?",
+          "a": "no",
+          "detail": "The LDH rule sets no hours and no yearly training. Train staff on the exact steps your rule requires, such as the record check before each sale.",
+          "citation": "LAC 51:XXIX",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Can police arrest my staff for doing their job?",
+          "a": "no",
+          "detail": "State law bars arrest of employees and agents of stores, producers, labs and researchers acting within their job, unless the person has committed a felony. If charged, the defendant must prove that they followed the program and the rules.",
+          "citation": "La. R.S. 40:966(F)(8)",
+          "source_ids": [
+            "la-rs-40-966"
+          ]
+        },
+        {
+          "q": "Must a private employer accept a patient's positive drug test?",
+          "a": "no",
+          "detail": "The state job protection covers state employees and applicants only. It leaves out law enforcement, fire, emergency medical, public safety and horse racing commission jobs, and use or impairment at work.",
+          "citation": "La. R.S. 49:1016",
+          "source_ids": [
+            "la-rs-49-1016"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-rs-40-1047",
+        "la-ldh-rule-2026",
+        "la-ldh-final-2022",
+        "la-rs-40-966",
+        "la-rs-49-1016"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Purchase limits",
+      "title": "Sales, limits and patient checks",
       "applies_to": [
         "retail"
       ],
-      "plain": "A patient may buy no more than 2.5 ounces (71 grams) of raw or crude marijuana every 14 days. Sales must be in person, except for the required delivery service. Patients under 21 need a clinician's recommendation for raw or crude marijuana.",
+      "plain": "A store fills orders only on a signed recommendation sent to it by the clinician. The flower limit is 2.5 ounces (71 grams) every 14 days. Other forms follow the recommendation.",
       "qa": [
         {
-          "q": "Is there a 14-day flower limit?",
+          "q": "Is there a limit on flower?",
           "a": "yes",
-          "detail": "No more than 2.5 ounces (71 grams) of raw or crude marijuana every 14 days per patient.",
-          "citation": "La. R.S. 40:1046(A(5)(a))",
+          "detail": "No more than 2.5 ounces, or 71 grams, of raw marijuana every 14 days for each patient.",
+          "citation": "La. R.S. 40:1046(A)(5)(a); LAC 51:XXIX.2505.C",
+          "source_ids": [
+            "la-rs-40-1046",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Is there a state gram limit on oils and edibles?",
+          "a": "no",
+          "detail": "The limit is the amount in the patient's recommendation.",
+          "citation": "LAC 51:XXIX.2505.C",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can I sell flower to a 19-year-old patient?",
+          "a": "depends",
+          "detail": "Only if the clinician recommended raw or crude marijuana for that person. This rule covers everyone under 21.",
+          "citation": "La. R.S. 40:1046(A)(5)(b)",
           "source_ids": [
             "la-rs-40-1046"
           ]
         },
         {
-          "q": "Can I sell raw flower to a 19-year-old patient?",
-          "a": "depends",
-          "detail": "Only if the clinician's recommendation names that form.",
-          "citation": "La. R.S. 40:1046(A(5)(b))",
+          "q": "Can a patient bring in the recommendation by hand?",
+          "a": "no",
+          "detail": "The clinician sends it straight to the store, on paper or electronically, with a signature.",
+          "citation": "LAC 51:XXIX.2507.B.1",
           "source_ids": [
-            "la-rs-40-1046"
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Does a recommendation expire?",
+          "a": "yes",
+          "detail": "It carries an expiration date no more than 12 months after it was written.",
+          "citation": "LAC 51:XXIX.2507.B.2",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can one recommendation cover several visits?",
+          "a": "yes",
+          "detail": "Yes, as long as the total stays within the recommended amount and the 14-day flower limit.",
+          "citation": "LAC 51:XXIX.2507.F",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can I sell to a patient from another state?",
+          "a": "yes",
+          "detail": "They show a valid out-of-state card or its equal and a government photo ID. They also fill out a state-approved form that certifies a clinician's diagnosis, and sign a promise not to share the product. It covers people who are not residents or have lived here under 30 days.",
+          "citation": "La. R.S. 40:1046.1; LAC 51:XXIX.2507.G",
+          "source_ids": [
+            "la-rs-40-1046-1",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Must I refuse a visiting patient with an expired card?",
+          "a": "yes",
+          "detail": "Refuse the sale if the card is expired, revoked or fake, if any paperwork was falsified, or if the person knowingly broke Louisiana's medical marijuana law.",
+          "citation": "La. R.S. 40:1046.1(F)",
+          "source_ids": [
+            "la-rs-40-1046-1"
+          ]
+        },
+        {
+          "q": "Can a caregiver pick up or receive product?",
+          "a": "yes",
+          "detail": "The rule lets a store fill an order for a patient or a caregiver, and deliver to either one's address.",
+          "citation": "LAC 51:XXIX.2101, 2507.B",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can a terminally ill patient use it in a hospital?",
+          "a": "yes",
+          "detail": "Since August 1, 2026 covered health care facilities must allow it, but not by smoking or vaping. The patient or caregiver brings it, gives it and keeps it locked. Emergency departments are left out.",
+          "citation": "La. R.S. 40:1046.5 (Act 602 of 2026)",
+          "source_ids": [
+            "la-act-602-digest",
+            "la-sb270-enrolled"
           ]
         }
       ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldh-rule-2026",
+        "la-rs-40-1046-1",
+        "la-act-602-digest",
+        "la-sb270-enrolled"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Delivery",
+      "title": "Delivery and transport",
       "applies_to": [
+        "cultivation",
+        "manufacturing",
         "retail",
-        "delivery"
+        "testing"
       ],
-      "plain": "Each retail permit holder must offer delivery to every ZIP code in its region at least once a month.",
+      "plain": "Every store must offer delivery. Producers send a manifest before each shipment, and the receiver turns away any load without a valid one.",
       "qa": [
         {
-          "q": "Do I have to offer delivery?",
+          "q": "Does my store have to offer delivery?",
           "a": "yes",
-          "detail": "At least monthly to every ZIP code in your region.",
-          "citation": "La. R.S. 40:1046(G(7))",
+          "detail": "Offer it on request at least once a month to every ZIP code in your region.",
+          "citation": "La. R.S. 40:1046(G)(7); LAC 51:XXIX.2507.C",
           "source_ids": [
-            "la-rs-40-1046"
+            "la-rs-40-1046",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can I deliver or ship out of state?",
+          "a": "no",
+          "detail": "No product may go to a place outside Louisiana, even for a visiting patient.",
+          "citation": "La. R.S. 40:1046(C)(2)(c); LAC 51:XXIX.2507.C, 2507.G",
+          "source_ids": [
+            "la-rs-40-1046",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can I resell an order that was not delivered?",
+          "a": "depends",
+          "detail": "It must come back to the store it left. If you cannot confirm that the package is intact, dispose of it by an approved method and log that in the point-of-sale system.",
+          "citation": "LAC 51:XXIX.2507.D",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Does every producer shipment need a manifest?",
+          "a": "yes",
+          "detail": "Make one before moving product to a store, lab, contractor or disposal site.",
+          "citation": "LAC 51:XXIX.711.A",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Does the manifest name the driver and vehicle?",
+          "a": "yes",
+          "detail": "It lists who sends and who receives, the amount of each product, the date and rough departure and arrival times, the people involved, and the vehicle make, model and plate.",
+          "citation": "LAC 51:XXIX.711.A.1-6",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can I accept a load without a valid manifest?",
+          "a": "no",
+          "detail": "Refuse it. It goes back at the sender's cost, with papers for the transporter and the receiver. When you accept a load, update LMMTS.",
+          "citation": "LAC 51:XXIX.711.C-D",
+          "source_ids": [
+            "la-ldh-final-2022",
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can a store refuse a producer's delivery?",
+          "a": "yes",
+          "detail": "Stores may refuse product that is mislabeled, adulterated, expired or can't be sold. Record the refusal in the point-of-sale system and LMMTS.",
+          "citation": "LAC 51:XXIX.2507.A",
+          "source_ids": [
+            "la-ldh-rule-2026"
           ]
         }
       ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldh-rule-2026",
+        "la-ldh-final-2022"
       ]
     },
     {
       "id": "taxes",
-      "title": "Fees on sales",
+      "title": "Taxes and fees on sales",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Producers pay a 7% fee on gross sales, collected by the Department of Revenue and put in the Disability Services Fund. The law calls it a fee, not a tax.",
+      "plain": "Producers pay a 7% fee on gross sales. Patients pay no state or local sales tax. Louisiana lets corporations deduct costs that federal section 280E blocks.",
       "qa": [
         {
-          "q": "Is there a 7% charge on gross sales?",
-          "a": "yes",
-          "detail": "A 7% fee on gross sales, collected by the Department of Revenue.",
-          "citation": "La. R.S. 40:1046(H(4)(c))",
+          "q": "Does the store pay the 7% fee?",
+          "a": "no",
+          "detail": "The production licensee pays it on its gross sales. The Department of Revenue collects it for the Disability Services Fund.",
+          "citation": "La. R.S. 40:1046(H)(4)(c)",
           "source_ids": [
             "la-rs-40-1046"
+          ]
+        },
+        {
+          "q": "Is the 7% fee due every month?",
+          "a": "yes",
+          "detail": "The Department of Revenue told lawmakers in 2022 that the fee is reported and paid monthly.",
+          "citation": "LDR presentation to House Ways and Means, November 2022",
+          "source_ids": [
+            "la-ldr-2022"
+          ]
+        },
+        {
+          "q": "Do patients pay sales tax?",
+          "a": "no",
+          "detail": "Marijuana recommended for therapeutic use is exempt from sales tax by any taxing authority, state or local.",
+          "citation": "La. R.S. 47:305.2(B)(11)",
+          "source_ids": [
+            "la-rs-47-305-2"
+          ]
+        },
+        {
+          "q": "Can I deduct business costs on my Louisiana corporate return?",
+          "a": "yes",
+          "detail": "Louisiana allows costs of producing or dispensing therapeutic marijuana that federal section 280E would block.",
+          "citation": "La. R.S. 47:287.73(C)(1)",
+          "source_ids": [
+            "la-rs-47-287-73"
+          ]
+        },
+        {
+          "q": "Does federal section 280E still block my deductions?",
+          "a": "depends",
+          "detail": "The April 28, 2026 federal order moved marijuana under a state medical license to Schedule III, outside 280E. The IRS reads the order as covering only businesses that completed DEA registration. IRS Notice 2027-6 covers a business that mixes Schedule III sales with other sales. It must set up a separate Schedule III business by January 31, 2027 or the end of its tax year that includes April 28, 2026, whichever is later.",
+          "citation": "91 FR 22714 (April 28, 2026); IRS Notice 2027-6",
+          "source_ids": [
+            "us-fr-2026-08176",
+            "us-irs-n-27-06"
           ]
         }
       ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldr-2022",
+        "la-rs-47-305-2",
+        "la-rs-47-287-73",
+        "us-fr-2026-08176",
+        "us-irs-n-27-06"
+      ]
+    },
+    {
+      "id": "inspections-recalls",
+      "title": "Inspections, penalties and recalls",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "plain": "LDH inspects producers at least twice each fiscal year and stores at least once a year. Complaint visits can come at any time in business hours without notice.",
+      "qa": [
+        {
+          "q": "Can LDH show up without notice?",
+          "a": "yes",
+          "detail": "It can come for a complaint at any time during business hours.",
+          "citation": "LAC 51:XXIX.701.C, 2501.C",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Will my store be inspected every year?",
+          "a": "yes",
+          "detail": "At least once a year. Producers are inspected at least twice each fiscal year.",
+          "citation": "LAC 51:XXIX.701.C, 2501.A",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Do producers need a recall plan?",
+          "a": "yes",
+          "detail": "It is part of the license application, and it must be kept on site.",
+          "citation": "LAC 51:XXIX.505.B.6, 701.A.3",
+          "source_ids": [
+            "la-ldh-rule-2026",
+            "la-ldh-final-2022"
+          ]
+        },
+        {
+          "q": "Do stores need a recall plan by rule?",
+          "a": "no",
+          "detail": "The LDH store rule has none. A short written procedure to stop sales and return product still helps when a producer recalls a batch.",
+          "citation": "LAC 51:XXIX, Subpart 2",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can LDH fine my business?",
+          "a": "yes",
+          "detail": "For breaking a compliance order, fines run from $25 to $100 a day by class, up to $10,000 a calendar year for each establishment. LDH may also suspend or revoke a permit.",
+          "citation": "LAC 51:I.113",
+          "source_ids": [
+            "la-lac-51-i-113"
+          ]
+        },
+        {
+          "q": "Is there a deadline to appeal a fine?",
+          "a": "yes",
+          "detail": "File an appeal or ask in writing for a lower fine within 20 calendar days of getting the notice.",
+          "citation": "LAC 51:I.113",
+          "source_ids": [
+            "la-lac-51-i-113"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-ldh-rule-2026",
+        "la-ldh-final-2022",
+        "la-lac-51-i-113"
       ]
     },
     {
       "id": "ownership-changes",
-      "title": "Who may hold a production license",
+      "title": "Ownership and changes",
       "applies_to": [
-        "cultivation"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Companies that made campaign contributions in the five years before bidding cannot hold a production license.",
+      "plain": "Licenses and permits stay with the company that got them. Membership interests in a store company can change hands without LDH approval.",
       "qa": [
         {
-          "q": "Do campaign contributions bar a bidder?",
+          "q": "Can I sell shares in my store company without approval?",
           "a": "yes",
-          "detail": "Contributions within five years before bidding make a company ineligible.",
-          "citation": "La. R.S. 40:1046(H(3))",
+          "detail": "A transfer of membership interests in the company that holds the permit does not need LDH approval.",
+          "citation": "La. R.S. 40:1046(G)(1)(d)",
           "source_ids": [
             "la-rs-40-1046"
+          ]
+        },
+        {
+          "q": "Can I sell the permit itself?",
+          "a": "no",
+          "detail": "A store permit cannot go to another owner. If ownership of the facility changes, an applicant files a full new packet. Production licenses cannot be transferred either.",
+          "citation": "LAC 51:XXIX.501.A, 2303.B-C",
+          "source_ids": [
+            "la-ldh-rule-2026"
+          ]
+        },
+        {
+          "q": "Can a company that gave to a campaign win a production license?",
+          "a": "no",
+          "detail": "A company is not eligible if it, or anyone who controls it in whole or in part, gave to a candidate in a Louisiana election within five years before the bid.",
+          "citation": "La. R.S. 40:1046(H)(3)",
+          "source_ids": [
+            "la-rs-40-1046"
+          ]
+        },
+        {
+          "q": "Do stores report patient numbers?",
+          "a": "yes",
+          "detail": "Send LDH registered patient counts for the past 24 months every quarter.",
+          "citation": "LAC 51:XXIX.2303.E",
+          "source_ids": [
+            "la-ldh-rule-2026"
           ]
         }
       ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking and federal law",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "State bank regulators may not punish a state bank or credit union for serving a licensed cannabis business. The federal rules changed in 2026, and DEA now limits who some licensees can trade with.",
+      "qa": [
+        {
+          "q": "Can the state punish my bank for taking my account?",
+          "a": "no",
+          "detail": "The state banking commissioner may not discourage, penalize or act against a state bank or credit union because it serves a licensed cannabis business or its vendors.",
+          "citation": "La. R.S. 6:121.1.1(B)",
+          "source_ids": [
+            "la-rs-6-121-1-1"
+          ]
+        },
+        {
+          "q": "Is my marijuana still Schedule I?",
+          "a": "depends",
+          "detail": "Since April 28, 2026 marijuana under a state medical license is in federal Schedule III. The IRS reads the order as covering only businesses that completed DEA registration. All other marijuana stays in Schedule I.",
+          "citation": "91 FR 22714 (April 28, 2026); IRS Notice 2027-6",
+          "source_ids": [
+            "us-fr-2026-08176",
+            "us-irs-n-27-06"
+          ]
+        },
+        {
+          "q": "Is my state license also a DEA registration?",
+          "a": "no",
+          "detail": "DEA registration is a separate application. Businesses that applied from April 28 to June 26, 2026 may keep working under the state license while DEA decides.",
+          "citation": "21 CFR 1301.13(k); DEA Timely Applicant Information",
+          "source_ids": [
+            "us-fr-2026-08176",
+            "us-dea-timely"
+          ]
+        },
+        {
+          "q": "Can a DEA applicant trade with any state licensee?",
+          "a": "no",
+          "detail": "DEA says a timely applicant or registrant may deal only with others who applied in the window or are registered. The date to have this in place was November 29, 2026. On December 8, 2026 a federal appeals court refused to pause it while the case goes on.",
+          "citation": "DEA Timely Applicant Information; Standard Wellness Utah v. DEA (D.C. Cir. No. 26-1324)",
+          "source_ids": [
+            "us-dea-timely",
+            "us-phelps-dea"
+          ]
+        },
+        {
+          "q": "Do I need papers on my trading partners?",
+          "a": "yes",
+          "detail": "DEA applicants and registrants get the partner's DEA confirmation or certificate, check its document number on the DEA site, get a copy of its active state license, and keep a record of the checks.",
+          "citation": "DEA Timely Applicant Information",
+          "source_ids": [
+            "us-dea-timely"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-rs-6-121-1-1",
+        "us-fr-2026-08176",
+        "us-irs-n-27-06",
+        "us-dea-timely",
+        "us-phelps-dea"
       ]
     }
   ],
   "policies": [
     {
-      "policy": "sales-id",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "La. R.S. 40:1046(A)(5), (F)(2); LAC 51:XXIX §§ 2505.C, 2505.E, 2507.B, 2507.F-G",
-      "must_include": [
-        "Get the clinician's signed recommendation directly from the clinician before filling; it expires no more than 12 months after it is written",
-        "Agent or pharmacist checks the patient's LMMTS sales history before every sale",
-        "Refuse a sale over 71 g of raw marijuana in 14 days or over what the recommendation allows",
-        "Enter new patient information in LMMTS within 24 hours of receiving a recommendation",
-        "Visiting patients may be served, but nothing goes to an out-of-state address",
-        "Give lab test results on request"
-      ],
-      "source_ids": [
-        "la-ldh-rule-2026"
-      ]
-    },
-    {
-      "policy": "delivery",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "La. R.S. 40:1046(G(7))",
-      "must_include": [
-        "Delivery offered at least monthly to every ZIP code in the region"
-      ],
-      "source_ids": [
-        "la-rs-40-1046"
-      ]
-    },
-    {
-      "policy": "track-trace",
+      "policy": "security",
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing",
-        "retail"
+        "manufacturing"
       ],
-      "citation": "La. R.S. 40:1046(F)(1)(a); LAC 51:XXIX §§705, 711, 2505",
+      "citation": "LAC 51:XXIX.505.B.2, 701.A.5, 703.A-C",
       "must_include": [
-        "Use the Louisiana Medical Marijuana Tracking System (LMMTS) from seed to sale",
-        "Unique tag and ID number on every plant and product made at the facility",
-        "Record within 24 hours: plant or seed acquisitions, sales, transfers or transports, and waste disposal",
-        "Keep LMMTS transaction records for the current year plus the three prior years",
-        "Send an LMMTS manifest before shipping; receiver updates LMMTS and refuses shipments without a valid manifest",
-        "Retailers: POS interfaces with LMMTS for every transaction, including deliveries and waste",
-        "Retailers: enter new patient information within 24 hours of receiving a recommendation",
-        "Retailers: check the patient's LMMTS history before each sale (71 g raw marijuana per 14 days)"
+        "Locked doors throughout the facility",
+        "Audible alarms, and audio and video cameras that record every entry, exit and restricted area",
+        "Accurate date and time stamps, and video kept at least 30 days",
+        "A panic device that can contact law enforcement",
+        "A duress device that sends a silent alarm to law enforcement",
+        "Cameras watched on site from 8 a.m. to 5 p.m.; off-site monitoring allowed at other hours",
+        "Restricted areas where product is grown, extracted, processed or stored: listed in the security plan, marked with signs, locked at all hours, with badge scanners or similar access control",
+        "Camera layouts and equipment lists sent with the application: cameras, motion sensors, locks, entry and exit points, monitoring stations"
       ],
       "source_ids": [
-        "la-rs-40-1046",
-        "la-ldh-mm-2022",
-        "la-ldh-noi-2025",
+        "la-ldh-final-2022",
         "la-ldh-rule-2026"
       ]
     },
@@ -334,24 +1334,53 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
         "retail"
       ],
-      "citation": "LAC 51:XXIX §703 (manufacturers); LAC 51:XXIX §2503 (retailers)",
+      "citation": "LAC 51:XXIX.2503.A-B",
       "must_include": [
-        "Door locks, audible alarms, and audio and video cameras covering every entry, exit and restricted area",
-        "Manufacturers: date- and time-stamped video kept at least 30 days",
-        "Manufacturers: panic device and silent duress alarm that reach law enforcement",
-        "Manufacturers: on-site monitoring 8 a.m. to 5 p.m.; off-site monitoring allowed at other hours",
-        "Restricted areas listed in the security plan, signed, locked, with badge or similar access control",
-        "Visitor log with firm, purpose and times; visitor badges; no visitor alone where marijuana is present",
-        "Retailers: security system documented in the security plan and reviewed at inspection",
-        "Retailers: storage and fulfillment areas limited to authorized staff; non-employees supervised at all times"
+        "Security system written down in detail in a security plan, ready for LDH to review at inspection",
+        "Secured locks on doors throughout the store",
+        "Audible alarms, and audio and video cameras covering every entry, exit and restricted area",
+        "Signs and secured locks on restricted areas where product is held or provided",
+        "Inventory storage and order areas limited to authorized staff, behind physical barriers and watched by the security system",
+        "Your own number of days for keeping video, since the store rule sets none"
       ],
       "source_ids": [
-        "la-ldh-mm-2022",
-        "la-ldh-noi-2025",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LAC 51:XXIX.701.A.5, 703.C-D",
+      "must_include": [
+        "Visitor log with firm, purpose of visit, time in and time out",
+        "Visits for official purposes only",
+        "Visitor badges",
+        "No visitor alone in a restricted area where product is present",
+        "Employee activity records kept with the visitor logs"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "LAC 51:XXIX.2503.A.3",
+      "must_include": [
+        "Storage and order areas closed to non-employees unless an authorized employee supervises them",
+        "Signs on restricted areas"
+      ],
+      "source_ids": [
         "la-ldh-rule-2026"
       ]
     },
@@ -360,20 +1389,86 @@
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing",
-        "retail"
+        "manufacturing"
       ],
-      "citation": "LAC 51:XXIX §707 (manufacturers); LAC 51:XXIX §§2505(D), 2509(A) (retailers)",
+      "citation": "LAC 51:XXIX.701.A.6, 707",
       "must_include": [
-        "Manufacturers: on-site inventory of medical marijuana, including waste, updated at least once a week",
-        "Manufacturers: waste tracked in LMMTS and held in a restricted area until destroyed",
-        "Retailers: perpetual inventory of product received, held, sold and disposed of",
-        "Retailers: reconcile inventory at least every six months; keep records on site at least two calendar years",
-        "Retailers: unsaleable product held in a separate morgue area no more than 30 days"
+        "Inventory of product and waste kept on the premises and updated at least once a week",
+        "Waste tracked in LMMTS and held in a restricted area until it leaves"
       ],
       "source_ids": [
-        "la-ldh-mm-2022",
-        "la-ldh-noi-2025",
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "inventory",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "LAC 51:XXIX.2505.A-B, D",
+      "must_include": [
+        "Running count of product received, held, sold and disposed of",
+        "Match records to stock at least every six months",
+        "Count records kept on the premises at least two calendar years",
+        "Point-of-sale record of the amount and dosage form provided under each patient's active recommendation"
+      ],
+      "source_ids": [
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LAC 51:XXIX.705, 711.C",
+      "must_include": [
+        "Hardware and software kept up to connect to LMMTS",
+        "A tag and ID number on every plant and product",
+        "Entry within 24 hours of getting plants or seeds, any sale, transfer or shipment, and waste disposal",
+        "Transaction records kept for the current calendar year and the three before it"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "La. R.S. 40:1046(F); LAC 51:XXIX.2505.A, C, E, 2507.A",
+      "must_include": [
+        "Point-of-sale system that shares every transaction with LMMTS, including deliveries and waste disposal",
+        "LMMTS sales history checked before every sale",
+        "New patient entered within 24 hours of the recommendation: patient ID number, active or inactive status, start date and any limits",
+        "Refused producer deliveries recorded in the point-of-sale system and LMMTS"
+      ],
+      "source_ids": [
+        "la-rs-40-1046",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "track-trace",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "LAC 51:XXIX.711.C, 903.B.3",
+      "must_include": [
+        "Current LMMTS access, shown when applying and renewing",
+        "LMMTS updated when a sample shipment arrives",
+        "Shipments without a valid, unaltered manifest refused"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
         "la-ldh-rule-2026"
       ]
     },
@@ -382,20 +1477,51 @@
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing",
-        "retail"
+        "manufacturing"
       ],
-      "citation": "LAC 51:XXIX §§ 707.A, 713.C, 2507.D, 2509, 2511.B.2",
+      "citation": "LAC 51:XXIX.705.C.3, 707, 713.C",
       "must_include": [
-        "Manufacturers: include marijuana waste in the on-site inventory, updated at least weekly",
-        "Manufacturers: a batch that fails testing is remediated once or destroyed; destroy it if the retest fails",
-        "Retailers: hold unsaleable product in a secure temporary morgue area no longer than 30 days",
-        "Grind and mix so the result is at least 50% non-marijuana waste by volume (yard waste, paper, cardboard, plastic or soil)",
-        "Dispose by composting, incineration, or compaction and subsurface burial",
-        "Log each disposal in the POS system: waste type, quantity and method",
-        "Undelivered product with packaging that can't be verified is disposed of by an approved method and logged"
+        "Waste counted in the weekly on-site inventory",
+        "Waste kept in a restricted area until it is burned or sent to a composting site or landfill",
+        "Disposal entered in LMMTS within 24 hours",
+        "A failed batch destroyed if the producer does not fix it, or if the one retest after a fix fails"
       ],
       "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "LAC 51:XXIX.2507.D, 2509, 2511.B.2",
+      "must_include": [
+        "Unsaleable product held in a secure, separate holding (morgue) area for no more than 30 days",
+        "Waste ground and mixed so at least 50% of the volume is not marijuana",
+        "Mixing material: yard waste, paper or cardboard, plastic, or soil",
+        "Then composting, burning, or compaction and burial",
+        "Each disposal logged in the point-of-sale system: type of waste, amount and method",
+        "Returned deliveries with packages you cannot verify disposed of the same way and logged"
+      ],
+      "source_ids": [
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "LAC 51:XXIX.705.C.3, 713.D",
+      "must_include": [
+        "Sample waste destroyed within 60 days after testing ends"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
         "la-ldh-rule-2026"
       ]
     },
@@ -406,29 +1532,53 @@
         "cultivation",
         "manufacturing"
       ],
-      "citation": "LAC 51:XXIX § 505.B.6",
+      "citation": "LAC 51:XXIX.505.B.6, 701.A.3",
       "must_include": [
-        "A recall plan filed with the license application"
+        "A written recall plan, sent with the license application and kept on site",
+        "The rule does not list what the plan must say. Cover who decides, how you trace batches in LMMTS, how you tell stores and LDH, and how product comes back"
       ],
       "source_ids": [
+        "la-ldh-rule-2026",
+        "la-ldh-final-2022"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LAC 51:XXIX.505.B.4-5, 713",
+      "must_include": [
+        "Product safety plan with processing steps and hazard controls for growing, harvest, production and packaging",
+        "List of records kept for each batch, including tests of raw materials and other ingredients",
+        "Every batch sampled, and none released until the sample passes",
+        "Tests: mold and yeast, E. coli and salmonella, aflatoxins and ochratoxins, solvents, heavy metals, pesticides, evenness and THC potency",
+        "A failed batch fixed once or destroyed; destroyed if it fails again",
+        "Only LDH-approved labs used"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
         "la-ldh-rule-2026"
       ]
     },
     {
-      "policy": "transport",
+      "policy": "quality-testing",
       "required": "required",
       "applies_to": [
-        "cultivation",
-        "manufacturing",
-        "retail"
+        "testing"
       ],
-      "citation": "LAC 51:XXIX §§ 711.A, 2507.C-D",
+      "citation": "LAC 51:XXIX.713.B, D, 903, 907",
       "must_include": [
-        "Manufacturers generate an inventory manifest before moving marijuana to a retailer, lab, contractor or disposal site",
-        "Retailers offer delivery at least once a month to each ZIP code they serve; no deliveries outside Louisiana",
-        "Incomplete deliveries go back to the retailer they came from"
+        "NIDA, NELAC or ISO accreditation, or 12 months running a licensed lab in another state with ISO accreditation held or pending",
+        "Certificate of analysis sent to LDH and the producer within 24 hours after testing ends",
+        "Sample waste destroyed within 60 days after testing ends",
+        "All testing records kept at least three years",
+        "LDH let into testing areas on request"
       ],
       "source_ids": [
+        "la-ldh-final-2022",
         "la-ldh-rule-2026"
       ]
     },
@@ -438,15 +1588,347 @@
       "applies_to": [
         "retail"
       ],
-      "citation": "LAC 51:XXIX §§ 2507.E, 2507.H, 2103.D",
+      "citation": "LAC 51:XXIX.2103, 2507.E, 2507.H",
       "must_include": [
-        "Tightly sealed, light-impermeable packaging, in store or for delivery",
-        "Label: retailer name, address and phone; recommending clinician; patient name; fill date; unique transaction ID",
-        "Label: product identity, quantity, directions for use, and the manufacturer's expiration date",
-        "No products containing alcoholic beverages, dietary supplements or non-cannabis drugs"
+        "Tightly sealed packaging that keeps out light",
+        "Store name, address and phone",
+        "Recommending clinician's name and the patient's name",
+        "Date filled and a unique transaction number",
+        "Product identity, quantity and directions for use",
+        "The maker's expiration date",
+        "Only the product forms the rule allows, with no alcohol, dietary supplement or non-cannabis drug"
       ],
       "source_ids": [
         "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LAC 51:XXIX.713.F.6, 2103.B-D, 2507.H.9",
+      "must_include": [
+        "THC within 15% of the amount on the label",
+        "Expiration date given to the store for each product",
+        "Only product forms the rule allows, with no alcohol, dietary supplement or non-cannabis drug"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LAC 51:XXIX.711",
+      "must_include": [
+        "Manifest made before product goes to a store, lab, contractor or disposal site",
+        "Manifest lists sender, receiver, amount of each product by weight or unit, date, rough departure and arrival times, the people involved, and vehicle make, model and plate",
+        "Copy given to the receiver before the trip starts",
+        "Receiver updates LMMTS and refuses any load without a valid, unaltered manifest",
+        "Refused loads return at the sender's cost, with papers for the transporter and receiver"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "La. R.S. 40:1046(A)(5), (F); 40:1046.1; LAC 51:XXIX.2505.C, 2507.B, F-G",
+      "must_include": [
+        "Signed recommendation sent straight from the clinician before any sale",
+        "Check that it shows the clinician's name, address and phone, the patient's name, address and birth date, the condition, any forms to avoid, the date, and an expiration no more than 12 months out",
+        "LMMTS history checked before each sale",
+        "Refuse more than 71 grams of raw marijuana in 14 days, or more of any other form than recommended",
+        "No raw flower to anyone under 21 unless the clinician recommended that form",
+        "Visiting patients: valid out-of-state card, government photo ID and the signed state form; refuse expired, revoked or false papers",
+        "Pharmacist reachable by phone, video or in person whenever the store is open",
+        "Lab results given on request"
+      ],
+      "source_ids": [
+        "la-rs-40-1046",
+        "la-rs-40-1046-1",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "La. R.S. 40:1046(G)(7); LAC 51:XXIX.2507.B-E, G",
+      "must_include": [
+        "Delivery offered on request at least once a month to every ZIP code in the region",
+        "Delivery only to the patient's or caregiver's address, and never outside Louisiana",
+        "Sealed, light-blocking packages with the full patient label",
+        "Orders that are not completed returned to the store they left",
+        "Product disposed of and logged if the package cannot be verified",
+        "Each delivery recorded in the point-of-sale system and LMMTS"
+      ],
+      "source_ids": [
+        "la-rs-40-1046",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LAC 51:XXIX.709, 713.F.4",
+      "must_include": [
+        "Chemicals handled and stored under the written operations plan and the maker's directions",
+        "Restricted-use pesticides handled only by certified people",
+        "Safety data sheet for every chemical in use",
+        "Pesticide log: date and time, applicator, batch numbers, chemical names and amounts, EPA number if any",
+        "No use of a pesticide that would leave a trace if it is not on the state's Table 1"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LAC 51:XXIX.715",
+      "must_include": [
+        "Floors, walls and ceilings that are durable, light in color and easy to clean",
+        "Separate space for holding new materials, rejected items, making, packaging and finished product",
+        "Lighting, air flow and screens that keep product clean and limit the spread of germs",
+        "Lockers for staff belongings",
+        "Hand sinks near production with hot and cold water, soap and paper towels; a mop sink; a three-compartment sink if equipment is not cleaned in place",
+        "Clean, working restrooms with self-closing doors that do not open into production areas",
+        "Trash, pests, weeds, standing water and dust controlled",
+        "Equipment that is easy to clean and does not react with product"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "LAC 51:XXIX.2511",
+      "must_include": [
+        "Smooth, light-colored, durable and easy to clean surfaces in public areas",
+        "Hand sink in storage or order areas with hot and cold water, soap, paper towels and a trash can",
+        "A mop sink and proper wastewater disposal",
+        "Lockers for staff belongings",
+        "Restrooms secured against marijuana use, with signs that ban use and tell people to wash hands",
+        "Building free of insects, rodents, clutter, weeds and standing water",
+        "Cleaning chemicals labeled, stored away from product, and limited to those in routine use"
+      ],
+      "source_ids": [
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LAC 51:XXIX.701.A.1",
+      "must_include": [
+        "Odor control and enclosed, secure spaces that hide the operation from casual view",
+        "Trash and other waste handled so it does not create odor or draw pests"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "La. R.S. 40:1047; LAC 51:XXIX.701.A.5, 701.A.7, 709.B",
+      "must_include": [
+        "Criminal history check for workers who help produce marijuana",
+        "Complete personnel records and employee activity records",
+        "Certified people for restricted-use pesticides",
+        "Staff trained on LMMTS entry, security and sanitation steps. The rule sets no hours"
+      ],
+      "source_ids": [
+        "la-rs-40-1047",
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "expected",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "La. R.S. 40:1046(F)(1)(b); LAC 51:XXIX.2303.F, 2505.C",
+      "must_include": [
+        "Named Louisiana-resident pharmacist who oversees legal compliance at each store",
+        "Staff trained to check the LMMTS record and refuse sales over the limit",
+        "Staff trained on visiting patient papers, labels, returns and waste. The rule sets no hours"
+      ],
+      "source_ids": [
+        "la-rs-40-1046",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "LAC 51:XXIX.505.C, 701.A.3, 701.B, 705.D",
+      "must_include": [
+        "LMMTS transaction records: the current calendar year and the three before it",
+        "Facility plans, safety plans, batch record lists and recall plan kept on site",
+        "Figures ready for the January 10 yearly report",
+        "All operating and management records open to LDH"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "La. R.S. 40:1046.1(C)(2); LAC 51:XXIX.2501.B, 2505.D, 2507.G",
+      "must_include": [
+        "Count and reconciliation records: at least two calendar years, on the premises",
+        "Visiting patient card copy, photo ID copy and original signed form: at least three years",
+        "All operating and management records open to LDH"
+      ],
+      "source_ids": [
+        "la-rs-40-1046-1",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "LAC 51:XXIX.907",
+      "must_include": [
+        "All testing records kept at least three years and shown to LDH on request"
+      ],
+      "source_ids": [
+        "la-ldh-final-2022"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "La. R.S. 40:1046(H)(2)(a); LAC 51:XXIX.501.A, 501.D, 505.C",
+      "must_include": [
+        "License never transferred",
+        "Yearly report by January 10: amount grown, production costs, subcontracted work and cost, finished product, and amount sent to each store",
+        "Answer LDH's written notice about a late renewal within 30 days"
+      ],
+      "source_ids": [
+        "la-rs-40-1046",
+        "la-ldh-rule-2026",
+        "la-ldh-final-2022"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "La. R.S. 40:1046(G)(1)(d), (G)(3)(c); LAC 51:XXIX.2303, 2305, 2307",
+      "must_include": [
+        "Patient counts for the past 24 months sent to LDH every quarter",
+        "Renewal packet by December 1",
+        "New full packet when the facility changes owner",
+        "LDH plan approval before a substantial renovation starts",
+        "Satellite application within 90 days of the LDH notice"
+      ],
+      "source_ids": [
+        "la-rs-40-1046",
+        "la-ldh-rule-2026"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
+      ],
+      "citation": "La. R.S. 40:966(F); 40:1046.1(C)(1); La. R.S. 40:1046(C)(2)(c)",
+      "must_include": [
+        "Product kept at LDH-designated sites, or in transport that follows LDH rules. State legal protection does not cover diversion",
+        "No product moved to or from another state",
+        "Counts matched to LMMTS, with gaps looked into right away",
+        "Visiting patients sign a promise not to share product",
+        "DEA applicants and registrants: proof of each trading partner's DEA status and state license kept on file"
+      ],
+      "source_ids": [
+        "la-rs-40-966",
+        "la-rs-40-1046-1",
+        "la-rs-40-1046",
+        "us-dea-timely"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "expected",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "La. R.S. 42:1115, 42:1115.1, 42:1117; La. R.S. 40:1046(H)(3)",
+      "must_include": [
+        "No gift of any value to a public employee whose agency regulates you. There is no minimum dollar amount",
+        "The giver breaks the law too, not just the public employee",
+        "Food and drink only while the public employee is your guest and you are there, up to $84 for each event",
+        "Logo items with no real resale value, such as pens or calendars, are allowed",
+        "Companies that may bid on a production license: no gifts to Louisiana candidates in the five years before the bid"
+      ],
+      "source_ids": [
+        "la-ethics-gifts",
+        "la-rs-40-1046"
       ]
     }
   ],
@@ -455,11 +1937,11 @@
       "id": "two-producers",
       "title": "Only two production licenses",
       "who": "Farmers and would-be growers",
-      "problem": "The law allows no more than two production licenses, and they went to the companies that held the LSU and Southern University contracts. Each pays $100,000 a year after a $10,000 application fee. There is no small-grower license.",
-      "elsewhere": "Oklahoma licenses growers by size, starting at $2,500 for up to 10,000 sq ft indoors or 2.5 acres outdoors.",
+      "problem": "The law allows two production licenses, and both are held by the companies that had the LSU and Southern University contracts. Each pays $100,000 a year after a $10,000 application fee. There is no small grower license.",
+      "elsewhere": "Oklahoma licenses growers by size, starting at $2,500 for up to 10,000 square feet indoors or 2.5 acres outdoors.",
       "reform_ideas": [
         {
-          "idea": "Ask lawmakers to add a small cultivation license with a size cap and lower fee.",
+          "idea": "Ask lawmakers to add a small grower license with a size cap and a lower fee.",
           "example": "Oklahoma's Tier 1 grower license.",
           "source_ids": [
             "ok-omma-tiers"
@@ -467,37 +1949,72 @@
         }
       ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-act150-report",
+        "ok-omma-tiers"
       ]
     },
     {
       "id": "retail-access",
       "title": "Few stores, far apart",
-      "who": "Patients and would-be retailers",
-      "problem": "Ten retail permits, thirty locations at most, and stores must generally be 15 miles apart. Permits cost $22,500 a year. Holders must deliver to every ZIP code in their region at least monthly to reach patients.",
-      "elsewhere": "Florida sets no state cap on dispensing locations; towns that allow them may not limit their number.",
+      "who": "Patients and would-be store owners",
+      "problem": "The law stops at thirty locations, and stores of different holders must be 15 miles apart in most regions. Each permit holder pays $22,500 a year and must offer delivery to every ZIP code in its region at least once a month.",
+      "elsewhere": "Florida's law sets no fixed statewide limit on the number of dispensing locations. A town may ban them, but a town that allows them may not cap their number.",
       "reform_ideas": [
         {
-          "idea": "Propose more retail permits or shorter distance rules.",
-          "example": "Florida's statute bars numeric local limits on dispensing locations (Fla. Stat. 381.986(11)).",
+          "idea": "Ask for more store permits or shorter distance rules.",
+          "example": "Florida bars number limits by towns that allow dispensing locations (Fla. Stat. 381.986(11)(b)).",
           "source_ids": [
             "fl-stat-381-986"
           ]
         }
       ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "fl-stat-381-986"
       ]
     },
     {
       "id": "sunset",
-      "title": "The program law expires in 2030",
+      "title": "The program law ends in 2030",
       "who": "Every licensee and patient",
-      "problem": "La. R.S. 40:1046 ends on July 1, 2030 unless lawmakers extend it, which makes long-term investment harder to plan.",
+      "problem": "La. R.S. 40:1046 ends July 1, 2030 unless lawmakers extend it. That makes long leases and loans harder to plan. Ilera and Good Day Farm reported about $40 million in construction costs between them in LDH's 2025 report.",
       "elsewhere": null,
-      "reform_ideas": [],
+      "reform_ideas": [
+        {
+          "idea": "Ask lawmakers to extend or remove the end date well before 2030.",
+          "example": null,
+          "source_ids": [
+            "la-rs-40-1046"
+          ]
+        }
+      ],
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-act150-report"
+      ]
+    },
+    {
+      "id": "adult-use-pilot",
+      "title": "No adult-use market",
+      "who": "Store permit holders and producers",
+      "problem": "Louisiana licenses medical sales only. HB 373 of 2026 would have let up to ten existing stores sell to adults 21 and older from January 1, 2027 to July 1, 2030, with a $5,000 yearly fee for each store and a 3.5% fee on wholesale sales in place of 7% for producers who joined. It stayed in House Health and Welfare and died.",
+      "elsewhere": null,
+      "reform_ideas": [
+        {
+          "idea": "Ask a lawmaker to file a pilot bill again in 2027. Bills do not carry over.",
+          "example": "HB 373 of 2026 (Rep. Newell).",
+          "source_ids": [
+            "la-hb373-text",
+            "la-hb373-status",
+            "la-cbt-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "la-hb373-text",
+        "la-hb373-status",
+        "la-cbt-2026"
       ]
     }
   ],
@@ -517,17 +2034,23 @@
       ]
     },
     "retail_excise_tax": {
-      "display": "7% fee on gross sales (medical-only program; the law calls it a fee)",
-      "pct": 7,
+      "display": "None. Medical-only program, and patients pay no state or local sales tax",
+      "pct": 0,
+      "source_ids": [
+        "la-rs-47-305-2"
+      ]
+    },
+    "other_cannabis_taxes": {
+      "display": "7% fee on the producer's gross sales, paid to the Department of Revenue",
       "source_ids": [
         "la-rs-40-1046"
       ]
     },
-    "other_cannabis_taxes": null,
     "track_trace_system": {
-      "display": "Louisiana Medical Marijuana Tracking System (LMMTS); vendor not confirmed",
+      "display": "Metrc (Louisiana Medical Marijuana Tracking System, LMMTS)",
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldh-cp2"
       ]
     },
     "small_or_craft_cultivation_license": {
@@ -545,38 +2068,55 @@
       ]
     },
     "license_cap": {
-      "display": "Yes: 2 production licenses; 10 retail permits, 30 locations total",
+      "display": "Yes: 2 production licenses and 30 store locations in all",
       "yes": true,
       "source_ids": [
-        "la-rs-40-1046"
+        "la-rs-40-1046",
+        "la-ldh-rule-2026"
       ]
     },
     "local_opt_out": null,
     "delivery_allowed": {
-      "display": "Yes: retail permit holders must deliver to every ZIP code in their region at least monthly",
+      "display": "Yes: stores must offer it to every ZIP code in their region at least monthly",
       "yes": true,
+      "source_ids": [
+        "la-rs-40-1046",
+        "la-ldh-rule-2026"
+      ]
+    },
+    "social_equity_program": {
+      "display": "None in the statute or the LDH rule",
+      "yes": false,
+      "source_ids": [
+        "la-rs-40-1046",
+        "la-ldh-rule-2026"
+      ]
+    },
+    "direct_to_consumer_from_farm": {
+      "display": "No: only a retail permit holder may sell to patients",
+      "yes": false,
       "source_ids": [
         "la-rs-40-1046"
       ]
-    },
-    "social_equity_program": null,
-    "direct_to_consumer_from_farm": null
+    }
   },
   "legislature": {
     "find_legislator_url": "https://www.legis.la.gov/legis/FindMyLegislators.aspx",
     "legislature_url": "https://www.legis.la.gov/",
     "committees": [
       {
-        "name": "House committees",
+        "name": "House Committee on Health and Welfare (from the House committee list)",
         "url": "https://www.legis.la.gov/legis/Committees.aspx?c=H"
       },
       {
-        "name": "Senate committees",
+        "name": "Senate Committee on Health and Welfare (from the Senate committee list)",
         "url": "https://www.legis.la.gov/legis/Committees.aspx?c=S"
       }
     ],
     "source_ids": [
-      "la-leg-find"
+      "la-leg-find",
+      "la-hb373-status",
+      "la-sb270-status"
     ]
   },
   "sources": [
@@ -584,17 +2124,185 @@
       "id": "la-rs-40-1046",
       "kind": "statute",
       "publisher": "Louisiana State Legislature",
-      "title": "La. R.S. 40:1046, Recommendation of marijuana for therapeutic use (amended through Acts 513 and 514 of 2025)",
+      "title": "La. R.S. 40:1046, Recommendation and sale of marijuana for therapeutic use (last amended by Acts 513 and 514 of 2025)",
       "url": "https://legis.la.gov/legis/Law.aspx?d=96986",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-24"
     },
     {
-      "id": "la-ldh-home",
+      "id": "la-rs-40-1046-1",
+      "kind": "statute",
+      "publisher": "Louisiana State Legislature",
+      "title": "La. R.S. 40:1046.1, Sale of marijuana for therapeutic use to visiting qualifying patients",
+      "url": "https://www.legis.la.gov/legis/Law.aspx?d=1295726",
+      "retrieved_on": "2026-11-04"
+    },
+    {
+      "id": "la-rs-40-1047",
+      "kind": "statute",
+      "publisher": "Louisiana State Legislature",
+      "title": "La. R.S. 40:1047, Criminal history checks for marijuana production workers",
+      "url": "https://www.legis.la.gov/legis/Law.aspx?d=1017446",
+      "retrieved_on": "2026-11-01"
+    },
+    {
+      "id": "la-rs-40-966",
+      "kind": "statute",
+      "publisher": "Louisiana State Legislature",
+      "title": "La. R.S. 40:966, Schedule I penalties and the medical marijuana exemptions in Subsection F",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=98880",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-rs-47-305-2",
+      "kind": "statute",
+      "publisher": "Louisiana State Legislature",
+      "title": "La. R.S. 47:305.2, Sales tax exemptions for prescription drugs and medical items",
+      "url": "https://www.legis.la.gov/Legis/Law.aspx?d=101885",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "la-rs-47-287-73",
+      "kind": "statute",
+      "publisher": "Louisiana State Legislature",
+      "title": "La. R.S. 47:287.73, Modifications to deductions from gross income (corporations)",
+      "url": "https://www.legis.la.gov/Legis/Law.aspx?d=101719",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "id": "la-rs-6-121-1-1",
+      "kind": "statute",
+      "publisher": "Louisiana State Legislature",
+      "title": "La. R.S. 6:121.1.1, Restrictions on enforcement power (cannabis banking)",
+      "url": "https://legis.la.gov/Legis/Law.aspx?d=1187458",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-rs-49-1016",
+      "kind": "statute",
+      "publisher": "Louisiana State Legislature",
+      "title": "La. R.S. 49:1016, Employment discrimination; physician recommended marijuana",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=1297397",
+      "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "la-ldh-rule-2026",
+      "kind": "statute",
+      "publisher": "Louisiana Department of Health, Office of Public Health",
+      "title": "Rule 2601#045, Regulation of Medical Marijuana (LAC 51:XXIX), Louisiana Register Vol. 52, No. 1, eff. Jan. 20, 2026",
+      "url": "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/fooddrug/marijuana/Rule.1.2026.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-ldh-final-2022",
+      "kind": "statute",
+      "publisher": "Louisiana Department of Health, Office of Public Health",
+      "title": "Final rule, Regulation of Medical Marijuana (LAC 51:XXIX), Louisiana Register Vol. 48, No. 12, Dec. 20, 2022 (sections the 2026 rule left unchanged)",
+      "url": "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/fooddrug/marijuana/FinalRule12-22.pdf",
+      "retrieved_on": "2026-11-24"
+    },
+    {
+      "id": "la-lac-51-i-113",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute",
+      "title": "La. Admin. Code tit. 51, § I-113, Suspension, revocation, civil fines or penalties",
+      "url": "https://www.law.cornell.edu/regulations/louisiana/La-Admin-Code-tit-51-SS-I-113",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-bop-repeal",
+      "kind": "statute",
+      "publisher": "Louisiana Board of Pharmacy",
+      "title": "Final rule repealing LAC 46:LIII Chapter 24, Subchapter E, Marijuana Pharmacy (Louisiana Register, May 20, 2025)",
+      "url": "https://www.pharmacy.la.gov/assets/docs/Cmtes/RegRev/Regulatory_Projects/2025/2025-02_MarijuanaPHY/2025-02_FR-in-OSR.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-ldh-cannabis",
       "kind": "regulator",
       "publisher": "Louisiana Department of Health",
-      "title": "Louisiana Department of Health home page",
-      "url": "https://ldh.la.gov/",
-      "retrieved_on": "2026-12-18"
+      "title": "Cannabis Program page",
+      "url": "https://www.ldh.la.gov/bureau-of-sanitarian-services/Cannabis",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-ldh-cp2",
+      "kind": "regulator",
+      "publisher": "Louisiana Department of Health",
+      "title": "Medical Marijuana Retailers Plans Review Questionnaire, Form CP-2 (rev. 1/26)",
+      "url": "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/fooddrug/marijuana/Marijuana-Retailer-Plans-Review-Questionnaire---1-26.Fillable.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-act150-report",
+      "kind": "regulator",
+      "publisher": "Louisiana Department of Health",
+      "title": "Act 150 report to the Legislature, 2025 (production, costs and distribution by licensee)",
+      "url": "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/Act-150-Report.2025.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-ldr-2022",
+      "kind": "government",
+      "publisher": "Louisiana Department of Revenue",
+      "title": "Louisiana's Taxes and Fees on Hemp and Marijuana Related Products (presentation to House Ways and Means, Nov. 2022)",
+      "url": "https://house.louisiana.gov/wm/Docs/2022/NOV/LA%20Dept.%20of%20Revenue%20-%20Taxes%20&%20Fees%20on%20Hemp%20&%20Marijuana%20Related%20Products.pdf",
+      "retrieved_on": "2026-12-20"
+    },
+    {
+      "id": "la-ethics-gifts",
+      "kind": "government",
+      "publisher": "Louisiana Board of Ethics",
+      "title": "Gifts information sheet (2026)",
+      "url": "https://ethics.la.gov/Pub/InfoSheets/GiftsRev10-26.pdf?202610=",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-act-602-digest",
+      "kind": "government",
+      "publisher": "Louisiana State Legislature",
+      "title": "Resume digest, Act 602 (SB 270) of 2026, medical marijuana use by terminally ill patients in health care facilities",
+      "url": "https://legis.la.gov/Legis/ViewDocument.aspx?d=1482497",
+      "retrieved_on": "2026-11-11"
+    },
+    {
+      "id": "la-sb270-enrolled",
+      "kind": "statute",
+      "publisher": "Louisiana State Legislature",
+      "title": "SB 270 of 2026, enrolled text (R.S. 40:1046.5)",
+      "url": "https://legis.la.gov/legis/ViewDocument.aspx?d=1480182",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-sb270-status",
+      "kind": "government",
+      "publisher": "Louisiana State Legislature",
+      "title": "SB 270 of 2026, bill history",
+      "url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=26rs&b=SB270&sbi=y",
+      "retrieved_on": "2026-11-11"
+    },
+    {
+      "id": "la-hb373-text",
+      "kind": "government",
+      "publisher": "Louisiana State Legislature",
+      "title": "HB 373 of 2026, Louisiana Cannabis Pilot Program, original text",
+      "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1443680",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "la-hb373-status",
+      "kind": "government",
+      "publisher": "Louisiana State Legislature",
+      "title": "HB 373 of 2026, bill history",
+      "url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=26rs&b=HB373&sbi=y",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "la-cbt-2026",
+      "kind": "news",
+      "publisher": "Cannabis Business Times",
+      "title": "Louisiana bid for adult-use cannabis pilot program dies",
+      "url": "https://www.cannabisbusinesstimes.com/us-states/louisiana/news/15826583/louisiana-bid-for-adultuse-cannabis-pilot-program-dies-governor-signs-recriminalization-bill-instead",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "la-leg-find",
@@ -605,12 +2313,44 @@
       "retrieved_on": "2026-12-18"
     },
     {
+      "id": "us-fr-2026-08176",
+      "kind": "government",
+      "publisher": "Drug Enforcement Administration, Federal Register",
+      "title": "Schedules of Controlled Substances: rescheduling of certain marijuana to Schedule III, FR Doc. 2026-08176 (April 28, 2026)",
+      "url": "https://www.federalregister.gov/documents/2026/04/28/2026-08176/schedules-of-controlled-substances-rescheduling-of-food-and-drug-administration-approved-products",
+      "retrieved_on": "2026-10-27"
+    },
+    {
+      "id": "us-dea-timely",
+      "kind": "government",
+      "publisher": "Drug Enforcement Administration, Diversion Control Division",
+      "title": "Timely Applicant Information for Medical Marijuana Applicants",
+      "url": "https://www.deadiversion.usdoj.gov/drugreg/Timely-Applicant-Information-for-Medical-Marijuana-Applicants.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "us-phelps-dea",
+      "kind": "organization",
+      "publisher": "Phelps Dunbar LLP",
+      "title": "D.C. Circuit lifts stay, reinstating DEA's medical marijuana supply chain restrictions (Dec. 2026)",
+      "url": "https://www.phelps.com/insights/dc-circuit-lifts-stay-reinstating-deas-medical-marijuana-supply-chain-restrictions.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "us-irs-n-27-06",
+      "kind": "government",
+      "publisher": "Internal Revenue Service",
+      "title": "Notice 2027-6, Section 280E transitional guidance",
+      "url": "https://www.irs.gov/pub/irs-drop/n-27-06.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
       "id": "ok-omma-tiers",
       "kind": "regulator",
       "publisher": "Oklahoma Medical Marijuana Authority",
       "title": "Tiered licensing (grower, processor and dispensary fees)",
       "url": "https://oklahoma.gov/omma/businesses/tiered-licensing.html",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "fl-stat-381-986",
@@ -618,31 +2358,7 @@
       "publisher": "The Florida Senate",
       "title": "2026 Florida Statutes, s. 381.986, Medical use of marijuana",
       "url": "https://m.flsenate.gov/statutes/381.986",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "la-ldh-rule-2026",
-      "kind": "statute",
-      "publisher": "Louisiana Department of Health, Office of Public Health",
-      "title": "Rule 2601#045, Regulation of Medical Marijuana (LAC 51:XXIX), Louisiana Register Vol. 52, No. 1, eff. Jan. 20, 2026",
-      "url": "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/fooddrug/marijuana/Rule.1.2026.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "la-ldh-noi-2025",
-      "kind": "regulator",
-      "publisher": "Louisiana Department of Health, Office of Public Health",
-      "title": "Notice of Intent, Regulation of Medical Marijuana, LAC 51:XXIX (adds Subpart 2, Marijuana Retailers), clean version",
-      "url": "https://www.ldh.la.gov/assets/oph/Rulemaking/Title-51-Medical-Marijuana-Regular-Rule-Clean-Version.docx",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "la-ldh-mm-2022",
-      "kind": "regulator",
-      "publisher": "Louisiana Department of Health, Office of Public Health",
-      "title": "Notice of Intent, Regulation of Medical Marijuana, new LAC 51:XXIX:101-907 (Acts 491 and 492 of 2022; effective Dec. 20, 2022 per fiscal statement)",
-      "url": "https://www.ldh.la.gov/assets/oph/Rulemaking/fr/Medical_Marijuana_FR_December.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-10-24"
     }
   ],
   "attempts": [
@@ -672,43 +2388,285 @@
       "result": "served the Louisiana code index page, not § 711 text; nothing retrieved"
     },
     {
-      "url": "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/fooddrug/marijuana/Rule.1.2026.pdf",
-      "on": "2026-12-21",
-      "result": "Read (stored copy, date unknown). No video retention period and no general record retention period found in the text read."
+      "url": "https://ldh.la.gov/bureau-of-sanitarian-services/medical-marijuana",
+      "on": "2026-12-25",
+      "result": "client error again; page not retrieved"
+    },
+    {
+      "url": "https://ldh.la.gov/page/medical-marijuana",
+      "on": "2026-12-25",
+      "result": "opened, but the stored copy is from about 2023 and describes the old university licenses; not used"
+    },
+    {
+      "url": "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/fooddrug/marijuana/Potpourri.pdf",
+      "on": "2026-12-25",
+      "result": "client error; not retrieved"
+    },
+    {
+      "url": "https://www.ldh.la.gov/assets/oph/Rulemaking/Title-51-Medical-Marijuana-Regular-Rule-Clean-Version.docx",
+      "on": "2026-12-25",
+      "result": "opened; shows the same omitted text as the 2026 rule, so the 2022 final rule was read for those sections"
     }
   ],
   "gaps": [
-    "LDH's medical marijuana program page would not load and no link was found on the LDH home page; LDH rules (Louisiana Administrative Code) on security, inventory, waste, packaging, advertising, employees and testing were not read.",
-    "Date and Act that moved licensing to LDH not confirmed in a source read today (the statute now names LDH as issuer).",
-    "Names of the current production licensees not confirmed beyond the statute's description.",
-    "Whether parishes or towns may ban or zone out pharmacies not established.",
-    "Whether producers may also hold retail permits not established.",
-    "Specific committees that handle medical marijuana bills not established; the committee list pages are given.",
-    "Search budget ran out and fetch budget ran out repeatedly today, limiting depth.",
-    "No compiled, current copy of LAC 51:XXIX was read. Manufacturer §§703, 705 and 707(B) text comes from LDH's 2022 notice of intent; the 2024, 2025 and Jan. 2026 amendment notices reprint those sections only as 'A.1. - D ...' (unchanged), so they appear current but were not confirmed in a compiled code.",
-    "Retailer video retention: §2503 sets no retention period as read.",
-    "Advertising: no advertising or marketing rule found in La. R.S. 40:1046 or LDH's LAC 51:XXIX rules as read. The Board of Pharmacy's marijuana pharmacy rules (LAC 46:LIII, Ch. 24, Subch. E) were repealed effective on promulgation in the May 20, 2025 Register, after Act 693 of 2024 moved authority to LDH. No advertising entry added.",
-    "No anything-of-value or inducement rule found in LA (La. R.S. 40:1046 and LAC 51:XXIX as read); no vendor-gifts entry added.",
-    "LDH's medical marijuana program web page still has not been located; rule documents were read from LDH's rulemaking file paths found by search.",
-    "Full text of LAC 51:XXIX § 711 (manifest contents, vehicles, who may ride, storage, incidents) not found: every LDH rule document read today elides § 711.A.1-D.",
-    "Recall plan contents and any recall procedure, notice deadline or quarantine rule not found; § 505.B.6 only requires a recall plan in the application.",
-    "No employee training, background-check or agent ID badge rule found in the LDH rule documents read today (§ 2503.A.3.c only requires non-employees in secure areas to be supervised). Employee-training left out.",
-    "Manufacturer packaging and labeling rules (child-resistant packaging, warnings, symbol, product label content) not found; only retailer dispensing-label rules in § 2507.",
-    "Manufacturer waste-destruction method (rendering unusable, witnesses) not found; the 50% rule is in the retailer section § 2509.",
-    "The existing sales-id entry's statute figure (2.5 ounces per 14 days, R.S. 40:1046) was not re-read today; the rule gives 71 g in 14 days. Under-21 recommendation check from the statute is not carried into the replacement because the statute was not re-read.",
-    "Video retention: the 2026 rule (LAC 51:XXIX.2503) sets no retention period for retailers; the state file's 30-day manufacturer lead (LAC 51:XXIX.703, 2022 notice) was not re-read today, so camera_days is left out.",
-    "No general business-record retention period found; only 2 years for inventory reconciliations and 3 years for visiting-patient documents.",
-    "No deadlines to notify LDH of theft, loss, diversion, security breach, outages, recalls, adverse events or ownership changes were found in the 2026 rule as read.",
-    "No employee-training frequency or licensee-responsibility clause found in the 2026 rule as read."
+    "LAC 51:XXIX is read from two Louisiana Register rules: the December 2022 final rule and the January 2026 rule. The 2026 rule prints unchanged parts only as '...', so those parts come from the 2022 text. A single official codified copy was not opened.",
+    "The LDH copies of the 2026 rule and Form CP-2 carry no retrieval date.",
+    "The January 2026 rule does not print or repeal the lab sections 903, 905 and 907. They are treated as still in force from the 2022 rule.",
+    "Lab license fee and store application fee: no source found.",
+    "Which stores hold permits today, and how many of the thirty locations are open, was not confirmed.",
+    "Whether a producer may also own a store: the statute and rule do not address it.",
+    "Whether a parish or town may ban stores was not confirmed. The rule only asks applicants to swear that the site meets local zoning.",
+    "No state deadline was found for reporting theft, loss, a security breach, a system outage, a recall or an adverse event to LDH. Clinicians report adverse events under R.S. 40:1046(A)(6).",
+    "No LDH rule was found on advertising, child-resistant packaging, warning labels, worker badges, training hours, patient privacy or complaint handling, so no required policy is listed for them.",
+    "The 2026 pesticide limits in Table 1 were only sampled, not checked line by line.",
+    "The Department of Revenue's current form and due date for the 7% fee were not found. The monthly schedule comes from its 2022 presentation.",
+    "The civil fine rule, LAC 51:I.113, was read on Cornell's site because no current official copy opened.",
+    "R.S. 40:1047 still speaks of a contractor working for a licensee, the setup before 2024. How LDH applies it to today's two licensees was not confirmed. The 2026 rule dropped the line that asked for proof of background checks in the application.",
+    "HB 568 of 2026, on marijuana use near schools, was seen only in news coverage. Whether it treats medical patients differently was not confirmed."
   ],
   "operating_rules": {
+    "retention": {
+      "value": "Producers: tracking system transaction records for the current calendar year and the three calendar years before it. Labs: testing records at least 3 years. Stores: visiting patient papers at least 3 years, and count records at least 2 calendar years on the premises. The rule sets no single period for other business records. Keeping everything for the current year and the three before it covers each of these",
+      "short": "the current year plus the 3 calendar years before it",
+      "citation": "LAC 51:XXIX.705.D, 907, 2505.D, 2507.G",
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
+    "camera_days": {
+      "value": "30 days for producers. The store rule requires audio and video cameras but sets no number of days, and there is no lab camera rule. 30 days is a sound setting for both",
+      "short": "30 days",
+      "citation": "LAC 51:XXIX.703.A.2.c, 2503.A.2",
+      "source_ids": [
+        "la-ldh-final-2022",
+        "la-ldh-rule-2026"
+      ]
+    },
     "points": [
       {
         "policies": [
           "security"
         ],
-        "text": "Retailers document their security measures in detail in a written security plan, with audio and video cameras covering every point of entry and exit; non-employees in secure areas stay under constant employee supervision.",
-        "citation": "LAC 51:XXIX.2503.A.2, A.3.c, B",
+        "text": "Producers: keep video at least 30 days, with accurate date and time stamps.",
+        "citation": "LAC 51:XXIX.703.A.2.b-c",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Producers: watch the cameras on site from 8 a.m. to 5 p.m. Off-site monitoring may cover other hours.",
+        "citation": "LAC 51:XXIX.703.B",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "visitor-access"
+        ],
+        "text": "Producers: keep restricted areas locked at all hours, with badge scanners or similar devices.",
+        "citation": "LAC 51:XXIX.703.C",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access"
+        ],
+        "text": "Producers: log each visitor's firm, purpose, time in and time out.",
+        "citation": "LAC 51:XXIX.703.D",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "inventory"
+        ],
+        "text": "Producers: enter new plants or seeds, every sale, transfer or shipment, and waste disposal in LMMTS within 24 hours.",
+        "citation": "LAC 51:XXIX.705.C",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "record-retention"
+        ],
+        "text": "Producers: keep LMMTS transaction records for the current calendar year and the three before it.",
+        "citation": "LAC 51:XXIX.705.D",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "waste"
+        ],
+        "text": "Producers: update the on-site inventory of product and waste at least once a week.",
+        "citation": "LAC 51:XXIX.707.A",
+        "source_ids": [
+          "la-ldh-rule-2026",
+          "la-ldh-final-2022"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Producers: hold every batch until its sample passes.",
+        "citation": "LAC 51:XXIX.713.A",
+        "source_ids": [
+          "la-ldh-rule-2026",
+          "la-ldh-final-2022"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Labs: send the certificate of analysis to LDH and the producer within 24 hours after testing ends.",
+        "citation": "LAC 51:XXIX.713.B",
+        "source_ids": [
+          "la-ldh-rule-2026",
+          "la-ldh-final-2022"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "Producers: fix a failed batch only once. Destroy it if the next sample fails.",
+        "citation": "LAC 51:XXIX.713.C",
+        "source_ids": [
+          "la-ldh-rule-2026",
+          "la-ldh-final-2022"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "Labs: destroy sample waste within 60 days after testing ends.",
+        "citation": "LAC 51:XXIX.713.D",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Mold and yeast must be under 100,000 CFU per gram since January 20, 2026.",
+        "citation": "LAC 51:XXIX.713.F.1.a",
+        "source_ids": [
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling",
+          "quality-testing"
+        ],
+        "text": "THC must be within 15% of the labeled amount.",
+        "citation": "LAC 51:XXIX.713.F.6",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Labs: keep all testing records at least 3 years.",
+        "citation": "LAC 51:XXIX.907",
+        "source_ids": [
+          "la-ldh-final-2022"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "ownership-reporting"
+        ],
+        "text": "Labs: send renewal papers by October 31. Licenses renew December 31. A lab that does not renew on time must destroy all marijuana on site after midnight on December 31.",
+        "citation": "LAC 51:XXIX.903.C-D",
+        "source_ids": [
+          "la-ldh-final-2022"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Producers: make the manifest and give the receiver a copy before the trip starts.",
+        "citation": "LAC 51:XXIX.711.A-B",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "transport",
+          "track-trace"
+        ],
+        "text": "Whoever receives a producer shipment updates LMMTS and refuses any load without a valid, unaltered manifest.",
+        "citation": "LAC 51:XXIX.711.C",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "pesticide-ipm"
+        ],
+        "text": "Producers: log the date and time, applicator, batch numbers, chemicals and amounts each time pesticide is applied.",
+        "citation": "LAC 51:XXIX.709.D",
+        "source_ids": [
+          "la-ldh-final-2022",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "record-retention"
+        ],
+        "text": "Producers: send the yearly production, cost and distribution report in writing by January 10. Licenses renew July 1.",
+        "citation": "LAC 51:XXIX.501.A, 505.C",
+        "source_ids": [
+          "la-ldh-rule-2026",
+          "la-ldh-final-2022"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Producers: answer LDH's written notice about a missed renewal within 30 days, or the license can be revoked and put out to bid.",
+        "citation": "LAC 51:XXIX.501.D.2",
         "source_ids": [
           "la-ldh-rule-2026"
         ]
@@ -717,8 +2675,30 @@
         "policies": [
           "inventory"
         ],
-        "text": "Retailers keep a perpetual inventory, reconcile at least every six months, and keep reconciliation documents on the premises for at least 2 calendar years.",
+        "text": "Stores: match records to stock at least every six months.",
         "citation": "LAC 51:XXIX.2505.D",
+        "source_ids": [
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "inventory",
+          "record-retention"
+        ],
+        "text": "Stores: keep count records on the premises at least 2 calendar years.",
+        "citation": "LAC 51:XXIX.2505.D",
+        "source_ids": [
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id",
+          "track-trace"
+        ],
+        "text": "Stores: enter a new patient in LMMTS within 24 hours of getting the recommendation.",
+        "citation": "LAC 51:XXIX.2505.E",
         "source_ids": [
           "la-ldh-rule-2026"
         ]
@@ -727,27 +2707,101 @@
         "policies": [
           "sales-id"
         ],
-        "text": "Retailers enter new patient information in the tracking system within 24 hours of receiving a recommendation and keep documents for visiting qualifying patients at least 3 years.",
-        "citation": "LAC 51:XXIX.2505.E, 2507.G",
+        "text": "Stores: check LMMTS before every sale. Refuse more than 71 grams (2.5 ounces) of raw marijuana in any 14 days.",
+        "citation": "La. R.S. 40:1046(A)(5)(a); LAC 51:XXIX.2505.C",
+        "source_ids": [
+          "la-rs-40-1046",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Stores: accept no recommendation with an expiration date more than 12 months after it was written.",
+        "citation": "LAC 51:XXIX.2507.B.2",
         "source_ids": [
           "la-ldh-rule-2026"
         ]
       },
       {
         "policies": [
-          "recall"
+          "sales-id",
+          "record-retention"
         ],
-        "text": "A certificate of analysis is due no later than 24 hours after testing is complete; any batch with a failed sample is remediated or destroyed.",
-        "citation": "LAC 51:XXIX.713.B-C",
+        "text": "Stores: keep visiting patient papers at least 3 years.",
+        "citation": "LAC 51:XXIX.2507.G",
         "source_ids": [
           "la-ldh-rule-2026"
         ]
       },
       {
         "policies": [
-          "all"
+          "delivery"
         ],
-        "text": "Get department approval of plans before construction or substantial renovation of a facility.",
+        "text": "Stores: offer delivery on request at least once a month in every ZIP code in the region.",
+        "citation": "La. R.S. 40:1046(G)(7); LAC 51:XXIX.2507.C",
+        "source_ids": [
+          "la-rs-40-1046",
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Stores: move unsaleable product off the premises within 30 days.",
+        "citation": "LAC 51:XXIX.2509.A",
+        "source_ids": [
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "waste"
+        ],
+        "text": "Stores: mix ground waste so at least 50% of the volume is not marijuana.",
+        "citation": "LAC 51:XXIX.2509.B",
+        "source_ids": [
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Stores: send patient counts for the past 24 months every quarter.",
+        "citation": "LAC 51:XXIX.2303.E",
+        "source_ids": [
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Stores: file the renewal packet by December 1. After December 31 the permit can be suspended. After March 1 it can be revoked.",
+        "citation": "LAC 51:XXIX.2305.B-D",
+        "source_ids": [
+          "la-ldh-rule-2026"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Stores: apply for a satellite within 90 days of LDH's notice and open within 310 days of approval.",
+        "citation": "La. R.S. 40:1046(G)(3)(c)",
+        "source_ids": [
+          "la-rs-40-1046"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting",
+          "sanitation"
+        ],
+        "text": "Stores: get LDH approval of plans before a substantial renovation starts.",
         "citation": "LAC 51:XXIX.2307.A",
         "source_ids": [
           "la-ldh-rule-2026"
@@ -755,12 +2809,46 @@
       },
       {
         "policies": [
-          "all"
+          "record-retention",
+          "sanitation"
         ],
-        "text": "Manufacturers handle chemicals according to their written operations plan and the chemical maker's directions.",
-        "citation": "LAC 51:XXIX.709.A",
+        "text": "Expect inspections: producers at least twice each fiscal year, stores at least once a year, and complaint visits without notice in business hours.",
+        "citation": "LAC 51:XXIX.701.C, 2501.A, C",
         "source_ids": [
-          "la-ldh-rule-2026"
+          "la-ldh-rule-2026",
+          "la-ldh-final-2022"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Appeal an LDH fine, or ask in writing for a lower one, within 20 calendar days of getting the notice.",
+        "citation": "LAC 51:I.113",
+        "source_ids": [
+          "la-lac-51-i-113"
+        ]
+      },
+      {
+        "policies": [
+          "vendor-gifts"
+        ],
+        "text": "Food and drink for a public employee stops at $84 for each event, and only while they are your guest.",
+        "citation": "La. R.S. 42:1115.1",
+        "source_ids": [
+          "la-ethics-gifts"
+        ]
+      },
+      {
+        "policies": [
+          "diversion-prevention",
+          "transport"
+        ],
+        "text": "DEA applicants and registrants: since November 29, 2026 trade only with others who applied to DEA from April 28 to June 26, 2026 or are registered, and keep proof.",
+        "citation": "DEA Timely Applicant Information",
+        "source_ids": [
+          "us-dea-timely",
+          "us-phelps-dea"
         ]
       }
     ]

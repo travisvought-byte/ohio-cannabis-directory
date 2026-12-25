@@ -2,16 +2,16 @@
   "state": "DC",
   "name": "District of Columbia",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "The Alcoholic Beverage and Cannabis Administration (ABCA) licenses DC's cannabis businesses, but only for medical sales; no adult-use sales licenses exist. Since 2023 adults 21+ can self-certify as medical patients, and the law added internet retailers, couriers and a social equity set-aside. Licensed operators compete with unlicensed shops, which ABCA may now inspect.",
+  "as_of": "2026-12-25",
+  "summary": "The Alcoholic Beverage and Cannabis Administration (ABCA) licenses six kinds of medical cannabis businesses: cultivation centers, manufacturers, retailers, internet retailers, couriers and testing labs. There are no adult-use sales licenses, but adults 21 and older can register as patients by self-certifying. New rules took effect February 25, 2026, and the Board has been closing stores for 30 days over sales without a patient card and false METRC entries.",
   "regulator": {
     "name": "DC Alcoholic Beverage and Cannabis Administration",
     "url": "https://abca.dc.gov/",
-    "rules_url": null,
-    "contact_url": null,
+    "rules_url": "https://dcregs.dc.gov/Common/DCMR/ChapterList.aspx?subtitleId=40",
+    "contact_url": "https://abca.dc.gov/page/connect-abca",
     "source_ids": [
       "dc-abca-home",
-      "dc-abca-fees"
+      "dc-dcregs-n143891"
     ]
   },
   "license_types": [
@@ -19,80 +19,119 @@
       "id": "cultivation-center",
       "name": "Cultivation center",
       "category": "cultivation",
-      "plain": "Grows medical cannabis. Fees step up across six tiers by mature-plant canopy. No licensee may hold more than 2 cultivation center licenses.",
-      "annual_fee": "Tier 1 $11,000 up to Tier 6 $36,000 (social equity: $2,750-$9,000)",
+      "plain": "Grows medical cannabis and sells it to manufacturers, retailers and internet retailers. Fees step up across six tiers by square feet of canopy. One owner may hold up to 2 cultivation licenses, plus 1 retailer license, and no internet retailer license.",
+      "annual_fee": "Tier 1 (up to 10,000 sq ft) $11,000; Tier 2 $16,000; Tier 3 $21,000; Tier 4 $26,000; Tier 5 $31,000; Tier 6 (over 100,000 sq ft) $36,000. Social equity: $2,750 to $9,000 for the first 3 years",
       "application_fee": "$8,000 ($2,000 social equity)",
       "source_ids": [
         "dc-abca-fees",
-        "dc-code-7-16b"
+        "dc-rule-tech-2025",
+        "dc-code-1671-06"
       ]
     },
     {
       "id": "manufacturer",
       "name": "Manufacturer",
       "category": "manufacturing",
-      "plain": "Type 1 makes products without extraction; Type 2 adds extraction. No limit on how many manufacturer licenses one licensee holds.",
-      "annual_fee": "Type 1 $4,000 ($1,000 SEA); Type 2 $8,000 ($2,000 SEA)",
+      "plain": "Turns medical cannabis from cultivation centers into concentrates and infused products, packages them, and sells wholesale to retailers and internet retailers. Type 2 is needed for extraction or work with hazardous materials, flammable liquids, compressed gases or cryogenic fluids. No limit on how many one owner holds.",
+      "annual_fee": "Type 1 $4,000 ($1,000 social equity); Type 2 with extraction $8,000 ($2,000 social equity)",
       "application_fee": "$4,000 ($1,000 social equity)",
       "source_ids": [
         "dc-abca-fees",
-        "dc-code-7-16b"
+        "dc-rule-tech-2025",
+        "dc-code-1671-01",
+        "dc-code-1671-06",
+        "dc-abca-manufacturer-instr"
       ]
     },
     {
       "id": "retailer",
       "name": "Retailer (dispensary)",
       "category": "retail",
-      "plain": "Storefront sales to registered patients and adults 21+ who self-certify. A licensee may hold no more than 3 retailer and internet retailer licenses combined.",
+      "plain": "Storefront sales to registered patients and caregivers, including adults 21 and older who self-certify. One owner may hold no more than 3 retailer and internet retailer licenses combined. Delivery and curbside pickup need a delivery endorsement.",
       "annual_fee": "$16,000 ($4,000 social equity)",
       "application_fee": "$8,000 ($2,000 social equity)",
       "source_ids": [
         "dc-abca-fees",
-        "dc-code-7-16b"
+        "dc-rule-tech-2025",
+        "dc-code-1671-06",
+        "dc-code-1671-06e"
       ]
     },
     {
       "id": "internet-retailer",
       "name": "Internet retailer",
       "category": "delivery",
-      "plain": "No public storefront; sells online and delivers to patients in DC. No curbside pickup.",
+      "plain": "No location open to the public. Sells online and delivers to patients and caregivers in DC. No curbside pickup. Needs no delivery endorsement.",
       "annual_fee": "$16,000 ($4,000 social equity)",
       "application_fee": "$8,000 ($2,000 social equity)",
       "source_ids": [
         "dc-abca-fees",
-        "dc-code-7-16b"
+        "dc-rule-tech-2025",
+        "dc-code-1671-01",
+        "dc-code-1671-06e"
       ]
     },
     {
       "id": "courier",
       "name": "Courier",
       "category": "delivery",
-      "plain": "Delivers for licensees inside DC only. Must check ID and age at the door and may not leave product unattended. Vehicles have GPS and no cannabis markings.",
+      "plain": "Delivers for licensed retailers and internet retailers, inside DC only. A courier may not hold any other cannabis license.",
       "annual_fee": "$8,000 ($2,000 social equity)",
       "application_fee": "$4,000 ($1,000 social equity)",
       "source_ids": [
         "dc-abca-fees",
-        "dc-code-7-16b"
+        "dc-rule-tech-2025",
+        "dc-code-7-16b",
+        "dc-abca-courier-instr"
       ]
     },
     {
       "id": "testing-lab",
       "name": "Testing laboratory",
       "category": "testing",
-      "plain": "Tests for THC and CBD, mold, pests, pesticides, heavy metals, mycotoxins and residual solvents. May not hold any other cannabis license.",
+      "plain": "Tests product for cultivation centers, manufacturers and patients. May not hold any other cannabis license. Can apply at any time.",
       "annual_fee": "$7,500 ($1,875 social equity)",
       "application_fee": "$0",
       "source_ids": [
         "dc-abca-fees",
-        "dc-code-7-16b"
+        "dc-rule-tech-2025",
+        "dc-code-1671-06"
+      ]
+    },
+    {
+      "id": "conditional",
+      "name": "Conditional license (no location yet)",
+      "category": "all",
+      "plain": "Holds a place while you find a site. Good for up to 3 years. You may not buy, hold, grow, make or sell cannabis with it, and it cannot be transferred.",
+      "annual_fee": null,
+      "application_fee": "$800 to apply plus $1,200 if approved (social equity $200 plus $300; labs $0)",
+      "source_ids": [
+        "dc-abca-fees",
+        "dc-rule-tech-2025",
+        "dc-code-1671-06"
+      ]
+    },
+    {
+      "id": "retail-endorsements",
+      "name": "Retailer endorsements",
+      "category": "retail",
+      "plain": "Add-ons to a retailer license: delivery and curbside pickup, safe-use treatment facility (on-site use), education tasting, and summer garden (outdoor use, needs the safe-use endorsement too).",
+      "annual_fee": "Delivery $300; summer garden $300; education tasting $130; safe-use $2,000",
+      "application_fee": "Delivery $300; summer garden $300; education tasting $130; safe-use $1,000",
+      "source_ids": [
+        "dc-rule-tech-2025",
+        "dc-code-1671-06c",
+        "dc-code-1671-06d",
+        "dc-code-1671-06e",
+        "dc-code-1671-06f"
       ]
     },
     {
       "id": "staff-registration",
-      "name": "Employee registration",
+      "name": "Staff registration",
       "category": "all",
-      "plain": "Every worker registers with ABCA before working, must be 21+, and wears ABCA ID at all times.",
-      "annual_fee": "Employee $75; manager $150; agent $200; director/officer/member $200",
+      "plain": "Every worker at a cultivation center, manufacturer or retailer registers with ABCA before working, is at least 21, and wears ABCA ID at all times.",
+      "annual_fee": "Employee $75; manager $150; agent $200; director, officer, member or incorporator $200",
       "application_fee": null,
       "source_ids": [
         "dc-abca-fees",
@@ -103,78 +142,199 @@
   "topics": [
     {
       "id": "licensing",
-      "title": "Licenses and fees",
+      "title": "Licenses, renewals and fees",
       "applies_to": [
         "all"
       ],
-      "plain": "ABCA licenses six types of medical cannabis businesses. Social equity applicants pay about a quarter of standard fees for their first three years. Licenses run January 1 to December 31.",
+      "plain": "ABCA licenses six types of medical cannabis businesses. A license runs up to 3 years and ends on December 31. The license fee is paid every year. Social equity owners pay 75% less for the first 3 years.",
       "qa": [
+        {
+          "q": "Can I apply for a license today?",
+          "a": "depends",
+          "detail": "Testing labs can apply at any time. Every other type waits for an open period that ABCA announces in the D.C. Register. ABCA's schedule shows no open period, and the last one closed August 29, 2024.",
+          "citation": "22-C DCMR §§ 5401.1-5401.3",
+          "source_ids": [
+            "dc-rule-tech-2025",
+            "dc-abca-open-periods"
+          ]
+        },
+        {
+          "q": "Does my license last more than one year?",
+          "a": "yes",
+          "detail": "Three years. Retailer and internet retailer licenses end December 31, 2026. Courier and lab licenses end December 31, 2027. Cultivation center and manufacturer licenses end December 31, 2028.",
+          "citation": "D.C. Code § 7-1671.06(n)(3); 22-C DCMR § 5100.1",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-rule-tech-2025",
+            "dc-abca-renewal-2026"
+          ]
+        },
+        {
+          "q": "Is there a deadline for retailers to renew in 2026?",
+          "a": "yes",
+          "detail": "Retailers and internet retailers must have the renewal packet and fees in by 4:00 p.m. on December 31, 2026. Late fees start January 4, 2027, cease and desist orders go out January 27, and cancellation orders go out February 10.",
+          "citation": "ABCA renewal presentation, November 9, 2026",
+          "source_ids": [
+            "dc-abca-renewal-2026"
+          ]
+        },
+        {
+          "q": "Do I need a clean hands certificate to renew?",
+          "a": "yes",
+          "detail": "One for each person or company that owns 1% or more. The packet also needs proof of Cannabis Specialized Tax Registration, ABCA attestation forms and a certificate of good standing.",
+          "citation": "ABCA renewal presentation, November 9, 2026",
+          "source_ids": [
+            "dc-abca-renewal-2026"
+          ]
+        },
+        {
+          "q": "Is there a fee for renewing late?",
+          "a": "yes",
+          "detail": "$50 for each business day, up to the full cost of the license. You may not operate on an expired license.",
+          "citation": "D.C. Code § 7-1671.06(n)(4); 22-C DCMR § 1303.6",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Is the first-year fee due before I get my license?",
+          "a": "yes",
+          "detail": "Within 60 calendar days of Board approval and before the license is issued.",
+          "citation": "D.C. Code § 7-1671.06(n)(1)(B); 22-C DCMR § 1301.1",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Are fees refundable?",
+          "a": "no",
+          "detail": "ABCA lists fees as nonrefundable unless Title 22-C DCMR says otherwise.",
+          "citation": "D.C. Code § 7-1671.06(n)(1); ABCA fee schedule",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-abca-fees"
+          ]
+        },
         {
           "q": "Is there a social equity set-aside?",
           "a": "yes",
-          "detail": "At least 50% of new licenses issued after March 22, 2023 are set aside for social equity applicants, with exceptions for cultivation centers and retailers as written in the statute.",
+          "detail": "At least 50% of new retailer, internet retailer, courier, cultivation center and manufacturer licenses. A narrow exception covers applicants who scored 150 points or more in the 2021-2022 round.",
           "citation": "D.C. Code § 7-1671.06(h)",
           "source_ids": [
             "dc-code-7-16b"
           ]
         },
         {
-          "q": "Who counts as a social equity applicant?",
+          "q": "Can I qualify as a social equity applicant?",
           "a": "depends",
-          "detail": "An applicant meeting 2 of 3 criteria: returning citizen, family cannabis or drug offense history, or income at or below 150% of HUD median family income.",
+          "detail": "You must meet 2 of 3 tests. Each needs a DC resident who owns at least 50%: a returning citizen, a person with a family member arrested, convicted or jailed for a cannabis or drug offense, or a person with income at or below 150% of the HUD median family income.",
           "citation": "D.C. Code § 7-1671.01(20C)",
           "source_ids": [
-            "dc-code-7-16b"
-          ]
-        },
-        {
-          "q": "Are fees refundable?",
-          "a": "no",
-          "detail": "ABCA lists its fees as non-refundable unless Title 22-C DCMR says otherwise.",
-          "citation": "ABCA fee schedule",
-          "source_ids": [
-            "dc-abca-fees"
+            "dc-code-1671-01"
           ]
         },
         {
           "q": "Can one owner hold many licenses?",
           "a": "depends",
-          "detail": "No more than 2 cultivation centers and 3 retailer/internet retailer licenses combined; no limit on manufacturer licenses; labs may hold no other license.",
+          "detail": "Up to 2 cultivation centers. Up to 3 retailer and internet retailer licenses combined. No limit on manufacturers. A cultivation center owner may hold only 1 retailer license and no internet retailer license. Labs and couriers may hold no other license type.",
           "citation": "D.C. Code § 7-1671.06(e)",
           "source_ids": [
+            "dc-code-1671-06",
             "dc-code-7-16b"
+          ]
+        },
+        {
+          "q": "Does a conditional license let me start working?",
+          "a": "no",
+          "detail": "You may not buy, hold, grow, make or sell cannabis with it. It is good for up to 3 years. The 3-year term comes from a temporary law that runs through July 22, 2027. Before the license ends you must file a lease, a security plan, a zoning certificate or certificate of occupancy, and any fees left.",
+          "citation": "D.C. Code § 7-1671.06(k)-(l)",
+          "source_ids": [
+            "dc-code-1671-06",
+            "dc-law-26-206"
           ]
         }
       ],
       "source_ids": [
         "dc-code-7-16b",
-        "dc-abca-fees"
+        "dc-abca-fees",
+        "dc-rule-tech-2025",
+        "dc-abca-renewal-2026"
       ]
     },
     {
       "id": "local-approval",
-      "title": "Neighborhood (ANC) input and caps",
+      "title": "Location rules and neighborhood input",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail",
         "delivery"
       ],
-      "plain": "Advisory Neighborhood Commissions within 600 feet of a facility are \"affected ANCs\" in the licensing process. The ABC Board may adopt caps or moratoriums by Ward, ANC or Single Member District.",
+      "plain": "DC has no city or county ban to worry about. Distance rules, zoning and the Advisory Neighborhood Commission (ANC) are what matter.",
       "qa": [
+        {
+          "q": "Can I open a store near a school?",
+          "a": "no",
+          "detail": "Retailers and internet retailers may not be in a residential district or within 400 feet of a preschool, primary or secondary school, or recreation center. Applicants who filed before December 17, 2024 have a 300-foot limit.",
+          "citation": "D.C. Code § 7-1671.06(q)(1)",
+          "source_ids": [
+            "dc-code-1671-06",
+            "dc-law-26-206"
+          ]
+        },
+        {
+          "q": "Is there a school distance rule for growers, makers and labs?",
+          "a": "yes",
+          "detail": "300 feet from a preschool, primary or secondary school, or recreation center. The rule does not apply where the main entrance or nearest property line is on commercial or industrial land. Couriers are exempt.",
+          "citation": "22-C DCMR § 5200.1",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Can two stores be close together?",
+          "a": "no",
+          "detail": "A new retailer license may not be issued within 400 feet of another licensed retailer.",
+          "citation": "D.C. Code § 7-1671.06(q-1); 22-C DCMR § 5200.2",
+          "source_ids": [
+            "dc-code-1671-06",
+            "dc-rule-tech-2025"
+          ]
+        },
         {
           "q": "Does my ANC get a say?",
           "a": "yes",
           "detail": "An ANC within 600 feet of a cultivator, manufacturer, retailer or internet retailer is an affected ANC.",
           "citation": "D.C. Code § 7-1671.01(1E)",
           "source_ids": [
-            "dc-code-7-16b"
+            "dc-code-1671-01"
+          ]
+        },
+        {
+          "q": "Can neighbors protest a store license?",
+          "a": "yes",
+          "detail": "Abutting owners and commercial tenants, those directly across the street, daycare centers within 400 feet and the affected ANC may protest. The only grounds are breaking the cannabis law, a civil violation tied to the business, and traffic and pedestrian safety.",
+          "citation": "D.C. Code §§ 7-1671.06g(a), 7-1671.06i(a)",
+          "source_ids": [
+            "dc-code-1671-06g",
+            "dc-code-1671-06i"
+          ]
+        },
+        {
+          "q": "Must a store post a public notice when it renews?",
+          "a": "yes",
+          "detail": "Post both ABCA placards outside, unblocked, for the full 45-day period. Taking one down early can restart the 45 days.",
+          "citation": "ABCA renewal presentation, November 9, 2026",
+          "source_ids": [
+            "dc-abca-renewal-2026"
           ]
         },
         {
           "q": "Can the Board cap licenses by neighborhood?",
           "a": "yes",
-          "detail": "It may adopt a cap or moratorium for a Ward, ANC or Single Member District.",
+          "detail": "By rule, it may limit cultivation centers, retailers and internet retailers in an area.",
           "citation": "D.C. Code § 7-1671.06(i)",
           "source_ids": [
             "dc-code-7-16b"
@@ -182,29 +342,131 @@
         }
       ],
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-7-16b",
+        "dc-rule-tech-2025",
+        "dc-code-1671-06",
+        "dc-code-1671-06g"
       ]
     },
     {
       "id": "track-trace",
-      "title": "Electronic records",
+      "title": "Tracking in METRC",
       "applies_to": [
         "all"
       ],
-      "plain": "Licensees keep true, complete, real-time electronic records of transactions and inventory, plus batch and disposal records.",
+      "plain": "DC uses METRC. Every entry must be true, complete and made in real time. Stores have been shut for 30 days over false entries.",
+      "qa": [
+        {
+          "q": "Is METRC the required system?",
+          "a": "yes",
+          "detail": "The rule names it: everything entered in the METRC real-time electronic records system must be true, complete and a real-time record of what happened.",
+          "citation": "22-C DCMR § 5615.3",
+          "source_ids": [
+            "dc-order-district-cure",
+            "dc-order-doobie"
+          ]
+        },
+        {
+          "q": "Can staff ring up a sale under another patient's number?",
+          "a": "no",
+          "detail": "The Board suspended two stores for 30 days each in 2026 over METRC sales that did not match the real buyer.",
+          "citation": "22-C DCMR § 5615.3",
+          "source_ids": [
+            "dc-order-doobie",
+            "dc-order-district-cure"
+          ]
+        },
+        {
+          "q": "Do testing labs and couriers keep real-time records too?",
+          "a": "yes",
+          "detail": "The law covers every cultivation center, manufacturer, retailer, internet retailer, courier and testing lab.",
+          "citation": "D.C. Code § 7-1671.05(b)(6)",
+          "source_ids": [
+            "dc-code-7-16b"
+          ]
+        },
+        {
+          "q": "Must a delivery by another licensee be recorded in METRC?",
+          "a": "yes",
+          "detail": "Metrc says to use the Sales Delivery Hub when a license other than the retailer's makes the delivery. The driver accepts the order, records departure and verifies the recipient's ID. The retailer then completes or rejects the delivery.",
+          "citation": "Metrc DC Bulletin 90 (February 2026)",
+          "source_ids": [
+            "dc-metrc-90"
+          ]
+        },
+        {
+          "q": "Can I mix strains in one harvest batch?",
+          "a": "no",
+          "detail": "Metrc's DC guidance says a harvest batch is one strain, harvested on the same day, with each plant weighed and waste reported against the batch.",
+          "citation": "Metrc DC Bulletin 73 (February 2025)",
+          "source_ids": [
+            "dc-metrc-73"
+          ]
+        }
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-order-district-cure",
+        "dc-dcmr-56"
+      ]
+    },
+    {
+      "id": "inventory-records",
+      "title": "Records and inspections of your books",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Keep live electronic records of workers, transactions, stock and disposal. Keep them at the licensed site and be ready to produce them within 48 hours.",
       "qa": [
         {
           "q": "Must records be real-time?",
           "a": "yes",
-          "detail": "True, complete and real-time electronic records of transactions and inventory.",
-          "citation": "D.C. Code § 7-1671.05(b)(6)",
+          "detail": "True, complete and real-time electronic records of each worker, each transaction, stock on hand and disposal.",
+          "citation": "D.C. Code § 7-1671.05(b)(6)(A)",
+          "source_ids": [
+            "dc-code-7-16b"
+          ]
+        },
+        {
+          "q": "Must a store record who bought?",
+          "a": "yes",
+          "detail": "Retailers and internet retailers keep the name and address of each patient or caregiver.",
+          "citation": "D.C. Code § 7-1671.05(b)(7)",
+          "source_ids": [
+            "dc-code-7-16b"
+          ]
+        },
+        {
+          "q": "Can I keep records off site?",
+          "a": "depends",
+          "detail": "Only at a separate location in the District that the Board has approved. Otherwise they stay at the licensed premises.",
+          "citation": "22-C DCMR § 1001.3",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Can I keep records only in electronic form?",
+          "a": "yes",
+          "detail": "You must be able to produce them within 48 hours of notice of an inspection. The Board says you do not have to create paper copies.",
+          "citation": "22-C DCMR § 1001.4",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Must I report missing cannabis?",
+          "a": "yes",
+          "detail": "In writing to ABCA and the Chief of Police within 24 hours of any loss, theft or destruction.",
+          "citation": "D.C. Code § 7-1671.05(b)(6)(B)",
           "source_ids": [
             "dc-code-7-16b"
           ]
         }
       ],
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-7-16b",
+        "dc-rule-tech-2025"
       ]
     },
     {
@@ -213,15 +475,35 @@
       "applies_to": [
         "all"
       ],
-      "plain": "ABCA's facility checklist looks for 24/7 camera coverage, at least 30 days of video, a professionally installed and monitored alarm, a safe, a secured vault, outside lighting from sunset to sunrise and access control.",
+      "plain": "Every licensee needs a security plan and a locked room for cannabis. ABCA's checklist for cultivation centers, manufacturers and retailers adds cameras, a monitored alarm, a safe and lighting.",
       "qa": [
         {
-          "q": "How long must I keep video?",
-          "a": "depends",
-          "detail": "ABCA's checklist says 30 days minimum.",
-          "citation": "ABCA Cannabis Facilities Checklist",
+          "q": "Is a written security plan required?",
+          "a": "yes",
+          "detail": "For all six license types. It must prevent theft and diversion and keep all cannabis in a locked room that only authorized people can enter.",
+          "citation": "D.C. Code § 7-1671.06(s)(2); 22-C DCMR § 5415",
           "source_ids": [
-            "dc-abca-checklist"
+            "dc-code-1671-06",
+            "dc-dcmr-54"
+          ]
+        },
+        {
+          "q": "Is breaking my own security plan a violation?",
+          "a": "yes",
+          "detail": "The rule lists not following a security plan or other plan you filed as a violation.",
+          "citation": "22-C DCMR § 1004.1(e)",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Must I keep video for 30 days?",
+          "a": "yes",
+          "detail": "At least 30 days, with cameras covering the facility 24 hours a day, 7 days a week. Safe-use facilities have the same 30-day figure in the law itself.",
+          "citation": "ABCA Cannabis Facilities Checklist; D.C. Code § 7-1671.06c(b)(1)",
+          "source_ids": [
+            "dc-abca-checklist",
+            "dc-code-1671-06c"
           ]
         },
         {
@@ -234,9 +516,9 @@
           ]
         },
         {
-          "q": "Can I use armed guards?",
-          "a": "depends",
-          "detail": "Armed Special Police Officers must be registered with DLCP and MPD.",
+          "q": "Do I need a safe and a vault?",
+          "a": "yes",
+          "detail": "A safe for cash and records overnight, and a secured vault or room for cannabis.",
           "citation": "ABCA Cannabis Facilities Checklist",
           "source_ids": [
             "dc-abca-checklist"
@@ -244,21 +526,52 @@
         }
       ],
       "source_ids": [
-        "dc-abca-checklist"
+        "dc-code-1671-06",
+        "dc-abca-checklist",
+        "dc-dcmr-54",
+        "dc-dcmr-56"
       ]
     },
     {
       "id": "employees",
-      "title": "Workers",
+      "title": "Workers and training",
       "applies_to": [
         "all"
       ],
-      "plain": "Every worker registers with ABCA before starting, must be at least 21 and wears ABCA ID at all times. At least two employees, including one manager, are on site during operation. Security plan training happens within 30 days of hire.",
+      "plain": "All employees must be trained on District law, medical cannabis use, security and theft prevention. Managers also take a Board-approved course every 3 years.",
       "qa": [
+        {
+          "q": "Is staff training required by law?",
+          "a": "yes",
+          "detail": "Every licensee must train all employees on District law, medical cannabis use, security and theft prevention.",
+          "citation": "D.C. Code § 7-1671.06(s)(3)",
+          "source_ids": [
+            "dc-code-1671-06"
+          ]
+        },
+        {
+          "q": "Do managers need an outside course?",
+          "a": "yes",
+          "detail": "Once every 3 years from a Board-approved provider. Other directors, officers, members and employees also train every 3 years, and that can be done in-house.",
+          "citation": "22-C DCMR §§ 5105.7, 5627 and final rulemaking discussion",
+          "source_ids": [
+            "dc-rule-tech-2025",
+            "dc-dcmr-56"
+          ]
+        },
+        {
+          "q": "Is there a deadline for security training?",
+          "a": "yes",
+          "detail": "New hires finish security plan training, in person or virtual, within 30 days of hire.",
+          "citation": "ABCA Cannabis Facilities Checklist",
+          "source_ids": [
+            "dc-abca-checklist"
+          ]
+        },
         {
           "q": "Must workers be 21?",
           "a": "yes",
-          "detail": "At least 21.",
+          "detail": "ABCA's checklist says at least 21 at cultivation centers, manufacturers and retailers.",
           "citation": "ABCA Cannabis Facilities Checklist",
           "source_ids": [
             "dc-abca-checklist"
@@ -267,214 +580,862 @@
         {
           "q": "Can one person run the store alone?",
           "a": "no",
-          "detail": "At least two employees, including one manager, during operation.",
+          "detail": "At least two employees must be working, and at least one manager.",
           "citation": "ABCA Cannabis Facilities Checklist",
           "source_ids": [
             "dc-abca-checklist"
           ]
         },
         {
-          "q": "Is security training required?",
+          "q": "Must staff register with ABCA first?",
           "a": "yes",
-          "detail": "Employee security plan training within 30 days of hire.",
+          "detail": "Before they work in the facility. They wear and display ABCA identification at all times.",
           "citation": "ABCA Cannabis Facilities Checklist",
           "source_ids": [
             "dc-abca-checklist"
           ]
+        },
+        {
+          "q": "Does an employee application need a criminal background check?",
+          "a": "no",
+          "detail": "No check is required with an employee, agent or manager application.",
+          "citation": "D.C. Code § 7-1671.06(u)(1)",
+          "source_ids": [
+            "dc-code-1671-06"
+          ]
+        },
+        {
+          "q": "Can I drug test job applicants for cannabis?",
+          "a": "depends",
+          "detail": "Only after a conditional job offer, unless another law requires earlier testing.",
+          "citation": "D.C. Code § 32-931",
+          "source_ids": [
+            "dc-code-32-931"
+          ]
+        },
+        {
+          "q": "Is the 2022 law protecting workers who use cannabis off duty in force?",
+          "a": "no",
+          "detail": "D.C. Law 24-190 was enacted, but the D.C. Code marks the section Not Funded and says it has not been put in place.",
+          "citation": "D.C. Code § 32-951.02",
+          "source_ids": [
+            "dc-code-32-951"
+          ]
         }
       ],
       "source_ids": [
-        "dc-abca-checklist",
-        "dc-abca-fees"
+        "dc-code-1671-06",
+        "dc-rule-tech-2025",
+        "dc-abca-checklist"
       ]
     },
     {
       "id": "testing",
-      "title": "Testing",
+      "title": "Testing and failed batches",
       "applies_to": [
         "cultivation",
         "manufacturing",
+        "retail",
         "testing"
       ],
-      "plain": "Batches are kept separate and held until a licensed lab tests them for THC and CBD, mold, pests, pesticides, heavy metals, mycotoxins and residual solvents.",
+      "plain": "DC's first lab was licensed August 16, 2024, so testing before sale is now in force. Batches wait until a licensed lab clears them.",
       "qa": [
         {
           "q": "Can I sell before lab results?",
           "a": "no",
-          "detail": "Product is held until a testing laboratory tests it.",
-          "citation": "D.C. Code § 7-1671.05(b)(8)-(11)",
+          "detail": "Cultivation centers and manufacturers hold each batch until a licensed lab tests it, they receive the results, and they decide it meets the Board's sale rules.",
+          "citation": "D.C. Code § 7-1671.05(b)(8), (10)",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-abca-lab-notice"
+          ]
+        },
+        {
+          "q": "Do growers and makers get the same lab report?",
+          "a": "no",
+          "detail": "Both get THC and CBD levels, organic status, fertilizers and nutrients, and mycotoxins. Growers also get mold, mildew, pests, pesticides and heavy metals. Makers also get residual solvents.",
+          "citation": "D.C. Code § 7-1671.05(b)(9), (11)",
           "source_ids": [
             "dc-code-7-16b"
           ]
         },
         {
-          "q": "Is mycotoxin testing required?",
+          "q": "Is there one test panel for every product?",
+          "a": "no",
+          "detail": "METRC sets a panel by category: raw plant material, concentrate or extract, infused edible and infused non-edible. All four include cannabinoids, foreign matter, heavy metals, microbials, mycotoxins, pesticides and terpenes. A beverage category was added in August 2026.",
+          "citation": "Metrc DC Bulletins 86 and 95",
+          "source_ids": [
+            "dc-metrc-86",
+            "dc-metrc-95"
+          ]
+        },
+        {
+          "q": "Do edibles need extra tests?",
           "a": "yes",
-          "detail": "Testing covers mold, pests, pesticides, heavy metals, mycotoxins and residual solvents, with thresholds set by Board rule.",
-          "citation": "D.C. Code § 7-1671.05(b)(8)-(11)",
+          "detail": "The infused edible panel adds homogeneity, pH, four Aspergillus species, Pseudomonas aeruginosa and Staphylococcus.",
+          "citation": "Metrc DC Bulletin 86 (October 2025)",
+          "source_ids": [
+            "dc-metrc-86"
+          ]
+        },
+        {
+          "q": "Can a failed batch be fixed?",
+          "a": "depends",
+          "detail": "Yes for a failed microbiological, mycotoxin, heavy metal or residual solvent test on oil or plant material. It must then pass a retest. Plant material that fails the retest may be made into oil, and the oil is tested. No for a failed pesticide test, and it may not be made into oil either.",
+          "citation": "22-C DCMR § 6510",
+          "source_ids": [
+            "dc-rule-remediation-2025"
+          ]
+        },
+        {
+          "q": "Can I repackage while a sample is at the lab?",
+          "a": "no",
+          "detail": "Do not create new packages from the source package until the results are entered, the certificate is uploaded and the status is Test Passed or Retest Passed.",
+          "citation": "Metrc DC Bulletin 68 (October 2024)",
+          "source_ids": [
+            "dc-metrc-68"
+          ]
+        },
+        {
+          "q": "Can a store still sell old untested stock?",
+          "a": "no",
+          "detail": "The grace period for retailers and couriers ended June 4, 2025. After that, untested product had to be tested or disposed of.",
+          "citation": "Metrc DC Bulletin 68 (October 2024)",
+          "source_ids": [
+            "dc-metrc-68"
+          ]
+        }
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-abca-lab-notice",
+        "dc-rule-remediation-2025",
+        "dc-metrc-86"
+      ]
+    },
+    {
+      "id": "packaging-labeling",
+      "title": "Packaging and labels",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "delivery"
+      ],
+      "plain": "Packages must be child-resistant and must not appeal to people under 21. Unlabeled or mislabeled product can get a business closed on the spot.",
+      "qa": [
+        {
+          "q": "Must packages be child-resistant?",
+          "a": "yes",
+          "detail": "They must meet the federal standard in 16 C.F.R. Part 1700.",
+          "citation": "D.C. Code § 7-1671.06(c)(1)(A)",
+          "source_ids": [
+            "dc-code-7-16b"
+          ]
+        },
+        {
+          "q": "Can a label use cartoons or the word candy?",
+          "a": "no",
+          "detail": "Cartoon characters, toys, animals, cartoon-like fonts and the words \"candy\" or \"candies\" count as especially appealing to people under 21.",
+          "citation": "D.C. Code § 7-1671.06(c)(2)",
+          "source_ids": [
+            "dc-code-7-16b"
+          ]
+        },
+        {
+          "q": "Is there a list of things a label must show?",
+          "a": "yes",
+          "detail": "At least the source, the contents, the ingredients and the THC content. Selling product without that label is an imminent danger that allows closure without a hearing. The full label rule is 22-C DCMR § 5607.",
+          "citation": "D.C. Code § 7-1671.08(g)(2)(D); 22-C DCMR § 5607",
+          "source_ids": [
+            "dc-code-1671-08",
+            "dc-dcmr-56"
+          ]
+        },
+        {
+          "q": "Can I use tamper-evident packaging instead of tamper-proof?",
+          "a": "yes",
+          "detail": "The Board allows either one.",
+          "citation": "22-C DCMR final rulemaking (December 3, 2025)",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Can a buyer walk out with an open package?",
+          "a": "no",
+          "detail": "A licensee may not knowingly let anyone leave with an open or unsealed container.",
+          "citation": "22-C DCMR § 1009.1",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        }
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-code-1671-08",
+        "dc-rule-tech-2025"
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Signs and advertising",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Outdoor signs are small, doors stay clear and nobody may claim that Initiative 71 covers their sales.",
+      "qa": [
+        {
+          "q": "Is there a size limit on outside signs?",
+          "a": "yes",
+          "detail": "Signs that advertise medical cannabis may total no more than 10 square feet. A sign with only your trade name does not count.",
+          "citation": "22-C DCMR § 5800.1",
+          "source_ids": [
+            "dc-abca-signs-final-2025"
+          ]
+        },
+        {
+          "q": "Can I put signs in my window?",
+          "a": "yes",
+          "detail": "On the inside of the glass, covering no more than 25% of the window space.",
+          "citation": "22-C DCMR § 5800.2",
+          "source_ids": [
+            "dc-abca-signs-final-2025"
+          ]
+        },
+        {
+          "q": "Can I put a cannabis sign on my door?",
+          "a": "no",
+          "detail": "Not on any side of an outside entrance or exit door.",
+          "citation": "22-C DCMR § 5800.3",
+          "source_ids": [
+            "dc-abca-signs-final-2025"
+          ]
+        },
+        {
+          "q": "Can I say we are Initiative 71 compliant?",
+          "a": "no",
+          "detail": "No cannabis business, licensed or not, may say that it or its products comply with the 2014 initiative.",
+          "citation": "D.C. Code § 7-1671.06(c-1); 22-C DCMR § 5801.4",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-abca-signs-final-2025"
+          ]
+        },
+        {
+          "q": "Can product be seen from the street?",
+          "a": "no",
+          "detail": "Cannabis and paraphernalia may not be visible from public or other property.",
+          "citation": "D.C. Code § 7-1671.06(p)",
           "source_ids": [
             "dc-code-7-16b"
           ]
         }
       ],
       "source_ids": [
+        "dc-abca-signs-final-2025",
         "dc-code-7-16b"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Waste and disposal",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Record how you destroyed unsold or failed product and keep proof.",
+      "qa": [
+        {
+          "q": "Must I document disposal?",
+          "a": "yes",
+          "detail": "Record the disposal method for product that failed the rules or did not sell, with evidence that it was disposed of.",
+          "citation": "D.C. Code § 7-1671.05(b)(6)(A)(iv)",
+          "source_ids": [
+            "dc-code-7-16b"
+          ]
+        },
+        {
+          "q": "Is plant waste tracked in METRC?",
+          "a": "yes",
+          "detail": "Metrc's DC guidance has growers report waste against the harvest batch it came from.",
+          "citation": "Metrc DC Bulletin 73 (February 2025)",
+          "source_ids": [
+            "dc-metrc-73"
+          ]
+        }
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-metrc-73"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Pesticides and odor",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "plain": "Growers and makers need an odor control plan approved by the Department of Energy and Environment (DOEE). A failed pesticide test ends the batch.",
+      "qa": [
+        {
+          "q": "Do growers and manufacturers need an odor control plan?",
+          "a": "yes",
+          "detail": "DOEE requires one from cannabis cultivation centers and manufacturers. A new site files it at least 60 days before construction starts, or with its air permit application if that comes first.",
+          "citation": "20 DCMR §§ 903.2(a), 903.4(a)(2)",
+          "source_ids": [
+            "dc-doee-odor-2025",
+            "dc-doee-odor-2023",
+            "dc-doee-odor-page"
+          ]
+        },
+        {
+          "q": "Do dispensaries need an odor control plan?",
+          "a": "depends",
+          "detail": "The July 2025 rule took dispensing off the list. DOEE can still order a plan after its inspector detects odor at the set strength, or after three confirmed complaints from different addresses within 30 days.",
+          "citation": "20 DCMR §§ 903.2(a), 903.3",
+          "source_ids": [
+            "dc-doee-odor-2025",
+            "dc-doee-odor-2023",
+            "dc-doee-odor-page"
+          ]
+        },
+        {
+          "q": "Can I save a batch that failed for pesticides?",
+          "a": "no",
+          "detail": "It may not be remediated or processed into oil.",
+          "citation": "22-C DCMR § 6510.4",
+          "source_ids": [
+            "dc-rule-remediation-2025"
+          ]
+        }
+      ],
+      "source_ids": [
+        "dc-doee-odor-2025",
+        "dc-doee-odor-2023",
+        "dc-rule-remediation-2025"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Who can buy",
+      "title": "Who can buy and how much",
       "applies_to": [
         "retail",
         "delivery"
       ],
-      "plain": "DC licenses medical sales only. Adults 21+ may self-certify on an ABCA form, under penalty of perjury, that they use cannabis for medical purposes instead of getting a practitioner's recommendation.",
+      "plain": "DC licenses medical sales only. Adults 21 and older can self-certify instead of seeing a practitioner, but every buyer still needs a registration or a valid out-of-state medical card.",
       "qa": [
         {
           "q": "Can adults buy without a doctor's recommendation?",
-          "a": "depends",
-          "detail": "Adults 21+ may self-certify on an ABCA form that they use cannabis for medical purposes.",
-          "citation": "D.C. Code § 7-1671.02(c)(1)(A)",
+          "a": "yes",
+          "detail": "Adults 21 and older may self-certify on ABCA's form that they use cannabis for medical purposes. They still have to register with ABCA.",
+          "citation": "D.C. Code § 7-1671.02(c); 22-C DCMR § 300.1",
           "source_ids": [
-            "dc-code-7-16b"
+            "dc-code-1671-02",
+            "dc-rule-tech-2025"
           ]
         },
         {
-          "q": "Can a licensee say it operates under the 2014 possession initiative?",
+          "q": "Can I sell to someone who forgot their card?",
           "a": "no",
-          "detail": "Licensed and unlicensed operators may not claim compliance with the 2014 initiative.",
-          "citation": "D.C. Code § 7-1671.06(c-1)",
+          "detail": "The buyer must show a valid patient card and government ID. The Board suspended a store for 30 days in 2026 after sales without them.",
+          "citation": "22-C DCMR §§ 5612.1, 5709.5",
           "source_ids": [
-            "dc-code-7-16b"
+            "dc-order-district-cure"
+          ]
+        },
+        {
+          "q": "Is there a limit on flower?",
+          "a": "yes",
+          "detail": "8 ounces of dried cannabis in 30 days, directly or through a caregiver.",
+          "citation": "D.C. Code § 7-1671.06(o)(1); 22-C DCMR § 301.1(a)",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Is there a limit on concentrates?",
+          "a": "yes",
+          "detail": "240 grams in 30 days for patients 21 and older. Patients 18 to 20 may have 60 grams.",
+          "citation": "22-C DCMR § 301.1(b)",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Is there a total THC limit?",
+          "a": "yes",
+          "detail": "600,000 milligrams of THC in 30 days across all products.",
+          "citation": "22-C DCMR § 301.1(c)",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Can someone 18 to 20 buy?",
+          "a": "depends",
+          "detail": "Yes with a practitioner recommendation dated within 2 years and an ABCA card. Self-certification is only for people 21 and older.",
+          "citation": "D.C. Code § 7-1671.02(c); 22-C DCMR §§ 300.1, 505.3",
+          "source_ids": [
+            "dc-code-1671-02",
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Can a minor be a patient?",
+          "a": "depends",
+          "detail": "A patient under 18 needs a practitioner recommendation, ABCA registration, and a signed parent or guardian statement. A valid card and a parent or guardian must be present at the sale.",
+          "citation": "D.C. Code § 7-1671.02(e); 22-C DCMR § 1007.1",
+          "source_ids": [
+            "dc-code-1671-02",
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Can visitors buy?",
+          "a": "yes",
+          "detail": "With an ABCA temporary card for 3, 30, 90, 180 or 365 days ($10 to $100), or with valid proof from another place's medical program plus an unexpired government ID. Check the 30-day limit in the records system first.",
+          "citation": "22-C DCMR §§ 503.1-503.2, 504.1, 1300.1",
+          "source_ids": [
+            "dc-rule-tech-2025",
+            "dc-abca-fees"
+          ]
+        },
+        {
+          "q": "Is a fake ID a defense?",
+          "a": "depends",
+          "detail": "It can be, if a reasonable person would have believed the ID. Visible damage or a photo that does not match counts against you.",
+          "citation": "22-C DCMR § 1007.4",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Must a store offer a low-income discount?",
+          "a": "yes",
+          "detail": "The law sets up a sliding scale for income-eligible patients. The rule covers patients at or below 200% of the federal poverty level.",
+          "citation": "D.C. Code § 7-1671.05(b)(16); 22-C DCMR § 1300.4",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Must a store hand out patient education?",
+          "a": "yes",
+          "detail": "Retailers and internet retailers regularly give patients and caregivers the program's educational materials.",
+          "citation": "D.C. Code § 7-1671.06(t)",
+          "source_ids": [
+            "dc-code-1671-06"
+          ]
+        },
+        {
+          "q": "Can patients use cannabis in my store?",
+          "a": "depends",
+          "detail": "Only with a safe-use treatment facility, summer garden or education tasting endorsement.",
+          "citation": "22-C DCMR §§ 300.4, 1008.1",
+          "source_ids": [
+            "dc-rule-tech-2025"
           ]
         }
       ],
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-1671-02",
+        "dc-rule-tech-2025",
+        "dc-order-district-cure"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Delivery",
+      "title": "Delivery and transport",
       "applies_to": [
+        "retail",
         "delivery",
-        "retail"
+        "cultivation",
+        "manufacturing"
       ],
-      "plain": "Internet retailers and couriers may deliver inside DC to patients and self-certified adults. Couriers check ID and age at the door and may not leave product unattended. No deliveries to federal or District property or school grounds, except to adults at colleges.",
+      "plain": "Internet retailers and couriers can deliver in DC. A store needs a delivery endorsement. The ID check happens at the door, every time.",
       "qa": [
+        {
+          "q": "Can a regular store deliver?",
+          "a": "depends",
+          "detail": "Yes with a delivery endorsement. It uses its own employees or a licensed courier.",
+          "citation": "D.C. Code § 7-1671.06e(a), (c)(6)",
+          "source_ids": [
+            "dc-code-1671-06e"
+          ]
+        },
+        {
+          "q": "Can I offer curbside pickup?",
+          "a": "depends",
+          "detail": "Retailers with a delivery endorsement may, after checking age and ABCA registration. Internet retailers and couriers may not.",
+          "citation": "D.C. Code §§ 7-1671.06e(a), (b)(2), (c)(11); 7-1671.05a(d)(7)",
+          "source_ids": [
+            "dc-code-1671-06e",
+            "dc-code-7-16b"
+          ]
+        },
+        {
+          "q": "Can I deliver at midnight?",
+          "a": "no",
+          "detail": "The law sets 9:00 a.m. to 9:00 p.m., 7 days a week, for store delivery and curbside pickup. The Board can change hours by rule, and its hours rule is 22-C DCMR § 5602.",
+          "citation": "D.C. Code § 7-1671.06e(d)",
+          "source_ids": [
+            "dc-code-1671-06e",
+            "dc-dcmr-56"
+          ]
+        },
         {
           "q": "Can I deliver to a federal building?",
           "a": "no",
-          "detail": "Deliveries to federal or District government property and school grounds are restricted.",
-          "citation": "D.C. Code § 7-1671.05a(c)-(d)",
+          "detail": "No deliveries to District or federal property, school grounds or parks. Internet retailers and couriers may deliver to people 21 or older at colleges.",
+          "citation": "D.C. Code §§ 7-1671.05a(c), (k); 7-1671.06e(a), (h)",
           "source_ids": [
-            "dc-code-7-16b"
+            "dc-code-7-16b",
+            "dc-code-1671-06e",
+            "dc-abca-internet-instr"
           ]
         },
         {
-          "q": "Can a courier leave a package at the door?",
+          "q": "Can a driver leave a package at the door?",
           "a": "no",
-          "detail": "The courier must verify identity and age; no unattended drop-offs.",
-          "citation": "D.C. Code § 7-1671.05a(c)-(d)",
+          "detail": "The driver checks government ID and ABCA registration and matches them to the order before handing it over.",
+          "citation": "D.C. Code §§ 7-1671.05a(d)(1), (e)(2); 7-1671.06e(c)(2), (8)",
           "source_ids": [
-            "dc-code-7-16b"
+            "dc-code-7-16b",
+            "dc-code-1671-06e"
           ]
         },
         {
-          "q": "Do courier cars need GPS?",
-          "a": "yes",
-          "detail": "GPS and no cannabis markings.",
-          "citation": "D.C. Code § 7-1671.05a(g)",
+          "q": "Can I meet a patient on the sidewalk?",
+          "a": "no",
+          "detail": "The Board says a delivery can happen anywhere on the resident's property but not on public property.",
+          "citation": "22-C DCMR § 5624.7 (final rulemaking discussion)",
           "source_ids": [
-            "dc-code-7-16b"
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Do delivery cars need GPS?",
+          "a": "yes",
+          "detail": "GPS stays on during deliveries. Cars carry no cannabis words or images and not the business name.",
+          "citation": "D.C. Code §§ 7-1671.05a(g); 7-1671.06e(c)(10)",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-code-1671-06e"
+          ]
+        },
+        {
+          "q": "Can cash and product share a compartment?",
+          "a": "no",
+          "detail": "Each vehicle needs a locked compartment, and cash and product are kept in separate ones.",
+          "citation": "D.C. Code §§ 7-1671.05a(f); 7-1671.06e(c)(9)",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-code-1671-06e"
+          ]
+        },
+        {
+          "q": "Is there a permit for transport?",
+          "a": "yes",
+          "detail": "ABCA's fee schedule lists a $25 transport permit. In 2026 the Board charged a store with moving cannabis without a transport license.",
+          "citation": "ABCA fee schedule; 22-C DCMR § 5621",
+          "source_ids": [
+            "dc-abca-fees",
+            "dc-abc-calendar-june-2026",
+            "dc-dcmr-56"
           ]
         }
       ],
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-7-16b",
+        "dc-code-1671-06e"
+      ]
+    },
+    {
+      "id": "taxes",
+      "title": "Taxes",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "plain": "Medical cannabis is taxed at 6%. There is no extra cannabis excise tax in the section that sets the rate.",
+      "qa": [
+        {
+          "q": "Do I charge sales tax on medical cannabis?",
+          "a": "yes",
+          "detail": "6% of gross receipts. The general rate rises to 7% on October 1, 2027, but medical cannabis has its own 6% line.",
+          "citation": "D.C. Code § 47-2002(a), (a)(7)(A)",
+          "source_ids": [
+            "dc-code-47-2002"
+          ]
+        },
+        {
+          "q": "Do I need a special tax registration?",
+          "a": "yes",
+          "detail": "ABCA asks for proof of Cannabis Specialized Tax Registration from the Office of Tax and Revenue at renewal.",
+          "citation": "ABCA renewal presentation, November 9, 2026",
+          "source_ids": [
+            "dc-abca-renewal-2026"
+          ]
+        },
+        {
+          "q": "Is there a standing 4/20 tax holiday?",
+          "a": "no",
+          "detail": "The Council passed one for April 15 to 28, 2024. The tax section lists no exemption dates after that. Watch for a new act each spring.",
+          "citation": "D.C. Code § 47-2002; OTR notice for 2024",
+          "source_ids": [
+            "dc-code-47-2002",
+            "dc-otr-420-2024"
+          ]
+        }
+      ],
+      "source_ids": [
+        "dc-code-47-2002"
       ]
     },
     {
       "id": "inspections-recalls",
-      "title": "Inspections and unlicensed shops",
+      "title": "Inspections, penalties and closures",
       "applies_to": [
         "all"
       ],
-      "plain": "ABCA may inspect announced or unannounced, including unlicensed shops. Willful straw ownership can bring revocation and a civil penalty up to $30,000.",
+      "plain": "ABCA inspects at least once a year and may show up unannounced or undercover. The Board can fine, suspend, revoke or close a business.",
       "qa": [
         {
-          "q": "Can ABCA inspect unlicensed sellers?",
+          "q": "Can ABCA walk in without notice?",
           "a": "yes",
-          "detail": "Announced and unannounced inspections of unlicensed establishments are authorized.",
-          "citation": "D.C. Code § 7-1671.05(b)(14A)",
+          "detail": "Investigators may do announced, unannounced and undercover inspections, and may examine the premises and books at any time during business hours.",
+          "citation": "22-C DCMR §§ 1000.7, 1001.1; D.C. Code § 7-1671.12b(a)",
           "source_ids": [
-            "dc-code-7-16b"
+            "dc-rule-tech-2025",
+            "dc-code-1671-12b"
+          ]
+        },
+        {
+          "q": "Is there a yearly inspection?",
+          "a": "yes",
+          "detail": "ABCA must examine the premises and books of each licensee at least once a year.",
+          "citation": "D.C. Code § 7-1671.12b(b); 22-C DCMR § 1001.2",
+          "source_ids": [
+            "dc-code-1671-12b",
+            "dc-rule-tech-2025"
+          ]
+        },
+        {
+          "q": "Can a licensed business be padlocked before a hearing?",
+          "a": "yes",
+          "detail": "For untested or mislabeled product, ignoring a cease and desist order, Schedule I substances such as magic mushrooms, or illegal weapons on site. You have 5 business days to ask for a hearing. This part of the law runs through July 22, 2027.",
+          "citation": "D.C. Code § 7-1671.08(g-1)",
+          "source_ids": [
+            "dc-code-1671-08",
+            "dc-law-26-206"
+          ]
+        },
+        {
+          "q": "Can one bad sale close my store?",
+          "a": "yes",
+          "detail": "In 2026 the Board gave two retailers 30-day suspensions for undercover sales without a patient card, with false METRC entries.",
+          "citation": "22-C DCMR §§ 5709.5, 5615.3",
+          "source_ids": [
+            "dc-order-doobie",
+            "dc-order-district-cure"
+          ]
+        },
+        {
+          "q": "Can ABCA inspect and close unlicensed shops?",
+          "a": "yes",
+          "detail": "Fines are $10,000 for a first violation, $20,000 for a second and $30,000 after that. The Board can also close the shop.",
+          "citation": "D.C. Code §§ 7-1671.05(b)(14A), 7-1671.08(f)-(g)",
+          "source_ids": [
+            "dc-code-7-16b",
+            "dc-code-1671-08"
           ]
         },
         {
           "q": "Is hiding the real owner penalized?",
           "a": "yes",
-          "detail": "Willful straw ownership: revocation and up to $30,000.",
-          "citation": "D.C. Code § 7-1671.06(j)(2)",
+          "detail": "Willful straw ownership to meet a social equity or certified business rule means revocation and a penalty up to $30,000.",
+          "citation": "D.C. Code § 7-1671.06(j)",
           "source_ids": [
             "dc-code-7-16b"
+          ]
+        },
+        {
+          "q": "Can I give an investigator free product?",
+          "a": "no",
+          "detail": "Offering an investigator anything of value to influence them is a violation.",
+          "citation": "22-C DCMR § 1004.1(i)",
+          "source_ids": [
+            "dc-rule-tech-2025"
           ]
         }
       ],
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-rule-tech-2025",
+        "dc-code-1671-08",
+        "dc-code-1671-12b"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Changing owners, officers or location",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Get Board approval before ownership or control changes. Social equity licenses have a 3-year transfer lock.",
+      "qa": [
+        {
+          "q": "Do I need approval to sell my business?",
+          "a": "yes",
+          "detail": "A change of ownership or controlling interest needs ABC Board approval.",
+          "citation": "D.C. Code § 7-1671.06(r)(1)",
+          "source_ids": [
+            "dc-code-1671-06"
+          ]
+        },
+        {
+          "q": "Can I sell a social equity license right away?",
+          "a": "depends",
+          "detail": "Only to another social equity applicant during the first 3 years after the permanent license issues. A later sale to anyone who is not a social equity applicant or certified business enterprise means repaying District grants or loans and waived fees.",
+          "citation": "D.C. Code § 7-1671.06(r)(2)",
+          "source_ids": [
+            "dc-code-1671-06"
+          ]
+        },
+        {
+          "q": "Is there a fee to change officers or owners?",
+          "a": "yes",
+          "detail": "$100 to change a director, officer, member, incorporator or agent. The rule sets $2,000 for a standard ownership transfer, while ABCA's fee page shows $2,500. Moving to a new location costs $5,000.",
+          "citation": "22-C DCMR §§ 1302.1-1302.2",
+          "source_ids": [
+            "dc-rule-tech-2025",
+            "dc-abca-fees"
+          ]
+        },
+        {
+          "q": "Must a store open by a deadline?",
+          "a": "yes",
+          "detail": "Within 120 days after the retailer or internet retailer license is issued.",
+          "citation": "ABCA retailer application presentation (June 2024)",
+          "source_ids": [
+            "dc-abca-retailer-pres"
+          ]
+        }
+      ],
+      "source_ids": [
+        "dc-code-1671-06",
+        "dc-rule-tech-2025"
       ]
     }
   ],
   "policies": [
     {
       "policy": "security",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "ABCA Cannabis Facilities Checklist",
-      "must_include": [
-        "24/7 camera coverage; 30 days of video minimum",
-        "Professionally installed and monitored alarm",
-        "Safe for cash and records; secured vault for cannabis",
-        "Outside lighting sunset to sunrise; access control",
-        "Restricted-area signs"
-      ],
-      "source_ids": [
-        "dc-abca-checklist"
-      ]
-    },
-    {
-      "policy": "employee-training",
-      "required": "expected",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "ABCA Cannabis Facilities Checklist",
-      "must_include": [
-        "Employee security plan training within 30 days of hire",
-        "ABCA registration before work; 21+; ABCA ID worn at all times",
-        "Two staff including a manager on duty"
-      ],
-      "source_ids": [
-        "dc-abca-checklist"
-      ]
-    },
-    {
-      "policy": "quality-testing",
       "required": "required",
       "applies_to": [
         "cultivation",
-        "manufacturing"
+        "manufacturing",
+        "retail"
       ],
-      "citation": "D.C. Code § 7-1671.05(b)(8)-(11)",
+      "citation": "D.C. Code § 7-1671.06(s)(2); 22-C DCMR §§ 5415, 5610; ABCA Cannabis Facilities Checklist; ABCA license application instructions, item 10",
       "must_include": [
-        "Batch segregation",
-        "Hold product until lab testing is complete"
+        "All medical cannabis kept in a secure, locked room that only authorized people can enter",
+        "Measures that prevent theft and diversion",
+        "Site plan: streets, parking, other tenants and neighbors",
+        "Floor plan: entrances, exits, windows, skylights, roof hatches, cameras and what they see, alarm inputs, sirens, recorder, alarm panel, and restricted and public areas",
+        "How staff handle violent incidents, other emergencies and calling the police",
+        "How you keep people out of the limited access area",
+        "Daily closing steps",
+        "Type of alarm system and outdoor lighting",
+        "Cameras covering the facility 24 hours a day, 7 days a week, with at least 30 days of video",
+        "Alarm installed and monitored by a professional licensed company",
+        "Safe for cash and records overnight; secured vault or room for cannabis",
+        "Outdoor lighting from sunset to sunrise",
+        "Armed Special Police Officers, if used, registered with DLCP and the police department",
+        "Stores with a safe-use endorsement: working cameras in the consumption area that keep at least 30 days"
       ],
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-1671-06",
+        "dc-abca-checklist",
+        "dc-abca-retailer-instr",
+        "dc-abca-manufacturer-instr",
+        "dc-dcmr-54",
+        "dc-dcmr-56",
+        "dc-code-1671-06c"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "delivery"
+      ],
+      "citation": "D.C. Code §§ 7-1671.06(s)(2), 7-1671.05a(f)-(g), 7-1671.06e(c)(9)-(10); 22-C DCMR § 5415; ABCA courier and internet retailer application instructions, item 10",
+      "must_include": [
+        "All medical cannabis kept in a secure, locked room that only authorized people can enter",
+        "Measures that prevent theft and diversion",
+        "Site plan: streets, parking, other tenants and neighbors",
+        "Floor plan: entrances, exits, windows, skylights, roof hatches, cameras and what they see, alarm inputs, sirens, recorder, alarm panel, and restricted and public areas",
+        "How staff handle violent incidents, other emergencies and calling the police",
+        "How you keep people out of the limited access area",
+        "Daily closing steps",
+        "Type of alarm system and outdoor lighting",
+        "Couriers: how product is stored overnight, if that is needed",
+        "Vehicles: locked compartment, cash and product apart, GPS on during deliveries, no cannabis markings"
+      ],
+      "source_ids": [
+        "dc-code-1671-06",
+        "dc-code-7-16b",
+        "dc-code-1671-06e",
+        "dc-abca-courier-instr",
+        "dc-abca-internet-instr",
+        "dc-dcmr-54"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "D.C. Code § 7-1671.06(s)(2); 22-C DCMR § 5415",
+      "must_include": [
+        "Written plan to prevent theft and diversion",
+        "All medical cannabis, samples included, kept in a secure, locked room that only authorized people can enter",
+        "Staff trained on security and theft prevention"
+      ],
+      "source_ids": [
+        "dc-code-1671-06",
+        "dc-dcmr-54"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "D.C. Code §§ 7-1671.06(s)(2)-(3), 7-1671.05(b)(6)(B), 7-1671.08(c-1); 22-C DCMR §§ 1004.1, 1007.1, 5615.3",
+      "must_include": [
+        "Security plan steps that stop theft and diversion",
+        "Theft prevention training for every employee",
+        "Written report to ABCA and the Chief of Police within 24 hours of any loss, theft or destruction",
+        "No sales to people who are not registered or authorized",
+        "No false METRC entries and no sales under another person's patient number",
+        "Buy only from DC-licensed cannabis businesses",
+        "No Schedule I substances, such as magic mushrooms, on the shelves",
+        "The owner or an approved manager supervises the facility"
+      ],
+      "source_ids": [
+        "dc-code-1671-06",
+        "dc-code-7-16b",
+        "dc-code-1671-08",
+        "dc-rule-tech-2025",
+        "dc-order-doobie",
+        "dc-order-ccw",
+        "dc-abc-calendar-june-2026"
       ]
     },
     {
@@ -483,125 +1444,64 @@
       "applies_to": [
         "all"
       ],
-      "citation": "D.C. Code § 7-1671.05(b)(6)-(7)",
+      "citation": "D.C. Code § 7-1671.05(b)(6)-(7); 22-C DCMR §§ 5615, 5622",
       "must_include": [
-        "True, complete, real-time electronic records of employees, every transaction and on-hand inventory",
-        "Records show quantities, consideration paid and who received the cannabis",
-        "Record how cannabis was disposed of",
-        "Notify ABCA and MPD within 24 hours of any loss, theft or destruction of medical cannabis",
-        "Retailers and internet retailers record the name and address of each patient or caregiver served"
+        "True, complete, real-time electronic records of cannabis on hand",
+        "Each transaction: the quantity, what was paid and who received it",
+        "How unsold or failed product was disposed of, with proof",
+        "Written notice to ABCA and the Chief of Police within 24 hours of any loss, theft or destruction",
+        "Retailers and internet retailers: the name and address of each patient or caregiver served"
       ],
       "source_ids": [
-        "dc-code-7-16b"
-      ]
-    },
-    {
-      "policy": "delivery",
-      "required": "required",
-      "applies_to": [
-        "delivery"
-      ],
-      "citation": "D.C. Code § 7-1671.05a",
-      "must_include": [
-        "ID and age check at handoff; no unattended drop-offs",
-        "No deliveries to federal or District property or school grounds",
-        "GPS in vehicles; no cannabis markings; DC only"
-      ],
-      "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-7-16b",
+        "dc-dcmr-56"
       ]
     },
     {
       "policy": "track-trace",
       "required": "required",
       "applies_to": [
-        "all"
-      ],
-      "citation": "D.C. Code § 7-1671.05(b)(6)",
-      "must_include": [
-        "Keep real-time electronic records of each transaction and of on-hand inventory",
-        "Applies to cultivation centers, manufacturers, retailers, internet retailers, couriers and testing labs",
-        "Record transfers, recipients and disposal in the same system",
-        "Report loss, theft or destruction to ABCA and MPD within 24 hours"
-      ],
-      "source_ids": [
-        "dc-code-7-16b"
-      ]
-    },
-    {
-      "policy": "advertising",
-      "required": "required",
-      "applies_to": [
-        "retail"
-      ],
-      "citation": "22-C DCMR §§ 5800-5801 (final rulemaking adopted Dec 3, 2025); D.C. Code § 7-1671.06(c-1), (p)",
-      "must_include": [
-        "Exterior signs advertising medical cannabis total no more than 10 square feet (trade-name-only signs don't count)",
-        "Window signs go on the inside of the window and cover no more than 25% of window space",
-        "No medical cannabis signs on either side of an exterior entrance or exit door",
-        "Remove any sign that doesn't comply",
-        "Never claim to be compliant with Initiative 71 (D.C. Law 20-153)",
-        "Cannabis and paraphernalia must not be visible from public or other property"
-      ],
-      "source_ids": [
-        "dc-abca-signs-final-2025",
-        "dc-code-7-16b"
-      ]
-    },
-    {
-      "policy": "sales-id",
-      "required": "required",
-      "applies_to": [
+        "cultivation",
+        "manufacturing",
         "retail",
         "delivery"
       ],
-      "citation": "D.C. Code §§ 7-1671.02(c)(1), (c-1), (e); 7-1671.05(b)(7); 7-1671.05a(e)(2); 7-1671.06(o)",
+      "citation": "22-C DCMR § 5615.3; D.C. Code § 7-1671.05(b)(6)",
       "must_include": [
-        "Sell only to registered patients or caregivers; a valid ABCA registration card is required",
-        "Adults 21+ may self-certify instead of getting a recommendation",
-        "Minors need a recommendation, registration and a parent or guardian statement; caregivers must be 18+",
-        "Record each patient's or caregiver's name and address",
-        "No more than 8 ounces of medical cannabis to a patient in 30 days, directly or through a caregiver",
-        "Couriers check government ID and ABCA registration before handing over an order"
+        "Every METRC entry is true, complete and made in real time",
+        "Each sale is recorded to the actual patient or caregiver who bought",
+        "No sales entered under a staff member's or another patient's number",
+        "Transfers, recipients and disposal are recorded",
+        "Growers: harvest batches are one strain, cut on the same day, with waste reported against the batch",
+        "Makers: a production batch number whenever a process changes the form, category or makeup of a product",
+        "No new packages from a source package until the lab result is in",
+        "Deliveries: accept, depart, verify ID, then complete or reject in the Sales Delivery Hub"
       ],
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-order-district-cure",
+        "dc-order-doobie",
+        "dc-code-7-16b",
+        "dc-metrc-68",
+        "dc-metrc-73",
+        "dc-metrc-90"
       ]
     },
     {
-      "policy": "transport",
+      "policy": "track-trace",
       "required": "required",
       "applies_to": [
-        "delivery",
-        "retail"
+        "testing"
       ],
-      "citation": "D.C. Code § 7-1671.05a(a), (c)-(g); § 7-1671.03(c)",
+      "citation": "D.C. Code § 7-1671.05(b)(6), (9), (11)",
       "must_include": [
-        "Third-party delivery only by a licensed courier using its own employees or contractors",
-        "Travel only within the District; no delivery to District or federal property or school grounds",
-        "Locked compartment in each vehicle, with cash and product stored apart",
-        "GPS on during deliveries; no cannabis markings on the vehicle",
-        "No curbside pickup",
-        "Patients and caregivers carry cannabis in a labeled container or sealed package"
+        "Real-time electronic records of each employee, each sample received, the quantity on hand and who sent it",
+        "How leftover sample material was disposed of, with proof",
+        "Results entered and the certificate uploaded for each test batch",
+        "Written notice to ABCA and the Chief of Police within 24 hours of any loss, theft or destruction"
       ],
       "source_ids": [
-        "dc-code-7-16b"
-      ]
-    },
-    {
-      "policy": "packaging-labeling",
-      "required": "required",
-      "applies_to": [
-        "all"
-      ],
-      "citation": "D.C. Code § 7-1671.06(c)(1)-(2)",
-      "must_include": [
-        "Child-resistant packaging meeting 16 C.F.R. Part 1700",
-        "No labels that promote over-consumption or show anyone under 21 using cannabis",
-        "Nothing especially appealing to under-21s: cartoons, cartoon-like fonts, look-alike designs, 'candy' or 'candies'"
-      ],
-      "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-7-16b",
+        "dc-metrc-68"
       ]
     },
     {
@@ -610,13 +1510,497 @@
       "applies_to": [
         "all"
       ],
-      "citation": "D.C. Code § 7-1671.05(b)(6)(A)(iv) and (B)",
+      "citation": "D.C. Code § 7-1671.05(b)(6)(A)(iv), (B); 22-C DCMR § 5605; Metrc DC Bulletin 73",
       "must_include": [
-        "Record the disposal method for unsold or noncompliant cannabis, with evidence of disposal",
-        "Report loss, theft or destruction in writing to ABCA and the MPD Chief within 24 hours"
+        "Disposal method for unsold or failed product, with proof of disposal",
+        "Written notice to ABCA and the Chief of Police within 24 hours when cannabis is destroyed, lost or stolen",
+        "Growers: waste reported against the harvest batch in METRC",
+        "Stores with a safe-use endorsement: destroy cannabis left abandoned or unclaimed",
+        "Stores with an education tasting endorsement: destroy what is left over, except what patients take home in proper packaging"
       ],
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-7-16b",
+        "dc-dcmr-56",
+        "dc-metrc-73",
+        "dc-code-1671-06c",
+        "dc-code-1671-06d"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "D.C. Code § 7-1671.05(b)(8)-(9); 22-C DCMR §§ 6503, 6510",
+      "must_include": [
+        "Separate every harvest into batches before it is processed or packaged for sale",
+        "Hold each batch until a licensed lab has tested it, you have the results, and you have decided it meets the sale rules",
+        "Results cover THC and CBD, organic status, fertilizers and nutrients, mold, mildew and pests, and mycotoxins, pesticides and heavy metals",
+        "One test sample per package, and no new packages until the batch passes",
+        "Failed microbiological, mycotoxin, heavy metal or solvent test: may be remediated, then must pass a retest",
+        "Failed retest: plant material may be made into oil, and the oil must be tested",
+        "Failed pesticide test: no remediation and no oil"
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-rule-remediation-2025",
+        "dc-dcmr-65",
+        "dc-metrc-68"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "manufacturing"
+      ],
+      "citation": "D.C. Code § 7-1671.05(b)(10)-(11); 22-C DCMR §§ 6503, 6510",
+      "must_include": [
+        "Separate all processed products into batches",
+        "Hold each batch until a licensed lab has tested it, you have the results, and you have decided it meets the sale rules",
+        "Results cover THC and CBD, organic status, fertilizers and nutrients, mycotoxins and residual solvents",
+        "Pick the METRC test panel that matches the product: concentrate or extract, infused edible, infused non-edible or beverage",
+        "No new packages until the batch passes",
+        "Oil that fails a microbiological, mycotoxin, heavy metal or solvent test may be remediated, then must pass a retest",
+        "Failed pesticide test: no remediation"
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-rule-remediation-2025",
+        "dc-dcmr-65",
+        "dc-metrc-68",
+        "dc-metrc-86",
+        "dc-metrc-95"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "D.C. Code § 7-1671.05(b)(9), (11), (11A); 22-C DCMR §§ 6501-6511",
+      "must_include": [
+        "Standard operating procedures for testing",
+        "Report to growers: THC and CBD, organic status, fertilizers and nutrients, mold, mildew and pests, and mycotoxins, pesticides or heavy metals above the Board's limits",
+        "Report to makers: THC and CBD, organic status, fertilizers and nutrients, and mycotoxins or residual solvents above the Board's limits",
+        "Run the full METRC panel for the product category",
+        "Patient samples: accept only with proof of registration and a licensed purchase",
+        "No ownership in any other cannabis license"
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-dcmr-65",
+        "dc-metrc-86",
+        "dc-code-1671-06"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "expected",
+      "applies_to": [
+        "retail",
+        "delivery"
+      ],
+      "citation": "D.C. Code §§ 7-1671.05(b)(8), (10), 7-1671.08(g)(2)(C), (g-1); Metrc DC Bulletin 68",
+      "must_include": [
+        "Accept only packages with a passed test status in METRC",
+        "Pull and quarantine anything with no result or a failed result",
+        "Untested product on the shelf can bring closure without a prior hearing"
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-code-1671-08",
+        "dc-metrc-68"
+      ]
+    },
+    {
+      "policy": "packaging-labeling",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "delivery"
+      ],
+      "citation": "D.C. Code §§ 7-1671.06(c), 7-1671.08(g)(2)(D); 22-C DCMR §§ 5607-5608, 1009.1",
+      "must_include": [
+        "Child-resistant packaging that meets 16 C.F.R. Part 1700",
+        "Tamper-proof or tamper-evident packaging",
+        "Label shows at least the source, contents, ingredients and THC content",
+        "No label that promotes over-consumption or shows anyone under 21 using cannabis",
+        "Nothing especially appealing to people under 21: cartoons, toys, animals, cartoon-like fonts, \"candy\" or \"candies\"",
+        "Nobody leaves the store with an open or unsealed package",
+        "Check the full label list in 22-C DCMR § 5607 before printing, and § 5608 for edibles"
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-code-1671-08",
+        "dc-rule-tech-2025",
+        "dc-dcmr-56"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "22-C DCMR §§ 5800-5801; D.C. Code § 7-1671.06(c-1), (p)",
+      "must_include": [
+        "Outside signs that advertise medical cannabis total no more than 10 square feet (trade-name-only signs do not count)",
+        "Window signs go on the inside of the glass and cover no more than 25% of the window space",
+        "No medical cannabis signs on any side of an outside entrance or exit door",
+        "Remove any sign that does not comply",
+        "Never claim to comply with Initiative 71 (D.C. Law 20-153)",
+        "Cannabis and paraphernalia are not visible from public or other property",
+        "Safe-use and tasting endorsements: no unproven medical claims and no ads for barred practices"
+      ],
+      "source_ids": [
+        "dc-abca-signs-final-2025",
+        "dc-code-7-16b",
+        "dc-code-1671-06c",
+        "dc-code-1671-06d"
+      ]
+    },
+    {
+      "policy": "advertising",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "delivery",
+        "testing"
+      ],
+      "citation": "22-C DCMR §§ 5800-5801; D.C. Code §§ 7-1671.06(c-1), (p), 7-1671.05a(g)(3), 7-1671.06e(c)(10)(B)",
+      "must_include": [
+        "Never claim to comply with Initiative 71 (D.C. Law 20-153)",
+        "Any outside sign that advertises medical cannabis fits the 10-square-foot total, and window and door sign rules are followed",
+        "Cannabis and paraphernalia are not visible from public or other property",
+        "Delivery vehicles carry no cannabis words or images and not the business name"
+      ],
+      "source_ids": [
+        "dc-abca-signs-final-2025",
+        "dc-code-7-16b",
+        "dc-code-1671-06e"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "D.C. Code § 7-1671.06(s)(3); 22-C DCMR §§ 5105.7, 5627; ABCA Cannabis Facilities Checklist",
+      "must_include": [
+        "Train every employee on District law, medical cannabis use, security and theft prevention",
+        "Managers: course from a Board-approved provider once every 3 years. Keep the certificate",
+        "Other directors, officers, members and employees: training every 3 years, which can be in-house",
+        "Cultivation, manufacturing and retail: security plan training within 30 days of hire, in person or virtual",
+        "Cultivation, manufacturing and retail: register with ABCA before working, be at least 21, and wear ABCA ID",
+        "Cultivation, manufacturing and retail: at least two employees on duty, one of them a manager"
+      ],
+      "source_ids": [
+        "dc-code-1671-06",
+        "dc-rule-tech-2025",
+        "dc-abca-checklist",
+        "dc-dcmr-56"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "D.C. Code § 7-1671.06(s)(2); 22-C DCMR § 5619; ABCA Cannabis Facilities Checklist",
+      "must_include": [
+        "Access control for restricted areas",
+        "\"Authorized Personnel Only\" signs on restricted areas",
+        "ABCA ID worn and visible at all times",
+        "Locked cannabis room open only to authorized people",
+        "Steps that keep the public out of the limited access area"
+      ],
+      "source_ids": [
+        "dc-code-1671-06",
+        "dc-abca-checklist",
+        "dc-abca-retailer-instr",
+        "dc-dcmr-56"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "22-C DCMR §§ 301.1, 503, 1007, 5612, 5709.5; D.C. Code §§ 7-1671.02(c), (e), 7-1671.05(b)(7), 7-1671.06(o), (t)",
+      "must_include": [
+        "See a valid patient or caregiver card and a government ID before every sale",
+        "Take steps to confirm the buyer is a registered patient and is within the limits",
+        "Adults 21 and older may self-certify, but they still register with ABCA",
+        "Out-of-state patients: ABCA temporary card, or valid proof from their own program plus unexpired government ID",
+        "Patients under 18: valid card, with a parent or guardian present",
+        "30-day limits: 8 ounces dried; 240 grams concentrate (60 grams for ages 18 to 20); 600,000 mg THC across all products",
+        "Record each patient's or caregiver's name and address",
+        "Sliding scale discount for patients at or below 200% of the federal poverty level",
+        "Give patients the program's educational materials",
+        "No on-site use without a safe-use, summer garden or education tasting endorsement",
+        "Post a sign that buyers must be 18 or older"
+      ],
+      "source_ids": [
+        "dc-rule-tech-2025",
+        "dc-order-district-cure",
+        "dc-dcmr-56",
+        "dc-code-1671-02",
+        "dc-code-7-16b",
+        "dc-code-1671-06",
+        "dc-abca-checklist"
+      ]
+    },
+    {
+      "policy": "sales-id",
+      "required": "required",
+      "applies_to": [
+        "delivery"
+      ],
+      "citation": "D.C. Code §§ 7-1671.02(c), 7-1671.05a(e), 7-1671.06e(c)(1), (7)-(8), 7-1671.06(o); 22-C DCMR § 301.1",
+      "must_include": [
+        "Take orders only from qualifying patients or their caregivers",
+        "At order: collect the information that shows the buyer is qualified",
+        "At the door: inspect government ID and ABCA registration and match both to the order",
+        "30-day limits: 8 ounces dried; 240 grams concentrate (60 grams for ages 18 to 20); 600,000 mg THC across all products",
+        "Internet retailers: record each patient's or caregiver's name and address",
+        "Internet retailers: sliding scale discount and educational materials for patients"
+      ],
+      "source_ids": [
+        "dc-code-1671-02",
+        "dc-code-7-16b",
+        "dc-code-1671-06e",
+        "dc-rule-tech-2025"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "delivery"
+      ],
+      "citation": "D.C. Code §§ 7-1671.05a, 7-1671.06e(b)-(c); 22-C DCMR § 6700 (couriers)",
+      "must_include": [
+        "Deliver only inside the District, to the patient or caregiver at the address they gave",
+        "ID and ABCA registration check at handoff. No unattended drop-offs",
+        "No deliveries to District or federal property, school grounds or parks. Deliveries to people 21 or older at colleges are allowed",
+        "Follow posted landlord rules against cannabis deliveries",
+        "No curbside pickup",
+        "Locked compartment in each vehicle, with cash and product apart",
+        "GPS on for the whole delivery and kept with the driver",
+        "No cannabis markings or business name on the vehicle",
+        "Couriers use only their own employees or contractors. Internet retailers use employees or a licensed courier"
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-code-1671-06e",
+        "dc-abca-internet-instr"
+      ]
+    },
+    {
+      "policy": "delivery",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "D.C. Code § 7-1671.06e; 22-C DCMR § 5624 (only stores with a delivery endorsement)",
+      "must_include": [
+        "Delivery endorsement in place before the first delivery or curbside order",
+        "Hours: 9:00 a.m. to 9:00 p.m., 7 days a week",
+        "Use your own employees or a licensed courier",
+        "Deliver only inside the District, never to government property, school grounds or parks",
+        "Inspect government ID and ABCA registration and match both to the order before handing it over",
+        "Curbside: check age and registration, keep it quick, and keep a record that the patient received the order",
+        "Locked compartment in each vehicle, with cash and product apart",
+        "GPS on for the whole delivery. No cannabis markings or store name",
+        "Follow posted landlord rules against cannabis deliveries"
+      ],
+      "source_ids": [
+        "dc-code-1671-06e",
+        "dc-dcmr-56"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "22-C DCMR § 5621; ABCA fee schedule (transport permit); D.C. Code § 7-1671.05(b)(6)(A)(ii)",
+      "must_include": [
+        "ABCA transport permit ($25) before moving cannabis between licensed sites",
+        "Move cannabis only to sites licensed to receive it",
+        "Record each transfer: quantity, price and recipient",
+        "Driver, vehicle and times entered in METRC, with departure recorded before arrival",
+        "Read 22-C DCMR § 5621 for the vehicle and paperwork rules before your first trip"
+      ],
+      "source_ids": [
+        "dc-abca-fees",
+        "dc-abc-calendar-june-2026",
+        "dc-code-7-16b",
+        "dc-metrc-91",
+        "dc-dcmr-56"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "20 DCMR §§ 903.2(a), 903.4, 903.5, 903.9, 903.11, 903.12, 903.14",
+      "must_include": [
+        "Source details: name, contacts, address, hours, operations and emergency contacts",
+        "Floor plan showing where odor comes from, which activities make it, and when",
+        "Administrative controls: maintenance, testing and audits, staff training and recordkeeping",
+        "Engineering controls strong enough to control all odor sources",
+        "Timeline for design, ordering, installation and start-up",
+        "How you receive, answer and track odor complaints",
+        "Report any deviation from the plan to DOEE within 3 business days",
+        "Update the plan within 30 days of a change that could affect odor",
+        "Give DOEE the plan's records on request"
+      ],
+      "source_ids": [
+        "dc-doee-odor-2023",
+        "dc-doee-odor-2025",
+        "dc-doee-odor-2026",
+        "dc-doee-odor-page"
+      ]
+    },
+    {
+      "policy": "odor-control",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "D.C. Code § 7-1671.06c(c), (e)(2) (only stores with a safe-use endorsement that offer combustible products)",
+      "must_include": [
+        "Consumption area walled off, with a secure door reached only from inside the store",
+        "Separate ventilation that vents outside through a unit that removes all detectable odor, smoke and combustion by-products",
+        "Smoke-free area where staff can watch the consumption area",
+        "Ventilation proposal: air changes, filter type, odor control, and intake and exhaust locations"
+      ],
+      "source_ids": [
+        "dc-code-1671-06c"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "expected",
+      "applies_to": [
+        "cultivation"
+      ],
+      "citation": "D.C. Code § 7-1671.05(b)(9)(E); 22-C DCMR §§ 6509, 6510.4",
+      "must_include": [
+        "Log every pesticide, fertilizer and nutrient used, since the lab reports on them",
+        "Batches that fail a pesticide test may not be remediated or made into oil",
+        "Mold, mildew and pest checks before harvest"
+      ],
+      "source_ids": [
+        "dc-code-7-16b",
+        "dc-rule-remediation-2025",
+        "dc-dcmr-65"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "delivery"
+      ],
+      "citation": "ABCA license application instructions, item 10 (security plan); 22-C DCMR § 5415",
+      "must_include": [
+        "Steps for violent incidents and other emergencies",
+        "When and how to call the police department",
+        "Training staff on those steps",
+        "Panic or hold-up devices shown on the floor plan",
+        "Keep evidence of any crime. Destroying it is a violation"
+      ],
+      "source_ids": [
+        "dc-abca-retailer-instr",
+        "dc-abca-manufacturer-instr",
+        "dc-abca-courier-instr",
+        "dc-dcmr-54",
+        "dc-rule-tech-2025"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "22-C DCMR §§ 1001.1-1001.4, 5906; D.C. Code §§ 7-1671.05(b)(6)-(7), 7-1671.12b",
+      "must_include": [
+        "Real-time electronic records of workers, transactions, stock and disposal",
+        "Records kept at the licensed premises, or at another District location the Board has approved",
+        "Books and records produced within 48 hours of notice of an inspection",
+        "Premises and books open to investigators at any time during business hours",
+        "Electronic-only records are allowed",
+        "Check 22-C DCMR § 5906 for how long to keep them"
+      ],
+      "source_ids": [
+        "dc-rule-tech-2025",
+        "dc-code-7-16b",
+        "dc-code-1671-12b",
+        "dc-dcmr-59"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "D.C. Code § 7-1671.06(j), (r); 22-C DCMR §§ 1302, 5400.3, 5404, 5907",
+      "must_include": [
+        "Board approval before ownership or controlling interest changes",
+        "Application and fee to change a director, officer, member, incorporator or agent",
+        "Board application before a move, a capacity change or a physical plant change",
+        "Applicants show they are the true and actual owner",
+        "No straw ownership",
+        "Social equity licenses: no transfer for 3 years except to another social equity applicant",
+        "Pending changes settled before December 31 of a renewal year"
+      ],
+      "source_ids": [
+        "dc-code-1671-06",
+        "dc-code-7-16b",
+        "dc-rule-tech-2025",
+        "dc-dcmr-54",
+        "dc-dcmr-59",
+        "dc-abca-renewal-2026"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "required",
+      "applies_to": [
+        "all"
+      ],
+      "citation": "22-C DCMR §§ 1004.1(i), 5706, 5708",
+      "must_include": [
+        "Never give, offer or promise an ABCA investigator anything of value, directly or through someone else, to influence them",
+        "DC has rules on tie-in purchases (§ 5706) and on compensation or gifts (§ 5708), both in force since February 25, 2026. Read both before giving or taking anything from another licensee"
+      ],
+      "source_ids": [
+        "dc-rule-tech-2025",
+        "dc-dcmr-57"
       ]
     }
   ],
@@ -625,18 +2009,19 @@
       "id": "unlicensed-competition",
       "title": "Licensed shops compete with unlicensed ones",
       "who": "Licensed medical retailers",
-      "problem": "DC licenses medical sales only. The 2023 law created inspection power over unlicensed establishments and bars any operator from claiming the 2014 possession initiative covers sales; willful straw ownership carries up to a $30,000 penalty.",
+      "problem": "A licensed store pays $8,000 to apply and $16,000 a year at the standard rate, checks patient cards and sells only tested product. An unlicensed shop pays no license fee. The Board can fine it $10,000, then $20,000, then $30,000, and can close it.",
       "elsewhere": null,
       "reform_ideas": [],
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-abca-fees",
+        "dc-code-1671-08"
       ]
     },
     {
       "id": "fees-vs-sea",
-      "title": "Standard fees four times social equity fees",
-      "who": "Small non-social-equity applicants",
-      "problem": "A standard retailer pays $8,000 to apply and $16,000 a year; a social equity applicant pays $2,000 and $4,000 for its first three years. The smallest cultivation tier costs $11,000 a year (standard).",
+      "title": "Standard fees are four times the social equity fees",
+      "who": "Small owners who do not qualify for social equity",
+      "problem": "A standard retailer pays $8,000 to apply and $16,000 a year. A social equity owner pays $2,000 and $4,000 for the first 3 years. The smallest cultivation tier costs $11,000 a year at any size up to 10,000 square feet.",
       "elsewhere": "Vermont waives social equity application and license fees in year one, then charges 25%, 50% and 75% before the full fee. Maryland cuts social equity license fees by 50%.",
       "reform_ideas": [
         {
@@ -645,6 +2030,13 @@
           "source_ids": [
             "x-vt-fees"
           ]
+        },
+        {
+          "idea": "Charge a part-year fee when a license starts mid-year",
+          "example": "D.C. proposed rule §§ 1301.5-1301.6, voted March 4, 2026",
+          "source_ids": [
+            "dc-rule-prorate-2026"
+          ]
         }
       ],
       "source_ids": [
@@ -652,29 +2044,82 @@
         "x-vt-fees",
         "x-md-fees"
       ]
+    },
+    {
+      "id": "no-open-window",
+      "title": "No open window to apply",
+      "who": "New growers, makers, couriers and stores",
+      "problem": "Everyone but a testing lab must wait for an open application period. ABCA's schedule shows none open or planned, and the last one closed August 29, 2024.",
+      "elsewhere": null,
+      "reform_ideas": [
+        {
+          "idea": "Open a short application period on a set date each year",
+          "example": "22-C DCMR §§ 5401.1-5401.3 already lets the Board announce a period in the D.C. Register",
+          "source_ids": [
+            "dc-rule-tech-2025"
+          ]
+        }
+      ],
+      "source_ids": [
+        "dc-abca-open-periods",
+        "dc-rule-tech-2025"
+      ]
+    },
+    {
+      "id": "retailers-cannot-make",
+      "title": "Stores cannot make their own products",
+      "who": "Licensed retailers",
+      "problem": "A store that wants to roll pre-rolls or make edibles needs a manufacturer license: $4,000 to apply and $4,000 a year for Type 1, and applications are closed.",
+      "elsewhere": null,
+      "reform_ideas": [
+        {
+          "idea": "Let stores make small-batch products under a craft preparation endorsement",
+          "example": "B26-0259, Medical Cannabis Omnibus Amendment Act of 2026. Passed final reading 11 to 1 on December 16, 2026. It still needs the Mayor and a 30-day review by Congress",
+          "source_ids": [
+            "dc-b26-0259",
+            "dc-news-b26-0259"
+          ]
+        }
+      ],
+      "source_ids": [
+        "dc-abca-fees",
+        "dc-abca-open-periods",
+        "dc-abca-manufacturer-instr"
+      ]
     }
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "$11,000 for cultivation center Tier 1 ($2,750 social equity)",
+      "display": "$11,000 for cultivation center Tier 1, up to 10,000 sq ft ($2,750 social equity)",
       "usd": 11000,
       "source_ids": [
         "dc-abca-fees"
       ]
     },
     "application_fee": {
-      "display": "$8,000 cultivation, retail, internet retail; $4,000 manufacturer and courier; plus a $2,000 conditional application fee",
+      "display": "$8,000 cultivation center, retailer and internet retailer; $4,000 manufacturer and courier; $0 testing lab. Conditional license: $800 plus $1,200 if approved",
       "usd": 8000,
       "source_ids": [
         "dc-abca-fees"
       ]
     },
-    "retail_excise_tax": null,
-    "other_cannabis_taxes": null,
-    "track_trace_system": {
-      "display": "Real-time electronic records required by statute (system not named in the text read)",
+    "retail_excise_tax": {
+      "display": "No separate excise. 6% sales tax on medical cannabis",
+      "pct": 6,
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-47-2002"
+      ]
+    },
+    "other_cannabis_taxes": {
+      "display": "None found in the sales tax section",
+      "source_ids": [
+        "dc-code-47-2002"
+      ]
+    },
+    "track_trace_system": {
+      "display": "Metrc",
+      "source_ids": [
+        "dc-order-district-cure"
       ]
     },
     "small_or_craft_cultivation_license": {
@@ -688,32 +2133,34 @@
       "display": "No microbusiness license",
       "yes": false,
       "source_ids": [
+        "dc-code-1671-06",
         "dc-code-7-16b"
       ]
     },
     "license_cap": {
-      "display": "Per-owner limits (2 cultivation, 3 retail); the ABC Board may cap or pause licenses by Ward, ANC or district",
+      "display": "No fixed citywide number; per-owner limits (2 cultivation, 3 retail combined), and the Board may cap licenses by Ward, ANC or district",
       "yes": true,
       "source_ids": [
         "dc-code-7-16b"
       ]
     },
     "local_opt_out": {
-      "display": "No local opt-out (single jurisdiction); ANCs within 600 feet take part in licensing",
+      "display": "No local opt-out (one jurisdiction); ANCs within 600 feet take part in licensing",
       "yes": false,
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-1671-01"
       ]
     },
     "delivery_allowed": {
-      "display": "Yes: internet retailers and couriers, inside DC only",
+      "display": "Yes: internet retailers, couriers, and retailers with a delivery endorsement, inside DC only",
       "yes": true,
       "source_ids": [
-        "dc-code-7-16b"
+        "dc-code-7-16b",
+        "dc-code-1671-06e"
       ]
     },
     "social_equity_program": {
-      "display": "Yes: at least 50% of new licenses set aside (with statutory exceptions); reduced fees for 3 years",
+      "display": "Yes: at least 50% of new licenses set aside; 75% lower fees for 3 years",
       "yes": true,
       "source_ids": [
         "dc-code-7-16b",
@@ -721,7 +2168,7 @@
       ]
     },
     "direct_to_consumer_from_farm": {
-      "display": "No: cultivation centers sell through licensed retailers",
+      "display": "No: patients buy only from licensed retailers and internet retailers",
       "yes": false,
       "source_ids": [
         "dc-code-7-16b"
@@ -731,9 +2178,16 @@
   "legislature": {
     "find_legislator_url": "https://dccouncil.gov/",
     "legislature_url": "https://dccouncil.gov/",
-    "committees": [],
+    "committees": [
+      {
+        "name": "Committee of the Whole (marked up B26-0259 in 2026)",
+        "url": "https://dccouncil.gov/committees/committee-of-the-whole/"
+      }
+    ],
     "source_ids": [
-      "dc-council-home"
+      "dc-council-home",
+      "dc-council-cow",
+      "dc-b26-0259"
     ]
   },
   "sources": [
@@ -749,9 +2203,9 @@
       "id": "dc-abca-fees",
       "kind": "regulator",
       "publisher": "DC Alcoholic Beverage and Cannabis Administration",
-      "title": "Medical Cannabis Patient and Facility Fee Schedule",
-      "url": "https://abca.dc.gov/page/medical-cannabis-patient-and-facility-fee-schedule",
-      "retrieved_on": "2026-12-18"
+      "title": "Medical Cannabis Business License and Patient Fee Schedule",
+      "url": "https://abca.dc.gov/page/medical-cannabis-business-license-and-patient-fee-schedule",
+      "retrieved_on": "2026-12-23"
     },
     {
       "id": "dc-abca-checklist",
@@ -759,23 +2213,431 @@
       "publisher": "DC Alcoholic Beverage and Cannabis Administration",
       "title": "Cannabis Facilities Checklist (undated)",
       "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/page_content/attachments/Cannabis%20Facilities%20Checklist_0.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-07"
     },
     {
       "id": "dc-code-7-16b",
       "kind": "statute",
       "publisher": "Council of the District of Columbia (D.C. Law Library)",
-      "title": "D.C. Code title 7, chapter 16B, Medical Cannabis (§§ 7-1671.01 et seq.), full chapter (first 100,000 characters read)",
+      "title": "D.C. Code title 7, chapter 16B, Medical Cannabis (§§ 7-1671.01 to 7-1671.06)",
       "url": "https://code.dccouncil.gov/us/dc/council/code/titles/7/chapters/16B/index.full.html",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-01",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.01, Definitions",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.01",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-02",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.02, Use of medical cannabis",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.02",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-06",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.06, Cultivation centers, manufacturers, retailers, internet retailers, and testing laboratories (with temporary law through July 22, 2027)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.06",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "dc-code-1671-06c",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.06c, Safe-use treatment facility endorsement",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.06c",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-06d",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.06d, Education tasting endorsement",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.06d",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-06e",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.06e, Retailer delivery endorsement and internet retailer deliveries",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.06e",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-06f",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.06f, Summer garden endorsement",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.06f",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-06g",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.06g, Standing to file protest against a retailer license",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.06g",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-06i",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.06i, Grounds for protest",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.06i",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-08",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.08, Penalties",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.08",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-1671-12b",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 7-1671.12b, Examination of premises, books, and records",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/7-1671.12b",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-law-26-206",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Law 26-206, Medical Cannabis Licensing and Unlicensed Establishment Enforcement Clarification Temporary Amendment Act of 2026",
+      "url": "https://code.dccouncil.gov/us/dc/council/laws/26-206",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-47-2002",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 47-2002, Imposition of tax",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-2002",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "dc-code-32-931",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 32-931, Restriction on pre-employment marijuana testing",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-931",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-code-32-951",
+      "kind": "statute",
+      "publisher": "Council of the District of Columbia (D.C. Law Library)",
+      "title": "D.C. Code § 32-951.02 (marked Not Funded)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-951.02",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-rule-tech-2025",
+      "kind": "statute",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Notice of Final Technical Rulemaking, 22-C DCMR (adopted December 3, 2025), read through § 5402",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/MC%20TECH%20Final%20Rulemaking%20Dec%2025.pdf",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "id": "dc-dcregs-n143891",
+      "kind": "government",
+      "publisher": "DC Office of Documents and Administrative Issuances",
+      "title": "D.C. Register notice N143891, final rules for cannabis businesses, February 20, 2026 (Vol. 73, No. 8)",
+      "url": "https://dcregs.dc.gov/Common/NoticeDetail.aspx?NoticeId=N143891",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-dcmr-54",
+      "kind": "government",
+      "publisher": "DC Office of Documents and Administrative Issuances",
+      "title": "22-C DCMR chapter 54, Registration Applications: list of sections in force",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleList.aspx?ChapterNum=22-C54",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-dcmr-56",
+      "kind": "government",
+      "publisher": "DC Office of Documents and Administrative Issuances",
+      "title": "22-C DCMR chapter 56, General Operating Requirements: list of sections in force",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleList.aspx?ChapterNum=22-C56",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-dcmr-57",
+      "kind": "government",
+      "publisher": "DC Office of Documents and Administrative Issuances",
+      "title": "22-C DCMR chapter 57, Prohibited and Restricted Activities: list of sections in force",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleList.aspx?ChapterNum=22-C57",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-dcmr-59",
+      "kind": "government",
+      "publisher": "DC Office of Documents and Administrative Issuances",
+      "title": "22-C DCMR chapter 59, Records and Reports: list of sections in force",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleList.aspx?ChapterNum=22-C59",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-dcmr-65",
+      "kind": "government",
+      "publisher": "DC Office of Documents and Administrative Issuances",
+      "title": "22-C DCMR chapter 65, Cannabis Testing: list of sections in force",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleList.aspx?ChapterNum=22-C65",
+      "retrieved_on": "2026-10-16"
+    },
+    {
+      "id": "dc-abca-signs-final-2025",
+      "kind": "statute",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Signs and Advertising, Notice of Final Rulemaking, 22-C DCMR §§ 5800-5801 (adopted December 3, 2025)",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/Final%20Signs%20and%20Advertising%20RM%20Dec%2025.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-rule-remediation-2025",
+      "kind": "statute",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Remediation and Testing, Notice of Final Rulemaking, 22-C DCMR § 6510 (adopted December 3, 2025)",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/MC%20Remediation-Testing%20Final%20Rulemaking%20Dec%2025.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-rule-prorate-2026",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Notice of Rulemaking on Prorated License Fees (proposed, March 4, 2026)",
+      "url": "https://abca.dc.gov/publication/notice-rulemaking-prorated-license-fees",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-abca-renewal-2026",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Medical Cannabis Renewal and Annual Fee Presentation (November 9, 2026)",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/documents/MC%20Renewal%20and%20Annual%20Fee%20Presentation%2011.9.2026.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-abca-retailer-instr",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Medical Cannabis Retailer License Application Instructions",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/Retailer%20License%20Instructions%20MC_new%20logo_0.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-abca-manufacturer-instr",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Medical Cannabis Manufacturer License Application Instructions (March 2026)",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/Manufacturer%20License%20Instructions%20MC_March%202026.pdf",
       "retrieved_on": "2026-12-21"
+    },
+    {
+      "id": "dc-abca-internet-instr",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Medical Cannabis Internet Retailer License Application Instructions",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/Internet%20Retailer%20Application%20Instructions_0.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-abca-courier-instr",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Medical Cannabis Courier License Application Instructions (March 2026)",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/Courier%20License%20Instructions%20MC_March%202026_0.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-abca-retailer-pres",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Retailer Open Application Period Presentation (June 2024)",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/page_content/attachments/Retailer%20Open%20Application%20Period%20Presentation.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-abca-open-periods",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Open Application Schedule",
+      "url": "https://abca.dc.gov/node/1653726",
+      "retrieved_on": "2026-12-17"
+    },
+    {
+      "id": "dc-abca-lab-notice",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
+      "title": "Notice: Medical Cannabis Testing Laboratory and Requirements (August 30, 2024)",
+      "url": "https://abca.dc.gov/publication/notice-medical-cannabis-testing-laboratory-and-requirements",
+      "retrieved_on": "2026-12-20"
+    },
+    {
+      "id": "dc-order-district-cure",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Board",
+      "title": "District Cure Dispensary, order of October 28, 2026 (30-day suspension)",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/documents/DistrictCureDispensary-10282026.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-order-doobie",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Board",
+      "title": "Doobie District, order of February 11, 2026 (30-day suspension)",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/DoobieDistrict-2112026.pdf",
+      "retrieved_on": "2026-10-11"
+    },
+    {
+      "id": "dc-order-ccw",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Board",
+      "title": "Chocolate City Wellness, Order No. 2025-929, October 8, 2025",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/ChocolateCityWellness-1082025.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-abc-calendar-june-2026",
+      "kind": "regulator",
+      "publisher": "DC Alcoholic Beverage and Cannabis Board",
+      "title": "ABC Dispositions, June 24, 2026 (Bud Love charges listed)",
+      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/ABC%20Dispositions%20-%206-24-2026.pdf",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "dc-metrc-68",
+      "kind": "organization",
+      "publisher": "Metrc LLC",
+      "title": "DC Bulletin 68, Compliance Testing and Lab Test Batches (October 2024)",
+      "url": "https://www.metrc.com/wp-content/uploads/2024/10/DC-IB-0068-Compliance-Testing-and-Lab-Test-Batches-Bulletin-Final.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-metrc-73",
+      "kind": "organization",
+      "publisher": "Metrc LLC",
+      "title": "DC Bulletin 73, Production and Harvest Batch Best Practices (February 2025)",
+      "url": "https://www.metrc.com/wp-content/uploads/2025/02/DC_IB_0073_Production-Batch-and-Harvest-Batch-Best-Practices.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-metrc-86",
+      "kind": "organization",
+      "publisher": "Metrc LLC",
+      "title": "DC Bulletin 86, Item Category Chart and Lab Test Batches (October 2025)",
+      "url": "https://www.metrc.com/wp-content/uploads/2025/10/DC_IB_0086_Item-Category-Chart-and-Lab-Test-Batches.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-metrc-90",
+      "kind": "organization",
+      "publisher": "Metrc LLC",
+      "title": "DC Bulletin 90, Sales Delivery Hub Update (February 2026)",
+      "url": "https://www.metrc.com/wp-content/uploads/2026/02/DC_IB_0090_Sales-Delivery-Hub-Update.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-metrc-91",
+      "kind": "organization",
+      "publisher": "Metrc LLC",
+      "title": "DC Bulletin 91, Transporter Hub (February 2026)",
+      "url": "https://www.metrc.com/wp-content/uploads/2026/02/DC_IB_0091_Transporter-Hub.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-metrc-95",
+      "kind": "organization",
+      "publisher": "Metrc LLC",
+      "title": "DC Bulletin 95, New Item Category: Beverage (August 2026)",
+      "url": "https://www.metrc.com/wp-content/uploads/2026/08/DC_IB_0095_New-Item-Category-Beverage.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-doee-odor-2023",
+      "kind": "statute",
+      "publisher": "DC Department of Energy and Environment",
+      "title": "Final Nuisance Odor Rule, 20 DCMR § 903 (August 4, 2023)",
+      "url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Final%20Odor%20Regulation.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-doee-odor-2025",
+      "kind": "statute",
+      "publisher": "DC Department of Energy and Environment",
+      "title": "Final rule amending 20 DCMR § 903 (72 DCR 7818, July 11, 2025)",
+      "url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/release_content/attachments/72%20DCR%20007818%20Odor%20Final%20Rulemaking.pdf",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "dc-doee-odor-2026",
+      "kind": "statute",
+      "publisher": "DC Department of Energy and Environment",
+      "title": "Final rule adding 20 DCMR § 903.14 (April 10, 2026)",
+      "url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/release_content/attachments/DC_Register_Vol_73_No_15_April_10_2026_NOFR%20Amendments%20to%20Nuisance%20Odor%20Regulations.pdf",
+      "retrieved_on": "2026-12-11"
+    },
+    {
+      "id": "dc-doee-odor-page",
+      "kind": "government",
+      "publisher": "DC Department of Energy and Environment",
+      "title": "Odor Control",
+      "url": "https://doee.dc.gov/service/odor-control",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "dc-otr-420-2024",
+      "kind": "government",
+      "publisher": "DC Office of Tax and Revenue",
+      "title": "4/20 Medical Cannabis Sales Tax Holiday Week for 2024",
+      "url": "https://otr.cfo.dc.gov/release/420-medical-cannabis-sales-tax-holiday-week-2024",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-b26-0259",
+      "kind": "compilation",
+      "publisher": "LegiScan",
+      "title": "B26-0259, Medical Cannabis Omnibus Amendment Act of 2026: bill history",
+      "url": "https://legiscan.com/DC/bill/B26-0259/2025?guid=F1HDVEpYYr7FrFGTuWpgn",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "dc-news-b26-0259",
+      "kind": "news",
+      "publisher": "The Marijuana Herald",
+      "title": "D.C. Council Approves Bill Allowing Marijuana Dispensaries to Make Their Own Products (December 2026)",
+      "url": "https://themarijuanaherald.com/2026/12/d-c-marijuana-breweries/",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "dc-council-home",
       "kind": "government",
       "publisher": "Council of the District of Columbia",
-      "title": "Council of the District of Columbia home page (Find your Councilmember by address)",
+      "title": "Council of the District of Columbia home page",
       "url": "https://dccouncil.gov/",
       "retrieved_on": "2026-12-18"
+    },
+    {
+      "id": "dc-council-cow",
+      "kind": "government",
+      "publisher": "Council of the District of Columbia",
+      "title": "Committee of the Whole",
+      "url": "https://dccouncil.gov/committees/committee-of-the-whole/",
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "x-md-fees",
@@ -792,14 +2654,6 @@
       "title": "Vermont CCB, Guidance on Application and Licensing Fees (September 3, 2024)",
       "url": "https://ccb.vermont.gov/sites/ccb/files/2024-09/Fee.Schedule.Guidance_FINAL_9.3.24.pdf",
       "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "dc-abca-signs-final-2025",
-      "kind": "regulator",
-      "publisher": "DC Alcoholic Beverage and Cannabis Administration",
-      "title": "Signs and Advertising, Notice of Final Rulemaking, 22-C DCMR §§ 5800-5801 (adopted December 3, 2025)",
-      "url": "https://abca.dc.gov/sites/default/files/dc/sites/abra/publication/attachments/Final%20Signs%20and%20Advertising%20RM%20Dec%2025.pdf",
-      "retrieved_on": "2026-12-21"
     }
   ],
   "attempts": [
@@ -829,50 +2683,96 @@
       "result": "22-C § 5706 (tie-in purchases prohibited): binary file, unreadable; direct download blocked"
     },
     {
-      "url": "https://code.dccouncil.gov/us/dc/council/code/titles/7/chapters/16B/index.full.html",
-      "on": "2026-12-21",
-      "result": "Read, but text cut off after § 7-1671.06(p); later sections not read"
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleList.aspx?DownloadFile={135DEEAD-53C6-413F-BEEF-A6B7DFE0294C}",
+      "on": "2026-12-25",
+      "result": "22-C § 5605 (destruction, disposal and reporting theft): binary file, unreadable"
     },
     {
-      "url": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionId=69613",
-      "on": "2026-12-21",
-      "result": "Returned the empty DCRegs search screen; no 22-C DCMR text."
+      "url": "https://lims.dccouncil.gov/Legislation/B26-0259",
+      "on": "2026-12-25",
+      "result": "The Council's bill system does not allow automated reading; bill history taken from LegiScan"
+    },
+    {
+      "url": "https://dcrules.elaws.us/dcmr/t22_subt22-c_ch22-c56",
+      "on": "2026-12-25",
+      "result": "Older private copy of chapter 56 (text from 2011). Not used, since the chapter was rewritten in 2024 and 2026"
+    },
+    {
+      "url": "https://dchealth.dc.gov/sites/default/files/dc/sites/doh/publication/attachments/MEDICAL%20MARIJUANA.2018.updates.pdf",
+      "on": "2026-12-25",
+      "result": "2018 edition of Title 22-C. Text cut off before chapter 54. Not used, since it is out of date"
     }
   ],
   "gaps": [
-    "Sales tax rate on medical cannabis: not established; the tax agency page could not be searched (shared search budget used up).",
-    "22-C DCMR rule text (security, packaging, labeling, advertising, waste, record retention, required SOPs) was not read; security items come from ABCA's checklist, which cites no sections.",
-    "The council page's address lookup could not be confirmed to name the councilmember; committee overseeing ABCA not confirmed.",
-    "The ABCA checklist says signs must state customers must be 18 or older; how this fits the 21+ self-certification rule was not checked.",
-    "Statute text after the first 100,000 characters (including § 7-1671.06c safe-use facility endorsements) was not read.",
-    "vendor-gifts: 22-C DCMR § 5706 'Tie-in purchases prohibited' and § 5708 'Compensation or gifts' exist (§ 5708 effective 2/25/2026) but their text could not be read, so no entry was written. A proposed rule (Oct 22, 2025) would let retailers give promotional items to patients 18 and older; not final as read.",
-    "Security, video and alarm rule 22-C DCMR § 5610 not read; the existing security entry rests on the ABCA checklist (not re-read today).",
-    "Seed-to-sale rule 22-C DCMR § 5615 and inventory rule § 5622 not read; system name (METRC per a 2023 ABCA rulemaking summary) not confirmed in current text, so left out.",
-    "Advertising: no audience-age, warning or pre-approval rule found in §§ 5800-5801 as amended; § 5801.1-5801.3 (existing prohibited statements) text not read.",
-    "Recall: no recall provision in D.C. Code ch. 16B or in the ABCA rulemaking text read; no recall entry added.",
-    "22-C DCMR consolidated text not read: dcregs copy not attempted for lack of time. ABCA's June 2025 'Notice of Final Rulemaking' PDF has unfilled vote and adoption placeholders, so its numbers were not used.",
-    "22-C DCMR § 301.1 purchase limits differ between ABCA documents (April 2023 emergency rule: 8 oz dried, 8 g concentrate, 80,000 mg THC per 30 days; June 2025 final rule draft: 240 g concentrate, 60 g for ages 18-20, 600,000 mg THC). Current effective figures not confirmed.",
-    "Label contents (22-C DCMR §§ 5607-5608), required warnings and any universal symbol not read.",
-    "Facility-to-facility transport manifests and vehicle rules not found in D.C. Code; courier rules only.",
-    "Employee training: June 2025 rule draft describes manager training every three years from a Board-approved provider and in-house staff training every three years; not used because adoption is unconfirmed. Existing checklist-based entry left untouched.",
-    "Business record retention: 22-C DCMR text was not read today (DCRegs search returned no text); retention left out.",
-    "The 30-day camera period comes from ABCA's own checklist, which cites no DCMR section; the rule section (22-C DCMR § 5610) was not read.",
-    "Notice deadlines (theft, loss, diversion, outages, recalls, changes of owner, manager or location), written-SOP duties and vendor agreement rules in 22-C DCMR were not read today."
+    "The text of 22-C DCMR chapters 54 (after § 5402), 56, 57, 59, 64, 65 (other than § 6510), 66 and 67 could not be read. The official site serves each section as a file our tools cannot open, and the final rule notice was cut off at § 5402. Section numbers, headings and the February 25, 2026 effective date were confirmed on the official list.",
+    "Record retention: the period is in 22-C DCMR § 5906, which could not be read. No number is given here.",
+    "Camera rule: the 30-day figure comes from ABCA's checklist and, for safe-use facilities, from the law. The camera and alarm rule itself is 22-C DCMR § 5610, not read.",
+    "Label contents: only the four items named in D.C. Code § 7-1671.08(g)(2)(D) are confirmed. The full list and warnings are in 22-C DCMR §§ 5607-5608, not read.",
+    "Vendor gifts and tie-in deals: 22-C DCMR §§ 5706 and 5708 are in force since February 25, 2026, but their text was not read.",
+    "Business hours and courier or internet retailer delivery hours: 22-C DCMR § 5602 not read. The 9 to 9 hours come from the law on retailer delivery endorsements.",
+    "Transport between licensees: 22-C DCMR § 5621 not read, so vehicle and manifest rules are not listed.",
+    "Inventory count schedule: 22-C DCMR § 5622 not read, so no count frequency is given.",
+    "Staff change notice deadline: 22-C DCMR § 5907 not read.",
+    "Test limits: the action levels in chapter 65 were not read. The panels come from Metrc bulletins issued with ABCA.",
+    "Security plan refresher training: an expired 2023 version of 22-C DCMR § 5415 called for yearly refreshers and a 15-day fix for a deficient plan. The current text was not read, so neither is listed as a rule.",
+    "Recall: no recall rule was found in chapter 16B or in the rule text read. No recall policy is listed.",
+    "Civil fine amounts for licensed businesses: the penalty schedule in 22-C DCMR chapter 63 was not read.",
+    "Sliding scale: the discount amount is in 22-C DCMR chapter 98, not read.",
+    "ABCA's fee page and the rule differ on a few change fees. The rule sets $2,000 for a standard ownership transfer and the page shows $2,500.",
+    "Some items rest on a temporary law, D.C. Law 26-206, that ends July 22, 2027: the 3-year conditional license, the 400-foot school rule for internet retailers, closing a licensed business before a hearing, and the ban on Schedule I products.",
+    "Two proposed rules had no final notice on ABCA's 2026 rulemaking page: part-year fees (March 4, 2026) and non-cannabis goods in stores (October 22, 2025). Neither is stated here as law.",
+    "B26-0259 passed the Council on December 16, 2026. The final text and the Mayor's action were not available.",
+    "Which Council committee will oversee ABCA in the 2027-2028 term was not established. The Committee of the Whole handled B26-0259."
   ],
   "operating_rules": {
     "camera_days": {
       "value": "30 days minimum",
-      "citation": "ABCA Cannabis Facilities Checklist (no DCMR section cited; rule is 22-C DCMR, not read today)",
+      "short": "30 days",
+      "citation": "ABCA Cannabis Facilities Checklist; D.C. Code § 7-1671.06c(b)(1) for safe-use facilities",
       "source_ids": [
-        "dc-abca-checklist"
+        "dc-abca-checklist",
+        "dc-code-1671-06c"
       ]
     },
     "points": [
       {
         "policies": [
+          "security",
+          "diversion-prevention",
+          "inventory",
+          "waste"
+        ],
+        "text": "Tell ABCA and the Chief of Police in writing within 24 hours of any loss, theft or destruction of medical cannabis.",
+        "citation": "D.C. Code § 7-1671.05(b)(6)(B)",
+        "source_ids": [
+          "dc-code-7-16b"
+        ]
+      },
+      {
+        "policies": [
           "security"
         ],
-        "text": "Security cameras must cover the facility 24 hours a day, 7 days a week, and footage is kept at least 30 days.",
+        "text": "Cameras cover the facility 24 hours a day, 7 days a week, and footage is kept at least 30 days.",
+        "citation": "ABCA Cannabis Facilities Checklist",
+        "source_ids": [
+          "dc-abca-checklist"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Safe-use treatment facilities: cameras in working order that can record for at least 30 days.",
+        "citation": "D.C. Code § 7-1671.06c(b)(1)",
+        "source_ids": [
+          "dc-code-1671-06c"
+        ]
+      },
+      {
+        "policies": [
+          "security"
+        ],
+        "text": "Outdoor lighting is on from sunset to sunrise.",
         "citation": "ABCA Cannabis Facilities Checklist",
         "source_ids": [
           "dc-abca-checklist"
@@ -883,7 +2783,40 @@
           "employee-training",
           "security"
         ],
-        "text": "Every employee completes training on the employee security plan, in person or virtually, within 30 days of hire.",
+        "text": "New hires finish security plan training, in person or virtual, within 30 days of hire.",
+        "citation": "ABCA Cannabis Facilities Checklist",
+        "source_ids": [
+          "dc-abca-checklist"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Managers complete a Board-approved course once every 3 years. The certificate is valid for 3 years.",
+        "citation": "22-C DCMR §§ 5105.7, 5627; final rulemaking discussion",
+        "source_ids": [
+          "dc-rule-tech-2025",
+          "dc-dcmr-56"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Other directors, officers, members and employees train once every 3 years. In-house training counts.",
+        "citation": "22-C DCMR § 5627; final rulemaking discussion",
+        "source_ids": [
+          "dc-rule-tech-2025",
+          "dc-dcmr-56"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training",
+          "visitor-access"
+        ],
+        "text": "Cultivation centers, manufacturers and retailers: workers are at least 21 and registered with ABCA before their first shift.",
         "citation": "ABCA Cannabis Facilities Checklist",
         "source_ids": [
           "dc-abca-checklist"
@@ -892,12 +2825,257 @@
       {
         "policies": [
           "employee-training",
+          "security"
+        ],
+        "text": "Cultivation centers, manufacturers and retailers: at least two employees are working during operation, and at least one manager.",
+        "citation": "ABCA Cannabis Facilities Checklist",
+        "source_ids": [
+          "dc-abca-checklist"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace",
+          "inventory",
           "sales-id"
         ],
-        "text": "All employees must be at least 21 years old.",
-        "citation": "ABCA Cannabis Facilities Checklist",
+        "text": "Every METRC entry is true, complete and made in real time.",
+        "citation": "22-C DCMR § 5615.3",
         "source_ids": [
-          "dc-abca-checklist"
+          "dc-order-district-cure"
+        ]
+      },
+      {
+        "policies": [
+          "track-trace"
+        ],
+        "text": "A finished harvest batch can be reopened in METRC for only 24 hours. Check weights and strain before you finish it.",
+        "citation": "Metrc DC Bulletin 73",
+        "source_ids": [
+          "dc-metrc-73"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Produce books and records within 48 hours of notice of an inspection.",
+        "citation": "22-C DCMR § 1001.4",
+        "source_ids": [
+          "dc-rule-tech-2025"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Keep required records at the licensed premises unless the Board approves another District location.",
+        "citation": "22-C DCMR § 1001.3",
+        "source_ids": [
+          "dc-rule-tech-2025"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "ABCA examines the premises and books at least once a year, and may come at any time during business hours.",
+        "citation": "D.C. Code § 7-1671.12b; 22-C DCMR §§ 1001.1-1001.2",
+        "source_ids": [
+          "dc-code-1671-12b",
+          "dc-rule-tech-2025"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "inventory"
+        ],
+        "text": "Hold every batch until a licensed lab clears it. No batch moves to a manufacturer, retailer or internet retailer first.",
+        "citation": "D.C. Code § 7-1671.05(b)(8), (10)",
+        "source_ids": [
+          "dc-code-7-16b",
+          "dc-abca-lab-notice"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "A remediated batch is tested again and must pass before sale. The rule sets no number of days for the retest.",
+        "citation": "22-C DCMR § 6510.2",
+        "source_ids": [
+          "dc-rule-remediation-2025"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "Untested stock at retailers and couriers had to be tested or disposed of after June 4, 2025.",
+        "citation": "Metrc DC Bulletin 68",
+        "source_ids": [
+          "dc-metrc-68"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "30-day limits per patient: 8 ounces dried, 240 grams concentrate (60 grams for ages 18 to 20), and 600,000 mg THC across all products.",
+        "citation": "22-C DCMR § 301.1; D.C. Code § 7-1671.06(o)",
+        "source_ids": [
+          "dc-rule-tech-2025",
+          "dc-code-7-16b"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "A practitioner recommendation must be dated within the last 2 years. ABCA patient cards last 2 years.",
+        "citation": "D.C. Code § 7-1671.02(c)(1)(A); 22-C DCMR §§ 300.1, 700.2",
+        "source_ids": [
+          "dc-code-1671-02",
+          "dc-rule-tech-2025"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Temporary cards for non-residents last 3, 30, 90, 180 or 365 days. Check the end date.",
+        "citation": "22-C DCMR § 504.1",
+        "source_ids": [
+          "dc-rule-tech-2025"
+        ]
+      },
+      {
+        "policies": [
+          "delivery",
+          "sales-id"
+        ],
+        "text": "Store delivery and curbside pickup run from 9:00 a.m. to 9:00 p.m., 7 days a week.",
+        "citation": "D.C. Code § 7-1671.06e(d)(1)",
+        "source_ids": [
+          "dc-code-1671-06e"
+        ]
+      },
+      {
+        "policies": [
+          "delivery",
+          "security"
+        ],
+        "text": "GPS stays on for the whole delivery.",
+        "citation": "D.C. Code §§ 7-1671.05a(g)(2), 7-1671.06e(c)(10)(A)",
+        "source_ids": [
+          "dc-code-7-16b",
+          "dc-code-1671-06e"
+        ]
+      },
+      {
+        "policies": [
+          "sales-id"
+        ],
+        "text": "Education tasting events run between 7:00 a.m. and 9:00 p.m. Summer gardens run between 8:00 a.m. and midnight.",
+        "citation": "D.C. Code §§ 7-1671.06d(d)(1), 7-1671.06f(b)",
+        "source_ids": [
+          "dc-code-1671-06d",
+          "dc-code-1671-06f"
+        ]
+      },
+      {
+        "policies": [
+          "advertising"
+        ],
+        "text": "Outside signs that advertise cannabis total no more than 10 square feet. Window signs cover no more than 25% of window space.",
+        "citation": "22-C DCMR §§ 5800.1-5800.2",
+        "source_ids": [
+          "dc-abca-signs-final-2025"
+        ]
+      },
+      {
+        "policies": [
+          "odor-control"
+        ],
+        "text": "New growers and makers file an odor control plan at least 60 days before construction begins, or with the air permit application if that is sooner.",
+        "citation": "20 DCMR § 903.4(a)(2)",
+        "source_ids": [
+          "dc-doee-odor-2023",
+          "dc-doee-odor-2025"
+        ]
+      },
+      {
+        "policies": [
+          "odor-control"
+        ],
+        "text": "Report a deviation from the odor plan to DOEE within 3 business days. Update the plan within 30 days of a change that could affect odor.",
+        "citation": "20 DCMR §§ 903.9, 903.12",
+        "source_ids": [
+          "dc-doee-odor-2023"
+        ]
+      },
+      {
+        "policies": [
+          "odor-control"
+        ],
+        "text": "If DOEE lets you install odor equipment before a permit, apply for the permit within 60 days of its decision.",
+        "citation": "20 DCMR § 903.14",
+        "source_ids": [
+          "dc-doee-odor-2026"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Renewal opens 45 days before the license ends. The packet and fee are due December 31 by 4:00 p.m.",
+        "citation": "ABCA renewal presentation, November 9, 2026",
+        "source_ids": [
+          "dc-abca-renewal-2026"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "The yearly license fee is due by the anniversary date. At 30 days late ABCA gives notice that it will cancel, and you have 14 days to answer in writing.",
+        "citation": "22-C DCMR §§ 1301.1, 1301.3",
+        "source_ids": [
+          "dc-rule-tech-2025"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Cultivation centers that grow into a larger canopy tier pay the higher fee on reaching the tier or within 30 days of ABCA's written notice.",
+        "citation": "22-C DCMR § 1304.3",
+        "source_ids": [
+          "dc-rule-tech-2025"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Retailers post both renewal placards outside for the full 45-day notice period.",
+        "citation": "ABCA renewal presentation, November 9, 2026",
+        "source_ids": [
+          "dc-abca-renewal-2026"
+        ]
+      },
+      {
+        "policies": [
+          "emergency",
+          "security"
+        ],
+        "text": "If a licensed business is padlocked, ask for a hearing within 5 business days of being served.",
+        "citation": "D.C. Code § 7-1671.08(g-1)(3)",
+        "source_ids": [
+          "dc-code-1671-08",
+          "dc-law-26-206"
         ]
       }
     ]

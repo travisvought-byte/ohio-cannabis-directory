@@ -2,8 +2,8 @@
   "state": "HI",
   "name": "Hawaii",
   "program": "medical-only",
-  "as_of": "2026-12-21",
-  "summary": "Hawaii is a medical-only state. The Department of Health's Office of Medical Cannabis Control and Regulation (OMCCR) licenses 8 vertically integrated dispensaries, a number unchanged since April 2016, that run 10 production centers and 24 retail locations. Getting in costs a $5,000 application, a $75,000 license fee and proof of at least $1,000,000 in financial resources, and advertising in almost every medium is banned. Interim rules in HAR chapter 11-850 were amended effective November 17, 2025.",
+  "as_of": "2026-12-25",
+  "summary": "Hawaii is a medical-only state. The Department of Health's Office of Medical Cannabis Control and Regulation (OMCCR) oversees 8 licensees, each of which grows, makes and sells its own products. Together they run 10 production centers and 24 stores. No new license has been issued since April 2016. Home delivery and almost all advertising are banned. A separate grower license starts January 1, 2028. The current rules took effect November 17, 2025, and last until July 1, 2027, unless permanent rules replace them sooner.",
   "regulator": {
     "name": "Hawaii Department of Health, Office of Medical Cannabis Control and Regulation",
     "url": "https://health.hawaii.gov/medicalcannabisdispensary/",
@@ -11,150 +11,306 @@
     "contact_url": "https://health.hawaii.gov/medicalcannabisdispensary/contact-us/",
     "source_ids": [
       "hi-omccr-dispensary",
-      "hi-omccr-home"
+      "hi-omccr-home",
+      "hi-rules-page"
     ]
   },
   "license_types": [
     {
       "id": "dispensary-license",
-      "name": "Medical cannabis dispensary license (vertically integrated)",
+      "name": "Medical cannabis dispensary license (grow, make and sell)",
       "category": "all",
-      "plain": "One license covers growing, making products and selling at retail. There are 8 statewide: 3 in Honolulu, 2 in Hawaii County, 2 in Maui County and 1 on Kauai. More may be issued based on patient need, no more than one per 500 qualifying patients per county. Applicants must show at least $1,000,000 in financial resources per license plus $100,000 per retail location.",
-      "annual_fee": "$75,000 license fee on selection; renewal is figured from production center and retail location fees",
+      "plain": "One license covers growing, making products and selling to patients. There are 8: 3 in Honolulu, 2 in Hawaii County, 2 in Maui County and 1 on Kauai. Each allows up to 3 production centers and 2 stores, plus 2 more stores if DOH approves. You need at least $1,000,000 per license plus $100,000 per retail location, and 51% Hawaii-resident ownership.",
+      "annual_fee": "$75,000 on selection. Yearly renewal adds up the production center and retail location fees",
       "application_fee": "$5,000 (non-refundable)",
       "source_ids": [
         "hi-har-ramseyer",
-        "hi-ar-2026"
+        "hi-ar-2026",
+        "hi-hrs-2",
+        "hi-hrs-3"
       ]
     },
     {
       "id": "production-center",
       "name": "Production center (under a dispensary license)",
       "category": "cultivation",
-      "plain": "Where a licensee grows and manufactures. Each center is limited to 5,000 plants, with possible additions at the department's discretion up to 7,500 per center and 15,000 per licensee. Perimeter fencing and locked storage are required.",
-      "annual_fee": "Renewal base fee $25,000 to $90,000 depending on plant count and manufacturing type, less county and market-share discounts",
+      "plain": "Where a licensee grows and makes products. The limit is 5,000 plants per center. DOH may raise it to 7,500 at one center and 15,000 for one licensee. A plant counts once it is over 12 inches tall or wide.",
+      "annual_fee": "$25,000 to $90,000 by plant count and extraction method, less county and market share discounts",
       "application_fee": null,
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-hrs-2"
+      ]
+    },
+    {
+      "id": "manufacturing-center",
+      "name": "Manufacturing at a production center (under a dispensary license)",
+      "category": "manufacturing",
+      "plain": "Extraction and product making happen inside a production center. The renewal fee is higher when you extract: up to 2,500 plants costs $25,000 with no extraction, $35,000 with solventless, water or CO2 methods, and $40,000 with other methods such as hydrocarbon or alcohol. DOH must get your strain, product and process list first.",
+      "annual_fee": "$35,000 to $90,000, as part of the production center fee",
+      "application_fee": null,
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-9"
       ]
     },
     {
       "id": "retail-location",
       "name": "Retail dispensing location (under a dispensary license)",
       "category": "retail",
-      "plain": "Where patients buy. Open only 8 a.m. to 8 p.m. Must be at least 750 feet from a playground or school.",
-      "annual_fee": "Renewal base fee $20,000 per retail location, less county and market-share discounts",
+      "plain": "Where patients buy. It may open from 8 a.m. to 8 p.m. It must be at least 750 feet from a school or playground and on a different site from any production center.",
+      "annual_fee": "$20,000 per location, less county and market share discounts",
       "application_fee": null,
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-hrs-6",
+        "hi-hrs-22"
+      ]
+    },
+    {
+      "id": "testing-lab",
+      "name": "Certified testing laboratory",
+      "category": "testing",
+      "plain": "Tests every batch before sale. It must be independent of every dispensary, accredited to a standard equal to ISO 17025, and registered with the state for controlled substances. Certification lasts one year.",
+      "annual_fee": "$3,000 certification fee each year",
+      "application_fee": null,
+      "source_ids": [
+        "hi-har-132",
+        "hi-har-133",
+        "hi-har-134"
+      ]
+    },
+    {
+      "id": "cultivator-2028",
+      "name": "Cannabis cultivator license (starts January 1, 2028)",
+      "category": "cultivation",
+      "plain": "Will let the holder grow cannabis and supply plants and flower to a licensed dispensary. One license per person. The holder must meet the state's production facility and processing rules. No fee or application date was found.",
+      "annual_fee": null,
+      "application_fee": null,
+      "source_ids": [
+        "hi-hrs-24-5",
+        "hi-act-241"
       ]
     }
   ],
   "topics": [
     {
       "id": "licensing",
-      "title": "Licenses and renewal",
+      "title": "Licenses, fees and renewal",
       "applies_to": [
         "all"
       ],
-      "plain": "Hawaii has had the same 8 licensees since April 29, 2016. A license lasts one year and renewal applications are due at least 60 days before it expires. One person may hold only one license, and licenses cannot be transferred without department approval.",
+      "plain": "Hawaii has one kind of business license, the medical cannabis dispensary license. It covers growing, making products and selling to patients. The same 8 companies have held every license since April 29, 2016. A license lasts one year. A separate grower license starts January 1, 2028.",
       "qa": [
         {
-          "q": "Can I apply for a new dispensary license now?",
-          "a": "depends",
-          "detail": "The rules allow more licenses only based on patient need, at no more than one per 500 qualifying patients per county. The department reports 8 licensees, unchanged since 2016.",
-          "citation": "HAR § 11-850-5; OMCCR 2026 annual report",
+          "q": "Can I apply for a dispensary license today?",
+          "a": "no",
+          "detail": "Applications are taken only when DOH opens an application period and publishes notice at least 30 days ahead. DOH may add licenses based on patient need, up to one per 500 qualifying patients in a county. No new license has been issued since April 29, 2016.",
+          "citation": "HAR §§ 11-850-5(b), 11-850-12(b)-(c); OMCCR 2026 annual report",
           "source_ids": [
             "hi-har-ramseyer",
             "hi-ar-2026"
           ]
         },
         {
-          "q": "Do renewal fees depend on where I operate?",
+          "q": "Can I get a license just to grow?",
+          "a": "depends",
+          "detail": "Not yet. From January 1, 2028, a cannabis cultivator license from DOH will let the holder grow cannabis and supply plants and flower to a licensed dispensary. One license per person. DOH has not set fees or an application date in the sources read.",
+          "citation": "HRS § 329D-24.5; Act 241 (2025), part IV",
+          "source_ids": [
+            "hi-hrs-24-5",
+            "hi-act-241"
+          ]
+        },
+        {
+          "q": "Is there an application fee?",
           "a": "yes",
-          "detail": "Base fees are discounted 0% on Oahu, 5% in Hawaii and Maui counties and 10% on Kauai, and again by 0%, 5% or 10% based on prior-year market share.",
+          "detail": "$5,000, not refundable. A selected applicant then has 7 days to pay a $75,000 license fee by certified or cashier's check.",
+          "citation": "HAR §§ 11-850-18(a), 11-850-21(a); HRS § 329D-4(c)",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-4"
+          ]
+        },
+        {
+          "q": "Do I have to prove I have $1 million?",
+          "a": "yes",
+          "detail": "At least $1,000,000 for each license plus $100,000 for each retail location allowed. The money must have been under your control for at least 90 days before you apply.",
+          "citation": "HAR § 11-850-15(6); HRS § 329D-3(b)",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-3"
+          ]
+        },
+        {
+          "q": "Do Hawaii residents have to own the business?",
+          "a": "yes",
+          "detail": "At least 51% must be held by people who have been legal residents of Hawaii for at least 5 years. The individual applicant must also be a 5-year resident, at least 21, with no felony conviction.",
+          "citation": "HAR §§ 11-850-13(a), 11-850-15(5); HRS § 329D-3(b)",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-3"
+          ]
+        },
+        {
+          "q": "Do I have to renew every year?",
+          "a": "yes",
+          "detail": "File the renewal application at least 60 days before the license expires. Pay the renewal fee after DOH approves and before the expiration date.",
+          "citation": "HAR §§ 11-850-23, 11-850-25",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Does the renewal fee depend on my size and county?",
+          "a": "yes",
+          "detail": "$25,000 to $90,000 for each production center, by plant count and extraction method, plus $20,000 for each retail location. County discounts are 0% on Oahu, 5% in Hawaii and Maui counties and 10% on Kauai. A smaller market share takes off another 5% or 10%.",
           "citation": "HAR § 11-850-28",
           "source_ids": [
             "hi-har-ramseyer"
           ]
         },
         {
-          "q": "How much money do I need to show to apply?",
+          "q": "Can I add sites?",
           "a": "yes",
-          "detail": "At least $1,000,000 per license plus $100,000 per retail location.",
-          "citation": "HAR §§ 11-850-13 to -17",
+          "detail": "Up to 3 production centers and 2 retail locations per license. DOH may allow 2 more retail locations, looking at service to rural or underserved areas. New sites need DOH approval and a prorated fee before they open.",
+          "citation": "HAR §§ 11-850-6, 11-850-7, 11-850-28(f), 11-850-32, 11-850-33",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-2"
+          ]
+        },
+        {
+          "q": "Do I need a state narcotics certificate too?",
+          "a": "yes",
+          "detail": "Apply to the Narcotics Enforcement Division after you are licensed. Give DOH proof within 7 days of getting it, keep it current, and tell DOH immediately if it is suspended or revoked. Post it with your license.",
+          "citation": "HAR §§ 11-850-22, 11-850-32(c)(5), 11-850-33(c)(8)",
           "source_ids": [
             "hi-har-ramseyer"
           ]
         },
         {
-          "q": "Do I need an annual financial audit?",
+          "q": "Do the current dispensary rules have an end date?",
           "a": "yes",
-          "detail": "Licensees file quarterly reports and an annual independent financial audit.",
-          "citation": "HAR §§ 11-850-38, -39",
+          "detail": "They are interim rules. They last until July 1, 2027, or until DOH adopts permanent rules, whichever comes first.",
+          "citation": "HRS § 329D-27(b)-(c)",
           "source_ids": [
-            "hi-har-ramseyer"
+            "hi-hrs-27"
           ]
         }
       ],
       "source_ids": [
         "hi-har-ramseyer",
-        "hi-ar-2026"
+        "hi-ar-2026",
+        "hi-hrs-24-5",
+        "hi-act-241",
+        "hi-hrs-4",
+        "hi-hrs-3",
+        "hi-hrs-2",
+        "hi-hrs-27"
       ]
     },
     {
       "id": "local-approval",
-      "title": "Location limits",
+      "title": "Where you can open",
       "applies_to": [
-        "retail",
-        "cultivation"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "No dispensary facility may be within 750 feet of a playground or school, and no more than one retail location may share an address.",
+      "plain": "State law stops counties from banning licensed sites on land already zoned for farming, manufacturing or retail. The 750-foot school and playground buffer still applies, and county zoning rules still apply.",
       "qa": [
+        {
+          "q": "Can a county ban licensed dispensaries?",
+          "a": "no",
+          "detail": "No county ordinance may prohibit using land for a licensed production center or dispensary if the land is zoned for agriculture, manufacturing or retail.",
+          "citation": "HRS § 46-4(f)",
+          "source_ids": [
+            "hi-hrs-46-4"
+          ]
+        },
         {
           "q": "Is there a buffer around schools?",
           "a": "yes",
-          "detail": "750 feet from a playground or school.",
-          "citation": "HAR § 11-850-8",
+          "detail": "750 feet from the real property of a school or playground. School means public or private preschool through high school. Playground means a public outdoor facility with three or more separate pieces of equipment for children.",
+          "citation": "HRS § 329D-22; HAR § 11-850-8(c)",
           "source_ids": [
+            "hi-hrs-22",
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can the store and the farm share a site?",
+          "a": "no",
+          "detail": "A retail location may not be on the same site as a production center. DOH looks at distance, separate buildings, entrances and parking.",
+          "citation": "HAR § 11-850-31(b); HRS § 329D-2(i)",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-2"
+          ]
+        },
+        {
+          "q": "Can I grow outdoors?",
+          "a": "no",
+          "detail": "Every facility must be enclosed and indoor. Tell DOH before you build or alter a production center with a see-through roof.",
+          "citation": "HRS § 329D-6(f); HAR § 11-850-32(c)(2)",
+          "source_ids": [
+            "hi-hrs-6",
             "hi-har-ramseyer"
           ]
         }
       ],
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-hrs-46-4",
+        "hi-hrs-22",
+        "hi-har-ramseyer",
+        "hi-hrs-2",
+        "hi-hrs-6"
       ]
     },
     {
       "id": "track-trace",
       "title": "Electronic tracking",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Inventory is tracked electronically from propagation to sale, disposal or destruction, including quarantined, recalled and returned product. The department has real-time, 24-hour access. The DOH's 2026 report names the BioTrack THC seed-to-sale system as its tax data source. Tracking problems were the most common violation in 2025.",
+      "plain": "Inventory is tracked from propagation to sale, disposal or destruction. That includes transport and quarantined, recalled, returned and reprocessed product. DOH sees the data in real time, 24 hours a day. DOH's 2026 report names BioTrack THC as the state system.",
       "qa": [
         {
-          "q": "What happens if the tracking system goes down?",
+          "q": "Do I buy my own tracking software?",
           "a": "yes",
-          "detail": "Operations that depend on it must stop until it is restored.",
-          "citation": "HAR § 11-850-61(c)-(e)",
+          "detail": "Each dispensary buys, runs and maintains a system that connects to the state system and reports inventory in real time.",
+          "citation": "HRS § 329D-6(k); HAR § 11-850-61(c)",
+          "source_ids": [
+            "hi-hrs-6",
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I keep selling when tracking goes down?",
+          "a": "no",
+          "detail": "Stop every operation that depends on the system until it is fully working. Tell DOH immediately, and again when you restart. DOH may switch on an alternate system if its own fails.",
+          "citation": "HAR § 11-850-61(d)-(e)",
           "source_ids": [
             "hi-har-ramseyer"
           ]
         },
         {
-          "q": "Must my point-of-sale block over-limit sales?",
+          "q": "Must my register block over-limit sales?",
           "a": "yes",
-          "detail": "The sales system must automatically block sales over legal limits, with no manual override.",
-          "citation": "HAR § 11-850-61(b)",
+          "detail": "The system must stop the sale automatically and no one may override it by hand.",
+          "citation": "HAR § 11-850-61(b); HRS § 329D-6(k)(3)",
           "source_ids": [
-            "hi-har-ramseyer"
+            "hi-har-ramseyer",
+            "hi-hrs-6"
           ]
         },
         {
           "q": "Are tracking mistakes a common violation?",
           "a": "yes",
-          "detail": "DOH found 18 licensing violations from January 1 to December 1, 2025; the most common involved tracking requirements under HAR § 11-850-61.",
+          "detail": "DOH found 18 licensing violations from January 1 through December 1, 2025. The most common kind was tracking.",
           "citation": "OMCCR 2026 annual report",
           "source_ids": [
             "hi-ar-2026"
@@ -162,6 +318,7 @@
         }
       ],
       "source_ids": [
+        "hi-hrs-6",
         "hi-har-ramseyer",
         "hi-ar-2026"
       ]
@@ -170,55 +327,89 @@
       "id": "security",
       "title": "Security",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Facilities need 24-hour video, alarms and locked entry points. Production centers need perimeter fencing. Retail locations need an ID-check protocol, a separate secured sales room with locked cases, and exterior lighting on every entry.",
+      "plain": "Every facility needs professionally installed cameras and alarms, commercial-grade locks and a screened entry. Production centers add a fence that blocks the view. Stores add an ID check, a separate locked sales room and outside lights.",
       "qa": [
         {
-          "q": "How long must I keep security video?",
+          "q": "Do I have to keep video for 50 days?",
           "a": "yes",
-          "detail": "At least 50 days.",
-          "citation": "HAR § 11-850-41(c)",
+          "detail": "Keep all security recordings at least 50 days and hand them to DOH on request.",
+          "citation": "HAR §§ 11-850-41(c), 11-850-51(a)(1)(F); HRS § 329D-7(6)",
           "source_ids": [
-            "hi-har-ramseyer"
+            "hi-har-ramseyer",
+            "hi-hrs-7"
           ]
         },
         {
-          "q": "What do I do after a security breach?",
-          "a": "yes",
-          "detail": "Immediately suspend operations and secure the facility until the system is fully operable, and notify the department immediately and again when operations resume.",
+          "q": "Can I stay open when the cameras or alarm fail?",
+          "a": "no",
+          "detail": "Suspend operations right away and secure the building until the system is fully working. Email DOH immediately at medcannabis.dispensary@doh.hawaii.gov, and again when you reopen.",
           "citation": "HAR § 11-850-51(b)",
           "source_ids": [
             "hi-har-ramseyer"
           ]
         },
         {
-          "q": "How many customers can be in the sales room?",
+          "q": "Is there a limit on customers in the sales room?",
           "a": "yes",
-          "detail": "No more than two customers per employee.",
-          "citation": "HAR § 11-850-53",
+          "detail": "No more than two customers for each employee.",
+          "citation": "HAR § 11-850-53(3)",
           "source_ids": [
             "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Does a production center need a fence?",
+          "a": "yes",
+          "detail": "A secure perimeter fence that deters intruders and blocks any outside view of cannabis. Product stays in a locked room, a vault, or a locked container fixed to the wall or floor.",
+          "citation": "HAR § 11-850-52",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can a contractor or investor visit?",
+          "a": "depends",
+          "detail": "Only if DOH approved that person on your list. Visitors are at least 21, have no felony conviction, are escorted and are logged. A list is good for one year. Construction and maintenance workers in areas without cannabis need reasonable monitoring instead of a full-time escort.",
+          "citation": "HRS §§ 329D-15(a)(4), 329D-16(a)(3)",
+          "source_ids": [
+            "hi-hrs-15",
+            "hi-hrs-16"
           ]
         }
       ],
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-hrs-7",
+        "hi-hrs-15",
+        "hi-hrs-16"
       ]
     },
     {
       "id": "inventory-records",
-      "title": "Records",
+      "title": "Records and reports",
       "applies_to": [
         "all"
       ],
-      "plain": "Keep records for six years. Written standard operating procedures cover production, sales, storage and disposal.",
+      "plain": "Dispensaries keep records six years. Certified labs keep testing records five years. Dispensaries send DOH a report every quarter and an independent audit every year.",
       "qa": [
         {
-          "q": "How long do I keep records?",
+          "q": "Do dispensaries keep records six years?",
           "a": "yes",
-          "detail": "Six years.",
-          "citation": "HAR § 11-850-41",
+          "detail": "Keep records at the facility at least six years. Product records run six years past the day the last related batch was distributed.",
+          "citation": "HAR § 11-850-41(d)-(e)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I store records somewhere else?",
+          "a": "yes",
+          "detail": "Yes, if you can bring them to the facility within 24 hours of a request.",
+          "citation": "HAR § 11-850-41(e)",
           "source_ids": [
             "hi-har-ramseyer"
           ]
@@ -226,32 +417,189 @@
         {
           "q": "Do I need written SOPs?",
           "a": "yes",
-          "detail": "Written SOPs are required for production, sales, storage and disposal.",
-          "citation": "HAR § 11-850-71",
+          "detail": "Separate written procedures for cannabis and for manufactured products. They cover production, analysis, sale, security, storage, tracking, transport and disposal, plus equipment and employee training.",
+          "citation": "HAR §§ 11-850-71(b), 11-850-72(b)",
           "source_ids": [
             "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Do I file quarterly reports?",
+          "a": "yes",
+          "detail": "Due January 31, April 30, July 31 and October 31. Include entry and exit records, amounts made, bought, sold and destroyed, a financial summary, all lab results, any security or tracking failure and a current employee list.",
+          "citation": "HAR § 11-850-38",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Do I need a yearly audit?",
+          "a": "yes",
+          "detail": "An independent audit by a licensed CPA, at your cost. Send the report at least 60 days before your license expires.",
+          "citation": "HAR § 11-850-39(a)-(b)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Is there a set schedule for physical inventory counts?",
+          "a": "no",
+          "detail": "The rules require continuous electronic tracking and quarterly totals. They set no count schedule in the text read, so write your own. A monthly count is a sound choice.",
+          "citation": "HAR §§ 11-850-38, 11-850-61",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Do labs keep records for five years?",
+          "a": "yes",
+          "detail": "At least five years for sampling plans, results, quality control data, validation studies and proficiency tests.",
+          "citation": "HAR § 11-850-134(c)",
+          "source_ids": [
+            "hi-har-134"
           ]
         }
       ],
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-har-134"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Lab testing and failed batches",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "testing"
+      ],
+      "plain": "Nothing is sold until a DOH-certified lab has tested a sample of the finished batch and it passes. Some failures can be fixed with DOH approval. Others mean the batch is destroyed on camera within 30 days.",
+      "qa": [
+        {
+          "q": "Does every batch need a test?",
+          "a": "yes",
+          "detail": "A certified lab must test a representative sample after all production steps are done, before packaging and labeling.",
+          "citation": "HAR § 11-850-131(a), (c)",
+          "source_ids": [
+            "hi-har-131"
+          ]
+        },
+        {
+          "q": "Is there a batch size limit?",
+          "a": "yes",
+          "detail": "50 pounds for cannabis and 150,000 units for manufactured products. Test results from a larger batch are invalid and it cannot be sold.",
+          "citation": "HAR § 11-850-131(f)(2), (g)(2)",
+          "source_ids": [
+            "hi-har-131"
+          ]
+        },
+        {
+          "q": "Do I keep reserve samples?",
+          "a": "yes",
+          "detail": "Two from each batch, in the retail package, until the use-by date.",
+          "citation": "HAR § 11-850-131(d)",
+          "source_ids": [
+            "hi-har-131"
+          ]
+        },
+        {
+          "q": "Are pesticides, metals and microbes all tested?",
+          "a": "yes",
+          "detail": "The test covers cannabinoids, heavy metals, a list of pesticides at 1.0 ppm each, foreign material, E. coli, Salmonella, four Aspergillus species and mycotoxins. Manufactured products are also tested for solvents. Flower, kief, hashish and pre-rolls may not go over 0.65 water activity.",
+          "citation": "HAR § 11-850-135(c)",
+          "source_ids": [
+            "hi-har-135"
+          ]
+        },
+        {
+          "q": "Can I fix a batch that failed?",
+          "a": "depends",
+          "detail": "With DOH approval you may treat a failure for heavy metals, foreign material, microbes, mycotoxins or water activity. Manufactured products may also be treated for solvents or for going over the dose limit. A pesticide failure is not on the list.",
+          "citation": "HAR § 11-850-135(h)",
+          "source_ids": [
+            "hi-har-135"
+          ]
+        },
+        {
+          "q": "Is there a deadline for a remediation plan?",
+          "a": "yes",
+          "detail": "Send DOH the sampling plan, the lab certificate and the remediation plan within 30 calendar days after the certificate. Start within 30 calendar days of approval. Do not sell until DOH approves the retest.",
+          "citation": "HAR § 11-850-129(a)",
+          "source_ids": [
+            "hi-har-129"
+          ]
+        },
+        {
+          "q": "Must a failed batch be destroyed on camera?",
+          "a": "yes",
+          "detail": "Dispose of or destroy it under video within 30 days. Quarantine it while a retest is pending. Only DOH can lift the quarantine.",
+          "citation": "HAR § 11-850-135(i)",
+          "source_ids": [
+            "hi-har-135"
+          ]
+        },
+        {
+          "q": "Can I ask for a retest?",
+          "a": "yes",
+          "detail": "No more than two for the same batch. The law lets you use the same lab or another one at your cost. If a second lab disagrees, DOH decides which result controls.",
+          "citation": "HAR § 11-850-135(d); HRS § 329D-8(c)",
+          "source_ids": [
+            "hi-har-135",
+            "hi-hrs-8"
+          ]
+        },
+        {
+          "q": "Can a dispensary own the testing lab?",
+          "a": "no",
+          "detail": "A certified lab must be independent of dispensary licensees, their employees and anyone with a financial interest in them.",
+          "citation": "HAR § 11-850-132(b)(1)",
+          "source_ids": [
+            "hi-har-132"
+          ]
+        },
+        {
+          "q": "Does a lab need ISO 17025 accreditation?",
+          "a": "yes",
+          "detail": "It needs accreditation in Hawaii to a standard equal to ISO 17025, covering the required tests. A lab accredited elsewhere may get provisional certification while its Hawaii application is pending.",
+          "citation": "HAR § 11-850-132(b)-(c)",
+          "source_ids": [
+            "hi-har-132"
+          ]
+        },
+        {
+          "q": "Does lab certification have a yearly fee?",
+          "a": "yes",
+          "detail": "$3,000 a year. Certification lasts one year. File the renewal at least two months before it expires.",
+          "citation": "HAR § 11-850-133(a)(3), (f)-(g)",
+          "source_ids": [
+            "hi-har-133"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-131",
+        "hi-har-135",
+        "hi-har-129",
+        "hi-hrs-8",
+        "hi-har-132",
+        "hi-har-133"
       ]
     },
     {
       "id": "packaging-labeling",
-      "title": "Products, edibles and packaging",
+      "title": "Products, packaging and labels",
       "applies_to": [
         "cultivation",
         "manufacturing",
         "retail"
       ],
-      "plain": "Flower is sold as dried female flowers with nothing added. Edibles such as capsules, gummies, chocolates and beverages are allowed, up to 10 mg THC per serving and 1,000 mg per package. Packaging is child-resistant and opaque.",
+      "plain": "Packages are opaque, child-resistant, white with black lettering and free of pictures. Edibles stop at 10 mg of THC per serving and 1,000 mg per package.",
       "qa": [
         {
           "q": "Is there a per-serving THC limit on edibles?",
           "a": "yes",
-          "detail": "No more than 10 mg THC per dose, serving or wrapped item and 1,000 mg per pack, with a portioning aid such as scoring or single-serving packs.",
-          "citation": "HAR § 11-850-76",
+          "detail": "10 mg of total THC per dose, serving or wrapped item, and 1,000 mg per package. Use single-serving packs, scoring or a measuring device.",
+          "citation": "HAR § 11-850-76(f)-(g)",
           "source_ids": [
             "hi-har-ramseyer"
           ]
@@ -259,251 +607,800 @@
         {
           "q": "Can edibles look like candy?",
           "a": "no",
-          "detail": "They may not resemble commercial candy or depict people, animals or fruit, and the word candy may not be used on packaging or marketing.",
-          "citation": "HAR § 11-850-76",
+          "detail": "They may not resemble commercial candy or be shaped like or show people, animals or fruit. The words candy and candies are banned on packages, labels, ads and menus.",
+          "citation": "HAR § 11-850-76(e)",
           "source_ids": [
             "hi-har-ramseyer"
           ]
         },
         {
-          "q": "Must packaging be opaque?",
-          "a": "yes",
-          "detail": "Opaque, child-resistant under 16 C.F.R. part 1700, and packaged in final form where the product is made.",
-          "citation": "HAR § 11-850-142",
+          "q": "Can I make any kind of edible?",
+          "a": "no",
+          "detail": "The rule lists the allowed types, such as capsules, lozenges, tinctures up to two ounces, gummies, hard confections, chocolates, cookies, brownies, honey, oils, butters and beverages. No edible may need refrigeration for safety.",
+          "citation": "HAR § 11-850-76(b)-(c)",
           "source_ids": [
-            "hi-142"
+            "hi-har-ramseyer"
           ]
         },
         {
-          "q": "Can I sell vape oils?",
-          "a": "depends",
-          "detail": "Inhalable oil extracts or concentrates are allowed if they contain no nicotine, hemp or hemp-derived cannabinoids, tobacco or other non-cannabis substances.",
-          "citation": "HAR § 11-850-72(a)",
+          "q": "Can I add caffeine, nicotine or alcohol?",
+          "a": "no",
+          "detail": "The only exceptions are alcohol in tinctures and the natural caffeine in chocolate. Synthetic and converted cannabinoids are banned too.",
+          "citation": "HAR § 11-850-72(d)(1)-(2)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I sell vape cartridges?",
+          "a": "yes",
+          "detail": "Sealed, pre-filled cartridges are allowed. The oil may not contain nicotine, tobacco, hemp, hemp-derived cannabinoids or anything that does not come from cannabis.",
+          "citation": "HAR § 11-850-72(a)(4), (6)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I sell infused pre-rolls?",
+          "a": "no",
+          "detail": "A pre-roll holds only dried flower, up to one gram, in plain unbleached paper. No kief, hashish or other concentrate.",
+          "citation": "HAR § 11-850-79",
+          "source_ids": [
+            "hi-har-2024"
+          ]
+        },
+        {
+          "q": "Can my package have a logo or color?",
+          "a": "no",
+          "detail": "Black lettering on a white background only, with no pictures or graphics. Letters are at least 1/16 inch high.",
+          "citation": "HAR § 11-850-143(a)-(b)",
+          "source_ids": [
+            "hi-har-143"
+          ]
+        },
+        {
+          "q": "Must the package be child-resistant?",
+          "a": "yes",
+          "detail": "It must meet 16 C.F.R. part 1700 for the number of times it is normally opened, and be opaque. Manufactured products are packed in final form where they are made.",
+          "citation": "HAR § 11-850-142",
+          "source_ids": [
+            "hi-har-142"
+          ]
+        },
+        {
+          "q": "Can a dispensary sell hemp products?",
+          "a": "yes",
+          "detail": "Retail locations may sell hemp products that meet chapter 11-37, but not in the waiting room. A new federal limit of 0.4 mg of total THC per container took effect in December 2026, and DOH says meeting state law does not mean you meet federal law.",
+          "citation": "HAR §§ 11-850-77(d), 11-850-33(e)(4); DOH notice, December 11, 2026",
+          "source_ids": [
+            "hi-har-2024",
+            "hi-har-ramseyer",
+            "hi-hemp-notice"
+          ]
+        },
+        {
+          "q": "Can I grow or process hemp at my production center?",
+          "a": "no",
+          "detail": "Hemp biomass may not be produced, handled, stored or processed there. Compliant hemp extract may go into some products, but never into inhalation cartridges. DOH says you need a hemp processor permit to buy crude extract and bulk hemp products.",
+          "citation": "HAR §§ 11-850-32(e), 11-850-77(a)-(c); DOH hemp rules summary, April 2026",
           "source_ids": [
             "hi-har-ramseyer",
-            "hi-news-2025"
+            "hi-hemp-summary"
+          ]
+        },
+        {
+          "q": "Do I report a new product to DOH first?",
+          "a": "yes",
+          "detail": "Before you make any manufactured product, report the strains, product types and manufacturing processes. Show proof of other required state and county permits before you sell it.",
+          "citation": "HAR §§ 11-850-72(c), 11-850-73(b)",
+          "source_ids": [
+            "hi-har-ramseyer"
           ]
         }
       ],
       "source_ids": [
         "hi-har-ramseyer",
-        "hi-142",
-        "hi-news-2025"
+        "hi-har-2024",
+        "hi-har-143",
+        "hi-har-142",
+        "hi-hemp-notice",
+        "hi-hemp-summary"
       ]
     },
     {
       "id": "advertising",
-      "title": "Advertising and displays",
+      "title": "Advertising, signs and displays",
       "applies_to": [
         "retail",
-        "all"
+        "cultivation",
+        "manufacturing"
       ],
-      "plain": "Dispensaries may not advertise on radio, TV, the internet, social media, newspapers, magazines, billboards or transit. They may share contact info, location and a product list on a website or by private message when someone asks.",
+      "plain": "Hawaii bans dispensary advertising in broadcast, online, print and outdoor media. You may keep a plain website with contact details, location and a product list. You may put up one or two text-only signs.",
       "qa": [
         {
-          "q": "Can I post on social media?",
+          "q": "Can I post ads on social media?",
           "a": "no",
-          "detail": "Social media and the internet are listed as prohibited advertising media.",
-          "citation": "HAR § 11-850-145",
+          "detail": "Radio, TV, the internet, social media, newspapers, magazines, billboards and transit placards are all off limits.",
+          "citation": "HAR § 11-850-145(a)",
           "source_ids": [
-            "hi-145"
+            "hi-har-145"
           ]
         },
         {
           "q": "Can I have a website with my menu?",
           "a": "yes",
-          "detail": "General information on request: contact details, location and a product list with descriptions limited to label information.",
-          "citation": "HAR § 11-850-145",
+          "detail": "It may give contact details, your retail location and a list of products. Descriptions stay within what the label rule allows. A private message that a person asks for works the same way.",
+          "citation": "HAR § 11-850-145(a)",
           "source_ids": [
-            "hi-145"
+            "hi-har-145"
           ]
         },
         {
-          "q": "Can menus or signs show celebrities or influencers?",
+          "q": "Can I put my logo on the outside sign?",
           "a": "no",
-          "detail": "Ads, signs, menus and waiting room displays may not depict cannabis use, children, celebrities, influencers, child-appealing cartoons, or products that look like food or candy.",
-          "citation": "HAR § 11-850-33(e)(3); DOH news release, Nov. 17, 2025",
+          "detail": "You may have one or two signs, each up to 1,600 square inches, with the business name in text only. A stricter county sign law controls.",
+          "citation": "HAR § 11-850-141; HRS § 329D-6(o)",
+          "source_ids": [
+            "hi-har-141",
+            "hi-hrs-6"
+          ]
+        },
+        {
+          "q": "Can menus or waiting room materials show celebrities or influencers?",
+          "a": "no",
+          "detail": "They may not show cannabis use, smoking, children, celebrities, influencers, cartoons that appeal to children, or products that look like food or candy. DOH says this covers advertising, signs, menus and waiting room displays.",
+          "citation": "HAR § 11-850-33(e)(3); DOH news release, November 17, 2025",
           "source_ids": [
             "hi-har-ramseyer",
             "hi-news-2025"
           ]
+        },
+        {
+          "q": "Can I make health claims?",
+          "a": "no",
+          "detail": "Not if they are unsubstantiated, false or misleading. That covers what employees say too.",
+          "citation": "HAR §§ 11-850-143(i), 11-850-145(d)",
+          "source_ids": [
+            "hi-har-143",
+            "hi-har-145"
+          ]
         }
       ],
       "source_ids": [
-        "hi-145",
-        "hi-news-2025"
+        "hi-har-145",
+        "hi-har-141",
+        "hi-hrs-6",
+        "hi-har-ramseyer",
+        "hi-news-2025",
+        "hi-har-143"
       ]
     },
     {
-      "id": "employees",
-      "title": "Employees",
+      "id": "waste",
+      "title": "Waste, returns and failed product",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "Employees must be at least 21. Licensees train employees at hire and every year.",
+      "plain": "You need a written disposal policy that every employee follows. Every disposal is recorded as coming out of inventory. Returned product is quarantined, reviewed and destroyed.",
       "qa": [
         {
-          "q": "Can I hire someone who is 19?",
-          "a": "no",
-          "detail": "Employees must be at least 21.",
-          "citation": "HAR § 11-850-34",
+          "q": "Do I need a written waste policy?",
+          "a": "yes",
+          "detail": "It covers unused, unsold, contaminated and expired product, plus waste from growing and manufacturing.",
+          "citation": "HAR § 11-850-43",
           "source_ids": [
             "hi-har-ramseyer"
           ]
         },
         {
-          "q": "Is annual training required?",
+          "q": "Can I choose how to destroy product?",
+          "a": "depends",
+          "detail": "Use a method DOH or the Narcotics Enforcement Division sets. The rule does not list the methods, so get the approved one in writing.",
+          "citation": "HAR § 11-850-43(b)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I resell a returned product?",
+          "a": "no",
+          "detail": "Quarantine it, have quality control review it, check related batches and then destroy it.",
+          "citation": "HAR § 11-850-124",
+          "source_ids": [
+            "hi-har-124"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-har-124"
+      ]
+    },
+    {
+      "id": "pesticides-environment",
+      "title": "Pests, sanitation and clean production",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "plain": "Production centers follow good manufacturing rules like those for food plants. Pests must be kept out. Pesticides may be used only in ways that keep them off the product, and each listed pesticide has a 1.0 ppm limit in the lab test.",
+      "qa": [
+        {
+          "q": "Can I use pesticides?",
+          "a": "depends",
+          "detail": "The state agriculture department's 2017 guidance allows a product only if its active ingredients are exempt from residue limits on all food crops and its label is broad enough to cover cannabis. It must be EPA registered and state licensed, or a federal minimum risk product. A batch over 1.0 ppm for a listed pesticide cannot be treated and sold.",
+          "citation": "HAR §§ 11-850-113(c), 11-850-135(c), (h); Hawaii Department of Agriculture guidance, January 2017",
+          "source_ids": [
+            "hi-hdoa-2017",
+            "hi-har-113",
+            "hi-har-135"
+          ]
+        },
+        {
+          "q": "Does my water need testing?",
           "a": "yes",
-          "detail": "Training at hire and every year.",
-          "citation": "HAR § 11-850-34",
+          "detail": "Water used as an ingredient needs set quality specifications and regular testing or monitoring. The water system needs a written cleaning procedure.",
+          "citation": "HAR § 11-850-116(b)(9)",
+          "source_ids": [
+            "hi-har-116"
+          ]
+        },
+        {
+          "q": "Do I need a licensed food kitchen for edibles?",
+          "a": "no",
+          "detail": "DOH says edibles are not regulated as food. You follow the good manufacturing rules in this chapter instead.",
+          "citation": "HRS § 329D-10; DOH FAQ on chapter 11-850",
+          "source_ids": [
+            "hi-hrs-10",
+            "hi-faq-850"
+          ]
+        },
+        {
+          "q": "Can I use butane to extract?",
+          "a": "depends",
+          "detail": "Not in an open system where fumes are not contained. Solvents must be the highest purity. Benzene and four other solvents are banned.",
+          "citation": "HAR § 11-850-44",
           "source_ids": [
             "hi-har-ramseyer"
           ]
         }
       ],
       "source_ids": [
+        "hi-hdoa-2017",
+        "hi-har-113",
+        "hi-har-135",
+        "hi-har-116",
+        "hi-hrs-10",
+        "hi-faq-850",
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "id": "employees",
+      "title": "Employees and training",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Workers are at least 21, pass a background check and wear a photo badge. Dispensaries train at hire and every year, and tell DOH at once when someone is hired or leaves.",
+      "qa": [
+        {
+          "q": "Can I hire someone who is 19?",
+          "a": "no",
+          "detail": "No one under 21 may work for a dispensary.",
+          "citation": "HRS § 329D-6(c); HAR § 11-850-34(b)",
+          "source_ids": [
+            "hi-hrs-6",
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Is yearly training required?",
+          "a": "yes",
+          "detail": "At hire and every year. Cover health, safety and sanitation, security, prohibitions and enforcement, confidentiality, and every other rule that fits the job.",
+          "citation": "HAR § 11-850-34(d)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I hire someone with a felony?",
+          "a": "depends",
+          "detail": "You must refuse a person convicted of murder or a class A or B felony, or of a class C felony for dealing a schedule I or II drug other than cannabis in the last 10 years. You may refuse a person with a class C felony for fraud, theft or endangering a minor. A background check also disqualifies people with drug, violent, firearm, theft or business fraud convictions, or other history DOH finds risky.",
+          "citation": "HRS § 329D-6(d); HAR § 11-850-17(b)-(d)",
+          "source_ids": [
+            "hi-hrs-6",
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Does DOH need to know when someone quits?",
+          "a": "yes",
+          "detail": "Tell DOH in writing immediately about any change in employment status, and send an updated employee list each quarter.",
+          "citation": "HAR §§ 11-850-34(e), 11-850-38(b)(8)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Do I report an employee's arrest?",
+          "a": "yes",
+          "detail": "Your written background check policy must have you notify DOH immediately of an arrest or conviction for a listed offense.",
+          "citation": "HAR § 11-850-17(g)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Do subcontractors follow the same rules?",
+          "a": "yes",
+          "detail": "The chapter applies to them just as it applies to you. A company already working for another licensee cannot be your production or dispensing subcontractor.",
+          "citation": "HAR § 11-850-9",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-hrs-6",
         "hi-har-ramseyer"
       ]
     },
     {
       "id": "sales-limits",
-      "title": "Purchase limits and store hours",
+      "title": "Patient sales",
       "applies_to": [
         "retail"
       ],
-      "plain": "Patients and caregivers may buy up to 4 ounces in 15 days or 8 ounces in 30 days, at any dispensary in the state. Stores open 8 a.m. to 8 p.m. Registered out-of-state patients can buy too.",
+      "plain": "Patients and caregivers may buy 4 ounces in 15 days or 8 ounces in 30 days, counting every dispensary in the state. Stores may open from 8 a.m. to 8 p.m., any day. Registered out-of-state patients can buy too.",
       "qa": [
         {
-          "q": "What is the purchase limit?",
+          "q": "Is there a purchase limit?",
           "a": "yes",
-          "detail": "No more than four ounces in 15 consecutive days or eight ounces in 30 consecutive days.",
+          "detail": "No more than 4 ounces in any 15 days in a row or 8 ounces in any 30 days in a row. Check purchases at other dispensaries before you sell.",
           "citation": "HRS § 329D-13; HAR § 11-850-42",
           "source_ids": [
-            "hi-hrs-329d-13",
+            "hi-hrs-13",
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Do I check ID and the medical card?",
+          "a": "yes",
+          "detail": "Check a valid government photo ID and a valid medical cannabis registration card before the person enters the sales area.",
+          "citation": "HAR §§ 11-850-33(c)(6), 11-850-53(1)",
+          "source_ids": [
             "hi-har-ramseyer"
           ]
         },
         {
           "q": "Can a store stay open until 10 p.m.?",
           "a": "no",
-          "detail": "Retail hours are limited to 8:00 a.m. to 8:00 p.m.",
-          "citation": "HAR § 11-850-33(c)(2)",
+          "detail": "No earlier than 8 a.m. and no later than 8 p.m. Hawaii time, seven days a week.",
+          "citation": "HRS § 329D-6(e); HAR § 11-850-33(c)(2)",
+          "source_ids": [
+            "hi-hrs-6",
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I sell to a 17-year-old patient?",
+          "a": "no",
+          "detail": "Do not dispense to any patient under 18. Giving product to a minor who is not a registered patient is a class B felony.",
+          "citation": "HAR § 11-850-33(d)(3); HRS § 329D-17",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-17"
+          ]
+        },
+        {
+          "q": "Can I give free samples?",
+          "a": "no",
+          "detail": "No free samples at any time, and no use on the premises.",
+          "citation": "HRS § 329D-6(l); HAR § 11-850-33(d)(1)",
+          "source_ids": [
+            "hi-hrs-6",
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I sell grinders and rolling papers?",
+          "a": "yes",
+          "detail": "Since November 17, 2025: grinders, mats, trays, jars, dry herb vaporizers with safe heating elements, and plain unbleached papers, filters and cones with no added flavor.",
+          "citation": "HAR § 11-850-33(d)(2)",
           "source_ids": [
             "hi-har-ramseyer"
           ]
         },
         {
-          "q": "Can a medical provider certify patients inside a dispensary?",
+          "q": "Can a doctor certify patients at my store?",
           "a": "no",
-          "detail": "In-person or telehealth certification visits at dispensary facilities are prohibited.",
+          "detail": "No in-person or telehealth certification visits at a dispensary. Do not give certifying providers any benefit, and do not reward patients for getting certified.",
           "citation": "HAR § 11-850-31(c)",
           "source_ids": [
-            "hi-har-ramseyer",
-            "hi-news-2025"
+            "hi-har-ramseyer"
           ]
         },
         {
-          "q": "Can a caregiver come into the waiting room?",
+          "q": "Can the public sit in my waiting room?",
           "a": "yes",
-          "detail": "A patient's designated caregiver may accompany the patient. Cannabis, manufactured cannabis and hemp products, and paraphernalia may not be displayed or sold in the waiting room.",
-          "citation": "HAR § 11-850-33(e)(1), (e)(4)",
+          "detail": "People waiting for or coming with a patient or caregiver who is shopping may enter. No cannabis, hemp products or smoking supplies may be shown or sold there.",
+          "citation": "HAR § 11-850-33(e); HRS § 329D-1",
           "source_ids": [
             "hi-har-ramseyer",
-            "hi-news-2025"
+            "hi-hrs-1"
           ]
         }
       ],
       "source_ids": [
-        "hi-hrs-329d-13",
+        "hi-hrs-13",
         "hi-har-ramseyer",
-        "hi-news-2025"
+        "hi-hrs-6",
+        "hi-hrs-17",
+        "hi-hrs-1"
       ]
     },
     {
       "id": "delivery-transport",
-      "title": "Transport and sales between dispensaries",
+      "title": "Delivery, transport and wholesale",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail",
+        "testing"
       ],
-      "plain": "Transport needs a manifest, secured containers and an employee along. One licensee may sell another up to 800 ounces in 30 days unless the department approves more.",
+      "plain": "Home delivery is banned. Transport needs a DOH manifest, sealed secured containers and a trained employee on board. Licensees may sell to each other, up to 800 ounces in 30 days.",
       "qa": [
+        {
+          "q": "Can I deliver to patients?",
+          "a": "no",
+          "detail": "State law prohibits off-premises delivery to patients and caregivers.",
+          "citation": "HRS § 329D-6(n); HAR § 11-850-36(k)",
+          "source_ids": [
+            "hi-hrs-6",
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Does every trip need a manifest?",
+          "a": "yes",
+          "detail": "Use DOH's form, carry only what it lists, and put a copy inside and outside the container. Load and unload in full view of cameras.",
+          "citation": "HAR § 11-850-36(b)-(f)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Is there a deadline to check a delivery?",
+          "a": "yes",
+          "detail": "Unpack and check it against the manifest within 24 hours. Report a shortage or broken seal to DOH immediately, start an investigation, and file a written report within three calendar days. This binds labs too.",
+          "citation": "HAR § 11-850-36(h)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Can I ship to another island?",
+          "a": "depends",
+          "detail": "Only for lab testing when no certified lab is on your island or in your county, or to deliver a sale to another dispensary.",
+          "citation": "HAR § 11-850-36(l); HRS § 329D-6(m)",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-6"
+          ]
+        },
         {
           "q": "Can I buy product from another licensee?",
           "a": "yes",
-          "detail": "Up to 800 ounces from a single licensee within 30 days, unless the department approves an exception. Manifests are filed before the sale and completed within one week.",
-          "citation": "HAR § 11-850-45; DOH news release, Nov. 17, 2025",
+          "detail": "Up to 800 ounces from one licensee in a 30-day period. DOH may approve more on a petition. File the purchasing plan and manifest before the sale.",
+          "citation": "HAR § 11-850-45; HRS § 329D-6(r)",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-6"
+          ]
+        },
+        {
+          "q": "Is there a deadline for the completed manifest?",
+          "a": "yes",
+          "detail": "DOH says to send it within one week after the sale. The rule itself reads 'no less than one week after' transport, which looks like a drafting slip. Follow DOH's one-week deadline.",
+          "citation": "HAR § 11-850-45(j); DOH news release, November 17, 2025",
           "source_ids": [
             "hi-har-ramseyer",
             "hi-news-2025"
           ]
-        },
-        {
-          "q": "Do transports need a manifest?",
-          "a": "yes",
-          "detail": "A manifest on the department's form, secured containers loaded and unloaded in view of security cameras, and at least one trained employee on every transport. Received product is checked against the manifest within 24 hours.",
-          "citation": "HAR § 11-850-36",
-          "source_ids": [
-            "hi-har-ramseyer"
-          ]
         }
       ],
       "source_ids": [
+        "hi-hrs-6",
         "hi-har-ramseyer",
         "hi-news-2025"
-      ]
-    },
-    {
-      "id": "inspections-recalls",
-      "title": "Inspections",
-      "applies_to": [
-        "all"
-      ],
-      "plain": "Each licensee gets one announced inspection a year and any number of unannounced ones. In 2025 DOH made 37 production center and 66 retail inspections.",
-      "qa": [
-        {
-          "q": "Can inspectors show up unannounced?",
-          "a": "yes",
-          "detail": "One announced annual inspection plus unlimited unannounced inspections.",
-          "citation": "HAR § 11-850-37",
-          "source_ids": [
-            "hi-har-ramseyer"
-          ]
-        },
-        {
-          "q": "Can I file a product complaint with the state?",
-          "a": "yes",
-          "detail": "OMCCR has a product complaint form.",
-          "citation": "OMCCR dispensary program page",
-          "source_ids": [
-            "hi-omccr-dispensary"
-          ]
-        }
-      ],
-      "source_ids": [
-        "hi-har-ramseyer",
-        "hi-ar-2026"
       ]
     },
     {
       "id": "taxes",
       "title": "Taxes",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "plain": "No cannabis-specific tax rate was found in the sources read. DOH reports that licensees paid $2,828,019 in excise taxes in 2025 ($17,247,813 since the program began).",
+      "plain": "Hawaii has no special cannabis tax. Patient sales carry the state's general excise tax, 4% plus a 0.5% county surcharge in every county. Hawaii income tax does not follow federal section 280E for licensed dispensaries.",
       "qa": [
         {
-          "q": "Do licensees pay state excise tax?",
-          "a": "yes",
-          "detail": "DOH reports $2,828,019 in excise taxes paid in 2025.",
+          "q": "Is there a special cannabis excise tax?",
+          "a": "no",
+          "detail": "Sales carry the 4% general excise tax that other retail sales carry. DOH reports $2,828,019 collected from licensees in 2025.",
           "citation": "OMCCR 2026 annual report",
           "source_ids": [
             "hi-ar-2026"
           ]
+        },
+        {
+          "q": "Do I add a county surcharge?",
+          "a": "yes",
+          "detail": "0.5% in Honolulu, Hawaii, Kauai and Maui counties, for 4.5% in total. Maui's began January 1, 2024. All four run through December 31, 2030.",
+          "citation": "Hawaii Department of Taxation, county surcharge page",
+          "source_ids": [
+            "hi-tax-surcharge"
+          ]
+        },
+        {
+          "q": "Are wholesale sales taxed at the retail rate?",
+          "a": "no",
+          "detail": "The general rate on goods sold to another business for resale is 0.5%, with no county surcharge.",
+          "citation": "Hawaii Department of Taxation, general excise tax brochure",
+          "source_ids": [
+            "hi-tax-ge"
+          ]
+        },
+        {
+          "q": "Do I file general excise tax returns every month?",
+          "a": "depends",
+          "detail": "Monthly if you owe more than $4,000 a year, due the 20th of the next month and filed online. The yearly return is due the 20th day of the fourth month after your tax year ends.",
+          "citation": "Hawaii Department of Taxation, general excise tax brochure",
+          "source_ids": [
+            "hi-tax-ge"
+          ]
+        },
+        {
+          "q": "Can I deduct normal business costs on my Hawaii return?",
+          "a": "yes",
+          "detail": "Hawaii does not apply section 280E to licensed dispensaries and their subcontractors.",
+          "citation": "HRS § 235-2.4(v)",
+          "source_ids": [
+            "hi-hrs-235-2-4"
+          ]
+        },
+        {
+          "q": "Did federal section 280E change for medical licensees?",
+          "a": "yes",
+          "detail": "The April 28, 2026 federal order says state medical licensees will no longer be subject to it. It also says to ask tax counsel, since it does not decide any tax bill.",
+          "citation": "91 FR 22714 (April 28, 2026)",
+          "source_ids": [
+            "us-fr-2026-08176"
+          ]
         }
       ],
       "source_ids": [
-        "hi-ar-2026"
+        "hi-ar-2026",
+        "hi-tax-surcharge",
+        "hi-tax-ge",
+        "hi-hrs-235-2-4",
+        "us-fr-2026-08176"
+      ]
+    },
+    {
+      "id": "inspections-recalls",
+      "title": "Inspections, complaints, recalls and penalties",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "plain": "DOH makes one announced inspection a year and any number of surprise ones. Tell DOH within 24 hours of starting a recall and within 48 hours of learning about an adverse event. Fines run from $100 to $1,000 for each violation, each day.",
+      "qa": [
+        {
+          "q": "Can inspectors show up unannounced?",
+          "a": "yes",
+          "detail": "As often as DOH wants. Renewal inspections are always unannounced. You may not refuse, delay or interfere.",
+          "citation": "HAR § 11-850-37; HRS § 329D-23(a)",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-23"
+          ]
+        },
+        {
+          "q": "Do I need a written recall plan?",
+          "a": "yes",
+          "detail": "One for cannabis and one for each manufactured product, with a named person for each step.",
+          "citation": "HAR § 11-850-127(a)-(b)",
+          "source_ids": [
+            "hi-har-127"
+          ]
+        },
+        {
+          "q": "Do I tell DOH about a recall within 24 hours?",
+          "a": "yes",
+          "detail": "In writing, within 24 hours of starting it.",
+          "citation": "HAR § 11-850-127(c)",
+          "source_ids": [
+            "hi-har-127"
+          ]
+        },
+        {
+          "q": "Do I report a patient's bad reaction?",
+          "a": "yes",
+          "detail": "Tell DOH within 48 hours of learning about any adverse event tied to a product your store sold.",
+          "citation": "HAR § 11-850-126(b)",
+          "source_ids": [
+            "hi-har-126"
+          ]
+        },
+        {
+          "q": "Do I have to investigate product complaints?",
+          "a": "yes",
+          "detail": "A qualified person reviews each one. Investigate any complaint that points to contamination or another safety failure, and have quality control approve the findings.",
+          "citation": "HAR § 11-850-125",
+          "source_ids": [
+            "hi-har-125"
+          ]
+        },
+        {
+          "q": "Is there a fine for each violation?",
+          "a": "yes",
+          "detail": "$100 to $1,000 for each one. Every day it continues counts as a new violation. DOH can also suspend or revoke the license.",
+          "citation": "HRS § 329D-21(b); HAR § 11-850-151(a)",
+          "source_ids": [
+            "hi-hrs-21",
+            "hi-har-151"
+          ]
+        },
+        {
+          "q": "Can I fight a fine or order?",
+          "a": "yes",
+          "detail": "Ask for a hearing in writing within 20 days of service. An order may give you ten days to file a corrective action plan.",
+          "citation": "HAR § 11-850-151(a)-(b)",
+          "source_ids": [
+            "hi-har-151"
+          ]
+        },
+        {
+          "q": "Is taking product home a felony?",
+          "a": "yes",
+          "detail": "A licensee, operator or employee who diverts cannabis from the business commits a class C felony. So does anyone who knowingly makes a false inventory entry or deletes a true one.",
+          "citation": "HRS §§ 329D-18, 329D-19",
+          "source_ids": [
+            "hi-hrs-18",
+            "hi-hrs-19"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-23",
+        "hi-har-127",
+        "hi-har-126",
+        "hi-har-125",
+        "hi-hrs-21",
+        "hi-har-151",
+        "hi-hrs-18",
+        "hi-hrs-19"
+      ]
+    },
+    {
+      "id": "ownership-changes",
+      "title": "Ownership and other changes",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Tell DOH at least 14 days before a change that could affect your license. A dispensary license cannot be sold or transferred without DOH's written approval.",
+      "qa": [
+        {
+          "q": "Can I sell my license?",
+          "a": "depends",
+          "detail": "Only with DOH's written approval first. The law lets the individual license move to a new person who meets every requirement and has lived in Hawaii at least 5 years. Another section says a dispensary license may not be sold from one person to another, so get DOH's answer in writing.",
+          "citation": "HAR § 11-850-8(b); HRS §§ 329D-3(c), 329D-5.5",
+          "source_ids": [
+            "hi-har-ramseyer",
+            "hi-hrs-3",
+            "hi-hrs-5-5"
+          ]
+        },
+        {
+          "q": "Do I report ownership changes ahead of time?",
+          "a": "yes",
+          "detail": "Give written notice with documents at least 14 days before any change that could affect your qualifications. If you could not know ahead, tell DOH immediately.",
+          "citation": "HAR § 11-850-27(b)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Do I file a plan when the individual licensee leaves?",
+          "a": "yes",
+          "detail": "Send DOH a transfer plan at least 30 days before the new person takes over. After a death or disability, notify DOH within 30 days and send the plan within 30 days after that notice.",
+          "citation": "HRS § 329D-5.5(a)-(b)",
+          "source_ids": [
+            "hi-hrs-5-5"
+          ]
+        },
+        {
+          "q": "Do I file anything if I close?",
+          "a": "yes",
+          "detail": "Return the license, file a report on why you closed and who holds the records, and destroy all product. File a final report 30 days after the license ends.",
+          "citation": "HAR §§ 11-850-26(b), 11-850-39(c)",
+          "source_ids": [
+            "hi-har-ramseyer"
+          ]
+        },
+        {
+          "q": "Does a lab report changes too?",
+          "a": "yes",
+          "detail": "Immediately for a change in staff, equipment, methods, facilities or proficiency results that may affect its work. Within one business day if its accreditation is denied, suspended or revoked.",
+          "citation": "HAR § 11-850-134(a)(4)-(5)",
+          "source_ids": [
+            "hi-har-134"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-3",
+        "hi-hrs-5-5",
+        "hi-har-134"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking and federal law",
+      "applies_to": [
+        "all"
+      ],
+      "plain": "Cannabis under a state medical license moved to federal Schedule III on April 28, 2026. Hawaii matched it by temporary order on May 27, 2026. That does not legalize cannabis outside the medical law. Licensees now deal with a federal DEA registration as well as state papers.",
+      "qa": [
+        {
+          "q": "Do Hawaii dispensaries need a DEA registration?",
+          "a": "yes",
+          "detail": "The state Department of Law Enforcement says federal rules require dispensary licensees to get DEA practitioner registrations. A business that applied within 60 days of April 28, 2026 may keep working under its state license while DEA decides.",
+          "citation": "Hawaii Department of Law Enforcement notice, May 15, 2026; 91 FR 22714",
+          "source_ids": [
+            "hi-dle-notice",
+            "us-fr-2026-08176"
+          ]
+        },
+        {
+          "q": "Do I update my state narcotics registration?",
+          "a": "yes",
+          "detail": "Write to the Narcotics Enforcement Division and ask it to add Schedule III authority to your Hawaii controlled substance registration.",
+          "citation": "Hawaii Department of Law Enforcement notice, May 15, 2026",
+          "source_ids": [
+            "hi-dle-notice"
+          ]
+        },
+        {
+          "q": "Is the state's Schedule III change permanent?",
+          "a": "no",
+          "detail": "It is temporary. It ends if the Legislature does not pass matching changes in its next regular session.",
+          "citation": "Hawaii Department of Law Enforcement notice, May 15, 2026; HRS § 329-11(d)",
+          "source_ids": [
+            "hi-dle-notice"
+          ]
+        },
+        {
+          "q": "Can a bank take my account?",
+          "a": "yes",
+          "detail": "It is the bank's choice. FinCEN's December 10, 2026 guidance says a bank need not file a suspicious activity report just because a customer handles state-licensed medical cannabis, if it finds the activity is authorized under both federal and state law.",
+          "citation": "FinCEN FIN-2026-G001",
+          "source_ids": [
+            "us-fincen-2026"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-dle-notice",
+        "us-fr-2026-08176",
+        "us-fincen-2026"
       ]
     }
   ],
@@ -512,18 +1409,95 @@
       "policy": "security",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing"
       ],
-      "citation": "HAR §§ 11-850-41(c), 11-850-51, 11-850-52, 11-850-53",
+      "citation": "HAR §§ 11-850-51, 11-850-52, 11-850-41(c), 11-850-32(c); HRS § 329D-6(f)",
       "must_include": [
-        "24-hour continuous video monitoring and recording; keep all security recordings at least 50 days",
-        "Electronic alarm with at least four hours of backup power, connected to a security response organization or law enforcement, active 24 hours a day every day",
-        "Commercial-grade, non-residential locks (or equivalent) on all entrances, exits, windows and other points of entry",
-        "On a security system breach or failure: immediately suspend operations and secure the facility until the system is fully operable; notify DOH immediately and again when operations resume (medcannabis.dispensary@doh.hawaii.gov)",
-        "Production centers: secure perimeter fencing that deters intruders and blocks outside view of cannabis; cannabis kept in a locked room, vault or locked container fixed to a wall or floor",
-        "Retail: admission protocol checking government photo ID and registration card before entry to the sales room; separate secured sales room with locked display cases; no more than two customers per employee; locked storage; exterior lighting on all entries and exits"
+        "Professionally installed video with 24-hour recording, backup, and a clear time and date on every image",
+        "Cameras that clearly identify people in production, movement, storage, packing, point-of-sale and surveillance rooms, and at every entrance and exit, inside and out",
+        "Video kept at least 50 days, locked against tampering, and given to DOH on request",
+        "Alarm on 24 hours a day with at least four hours of backup power, connected to a security company or law enforcement",
+        "Commercial-grade locks on every entrance, exit, window and other entry point",
+        "If security fails or is breached: suspend operations, secure the building, email medcannabis.dispensary@doh.hawaii.gov immediately, and email again when you reopen",
+        "Perimeter fence that deters intruders and blocks outside views of cannabis",
+        "All product in a locked room, a vault, or a locked container fixed to a wall or floor",
+        "The production center stays locked and access is limited to authorized people",
+        "Notice to DOH before building or altering a production center with a see-through roof"
       ],
       "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-6"
+      ]
+    },
+    {
+      "policy": "security",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "HAR §§ 11-850-51, 11-850-53, 11-850-41(c), 11-850-33(c)",
+      "must_include": [
+        "Professionally installed video with 24-hour recording, backup, and a clear time and date on every image",
+        "Cameras that clearly identify people in production, movement, storage, packing, point-of-sale and surveillance rooms, and at every entrance and exit, inside and out",
+        "Video kept at least 50 days, locked against tampering, and given to DOH on request",
+        "Alarm on 24 hours a day with at least four hours of backup power, connected to a security company or law enforcement",
+        "Commercial-grade locks on every entrance, exit, window and other entry point",
+        "If security fails or is breached: suspend operations, secure the building, email medcannabis.dispensary@doh.hawaii.gov immediately, and email again when you reopen",
+        "ID and registration card check before anyone enters the sales room",
+        "A separate secured sales room with locked display cases",
+        "No more than two customers for each employee in the sales room",
+        "Product stored in a locked room, a vault, or a locked container fixed to a wall or floor",
+        "Outside lights that show every entry and exit clearly",
+        "Products behind a counter or barrier until the sale is done"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "HRS § 329D-16; HAR §§ 11-850-51(a)(3)-(5), 11-850-40(b), 11-850-32(d)",
+      "must_include": [
+        "Visitors who are not staff, patients, caregivers or officials must be on a DOH-approved list, which lasts one year",
+        "Each listed person: at least 21 with ID checked, no felony conviction, and approved by DOH by name",
+        "An escort at all times. Construction and maintenance workers in areas without cannabis are reasonably monitored instead",
+        "Access only to the areas and only for the time the visit needs",
+        "Log of each person's name, entry and exit date and time, purpose and escort",
+        "Emergency repair crews not on the list: check photo ID, escort at all times, tell DOH immediately",
+        "No photos or video inside except by the licensee, DOH, law enforcement or people DOH approves in writing",
+        "No animals except service animals, guard or pest-detecting dogs, and beneficial insects"
+      ],
+      "source_ids": [
+        "hi-hrs-16",
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "visitor-access",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "HRS § 329D-15; HAR §§ 11-850-33(c)(7), (d)(4), (e), 11-850-51(a)(3)-(5), 11-850-40(b)",
+      "must_include": [
+        "Visitors who are not staff, patients, caregivers or officials must be on a DOH-approved list, which lasts one year",
+        "Each listed person: at least 21 with ID checked, no felony conviction, and approved by DOH by name",
+        "An escort at all times. Construction and maintenance workers in areas without cannabis are reasonably monitored instead",
+        "Access only to the areas and only for the time the visit needs",
+        "Log of each person's name, entry and exit date and time, purpose and escort",
+        "Emergency repair crews not on the list: check photo ID, escort at all times, tell DOH immediately",
+        "No photos or video inside except by the licensee, DOH, law enforcement or people DOH approves in writing",
+        "Waiting room open only to people waiting for, helping or coming with a patient or caregiver who is shopping",
+        "No animals except service animals"
+      ],
+      "source_ids": [
+        "hi-hrs-15",
         "hi-har-ramseyer"
       ]
     },
@@ -531,36 +1505,67 @@
       "policy": "track-trace",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "HAR §§ 11-850-61(a)-(e), 11-850-36(c), (h)",
+      "citation": "HAR § 11-850-61; HRS § 329D-6(j)-(k)",
       "must_include": [
         "Electronic tracking from propagation to sale, disposal or destruction, with an unbroken chain of custody",
-        "Track transport and quarantined, recalled, returned and reprocessed inventory",
-        "Track all sales to patients and caregivers statewide; the sales system automatically blocks over-limit sales with no manual override",
-        "Tracking software that interfaces with the DOH system, with real-time 24-hour DOH access",
-        "If the system fails or is breached, stop dependent operations until fully operable and notify DOH immediately and on restart; follow any alternate system DOH activates when its own system fails",
-        "Transport manifests on the DOH form list what the DOH tracking system requires; verify received product against the manifest within 24 hours"
+        "Quarantined, recalled, returned, reprocessed and dispensary-to-dispensary product tracked too",
+        "Software that connects to the state system and gives DOH real-time access 24 hours a day",
+        "Waste from each plant recorded at harvest",
+        "Stores: automatic block on over-limit sales that no one can override",
+        "If tracking fails or is breached: stop the work that depends on it, tell DOH immediately, and tell DOH again when you restart",
+        "Steps to use DOH's alternate system if the state system fails"
       ],
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-hrs-6"
       ]
     },
     {
       "policy": "inventory",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "HAR §§ 11-850-71(b), -72(b)-(c), -38, -43(a)",
+      "citation": "HAR §§ 11-850-71(b), 11-850-72(b)-(c), 11-850-38, 11-850-41(a)(1), 11-850-43(a), 11-850-6(b), 11-850-74",
       "must_include": [
-        "Written procedures for inventory tracking, storage and disposal",
-        "Inventory tracking records",
-        "Document disposed product as subtracted from inventory",
-        "Quarterly reports to DOH (due Jan. 31, Apr. 30, July 31 and Oct. 31) of amounts produced, manufactured, purchased, offered for sale, sold at retail and to other dispensaries, and destroyed or to be destroyed",
-        "Report strains, product types and manufacturing processes to DOH before making any manufactured product"
+        "Written procedures for storage and inventory tracking",
+        "Plant count kept under your DOH limit. A plant counts once it is over 12 inches tall or 12 inches wide",
+        "Disposals recorded as subtracted from inventory",
+        "Quarterly totals of product made, bought, offered, sold at retail, sold to other dispensaries, and destroyed",
+        "Your own count schedule and who signs off on differences. The rules set no interval",
+        "Equivalent weight of cannabis worked out for each manufactured product and shared with DOH and patients"
       ],
       "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "diversion-prevention",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "HRS §§ 329D-18, 329D-19, 329D-6(g); HAR §§ 11-850-31(a), 11-850-36(h), (j), 11-850-43(a), 11-850-61(a)",
+      "must_include": [
+        "Only authorized people handle cannabis. Patients and caregivers may touch product only after the sale",
+        "Unbroken chain of custody in the tracking system",
+        "Transport shortages and broken seals reported to DOH immediately",
+        "Routes chosen to lower the risk of theft",
+        "Waste kept out of reach of anyone not authorized",
+        "Staff told that diverting product or falsifying records is a class C felony"
+      ],
+      "source_ids": [
+        "hi-hrs-18",
+        "hi-hrs-19",
+        "hi-hrs-6",
         "hi-har-ramseyer"
       ]
     },
@@ -568,18 +1573,52 @@
       "policy": "employee-training",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing"
       ],
-      "citation": "HAR § 11-850-34(a)-(e)",
+      "citation": "HAR §§ 11-850-34, 11-850-35, 11-850-17, 11-850-111; HRS §§ 329D-6(c)-(d), 329D-12",
       "must_include": [
-        "Written policies on employee qualifications, recruitment, hiring and training",
+        "Written policies on qualifications, recruitment, hiring and training",
         "No employee under 21",
-        "Training at hire and every year covering health, safety and sanitation; security; prohibitions and enforcement; confidentiality; and every rule in chapter 11-850 and HRS chapter 329D that applies to the job",
-        "Dispensary-issued photo ID badge with name, worn visibly at all times on the premises",
-        "Give DOH the names of all employees and subcontractors"
+        "Background check with written consent before work starts",
+        "Convictions that bar a hire: murder, class A or B felonies, and class C felonies in the last 10 years for dealing a schedule I or II drug other than cannabis. Drug, violent, firearm, theft and business fraud convictions fail the background check",
+        "Immediate notice to DOH of an arrest or conviction for a listed offense",
+        "Training at hire and every year on health, safety and sanitation, security, prohibitions and enforcement, confidentiality, and the rules that apply to the job",
+        "Photo and name badge visible at all times",
+        "Names of all employees and subcontractors sent to DOH, with immediate written notice of any change",
+        "Time clock or similar record of each arrival and departure",
+        "Hygiene and safety training that fits the product and the job, for permanent, temporary and seasonal workers, with records kept",
+        "Trained supervisors named as responsible for clean and safe production"
       ],
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-har-111",
+        "hi-hrs-6",
+        "hi-hrs-12"
+      ]
+    },
+    {
+      "policy": "employee-training",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "HAR §§ 11-850-34, 11-850-35, 11-850-17; HRS §§ 329D-6(c)-(d), 329D-12",
+      "must_include": [
+        "Written policies on qualifications, recruitment, hiring and training",
+        "No employee under 21",
+        "Background check with written consent before work starts",
+        "Convictions that bar a hire: murder, class A or B felonies, and class C felonies in the last 10 years for dealing a schedule I or II drug other than cannabis. Drug, violent, firearm, theft and business fraud convictions fail the background check",
+        "Immediate notice to DOH of an arrest or conviction for a listed offense",
+        "Training at hire and every year on health, safety and sanitation, security, prohibitions and enforcement, confidentiality, and the rules that apply to the job",
+        "Photo and name badge visible at all times",
+        "Names of all employees and subcontractors sent to DOH, with immediate written notice of any change",
+        "Time clock or similar record of each arrival and departure"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-6",
+        "hi-hrs-12"
       ]
     },
     {
@@ -588,31 +1627,83 @@
       "applies_to": [
         "retail"
       ],
-      "citation": "HAR §§ 11-850-33(c)(2), (c)(6), (d)(3), -42, -53(1)",
+      "citation": "HAR §§ 11-850-33(c)-(d), 11-850-42, 11-850-53(1), 11-850-61(b); HRS § 329D-13",
       "must_include": [
-        "Check a valid government-issued photo ID and a valid DOH medical cannabis registration card before anyone enters the sales area",
-        "No dispensing to a qualifying patient or out-of-state patient under 18",
-        "Purchase limits: no more than 4 ounces in 15 consecutive days or 8 ounces in 30 consecutive days, counting purchases at other dispensaries",
-        "Dispensing only from 8:00 a.m. to 8:00 p.m. Hawaii time, Monday through Sunday"
+        "Check a valid government photo ID and a valid medical cannabis registration card before the person enters the sales room",
+        "No sale to any patient under 18",
+        "Limits: 4 ounces in 15 days in a row and 8 ounces in 30 days in a row, counting purchases at every dispensary",
+        "Automatic stop at the limit with no override",
+        "Open no earlier than 8:00 a.m. and closed by 8:00 p.m. Hawaii time, any day",
+        "No samples and no use on the premises",
+        "No certification visits at the store"
       ],
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-hrs-13"
       ]
     },
     {
       "policy": "transport",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "HAR §§ 11-850-36(b)-(j), 11-850-45",
+      "citation": "HAR §§ 11-850-36, 11-850-45; HRS § 329D-6(m)-(n), (p), (r)",
       "must_include": [
-        "At least one designated, trained employee accompanies every transport",
-        "Manifest on the DOH form for each transport, listing what the tracking system requires; carry only what is on the manifest; a copy inside and outside the container",
-        "Secured containers, packed, secured and loaded in full view of security cameras, and unloaded in full view on receipt",
-        "No stops at locations not on the manifest; routes chosen to reduce theft or diversion risk",
-        "On receipt, unpack and verify against the manifest within 24 hours; report discrepancies to DOH immediately and in writing within three calendar days",
-        "Dispensary-to-dispensary purchases: no more than 800 ounces from one licensee in 30 days unless DOH grants a petition; notify DOH before transport of any change to the purchasing plan or manifest; submit the completed manifest after the transport"
+        "At least one trained, designated employee on every trip",
+        "DOH manifest for every trip. Carry only what it lists, with a copy inside and outside the container",
+        "Packing, loading, unloading and unpacking in full view of cameras",
+        "No stops that are not on the manifest, and routes that lower theft risk",
+        "Check against the manifest within 24 hours of receipt",
+        "Shortage or broken seal: tell DOH immediately, investigate, and file a written report within three calendar days of the first report",
+        "No delivery to patients, no federal property, and no trips to another island or county except for lab testing or a dispensary sale",
+        "Dispensary sales: purchasing plan and manifest filed first, changes reported before transport, no more than 800 ounces from one licensee in 30 days without DOH approval",
+        "Completed manifest with all signatures sent to DOH within one week, as DOH directs"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-6",
+        "hi-news-2025"
+      ]
+    },
+    {
+      "policy": "transport",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "HAR §§ 11-850-36(h), 11-850-132(b)(4)",
+      "must_include": [
+        "Unpack samples and check them against the manifest within 24 hours of receipt",
+        "Report a shortage or broken seal to DOH immediately and start an investigation",
+        "Written report to DOH within three calendar days of the first report",
+        "Chain of custody procedure for samples moved to the lab or between labs"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-har-132"
+      ]
+    },
+    {
+      "policy": "record-retention",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "HAR §§ 11-850-38, 11-850-39, 11-850-41",
+      "must_include": [
+        "Records kept at the facility at least six years. Product records run six years past distribution of the last related batch",
+        "Off-site storage only if records reach the facility within 24 hours of a request",
+        "Security video kept at least 50 days",
+        "Records of inventory, transport, sales, dispensary-to-dispensary sales, finances, audits, entry and exit, and employees",
+        "Entries made at the time of the work, permanent and legible, with date, time, and signature or initials",
+        "Quarterly reports due January 31, April 30, July 31 and October 31",
+        "Independent CPA audit sent to DOH at least 60 days before the license expires",
+        "Final report 30 days after the license is revoked, suspended, surrendered or expires"
       ],
       "source_ids": [
         "hi-har-ramseyer"
@@ -622,80 +1713,142 @@
       "policy": "record-retention",
       "required": "required",
       "applies_to": [
-        "all"
+        "testing"
       ],
-      "citation": "HAR §§ 11-850-38, -39, -41",
+      "citation": "HAR §§ 11-850-134(c), 11-850-135(f)",
       "must_include": [
-        "Keep product records six years beyond distribution of the last batch, and other required records at the facility at least six years after they were prepared",
-        "Keep security recordings at least 50 days",
-        "Quarterly reports to DOH due Jan. 31, Apr. 30, July 31 and Oct. 31, including entry and exit records, financial summary, all lab results, any security or tracking breach and an updated employee list",
-        "Annual independent financial audit by a licensed CPA, at the licensee's cost, sent to DOH no later than 60 days before license expiration",
-        "Final report within 30 days after a license is revoked, suspended, surrendered or expires"
+        "Records kept at least five years and given to DOH on request",
+        "Attestation that the lab meets the standards for each product type",
+        "Batch and quality control results, validation studies and proficiency tests",
+        "Sampling plans",
+        "For each sample: date and time collected, description and amount, tests done, results, certificate, and proof it was destroyed or returned"
       ],
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-134",
+        "hi-har-135"
       ]
     },
     {
       "policy": "advertising",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing",
+        "retail"
       ],
-      "citation": "HAR § 11-850-145 (comp. 12/6/2024); HAR § 11-850-33(e)(2)-(4) (eff. Nov. 17, 2025)",
+      "citation": "HAR §§ 11-850-141, 11-850-145, 11-850-33(e); HRS § 329D-6(o)",
       "must_include": [
-        "Advertising is not allowed in any media: radio, TV, internet, social media, print, billboards, transit",
-        "Website or private messaging may give contact details, location and a product list when a person asks",
-        "No cannabis products in windows or public view",
-        "Never use the words \"candy\" or \"candies\" in ads, product lists or menus",
-        "No unsubstantiated, false or misleading health or benefit claims",
-        "Waiting-room signage, marketing and advertising limited to educational and scientific materials, dispensary-sponsored medical cannabis events, and product lists, menus and lab results for that location's approved products",
-        "Those materials, and products sold in the waiting room, may not depict cannabis use, smoking, children, celebrities or influencers, child-appealing cartoons, or products that could be confused with commercial food or candy",
-        "No cannabis, manufactured cannabis products, manufactured hemp products or paraphernalia displayed or sold in the waiting room",
-        "DOH says the November 2025 amendments apply the same depiction limits to advertising, signage and menus generally; apply them everywhere"
+        "No ads on radio, TV, the internet, social media, newspapers, magazines, billboards or transit",
+        "Website or requested private messages limited to contact details, location and a product list",
+        "One or two outside signs, each up to 1,600 square inches, with the business name in text only",
+        "No cannabis in windows or public view",
+        "The words candy and candies never used in ads, product lists or menus",
+        "No unsubstantiated, false or misleading health or benefit claims, including by employees",
+        "Waiting room materials limited to educational or scientific material, sponsored event information, product lists, menus and lab results",
+        "No pictures of cannabis use, smoking, children, celebrities, influencers, cartoons that appeal to children, or products that look like food or candy",
+        "Someone named to approve every sign, menu, web page and message before it goes out"
       ],
       "source_ids": [
-        "hi-145",
+        "hi-har-141",
+        "hi-har-145",
         "hi-har-ramseyer",
-        "hi-news-2025"
+        "hi-hrs-6"
       ]
     },
     {
       "policy": "vendor-gifts",
       "required": "required",
       "applies_to": [
-        "all"
+        "retail"
       ],
-      "citation": "HAR §§ 11-850-33(d)(1)-(2), 11-850-31(c)",
+      "citation": "HAR §§ 11-850-33(d)(1)-(2), 11-850-31(c); HRS § 329D-6(l)",
       "must_include": [
-        "No free samples of cannabis or manufactured cannabis products",
-        "No smoking or inhalation supplies sold or given as gifts or premiums, except: pulmonary devices with inert heating elements and temperature control used only with sealed, single-use, pre-filled containers; dry herb vaporizers with inert heating elements and temperature control; grinders; mats and trays; jars and storage containers; and plain, unbleached rolling papers, filters and cones with no added color, flavor or scent",
-        "Stop selling or giving any item DOH finds to be a potential health hazard",
-        "No licensee, officer, employee, agent or owner may write patient certifications",
-        "No payment, discount, advertising, or office or event space to certifying physicians or APRNs, and no benefit to patients for getting certified by a particular provider",
-        "No in-person or telehealth certification visits at a dispensary facility"
+        "No free samples of cannabis or cannabis products, ever",
+        "No smoking or inhalation supplies sold or given away except the items on DOH's list",
+        "No payment, discount, advertising, office space or other benefit to doctors or nurses who certify patients",
+        "No reward to patients for getting certified",
+        "No certification by owners, officers, employees or agents",
+        "Stop selling or giving any item DOH finds to be a health hazard"
       ],
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-hrs-6"
+      ]
+    },
+    {
+      "policy": "vendor-gifts",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "HAR § 11-850-31(c); HRS § 329D-6(l)",
+      "must_include": [
+        "No free samples of cannabis or cannabis products",
+        "No benefit of any kind to doctors or nurses who certify patients",
+        "Log of gifts offered by suppliers and other licensees, with who approved or refused each one"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-6"
       ]
     },
     {
       "policy": "waste",
       "required": "required",
       "applies_to": [
-        "all"
+        "cultivation",
+        "manufacturing"
       ],
-      "citation": "HAR § 11-850-43 (also -38(b)(4))",
+      "citation": "HAR §§ 11-850-43, 11-850-38(b)(4), 11-850-124, 11-850-135(i), 11-850-114(6)",
       "must_include": [
-        "Written policies and procedures for disposing of unused, unsold, contaminated or expired products; all employees follow them",
-        "Covers product and cultivation or manufacturing waste, plus inventory left at license revocation or surrender",
-        "Dispose so product never becomes available to unauthorized persons",
-        "Use the destruction method DOH or the Narcotics Enforcement Division administrator prescribes",
-        "Record each disposal as subtracted from inventory; list destroyed items in DOH reports"
+        "Written disposal steps for unused, unsold, contaminated and expired product and for production waste",
+        "Disposal that keeps product out of the hands of anyone not authorized",
+        "A method set by DOH or the Narcotics Enforcement Division, confirmed in writing",
+        "Each disposal recorded as subtracted from inventory and listed in the quarterly report",
+        "Returned product identified, quarantined, reviewed by quality control and destroyed",
+        "Failed batches quarantined, then disposed of or destroyed under video within 30 days",
+        "Rubbish stored and moved so it does not draw pests or cause odor"
       ],
       "source_ids": [
-        "hi-doh-11-850-43",
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-har-124",
+        "hi-har-135",
+        "hi-har-114"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "HAR §§ 11-850-43, 11-850-38(b)(4), 11-850-124",
+      "must_include": [
+        "Written disposal steps for unused, unsold, contaminated and expired product and for production waste",
+        "Disposal that keeps product out of the hands of anyone not authorized",
+        "A method set by DOH or the Narcotics Enforcement Division, confirmed in writing",
+        "Each disposal recorded as subtracted from inventory and listed in the quarterly report",
+        "Returned product identified, quarantined, reviewed by quality control and destroyed"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-har-124"
+      ]
+    },
+    {
+      "policy": "waste",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "HAR § 11-850-135(e)-(f)",
+      "must_include": [
+        "Leftover sample material returned to the licensee or destroyed in a way DOH approves",
+        "Proof of return or destruction: time, date, method and amount"
+      ],
+      "source_ids": [
+        "hi-har-135"
       ]
     },
     {
@@ -706,18 +1859,21 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "HAR § 11-850-127",
+      "citation": "HAR §§ 11-850-127, 11-850-122(b)-(c), 11-850-128(a)(8)",
       "must_include": [
-        "Written recall plan for cannabis and for each manufactured cannabis product",
-        "Steps with an assigned person responsible for each",
-        "Notify retail locations and tell them how to return or dispose of recalled product",
-        "Notify qualifying patients, out-of-state patients and the public of hazards when needed to protect health",
-        "Check that the recall was carried out",
-        "Reprocess or destroy recalled product",
-        "Written notice to DOH within 24 hours of starting a recall"
+        "Written plan for cannabis and for each manufactured product",
+        "A named person for each step",
+        "How retail locations are told and how they return or dispose of product",
+        "How patients, out-of-state patients and the public are warned when health calls for it",
+        "Checks that the recall is working",
+        "How recalled product is reprocessed or destroyed",
+        "Written notice to DOH within 24 hours of starting the recall",
+        "Batch records that show the product, batch number, retail location and distribution date"
       ],
       "source_ids": [
-        "hi-har-127"
+        "hi-har-127",
+        "hi-har-122",
+        "hi-har-128"
       ]
     },
     {
@@ -728,21 +1884,278 @@
         "manufacturing",
         "retail"
       ],
-      "citation": "HAR §§ 11-850-142, 11-850-143, 11-850-76(e)-(g)",
+      "citation": "HAR §§ 11-850-142, 11-850-143, 11-850-144, 11-850-76(e)-(g)",
       "must_include": [
-        "Child-resistant packaging under 16 C.F.R. part 1700; opaque; no contamination or reactive materials",
-        "Manufactured products: no more than 1,000 mg total THC per package; edibles 10 mg THC per serving with a portioning aid",
-        "Label: product name, net weight or volume, total THC and other cannabinoid concentrations, ingredients, license number, production center, batch, packaging date, tracking barcode, harvest or manufacture date, use-by date, lab name",
+        "Child-resistant and opaque packages that do not contaminate or react with the product",
+        "Black lettering on a white background, no pictures or graphics, letters at least 1/16 inch",
+        "No more than 1,000 mg of total THC per package of manufactured product. Edibles: 10 mg per serving with a portioning aid",
+        "Name, net weight or volume, cannabinoid amounts, ingredients, license number, production center, batch number, packaging date, tracking barcode, harvest or manufacture date, instructions, use-by date and lab name",
         "'For medical use only' and 'Not for resale or transfer to another person'",
-        "Eight warnings, including federal law, habit forming, impairment, pregnancy, delayed effect of 2+ hours, keep out of reach of children",
-        "Black lettering on a white background, no pictures or graphics; letters at least 1/16 inch",
-        "Edibles may not be shaped like or show humans, animals or fruit",
-        "Edibles: per-serving amounts and major food allergens; never use 'candy' or 'candies'; 'organic' only if USDA allows",
-        "No unsubstantiated health claims; potency must match the certificate of analysis"
+        "All eight warnings, including federal law, habit forming, smoking, pregnancy, driving, delayed effects of two hours or more, and 'Keep out of the reach of children'",
+        "Manufactured products: equivalent cannabis weight, extraction method and chemicals, and 'This product is a medication that contains cannabis and is not a food'",
+        "Edibles: serving size, mg per serving, and major allergens, sesame included. No human, animal or fruit shapes",
+        "Lotions, ointments and patches: 'For external use only'",
+        "No 'candy' or 'candies', no 'organic' unless USDA rules allow it, no unproven health claims",
+        "Label potency checked against the certificate of analysis",
+        "Manufactured products packed in final form where they are made"
       ],
       "source_ids": [
-        "hi-142",
+        "hi-har-142",
         "hi-har-143",
+        "hi-har-144",
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "HAR §§ 11-850-121, 11-850-122, 11-850-123, 11-850-128, 11-850-129, 11-850-131, 11-850-135, 11-850-78",
+      "must_include": [
+        "Certified lab test of every finished batch before sale",
+        "Batches of no more than 50 pounds of cannabis or 150,000 units of product",
+        "Sampling by the rule's tables, at least 0.35% of batch weight for cannabis",
+        "Two reserve samples per batch, in retail packaging, until the use-by date",
+        "Written production procedures: second-person check on weighing, labeled equipment, in-process checks, expected yield compared with actual yield, and a unique batch number on each package",
+        "Named quality control staff who review each failure, deviation, bad calibration and return, and sign and date the decision",
+        "Failed batch quarantined. Only DOH can release it",
+        "Remediation plan to DOH within 30 calendar days of the certificate, started within 30 calendar days of approval, then retested and approved before sale",
+        "Pesticide failures and failed retests destroyed under video within 30 days",
+        "No more than two retests per batch",
+        "Records that show the lab is qualified for each product before you sell a new one"
+      ],
+      "source_ids": [
+        "hi-har-121",
+        "hi-har-122",
+        "hi-har-123",
+        "hi-har-128",
+        "hi-har-129",
+        "hi-har-131",
+        "hi-har-135",
+        "hi-har-2024"
+      ]
+    },
+    {
+      "policy": "quality-testing",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "HAR §§ 11-850-132, 11-850-133, 11-850-134, 11-850-135; HRS § 329D-8",
+      "must_include": [
+        "Independence from every dispensary licensee and its employees and investors",
+        "Quality assurance plan, employee qualifications and testing SOPs approved by DOH",
+        "Accreditation equal to ISO 17025 that covers the required tests, and a state controlled substance registration",
+        "Statistically valid sampling plan and validated methods",
+        "Every required test: cannabinoids, metals, pesticides, solvents, foreign material, microbes, mycotoxins and water activity",
+        "Certificate of analysis for each batch sent to the licensee and to DOH",
+        "Validation study for each method and product type, and proficiency tests every year",
+        "No more than two retests per batch",
+        "DOH certification posted where people can see it"
+      ],
+      "source_ids": [
+        "hi-har-132",
+        "hi-har-133",
+        "hi-har-134",
+        "hi-har-135",
+        "hi-hrs-8"
+      ]
+    },
+    {
+      "policy": "sanitation",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "HAR §§ 11-850-111 to 11-850-117",
+      "must_include": [
+        "Named people in charge of sanitation",
+        "Sick workers and open sores kept away from product, with a duty to tell a supervisor",
+        "Clean outer garments, hand washing before work and after every absence, hair covers, and no loose jewelry, food or tobacco near product",
+        "Cleaning and sanitizing of surfaces, tools and equipment as often as needed to prevent contamination",
+        "Toxic cleaners labeled and stored away from product",
+        "Buildings with cleanable floors, walls and ceilings, good light, ventilation, and protection from broken glass",
+        "Safe water, sound plumbing with no backflow, clean toilets and hand-washing stations",
+        "Water used as an ingredient: set specifications, regular testing, and a written cleaning procedure for the system",
+        "Allergens identified and kept apart",
+        "Scales and instruments calibrated, with results recorded",
+        "Storage and transport conditions that prevent contamination and decay"
+      ],
+      "source_ids": [
+        "hi-har-111",
+        "hi-har-112",
+        "hi-har-113",
+        "hi-har-114",
+        "hi-har-115",
+        "hi-har-116",
+        "hi-har-117"
+      ]
+    },
+    {
+      "policy": "pesticide-ipm",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "HAR §§ 11-850-113(b)(2), (c), 11-850-112(a), (b)(8), 11-850-135(c)(2)(B); Hawaii Department of Agriculture guidance, January 2017",
+      "must_include": [
+        "Steps to keep pests out of production and storage areas: screens, cut weeds, drained grounds and clean storage",
+        "Pesticides used only with precautions that keep them off cannabis, surfaces and packaging",
+        "Only products that fit the state guidance: EPA registered and state licensed, or federal minimum risk, with active ingredients exempt from residue limits on all food crops and a label broad enough to cover cannabis",
+        "Pesticides labeled and stored safely",
+        "Each product checked against the lab's pesticide list, where the limit is 1.0 ppm each, before it is used",
+        "Application log with product, rate, area, date and applicator"
+      ],
+      "source_ids": [
+        "hi-hdoa-2017",
+        "hi-har-113",
+        "hi-har-112",
+        "hi-har-135"
+      ]
+    },
+    {
+      "policy": "emergency",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "HAR §§ 11-850-51(a)(2)-(3), (b), 11-850-61(d)-(e); HRS § 329D-6(j)(3)",
+      "must_include": [
+        "Security failure: stop, secure the building, tell DOH immediately, and tell DOH again at restart",
+        "Tracking failure: stop the work that depends on it, tell DOH, and use DOH's alternate system if it is turned on",
+        "Alarm backup power of at least four hours, tested on a schedule you set",
+        "Emergency repair crews: ID check, escort at all times, immediate notice to DOH",
+        "Contact list for DOH, police, fire, the alarm company and the utility",
+        "Storm, tsunami and power-loss steps for product, plants and staff"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-6"
+      ]
+    },
+    {
+      "policy": "patient-privacy",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "HAR § 11-850-40; HAR § 11-850-34(d)",
+      "must_include": [
+        "Patients' identifying information and medical conditions kept confidential",
+        "No photos or video inside except by people the rule allows",
+        "Confidentiality training at hire and every year",
+        "Who may open patient records, and how records are locked"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "required",
+      "applies_to": [
+        "retail"
+      ],
+      "citation": "HAR §§ 11-850-125, 11-850-126, 11-850-128(a)(6)-(7)",
+      "must_include": [
+        "Written complaint and adverse event procedures",
+        "A qualified person reviews every complaint",
+        "Investigation when a complaint points to contamination or a safety failure, covering all related batches",
+        "Quality control approves the decision to investigate and the findings",
+        "Complaint record: product, batch, date, contact, nature of the complaint, reply and findings",
+        "DOH told within 48 hours of learning about an adverse event"
+      ],
+      "source_ids": [
+        "hi-har-125",
+        "hi-har-126",
+        "hi-har-128"
+      ]
+    },
+    {
+      "policy": "complaints",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing"
+      ],
+      "citation": "HAR §§ 11-850-125, 11-850-128(a)(6)",
+      "must_include": [
+        "Written complaint procedures",
+        "A qualified person reviews every production-related complaint",
+        "Investigation of all related batches and records when safety is in doubt",
+        "Quality control approves findings and follow-up",
+        "Complaint record: product, batch, date, contact, nature of the complaint, reply and findings"
+      ],
+      "source_ids": [
+        "hi-har-125",
+        "hi-har-128"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "HAR §§ 11-850-8, 11-850-22, 11-850-26, 11-850-27, 11-850-28(f), 11-850-32(a), 11-850-33(a); HRS § 329D-5.5",
+      "must_include": [
+        "Written notice with documents at least 14 days before a change that could affect qualifications, or immediately if it was not known ahead",
+        "No sale or transfer without DOH's prior written approval",
+        "Transfer plan at least 30 days before a new individual licensee takes over",
+        "Death or disability of the individual licensee: notice within 30 days, then a plan within 30 days",
+        "Contact changes reported to DOH",
+        "Narcotics certificate proof within 7 days, and immediate notice if it is suspended or revoked",
+        "New production center: 30 days' notice. New retail location: 60 days' notice",
+        "Closing: license returned, report filed, product destroyed"
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-5-5"
+      ]
+    },
+    {
+      "policy": "ownership-reporting",
+      "required": "required",
+      "applies_to": [
+        "testing"
+      ],
+      "citation": "HAR §§ 11-850-133(f)-(g), 11-850-134(a)(4)-(5)",
+      "must_include": [
+        "Immediate notice to DOH of any change in staff, equipment, methods, SOPs, facilities, accreditation or proficiency results that may affect the lab's work",
+        "Notice within one business day if accreditation is denied, suspended or revoked",
+        "Yearly renewal filed at least two months before certification expires"
+      ],
+      "source_ids": [
+        "hi-har-133",
+        "hi-har-134"
+      ]
+    },
+    {
+      "policy": "bank-aml",
+      "required": "expected",
+      "applies_to": [
+        "cultivation",
+        "manufacturing",
+        "retail"
+      ],
+      "citation": "FinCEN FIN-2026-G001; HAR §§ 11-850-38(b)(5), 11-850-39",
+      "must_include": [
+        "Current state license, narcotics certificate and DEA registration ready for the bank",
+        "Up-to-date ownership and control information",
+        "What the business does and its expected cash and card volume",
+        "Books that match tracking system sales, cash counts, deposits, tax returns and the yearly CPA audit"
+      ],
+      "source_ids": [
+        "us-fincen-2026",
         "hi-har-ramseyer"
       ]
     }
@@ -752,53 +2165,84 @@
       "id": "closed-market",
       "title": "Eight licenses since 2016 and a $1 million entry bar",
       "who": "Local farmers and small businesses who want to enter the medical market",
-      "problem": "The same 8 licensees have held every license since April 29, 2016. A new license would need a $5,000 application, a $75,000 license fee and at least $1,000,000 in financial resources, and there is no small-grower license.",
-      "elsewhere": "Mississippi licenses micro-cultivators up to 1,000 sq ft for a $1,500 application and $2,000 a year.",
+      "problem": "The same 8 companies have held every license since April 29, 2016. A new dispensary license takes a $5,000 application, a $75,000 license fee and at least $1,000,000 in the bank. A separate grower license is in the law, but it does not start until January 1, 2028, and no size tiers or fees were found.",
+      "elsewhere": "Mississippi licenses micro-cultivators up to 1,000 square feet for a $1,500 application fee and $2,000 a year.",
       "reform_ideas": [
         {
-          "idea": "Create a small cultivation license that sells to existing dispensaries",
+          "idea": "Set low-fee size tiers for small farms when the 2028 cultivator license is written into rules",
           "example": "Mississippi micro-cultivator tiers (Miss. Admin. Code tit. 15, pt. 22, R. 3.2.2(A))",
           "source_ids": [
             "ms-mmcp-regs"
+          ]
+        },
+        {
+          "idea": "Start the cultivator license before 2028",
+          "example": "Act 241 (2025), part IV, sets the current start date",
+          "source_ids": [
+            "hi-act-241"
           ]
         }
       ],
       "source_ids": [
         "hi-ar-2026",
         "hi-har-ramseyer",
-        "ms-mmcp-regs"
+        "ms-mmcp-regs",
+        "hi-act-241",
+        "hi-hrs-24-5"
       ]
     },
     {
       "id": "ad-ban",
       "title": "No internet or social media advertising",
       "who": "Dispensaries trying to reach patients",
-      "problem": "Advertising is banned on radio, TV, the internet, social media, newspapers, magazines, billboards and transit; only on-request website or private message information is allowed.",
-      "elsewhere": "Utah lets medical cannabis pharmacies market to patients if ads name the pharmacy, say products are for patients only and avoid child appeal and recreational images.",
+      "problem": "Ads are banned on radio, TV, the internet, social media, newspapers, magazines, billboards and transit. A dispensary may give only contact details, its location and a product list, on a website or in a message the person asked for.",
+      "elsewhere": "Utah lets a medical cannabis pharmacy send electronic messages to people 21 or older who asked for them, as long as the message names the business and says products are for patients only.",
       "reform_ideas": [
         {
-          "idea": "Allow patient-directed online advertising under content rules",
-          "example": "Utah Admin. Code R66-5-11",
+          "idea": "Allow opt-in email and text marketing to registered patients under content rules",
+          "example": "Utah Admin. Code R66-5-11(3)",
           "source_ids": [
             "ut-r66-5"
           ]
         }
       ],
       "source_ids": [
-        "hi-145",
+        "hi-har-145",
         "ut-r66-5"
+      ]
+    },
+    {
+      "id": "patient-wait",
+      "title": "Patients cannot buy while their card is processed",
+      "who": "New patients, caregivers and the stores that serve them",
+      "problem": "A store may sell only to a person with a valid registration card. In 2026, Senate Bill 3315 would have allowed one purchase while DOH reviewed the application. It reached the House on March 12, 2026, and did not become law.",
+      "elsewhere": null,
+      "reform_ideas": [
+        {
+          "idea": "Allow one limited purchase after the certification form is filed",
+          "example": "Hawaii S.B. 3315 SD2 (2026)",
+          "source_ids": [
+            "hi-sb3315-rep",
+            "hi-sb3315-track"
+          ]
+        }
+      ],
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-sb3315-rep",
+        "hi-sb3315-track"
       ]
     },
     {
       "id": "unregulated-hemp",
       "title": "Licensed dispensaries compete with unregulated hemp cannabinoid sellers",
       "who": "Licensed dispensaries and their patients",
-      "problem": "DOH's 2026 report to the Legislature says the spread of unregulated cannabis and cannabinoid hemp retailers poses public health risks, that hemp regulation under Act 269 (2025) has strained OMCCR, and that staffing is inadequate.",
+      "problem": "DOH's 2026 report says the spread of unregulated cannabis and cannabinoid hemp retailers poses public health risks. It says hemp duties under Act 269 (2025) have strained its office and asks for more staff.",
       "elsewhere": null,
       "reform_ideas": [
         {
-          "idea": "Fund more OMCCR staff and add cannabinoid hemp retailers to the regular inspection schedule",
-          "example": "Recommendations in DOH's January 2026 annual report to the Hawaii Legislature",
+          "idea": "Fund more OMCCR staff and add cannabinoid hemp retailers to regular inspections",
+          "example": "Recommendations in DOH's January 2026 report to the Legislature",
           "source_ids": [
             "hi-ar-2026"
           ]
@@ -811,10 +2255,11 @@
   ],
   "comparison": {
     "smallest_cultivation_annual_fee": {
-      "display": "$25,000 base renewal fee for the smallest production center tier (before discounts); $75,000 license fee in the first year",
+      "display": "$25,000 base renewal fee for the smallest production center tier, before discounts. There is no standalone grower license until 2028",
       "usd": 25000,
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-hrs-24-5"
       ]
     },
     "application_fee": {
@@ -825,15 +2270,18 @@
       ]
     },
     "retail_excise_tax": {
-      "display": "No adult-use excise (medical-only state). No cannabis-specific retail tax rate found in the sources read",
+      "display": "No special cannabis tax",
+      "pct": 0,
       "source_ids": [
         "hi-ar-2026"
       ]
     },
     "other_cannabis_taxes": {
-      "display": "Licensees paid $2,828,019 in state excise taxes in 2025, per DOH",
+      "display": "General excise tax of 4% plus a 0.5% county surcharge, 4.5% in total",
       "source_ids": [
-        "hi-ar-2026"
+        "hi-ar-2026",
+        "hi-tax-surcharge",
+        "hi-tax-ge"
       ]
     },
     "track_trace_system": {
@@ -843,127 +2291,680 @@
       ]
     },
     "small_or_craft_cultivation_license": {
-      "display": "No. Only the integrated dispensary license",
+      "display": "No. A cultivator license starts January 1, 2028, with no size tiers in the law",
       "yes": false,
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-hrs-24-5",
+        "hi-act-241"
       ]
     },
     "microbusiness_license": {
       "display": "No",
       "yes": false,
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-hrs-2"
       ]
     },
     "license_cap": {
-      "display": "Yes: 8 licenses (3 Honolulu, 2 Hawaii, 2 Maui, 1 Kauai); more only at up to one per 500 patients per county",
+      "display": "Yes: 8 licenses (3 Honolulu, 2 Hawaii, 2 Maui, 1 Kauai). DOH may add more, up to one per 500 patients in a county",
       "yes": true,
       "source_ids": [
         "hi-har-ramseyer",
-        "hi-ar-2026"
+        "hi-ar-2026",
+        "hi-hrs-2"
       ]
     },
-    "local_opt_out": null,
-    "delivery_allowed": null,
-    "social_equity_program": null,
-    "direct_to_consumer_from_farm": {
-      "display": "Only through the 8 integrated licensees, which grow and sell their own product",
-      "yes": true,
+    "local_opt_out": {
+      "display": "No. Counties may not ban licensed sites on land zoned for agriculture, manufacturing or retail",
+      "yes": false,
       "source_ids": [
+        "hi-hrs-46-4",
+        "hi-hrs-22"
+      ]
+    },
+    "delivery_allowed": {
+      "display": "No. Delivery to patients and caregivers is prohibited",
+      "yes": false,
+      "source_ids": [
+        "hi-hrs-6",
         "hi-har-ramseyer"
+      ]
+    },
+    "social_equity_program": {
+      "display": "No equity preference in the license law or the merit scoring rule",
+      "yes": false,
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-3",
+        "hi-hrs-7"
+      ]
+    },
+    "direct_to_consumer_from_farm": {
+      "display": "No. A store may not be on the same site as a production center",
+      "yes": false,
+      "source_ids": [
+        "hi-har-ramseyer",
+        "hi-hrs-2"
       ]
     }
   },
   "legislature": {
-    "find_legislator_url": "https://capitol.hawaii.gov/",
-    "legislature_url": "https://capitol.hawaii.gov/",
+    "find_legislator_url": "https://www.capitol.hawaii.gov/",
+    "legislature_url": "https://www.capitol.hawaii.gov/",
     "committees": [
       {
-        "name": "House Committee on Health and Homelessness (name as of 2024)",
-        "url": "https://data.capitol.hawaii.gov/sessions/Session2024/Testimony/HB1596_TESTIMONY_JHA-HLT_02-06-24_.PDF"
+        "name": "Senate Committee on Health and Human Services (2026)",
+        "url": "https://data.capitol.hawaii.gov/sessions/session2026/hearingnotices/HEARING_HHS-CPN_02-17-26_.PDF"
       },
       {
-        "name": "House Committee on Judiciary and Hawaiian Affairs (name as of 2024)",
-        "url": "https://data.capitol.hawaii.gov/sessions/Session2024/Testimony/HB1596_TESTIMONY_JHA-HLT_02-06-24_.PDF"
+        "name": "Senate Committee on Commerce and Consumer Protection (2026)",
+        "url": "https://data.capitol.hawaii.gov/sessions/session2026/hearingnotices/HEARING_HHS-CPN_02-17-26_.PDF"
+      },
+      {
+        "name": "Senate Committee on Judiciary (2026)",
+        "url": "https://data.capitol.hawaii.gov/sessions/session2026/CommReports/SB3315_SD2_SSCR3053_.HTM"
+      },
+      {
+        "name": "House Committee on Health (2026)",
+        "url": "https://data.capitol.hawaii.gov/sessions/session2026/hearingnotices/HEARING_HLT-HSH_03-25-26_.HTM"
+      },
+      {
+        "name": "House Committee on Judiciary and Hawaiian Affairs (deferred S.B. 2408 on April 1, 2026)",
+        "url": "https://civilbeat.digitaldemocracy.org/bills/hi_20250sb2408"
       }
     ],
     "source_ids": [
-      "hi-leg-testimony"
+      "hi-leg-hhs-2026",
+      "hi-leg-hlt-2026",
+      "hi-sb3315-rep",
+      "hi-sb2408-track"
     ]
   },
   "sources": [
     {
+      "id": "hi-har-ramseyer",
+      "kind": "statute",
+      "publisher": "Hawaii Department of Health",
+      "title": "HAR chapter 11-850, Medical Cannabis Dispensaries, Ramseyer format, effective Nov. 17, 2025 (read through § 11-850-77(c))",
+      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "id": "hi-har-2024",
+      "kind": "statute",
+      "publisher": "Hawaii Department of Health",
+      "title": "HAR chapter 11-850, interim rules effective Dec. 6, 2024 (read for §§ 11-850-77 to -111)",
+      "url": "https://health.hawaii.gov/medicalcannabis/files/2024/12/Ch11-850_InterimRules_12-6-2024.pdf",
+      "retrieved_on": "2026-10-16"
+    },
+    {
+      "id": "hi-rules-page",
+      "kind": "regulator",
+      "publisher": "Hawaii Department of Health",
+      "title": "Chapter 11-850, HAR: every version of the interim rules, with effective dates",
+      "url": "https://health.hawaii.gov/medicalcannabis/11-850/",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "id": "hi-har-111",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-111, Personnel (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-111",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-112",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-112, Facility and grounds (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-112",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-113",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-113, Sanitary operations (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-113",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-114",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-114, Sanitary facilities and controls (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-114",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-115",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-115, Equipment and utensils (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-115",
+      "retrieved_on": "2026-11-06"
+    },
+    {
+      "id": "hi-har-116",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-116, Processes and controls (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-116",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-117",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-117, Warehousing and distribution (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-117",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-121",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-121, Standard operating procedures (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-121",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-122",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-122, Batch production and distribution records (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-122",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-123",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-123, Quality control review and disposition decisions (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-123",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-124",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-124, Returned cannabis or manufactured cannabis products (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-124",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-125",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-125, Product complaints (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-125",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-126",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-126, Adverse events (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-126",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-127",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-127, Recalls (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-127",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-128",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-128, Recordkeeping for quality control (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-128",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-129",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-129, Remediation and reanalysis (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-129",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-131",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-131, Laboratory analysis required; batch size limits; representative samples; reserve samples (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-131",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-132",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-132, Requirements for laboratory certification (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-132",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-133",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-133, Procedures for laboratory certification (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-133",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-134",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-134, Minimum operating standards for certified laboratories (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-134",
+      "retrieved_on": "2026-12-10"
+    },
+    {
+      "id": "hi-har-135",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-135, Laboratory standards and analysis (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-135",
+      "retrieved_on": "2026-11-07"
+    },
+    {
+      "id": "hi-har-141",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-141, Signage (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-141",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-142",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-142, Packaging for retail sale (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-142",
+      "retrieved_on": "2026-11-18"
+    },
+    {
+      "id": "hi-har-143",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-143, Labeling for retail sale (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-143",
+      "retrieved_on": "2026-11-24"
+    },
+    {
+      "id": "hi-har-144",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-144, Ingredient statement (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-144",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-har-145",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-145, Advertising and displays (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-145",
+      "retrieved_on": "2026-11-24"
+    },
+    {
+      "id": "hi-har-151",
+      "kind": "compilation",
+      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
+      "title": "Haw. Code R. § 11-850-151, Remedies (comp. 12/6/2024)",
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-151",
+      "retrieved_on": "2026-09-30"
+    },
+    {
+      "id": "hi-hrs-1",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-1, Definitions",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0001.htm",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "id": "hi-hrs-2",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-2, Medical cannabis dispensaries; authorized; licensure",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0002.htm",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "hi-hrs-3",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-3, Qualifications for licensure",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0003.htm",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "hi-hrs-4",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-4, License application procedure and verification; fees",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0004.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-5-5",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-5.5, Sale or transfer of dispensary license",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0005_0005.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-6",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-6, Dispensary operations",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0006.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-7",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-7, Medical cannabis dispensary rules",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0007.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-8",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-8, Laboratory standards and testing; laboratory certification",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0008.htm",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "hi-hrs-9",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-9, Manufacturing of medical cannabis products",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0009.htm",
+      "retrieved_on": "2026-10-20"
+    },
+    {
+      "id": "hi-hrs-10",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-10, Types of manufactured cannabis products",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0010.htm",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "hi-hrs-12",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-12, Background checks",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0012.htm",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "hi-hrs-13",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-13, Dispensing limits",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0013.htm",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "id": "hi-hrs-15",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-15, Unauthorized access to retail dispensing location",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0015.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-16",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-16, Unauthorized access to production centers",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0016.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-17",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-17, Prohibition of distribution to minors; penalties",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0017.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-18",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-18, Diversion from dispensary or production center; penalties",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0018.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-19",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-19, Alteration or falsification of dispensary records",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0019.htm",
+      "retrieved_on": "2026-09-30"
+    },
+    {
+      "id": "hi-hrs-21",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-21, Revocation and suspension of licenses",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0021.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-22",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-22, Medical cannabis zoning",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0022.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-23",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-23, Annual inspections, audits, and reports",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0023.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-24-5",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-24.5, Cannabis cultivator; license required (effective Jan. 1, 2028)",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0024_0005.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-27",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 329D-27, Administrative rules",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0027.htm",
+      "retrieved_on": "2026-09-30"
+    },
+    {
+      "id": "hi-hrs-46-4",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 46-4, County zoning (subsection (f))",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol02_Ch0046-0115/HRS0046/HRS_0046-0004.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hrs-235-2-4",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "HRS § 235-2.4, Internal Revenue Code provisions (subsection (v), section 280E)",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0002_0004.htm",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-act-241",
+      "kind": "statute",
+      "publisher": "Hawaii State Legislature",
+      "title": "Act 241, Session Laws of Hawaii 2025 (H.B. 302 CD1), approved June 27, 2025",
+      "url": "https://data.capitol.hawaii.gov/sessions/session2025/bills/GM1343_.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
       "id": "hi-omccr-home",
       "kind": "regulator",
       "publisher": "Hawaii Department of Health",
-      "title": "Medical Cannabis (Office of Medical Cannabis Control and Regulation)",
+      "title": "Office of Medical Cannabis Control and Regulation home page",
       "url": "https://health.hawaii.gov/medicalcannabis/",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-24"
     },
     {
       "id": "hi-omccr-dispensary",
       "kind": "regulator",
       "publisher": "Hawaii Department of Health",
-      "title": "Medical Cannabis Dispensary Program (interim rules effective Nov. 17, 2025)",
+      "title": "Medical Cannabis Dispensary Program",
       "url": "https://health.hawaii.gov/medicalcannabisdispensary/",
       "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "hi-har-ramseyer",
-      "kind": "statute",
-      "publisher": "Hawaii Department of Health",
-      "title": "HAR chapter 11-850, Medical Cannabis Dispensaries, Ramseyer format (posted Dec. 2025; read through § 11-850-77)",
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "hi-142",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
-      "title": "Haw. Code R. § 11-850-142, Packaging for retail sale (comp. 12/6/2024)",
-      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-142",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "hi-145",
-      "kind": "compilation",
-      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
-      "title": "Haw. Code R. § 11-850-145, Advertising and displays (comp. 12/6/2024)",
-      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-145",
-      "retrieved_on": "2026-12-21"
     },
     {
       "id": "hi-news-2025",
       "kind": "regulator",
       "publisher": "Hawaii Department of Health",
-      "title": "News release 25-139: DOH updates HAR chapter 11-850 (Nov. 17, 2025)",
+      "title": "News release: DOH updates HAR chapter 11-850 (Nov. 17, 2025)",
       "url": "https://health.hawaii.gov/news/files/2025/11/News-Release-DOH-updates-HAR-chapter-11850.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "hi-ar-2026",
       "kind": "government",
       "publisher": "Hawaii Department of Health",
-      "title": "Annual Report on the Establishment and Regulation of Medical Cannabis Production Centers and Dispensaries, to the 2026 Legislature (Jan. 20, 2026)",
+      "title": "Annual report on medical cannabis production centers and dispensaries, to the 2026 Legislature (Jan. 20, 2026)",
       "url": "https://health.hawaii.gov/opppd/files/2026/01/OMCCR_MCDLS-AR-to-2026Leg_sub-20260120.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "hi-hrs-329d-13",
-      "kind": "statute",
-      "publisher": "Hawaii State Legislature",
-      "title": "HRS § 329D-13, Dispensing limits",
-      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329D/HRS_0329D-0013.htm",
-      "retrieved_on": "2026-12-18"
+      "id": "hi-faq-850",
+      "kind": "regulator",
+      "publisher": "Hawaii Department of Health",
+      "title": "Chapter 11-850 revisions FAQ (2022 rule update)",
+      "url": "https://health.hawaii.gov/medicalcannabis/11-850_rev_faq/",
+      "retrieved_on": "2026-12-25"
     },
     {
-      "id": "hi-leg-testimony",
+      "id": "hi-hemp-summary",
+      "kind": "regulator",
+      "publisher": "Hawaii Department of Health",
+      "title": "Summary of amendments, HAR chapter 11-37 interim hemp rules (effective Jan. 28, 2026; rev. April 2026)",
+      "url": "https://health.hawaii.gov/hempprogram/files/2026/04/11-37_InterimHempRulesSummaryFinal-v3_4-2026.pdf",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "id": "hi-hemp-notice",
+      "kind": "regulator",
+      "publisher": "Hawaii Department of Health",
+      "title": "Notice to industry on changes to federal hemp law (Dec. 11, 2026)",
+      "url": "https://health.hawaii.gov/hempprogram/files/2026/12/FedHempNotification-12112026.pdf",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "id": "hi-dle-notice",
+      "kind": "government",
+      "publisher": "Hawaii Department of Law Enforcement",
+      "title": "Notice of federal scheduling actions: marijuana to Schedule III (May 15, 2026)",
+      "url": "https://law.hawaii.gov/wp-content/uploads/2026/05/2026-New-Notice-of-federal-scheduling-marijuana-to-schedule-III-rev-5.15.26-002-002.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-hdoa-2017",
+      "kind": "government",
+      "publisher": "Hawaii Department of Agriculture",
+      "title": "Guidance on pesticides for medical marijuana (January 2017)",
+      "url": "https://dab.hawaii.gov/pi/files/2013/01/Guidance-for-Medical-Marijuana-Jan-2017.pdf",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "us-fr-2026-08176",
+      "kind": "government",
+      "publisher": "Drug Enforcement Administration, Federal Register",
+      "title": "Schedules of Controlled Substances: rescheduling of certain marijuana to Schedule III, 91 FR 22714, FR Doc. 2026-08176 (April 28, 2026)",
+      "url": "https://www.federalregister.gov/documents/2026/04/28/2026-08176/schedules-of-controlled-substances-rescheduling-of-food-and-drug-administration-approved-products",
+      "retrieved_on": "2026-10-27"
+    },
+    {
+      "id": "us-fincen-2026",
+      "kind": "government",
+      "publisher": "Financial Crimes Enforcement Network",
+      "title": "FinCEN guidance FIN-2026-G001 (December 10, 2026)",
+      "url": "https://www.fincen.gov/sites/default/files/100/FinCEN-Guidance-FIN-2026-G001.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "hi-tax-surcharge",
+      "kind": "government",
+      "publisher": "Hawaii Department of Taxation",
+      "title": "County surcharge on general excise and use tax",
+      "url": "https://tax.hawaii.gov/geninfo/countysurcharge/",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "hi-tax-ge",
+      "kind": "government",
+      "publisher": "Hawaii Department of Taxation",
+      "title": "General excise tax brochure (2025)",
+      "url": "https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "id": "hi-leg-hhs-2026",
       "kind": "government",
       "publisher": "Hawaii State Legislature",
-      "title": "HB1596 testimony, House JHA and HLT committees (Feb. 6, 2024)",
-      "url": "https://data.capitol.hawaii.gov/sessions/Session2024/Testimony/HB1596_TESTIMONY_JHA-HLT_02-06-24_.PDF",
-      "retrieved_on": "2026-12-18"
+      "title": "Senate Health and Human Services hearing notice (Feb. 17, 2026)",
+      "url": "https://data.capitol.hawaii.gov/sessions/session2026/hearingnotices/HEARING_HHS-CPN_02-17-26_.PDF",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-leg-hlt-2026",
+      "kind": "government",
+      "publisher": "Hawaii State Legislature",
+      "title": "House Health and Human Services & Homelessness hearing notice (March 25, 2026)",
+      "url": "https://data.capitol.hawaii.gov/sessions/session2026/hearingnotices/HEARING_HLT-HSH_03-25-26_.HTM",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-sb3315-rep",
+      "kind": "government",
+      "publisher": "Hawaii State Legislature",
+      "title": "Senate Judiciary report on S.B. 3315 SD2 (2026)",
+      "url": "https://data.capitol.hawaii.gov/sessions/session2026/CommReports/SB3315_SD2_SSCR3053_.HTM",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-sb3315-track",
+      "kind": "organization",
+      "publisher": "CalMatters Digital Democracy with Honolulu Civil Beat",
+      "title": "S.B. 3315 (2026) bill status",
+      "url": "https://civilbeat.digitaldemocracy.org/bills/hi_20250sb3315",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "id": "hi-sb2408-track",
+      "kind": "organization",
+      "publisher": "CalMatters Digital Democracy with Honolulu Civil Beat",
+      "title": "S.B. 2408 (2026) bill status",
+      "url": "https://civilbeat.digitaldemocracy.org/bills/hi_20250sb2408",
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ms-mmcp-regs",
@@ -971,180 +2972,85 @@
       "publisher": "Mississippi State Department of Health",
       "title": "Miss. Admin. Code tit. 15, pt. 22, Medical Cannabis Program rules (June 2026 posting), Rule 3.2.2 fee schedule",
       "url": "https://www.mmcp.ms.gov/sites/default/files/2026/June%202026/MMCP%20Regs%20%28June%202026%29.pdf",
-      "retrieved_on": "2026-12-18"
+      "retrieved_on": "2026-12-25"
     },
     {
       "id": "ut-r66-5",
       "kind": "statute",
       "publisher": "Utah Office of Administrative Rules",
-      "title": "Utah Admin. Code R66-5, Medical Cannabis Pharmacy Requirements",
+      "title": "Utah Admin. Code R66-5, Medical Cannabis Pharmacy (effective Jan. 7, 2026)",
       "url": "https://adminrules.utah.gov/Rule/2804",
-      "retrieved_on": "2026-12-18"
-    },
-    {
-      "id": "hi-har-127",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
-      "title": "Haw. Code R. § 11-850-127, Recalls",
-      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-127",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "hi-har-143",
-      "kind": "statute",
-      "publisher": "Cornell Legal Information Institute (Hawaii Administrative Rules)",
-      "title": "Haw. Code R. § 11-850-143, Labeling for retail sale",
-      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-143",
-      "retrieved_on": "2026-12-21"
-    },
-    {
-      "id": "hi-doh-11-850-43",
-      "kind": "statute",
-      "publisher": "Hawaii Department of Health",
-      "title": "HAR § 11-850-43, Disposal or destruction (DOH amendment and compilation of chapter 11-850, Ramseyer format, effective Nov. 17, 2025)",
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf",
-      "retrieved_on": "2026-12-21"
+      "retrieved_on": "2026-12-25"
     }
   ],
   "attempts": [
     {
       "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/Chapter11-850-HAR-Nov17-2025.pdf",
-      "on": "2026-12-18",
-      "result": "client error; the Ramseyer copy was read instead"
-    },
-    {
-      "url": "https://capitol.hawaii.gov/",
-      "on": "2026-12-18",
-      "result": "client error (also www.capitol.hawaii.gov); legislator lookup page not read"
-    },
-    {
-      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-143",
-      "on": "2026-12-18",
-      "result": "fetch budget exhausted; labeling section not read"
-    },
-    {
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/Chapter11-850-HAR-Nov17-2025.pdf",
-      "on": "2026-12-21",
-      "result": "client error; clean copy of Nov. 17, 2025 rules not retrieved"
-    },
-    {
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/Chapter11-850-HAR-Nov17-2025.pdf",
-      "on": "2026-12-21",
-      "result": "fetch failed twice (client error); direct HTTPS refused by sandbox network policy (proxy 403). This is the DOH's current compiled chapter and the right swap target once readable."
-    },
-    {
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf",
-      "on": "2026-12-21",
-      "result": "opened, but it is the August 6, 2025 Ramseyer (amendment draft) with the compilation date left blank, and the readable text stopped at section 11-850-77, before -127, -142, -143 and -145. Section -43 (disposal) matched the copy in substance; history note runs through comp 12/6/24 plus a new blank comp. Not used as a swap because it is a draft-format document, not the adopted compilation."
-    },
-    {
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/Chapter11-850-HAR-Nov17-2025.pdf",
-      "on": "2026-12-21",
-      "result": "client error; clean compiled copy not read"
+      "on": "2026-12-25",
+      "result": "client error on every try since December 18; clean copy of the November 17, 2025 rules not read"
     },
     {
       "url": "https://health.hawaii.gov/opppd/files/2026/09/chapter-11-850-HAR-effective-2025.11.17.pdf",
-      "on": "2026-12-21",
-      "result": "client error; DOH OPPPD rules-page copy of chapter 11-850 effective 11/17/2025 (found via https://health.hawaii.gov/opppd/?p=102) not read"
+      "on": "2026-12-25",
+      "result": "client error; second official copy of the same rules not read"
     },
     {
-      "url": "https://health.hawaii.gov/medicalcannabis/11-850/",
-      "on": "2026-12-21",
-      "result": "opened: DOH lists the Nov. 17, 2025 interim rules and the Ramseyer format version as effective November 17, 2025"
+      "url": "https://health.hawaii.gov/medicalcannabisdispensary/files/2024/04/Chapter-11-850-HAR-interim-rules-eff-04052024.pdf",
+      "on": "2026-12-25",
+      "result": "opened, but the readable text stops in § 11-850-111, before testing, packaging, advertising and enforcement"
     },
     {
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf",
-      "on": "2026-12-21",
-      "result": "opened at offset 0 and 100000; converted text capped at 120,000 characters, ending in § 11-850-77(d). Read §§ -31, -33, -34, -36, -38, -39, -41, -42, -43, -45, -51, -52, -53, -61, -71, -72, -76. Cover page reads 'August 6, 2025'; DOH's rules page labels the file effective Nov. 17, 2025. Subchapters past -77 (-127, -141, -142, -143, -145) not reached."
+      "url": "https://regulations.justia.com/states/hawaii/title-11/subtitle-1/chapter-850/subchapter-10/section-11-850-145/",
+      "on": "2026-12-25",
+      "result": "client error"
     },
     {
-      "url": "https://health.hawaii.gov/news/newsroom/doh-updates-har-chapter-interim-rules-11-850-medical-cannabis-dispensaries/",
-      "on": "2026-12-21",
-      "result": "opened: summary of amendments, no section numbers"
+      "url": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3315&year=2026",
+      "on": "2026-12-25",
+      "result": "client error; the live Legislature site does not open here, so statutes come from data.capitol.hawaii.gov and 2026 bill status from Digital Democracy"
     },
     {
-      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-145",
-      "on": "2026-12-21",
-      "result": "opened as a lead: Cornell still shows the 12/6/2024 compilation with no 2025 amendment; not used to confirm the current text"
-    },
-    {
-      "url": "https://health.hawaii.gov/medicalcannabis/11-850/",
-      "on": "2026-12-21",
-      "result": "opened; DOH labels the Ramseyer PDF 'Chapter 11-850 Interim Rules (Ramseyer Format) effective November 17, 2025'"
-    },
-    {
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf",
-      "on": "2026-12-21",
-      "result": "opened; read in two passes (offset 0 and 100000), text ends inside § 11-850-77(d); current (not struck) text used"
-    },
-    {
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/11-850-Ramseyer.pdf",
-      "on": "2026-12-21",
-      "result": "Text capped at 120,000 characters; ends in § 11-850-77(d). § 11-850-145 not reached."
-    },
-    {
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2025/12/Chapter11-850-HAR-Nov17-2025.pdf",
-      "on": "2026-12-21",
-      "result": "Failed at its site (client error); nothing retrieved."
-    },
-    {
-      "url": "https://health.hawaii.gov/medicalcannabis/files/2024/12/Ch11-850_InterimRules_12-6-2024-1.pdf",
-      "on": "2026-12-21",
-      "result": "Text capped at 120,000 characters; ends in § 11-850-111. § 11-850-145 not reached."
-    },
-    {
-      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-11-850-145",
-      "on": "2026-12-21",
-      "result": "Read as a lead only (not an official source); compiled 12/6/2024."
+      "url": "https://lrb.hawaii.gov/wp-content/uploads/2026_Passed.pdf",
+      "on": "2026-12-25",
+      "result": "opened; readable text stops before the House bills. No cannabis bill title in the part read (Senate bills through S.B. 2471)"
     }
   ],
   "gaps": [
-    "The Ramseyer copy shows amendments with deleted text in brackets and only the first part (through § 11-850-77) could be read; testing (subchapters 8-9), labeling (§ 11-850-143) and waste rules were not read.",
-    "Retail location and production center counts per licensee could not be confirmed from the amended text; DOH reports 10 production centers and 24 retail locations statewide.",
-    "Hawaii's general excise tax rate on dispensary sales was not read from a tax agency source today; only DOH's reported total is given.",
-    "Whether home delivery is allowed was not established; delivery_allowed left null.",
-    "Local opt-out powers and social equity programs were not found in the sources read.",
-    "The legislature site refused the fetch, so find_legislator_url points to the legislature home page and committee names come from a 2024 hearing document; current committee names may differ.",
-    "Banking: DOH's banking page lists only 2015 resources (DCCA page, HSBA presentation, FDIC guidance); no banking topic written.",
-    "The amended text of § 11-850-145 (advertising) under the Nov. 17, 2025 interim rules was not read: the Ramseyer copy could be read only through § 11-850-77 and the clean copy failed. The advertising entry uses Cornell's compilation dated 12/6/2024; check whether the 2025 amendments changed it.",
-    "No physical inventory count frequency or reconciliation schedule was found in §§ 11-850-61 to -77 as read.",
-    "The tracking system's vendor name is not stated in the rule text read.",
-    "Video retention (50 days in the existing security entry) was not re-checked today; § 11-850-51(a) was cut off in the part read.",
-    "No rule on anything of value between dispensary licensees was found as read (Hawaii licensees are vertically integrated); the vendor-gifts entry covers free samples, gifts and benefits to certifiers and patients.",
-    "HAR 11-850-43 sets no witness, video or DOH-notice rule for destruction, and no rendering-unusable standard; the DOH or NED prescribed method was not found",
-    "HAR 11-850-127 sets no recall triggers, patient-notice deadline, quarantine or recall-record rule",
-    "No universal symbol and no tamper-evident or resealable rule appear in 11-850-142/-143",
-    "Existing employee-training, sales-id and transport entries were not re-checked this round (Ramseyer PDF too long to read past subchapter 4)",
-    "The amended text of §§ 11-850-127 (recalls), -141 (signage), -142 (packaging), -143 (labeling) and -145 (advertising) under the Nov. 17, 2025 rules could not be read: both clean copies failed and the Ramseyer text stops at -77. Entries 10 (recall) and 11 (packaging-labeling) and the -145 items of entry 7 still rest on Cornell's 12/6/2024 compilation; they are not confirmed and the Cornell sources hi-127/-142/-143/-145 could not be swapped.",
-    "DOH's news release says the new depiction limits apply to advertising, signage, menus and waiting-room displays; the rule text read (-33(e)(3)) applies them to waiting-room materials and products. Whether -141 or -145 was also amended is unconfirmed.",
-    "§ 11-850-45 as read says the completed manifest is submitted 'No less than one week after completion of the transport'; DOH's release says completed manifests are due within one week after sales. The wording appears to be a drafting slip; no day count was put in the transport entry. Confirm with OMCCR.",
-    "§ 11-850-51(a)(3)(D) refers to a card issued under chapter 11-160 while -33(c)(6) refers to chapter 329, HRS; the ID entries use the registration-card wording.",
-    "The Ramseyer cover page is dated August 6, 2025 and its compilation date is blank, though DOH's rules page labels it effective Nov. 17, 2025.",
-    "Deadlines to notify the Department of theft, loss, diversion, recalls, adverse events or failed tests were not found in the text read (through § 11-850-77); § 11-850-127 (recalls) is past the fetch cap.",
-    "Advertising policy (self-audit Dec. 21): the five § 11-850-145 items (media ban, website or private-messaging exception, nothing in windows or public view, no \"candy\" or \"candies\", no unsubstantiated health claims) rest on the law.cornell.edu copy compiled 12/6/2024, a lead only. DOH's Nov. 17, 2025 chapter PDF failed to load and its Dec. 2025 Ramseyer and Dec. 2024 interim PDFs were cut before Subchapter 10, so § 145 and any Nov. 2025 change to it are not confirmed in an official source.",
-    "Advertising policy: the limit that product-list descriptions on a website or in private messaging stay within what § 11-850-143 allows was read only on law.cornell.edu; not added."
+    "Sections 11-850-111 to -152 (good manufacturing, quality control, testing, packaging, advertising, enforcement) come from Cornell's copy, compiled December 6, 2024. Both official copies of the November 17, 2025 text fail to open or stop at § 11-850-77. DOH's release names no change to those sections, except that its picture limits for ads, signs and menus may also sit in §§ -141 or -145.",
+    "Sections 11-850-77(d), -78, -79 and -110 come from DOH's December 6, 2024 copy.",
+    "The rules in the text read set no deadline for reporting a theft or loss outside transport, no physical count schedule and no list of approved destruction methods.",
+    "Fees, size limits and application dates for the 2028 cultivator license were not found.",
+    "The list of labs certified today was not found on the DOH pages read.",
+    "No cannabis or 329D entry appears in the readable part of the Legislative Reference Bureau's 2026 lists. The lists could not be read to the end, so a 2026 act touching this program cannot be fully ruled out.",
+    "DOH's January 2026 report says Maui has no excise tax surcharge. The Department of Taxation shows a 0.5% Maui surcharge since January 1, 2024, and that figure is used here.",
+    "The legislator lookup page would not open, so the link goes to the Legislature's home page."
   ],
   "operating_rules": {
     "retention": {
-      "value": "6 years at the facility after the record is prepared; batch records 6 years beyond the distribution date of the last batch",
-      "citation": "HAR § 11-850-41(d)-(e)",
+      "value": "Dispensaries: 6 years at the facility after the record is made, and product records 6 years past distribution of the last related batch. Labs: 5 years",
+      "short": "6 years (labs: 5 years)",
+      "citation": "HAR §§ 11-850-41(d)-(e), 11-850-134(c)",
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-har-134"
       ]
     },
     "camera_days": {
       "value": "50 days",
-      "citation": "HAR § 11-850-41(c)",
+      "short": "50 days",
+      "citation": "HAR § 11-850-41(c); HRS § 329D-7(6)",
       "source_ids": [
-        "hi-har-ramseyer"
+        "hi-har-ramseyer",
+        "hi-hrs-7"
       ]
     },
     "points": [
       {
         "policies": [
-          "security"
+          "security",
+          "emergency"
         ],
-        "text": "Notify the Department immediately, by email to medcannabis.dispensary@doh.hawaii.gov, when the security system is breached or fails, and again when operations resume.",
+        "text": "Dispensaries: email medcannabis.dispensary@doh.hawaii.gov immediately when the security system fails or is breached, stop operations, and email again when you reopen.",
         "citation": "HAR § 11-850-51(b)",
         "source_ids": [
           "hi-har-ramseyer"
@@ -1153,9 +3059,10 @@
       {
         "policies": [
           "track-trace",
-          "inventory"
+          "inventory",
+          "emergency"
         ],
-        "text": "Notify the Department immediately when the inventory tracking system is breached or fails, and again when operations resume; describe any security or tracking-system breach or halt in the quarterly report.",
+        "text": "Dispensaries: tell DOH immediately when the tracking system fails or is breached, stop the work that depends on it, and tell DOH again when you restart. Describe it in the quarterly report.",
         "citation": "HAR §§ 11-850-61(d), 11-850-38(b)(7)",
         "source_ids": [
           "hi-har-ramseyer"
@@ -1163,11 +3070,254 @@
       },
       {
         "policies": [
+          "security",
+          "record-retention"
+        ],
+        "text": "Dispensaries keep all security video at least 50 days.",
+        "citation": "HAR § 11-850-41(c)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "security",
+          "emergency"
+        ],
+        "text": "Alarm systems have at least 4 hours of backup power and stay on 24 hours a day, every day.",
+        "citation": "HAR § 11-850-51(a)(2)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "visitor-access"
+        ],
+        "text": "A DOH-approved visitor list lasts one year from approval. Report emergency repair crews who are not on the list immediately.",
+        "citation": "HRS §§ 329D-15(a)(4)(H), (b), 329D-16(a)(3)(H), (b)",
+        "source_ids": [
+          "hi-hrs-15",
+          "hi-hrs-16"
+        ]
+      },
+      {
+        "policies": [
           "transport",
+          "diversion-prevention",
           "inventory"
         ],
-        "text": "Report any transport discrepancy or broken seal to the Department immediately, and file a written report within three calendar days of the first report.",
-        "citation": "HAR § 11-850-36(h)(2), (h)(4)",
+        "text": "Dispensaries and labs check each shipment against the manifest within 24 hours. Report a shortage or broken seal to DOH immediately, and file a written report within 3 calendar days of the first report.",
+        "citation": "HAR § 11-850-36(h)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "A dispensary may receive no more than 800 ounces from one licensee in a 30-day period unless DOH approves a petition. File the purchasing plan and manifest before the sale, and report changes before transport.",
+        "citation": "HAR § 11-850-45(a), (d)-(e), (i)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "transport"
+        ],
+        "text": "Send DOH the completed manifest within one week after a dispensary-to-dispensary sale, as DOH directs.",
+        "citation": "HAR § 11-850-45(j); DOH news release, November 17, 2025",
+        "source_ids": [
+          "hi-har-ramseyer",
+          "hi-news-2025"
+        ]
+      },
+      {
+        "policies": [
+          "recall"
+        ],
+        "text": "Tell DOH in writing within 24 hours of starting a recall.",
+        "citation": "HAR § 11-850-127(c)",
+        "source_ids": [
+          "hi-har-127"
+        ]
+      },
+      {
+        "policies": [
+          "complaints",
+          "recall"
+        ],
+        "text": "Tell DOH within 48 hours of learning about an adverse event tied to a product your store sold.",
+        "citation": "HAR § 11-850-126(b)",
+        "source_ids": [
+          "hi-har-126"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Send DOH a remediation plan within 30 calendar days after the lab issues the certificate. Start within 30 calendar days of DOH's approval.",
+        "citation": "HAR § 11-850-129(a)(1)-(2)",
+        "source_ids": [
+          "hi-har-129"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "waste"
+        ],
+        "text": "Destroy or dispose of a failed batch under video within 30 days. Keep it in quarantine while a retest is pending. Only DOH can release it.",
+        "citation": "HAR § 11-850-135(i)",
+        "source_ids": [
+          "hi-har-135"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing"
+        ],
+        "text": "Batches are no larger than 50 pounds of cannabis or 150,000 units of product. No more than two retests per batch.",
+        "citation": "HAR §§ 11-850-131(f)(2), (g)(2), 11-850-135(d)",
+        "source_ids": [
+          "hi-har-131",
+          "hi-har-135"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "record-retention"
+        ],
+        "text": "Keep two reserve samples of each batch until the use-by date.",
+        "citation": "HAR § 11-850-131(d)",
+        "source_ids": [
+          "hi-har-131"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "ownership-reporting"
+        ],
+        "text": "Labs tell DOH within one business day if accreditation is denied, suspended or revoked, and immediately about changes that may affect their work. Labs do proficiency tests every year.",
+        "citation": "HAR § 11-850-134(a)(4)-(5), (b)(4)",
+        "source_ids": [
+          "hi-har-134"
+        ]
+      },
+      {
+        "policies": [
+          "quality-testing",
+          "ownership-reporting"
+        ],
+        "text": "Lab certification lasts one year. Renew at least two months before it expires, with the $3,000 yearly fee.",
+        "citation": "HAR § 11-850-133(a)(3), (f)-(g)",
+        "source_ids": [
+          "hi-har-133"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Labs keep sampling, testing, validation and proficiency records at least 5 years.",
+        "citation": "HAR § 11-850-134(c)",
+        "source_ids": [
+          "hi-har-134"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention"
+        ],
+        "text": "Dispensaries keep records at least 6 years, and product records 6 years past distribution of the last related batch. Records stored off site must reach the facility within 24 hours of a request.",
+        "citation": "HAR § 11-850-41(d)-(e)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "inventory"
+        ],
+        "text": "Dispensaries file quarterly reports by January 31, April 30, July 31 and October 31. A due date on a weekend or state holiday moves to the next business day.",
+        "citation": "HAR § 11-850-38(a)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "record-retention",
+          "bank-aml"
+        ],
+        "text": "Send the yearly CPA audit to DOH at least 60 days before the license expires. File a final report 30 days after a license ends.",
+        "citation": "HAR § 11-850-39(b)-(c)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "File the license renewal at least 60 days before it expires. Pay the fee after approval and before the expiration date.",
+        "citation": "HAR § 11-850-25(a), (c)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Give DOH written notice at least 14 days before a change that could affect your qualifications, or immediately if you could not know ahead.",
+        "citation": "HAR § 11-850-27(b)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Send a transfer plan at least 30 days before a new individual licensee takes over. After a death or disability, notify DOH within 30 days and send the plan within 30 days of that notice.",
+        "citation": "HRS § 329D-5.5(a)-(b)",
+        "source_ids": [
+          "hi-hrs-5-5"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Give DOH at least 30 days' notice before production at a new center and at least 60 days' notice before opening a new store.",
+        "citation": "HAR §§ 11-850-32(a), 11-850-33(a)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "ownership-reporting"
+        ],
+        "text": "Give DOH proof of the Narcotics Enforcement Division certificate within 7 days of getting it. Tell DOH immediately if it is suspended or revoked.",
+        "citation": "HAR § 11-850-22(b)-(c)",
+        "source_ids": [
+          "hi-har-ramseyer"
+        ]
+      },
+      {
+        "policies": [
+          "employee-training"
+        ],
+        "text": "Dispensaries train every employee at hire and every year, and tell DOH in writing immediately about any change in an employee's status.",
+        "citation": "HAR § 11-850-34(d)-(e)",
         "source_ids": [
           "hi-har-ramseyer"
         ]
@@ -1177,52 +3327,39 @@
           "employee-training",
           "security"
         ],
-        "text": "Keep written policies on background checks and notify the Department immediately of any arrest or conviction of a covered person; notify the Department immediately in writing of any change in an employee's employment status and give it the names of subcontractors.",
-        "citation": "HAR §§ 11-850-17(g), 11-850-34(e)",
+        "text": "Tell DOH immediately about an arrest or conviction for an offense on the background check list.",
+        "citation": "HAR § 11-850-17(g)",
         "source_ids": [
           "hi-har-ramseyer"
         ]
       },
       {
         "policies": [
-          "all"
+          "sales-id"
         ],
-        "text": "Notify the Department at least 14 days before any change that may affect the licensee's qualifications; transfer ownership only with the Department's prior written approval after notice; give notice at least 30 days before production at a new production center and at least 60 days before opening a new retail location.",
-        "citation": "HAR §§ 11-850-27(b), 11-850-8(b), 11-850-32(a), 11-850-33(a)",
+        "text": "Sell no more than 4 ounces to a patient in 15 days in a row or 8 ounces in 30 days in a row, counting every dispensary. Open no earlier than 8:00 a.m. and close by 8:00 p.m.",
+        "citation": "HAR §§ 11-850-42, 11-850-33(c)(2); HRS § 329D-13(a)",
         "source_ids": [
-          "hi-har-ramseyer"
-        ]
-      },
-      {
-        "policies": [
-          "employee-training"
-        ],
-        "text": "Keep written policies and procedures on qualifications, recruitment, hiring and training; train every employee on hire and annually on health, safety and sanitation, security, prohibitions and enforcement, confidentiality, and every other provision of chapter 11-850 and HRS chapter 329D that applies to the job.",
-        "citation": "HAR § 11-850-34(a), (d)",
-        "source_ids": [
-          "hi-har-ramseyer"
-        ]
-      },
-      {
-        "policies": [
-          "all",
-          "security",
-          "inventory",
-          "transport",
-          "waste"
-        ],
-        "text": "Establish and maintain written standard operating procedures for production, sale, security, storage, inventory tracking, transportation and disposal (and for manufactured products), including training and monitoring of employees and subcontractors; maintain and follow every policy and procedure the chapter requires.",
-        "citation": "HAR §§ 11-850-71(b), 11-850-72(b), 11-850-31(d)",
-        "source_ids": [
-          "hi-har-ramseyer"
+          "hi-har-ramseyer",
+          "hi-hrs-13"
         ]
       },
       {
         "policies": [
           "waste"
         ],
-        "text": "Keep written disposal policies and procedures that all employees follow.",
-        "citation": "HAR § 11-850-43(c)",
+        "text": "Destroy every returned product after quarantine and review.",
+        "citation": "HAR § 11-850-124(b), (d)",
+        "source_ids": [
+          "hi-har-124"
+        ]
+      },
+      {
+        "policies": [
+          "packaging-labeling"
+        ],
+        "text": "Report strains, product types and processes to DOH before making any manufactured product. Show proof of other required permits before selling it.",
+        "citation": "HAR §§ 11-850-72(c), 11-850-73(b)",
         "source_ids": [
           "hi-har-ramseyer"
         ]
@@ -1231,19 +3368,19 @@
         "policies": [
           "all"
         ],
-        "text": "The chapter applies to a subcontractor the same way as to the licensee, and a licensee may not use a subcontractor that is subcontracted to another dispensary licensee; 'dispensary licensee' includes its officers, employees and agents.",
-        "citation": "HAR § 11-850-9(a)-(b); HAR chapter 11-850 definitions ('dispensary licensee')",
+        "text": "DOH can fine $100 to $1,000 for each violation, each day. An order may give 10 days to file a corrective action plan. Ask for a hearing in writing within 20 days of service.",
+        "citation": "HAR § 11-850-151(a)-(b); HRS § 329D-21(b)",
         "source_ids": [
-          "hi-har-ramseyer"
+          "hi-har-151",
+          "hi-hrs-21"
         ]
       },
       {
         "policies": [
-          "record-retention",
           "all"
         ],
-        "text": "Records may be kept offsite only if they can be produced onsite within 24 hours of a request; records of equipment and processes are kept 6 years after their use ends.",
-        "citation": "HAR § 11-850-41(d)-(e)",
+        "text": "Subcontractors follow the same rules as the dispensary licensee.",
+        "citation": "HAR § 11-850-9(a)",
         "source_ids": [
           "hi-har-ramseyer"
         ]
