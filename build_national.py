@@ -919,6 +919,8 @@ def medical_section(prog, cites, name, medical_only=True):
     if missing:
         out.append(f'<p class="muted">Not stated on the state pages we checked: {esc(", ".join(m.lower() for m in missing))}. Check with the state.</p>')
     out.append('<p><a href="coverage.html">Does Medicaid, Medicare or insurance pay for it?</a></p>')
+    # the same guide on a page of its own, for people who search for the card (medical_card_pages.py, December 26, 2026)
+    out.append(f'<p>Cost, who qualifies and the steps on one page: <a href="{slug(name)}-medical-card.html">{esc(name)} medical card</a></p>')
     out.append('<p class="medlinks">' + ''.join(f'<a class="pill" href="{esc(l["url"])}" target="_blank" rel="noopener">{esc(l["label"])}</a>' for l in prog['links']) + '</p>')
     out.append('</section>')
     return ''.join(out)
@@ -1636,6 +1638,8 @@ def help_page(perm, sources):
             '<p>Federal rules, national help lines and organizations that cover every state. Each links to the agency or organization that runs it. '
             'A listing is not an endorsement; advocacy groups are named as such. For state-specific help, <a href="index.html#map">pick your state</a>.</p>',
             '<p><strong>In Ohio and can\'t afford cannabis you need?</strong> <a href="weed-santa.html">Weed Santa</a> matches adults 21 and over with vetted gifters who give a legal amount for free.</p>',
+            # the prisoner support page was linked from nowhere (December 26, 2026); it is built at the site root, so the link is absolute
+            '<p><strong>Someone still in prison for cannabis?</strong> <a href="https://the-reefer.com/cannabis-prisoners.html">How to help</a>: free legal help, clemency, letters to people inside and to governors and Congress.</p>',
             '<nav class="pills" aria-label="Jump to a need">' + ''.join(f'<a class="pill" href="#{slug(n)}">{need_icon(n, "pi")}{esc(n)}</a>' for n in needs_in_order(perm))
             + f'<a class="pill" href="#guides-for-you"><span class="pi">{icon("people")}</span>Veterans, gun owners and parents</a>'
             + f'<a class="pill" href="#made-for-you"><span class="pi">{icon("people")}</span>More help made for you</a></nav>']
@@ -1683,6 +1687,8 @@ def medical_page(perm, med_data, medical, answers, sources, dispensaries=None):
         body.append('<h2>States with narrow programs</h2><p>These states allow only low-THC oil or CBD for certain conditions. Open a state to read its answer and source.</p><ul class="pills" style="list-style:none;padding:0">'
                     + ''.join(f'<li><a class="pill" href="{slug(names[c])}.html#{"medical-card" if c in medical else "q-medical"}">{esc(names[c])} <small>{esc(answers[c]["medical"]["short"])}'
                               f'{" · patient guide" if c in medical else ""}</small></a></li>' for c in limited) + '</ul>')
+    import medical_card_pages  # every patient guide on a page of its own (December 26, 2026)
+    body.append(medical_card_pages.hub_list(sys.modules[__name__], perm, medical))
     body.append('<h2>Paying for it</h2><p>Medicaid, Medicare and insurance generally do not pay for medical cannabis, but some states cut the card fee. '
                 '<a href="coverage.html">See who pays and where the card costs less</a>.</p>'
                 # Owner direction, November 28, 2026: guides link to each other by how visitors identify.
@@ -2430,6 +2436,12 @@ def pages():
         out[law_page_name(q['id'])] = law_page(perm, q, answers, sources, dispensaries)
     for code, name in perm['jurisdictions'].items():
         out[slug(name) + '.html'] = state_page(perm, score, directory, code, answers, sources, medical, dispensaries, sponsors, featured, guides, neighbors)
+    import medical_card_pages  # "<state> medical card": cost, who qualifies and how to apply, one page per patient guide (December 26, 2026)
+    cards = medical_card_pages.pages(sys.modules[__name__], perm, medical, answers, sources)
+    clash = sorted(set(cards) & set(out))
+    if clash:
+        raise SystemExit(f'medical card pages would overwrite: {clash}')
+    out.update(cards)
     import build_world  # imported here: build_world uses this module's page shell
     world = build_world.pages(perm, sources)
     clash = sorted(set(world) & set(out))

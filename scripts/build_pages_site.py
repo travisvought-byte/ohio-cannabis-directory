@@ -17,6 +17,8 @@ Nothing here changes a committed file; the swap happens only in the published co
 Usage: python3 scripts/build_pages_site.py [--out _site]
 """
 import argparse
+import html
+import json
 import re
 import shutil
 import sys
@@ -39,7 +41,9 @@ FORWARD = [
     'seeds.html', 'work-with-travis.html',
 ]
 # Folders with a hand-built page of their own, published as written and listed in the sitemap.
-EXTRA_FOLDERS = {'policy-weekend'}
+# policy-weekend/ is now only a forward to ohioweed.org/summit.html, whose canonical address it names, so it is
+# published but no longer listed (December 26, 2026): a sitemap lists only pages that are their own canonical copy.
+EXTRA_FOLDERS = set()
 # Pillage the Reefer and its Silver Cup were retired December 5, 2026 (owner direction): their old addresses forward home.
 RETIRED = ['pillage/index.html', 'pillage/contest.html', 'pillage/contest-rules.html']
 # Raw pipeline downloads are never committed and never published (they may hold personal names).
@@ -142,6 +146,23 @@ REEFER_FOOT = (
     + more_guides() + '</footer>')
 
 
+def add_breadcrumb(text):
+    """A page published as built that carries no structured data gets the trail its new menu shows: The Reefer, then
+    the page (December 26, 2026). Only the page's own title and canonical address are used, so nothing new is claimed."""
+    if 'application/ld+json' in text:
+        return text
+    canon = re.search(r'<link rel="canonical" href="(https://[^"]+)"', text)
+    title = re.search(r'<title>(.*?)</title>', text, re.S)
+    if not canon or not title or '</head>' not in text:
+        return text
+    name = html.unescape(re.split(r' \| ', title.group(1).strip())[0])
+    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'The Reefer', 'item': f'{SITE}/'},
+        {'@type': 'ListItem', 'position': 2, 'name': name, 'item': swap_origin(canon.group(1))}]}
+    tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+    return text.replace('</head>', tag + '</head>', 1)
+
+
 def rebrand(text):
     """Swap the Ohio directory's brand, menu and footer for this site's on a page published as built."""
     start = text.find('<a class="vhg-brand"')
@@ -155,6 +176,7 @@ def rebrand(text):
     if min(foot, close) < 0:
         raise SystemExit('a page published as built has no site footer to replace; check rebrand()')
     text = text[:foot] + REEFER_FOOT + text[close + len('</footer>'):]
+    text = add_breadcrumb(text)
     return (text.replace(' | Ohio Cannabis Directory</title>', ' | The Reefer</title>')
             .replace(' | Ohio Cannabis Directory">', ' | The Reefer">')
             .replace('property="og:site_name" content="Ohio Cannabis Directory"', 'property="og:site_name" content="The Reefer"'))
