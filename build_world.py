@@ -404,16 +404,21 @@ def country_card(world, c):
     return f'<a class="wcard" href="{nat.esc(c["page"])}"><strong>{nat.esc(c["name"])}</strong><p>{status}</p><p>{nat.esc(c["summary"])}</p></a>'
 
 
+# A symbol for each group heading on world.html (December 26, 2026), from the same set as the state answers, so a
+# visitor scanning the long page sees where each group starts. Decorative: the heading says the same in words.
+GROUP_ICON = {'legal': 'check', 'gray': 'scale', 'strict': 'heart', 'banned': 'warning', 'illegal': 'lock'}
+
+
 def hub_page(world, sources):
     groups = []
     for g in world['groups']:
         cards = ''.join(country_card(world, world['countries'][code]) for code in g['codes'])
-        groups.append(f'<h2 id="{nat.esc(g["id"])}">{nat.esc(g["label"])}</h2><div class="wcards">{cards}</div>')
-    extra = ('<div class="wcards"><a class="wcard heritage" href="learn.html"><strong>Cannabis 101</strong>'
+        groups.append(nat.icon_heading(2, g['id'], nat.esc(g['label']), GROUP_ICON.get(g['id'], 'globe')) + f'<div class="wcards">{cards}</div>')
+    extra = ('<div class="wcards"><a class="wcard heritage" href="learn.html"><strong><span class="wci">' + nat.icon('book') + '</span>Cannabis 101</strong>'
              '<p>THC, CBD, terpenes, product forms, hash and rosin, reading a label, and safer use.</p></a>'
-             '<a class="wcard heritage" href="heritage.html"><strong>Where weed comes from</strong>'
+             '<a class="wcard heritage" href="heritage.html"><strong><span class="wci">' + nat.icon('leaf') + '</span>Where weed comes from</strong>'
              '<p>The landraces, the places they grew and the people who kept the tradition: India, the Hindu Kush, the Rif, the Bekaa, southern Africa, Jamaica, Thailand, Mexico and Colombia.</p></a>'
-             '<a class="wcard warn" href="travel-warnings.html"><strong>Where weed can put you in prison</strong>'
+             '<a class="wcard warn" href="travel-warnings.html"><strong><span class="wci">' + nat.icon('warning') + '</span>Where weed can put you in prison</strong>'
              '<p>Countries with death-penalty or long-prison drug laws, and the strictest US states.</p></a></div>')
     roster = json.loads(ROSTER.read_text(encoding='utf-8'))
     blocks = []
@@ -427,7 +432,8 @@ def hub_page(world, sources):
     roster_html = ('<h2 id="every-country">Every country, and how far we have got</h2>'
                    f'<p>All {len(roster["countries"])} countries and territories. We go one country at a time, in the order below. '
                    'This shows our coverage, not whether cannabis is legal there.</p>' + ''.join(blocks))
-    body = (CSS + '<p class="crumbs"><a href="index.html">Home</a> › Around the world</p><h1>Cannabis laws around the world</h1>'
+    body = (CSS + '<style>.wci svg{width:1.2em;height:1.2em;vertical-align:-.22em;margin-right:.4em}</style>'
+            '<p class="crumbs"><a href="index.html">Home</a> › Around the world</p><h1>Cannabis laws around the world</h1>'
             + nat.for_you(nat.esc(LANDING['world.html']['intro'])) +
             '<p>The same plain answers as the state pages, for other countries, plus the history of where cannabis comes from. Every answer names its source and the date it was checked.</p>'
             + extra + ''.join(groups) + roster_html +
